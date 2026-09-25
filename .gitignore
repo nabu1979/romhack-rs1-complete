@@ -1,0 +1,36 @@
+# ROM images
+*.sfc
+*.smc
+*.fig
+*.swc
+*.wsc
+*.ws
+
+# Emulator/local binary artifacts
+*.mss
+*.sav
+*.srm
+*.spc
+*.bin
+*.ips
+*.bps
+*.ups
+
+# Local working areas
+/local/
+/build/
+/dist/
+/tmp/
+/artifacts/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
