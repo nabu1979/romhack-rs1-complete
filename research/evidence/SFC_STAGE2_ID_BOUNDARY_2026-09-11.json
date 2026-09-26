@@ -1,0 +1,40 @@
+{
+  "stage": 2,
+  "unit": "overlay ID namespace boundary",
+  "base_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "direct_jsr_byte_candidates": [
+    {
+      "offset": "0x2015",
+      "window_start": "0x1ffd",
+      "raw": "129ce912a59b851c641d061c061c061ca41c861f061f2620201aa07a60daaf1ea61c851c"
+    },
+    {
+      "offset": "0x21a4",
+      "window_start": "0x218c",
+      "raw": "fa4cd2a05a482034a3206ba1851f6885209ba61f061f2620201aa07a4ca5a0a3bebdbe34"
+    },
+    {
+      "offset": "0x334a",
+      "window_start": "0x3332",
+      "raw": "a00000b71cc51ff002b005c8c8e880f38888841fcae2207a201aa07aad84162901f012c2"
+    }
+  ],
+  "resolver_entry": {
+    "offset": "0x201a",
+    "raw": "daaf1ea61c851caf1fa61c851da61fad84162901d041bf20a61c8522bf21a61c8523faa91ae41c90041a1a8005a62210011a999e12a9800423a522999c12a523999d12a61fbf22a61c999f12bf23a61c098099a012bb60"
+  },
+  "reference_search_limit": "literal JSR bytes; not all indirect calls or bug-generated execution",
+  "existing_poc_not_release": {
+    "threshold_index": "0x0800",
+    "nominal_id": "0x0400",
+    "comparison_cases_reused": 3072
+  },
+  "dispatch_contract": {
+    "original_origin": "original resolver, including out-of-range values",
+    "overlay_origin_registered_id": "overlay resolver",
+    "overlay_origin_unknown_id": "defined extension error; must not index arbitrary overlay data",
+    "origin_implementation": "not yet proven; must not be assumed from numeric ID alone"
+  },
+  "new_rom_created": false,
+  "new_cpu_test": false
+}
