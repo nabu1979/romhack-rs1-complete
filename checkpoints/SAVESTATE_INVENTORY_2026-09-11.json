@@ -141,5 +141,47 @@
     "sha256": "f6cf9df5e10ed2963f9b37c6ff93f646ed6a0fc59d858f14cef3c6e993a9c08d",
     "restore_status": "not reloaded in source unit",
     "status": "nonempty exec-callback save at later mode01 9FF7 root-like entry; not a verified resume checkpoint"
+  },
+  {
+    "path": "analysis/work/sfc_common_probe/after_input.mss",
+    "size": 130225,
+    "sha256": "f115509894bcd78ef347e4ace8da0ca68cb203ee556381e9a43deded36e30b41",
+    "restore_status": "reloaded in separate common-test process; CPU K/PC/D/DBR/A/X/Y/SP/PS and WRAM1200..13FF matched expected snapshot exactly",
+    "status": "verified common-test reload state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_field_approach/last.mss",
+    "size": 130524,
+    "sha256": "45f70b3d786341d615835c60f7fa4d4d45b88fd167473beabfc3c372b31f3683",
+    "restore_status": "loaded by the following field_exit segment",
+    "status": "bounded field progression state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_field_exit/last.mss",
+    "size": 130065,
+    "sha256": "0c14978ff59083d52d1f59e12ff4614e6b3ec7c6d86bb2a9d3625ee7b16b546a",
+    "restore_status": "loaded by the following field_door segment",
+    "status": "bounded field progression state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_field_door/last.mss",
+    "size": 128236,
+    "sha256": "1e2cf829416a32110c82f3f9bfa5bdf56c5b959b6433e541e0e56fe1fc90e027",
+    "restore_status": "loaded by the following field_contact segment",
+    "status": "bounded field progression state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_field_contact/last.mss",
+    "size": 128268,
+    "sha256": "e3a15bb1bbf03cdf016a792d86bf26db173127abe495320a8cdf788e17ab8b11",
+    "restore_status": "loaded by the field_input_diagnostic segment",
+    "status": "corridor/contact-attempt predecessor state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_field_input_diagnostic/last.mss",
+    "size": 128225,
+    "sha256": "0cbff606861db826cdffc2aa06e93a973abdcf05d3f5312dbc6c1c537e471f72",
+    "restore_status": "not yet reloaded",
+    "status": "latest corridor state after verified right/A delivery; preferred next source only after reload/state-screen verification; binary not stored in GitHub"
   }
 ]
