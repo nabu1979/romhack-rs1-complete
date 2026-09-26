@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "design_contract_candidate_not_ROM_implementation",
+  "architecture": "branch_dispatch_segment_overlay",
+  "source_sha256": "042c8fcde9d4186904167aeedb298b794e1e77c86b5093a5a50b0418c2c021e8",
+  "original_preservation": {
+    "original_origin_all_ids": "use original resolver under original mode, including out-of-range IDs",
+    "id_threshold_is_authorization": false,
+    "bank_address_is_authorization": false,
+    "preserve_original_tables_and_dialogue_locations": true,
+    "unused_context_bytes_available": "not established",
+    "all_bug_compatibility": "not established"
+  },
+  "logical_context": {
+    "key": ["activation_generation", "interpreter_context", "call_depth"],
+    "fields": ["domain", "segment_identity", "local_event_id", "parent_context"],
+    "domains": ["original", "overlay"],
+    "storage_address": null,
+    "capacity": null,
+    "save_serialization_policy": "unresolved"
+  },
+  "transition_request": {
+    "fields": ["source_context", "source_instruction", "operation", "target_domain", "target_id"],
+    "operations": ["call", "jump"],
+    "lifetime": "single synchronous resolver dispatch; no stale global request",
+    "interrupt_transport": "unresolved"
+  },
+  "overlay_control_metadata": {
+    "key": ["segment_identity", "instruction_offset"],
+    "value": ["operation", "target_domain", "target_id"],
+    "status": "candidate representation; no reserved original opcode or ID assigned",
+    "original_stream_behavior": "metadata never consulted for original-origin instructions"
+  },
+  "hook_roles": [
+    {
+      "role": "authorized_entry_gate",
+      "cpu_address": null,
+      "status": "content-specific SFC entry not assigned"
+    },
+    {
+      "role": "resolver_dispatch",
+      "cpu_address": "00:A01A",
+      "status": "candidate; patch span/ABI not finalized"
+    },
+    {
+      "role": "subroutine_transition",
+      "cpu_address": "00:B385..00:B39B",
+      "status": "candidate; preserve original argument/context creation ordering"
+    },
+    {
+      "role": "direct_jump_transition",
+      "cpu_address": "00:A172..00:A1A4",
+      "status": "candidate; original 04xx native semantics remain original"
+    },
+    {
+      "role": "return_reconciliation",
+      "cpu_address": "00:A154..00:A168 / 00:A0A5",
+      "status": "candidate; repeated unwind and modal/abort lifecycle pending"
+    }
+  ],
+  "transitions": [
+    {"from": "original", "to": "original", "operation": "call/jump", "rule": "original semantics, no numerical overlay capture"},
+    {"from": "original", "to": "overlay", "operation": "approved_gate", "rule": "only explicit approved gate may create activation"},
+    {"from": "overlay", "to": "overlay", "operation": "call", "rule": "new child identity; parent retained"},
+    {"from": "overlay", "to": "original", "operation": "call", "rule": "child uses original resolver; parent overlay identity retained"},
+    {"from": "either", "to": "either", "operation": "jump", "rule": "replace current logical identity; do not add call depth"},
+    {"from": "child", "to": "parent", "operation": "return", "rule": "derive surviving depth from actual engine; restore matching parent identity"}
+  ],
+  "must_resolve_before_ASM": [
+    "context ownership during native calls, item/menu processing and interruptions",
+    "root creation, abort, load, reset and repeated unwind invalidation points",
+    "safe volatile RAM or alternative transport and capacity",
+    "native/normal table selection restoration; do not blindly restore the whole mode byte",
+    "exact hook instruction lengths and register/flag/DB/DP preservation",
+    "SFC content-specific entry gates and required official predicates"
+  ],
+  "next_unit": "Trace one bounded overlay-relevant native/modal transition to establish context ownership and invalidation needs before RAM allocation."
+}
