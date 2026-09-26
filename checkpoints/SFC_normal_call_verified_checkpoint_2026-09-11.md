@@ -83,7 +83,7 @@ Stored under:
 `checkpoints/SFC_normal_call_verified_2026-09-11/`
 
 - `result.json`
-- `trace.tsv`
+- `trace_key.tsv`
 - `sfc_normal_call_fixture.lua`
 - `check_sfc_normal_call_fixture.py`
 
