@@ -83,6 +83,8 @@ fetch logでは `0400` 先頭 `0xB8D5C` を全9ケースで通過し、7石判�
 
 条件境界そのものは本書の修正版13ケース結果を維持する。後続の制御順序は `research/confirmed/WSC_MAGIC_ISLAND_DIALOGUE_STATE_MAPPING_2026-09-09.md` を参照する。
 
+さらに後続の終了条件監査では、石消去後のmapF4 native接触側にもoperation82を使う制限があることを再確認した。したがって本書の0406空き9枠境界は確定だが、**魔の島の全取得経路が0406だけで決まるとは扱わない**。詳細は `research/confirmed/WSC_PHASE1_EXIT_CRITERIA_AUDIT_2026-09-09.md` を参照する。
+
 ### ダイアモンド側空き枠
 
 ダイアモンド側では、
