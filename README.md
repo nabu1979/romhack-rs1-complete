@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-11「SFC第2工程 追加識別の接続箇所と原版通過条件」までレビュー完了**
+**2026-09-11「SFC第2工程 event→native→event復帰の限定動的確認」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。静的解析と限定動的試験により、alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認した。その結果を基に、設計契約候補として「original-originはID値に関係なくoriginal semanticsへ通す」「overlayはapproved entryまたはoverlay-origin control transferだけが生成」「overlay parent→original childでは親overlay identityを保持」「jumpはdepthを増やさずcurrent identityを置換」「returnは原版engineの実際のunwindに追従してsurviving parent identityへ戻す」を整理した。候補接続点はentry、A01A resolver、B385..B39B call、A172..A1A4 jump、A154..A168/A0A5 return。ただしRAM配置、marker形式、hook span、native/menu/interrupt中のcontext寿命は未確定。次はoverlay-relevantなnative/modal遷移を1経路だけ追い、provenanceを保持・退避・破棄すべき地点を確認する。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、その結果を基にoriginal/overlay provenanceのentry・resolver・call/jump・return責務を設計契約候補として整理した。続くnative境界試験では、原版event0100のnative command0800がA17F→A184→native→A188→A18D→A0D2を83 framesで往復し、DPが1200→1800→1200へ変化してもevent context 129B..12BBは一致して同一eventへ復帰した。一方Aは8000→8802へ変化したままで、WRAM1200..13FFにも差分が残るため、provenance保持をCPU/WRAM全巻き戻しで実装してはいけない。この経路ではnative移行中もcurrent event provenanceを保持する必要がある。次はroot event終了→次root event開始を1回だけ追い、old provenanceを破棄する地点とnew generation/contextを作る地点を確認する。RAM配置、marker形式、本番hook、他native/menu/interrupt経路は未確定。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -192,6 +192,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_PHASE2_NORMAL_DIALOGUE_RESOLVER_PROGRESS_2026-09-11.md` — 通常table resolverへ到達し0100/0278/0174を確認
 - `research/confirmed/SFC_PHASE2_NORMAL_CALL_RETURN_DYNAMIC_2026-09-11.md` — 入口ID差し替えfixtureで0046→002E→0046、depth 0→1→0、親slot保持と親dispatch復帰を限定確認
 - `docs/design/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.md` — original/overlay provenanceの入口・resolver・call/jump・return責務を整理した設計契約候補。RAM/hookは未確定
+- `research/confirmed/SFC_PHASE2_NATIVE_BOUNDARY_RETENTION_2026-09-11.md` — native command0800の一往復でevent context保持、A非復元、WRAM差分を限定動的確認
 - `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_SOURCE_2026-09-11.json` — 上記設計整理に同梱された機械可読source snapshot
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
