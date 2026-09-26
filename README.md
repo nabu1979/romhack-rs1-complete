@@ -39,7 +39,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 `docs/review/REVIEWED_SOURCES.md` が進捗の基準。
 
-2026-09-26時点では、
+2026-09-27時点では、
 
 **2026-09-11「SFC第2工程 追加識別の接続箇所と原版通過条件」までレビュー完了**
 
@@ -192,6 +192,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_PHASE2_NORMAL_DIALOGUE_RESOLVER_PROGRESS_2026-09-11.md` — 通常table resolverへ到達し0100/0278/0174を確認
 - `research/confirmed/SFC_PHASE2_NORMAL_CALL_RETURN_DYNAMIC_2026-09-11.md` — 入口ID差し替えfixtureで0046→002E→0046、depth 0→1→0、親slot保持と親dispatch復帰を限定確認
 - `docs/design/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.md` — original/overlay provenanceの入口・resolver・call/jump・return責務を整理した設計契約候補。RAM/hookは未確定
+- `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_SOURCE_2026-09-11.json` — 上記設計整理に同梱された機械可読source snapshot
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
