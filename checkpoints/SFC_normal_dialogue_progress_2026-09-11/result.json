@@ -4,7 +4,7 @@
   "normal_resolver_dp": "1200",
   "dp_outside_resolver_observed": "1800",
   "item_menu_mode1684": "01",
-  "preferred_resume": "checkpoints/SFC_normal_dialogue_progress_2026-09-11/v14_castle_resume.mss",
+  "preferred_resume": "analysis/work/sfc_call_v14/last.mss (binary not stored in GitHub; match by SHA-256)",
   "preferred_resume_sha256": "6f65db1c521d86ee328d0cadd932e447243ea90b3c1bbac3169085c3fd9d2e64",
   "latest_state": "v15 item menu; not preferred for normal-dialogue continuation",
   "next": "Identify one reachable original normal-table event with a verified opcode1B instruction boundary before further dynamic input attempts.",
