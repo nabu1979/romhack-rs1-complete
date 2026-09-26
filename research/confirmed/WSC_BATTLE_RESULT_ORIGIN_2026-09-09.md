@@ -122,13 +122,15 @@ state4:
 
 02の正式な意味も未確定のまま。
 
+後続の `WSC第1工程_結果02と報酬条件_2026-09-09.md` のレビューでは、結果02はfield側でC000を変更せず共通post-processingへ合流し、post-event dispatchが結果00そのものを検査していないことを確認した。したがって結果02がF7で発生しC000=2を保って戻る場合、0404へ進み得る。詳細は `research/confirmed/WSC_RESULT02_REWARD_DEPENDENCY_2026-09-09.md` を参照する。
+
 ## この成果物で未確認
 
 - `0x8000 / 0xE000 / 0x0800` の正式なstate意味
 - 結果01と02を分ける意味上の条件
 - state4の表示経路は後続の `WSC第1工程_敗北後表示経路_2026-09-09.md` で限定動的確認済み。詳細は `research/confirmed/WSC_LOSS_DISPLAY_PATH_2026-09-09.md` を参照する。
 - 実際のSheraha戦敗北から表示までの通し動作
-- 結果02 / 03の正式名称とSheraha戦での到達可能性
+- 結果02 / 03の正式名称とSheraha戦での到達可能性。結果02のpost-event側条件は後続レビューで確認済みだが、F7での到達可能性は未確認
 
 ## checkpoint ZIP
 
