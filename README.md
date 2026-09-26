@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-11「SFC第2工程 通常会話resolver到達と残件」までレビュー完了**
+**2026-09-11「SFC第2工程 通常会話tableの子呼出し・親復帰」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るためWSC0400/0404/0405をそのまま追加event IDにできないこと、opcode1Bが9B depthと8byte execution slotを使って親子文脈を管理することを確認した。限定動的試験では、原版alternate-table route（1684 bit0=1）でDP=1200、depth `1→2→3→2→1`、親cursor保持、A0A5で親dispatch復帰まで確認。さらに通常会話table（bit0=0）でもresolver A01Aへ到達し、ID0100・0278・0174を原版pointer tableから解決することを確認した。ただし通常会話側のopcode1B子call→親復帰はまだ未観測。次はliteral scanを追うのではなく、通常tableで実行可能なopcode1B eventを1件だけ静的に特定し、狙って観測する。具体的RAM/marker、depth上限、異常復帰、interruptも未確定。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るためWSC0400/0404/0405をそのまま追加event IDにできないこと、opcode1Bが9B depthと8byte execution slotを使って親子文脈を管理することを確認した。限定動的試験では、alternate-table route（1684 bit0=1）でdepth `1→2→3→2→1`、normal-table route（bit0=0）でも入口IDを0100→0046へ一度だけ差し替えるfixtureで `0046→002E→0046` / depth `0→1→0` を確認し、いずれも親cursor保持と親dispatch復帰が成立した。これによりdepth別8byte contextモデルは両table routeで限定動的に裏付けられた。次は追加event provenanceを扱う候補地点を、entry / opcode1B child call / event end→parent restoreへ絞り、原版経路を奪わずに識別を設定・継承・復元できる条件を整理する。具体的RAM/marker、depth上限、異常復帰、interrupt、本番hookは未確定。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -189,7 +189,8 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_PHASE2_EVENT_ID_DISCRIMINATION_BOUNDARY_2026-09-11.md` — 第2工程開始。数値だけの追加event判定を退け、追加側contextでの識別契約を第一候補として整理
 - `research/confirmed/SFC_PHASE2_EVENT_CALL_CONTEXT_RETENTION_2026-09-11.md` — 04xx直接jumpのnative衝突と、9B depth＋8byte execution slotによる親子呼出し・復帰構造を静的確認
 - `research/confirmed/SFC_PHASE2_ORIGINAL_CALL_RETURN_DYNAMIC_2026-09-11.md` — corrected-controller runnerでalternate tableのnested call-returnを動的確認。depth 1→2→3→2→1、親dispatch復帰まで
-- `research/confirmed/SFC_PHASE2_NORMAL_DIALOGUE_RESOLVER_PROGRESS_2026-09-11.md` — 通常table resolverへ到達し0100/0278/0174を確認。通常側opcode1B call-returnは未完了
+- `research/confirmed/SFC_PHASE2_NORMAL_DIALOGUE_RESOLVER_PROGRESS_2026-09-11.md` — 通常table resolverへ到達し0100/0278/0174を確認
+- `research/confirmed/SFC_PHASE2_NORMAL_CALL_RETURN_DYNAMIC_2026-09-11.md` — 入口ID差し替えfixtureで0046→002E→0046、depth 0→1→0、親slot保持と親dispatch復帰を限定確認
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
