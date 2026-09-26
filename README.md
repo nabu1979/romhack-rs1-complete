@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-10「終了条件最終評価」までレビュー完了**
+**2026-09-10「F7接続検証の開始状態」までレビュー完了**
 
 している。
 
@@ -59,7 +59,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 9/9終了条件監査では残件を3単位へ集約し、9/10再監査で2系統へ縮小。その後の字形/話者照合と最終評価により、B=追加台詞とC=Magic Island通常系列は充足。現在の第1工程必須残件は、**F7戦闘区間を挟んでpost-event情報と0400 NPCが保持され、0404→E4/C2→0405へ接続することの限定確認1点**。
 - Magic Islandは0406の提案時空き9枠に加え、石消去後のmapF4 native接触側にも `C0=2 && 3F=0` を使う制限がある。通常復帰系列は0408から0072まで接続し、通常入力gateとAD再渡航抑止を合わせて説明する。全特殊経路の網羅は第1工程必須条件ではない。
 
-次の旧Work成果物として想定されるのは、残るAの1点を閉じる限定動的検証の開始状態を記録した `WSC第1工程_F7接続検証の開始状態.md`。実際のレビュー順はユーザーが提示する次の成果物を優先する。
+ChatExport上ではF7開始状態の後に複数の限定試行が続くが、次の別MD成果物は `WSC第1工程_完了報告_2026-09-11.md`。実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -161,6 +161,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_SHERYL_FIELD_REENTRY_2026-09-10.md` — field復帰と全初期化の分離、F0C0のpost-event実行後clear、NPC後始末と0400会話ID保持の静的/推定区分
 - `research/confirmed/WSC_DIALOGUE_GLYPH_SPEAKER_AUDIT_2026-09-10.md` — 87断片/97 codeのfont字形照合、話者/表示対象の証拠水準整理、040Bの特定話者非割当
 - `research/confirmed/WSC_PHASE1_FINAL_GATE_EVALUATION_2026-09-10.md` — A未充足/B充足/C充足の最終評価。第1工程残件をF7戦闘前後の限定接続確認1点へ絞る
+- `research/confirmed/WSC_SHERYL_F7_CONNECTION_START_STATE_2026-09-10.md` — ROM生成map02 fixtureから0EF7→0400→NPC再検索を動的再現。F7戦闘・報酬は未到達
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
