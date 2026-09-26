@@ -4,7 +4,7 @@ Reviewed: 2026-09-27
 
 ## Status
 
-**Partially resolved. Natural field conversation and child call are now confirmed; ordinary child-end parent resume remains unconfirmed.**
+**Resolved for the approved Unit 1 scope. Natural field conversation, child call, and ordinary child-end parent resume are now confirmed in one example.**
 
 The checkpoint shows field movement and verified input delivery, but does not show a natural normal-field conversation entering the event resolver or completing parent/child call-return.
 
@@ -150,3 +150,24 @@ Not confirmed:
 Thus the previous "natural conversation not established" status is superseded. The remaining Unit 1 gap is specifically the ordinary child-end -> parent-resume path.
 
 See `research/confirmed/SFC_NATURAL_FIELD_CHILD_CALL_2026-09-12.md`.
+
+
+## 2026-09-12 Unit 1 closure
+
+A later continuation of the same natural guide-NPC conversation confirms the missing ordinary parent-return path.
+
+Confirmed:
+
+- child0015 current=end `1A:8B87`,
+- A154 at depth1,
+- A168 returns depth to0,
+- parent0130 context remains `1A:E8A7..1A:EB00`,
+- A0A5 is reached with parent cursor `1A:E8A7`,
+- checker PASS,
+- runner exit code0.
+
+Therefore this file is no longer the current open-status record for Unit1.
+
+See:
+
+`research/confirmed/SFC_NATURAL_FIELD_PARENT_RETURN_2026-09-12.md`
