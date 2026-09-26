@@ -97,6 +97,31 @@
 - ZIP本体はGitHubへは登録せず、SHA-256・サイズ・構造・CRC検査結果をmanifestへ記録。
 - 2026-09-26レビュー時、含まれるPython 6本は構文compile成功。実SFC/WSC ROMは再投入していない。protection verifierのみ人工1MiB fixtureでpass/reject/truncationを再試験。
 
+## 2026-09-09
+
+### WSC第1工程_魔の島終了フラグ参照_2026-09-09.md
+
+- SHA-256: `7d7d37cf6d85db4a467585ca37c4bb6b3b8654b0b85455e257d7e1425a2b314b`
+- レビュー結果: **部分採用**
+- 反映先: `research/confirmed/WSC_MAGIC_ISLAND_COMPLETION_FLAG_2026-09-09.md`
+- 確認済みとして採用: 終了イベント0072末尾 `3B AD 88`、opcode3Bの対象state下位4bit更新、状態ADへ0x08を立てること、03F7入口 `28 AD 07 02 A8`、AD範囲判定から02A8への静的接続。
+- 03F7の通常NPC呼出元・全再入場経路はこの時点では未確認。
+- 16ケースの12一致/4不一致はfixture isolation未成立の動的試験であり、現行仕様として採用しない。
+- ChatExport照合で、この動的試験には後続の訂正成果物が存在することを確認。訂正内容自体は、その成果物をレビューする時点で反映する。
+
+### WSC_magic_completion_checkpoint.zip
+
+- SHA-256: `76d94f79423d0c372f4af618aa5ab59b671eca3fed5cbd362b192f7df5d1dde9`
+- Size: `3,855 bytes`
+- レビュー結果: **採用**
+- ZIP CRC: pass
+- 4 entries / expanded 6,729 bytes
+- report、Lua trace harness、16-case TSV、evidence JSONを含む。
+- 内包reportは別添Markdownとbyte-identical。
+- 反映先: `checkpoints/WSC_magic_completion_checkpoint_2026-09-09.md`
+- ZIP本体はGitHub未登録。manifestにidentity・構造・内部整合確認を記録。
+- 2026-09-26レビュー時、evidence JSONの0072 raw末尾と03F7 raw先頭、TSVの16件/12 pass/4 failを内部整合確認。実WSC ROM・Mesen実行は再実施していない。
+
 ## 次のレビュー位置
 
-2026-09-08 のoverlay resolver PoC更新セットまで完了。
+2026-09-09 の「魔の島終了フラグ参照」セットまで完了。
