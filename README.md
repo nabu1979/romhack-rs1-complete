@@ -65,7 +65,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るためWSC0400/0404/0405をそのまま追加event IDにできないこと、opcode1Bが9B depthと8byte execution slotを使って親子文脈を管理することを確認した。続く限定動的試験では、controller設定を修正したrunnerで原版alternate-table route（1684 bit0=1）を観測し、DP=1200、depth `1→2→3→2→1`、親cursor保持、A0A5で親dispatch復帰まで確認した。これによりslot単位provenance案は強く支持されるが、通常会話table（bit0=0）、具体的RAM/marker、depth上限、異常復帰、interruptは未確定。次は通常会話table側を限定確認する。
 
-2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は復元未検証のためbinary本体をGitHubへ置かず、hashと位置付けだけをcheckpoint台帳に残している。
+2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
 ## 2026-09-11 再開チェックポイント
 
@@ -73,7 +73,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 - `checkpoints/RS1_resume_checkpoint_2026-09-11.md` — 軽量化ZIP identity、integrity制限、抽出物一覧
 - `docs/operations/RESUME_2026-09-11.md` — 停止位置と次の動的確認手順
-- `checkpoints/SAVESTATE_INVENTORY_2026-09-11.json` — WSC保存状態と未検証SFC RecentGames recovery候補
+- `checkpoints/SAVESTATE_INVENTORY_2026-09-11.json` — WSC保存状態とSFC RecentGames recovery状態のidentity・後続復元結果
 - `research/evidence/ROM_INVENTORY_CORE_2026-09-11.json` — 再開に必要な主要ROM identity
 - `research/evidence/SFC_STAGE2_ID_BOUNDARY_2026-09-11.json`
 - `research/evidence/SFC_STAGE2_EVENT_CONTEXT_2026-09-11.json`
