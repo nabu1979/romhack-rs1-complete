@@ -156,3 +156,10 @@ This establishes byte-token roundtrip for the parsed sequence. It does **not** e
 - full F5 collision audit
 - final ROM capacity
 - final production event-ID/discriminator design
+
+
+## 2026-09-11 SFC input-runner correction
+
+A later SFC dynamic-test checkpoint found that the former headless runner had not configured a Port1 SFC controller. Therefore earlier opening-screen tests that relied on Lua input must not be cited as proof that controller input reached the game.
+
+This does **not** invalidate the 3072-case resolver compatibility matrix recorded here, because that comparison did not depend on gameplay controller input. The matrix retains its previously stated limited scope.
