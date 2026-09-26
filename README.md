@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-12「船会話のらない／のる分岐静的解析」までレビュー完了**
+**2026-09-12「自然通常NPC会話の子終端→親復帰」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、native command0800の一往復ではevent context保持、A非復元、WRAM差分を確認した。root lifecycle試行は部分観測に留まり、その失敗を受けて追加した工程0の共通試験はPASS。さらに自然入力の通常フィールド会話でparent0130→child0015を実測し、mode1684=00、DP1200、depth0→1、parent cursor/end保持、child別slotを確認した。続く静的解析では「のらない」target01FFが `40 4B` から00:B861へ入り `STZ $9B; JMP A0DE` で会話スタック全体を明示終了することを確定。不足側01C9も同じ全体終了。成功側「のる」は末尾 `1E 0B` まで続き、common0Bがdepth1を保って正常復帰すれば既存A0D2→A154/A168/A0A5でparent0130へ戻れる条件付き静的経路があるが、実際の支払い・乗船・parent resumeは未確認。したがってUnit1はordinary parent resumeのみ未達。元Work末尾の「のる側を実測する」は歴史的提案であり現在taskには自動採用しない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、native command0800の一往復ではevent context保持、A非復元、WRAM差分を確認した。root lifecycle試行は部分観測に留まり、その失敗を受けて追加した工程0の共通試験はPASS。さらに自然入力の通常フィールド会話でparent0130→child0015を実測し、mode1684=00、DP1200、depth0→1、parent cursor/end保持、child別slotを確認。「のらない」target01FFは `40 4B`→B861→`STZ $9B; JMP A0DE` で会話スタック全体終了、不足側01C9も同様。今回「のる」成功側を継続し、child0015が終端 `1A:8B87` に達した後A154/A168でdepth1→0、parent0130 context `1A:E8A7..1A:EB00` を保持したままA0A5へ戻ることを動的確認した。これでUnit1の終了条件はPASS。支払い額・引落しtiming・乗船後map移動は未確認。承認済み残作業表上の次の計画単位はUnit2「敵形式・HP・F5監査」だが、本レビューでは着手していない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -202,6 +202,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_0355_PLACEMENT_REFERENCE_2026-09-12.md` — map index15のplacement record→0355を直接確認。map15=オービル・初期座標(60,77)は強い推定
 - `research/confirmed/SFC_NATURAL_FIELD_CHILD_CALL_2026-09-12.md` — 自然入力でparent0130→child0015、depth0→1と親slot保持を確認。「のらない」側では通常parent再開は未確認
 - `research/confirmed/SFC_BOAT_BOARD_BRANCH_STATIC_2026-09-12.md` — 「のらない」40 4B→B861でdepth0全体終了を確定。不足側も同様。「のる」成功側parent resumeは条件付き静的のみ
+- `research/confirmed/SFC_NATURAL_FIELD_PARENT_RETURN_2026-09-12.md` — 「のる」成功側でchild0015終端→depth1→0→parent0130 A0A5復帰を自然経路で確認。Unit1完了
 - `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_SOURCE_2026-09-11.json` — 上記設計整理に同梱された機械可読source snapshot
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
