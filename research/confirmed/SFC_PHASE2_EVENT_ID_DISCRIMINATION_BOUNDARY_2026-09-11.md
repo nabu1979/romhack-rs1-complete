@@ -222,3 +222,13 @@ Magic Islandでは:
 次の単位は、resolver呼出し・復帰経路とcurrent event contextを必要範囲だけ追い、追加側識別情報をどこで保持・解除できるかを具体化する。
 
 全event decoderの作成は目的にしない。
+
+
+## 回収した直接証拠
+
+2026-09-11 resume checkpointの軽量版から、当時保存されていた静的証拠JSONをbyte-exact snapshotとして回収した。
+
+- `research/evidence/SFC_PHASE2_stage2_id_boundary_2026-09-11.json`
+- source SHA-256: `2638f951ece0e8dafa851dd622d85c722e1f3958182b1edeeedc100304464137`
+
+このJSONはdirect JSR候補raw、resolver入口raw、PoC index 0x0800の位置付け、dispatch契約候補を記録する。元ROMを今回再解析した結果ではなく、当時の証拠snapshotとして扱う。
