@@ -254,3 +254,20 @@ normal table側は入口IDを0100→0046へ一度だけ差し替えたfixtureだ
 ただし、各境界でprovenanceをどのRAM/fieldへ保持するか、original childとadded childをどう明示するか、abnormal unwindでどう解除するかは未確定。
 
 数値IDだけをproduction discriminatorにしない方針は維持する。
+
+
+## 後続のdispatch contract整理
+
+後続の `docs/design/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.md` で、本書の「原版由来を数値だけで奪わない」という制約を、入口・resolver・call/jump・returnの遷移規則として整理した。
+
+維持する重要条件:
+
+- original-originはID値に関係なくoriginal path
+- overlayは明示されたentryまたはoverlay-origin control transferだけが生成できる
+- bank/addressだけをoverlay authorizationにしない
+- overlay parentがoriginal childを呼べる
+- return時は原版engineの実際のunwind結果に対応するparent provenanceへ戻す
+
+ただしこれは**設計契約候補**であり、RAM layout、hook span、added-ID encoding、native/modal中のcontext寿命は未確定。
+
+次の単位は、native/modalへの遷移を1経路だけ追い、provenanceの保持・退避・破棄境界を確認する。
