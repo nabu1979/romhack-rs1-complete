@@ -140,3 +140,24 @@ Do not broaden into a full NPC-placement decoder.
 Do not perform gameplay input or update savestates in this unit.
 
 Before later gameplay operation, present the identified map/NPC target for review.
+
+
+## Follow-up placement reference
+
+A later targeted static placement check is recorded in:
+
+`research/confirmed/SFC_0355_PLACEMENT_REFERENCE_2026-09-12.md`
+
+It establishes, within the bounded placement parser:
+
+- map index15 contains one parsed record referencing event0355 at `0C0CB6`.
+
+It strongly supports, but does not dynamically prove:
+
+- map index15 = オービル,
+- initial target coordinate = `(60,77)`,
+- the event0355 target being an Orville guide/ship-information NPC.
+
+On-screen NPC identity, runtime interaction, visibility conditions, and reachability from the current Ismas state remain unconfirmed.
+
+The old Work reachability question is historical context only and is not automatically adopted as the next task.
