@@ -52,9 +52,7 @@ Preferred resume:
 - size: `130,003 bytes`
 - SHA-256: `6f65db1c521d86ee328d0cadd932e447243ea90b3c1bbac3169085c3fd9d2e64`
 
-This state is stored in repository under:
-
-`checkpoints/SFC_normal_dialogue_progress_2026-09-11/v14_castle_resume.mss`
+The binary savestate is not stored in GitHub. Its exact size/SHA-256 are retained here and in the savestate inventory so it can be matched if supplied again.
 
 Do not use v15 as the default resume state because it is inside the item menu.
 
