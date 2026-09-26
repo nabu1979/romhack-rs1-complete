@@ -37,7 +37,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | Order / artifact | Main risk / decision | Dependency | Exit condition | Approval |
 |---|---|---|---|---|
 | 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | **PASS / completed 2026-09-27** |
-| 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **current / incomplete** |
+| 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **natural child call confirmed / parent resume pending** |
 | 2. Enemy format / HP / F5 audit | original enemy format limits, HP40000, ID collision | existing enemy analysis | determine whether target behavior is representable in original format; identify only necessary local HP/F5 changes and known F5 reachability | unit-by-unit |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
@@ -138,6 +138,32 @@ Screen-level NPC identity, natural interaction and reachability remain unconfirm
 This is still progress within Unit 1 and does not satisfy the natural conversation exit condition.
 
 The old Work response asked whether Orville is quickly reachable from early Ismas. That historical question is **not** a current user instruction and does not itself choose the next execution unit.
+
+
+
+### Unit 1 progress: natural field child call confirmed
+
+A natural-input field conversation now directly confirms:
+
+`0130 -> 0015`
+
+with:
+
+- normal table `1684=00`,
+- DP=`1200`,
+- parent depth0,
+- child depth1,
+- parent cursor/end retained while the child uses its own slot.
+
+This is independent of the earlier artificial `0046 -> 002E` fixture.
+
+The chosen "decline" branch closes the conversation and returns to the field, but it does **not** show the ordinary child-end `A154/A168 -> parent A0A5` resume path.
+
+Therefore Unit 1 is substantially advanced but its exit condition is still not met.
+
+Evidence: `research/confirmed/SFC_NATURAL_FIELD_CHILD_CALL_2026-09-12.md`.
+
+The old Work response proposed examining the "board" branch next. That proposal is historical workflow text and does not itself select the next current task.
 
 ## Approval boundary
 
