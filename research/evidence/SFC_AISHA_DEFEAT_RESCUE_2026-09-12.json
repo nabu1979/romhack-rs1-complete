@@ -1,0 +1,32 @@
+{
+  "status": "natural_original_defeat_rescue_rematch_transition_confirmed",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "defeat": {
+    "input_mode": "normal controller input",
+    "start_hp": 50,
+    "final_pre_hit_hp": 1,
+    "final_hp": 0,
+    "vm_path": ["C6DA","C6F3","9902","C6F4","CF8A","D030"],
+    "status_byte": {"before":"00","after":"20"}
+  },
+  "rescue_transition": [
+    {"frame":0,"player0":"0/50:s20","player1":"0/0:s80"},
+    {"frame":150,"player0":"0/50:s80","player1":"0/0:s80"},
+    {"frame":165,"player0":"1/50:s00","player1":"100/100:s00"},
+    {"frame":180,"player0":"1/50:s00","player1":"100/100:s00","screen":"two-enemy rematch"}
+  ],
+  "enemy_symbol_rule": "field symbol appearance does not establish battle formation; use the actual encountered formation",
+  "recovery_environment": {
+    "core_sha256": "6c52fdaf7c3ed8ef7060c762d005ce32c03d25efde5a2c4c09ce9c24a327a6a3",
+    "runner_sha256": "fc891899146c3c6fa436699d5f534c6c18b00abaf6121f3a53f476ca8d3bc7e0",
+    "scope": "grassland state, movement, contact, battle, defeat/rescue series only"
+  },
+  "limits": [
+    "not natural enemy HP40000 proof",
+    "not enemy defeat/victory proof",
+    "not generic fixed-battle return proof",
+    "not rematch party UI/input acceptance proof",
+    "not rematch completion proof"
+  ],
+  "repeat_defeat_needed": false
+}
