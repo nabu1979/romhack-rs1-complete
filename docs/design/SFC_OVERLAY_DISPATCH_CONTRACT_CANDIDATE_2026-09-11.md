@@ -235,17 +235,40 @@ Design consequence for this observed path:
 
 This does not prove all native/menu/modal paths behave the same.
 
-## Next bounded unit
+## Partial root-lifecycle observation
 
-From the saved `A0D2` continuation state, trace exactly one **root event end -> next root event start**.
+A later attempt produced useful observations but did **not** complete cleanly.
 
-Goal:
+Observed:
 
-- identify where the old event context is no longer live,
-- observe how the root context area is reset/reused,
-- identify where an overlay provenance generation should be invalidated,
-- identify where the next root generation/context should be created.
+- normal-side depth0 event reaches `00:A0DE` with current=end `1A:FA5F`,
+- then returns through `00:9FB0`,
+- later `00:9FF7 -> 00:A01A` resolves ID0007 with the same DP=1200/depth0 but `1684=01`,
+- at that first later entry, old `1A:FA5F` bytes are still present in the observed context area,
+- subsequent mode01 processing overwrites/reuses those context slots.
 
-Do not expand this into a complete event-lifecycle audit.
+This is **not** a completed root-generation confirmation because the test had a savestate-callback exception, a mismatched stop condition, no clean exit, and no reload verification for the candidate states.
+
+Design warning strengthened by this partial observation:
+
+- ID change alone is not a root-generation boundary,
+- DP=1200/depth0 alone is not a root-generation boundary,
+- stale/current bytes still present in the slot area do not prove the old event is still the active logical root,
+- `9FF7` cannot globally mean "new root" because it is also used by child resolution.
+
+Therefore provenance invalidation/creation must remain tied to confirmed control-flow/lifecycle transitions rather than inferred state patterns.
+
+## Approved execution order before resuming lifecycle analysis
+
+The user-approved remaining-work plan now inserts a **common-test unit** before more gameplay conclusions.
+
+Next execution order:
+
+1. locate and identity-check the existing normal-field start state,
+2. pass the common ROM/core/runner/state/input/save/reload/clean-exit test,
+3. verify one natural normal-field conversation example,
+4. continue the approved work plan.
+
+The root-event invalidation/generation question remains unresolved and can be resumed later under the common-test discipline.
 
 Do not allocate final RAM or write production hooks yet.
