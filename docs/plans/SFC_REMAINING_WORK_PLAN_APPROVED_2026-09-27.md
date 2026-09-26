@@ -38,7 +38,9 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 |---|---|---|---|---|
 | 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | **PASS / completed 2026-09-27** |
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
-| 2. Enemy format / HP / F5 audit | original enemy format limits, HP40000, ID collision | existing enemy analysis | determine whether target behavior is representable in original format; identify only necessary local HP/F5 changes and known F5 reachability | unit-by-unit |
+| 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **planned next / not started** |
+| 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | unit-by-unit |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | unit-by-unit |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -83,7 +85,7 @@ This differs from the earlier wording "all in one bounded round trip", but the u
 
 Evidence: `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md`.
 
-Unit 1 is now active, but the natural normal-field conversation example is still incomplete.
+Unit 1 is complete. Historical progress notes below are retained for auditability.
 
 ## Unit 1 start-state rule
 
@@ -202,7 +204,33 @@ This satisfies the approved Unit1 exit condition.
 
 Evidence: `research/confirmed/SFC_NATURAL_FIELD_PARENT_RETURN_2026-09-12.md`.
 
-The next **planned** research unit in the approved table is Unit2 (enemy format / HP / F5 audit), but this review does not start it automatically.
+The next **planned** research unit is now Unit 2A (HP storage / processing-path map), but this review does not start it automatically.
+
+## Unit 2 HP policy delta
+
+Approved source:
+
+`docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md`
+
+Current decision rule:
+
+- keep HP40000 if original SFC handling is already safe,
+- keep HP40000 with a small bounded local correction if needed and explainable,
+- if support would require broad battle-engine/enemy-format changes, stop pursuing 40000 and use an empirically confirmed safe SFC-original upper limit,
+- the safe upper limit is **not yet known**,
+- do not assume 32767,
+- do not assume a signed-limit defect,
+- do not assume any HP patch is required before Unit2A/2B evidence,
+- do not rebuild the whole enemy-data format solely for HP,
+- HP policy does not authorize changes to other Shelah stats/official behavior.
+
+F5 remains undecided. Existing literal scans do not establish global safety.
+
+G&S 65535 handling remains a technical exploration hint only after a concrete SFC-specific failure is identified.
+
+Display/save paths are investigated only if the actual HP flow reaches them.
+
+Unit2A is therefore a **mapping unit**, not an implementation unit.
 
 ## Approval boundary
 
