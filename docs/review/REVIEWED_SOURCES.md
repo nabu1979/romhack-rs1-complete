@@ -968,6 +968,28 @@
 - Phase1 A/B/C、案3/overlay候補、原作保護要件、本実装未着手は変更なし。
 - 元Work末尾のHP処理解析開始確認は歴史的質問であり、本レビューではUnit2Aに着手していない。
 
+### SFC_HP_load_candidates.zip
+
+- Size: `4,288 bytes`
+- SHA-256: `b9deae218984d6a4a575ec555b21f408f45104a8ce866dcb3b57c125948ca173`
+- ZIP entries: `4`
+- Expanded total: `7,026 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 3/3一致
+- レビュー結果: **採用（Unit2Aの候補切分け。HP処理経路mapは未完了）**
+- 反映先: `research/evidence/SFC_HP_LOAD_CANDIDATES_2026-09-12.md` / `checkpoints/SFC_HP_load_candidates_checkpoint_2026-09-12.md`
+- 新規戦闘実行・ゲーム操作・ROM変更・CPU/RAM注入なし。
+- selected enemy record先頭wordをraw確認: 00=001E、01=0089、E8=01F4、F5=0000、FE/FF=FFFF。これをそのままruntime HP値と解釈しない。
+- 共通処理bytecodeの `0EA3EE..0EA440` に、base `8A08` と16byte record算出に整合する強い候補を確認。
+- notable sequence: `04 1E`、`C1 10 E3 08 8A`、`1F 05 F3 D8`。
+- called block `0ED8F3` rawは `27 96 27 96 06`。
+- bank選択、×16、base加算、word read/cursor advanceという意味付けは現時点では候補。各VM handler未確認。
+- native `0x015C84` 付近にも8A08加算があるが用途未確定で、数値一致だけではHP loaderと判定しない。
+- HP格納先RAM、current/max HP、post-load補正、32767/32768、damage、heal、death判定は未確認。
+- 16bit格納幅だけでHP40000安全とはしない。符号付き32767制限があるとも結論しない。
+- Unit2Aは開始済みだが未完了。次の技術課題は候補VM命令の限定意味付けと最初の格納先への接続。
+- 元Work末尾の「この候補が実際にHPを読み出しているか確認する」は歴史的次step提案であり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「HP方針差分更新」までレビュー済み。Unit 0・Unit 1は完了。承認済み次の**計画単位**はUnit 2A「HP格納・処理経路の限定マップ」だが、本レビューでは未着手。
+2026-09-12「HP読出し候補の切分け」までレビュー済み。Unit 2Aは**進行中・未完了**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
