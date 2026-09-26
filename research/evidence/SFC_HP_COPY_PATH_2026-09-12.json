@@ -1,0 +1,28 @@
+{
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "confirmed": {
+    "enemy_record_stride": 16,
+    "record_base": "1E:8A08",
+    "first_word_copy_destinations": ["7F:600E","7F:6010"],
+    "source_word_same_for_both_destinations": true,
+    "local_copy_has_32767_clamp": false,
+    "vm_correction": "27 96 increments pointer1396; it is not the word-read operation in this path"
+  },
+  "strong_inference": {
+    "7F:600E": "current HP",
+    "7F:6010": "maximum HP"
+  },
+  "operand_references_not_all_semantic_xrefs": {
+    "0E60": ["0E8806","0E9C77","0E9FCA","0EAEC6","0EC56C","0EC58A","0EC6E4","0ECA65","0ECAEA","0ED017"],
+    "1060": ["0E9C85","0EC55D","0EC57B"]
+  },
+  "unconfirmed": [
+    "current/max HP roles",
+    "damage subtraction",
+    "healing/max HP",
+    "defeat/zero judgment",
+    "downstream signed/range handling",
+    "HP40000 safety",
+    "SFC safe upper limit"
+  ]
+}
