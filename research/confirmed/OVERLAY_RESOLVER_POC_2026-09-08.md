@@ -85,6 +85,17 @@ The PoC used a broad comparison equivalent to `index >= 0x0800` for the added pa
 
 That condition is **not approved for production** because it could capture original out-of-range behavior. The final added-event discriminator remained unresolved at this checkpoint.
 
+## Later phase-2 refinement
+
+The 2026-09-11 phase-2 review in `research/confirmed/SFC_PHASE2_EVENT_ID_DISCRIMINATION_BOUNDARY_2026-09-11.md` keeps this PoC result but narrows its production interpretation.
+
+- `index >= 0x0800` remains rejected as a production discriminator.
+- The production candidate is to route to the added resolver only when the request is already identifiable as added-side context.
+- Original-side normal and out-of-range values should continue to the original resolver.
+- The concrete context marker / call entry / RAM representation remains unresolved at that checkpoint.
+
+Thus the 3072-case compatibility result remains evidence for the hook/return mechanics, not for a numeric production namespace boundary.
+
 ## Original-ROM protection test
 
 The PoC builder/verification chain constrained original-ROM changes through an allowlist.
