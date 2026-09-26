@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-12「HP方針差分更新」までレビュー完了**
+**2026-09-12「HP読出し候補の切分け」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、native command0800の一往復ではevent context保持、A非復元、WRAM差分を確認した。工程0の共通試験とUnit1の自然通常会話0130→0015→0130はPASS。続くHP方針差分では、**SFC上限32767・符号付き上限問題・HP40000修正必須はいずれも未確定へ戻した**。HP40000が原版で安全なら修正せず、少数の局所修正で済むならWSC HP40000を維持し、広範な戦闘演算・敵形式変更が必要なら40000追求を止めて実測で安全性を確認したSFC原版上限候補へ合わせる。具体的な安全上限はまだ不明。Unit2は2A「HP格納・処理経路map」→2B「境界実測・変更量評価」→2C「敵形式・F5限定監査」に分割し、今回2Aには未着手。F5も既存literal scanだけでは安全確定しない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。工程0の共通試験とUnit1の自然通常会話0130→0015→0130はPASS。HP方針ではSFC上限32767・符号付き上限問題・HP40000修正必須を未確定へ戻し、Unit2を2A「HP格納・処理経路map」→2B「境界実測・変更量評価」→2C「敵形式・F5限定監査」に分割した。今回Unit2Aを開始し、共通処理bytecode `0EA3EE..0EA440` にbase `8A08` と16byte enemy record算出に整合する強い読出し候補を特定した。selected recordのraw first wordは00=001E、01=0089、E8=01F4、F5=0000、FE/FF=FFFF。ただしVM命令の意味、HP格納先RAM、current/max HP、補正、damage、符号/範囲判定、death判定は未確認。したがってHP40000が安全とも修正必須ともまだ判断しない。Unit2Aは進行中・未完了。F5も既存literal scanだけでは安全確定しない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -196,6 +196,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_PHASE2_NATIVE_BOUNDARY_RETENTION_2026-09-11.md` — native command0800の一往復でevent context保持、A非復元、WRAM差分を限定動的確認
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — ユーザー承認済み残作業順・依存・終了条件・承認境界
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000維持/局所修正/安全上限fallbackの判断基準。32767・符号付き上限・修正必須はいずれも未確定
+- `research/evidence/SFC_HP_LOAD_CANDIDATES_2026-09-12.md` — 0EA3EE周辺の16byte敵record読出し候補。HP格納先・40000可否は未確認
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
