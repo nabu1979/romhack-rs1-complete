@@ -122,6 +122,19 @@
 - ZIP本体はGitHub未登録。manifestにidentity・構造・内部整合確認を記録。
 - 2026-09-26レビュー時、evidence JSONの0072 raw末尾と03F7 raw先頭、TSVの16件/12 pass/4 failを内部整合確認。実WSC ROM・Mesen実行は再実施していない。
 
+
+
+### WSC第1工程_魔の島分岐試験訂正_2026-09-09.md
+
+- SHA-256: `87f5e342bdef5090775779c50a418914008b874b3c2b55785d062e3c55f10217`
+- レビュー結果: **採用**
+- 反映先: `research/confirmed/WSC_MAGIC_ISLAND_COMPLETION_FLAG_2026-09-09.md`
+- 修正版fixtureでAD=0〜15の全16値が静的解析と一致。AD=0〜7は渡航依頼、8〜15は02A8側。
+- 前回4件の不一致は旧fixtureの実行入口設定の問題として訂正。prefetch/callback timingの詳細原因までは未確定。
+- event035Eを03F7の直接呼出元として特定。
+- ROM `0x551EC` のNPC recordは035E配置候補として整合するが、record boundaryとmap接続は未完了。
+- 同じ旧fixtureを使った過去13ケースの動的合格結果は再検証対象へ戻す。静的証拠は維持。
+
 ## 次のレビュー位置
 
-2026-09-09 の「魔の島終了フラグ参照」セットまで完了。
+2026-09-09 の「魔の島分岐試験訂正」まで完了。
