@@ -14,33 +14,47 @@ Reviewed: 2026-09-27
 
 ## Review result
 
-Accepted as **targeted static placement evidence**.
+Accepted with evidence levels separated.
 
-Confirmed:
+### Direct ROM confirmation
 
-- selected map15 placement record references event0355,
-- candidate placement coordinates are decimal `(60,77)`,
-- selected map block parses consistently under the targeted record model.
+- placement block index15: `0C0C7D..0C0CF2`
+- target record: `0C0CB6`
+- raw: `00 0F 3C 4D 04 0D 55 03 00`
+- parsed event field: `0355`
+- bounded parser is structurally consistent with the map0A control record that points to the naturally observed event034D
 
-Strong inference, not direct runtime proof:
+### Strong inference
 
-- map15 corresponds to Ouville,
-- 0355 is likely an Ouville guide/transport NPC conversation.
+- map header name index `2F` corresponds to the fixed-width name record interpreted as **オービル**
+- bytes `3C 4D` are interpreted as initial placement coordinate `(60,77)`
+- when combined with event0355 child text006E/0070, the target is likely an Orville guide/ship-information NPC
 
-Still unconfirmed:
+These are not promoted to direct runtime proof because the SFC placement loader/display-name lookup was not dynamically traced.
 
-- rendered NPC identity,
-- natural reachability from current Ismas state,
-- exact live coordinates/conditions.
+### Not confirmed
+
+- rendered NPC identity
+- runtime loader semantics for all placement fields
+- current live coordinates/facing
+- visibility/condition rules
+- natural interaction -> event0355
+- reachability from the current Ismas state
 
 ## Source identities
 
+- report: `0be5c72fb8b1793a9be94027867d07b468fa7deac50bbeac6da42656ac898ebe`
 - script: `495c42234ef1bca43bbf3de06b934ee394f10a18c7951a17eec7170ccdd539db`
 - JSON: `5b871748abf85d3497b6556aa1bc7b366dd2b62ef58e77a83454452717fce45d`
-- report: `0be5c72fb8b1793a9be94027867d07b468fa7deac50bbeac6da42656ac898ebe`
 
-## Next decision
+## Repository-native evidence
 
-Evaluate whether Ouville is a practical near-term natural-test destination from the current early Albert/Ismas progression.
+- `research/confirmed/SFC_0355_PLACEMENT_REFERENCE_2026-09-12.md`
+- `research/evidence/SFC_0355_PLACEMENT_2026-09-12.json`
+- `tools/sfc_0355_placement.py`
 
-Do not start gameplay travel until that route-cost decision is made.
+## Historical old-Work question
+
+The old Work response ended by asking whether Orville is quickly reachable from the early-Ismas state.
+
+That question is preserved only as historical workflow context. It is not a current user request and is not answered or adopted as the next task by this checkpoint review.
