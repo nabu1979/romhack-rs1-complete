@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-09「シェリル選択肢対応」までレビュー完了**
+**2026-09-09「シェリル台詞と状態対応」までレビュー完了**
 
 している。
 
@@ -55,7 +55,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 空き枠境界は、通常の末尾連続空き配置で魔の島9枠、ダイアモンド側1枠。
 - 仕様の変更はなく、旧fixtureで保留した動的証拠を修正版ログへ更新した。
 
-次の旧Work成果物として想定されるのは、シェリル系列の追加台詞を話者・発言順・event状態へ接続した解析。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
+次の旧Work成果物として想定されるのは、魔の島の台詞・選択肢を石の消去・復帰・完了処理へ接続した解析。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -140,6 +140,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_ESCAPE_EFFECT_F7_CONSTRAINT_2026-09-09.md` — index5呼出データとF7での通常「にげる」抑止
 - `research/confirmed/WSC_ESCAPE_EXCEPTION_CANDIDATES_2026-09-09.md` — ID55通常選択不可とstate0008の保存data復帰分岐
 - `research/confirmed/WSC_SHERYL_CHOICE_BRANCHES_2026-09-09.md` — event0402の選択肢表示順・承諾/終了分岐・B操作
+- `research/confirmed/WSC_SHERYL_DIALOGUE_STATE_MAPPING_2026-09-09.md` — シェリル系列の台詞raw・発言順・event状態・話者証拠区分
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
