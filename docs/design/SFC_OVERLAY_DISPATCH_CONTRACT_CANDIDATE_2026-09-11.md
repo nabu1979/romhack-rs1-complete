@@ -258,17 +258,23 @@ Design warning strengthened by this partial observation:
 
 Therefore provenance invalidation/creation must remain tied to confirmed control-flow/lifecycle transitions rather than inferred state patterns.
 
-## Approved execution order before resuming lifecycle analysis
+## Execution status after common-test gate
 
-The user-approved remaining-work plan now inserts a **common-test unit** before more gameplay conclusions.
+The user-approved common-test gate is now **PASS**.
 
-Next execution order:
+Confirmed environment evidence is in:
 
-1. locate and identity-check the existing normal-field start state,
-2. pass the common ROM/core/runner/state/input/save/reload/clean-exit test,
-3. verify one natural normal-field conversation example,
-4. continue the approved work plan.
+`research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md`
 
-The root-event invalidation/generation question remains unresolved and can be resumed later under the common-test discipline.
+The root-event invalidation/generation question remains unresolved, but it is no longer the immediate next unit.
+
+Current execution order:
+
+1. reload-verify the latest corridor state,
+2. identify the position/facing/movement/contact/conversation-acceptance condition that prevents the already-delivered A press from starting a natural conversation,
+3. complete one natural normal-field conversation example if reachable,
+4. then continue the approved remaining-work plan.
+
+The artificial `0046 -> 002E` fixture remains useful for mechanism evidence but does not satisfy natural field reachability.
 
 Do not allocate final RAM or write production hooks yet.
