@@ -759,6 +759,28 @@
 - ZIP内 `after_redirect.mss` は0 bytes。元報告の「変更前後の保存状態を保持」のうちafter_redirect savestate本体は成立しない。ただしFIXTURE_BEFORE/FIXTURE_AFTERの値はtraceに残り、before_redirect/call_entry/lastは有効。
 - alternate tableとnormal tableの両routeでdepth別8byte contextによるcall-return機構が限定動的に確認されたため、次は追加側provenanceを扱う境界をentry / opcode1B child call / parent restoreへ絞る。
 
+### SFC_overlay_dispatch_contract_checkpoint.zip
+
+- Size: `11,065 bytes`
+- SHA-256: `5f70f568dfe8827412b207ec8a9e1693be3a10f23fcc750697963118e203bc1e`
+- ZIP entries: `7`
+- Expanded total: `29,924 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 6/6一致
+- レビュー結果: **採用（設計契約候補。ROM実装ではない）**
+- 反映先: `docs/design/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.md` / `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.json`
+- 新規ROM解析・CPU試験・hook・ROM生成はなし。既レビュー済みのID境界、event context、normal call fixtureを統合した設計整理。
+- original-originはID値にかかわらずoriginal resolver/semanticsへ通す。thresholdやbank addressだけをoverlay authorizationにしない。
+- overlay activationはapproved entryまたはoverlay-origin control transferだけが生成する候補。
+- overlay→original callではchildをoriginalとして解決し、parent overlay identityを保持する。単一global boolだけでは不十分。
+- jumpはcall depthを増やさずcurrent logical identityを置換する候補。
+- returnは独自depth--ではなく原版engineの実際のunwind結果に追従し、surviving parent provenanceへ戻す。
+- hook role候補はapproved entry、A01A resolver、B385..B39B call、A172..A1A4 jump、A154..A168/A0A5 return。exact patch spanやhook本数を確定したものではない。
+- logical keyとしてactivation generation / interpreter context / call depthを置くが、これらをそのままWRAMへ格納する仕様ではない。
+- overlay control metadataをsegment+instruction offset→operation/target-domain/target-idとして持つ案は候補。専用opcodeやID範囲は未確定。
+- 未解決: native/menu/interrupt中のcontext ownership、root/abort/load/reset/repeated unwindのinvalidaton、safe RAM/capacity、1684等の復元粒度、ABI/register/DB/DP保存、Sheryl/Magic Islandの実SFC entry gate。
+- 次はnative/modalへの移行を1経路だけ追い、provenanceを保持・退避・破棄すべきlifecycle地点を確認する。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 通常会話tableの子呼出し・親復帰」まで完了。第2工程は未完了。次の未レビュー成果物は、追加event provenanceを扱うentry / child call / return境界の絞り込み。
+2026-09-11 の「SFC第2工程 追加識別の接続箇所と原版通過条件」まで完了。第2工程は未完了。次の未レビュー成果物は、overlay-relevantなnative/modal遷移1経路のcontext ownership / invalidation確認。
