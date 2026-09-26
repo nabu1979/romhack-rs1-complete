@@ -107,6 +107,12 @@ map02 / AA には実際に0400を持つNPC recordがあり、周囲の0EF7座標
 
 本書で確認したE06Dへのlow byte F7保存と、後続成果物のE06E接触対象保存は別の値として扱う。正式なRAM変数名は未確定。詳細は `research/confirmed/WSC_SHERYL_BATTLE_REFERENCE_RETENTION_2026-09-10.md` を参照する。
 
+## 後続の限定動的入口再現
+
+後続の `WSC第1工程_F7接続検証の開始状態.md` のレビューにより、ROM自身のmap02生成状態から0EF7接触→3E6A84入口→0400 NPC再検索（382419）までを動的に再現した。会話0400 actorはE7BE、0EF7接触領域はE839/E8B4/E92FとしてROM生成された。
+
+ただし位置判定後は中止側へ戻り、承諾・F7戦闘・0404/E4/C2/0405には未到達。この成果物でF7戦闘前後接続を確認済みとはしない。詳細は `research/confirmed/WSC_SHERYL_F7_CONNECTION_START_STATE_2026-09-10.md` を参照する。
+
 ## この成果物で未確認
 
 - map02 / AA の画面上地名
