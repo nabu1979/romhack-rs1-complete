@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-09「逃走効果とF7制約」までレビュー完了**
+**2026-09-09「逃走例外候補の切分け」までレビュー完了**
 
 している。
 
@@ -55,7 +55,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 空き枠境界は、通常の末尾連続空き配置で魔の島9枠、ダイアモンド側1枠。
 - 仕様の変更はなく、旧fixtureで保留した動的証拠を修正版ログへ更新した。
 
-次の旧Work成果物として想定されるのは、マジカルシェルターID55の戦闘使用可否とstate0008例外の切り分け。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
+次の旧Work成果物として想定されるのは、シェリルevent0402の選択肢表示順と0403承諾／取消分岐の対応確認。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -138,6 +138,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_LOSS_DISPLAY_PATH_2026-09-09.md` — C000=0後の限定動的表示確認とstate4内部経路
 - `research/confirmed/WSC_RESULT02_REWARD_DEPENDENCY_2026-09-09.md` — state0800書込元と結果02のpost-event報酬依存
 - `research/confirmed/WSC_ESCAPE_EFFECT_F7_CONSTRAINT_2026-09-09.md` — index5呼出データとF7での通常「にげる」抑止
+- `research/confirmed/WSC_ESCAPE_EXCEPTION_CANDIDATES_2026-09-09.md` — ID55通常選択不可とstate0008の保存data復帰分岐
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
