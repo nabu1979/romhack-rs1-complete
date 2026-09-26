@@ -180,3 +180,19 @@ Therefore:
 The old Work response proposed next confirming the two RAM roles and following damage/defeat processing.
 
 That is historical workflow text, not a current user request, and does not automatically start the next analysis.
+
+
+## Later semantic closure
+
+A later arithmetic-path analysis upgrades the role assignment for the reviewed path:
+
+- `7F:600E + slot*0x100` = current HP
+- `7F:6010 + slot*0x100` = maximum HP
+
+The basis is the connected subtract-and-floor-zero path for600E and heal-and-cap-at-max path using6010.
+
+See:
+
+`research/confirmed/SFC_HP_ARITHMETIC_PATH_2026-09-12.md`
+
+The earlier "strong inference" wording is preserved above as historical state at the time of this checkpoint, but it is superseded by the later reviewed result.
