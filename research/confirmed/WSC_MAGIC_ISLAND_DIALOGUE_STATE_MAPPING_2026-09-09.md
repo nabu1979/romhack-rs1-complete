@@ -174,7 +174,7 @@ text断片の区切りは画面上の改頁・待機・組版まで確定した�
 
 また、WSC→SFCで句読点codeを一律に1段shiftする旧比較仮説は実ROMと一致せず訂正した。句読点rawはそのまま比較し、観測された空白FE→FF差だけを必要箇所で扱う。
 
-詳細は `research/confirmed/WSC_MAGIC_ISLAND_SFC_EXISTING_TEXT_MATCHES_2026-09-10.md` と `research/confirmed/WSC_MAGIC_ISLAND_CONTEXT_TEXT_MATCHES_2026-09-10.md` を参照する。rawを正本として扱う。
+詳細は `research/confirmed/WSC_MAGIC_ISLAND_SFC_EXISTING_TEXT_MATCHES_2026-09-10.md`、`research/confirmed/WSC_MAGIC_ISLAND_CONTEXT_TEXT_MATCHES_2026-09-10.md`、`research/confirmed/WSC_MAGIC_ISLAND_NAME_REFERENCE_TEXT_AUDIT_2026-09-10.md` を参照する。rawを正本として扱う。
 
 ## 後続の復帰→脱出接続
 
@@ -189,7 +189,7 @@ text断片の区切りは画面上の改頁・待機・組版まで確定した�
 - 041F–0421の表示commandの詳細意味
 - 魔の島系列の通常play通し動作
 - mapF4 native接触制限の対象actor・+62・0408接続・空き不足時の通常操作
-- SFC既存textとの厳密な差分。9断片は既存本文確認済み、残る19断片は2D名称参照などの限定照合対象
+- SFC既存textとの厳密な差分。9断片は既存本文確認済み。残る19断片は `2D B0 / 2D E8` 限定展開でも一致0件だったが、全生成方式の不存在証明はしていないため追加系列候補として保持
 - 第1工程終了条件A/B/C全体の充足
 
 ## 元Workの付随成果物
