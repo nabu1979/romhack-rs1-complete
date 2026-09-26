@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-09「条件判定13ケース再検証」までレビュー完了**
+**2026-09-09「渡航NPC配置接続」までレビュー完了**
 
 している。
 
@@ -55,7 +55,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 空き枠境界は、通常の末尾連続空き配置で魔の島9枠、ダイアモンド側1枠。
 - 仕様の変更はなく、旧fixtureで保留した動的証拠を修正版ログへ更新した。
 
-次の旧Work成果物として想定されるのは、渡航NPC配置データと035E→03F7の接続・ADによる配置条件の追跡。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
+次の旧Work成果物として想定されるのは、シェリルの通常NPC入口から固定戦闘F7への接続追跡。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -131,6 +131,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/OVERLAY_RESOLVER_POC_2026-09-08.md` — resolver overlay PoCの確認済み範囲
 - `research/confirmed/WSC_MAGIC_ISLAND_COMPLETION_FLAG_2026-09-09.md` — 魔の島終了状態・渡航会話分岐と修正版16ケース
 - `research/confirmed/WSC_CONDITION_BOUNDARIES_2026-09-09.md` — 7石条件・C2分岐・空き枠境界の修正版13ケース
+- `research/confirmed/WSC_TRAVEL_NPC_CONNECTION_2026-09-09.md` — map15渡航NPCの配置条件と035E→03F7接続
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
