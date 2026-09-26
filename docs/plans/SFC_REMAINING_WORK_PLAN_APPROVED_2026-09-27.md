@@ -41,7 +41,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
 | 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **planned next / not started** |
-| 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
+| 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
 | 6. Minimal overlay connection specification | mixing original/added provenance; call/jump/return correctness | 1, 3 and reviewed resolver/boundary evidence | settle only required paths: provenance, ABI, context lifetime, permitted differences; do not exhaustively decode unknown paths | unit-by-unit |
@@ -355,6 +355,36 @@ Unit2B is **PASS / complete**.
 Real-battle defeat/removal/result/return remains an integration gap, not a reason to reopen the arithmetic decision.
 
 Unit2C is now the next planned unit, but has not been started.
+
+## Supporting Unit 3 evidence obtained out of sequence
+
+A natural original Aisha defeat/rescue sequence has been observed and is retained as a **baseline**, not as completion of Unit3.
+
+Confirmed:
+
+- normal-input battle defeat,
+- HP1 -> HP0 through the mapped zero branch,
+- `C6DA -> C6F3 -> 9902 -> C6F4 -> CF8A -> D030`,
+- battle termination and grassland return,
+- no-input rescue NPC join,
+- Aisha restored to1/50,
+- second character initialized at100/100,
+- automatic transition into a two-enemy rematch.
+
+This shows that an original loss path may legitimately chain battle end -> field/event rescue -> party mutation -> forced rematch.
+
+It does **not** establish:
+
+- target Shelah fixed-battle loss behavior,
+- enemy victory handling,
+- generic battle-return semantics,
+- rematch command/input normality.
+
+For this original Aisha baseline, repeating deliberate losses is unnecessary unless a new specific defect requires another reproduction.
+
+Evidence: `research/confirmed/SFC_AISHA_DEFEAT_RESCUE_2026-09-12.md`.
+
+The approved plan order remains unchanged: Unit2C is still the next planned unit.
 
 ## Approval boundary
 
