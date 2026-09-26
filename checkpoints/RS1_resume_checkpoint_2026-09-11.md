@@ -96,3 +96,20 @@ Its durable value is:
 5. the unfinished dynamic observation scripts.
 
 No new ROM analysis or emulation was performed during extraction.
+
+
+## Later 2026-09-11 continuation reviewed on 2026-09-26
+
+The previously unverified SFC RecentGames recovery state was subsequently loaded successfully in the call-return checkpoint sequence.
+
+- recovery state SHA-256 remains `2b1b706179ba82cf265b04415eb1f7affa7156dc5c21b2acbffb7e4d8099c3e7`
+- v3 load succeeded and logged frame=1602 / PC=00:8488 / DP=1200 / depth=0
+- corrected-controller v5/v6 then reached a real original nested event call/return
+- v6 observed depth `1 -> 2 -> 3 -> 2 -> 1` and parent dispatch resume at `00:A0A5`
+
+The recovery file is therefore no longer "load unverified". Exact identity with the original v2 stop instant beyond the saved-state contents was not separately proven.
+
+See:
+
+- `research/confirmed/SFC_PHASE2_ORIGINAL_CALL_RETURN_DYNAMIC_2026-09-11.md`
+- `checkpoints/SFC_call_return_checkpoint_2026-09-11.md`
