@@ -1060,6 +1060,32 @@
 - Unit2BをPASS/完了へ更新。
 - 元Work末尾の「実戦一例で撃破・戦闘終了まで確認」は歴史的next-step提案であり、現在の実行指示として扱わない。
 
+### SFC_Aisha_defeat_rescue_checkpoint.zip / SFC_Aisha_defeat_rescue_trace.md
+
+- ZIP Size: `2,770,391 bytes`
+- ZIP SHA-256: `b55633314a72d3d8214648c8817b7e3198dead5c03ba9ec164314e7b0c373067`
+- ZIP entries: `97`
+- Expanded total: `2,892,533 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS.txt`: 96/96一致
+- Report Size: `3,126 bytes`
+- Report SHA-256: `25726e0068c941be35c40ba22cf89c1603b6fa8ce5b1f48fc4e82cae787a4ad8`
+- レビュー結果: **採用（原版アイシャ敗北→救済加入→強制再戦の自然経路）**
+- 反映先: `research/confirmed/SFC_AISHA_DEFEAT_RESCUE_2026-09-12.md` / `checkpoints/SFC_Aisha_defeat_rescue_checkpoint_2026-09-12.md`
+- ROM patch・CPU/HP/RAM injection・人工event-ID差替えなし。通常入力で戦闘し「うしろにさがる」を繰り返して敗北。
+- HP1から実ダメージでHP0へ到達し、`C6DA -> C6F3 -> 9902 -> C6F4 -> CF8A -> D030` を観測。
+- battle-slot statusは `00 -> 20`。
+- battle終了後に草原へ復帰し、入力なしで救済NPCが加入。
+- transition captureではframe150時点 Aisha0/50:s80、frame165でAisha1/50:s00・加入者100/100:s00、frame180で敵2体との再戦画面。
+- 敵symbol外見から編成を決めず、接触後に実際に出現したformationを観測対象とする。
+- 原版敗北側baselineとしては十分。今後同じ敗北を繰り返す必要はない。
+- ただし再戦後のparty UI・通常入力受付・再戦完了、enemy defeat/victory、Shelah固定戦闘復帰は未確認。
+- 従来expected core実体はtruncated ELF化しており、旧hashを上書きせずrecovery core/runnerを別同定。
+- recovery core SHA `6c52fd...`、runner SHA `fc8918...`。旧MSS復元・入力・再保存・再復元・normal exitを確認したが互換性は今回経路に限定。
+- Unit2BのHP40000 arithmetic決定は変更なし。今回の自然敗北はplayer HP0 downstream接続の実例であり、enemy HP40000自然実戦証明ではない。
+- Unit3にはsupporting original-loss baselineとして記録するが、target fixed battle test完了にはしない。
+- 元Work末尾の「再戦後のparty表示とinput受付を確認する」は歴史的next-step提案で、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「HP32767/32768/40000境界値実行試験」までレビュー済み。Unit 2A・2Bは**PASS / 完了**。承認済み計画上の次単位はUnit 2C「敵形式・F5限定監査」だが、本レビューでは未着手。
+2026-09-12「アイシャ敗北→救済加入→強制再戦開始」までレビュー済み。承認済み計画上の次単位は引き続きUnit 2C「敵形式・F5限定監査」。Unit3には原版敗北側baselineが追加されたが、target fixed battleは未着手。
