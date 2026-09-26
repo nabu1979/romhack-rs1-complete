@@ -211,3 +211,22 @@ v3のload直後記録:
 完了済みの静的解析や旧opening待機を再実行しない。
 
 この確認が終わるまでは、本番overlay/event実装へ進まない。
+
+
+## 後続の通常会話resolver進行確認
+
+後続の `research/confirmed/SFC_PHASE2_NORMAL_DIALOGUE_RESOLVER_PROGRESS_2026-09-11.md` で、前節の未確認だった `$1684 bit0=0` 通常会話resolverへ実際に到達した。
+
+確認済み:
+
+- ID `0100`
+- ID `0278`
+- ID `0174`
+- いずれも `00:A01A`、mode1684=00、DP=1200、Y=0000、depth=0で観測
+- 原版pointer tableと後続execution contextのaddressが整合
+
+ただし、通常table側でopcode1Bの子callはまだ観測していない。
+
+したがって本書のalternate-table nested call-return結果を、通常tableの親子context管理へ一般化する段階にはまだ達していない。
+
+次は無作為な入力継続ではなく、通常tableで実行可能なopcode1Bを命令境界として持つ原版eventを1件静的に特定し、そのeventを狙って観測する。
