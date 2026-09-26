@@ -1,0 +1,99 @@
+# SFC normal-field conversation reachability — pending
+
+Reviewed: 2026-09-27
+
+## Status
+
+**Not completed.**
+
+The checkpoint shows field movement and verified input delivery, but does not show a natural normal-field conversation entering the event resolver or completing parent/child call-return.
+
+No ROM patch, CPU register injection, or RAM injection was used.
+
+## Progress chain
+
+The reused v14 interior state was advanced through short, bounded input scripts:
+
+1. `sfc_field_approach.lua`
+2. `sfc_field_exit.lua`
+3. `sfc_field_door.lua`
+4. `sfc_field_contact.lua`
+5. `sfc_field_input_diagnostic.lua`
+
+Each segment saved a successor state and stopped explicitly.
+
+The visual interpretation of an upper-room object was corrected during the work: it is treated as symmetric room equipment, not a confirmed NPC.
+
+A human-shaped display was later seen in the corridor, but:
+
+- exact relative position is unconfirmed,
+- contact/collision is unconfirmed,
+- A once did not start a resolver path,
+- no resolver/parent-child event trace resulted.
+
+Therefore "normal conversation reachable" is not established.
+
+## Latest state
+
+`analysis/work/sfc_field_input_diagnostic/last.mss`
+
+- frame at stop: 7528
+- size: `128,225 bytes`
+- SHA-256: `0cbff606861db826cdffc2aa06e93a973abdcf05d3f5312dbc6c1c537e471f72`
+- created from a main-CPU exec callback
+- **reload not yet verified**
+
+Do not promote this state to a verified resume checkpoint until it is reloaded and its expected state/screen are checked.
+
+## Input diagnostic at latest corridor state
+
+The diagnostic begins from frame7514 and records:
+
+- mode1684=00
+- DP=1200
+- current/end context remains `1A:FA5F / 1A:FA5F`
+
+Right input:
+
+- request frames 2–4
+- JOY1/game-side reception frames 3–5 = `0100`
+- releases to zero
+
+A input:
+
+- request frames 8–10
+- JOY1/game-side reception frames 9–11 = `0080`
+- releases to zero
+
+No watched resolver/call-return point fires during this bounded diagnostic.
+
+## Invalid / limited evidence
+
+Do not infer conversation failure from waiting duration.
+
+Do not infer an NPC merely from sprite-like appearance.
+
+Do not treat camera movement or field-like graphics as proof that the player is positioned for conversation.
+
+Do not treat the prior artificial `0046 -> 002E` fixture as natural reachability evidence.
+
+One image artifact:
+
+`analysis/work/sfc_field_exit/screen_024.ppm`
+
+was incomplete/truncated and was excluded from visual interpretation.
+
+## Next question
+
+Starting from the latest corridor state after first reload-verifying it:
+
+> Which game-side position/facing/movement/contact/conversation-acceptance condition prevents this A press from entering a normal conversation?
+
+Trace from the already-confirmed JOY1/game-RAM input reception toward the relevant acceptance logic only as far as necessary.
+
+Stop when either:
+
+- a natural conversation starts and can be traced through the planned normal-field example, or
+- the concrete reject condition is identified.
+
+No repeated waiting or periodic A resend.
