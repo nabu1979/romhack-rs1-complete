@@ -108,6 +108,21 @@ If expected input does not produce an expected short transition, investigate inp
 
 The prior artificial `0046 -> 002E` call-return fixture is **not** a substitute for natural field reachability.
 
+### Unit 1 progress: static natural-call candidate
+
+A read-only ROM scan has now identified event `0355` as a strong natural-conversation candidate:
+
+- raw `1B 00 6E 1B 00 70 00 71`,
+- child calls `006E` then `0070`,
+- both child records are ship-guidance text fragments,
+- no gameplay or savestate change was made.
+
+However NPC/map placement and natural reachability are still unknown.
+
+Before more gameplay input, identify the NPC/map reference for `0355`. If it is materially expensive to reach, compare candidate `0077 -> 0045`.
+
+This advances Unit 1 evidence but does not satisfy its exit condition.
+
 ## Approval boundary
 
 This plan authorizes research units only according to the per-unit confirmation rule.
