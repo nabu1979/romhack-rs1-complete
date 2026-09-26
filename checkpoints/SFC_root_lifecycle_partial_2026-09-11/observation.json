@@ -1,0 +1,36 @@
+{
+  "status": "partial_observation_with_script_errors",
+  "root_end": {
+    "frame": "5502",
+    "PC": "00:A0DE",
+    "D": "1200",
+    "X": "0000",
+    "Y": "0000",
+    "A": "0000",
+    "P": "23",
+    "SP": "1F1B",
+    "DB": "0",
+    "mode": "00",
+    "command": "010F",
+    "context": "005FFA1A5FFA00000043F80043F800000057F70057F700000055F30055F3000000"
+  },
+  "next_root_entry": {
+    "frame": "5582",
+    "PC": "00:9FF7",
+    "D": "1200",
+    "X": "0007",
+    "Y": "0020",
+    "A": "FF01",
+    "P": "21",
+    "SP": "1F0E",
+    "DB": "0",
+    "mode": "01",
+    "command": "010F",
+    "context": "005FFA1A5FFA00000043F80043F800000057F70057F700000055F30055F3000000"
+  },
+  "normal_exit_confirmed": false,
+  "next_resolver_stop_confirmed": false,
+  "state_reload_verified": false,
+  "excluded_invalid_state": "periodic.mss (0 bytes)",
+  "next_task": "common environment test, then one normal field conversation using an existing state"
+}
