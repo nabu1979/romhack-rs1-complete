@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-11「WSC第1工程 完了報告」までレビュー完了**
+**2026-09-11「SFC第2工程 追加イベントIDの識別境界」までレビュー完了**
 
 している。
 
@@ -61,7 +61,9 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 `WSC第1工程_完了報告_2026-09-11.md` までレビュー済み。戦闘短縮のため敵側state wordへ0x8000をORした限定試験であり、通常攻撃だけによる実戦勝利や戦闘バランス確認とは扱わない。一方、1FA4/F0C0/E4/C2や0404/0405を直接変更せず、ROM自身の後処理で報酬・後続会話・field復帰まで進んだため、第1工程Aの残件を閉じる証拠として採用した。
 
-元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。次の未レビュー成果物は、ユーザーが提示する時系列上の次資料から継続する。
+元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
+
+第2工程は開始済み。最初の単位では、既存overlay PoCの `index >= 0x0800` を本番の追加event識別条件には使わず、**追加側由来と識別できた要求だけを追加resolverへ送る**契約を第一候補とした。原版由来の正常値・範囲外値は原版resolverへ残す。直接 `JSR A01A` byte列は3か所確認されているが、間接呼出しや全control-flowの網羅証明ではない。具体的な識別context、RAM、保持・解除方法は未確定で、次のレビュー単位となる。
 
 ## 既存の後方基準
 
@@ -165,6 +167,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_PHASE1_FINAL_GATE_EVALUATION_2026-09-10.md` — A未充足/B充足/C充足の最終評価。第1工程残件をF7戦闘前後の限定接続確認1点へ絞る
 - `research/confirmed/WSC_SHERYL_F7_CONNECTION_START_STATE_2026-09-10.md` — ROM生成map02 fixtureから0EF7→0400→NPC再検索を動的再現。F7戦闘・報酬は未到達
 - `research/confirmed/WSC_PHASE1_COMPLETION_2026-09-11.md` — F7戦闘区間を挟んだ0404→E4/C2→0405→field復帰の限定動的接続と、第1工程A/B/C完了
+- `research/confirmed/SFC_PHASE2_EVENT_ID_DISCRIMINATION_BOUNDARY_2026-09-11.md` — 第2工程開始。数値だけの追加event判定を退け、追加側contextでの識別契約を第一候補として整理
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
