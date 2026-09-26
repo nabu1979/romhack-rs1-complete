@@ -65,9 +65,10 @@ It does not yet choose:
 ## Repository representation
 
 - `docs/design/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.md`
-- `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.json`
+- `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_SOURCE_2026-09-11.json` — source machine-readable design snapshot
+- `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.json` — repository-normalized summary
 
-The restored evidence files are already represented by reviewed repository material and are not duplicated again.
+The restored prior evidence files are already represented by reviewed repository material and are not duplicated again.
 
 ## Next unit
 
