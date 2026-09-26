@@ -65,6 +65,8 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 第2工程は開始済み。最初の単位では、既存overlay PoCの `index >= 0x0800` を本番の追加event識別条件には使わず、**追加側由来と識別できた要求だけを追加resolverへ送る**契約を第一候補とした。続く静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るため、WSC0400/0404/0405をそのまま追加event IDとして使えないことを確認した。またopcode1Bのsubroutine呼出しは9Bのdepthと8byte間隔のexecution slotに接続し、終了時に親slotへ戻る構造を持つため、追加側識別もslot単位へ結びつける方式が有力。具体的な識別field/RAM、通常event実行時DP、depth上限、abort時復帰は未確定で、次は短い原版subroutine呼出しの動的観測へ進む。
 
+2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は復元未検証のためbinary本体をGitHubへ置かず、hashと位置付けだけをcheckpoint台帳に残している。
+
 ## 既存の後方基準
 
 時系列レビューより先の2026-09-23には、シェリル会話からシェラハ戦、勝利、PUB復帰、戦闘後会話まで接続した既知正常状態がすでに存在する。
@@ -174,4 +176,5 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `tools/wsc_probe.py` — WSC一次資料probe
 - `tools/rs1_charset.py` / `tools/text_runs.py` — 文字列解析補助
 - `research/confirmed/SFC_Sheryl_field_battle_connection_2026-09-23.md` — 9/23の既知正常状態
+- `checkpoints/RS1_resume_2026-09-11/README.md` — 9/11停止地点の軽量resume checkpoint回収台帳。軽量ZIP identity、未完了動的試験、savestate候補、runtime hash、回収sourceを記録
 - `checkpoints/SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.md` — 9/23 checkpoint識別・検証情報
