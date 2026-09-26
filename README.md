@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-12「通常会話の子呼出し候補」までレビュー完了**
+**2026-09-12「event0355の配置照合」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、native command0800の一往復ではevent context保持、A非復元、WRAM差分を確認した。root lifecycle試行は部分観測に留まり、その失敗を受けて追加した工程0の共通試験はPASS。v14 field stateの復元、ROM/core/corrected runner同定、合法savestate作成、別runでのCPU+WRAM完全一致再読込み、明示停止、returncode0、およびright/Aのgame-side入力到達を確認済み。自然な通常フィールド会話のresolver/親子call/親再開はまだ未完了だが、ROM直接解析でevent0355が `1B 00 6E 1B 00 70 00 71` を持ち、子006E→0070を順に呼ぶ強い候補であることを確認した。006E/0070は船案内文系fragment。NPC/map/配置/自然到達は未確認で、034DとのID近接を同一場所の証拠にはしない。次は0355を参照するNPC/map配置だけを静的に特定し、遠い進行が必要なら0077→0045と到達コストを比較する。ゲーム操作とsavestate更新はその後。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、native command0800の一往復ではevent context保持、A非復元、WRAM差分を確認した。root lifecycle試行は部分観測に留まり、その失敗を受けて追加した工程0の共通試験はPASS。v14 field stateの復元、ROM/core/corrected runner同定、合法savestate作成、別runでのCPU+WRAM完全一致再読込み、明示停止、returncode0、およびright/Aのgame-side入力到達を確認済み。自然な通常フィールド会話のresolver/親子call/親再開はまだ未完了だが、ROM直接解析でevent0355が `1B 00 6E 1B 00 70 00 71` を持ち、子006E→0070を順に呼ぶことを確認した。続く配置照合ではselected map15のplacement recordが0355を参照し、candidate座標(60,77)、map15=オービルを強く支持した。ただし画面上NPC・出現条件・自然到達は未確認。アルベルトの現Ismas序盤から通常playでオービルへ向かうには、イスマス崩壊後のローバーン/ブルエーレ、序盤の強制難破、バルハラント南の洞窟、ガト、騎士団領経由が絡むため、0355は短い検証対象ではない。次は近場の自然call候補または出所の明確な後続state利用を比較する。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -199,6 +199,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
 - `research/confirmed/SFC_NATURAL_CALL_CANDIDATES_2026-09-12.md` — event0355が006E→0070を呼ぶ通常会話候補であることをROM直接確認。NPC/mapは未特定
+- `research/confirmed/SFC_0355_PLACEMENT_2026-09-12.md` — selected map15 placement recordで0355・candidate座標(60,77)を確認。map15=オービルは強い推定
 - `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_SOURCE_2026-09-11.json` — 上記設計整理に同梱された機械可読source snapshot
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
