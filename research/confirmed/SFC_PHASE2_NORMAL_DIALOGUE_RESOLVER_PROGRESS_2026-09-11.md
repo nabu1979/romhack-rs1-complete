@@ -196,3 +196,31 @@ v12 timeout autosave:
 DP、depth、親子cursor/endを記録し、alternate-table結果との共通点・差異を判断する。
 
 追加ID本実装やWSC event本体はまだ作らない。
+
+
+## 後続の限定fixtureによるcall-return確認
+
+後続の `research/confirmed/SFC_PHASE2_NORMAL_CALL_RETURN_DYNAMIC_2026-09-11.md` で、本書の未完了事項だった通常table側の子call→親復帰を限定fixtureで確認した。
+
+確認route:
+
+`0046 -> 002E -> 0046`
+
+depth:
+
+`0 -> 1 -> 0`
+
+確認事項:
+
+- mode1684=00
+- DP=1200
+- opcode1B handler B385へ到達
+- child002Eを9FF7→A01Aで解決
+- 子は別8byte slotを使用
+- 子実行中も親0046のcursor/endを保持
+- A154/A168でdepth0へ戻る
+- A0A5で親cursor `1A:97D0` を再選択してdispatch再開
+
+ただし開始時の通常resolver ID `0100` を `0046` へ一度だけ差し替えたfixtureであり、通常playで0046へ自然到達した証拠ではない。
+
+したがって本書の「通常tableのcall-return機構未確認」は**機構確認としては閉じる**が、natural reachabilityは別問題として残る。
