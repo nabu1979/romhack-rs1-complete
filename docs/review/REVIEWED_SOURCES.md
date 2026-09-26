@@ -721,6 +721,25 @@
 - 以前のRecentGames recovery候補 `2b1b70...` はv3で実際にload成功。復元未検証という状態は更新。ただし元v2停止瞬間との完全同一性までは別途証明していない。
 - 次は保存地点から通常会話table側 `1684 bit0=0` の同等call/returnを限定確認する。
 
+### SFC_normal_dialogue_progress_2026-09-11.zip
+
+- Size: `1,713,400 bytes`
+- SHA-256: `44bf29619f60032faad98f32c96598ac4861ba179a252fa522188d88baca3627`
+- ZIP entries: `93`
+- Expanded total: `9,120,645 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 92/92一致
+- レビュー結果: **採用（進行確認。call-return完了ではない）**
+- 反映先: `research/confirmed/SFC_PHASE2_NORMAL_DIALOGUE_RESOLVER_PROGRESS_2026-09-11.md` / `checkpoints/SFC_normal_dialogue_progress_checkpoint_2026-09-11.md`
+- 通常table `1684 bit0=0` でresolver A01Aへ到達。ID0100、0278、0174を動的観測し、いずれもDP=1200 / Y=0000 / depth=0。
+- 原版pointer tableの対応と後続context addressは整合。0174→1A:FA58..FA5F、0278→1B:B47D..B516等。
+- v11ではresolver外のPC01:A5B9 / 01:A243でDP=1800も観測。DP=1200をCPU実行全体へ一般化しない。
+- v13/v14は城内でdepth0の通常event終了付近を観測。通常会話側opcode1B子callは未到達。
+- v15はYで道具画面へ入りmode1684=01 / depth1となるため、通常会話継続の再開点には使わない。
+- 推奨再開stateはv14/last.mss、130,003 bytes / SHA-256 `6f65db1c521d86ee328d0cadd932e447243ea90b3c1bbac3169085c3fd9d2e64`。binary本体はGitHub未登録、identityを台帳へ保持。
+- 会話領域のliteral 1B 526件はbyte scan候補数にすぎず、526個のsubroutine命令とは扱わない。
+- 次は無作為入力ではなく、通常tableで実行可能かつopcode1Bを命令境界として持つ原版eventを1件だけ静的に特定し、そのeventを狙ってcall-returnを観測する。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 原版サブルーチン呼出し・復帰の動的確認」まで完了。第2工程は未完了。次の未レビュー成果物は、通常会話table側（1684 bit0=0）のcall-depth / slot / parent-return動的確認。
+2026-09-11 の「SFC第2工程 通常会話resolver到達と残件」まで完了。第2工程は未完了。次の未レビュー成果物は、通常tableで実行可能なopcode1B eventの特定と、その1件を使ったcall-return限定観測。
