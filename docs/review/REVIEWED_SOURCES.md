@@ -703,6 +703,24 @@
 - runtime identityとしてheadless runner SHA-256 `2a73052887a03dd111a19f6561c2828ca6f4ee16c94f1e85200e0429d3d6a743`、MesenCore.so SHA-256 `15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57`、source commit `b9fa69ddc6d0a331fb103fdb5eef6904305703c2` をcheckpoint manifestに保持。
 - 3041-file旧パッケージやMesen source/binary一式そのものはGitHubへ移さない。
 
+### SFC_call_return_checkpoint_2026-09-11.zip
+
+- Size: `1,095,367 bytes`
+- SHA-256: `da1e00bd29dbf0132d266ac9a9d3a0c5e2c05bfb7ade670e12160fe73136b52d`
+- ZIP entries: `34`
+- Expanded total: `2,725,113 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 33/33一致
+- レビュー結果: **採用（限定動的確認）**
+- 反映先: `research/confirmed/SFC_PHASE2_ORIGINAL_CALL_RETURN_DYNAMIC_2026-09-11.md` / `checkpoints/SFC_call_return_checkpoint_2026-09-11.md`
+- 修正版SFC runnerでPort1をSnesControllerとして明示設定。旧runnerはcontroller未設定だったため、旧v2/v3/v4のopening待機を入力成功証拠として扱わない。
+- この訂正は入力非依存のresolver 3072-case比較を無効化しない。
+- v5はdepth `0→1→0` を観測。v6を主証拠とし、depth `1→2→3→2→1`、DP=1200、A01AのY=depth×8、A168/A0A5で親slot復帰、最終A0A5親dispatch再開を確認。
+- 親cursor/endは子・孫実行中も対応slotに保持され、復帰後に再選択された。
+- 今回のrouteは `1684 bit0=1` の原版alternate table / bank00 eventに限定。通常会話table `bit0=0` へ一般化しない。
+- 以前のRecentGames recovery候補 `2b1b70...` はv3で実際にload成功。復元未検証という状態は更新。ただし元v2停止瞬間との完全同一性までは別途証明していない。
+- 次は保存地点から通常会話table側 `1684 bit0=0` の同等call/returnを限定確認する。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 イベント呼出しと識別情報の保持」および同時点の軽量化resume checkpoint抽出まで完了。第2工程は未完了。次の未レビュー成果物は、短い原版subroutine呼出しの動的観測。
+2026-09-11 の「SFC第2工程 原版サブルーチン呼出し・復帰の動的確認」まで完了。第2工程は未完了。次の未レビュー成果物は、通常会話table側（1684 bit0=0）のcall-depth / slot / parent-return動的確認。
