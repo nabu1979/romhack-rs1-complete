@@ -132,7 +132,7 @@
     "exact hook instruction lengths and register/flag/DB/DP preservation",
     "SFC content-specific entry gates and required official predicates"
   ],
-  "next_unit": "Common environment/start-state test; root lifecycle invalidation/generation remains unresolved.",
+  "next_unit": "Normal field conversation reachability/acceptance diagnosis; root lifecycle invalidation/generation remains unresolved.",
   "native_boundary_observation": {
     "status": "confirmed_for_one_original_native_command_0800_path",
     "frame_span": 83,
@@ -216,11 +216,18 @@
   },
   "approved_next_execution_gate": {
     "plan": "docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md",
-    "next_unit": "common environment/start-state test",
+    "next_unit": "normal field conversation unit remains incomplete",
     "sequence": [
-      "locate and identity-check existing normal-field start state",
-      "pass common ROM/core/runner/state/input/save/reload/clean-exit test",
-      "verify one normal field conversation example"
+      "reload-verify latest corridor state",
+      "inspect position/facing/movement/contact/conversation acceptance conditions",
+      "complete one natural normal-field conversation example or stop at identified reject condition"
     ]
+  },
+  "common_test_gate": {
+    "status": "PASS",
+    "evidence": "research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md",
+    "environment_verified": true,
+    "save_reload_verified": true,
+    "game_side_input_delivery_verified": true
   }
 }
