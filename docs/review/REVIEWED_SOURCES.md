@@ -652,6 +652,22 @@
 - 9/23の既知正常状態で原版00FFを保持してNPC contextで解決先を変えた方式とは整合するが、後続実装を使って9/11時点の未確定事項を遡って確定しない。
 - 次の単位はresolver呼出し・復帰経路とevent contextを追い、識別情報の保持・解除、追加→原版→追加の入れ子を扱える場所を確認すること。
 
+### SFC第2工程_イベント呼出しと識別情報の保持_2026-09-11.md
+
+- SHA-256: `01cce91c58f7524b19d0738b63eb1ac1910d212dc532398e11e4262aad33c116`
+- Size: `5,665 bytes`
+- レビュー結果: **採用（静的確認と設計候補を分離）**
+- 反映先: `research/confirmed/SFC_PHASE2_EVENT_CALL_CONTEXT_RETENTION_2026-09-11.md`
+- SFC event bytecodeの直接jumpでは先頭値04以上がnative処理側へ分岐し、WSC0400/0404/0405をそのまま置いても追加resolverへ届かない。原版04xx native領域を追加event namespaceとして一括で奪う方式は採用しない。
+- この境界は直接jumpの解釈についての確認であり、subroutine引数や外部resolver入力へ無条件に一般化しない。
+- opcode1B subroutineは9Bをdepthとして増加させ、8byte間隔のexecution state slotを選択してresolverへ進む。終了側はdepthを戻して親slotを再選択する静的構造。
+- したがって追加側識別を単一global flagではなくdepth対応slotへ結びつける方式が有力。ただし具体的field/RAM/slot拡張方法は未確定の設計候補。
+- fetch/cursor側のDP相対9C/9E等とresolver側129C+Y等の対応を確定するには通常event実行時DPの動的確認が必要。旧resolver PoCのDP=0を通常実行へ流用しない。
+- 原版cursorにbank増加処理があるだけでmulti-bank追加segmentの安全性は証明しない。当面bank非跨ぎを候補とするが確定仕様ではない。
+- slot数、depth上限、overflow/underflow、abort/error時巻戻し、識別情報の格納先は未確認。
+- 9/23の既知正常状態にあるcontext分岐・実行状態退避復元とは整合するが、後続実装から9/11時点の具体方式を遡って確定しない。
+- 次は短い原版subroutine呼出しを動的観測し、DP/9B/X-Y/親子cursor/復帰の実値を確認する。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 追加イベントIDの識別境界」まで完了。第2工程は開始済みだが未完了。次の未レビュー成果物は、resolver呼出し・復帰経路と識別contextの保持・解除を追う単位。
+2026-09-11 の「SFC第2工程 イベント呼出しと識別情報の保持」まで完了。第2工程は未完了。次の未レビュー成果物は、短い原版subroutine呼出しの動的観測。
