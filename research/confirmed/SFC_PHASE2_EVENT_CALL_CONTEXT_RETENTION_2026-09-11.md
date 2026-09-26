@@ -240,3 +240,24 @@ end比較にはbank値が直接含まれていない。
 TSVはframe1560までTICKを記録した後に `TIMEOUT` で終了し、観測中のdepthは0、slot値も目的の親子call状態を捉えていない。
 
 したがってこのv2試行は**失敗/TIMEOUT証拠**であり、本書末尾の「短い原版subroutine呼出しを動的観測する」という未完了事項を閉じない。再開時は同じ出力を上書きせず、別名の試験で入口到達方法を修正する。
+
+
+## 後続の限定動的確認による更新
+
+後続の `research/confirmed/SFC_PHASE2_ORIGINAL_CALL_RETURN_DYNAMIC_2026-09-11.md` で、本書の次単位だった原版subroutine呼出し・復帰を動的に確認した。
+
+確認した範囲:
+
+- 通常実行時DP=`1200`
+- `$1684 bit0=1` の原版alternate table route
+- v6でdepth `1 -> 2 -> 3 -> 2 -> 1`
+- A01AのYがdepth×8と対応
+- A168後のXが親depth×8と対応
+- 親/子cursorとendをslot別に保持
+- 最終的に `00:A0A5` で親dispatch再開
+
+これにより、本書で静的に読んだ「depthごとの8byte execution slotへ進み、終了時に親slotを再選択する」構造は、少なくともこのalternate-table nested routeで動的に裏付けられた。
+
+同時に旧SFC headless runnerのPort1 controller設定漏れが判明した。旧v2/v3/v4のopening待機を「Lua inputがゲームへ届いた結果」とは扱わない。入力に依存しないresolver 3072-case比較の有効性には直結しない。
+
+未確認は `$1684 bit0=0` の通常会話table route、異常復帰、depth上限、interrupt、具体的な追加context実装。したがってslot単位provenanceは依然として**有力設計候補**であり、最終実装仕様ではない。
