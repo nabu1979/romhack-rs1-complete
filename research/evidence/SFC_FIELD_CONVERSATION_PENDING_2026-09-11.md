@@ -97,3 +97,30 @@ Stop when either:
 - the concrete reject condition is identified.
 
 No repeated waiting or periodic A resend.
+
+
+## 2026-09-12 static candidate update
+
+A later read-only ROM analysis identified a stronger natural parent/child conversation target without changing gameplay state.
+
+Event `0355`:
+
+- file `0x0DFC8E..0x0DFC96`
+- raw `1B 00 6E 1B 00 70 00 71`
+- calls child `006E` and then child `0070`
+
+The child records are ship-guidance text fragments.
+
+This does **not** establish:
+
+- NPC identity,
+- map,
+- coordinates,
+- current-save reachability,
+- natural runtime execution.
+
+Do not infer co-location from numerical proximity to the previously observed natural conversation `034D`.
+
+Current next step is static NPC/map reference tracing for `0355`, before further gameplay input.
+
+See `research/confirmed/SFC_NATURAL_CALL_CANDIDATES_2026-09-12.md`.
