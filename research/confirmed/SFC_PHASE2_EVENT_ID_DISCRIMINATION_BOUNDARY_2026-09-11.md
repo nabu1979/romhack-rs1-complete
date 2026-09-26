@@ -232,3 +232,25 @@ Magic Islandでは:
 - source SHA-256: `2638f951ece0e8dafa851dd622d85c722e1f3958182b1edeeedc100304464137`
 
 このJSONはdirect JSR候補raw、resolver入口raw、PoC index 0x0800の位置付け、dispatch契約候補を記録する。元ROMを今回再解析した結果ではなく、当時の証拠snapshotとして扱う。
+
+
+## 後続call-return確認による設計境界の具体化
+
+後続の動的確認で、原版のdepth別8byte execution contextが:
+
+- `1684 bit0=1` alternate table
+- `1684 bit0=0` normal table
+
+の両routeでcall/returnに使われることを限定的に確認した。
+
+normal table側は入口IDを0100→0046へ一度だけ差し替えたfixtureだが、その後の `0046 -> 002E -> 0046`、depth `0 -> 1 -> 0`、親slot保持、親dispatch復帰は原版処理による。
+
+この結果から、本書の「追加側由来をcontextで識別する」候補を次の3境界へ絞って検討できる:
+
+1. original/external -> added event entry
+2. opcode1B child call
+3. event end -> parent context restore
+
+ただし、各境界でprovenanceをどのRAM/fieldへ保持するか、original childとadded childをどう明示するか、abnormal unwindでどう解除するかは未確定。
+
+数値IDだけをproduction discriminatorにしない方針は維持する。
