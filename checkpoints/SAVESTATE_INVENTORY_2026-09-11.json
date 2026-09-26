@@ -183,5 +183,40 @@
     "sha256": "0cbff606861db826cdffc2aa06e93a973abdcf05d3f5312dbc6c1c537e471f72",
     "restore_status": "not yet reloaded",
     "status": "latest corridor state after verified right/A delivery; preferred next source only after reload/state-screen verification; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/gray_verified_field_ready/last.mss",
+    "size": 130328,
+    "sha256": "29bc28951140de11c1e739ed453e2c3f04c058980f34c80c352a2290e0c8ca2f",
+    "restore_status": "successfully loaded by gray_boat_contact run",
+    "status": "natural guide-NPC conversation start state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/gray_boat_contact/call_entry.mss",
+    "size": 130315,
+    "sha256": "dc3185efb403541d9850654ec700dfb93026bb359f4d10efdc2d7431d6a4332f",
+    "restore_status": "not separately reloaded",
+    "status": "natural parent0130 opcode1B call-entry state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/gray_boat_contact/last.mss",
+    "size": 131757,
+    "sha256": "355d2beab4bc7e0604f43954b5062bee20e956a57547c1f1690af5ea1bee49ec",
+    "restore_status": "successfully loaded by gray_boat_decline run",
+    "status": "child0015 choice-display state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/gray_boat_decline/last.mss",
+    "size": 132013,
+    "sha256": "fd3fb6df771339fd97d21d955221917179c1bb52982fe7b19acdb20e43fc6931",
+    "restore_status": "successfully loaded by gray_boat_finish run",
+    "status": "decline/conversation-close continuation state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/gray_boat_finish/last.mss",
+    "size": 130644,
+    "sha256": "3cf1014234cd5ab93815f4e09ab6e1acdbe05e80bb8e1a3c2e55ccd8e8e345be",
+    "restore_status": "not separately reloaded in source unit",
+    "status": "final same-field state after decline branch and window close; binary not stored in GitHub"
   }
 ]
