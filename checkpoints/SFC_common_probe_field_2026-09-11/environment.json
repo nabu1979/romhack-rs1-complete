@@ -1,0 +1,38 @@
+{
+  "sfc_rom": {
+    "path": "analysis/input_rom/Romancing Sa-Ga (Japan) (Rev 1).sfc",
+    "bytes": 1048576,
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "crc32": "9684526D",
+    "header": "No 512-byte copier header; internal SNES header retained"
+  },
+  "mesen_core": {
+    "path": "restored/analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
+    "bytes": 146887344,
+    "sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "crc32": "60814688"
+  },
+  "runner": {
+    "path": "restored/analysis/tools/mesen_sfc_input_runner",
+    "bytes": 23456,
+    "sha256": "b0b03326d4d0ec203cddb4dc285e184e1c2d64fb0433e734ce739cd9067be64e",
+    "crc32": "D2996594"
+  },
+  "source_state": {
+    "path": "restored/analysis/work/sfc_call_v10/last.mss",
+    "bytes": 160993,
+    "sha256": "68a1daebca8908bb47138f00a94a1ffb72961fc5d1dbec4cedbebd5fe2112b62",
+    "crc32": "1A732ACB"
+  },
+  "emulator": {
+    "name": "MesenCore",
+    "version": "2.1.1",
+    "source_commit": "b9fa69ddc6d0a331fb103fdb5eef6904305703c2",
+    "config": "SnesController port 1; Lua IO enabled in restored core; headless; no ROM patches"
+  },
+  "probe_start_state": {
+    "path": "field_restored/analysis/work/sfc_call_v14/last.mss",
+    "bytes": 130003,
+    "sha256": "6f65db1c521d86ee328d0cadd932e447243ea90b3c1bbac3169085c3fd9d2e64"
+  }
+}
