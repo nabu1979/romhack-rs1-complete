@@ -1035,6 +1035,31 @@
 - Unit2AをPASS/完了、Unit2Bをplanned next/not startedへ更新。
 - 元Work末尾の境界値試験開始確認は歴史的質問であり、本レビューでは実行していない。
 
+### SFC_HP_boundary_test.zip
+
+- Size: `7,900,223 bytes`
+- SHA-256: `d6f1a7f1c50f1af5d00f95e1717a068e0ffdcaede1f5f0850754f6f216db06e9`
+- ZIP entries: `88`
+- Expanded total: `8,328,862 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（Unit2B完了）**
+- 反映先: `research/confirmed/SFC_HP_BOUNDARY_RUNTIME_2026-09-12.md` / `checkpoints/SFC_HP_boundary_test_checkpoint_2026-09-12.md`
+- artificial CPU/WRAM fixtureで原版VM/native経路を実行。完成battleやROM patchではない。
+- 26ケース中26ケースが期待値一致。damage17、heal9。
+- boundary familyは32767 / 32768 / 40000。
+- 40000-1=39999、40000-40000=0/zero、40000-40001=0/zero、40000-7232=32768、40000-7233=32767を実測。
+- heal 39999+2/max40000は40000へcapし、effective amount1。
+- reviewed pathについてHP40000用arithmetic patchは不要。32767へfallbackする根拠も得られない。
+- **ただしglobal safe max=40000や65535は確定していない。**
+- normal battle entry、damage generation、敵消去、勝敗確定、battle return、display、interrupt integration、F5は未確認。
+- attempt1はsavestate callback misuse後に即停止しなかったため成功証拠に使わない。
+- attempt2はcallback restrictionを明示確認した失敗診断。
+- final harnessは26観測完了後、outer runner timeoutでexit124。clean exitとは扱わない。
+- saved case26 startを別runでreplayし、40000-7233=32767、max40000、positive branchを1079命令で再確認。replay exit0。
+- checkerはactual Mesen TSVをoracle値と比較し26件PASS、環境hash、preflight、checkpoint replayも検査。
+- Unit2BをPASS/完了へ更新。
+- 元Work末尾の「実戦一例で撃破・戦闘終了まで確認」は歴史的next-step提案であり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「HP減算・回復上限・ゼロ判定経路」までレビュー済み。Unit 2Aは**PASS / 完了**。次の計画単位はUnit 2B「HP境界値実行試験」だが、本レビューでは未着手。
+2026-09-12「HP32767/32768/40000境界値実行試験」までレビュー済み。Unit 2A・2Bは**PASS / 完了**。承認済み計画上の次単位はUnit 2C「敵形式・F5限定監査」だが、本レビューでは未着手。
