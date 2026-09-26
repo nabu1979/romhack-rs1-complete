@@ -93,7 +93,7 @@ ROM `0x0AA25E` のevent `035E` は `28 B0 00 03 F7 28 B1 0C 03 F7 ...`。
 
 B0/B1の物語上の意味は未確定。
 
-ROM `0x551EC` の `AD 07 42 4F 00 30 5E 03 00` はloader解析と9-byte形式に整合し、AD=0–7・会話035EのNPC配置候補。ただしrecord boundaryとmap名対応は未完了で、通常NPC呼出元としては候補段階。
+ROM `0x551EC` の `AD 07 42 4F 00 30 5E 03 00` は、後続の `WSC第1工程_渡航NPC配置接続_2026-09-09.md` のレビューにより、map ID `0x15` の正式なNPC record境界として確定した。通常接触から `035E→03F7` への接続もROM code/dataから確認済み。詳細は `research/confirmed/WSC_TRAVEL_NPC_CONNECTION_2026-09-09.md` を参照する。
 
 ## 過去13ケースの再検証
 
@@ -105,8 +105,7 @@ ROM `0x551EC` の `AD 07 42 4F 00 30 5E 03 00` はloader解析と9-byte形式に
 
 ## この成果物時点で未確定
 
-- NPC配置候補0x551ECの正式なrecord boundary / map接続
 - B0/B1の物語上の意味
-- 全再入場経路
+- 全異常進行・再入場経路
 - 状態ADに関係する他イベント候補の意味
 - 第1工程全体の完了
