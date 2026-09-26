@@ -110,7 +110,7 @@ event040Bは以下の順で9種を付与する。
 
 この成果物は既確認の空き9枠境界を再試験したものではない。条件境界の動的根拠は `research/confirmed/WSC_CONDITION_BOUNDARIES_2026-09-09.md` を参照する。
 
-後続の終了条件監査では、**石消去後のmapF4 native接触側にも別の空き条件依存がある**ことを再確認した。`C0=2 && 3F=0` の場合に通常接触側を通らないため、本書のevent command順序だけを「完全な取得条件表」とは扱わない。詳細は `research/confirmed/WSC_PHASE1_EXIT_CRITERIA_AUDIT_2026-09-09.md` を参照する。
+後続の終了条件監査では、**石消去後のmapF4 native接触側にも別の空き条件依存がある**ことを再確認した。さらに `WSC第1工程_魔の島接触と脱出接続_2026-09-09.md` のレビューで、E17F側の接触処理から0408へのnative呼出元を静的に接続した。`C0=2 && 3F=0` の場合は通常接触側を通らない。一方、周辺の別3分岐が通常playで有効かはまだ未確認。詳細は `research/confirmed/WSC_MAGIC_ISLAND_CONTACT_EXIT_CONNECTION_2026-09-09.md` を参照する。
 
 ## 041F–0421
 
