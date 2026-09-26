@@ -1011,6 +1011,30 @@
 - Unit2Aは進行中・未完了。次に必要なのは600E/6010の役割確定とdamage/defeat経路への限定接続。
 - 元Work末尾の「両領域の役割を確定し、ダメージ・撃破判定へ接続」は歴史的次step提案であり、現在の実行指示として扱わない。
 
+### SFC_HP_arithmetic_path.zip
+
+- Size: `13,130 bytes`
+- SHA-256: `ccb628001eb501c89abdf23e84f5f621e62b431c47282d9197f8e5a1e2aaf552`
+- ZIP entries: `7`
+- Expanded total: `29,110 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 6/6一致
+- レビュー結果: **採用（Unit2A完了）**
+- 反映先: `research/confirmed/SFC_HP_ARITHMETIC_PATH_2026-09-12.md` / `checkpoints/SFC_HP_arithmetic_path_checkpoint_2026-09-12.md`
+- 新規エミュレータ実行・ゲーム操作・ROM変更・CPU/RAM注入なし。
+- `7F:600E + slot*100` は減算・0下限処理へ接続しcurrent HPとして確定。
+- `7F:6010 + slot*100` はheal cap上限として使用されmaximum HPとして確定。
+- `1D:C6DA` は current = max(current - 13D7, 0) の経路。
+- `1D:C596` は current = min(current + 13D7, maximum) の経路。
+- native比較はreviewed pathでunsigned carry/equalityを使用し、bit15をsign判定に使う32767境界問題は確認されない。
+- currentHP==0は追加処理へ進み、`1D:C6F4` でbattle-slotの600Dへbit20 OR後に後段へ接続。
+- bit20のゲーム上名称、敵消去/演出、battle result完了、battle復帰は未確認。
+- 別経路では600Dへ80を書くためbit20/bit80を同一意味と扱わない。
+- Unit2Aの終了条件であるsource/load/storage/current/max/subtraction/range/zero judgment/heal path/minimum Unit2B observation pointsを満たす。
+- HP40000用patchを追加する根拠は現時点でないが、**HP40000 battle-safeの判定ではない**。
+- Unit2AをPASS/完了、Unit2Bをplanned next/not startedへ更新。
+- 元Work末尾の境界値試験開始確認は歴史的質問であり、本レビューでは実行していない。
+
 ## 次のレビュー位置
 
-2026-09-12「敵record先頭word→7F:600E/6010コピー経路」までレビュー済み。Unit 2Aは**進行中・未完了**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
+2026-09-12「HP減算・回復上限・ゼロ判定経路」までレビュー済み。Unit 2Aは**PASS / 完了**。次の計画単位はUnit 2B「HP境界値実行試験」だが、本レビューでは未着手。
