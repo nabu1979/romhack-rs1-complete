@@ -116,6 +116,10 @@ ROM `0x551EC` の `AD 07 42 4F 00 30 5E 03 00` は、後続の `WSC第1工程_�
 
 詳細は `research/confirmed/WSC_MAGIC_ISLAND_DIALOGUE_STATE_MAPPING_2026-09-09.md` を参照する。
 
+## 後続の終了条件監査で確認した留保
+
+後続の `WSC第1工程_終了条件監査と残件_2026-09-09.md` では、mapF4のnative接触側に `C0=2 && 3F=0` を使う制限があることを再確認した。したがって0072のAD完了状態だけでMagic Islandの再実行防止全体を一般化しない。詳細は `research/confirmed/WSC_PHASE1_EXIT_CRITERIA_AUDIT_2026-09-09.md` を参照する。
+
 ## 現在も未確定
 
 - B0/B1の物語上の意味
