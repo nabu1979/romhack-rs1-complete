@@ -151,6 +151,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 ## 現在の主要資料
 
 - `docs/operations/WORKFLOW.md` — 現行のGitHub中心運用
+- `docs/reference/SFC_MANUAL_ANALYSIS.md` — SFC版48ページ取扱説明書を画像照合込みで構造化した原作一次資料由来リファレンス
 - `docs/review/REVIEWED_SOURCES.md` — 元Work成果物のレビュー進捗
 - `archive/source-logs/README.md` — ChatExport等の一次ログの識別情報
 - `research/confirmed/GS65_STATIC_FACTS_2026-09-08.md` — G&S静的解析から抽出した確認済み事実
