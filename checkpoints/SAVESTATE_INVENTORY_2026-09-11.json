@@ -1,0 +1,42 @@
+[
+  {
+    "path": "analysis_wsc/work/magic_arrival.mst",
+    "size": 25568,
+    "sha256": "7beab41327b473a86f9e0aebf9674467e72afa1076814c4915745eb57c8806bd",
+    "sha1": "f7a64928bb12e901735ceec69d7e6a068a3e0c60",
+    "crc32": "34D5BC8F",
+    "rom": "analysis_wsc/input/Romancing Saga (J) [!].wsc",
+    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
+    "status": "historical Magic Island test-arrival state; not a normal-play unmodified save"
+  },
+  {
+    "path": "analysis_wsc/work/sheryl_post_dialogue.mst",
+    "size": 27221,
+    "sha256": "f0020e4261dae0f60c7c3541e2bf662ac4c66c7f3fc2efe713fff6e3f100b3b9",
+    "sha1": "9b230009c9c1f4fd1e5eaef18e83ee2a61d8dc1e",
+    "crc32": "3529DF50",
+    "rom": "analysis_wsc/input/Romancing Saga (J) [!].wsc",
+    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
+    "status": "reward-complete state at 0405 body; continuation previously succeeded"
+  },
+  {
+    "path": "analysis_wsc/work/sheryl_map_ready.mst",
+    "size": 25299,
+    "sha256": "b2f3cef75bc1397a7b3e260ff5e01e8bbb1daabd06db79e20dd92a1d045fe502",
+    "sha1": "57c5cc7a11bdc5195ae6b7e22cc0d917cea51cac",
+    "crc32": "8C808630",
+    "rom": "analysis_wsc/input/Romancing Saga (J) [!].wsc",
+    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
+    "status": "fixture start state with seven stones, no E4, C2=0"
+  },
+  {
+    "path": "checkpoint/sfc_recent_recovery/Savestate.mss",
+    "size": 189509,
+    "sha256": "2b1b706179ba82cf265b04415eb1f7affa7156dc5c21b2acbffb7e4d8099c3e7",
+    "rom": "analysis/input_rom/Romancing Sa-Ga (Japan) (Rev 1).sfc",
+    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
+    "source": "analysis_wsc/work/mesen-home/RecentGames/Romancing Sa-Ga (Japan) (Rev 1).rgd",
+    "provenance": "Mesen RecentGames automatic SaveState; mtime 2026-09-11 04:16:30.700667 UTC; call-context log end 04:16:30.640668 UTC",
+    "status": "strong candidate for the immediate stop state; restore not executed and CPU-frame identity not verified"
+  }
+]
