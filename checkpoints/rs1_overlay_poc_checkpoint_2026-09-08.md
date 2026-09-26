@@ -12,6 +12,7 @@ Reviewed: 2026-09-26
 - ZIP CRC test: pass
 - Included report SHA-256: `4aa6eb9f0237123119077aa0e39aeba76e9e3ff5beba30e137e9cd489cbbbc3c`
 - Included report is byte-identical to the separately supplied Markdown.
+- ZIP body is **not stored in GitHub**. This manifest records the reviewed identity and contents.
 
 ## Contents
 
