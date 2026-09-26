@@ -12,22 +12,50 @@
     "all_bug_compatibility": "not established"
   },
   "logical_context": {
-    "key": ["activation_generation", "interpreter_context", "call_depth"],
-    "fields": ["domain", "segment_identity", "local_event_id", "parent_context"],
-    "domains": ["original", "overlay"],
+    "key": [
+      "activation_generation",
+      "interpreter_context",
+      "call_depth"
+    ],
+    "fields": [
+      "domain",
+      "segment_identity",
+      "local_event_id",
+      "parent_context"
+    ],
+    "domains": [
+      "original",
+      "overlay"
+    ],
     "storage_address": null,
     "capacity": null,
     "save_serialization_policy": "unresolved"
   },
   "transition_request": {
-    "fields": ["source_context", "source_instruction", "operation", "target_domain", "target_id"],
-    "operations": ["call", "jump"],
+    "fields": [
+      "source_context",
+      "source_instruction",
+      "operation",
+      "target_domain",
+      "target_id"
+    ],
+    "operations": [
+      "call",
+      "jump"
+    ],
     "lifetime": "single synchronous resolver dispatch; no stale global request",
     "interrupt_transport": "unresolved"
   },
   "overlay_control_metadata": {
-    "key": ["segment_identity", "instruction_offset"],
-    "value": ["operation", "target_domain", "target_id"],
+    "key": [
+      "segment_identity",
+      "instruction_offset"
+    ],
+    "value": [
+      "operation",
+      "target_domain",
+      "target_id"
+    ],
     "status": "candidate representation; no reserved original opcode or ID assigned",
     "original_stream_behavior": "metadata never consulted for original-origin instructions"
   },
@@ -59,20 +87,82 @@
     }
   ],
   "transitions": [
-    {"from": "original", "to": "original", "operation": "call/jump", "rule": "original semantics, no numerical overlay capture"},
-    {"from": "original", "to": "overlay", "operation": "approved_gate", "rule": "only explicit approved gate may create activation"},
-    {"from": "overlay", "to": "overlay", "operation": "call", "rule": "new child identity; parent retained"},
-    {"from": "overlay", "to": "original", "operation": "call", "rule": "child uses original resolver; parent overlay identity retained"},
-    {"from": "either", "to": "either", "operation": "jump", "rule": "replace current logical identity; do not add call depth"},
-    {"from": "child", "to": "parent", "operation": "return", "rule": "derive surviving depth from actual engine; restore matching parent identity"}
+    {
+      "from": "original",
+      "to": "original",
+      "operation": "call/jump",
+      "rule": "original semantics, no numerical overlay capture"
+    },
+    {
+      "from": "original",
+      "to": "overlay",
+      "operation": "approved_gate",
+      "rule": "only explicit approved gate may create activation"
+    },
+    {
+      "from": "overlay",
+      "to": "overlay",
+      "operation": "call",
+      "rule": "new child identity; parent retained"
+    },
+    {
+      "from": "overlay",
+      "to": "original",
+      "operation": "call",
+      "rule": "child uses original resolver; parent overlay identity retained"
+    },
+    {
+      "from": "either",
+      "to": "either",
+      "operation": "jump",
+      "rule": "replace current logical identity; do not add call depth"
+    },
+    {
+      "from": "child",
+      "to": "parent",
+      "operation": "return",
+      "rule": "derive surviving depth from actual engine; restore matching parent identity"
+    }
   ],
   "must_resolve_before_ASM": [
-    "context ownership during native calls, item/menu processing and interruptions",
+    "context ownership for other native/menu/interrupt paths beyond the confirmed native0800 round trip",
     "root creation, abort, load, reset and repeated unwind invalidation points",
     "safe volatile RAM or alternative transport and capacity",
     "native/normal table selection restoration; do not blindly restore the whole mode byte",
     "exact hook instruction lengths and register/flag/DB/DP preservation",
     "SFC content-specific entry gates and required official predicates"
   ],
-  "next_unit": "Trace one bounded overlay-relevant native/modal transition to establish context ownership and invalidation needs before RAM allocation."
+  "next_unit": "Trace one root-event end and the next root-event start to identify provenance invalidation and new-generation creation points.",
+  "native_boundary_observation": {
+    "status": "confirmed_for_one_original_native_command_0800_path",
+    "frame_span": 83,
+    "path": [
+      "00:A17F",
+      "00:A184",
+      "native",
+      "00:A188",
+      "00:A18D",
+      "00:A0D2"
+    ],
+    "dp": [
+      "1200",
+      "1800",
+      "1200"
+    ],
+    "event_context_range": "129B..12BB",
+    "event_context_before_after_equal": true,
+    "a_register": [
+      "8000",
+      "8802"
+    ],
+    "broad_cpu_state_rollback_allowed": false,
+    "wram_1200_13ff_bit_exact": false,
+    "known_difference": {
+      "12F5": [
+        "DA",
+        "87"
+      ]
+    },
+    "implication": "retain current event provenance across this native excursion; do not equate temporary native execution with context invalidation"
+  }
 }
