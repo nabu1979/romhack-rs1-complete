@@ -1,0 +1,38 @@
+{
+  "status": "rebuilt core; limited field save compatibility and input/save/exit smoke test passed",
+  "files": [
+    {
+      "path": "analysis/input_rom/Romancing Sa-Ga (Japan) (Rev 1).sfc",
+      "size": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "crc32": "9684526D"
+    },
+    {
+      "path": "restored/analysis_wsc/tools/mesen-src/InteropDLL/obj.recovery/MesenCore.so",
+      "size": 202340864,
+      "sha256": "6c52fdaf7c3ed8ef7060c762d005ce32c03d25efde5a2c4c09ce9c24a327a6a3",
+      "crc32": "414B180A"
+    },
+    {
+      "path": "analysis/work/core_recovery/mesen_sfc_input_runner",
+      "size": 40312,
+      "sha256": "fc891899146c3c6fa436699d5f534c6c18b00abaf6121f3a53f476ca8d3bc7e0",
+      "crc32": "869BA413"
+    },
+    {
+      "path": "analysis/work/aisha_battle/field_ready/last.mss",
+      "size": 132248,
+      "sha256": "906e49e86b43239e0feab7240f953efba1cd936770963c24dcf07b54cdb65182",
+      "crc32": "D6C2FD91"
+    }
+  ],
+  "checks": {
+    "old_mss_restored_frame": 2440,
+    "neutral_saved_frame": 2442,
+    "resaved_mss_restored": true,
+    "input_readback_assertions_passed": true,
+    "normal_exit_codes": [0,0,0],
+    "baseline_field_pixels_equal_after_2_frames": false,
+    "scope": "field_ready MSS, normal movement, new battle only; not full version equivalence"
+  }
+}
