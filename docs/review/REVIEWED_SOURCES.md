@@ -416,6 +416,24 @@
 - ChatExportにはaudit script/JSONと `WSC_magic_return_graph_checkpoint.zip` 作成記録があるが、現在のChatでは実体未取得のため未レビュー。
 - 次の成果物 `WSC第1工程_復帰演出中の通常操作ゲート.md` が入力・接触gateを追っていることだけ確認。内容は先取りして確定資料へ入れていない。
 
+
+
+### WSC第1工程_復帰演出中の通常操作ゲート.md
+
+- SHA-256: `a6e06d1ef3fcf7b13aa07899218759296068bcf1442ee2a9d358b23ea7dca3db`
+- Size: `2,869 bytes`
+- レビュー結果: **採用**
+- 反映先: `research/confirmed/WSC_MAGIC_ISLAND_INPUT_GATE_2026-09-09.md`
+- event開始処理はF191=1、field state F0B9=0Bを設定。F191非0ではevent側stateへ進み、通常state04とは分離される。
+- 通常接触を含む処理はF0B9=04の場合だけ呼ばれ、F0B9≠04では後続の通常入力処理をskipする。player actor側の通常処理もstate条件付き。
+- event jumpはdescriptorを切替えて実行を継続し、その箇所でF191を0へ戻していない。
+- 前工程の040B→040C/040D→040E/041E→0072 graphと合わせ、通常の公式進行では石復帰から脱出まで自由操作へ戻らず継続する説明を**強い推定**として採用。
+- 全frameでF0B9=0B維持を動的観測したわけではなく、native/actor内部命令の全state書込元も網羅していないため、「あらゆる割込みが不可能」とはしない。
+- 040B自体に取得済み検査/C0 clearがない事実は維持。通常進行上の再付与抑止はevent継続実行と0072後のAD再渡航抑止の組合せで説明する。
+- 範囲修正後のMagic Island残件は第1工程ではここで一区切り。全bug routeや任意event再実行の不存在証明は要求しない。
+- ChatExportには `magic_input_gate_evidence.json` と `WSC_magic_input_gate_checkpoint.zip` 作成記録があるが、現在のChatでは実体未取得のため未レビュー。
+- 次は追加台詞のSFC既存 / WSC追加切り分けへ進む。ChatExport上には `WSC第1工程_魔の島台詞のSFC既存部分照合.md` が存在するが、内容は先取りして確定資料へ入れていない。
+
 ## 次のレビュー位置
 
-2026-09-09 の「石の復帰から脱出への接続」まで完了。
+2026-09-09 の「復帰演出中の通常操作ゲート」まで完了。
