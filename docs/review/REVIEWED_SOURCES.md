@@ -875,16 +875,17 @@
 - Expanded total: `12,904 bytes`
 - ZIP CRC: pass
 - `SHA256SUMS`: 3/3一致
-- レビュー結果: **採用（0355配置参照の限定静的確認）**
-- 反映先: `research/confirmed/SFC_0355_PLACEMENT_2026-09-12.md` / `checkpoints/SFC_0355_placement_checkpoint_2026-09-12.md`
-- selected map15 blockの配置record `0C0CB6` はevent0355を参照。
-- candidate XYは十進 `(60,77)`。
-- selected blockは対象限定のrecord modelでFF終端まで整合。
-- map15=オービルは強い推定。画面上NPC、現在座標、出現条件、船頭断定は未確認。
-- 通常プレイのアルベルト序盤から0355を取りに行く経路は短くない。イスマス崩壊後にオービル地名は得るが、ブルエーレ→オービル船は序盤の嵐でバルハラントへ難破し、通常復帰には南の洞窟→ガト→騎士団領経由が必要。
-- よって現在のIsmas opening stateを0355検証のためだけに長く進めることは推奨しない。
-- 次は近場の自然call候補、または出所の明確な後続stateの利用可否を比較する。
+- レビュー結果: **採用（直接確認と強い推定を分離）**
+- 反映先: `research/confirmed/SFC_0355_PLACEMENT_REFERENCE_2026-09-12.md` / `checkpoints/SFC_0355_placement_checkpoint_2026-09-12.md`
+- map index15のplacement block `0C0C7D..0C0CF2` 内、record `0C0CB6` の+6/+7が `55 03` でevent0355を参照することをbounded parserで直接確認。
+- controlとしてmap0Aの同形式解析が、既に自然会話で観測済みの034D recordと整合。
+- map header name index2Fを8byte固定長name tableへ対応させてオービルと読むことは強い推定。SFC loader/display-name lookupは動的未確認。
+- target bytes `3C 4D` を初期座標 `(60,77)` と読むことも同じbounded record-formatに基づく強い推定。
+- child006E/0070の船案内文fragmentとplacement evidenceは「オービル案内/船情報NPC」解釈と整合するが、NPC roleは直接確認ではない。
+- leading `00 0F`、`04 0D`等のfield意味、表示条件、移動、向き、runtime current座標は未確認。
+- screen上NPC、natural interaction→0355、current Ismas stateからのreachabilityは未確認。
+- 元Work末尾の「イスマス序盤からオービルへ行けるか」は歴史的な確認質問であり、現在ユーザーへの質問・次taskとして扱わない。
 
 ## 次のレビュー位置
 
-2026-09-12「event0355の配置照合」までレビュー済み。Unit 1は進行中・未完了。0355はオービル候補として強いが、現Ismas序盤からの自然到達コストが高い。次の検証経路を選定する。
+2026-09-12「event0355の配置照合」までレビュー済み。Unit 1は進行中・未完了。次の実行単位は、この旧Work質問から自動選択せずChatで明示的に決める。
