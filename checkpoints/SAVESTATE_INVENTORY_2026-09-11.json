@@ -121,5 +121,25 @@
     "size": 113193,
     "sha256": "a78aef5b8dca6ecc890300d35d13bd43e33ed62c895075da3f467c7853ac64a1",
     "status": "preferred next resume: event continuation at 00:A0D2 after native0800 round trip; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_root_lifecycle/last.mss",
+    "size": 133655,
+    "sha256": "9732b84f6d3bb682bedd89aa2ec8262378d69d377d14ead67edf6c2866a33778",
+    "status": "bounded stop from first root-lifecycle attempt; source for flawed part2; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_root_lifecycle_part2/root_end.mss",
+    "size": 129288,
+    "sha256": "145297fafb13eb5a152e3b361e97344e7cfc091fd4c084ad7cd05b8557189486",
+    "restore_status": "not reloaded in source unit",
+    "status": "nonempty exec-callback save at A0DE root-end candidate; not a verified resume checkpoint"
+  },
+  {
+    "path": "analysis/work/sfc_root_lifecycle_part2/next_root_entry.mss",
+    "size": 125443,
+    "sha256": "f6cf9df5e10ed2963f9b37c6ff93f646ed6a0fc59d858f14cef3c6e993a9c08d",
+    "restore_status": "not reloaded in source unit",
+    "status": "nonempty exec-callback save at later mode01 9FF7 root-like entry; not a verified resume checkpoint"
   }
 ]
