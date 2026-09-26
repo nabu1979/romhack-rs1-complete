@@ -847,6 +847,26 @@
 - `field_exit/screen_024.ppm` は途中までの画像データで、画面判断から除外。
 - 次は待機延長や周期A入力ではなく、位置・向き・移動状態・contact/collision・会話受付gateへ調査を絞る。
 
+### SFC_natural_call_candidates.zip
+
+- Size: `4,095 bytes`
+- SHA-256: `1a936729d8048d43cd9df4cecf33157a98218a94768aa437b4c4d824cbf4f4e5`
+- ZIP entries: `4`
+- Expanded total: `7,985 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 3/3一致
+- レビュー結果: **採用（ROM直接の通常会話子呼出し候補確認）**
+- 反映先: `research/confirmed/SFC_NATURAL_CALL_CANDIDATES_2026-09-12.md` / `checkpoints/SFC_natural_call_candidates_checkpoint_2026-09-12.md`
+- 新規ゲーム操作・ROM変更・savestate更新なし。
+- event0355はpointer-defined range `0DFC8E..0DFC96`、raw `1B 00 6E 1B 00 70 00 71`。
+- 既レビュー済みopcode1B意味に基づき、0355は006Eを呼び、復帰後0070を呼ぶ候補として確定。
+- 006E/0070は船案内文系のfragment。仮decode全文は共通文字表の限界があるため公式文面として採用しない。
+- event0077も先頭 `1B 00 45` で0045を呼ぶfallback候補。
+- scanはpointer-defined event entry先頭のknown 1Bだけを列挙。全bytecode decoderでも全call一覧でもない。
+- NPC、map、配置、自然到達、current saveからの到達コストは未確認。
+- 034DとIDが近いことを同一場所/NPCの根拠にしない。
+- 次は0355を参照するNPC/map配置だけを静的に追う。遠い進行が必要なら0077と到達コスト比較。ゲーム操作前に対象NPC/mapを提示する。
+
 ## 次のレビュー位置
 
-2026-09-11 work sequenceの**共通試験gate PASS**まで確認済み。残作業計画のUnit 0は完了、Unit 1「通常フィールド会話一例」は進行中・未完了。次の未レビュー成果物は、最新廊下stateの再読込み確認と会話不応答条件の限定調査。
+2026-09-12「通常会話の子呼出し候補」までレビュー済み。Unit 1は進行中・未完了。次の未レビュー成果物は、event0355のNPC/map配置参照の限定特定。
