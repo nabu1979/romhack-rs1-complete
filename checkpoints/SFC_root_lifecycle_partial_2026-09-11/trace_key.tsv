@@ -1,0 +1,11 @@
+source	frame	tag	PC	D	X	Y	A	depth	mode	context_note
+part1	4476	WATCH_A01A	00:A01A	1200	0278	0000	8802	0	00	normal resolver ID0278
+part2	5465	WATCH_A01A	00:A01A	1200	0174	0000	0001	0	00	normal resolver ID0174
+part2	5500	WATCH_A0D7	00:A0D7	1200	0000	0000	005F	0	00	current 1A:FA5F end 1A:FA5F
+part2	5502	WATCH_A0DA	00:A0DA	1200	0000	0000	0080	0	00	current 1A:FA5F end 1A:FA5F
+part2	5502	ROOT_END	00:A0DE	1200	0000	0000	0000	0	00	root-end candidate; current=end 1A:FA5F
+part2	5503	WATCH_9FB0	00:9FB0	1200	01CE	0000	FFFF	0	00	post-end return observed
+part2	5582	NEXT_ROOT_ENTRY	00:9FF7	1200	0007	0020	FF01	0	01	old 1A:FA5F bytes still present
+part2	5582	WATCH_A01A	00:A01A	1200	0007	0000	FF00	0	01	alternate-table resolution begins
+part2	5609	WATCH_9FF7	00:9FF7	1200	006A	0000	FF00	1	01	mode01 child-like activity
+part2	5672	TICK	00:893E	1200	00F5	0020	0001	1	01	last logged frame; no clean stop
