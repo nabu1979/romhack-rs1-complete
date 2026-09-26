@@ -1,0 +1,19 @@
+{
+  "common_gate": "passed (separate save/reload processes; field input diagnostic confirms game-side delivery)",
+  "normal_field_parent_child_example": "not_yet_confirmed",
+  "input_delivery": "controller readback, SNES JOY1 and sampled game RAM agree",
+  "right_frames": [3,4,5],
+  "a_frames": [9,10,11],
+  "reload_verified_state": {
+    "path": "analysis/work/sfc_common_probe/after_input.mss",
+    "size": 130225,
+    "sha256": "f115509894bcd78ef347e4ace8da0ca68cb203ee556381e9a43deded36e30b41"
+  },
+  "latest_state": {
+    "path": "analysis/work/sfc_field_input_diagnostic/last.mss",
+    "size": 128225,
+    "sha256": "0cbff606861db826cdffc2aa06e93a973abdcf05d3f5312dbc6c1c537e471f72",
+    "reload_verified": false
+  },
+  "next_task": "inspect current game movement/contact/conversation acceptance conditions; no repeated waiting or periodic input"
+}
