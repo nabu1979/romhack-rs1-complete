@@ -1,0 +1,223 @@
+# SFC overlay dispatch contract candidate — 2026-09-11
+
+Source report:
+
+`SFC第2工程_追加識別の接続箇所と原版通過条件.md`
+
+Source SHA-256:
+
+`61a22149d150cce5d789e539fc3e1ff75bd9cb284d0f80b501a941855b76e2e9`
+
+Reviewed: 2026-09-27
+
+## Status
+
+This document is a **design contract candidate**, not a ROM implementation and not a confirmed RAM/ABI specification.
+
+It integrates previously reviewed evidence from:
+
+- original resolver / opcode1B / return-path static analysis,
+- alternate-table call/return dynamic confirmation,
+- normal-table resolver reachability,
+- normal-table `0046 -> 002E -> 0046` limited fixture confirmation.
+
+No new ROM analysis, CPU test, hook, or production patch was performed in this unit.
+
+## Core preservation rule
+
+**Requests of original provenance remain on the original path regardless of numeric ID value.**
+
+Therefore:
+
+- an original-origin out-of-range ID must still be handed to the original resolver,
+- numeric threshold alone is not authorization for overlay dispatch,
+- pointer/bank location alone is not authorization for overlay dispatch,
+- WSC IDs remain provenance/spec references and do not become SFC global-ID reservations,
+- original tables and original dialogue/event locations remain authoritative for original-origin execution.
+
+This preserves the earlier rejection of the PoC rule `index >= 0x0800 => overlay` as a production discriminator.
+
+## Logical context model
+
+A useful logical model is:
+
+- activation / execution generation,
+- interpreter context,
+- call depth.
+
+Per logical context, candidate fields are:
+
+- domain: `original` or `overlay`,
+- segment identity,
+- local event ID,
+- parent context relationship.
+
+This is a **logical ownership model only**.
+
+It does not yet mean that all these fields must be stored literally in WRAM, nor that call depth alone is a safe array index.
+
+A stale overlay marker at a reused depth would be unsafe if another original/native execution reuses the same underlying context.
+
+## Transition request
+
+An overlay control transition needs a short-lived logical request containing at least:
+
+- source context,
+- source instruction,
+- operation: `call` or `jump`,
+- target domain,
+- target ID.
+
+Candidate lifetime:
+
+> one synchronous resolver dispatch only
+
+Do not keep a stale global request token beyond that transition.
+
+How this survives interrupt/modal execution is unresolved; an unprotected common-RAM token is not yet accepted.
+
+## Candidate control metadata
+
+For overlay-origin bytecode, a candidate representation is:
+
+key:
+
+- overlay segment identity,
+- instruction offset.
+
+value:
+
+- operation,
+- target domain,
+- target ID.
+
+This metadata would be consulted **only for overlay-origin instructions**.
+
+Benefits:
+
+- original bytecode keeps its original meaning,
+- original 04xx native range is not commandeered,
+- the same numeric ID may exist independently in original and overlay domains,
+- an overlay parent can explicitly call an original child without misclassifying it as overlay.
+
+This remains a representation candidate. No new opcode or reserved SFC ID range is allocated here.
+
+## Candidate hook roles
+
+These are roles, not a claim that exactly five hooks are required.
+
+### 1. Authorized overlay entry
+
+Purpose:
+
+- check an approved content-specific gate,
+- validate official conditions,
+- create a new overlay activation/context,
+- preserve the original fallback path when the gate does not match.
+
+Exact Sheryl / Magic Island SFC entry addresses are still unresolved in this unit.
+
+### 2. Resolver dispatch — around `00:A01A`
+
+Rule:
+
+- original-origin request: run the original resolver path, including out-of-range IDs,
+- verified overlay request: resolve only a registered overlay segment/event,
+- unknown overlay target: extension-side validation/fault; do not reinterpret arbitrary original memory as overlay data.
+
+Exact patch span, ABI preservation, DB/DP/register behavior are unresolved.
+
+### 3. Subroutine transition — around `00:B385..00:B39B`
+
+Purpose:
+
+- retain parent provenance,
+- consume/resolve child target,
+- explicitly classify child domain,
+- associate child provenance with the child context actually created by the original engine.
+
+Important constraint:
+
+B399 is already after the depth increment. Do not assume B399 alone contains every value needed to classify the transition; preserve the B385 argument-consumption/context-creation ordering.
+
+### 4. Direct jump transition — around `00:A172..00:A1A4`
+
+Original-origin instruction semantics stay original.
+
+For overlay-origin code, overlay metadata may determine target domain/ID.
+
+A jump:
+
+- does not add call depth,
+- replaces the current logical event identity rather than stacking a child.
+
+The original 04xx native namespace remains untouched.
+
+### 5. Return reconciliation — `00:A154..00:A168`, resume around `00:A0A5`
+
+Rule:
+
+- follow the engine's actual unwind result,
+- select the provenance record matching the surviving parent context,
+- invalidate provenance belonging to discarded child contexts.
+
+Do not implement this as an independent "depth minus one" shortcut. The original engine may unwind repeatedly if a parent is already at its end.
+
+## Transition contract
+
+| From | To | Operation | Candidate rule |
+|---|---|---|---|
+| original | original | call/jump | original semantics; no numerical overlay capture |
+| original | overlay | approved entry | only an explicit approved gate may create overlay activation |
+| overlay | overlay | call | create child overlay identity; retain parent |
+| overlay | original | call | child uses original resolver; retain overlay parent identity |
+| either | either | jump | replace current logical identity; do not add call depth |
+| child | parent | return | use actual engine unwind and restore the matching surviving parent identity |
+
+This is why a single global `overlay_running` boolean is not sufficient.
+
+An overlay parent may call an original child; that child must execute as original while the parent's overlay identity survives for the later return.
+
+## Evidence supporting this model
+
+Reviewed call/return evidence currently shows:
+
+- alternate-table route: depth `1 -> 2 -> 3 -> 2 -> 1`,
+- normal-table limited fixture: `0046 -> 002E -> 0046`, depth `0 -> 1 -> 0`,
+- both routes use depth-related 8-byte execution contexts,
+- child execution uses a separate slot,
+- parent cursor/end remains preserved,
+- return reselects the parent context and resumes at the original dispatcher.
+
+The normal-table evidence used a one-time entry redirect `0100 -> 0046`; natural-play reachability of 0046 is not implied.
+
+## Unresolved before production ASM
+
+The following remain explicitly unresolved:
+
+- context ownership across native calls, menus, modal processing, and interruptions,
+- root creation and activation generation,
+- abort / load / reset / repeated-unwind invalidation,
+- safe volatile RAM or an alternative transport mechanism,
+- capacity,
+- save-state / save-file policy,
+- restoration of table-selection state such as `1684` without blindly restoring an entire byte and erasing legitimate changes,
+- exact hook instruction lengths,
+- register / flag / DB / DP preservation,
+- content-specific SFC entry gates and their official predicates.
+
+Observed zero bytes in an execution slot are **not** accepted as proof of free RAM.
+
+## Next bounded unit
+
+Trace exactly one overlay-relevant transition into native/modal processing and back, or to its terminal handoff.
+
+Goal:
+
+- determine which event context still owns execution during that transition,
+- determine whether overlay provenance must be retained, temporarily suspended, or discarded,
+- identify the lifecycle points that must be observed before selecting RAM layout.
+
+Do not expand this into a complete menu/interrupt audit.
+
+Do not allocate final RAM or write production hooks yet.
