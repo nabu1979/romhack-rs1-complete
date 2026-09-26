@@ -668,6 +668,25 @@
 - 9/23の既知正常状態にあるcontext分岐・実行状態退避復元とは整合するが、後続実装から9/11時点の具体方式を遡って確定しない。
 - 次は短い原版subroutine呼出しを動的観測し、DP/9B/X-Y/親子cursor/復帰の実値を確認する。
 
+### RS1_resume_checkpoint_2026-09-11.zip（Mesen関連削除後の軽量版）
+
+- Size: `1,772,875 bytes`
+- SHA-256: `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`
+- ZIP entries: `336`
+- ZIP CRC test: **pass**
+- レビュー結果: **部分採用（再開に有用なメタ情報・証拠・sourceのみ選別回収）**
+- 反映先: `checkpoints/RS1_resume_2026-09-11/README.md` / `checkpoints/RS1_resume_2026-09-11/MANIFEST.json` / `research/evidence/`
+- 軽量化前READMEは約107MiB・3041 filesの完全checkpointを前提としていたが、今回のZIPではMesen source/builddeps/home/video等が意図的に削除済み。
+- そのためZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` は削除前3041-file版のままでstale。現在の軽量ZIPへ `verify.py` を実行すると意図的削除分をMISSINGとして報告するため、軽量版の完全性証明には使用しない。
+- 現在の軽量ZIPそのものについて、size/SHA-256/entry count/ZIP CRCを新たに採取してcheckpoint台帳へ記録した。
+- 第2工程の静的根拠 `stage2_id_boundary.json` / `stage2_event_context.json` を直接証拠として回収。
+- 未完了動的試験 `sfc_call_context_v2.lua` と `sfc_call_context_v2.tsv` も回収したが、TSV末尾は **TIMEOUT**。目的のsubroutine call/return成功証拠ではなく、失敗試行の記録として扱う。
+- SFC RecentGames由来 `Savestate.mss` は停止ログ約0.06秒後の保存候補だが復元未検証。binary本体はGitHubへ置かず、size `189,509 bytes` / SHA-256 `2b1b706179ba82cf265b04415eb1f7affa7156dc5c21b2acbffb7e4d8099c3e7` と未検証statusだけを回収台帳へ記録。復元専用Luaのみ保存。
+- WSCの3 savestateもbinary本体は登録せず、identityだけを回収台帳へ記録。
+- ROM本体・派生ROM・Mesen binary/source・大量log/image/video・旧3041-file manifestはGitHubへ移していない。
+- 旧overlay PoCのbuilder/protection verifier/resolver matrix/F5 audit/song30 decoderは歴史的再現source snapshotとしてcheckpoint配下へ回収。現在の本番設計へそのまま流用しない。
+- このcheckpoint回収は新しい技術結論ではないため、レビュー位置は進めない。
+
 ## 次のレビュー位置
 
 2026-09-11 の「SFC第2工程 イベント呼出しと識別情報の保持」まで完了。第2工程は未完了。次の未レビュー成果物は、短い原版subroutine呼出しの動的観測。
