@@ -687,6 +687,22 @@
 - 旧overlay PoCのbuilder/protection verifier/resolver matrix/F5 audit/song30 decoderは歴史的再現source snapshotとしてcheckpoint配下へ回収。現在の本番設計へそのまま流用しない。
 - このcheckpoint回収は新しい技術結論ではないため、レビュー位置は進めない。
 
+### RS1_resume_checkpoint_2026-09-11.zip（軽量化版）
+
+- Size: `1,772,875 bytes`
+- SHA-256: `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`
+- ZIP entries: `336`
+- Expanded total: `8,500,312 bytes`
+- ZIP CRC: pass
+- レビュー結果: **部分採用／再開資料として抽出**
+- 反映先: `checkpoints/RS1_resume_checkpoint_2026-09-11.md` ほか
+- ユーザーがMesen関連を削除して軽量化した版。ZIPコンテナ自体のCRCは正常。
+- ただし内部 `FILELIST.tsv` / `SHA256SUMS` / `verify.py` は削除前の構成を参照しており、verify実行は削除済みMesen/build dependency等をMISSINGとして失敗。軽量化ZIP全体をmanifest検証済みにはしない。
+- `checkpoint/RESUME.md`、stage2 evidence JSON、ROM identity、savestate identity、未完了call-context Lua、restore helperを個別に抽出してGitHubへ登録。
+- SFC RecentGames自動保存候補 `Savestate.mss` は189,509 bytes / SHA-256 `2b1b706179ba82cf265b04415eb1f7affa7156dc5c21b2acbffb7e4d8099c3e7`。停止直後候補だが復元未実行・CPU frame一致未確認のため、既知正常checkpointにはしない。
+- runtime identityとしてheadless runner SHA-256 `2a73052887a03dd111a19f6561c2828ca6f4ee16c94f1e85200e0429d3d6a743`、MesenCore.so SHA-256 `15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57`、source commit `b9fa69ddc6d0a331fb103fdb5eef6904305703c2` をcheckpoint manifestに保持。
+- 3041-file旧パッケージやMesen source/binary一式そのものはGitHubへ移さない。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 イベント呼出しと識別情報の保持」まで完了。第2工程は未完了。次の未レビュー成果物は、短い原版subroutine呼出しの動的観測。
+2026-09-11 の「SFC第2工程 イベント呼出しと識別情報の保持」および同時点の軽量化resume checkpoint抽出まで完了。第2工程は未完了。次の未レビュー成果物は、短い原版subroutine呼出しの動的観測。
