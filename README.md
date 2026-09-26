@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-10「魔の島台詞のSFC既存部分照合」までレビュー完了**
+**2026-09-10「魔の島台詞の文脈照合」までレビュー完了**
 
 している。
 
@@ -59,7 +59,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 終了条件監査では第1工程を未完了と判定。残件は (1) Magic Island取得・脱出・再実行防止、(2) 追加台詞のSFC新旧・話者確定、(3) Sheryl系列の最終接続の3単位へ集約した。
 - Magic Islandは0406の提案時空き9枠に加え、石消去後のmapF4 native接触側にも `C0=2 && 3F=0` を使う制限があるため、event command列だけを完全な取得条件表とは扱わない。
 
-次の旧Work成果物として想定されるのは、Magic Islandで未一致の21 text断片を改行・空白・表示命令・文字code差を考慮して照合する `WSC第1工程_魔の島台詞の文脈照合.md`。実際のレビュー順はユーザーが提示する次の成果物を優先する。
+次の旧Work成果物として想定されるのは、Magic Islandで残る19 text断片についてSFCの2D名称参照を必要範囲だけ展開する `WSC第1工程_魔の島名称参照の限定照合.md`。実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -152,7 +152,8 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `docs/review/WSC_MAGIC_ISLAND_SCOPE_REFINEMENT_2026-09-09.md` — Magic Island残件を0408→0072の通常復帰系列へ縮小した工程範囲修正
 - `research/confirmed/WSC_MAGIC_ISLAND_RETURN_TO_EXIT_CONNECTION_2026-09-09.md` — 0408から0072までのevent graph、両位置経路の合流、付与後の選択肢/再付与branch不在
 - `research/confirmed/WSC_MAGIC_ISLAND_INPUT_GATE_2026-09-09.md` — event実行stateと通常入力gate。通常進行では石復帰から0072まで自由操作へ戻らず継続することを強く支持
-- `research/confirmed/WSC_MAGIC_ISLAND_SFC_EXISTING_TEXT_MATCHES_2026-09-10.md` — Magic Island 28断片のうちSFC既存本文7断片、比較時の句読点shift仮説訂正、残る21断片の保留
+- `research/confirmed/WSC_MAGIC_ISLAND_SFC_EXISTING_TEXT_MATCHES_2026-09-10.md` — Magic Island 28断片のうち初回7断片をSFC既存本文として確認、句読点shift仮説訂正
+- `research/confirmed/WSC_MAGIC_ISLAND_CONTEXT_TEXT_MATCHES_2026-09-10.md` — 空白・改行差を吸収してさらに2断片を既存本文と確認。計9断片、残る19断片は2D名称参照等を未照合
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
