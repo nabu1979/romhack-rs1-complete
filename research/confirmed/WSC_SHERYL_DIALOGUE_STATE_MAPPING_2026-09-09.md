@@ -174,6 +174,14 @@ ROM全体で041Aへの参照が存在しないことや、unused eventである�
 
 詳細は `research/confirmed/WSC_SHERYL_SFC_TEXT_COMPARISON_2026-09-10.md` を参照する。
 
+## 後続の字形・話者照合
+
+後続の `WSC第1工程_追加台詞の字形と話者の照合.md` のレビューにより、Sheryl+Magic Island台帳87断片で使われる97 codeをROM font字形と照合し、現在の文字対応表に訂正不要という結果を採用した。
+
+Sheryl系列では、0418/0402/0419、0405/0412–0414、0415–0417をSheryl側として扱うことを強い推定の水準で整理し、choiceはplayer choiceとして特定仲間へ帰属させない。人名tag直接確認ではない点を維持する。
+
+詳細は `research/confirmed/WSC_DIALOGUE_GLYPH_SPEAKER_AUDIT_2026-09-10.md` を参照する。
+
 ## この成果物で未確認
 
 - 全話者・actor・演出の最終確定
