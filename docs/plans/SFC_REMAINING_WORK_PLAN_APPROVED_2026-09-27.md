@@ -39,8 +39,8 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | **PASS / completed 2026-09-27** |
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
-| 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **planned next / not started** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | unit-by-unit |
+| 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **planned next / not started** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -318,7 +318,43 @@ Evidence: `research/confirmed/SFC_HP_ARITHMETIC_PATH_2026-09-12.md`.
 
 Unit2A is therefore **PASS / complete**.
 
-Unit2B is the next planned HP unit, but has not been started.
+### Unit 2B completion record
+
+Boundary execution is now complete for the reviewed arithmetic path.
+
+Artificial original-ROM execution covered 26 cases:
+
+- 17 damage cases,
+- 9 heal cases,
+- boundary families 32767 / 32768 / 40000,
+- nonlethal subtraction,
+- exact lethal subtraction,
+- overkill-to-zero,
+- healing below/equal/above max,
+- explicit 40000→32768 and 40000→32767 crossings.
+
+All 26 observations matched expected values.
+
+Decision:
+
+- **no HP40000 arithmetic patch for the reviewed path**,
+- no evidence requiring fallback to32767,
+- do not copy G&S HP correction.
+
+Process-status nuance:
+
+- the 26-case outer suite completed observations but process exit was124 due runner timeout,
+- case26 was separately restored and replayed to completion with exit0.
+
+This distinction is retained; timeout is not rewritten as a clean suite exit.
+
+Evidence: `research/confirmed/SFC_HP_BOUNDARY_RUNTIME_2026-09-12.md`.
+
+Unit2B is **PASS / complete**.
+
+Real-battle defeat/removal/result/return remains an integration gap, not a reason to reopen the arithmetic decision.
+
+Unit2C is now the next planned unit, but has not been started.
 
 ## Approval boundary
 
