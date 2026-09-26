@@ -1,0 +1,7 @@
+phase	marker	detail
+save	RESTORED	v14 field state restored; CPU snapshot and WRAM1200..13FF recorded
+save	INPUT	short right input; getInput readback matched requested state
+save	SAVE_EXPECTED	CPU K/PC/D/DBR/A/X/Y/SP/PS plus WRAM1200..13FF recorded before save
+save	PASS_STOP	state created from main-CPU exec callback; runner returncode 0
+reload	RELOADED	exact after_input.mss loaded in a separate run
+reload	RELOAD_MATCH_PASS_STOP	CPU + WRAM snapshot exactly matched expected.txt; runner returncode 0
