@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-12「敵record先頭word→7F:600E/6010コピー経路」までレビュー完了**
+**2026-09-12「HP減算・回復上限・ゼロ判定経路」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。工程0の共通試験とUnit1の自然通常会話0130→0015→0130はPASS。HP方針ではSFC上限32767・符号付き上限問題・HP40000修正必須を未確定へ戻し、Unit2を2A「HP格納・処理経路map」→2B「境界実測・変更量評価」→2C「敵形式・F5限定監査」に分割した。Unit2Aでは共通処理bytecodeからenemy index×16 + base8A08、bank1Eで16byte enemy recordを指す経路を確認し、record先頭2byteが `7F:600E` と `7F:6010` の2箇所へ同値copyされることを静的に確定した。前回の `27 96=read` 候補は訂正し、pointer1396 incrementと確認。この局所copyには32767 clamp/saturation/sign-bit rejectionはない。ただし `600E=current HP / 6010=max HP` は強い推定に留まり、damage・heal・death判定は未接続。したがってHP40000の戦闘中安全性、修正要否、SFC安全上限はまだ未確定。Unit2Aは進行中・未完了。F5も既存literal scanだけでは安全確定しない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。工程0の共通試験とUnit1の自然通常会話0130→0015→0130はPASS。HP方針ではSFC上限32767・符号付き上限問題・HP40000修正必須を未確定へ戻し、Unit2を2A「HP格納・処理経路map」→2B「境界実測・変更量評価」→2C「敵形式・F5限定監査」に分割した。Unit2Aではenemy record先頭wordのcopy先を追い、`7F:600E + slot*100`をcurrent HP、`7F:6010 + slot*100`をmaximum HPとして、減算・0下限・回復上限・unsigned比較・HP0分岐までROM命令で接続した。reviewed pathでは32767特有のclamp/sign問題は確認されず、現段階でHP40000用patchを追加する根拠はない。ただし敵消去/演出・battle result完了・battle復帰・live HP40000は未確認であり、HP40000 battle-safeの最終判定ではない。これでUnit2AはPASS/完了。次の計画単位はUnit2B「32767/32768/40000等の境界値実行試験」だが未着手。F5も既存literal scanだけでは安全確定しない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -197,7 +197,8 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — ユーザー承認済み残作業順・依存・終了条件・承認境界
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000維持/局所修正/安全上限fallbackの判断基準。32767・符号付き上限・修正必須はいずれも未確定
 - `research/evidence/SFC_HP_LOAD_CANDIDATES_2026-09-12.md` — 0EA3EE周辺の16byte敵record読出し候補。HP格納先・40000可否は未確認
-- `research/confirmed/SFC_HP_COPY_PATH_2026-09-12.md` — enemy record先頭word→7F:600E/6010の同値copyを確認。32767 clampは局所copyに無し、current/max HP役割は強い推定
+- `research/confirmed/SFC_HP_COPY_PATH_2026-09-12.md` — enemy record先頭word→7F:600E/6010の同値copyを確認。後続解析でcurrent/max HP役割を確定
+- `research/confirmed/SFC_HP_ARITHMETIC_PATH_2026-09-12.md` — current/max HP、減算、回復上限、unsigned比較、HP0分岐を接続。Unit2A完了、HP40000実戦安全性はUnit2B待ち
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
