@@ -6,7 +6,6 @@
     "sha1": "f7a64928bb12e901735ceec69d7e6a068a3e0c60",
     "crc32": "34D5BC8F",
     "rom": "analysis_wsc/input/Romancing Saga (J) [!].wsc",
-    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
     "status": "historical Magic Island test-arrival state; not a normal-play unmodified save"
   },
   {
@@ -16,7 +15,6 @@
     "sha1": "9b230009c9c1f4fd1e5eaef18e83ee2a61d8dc1e",
     "crc32": "3529DF50",
     "rom": "analysis_wsc/input/Romancing Saga (J) [!].wsc",
-    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
     "status": "reward-complete state at 0405 body; continuation previously succeeded"
   },
   {
@@ -26,17 +24,41 @@
     "sha1": "57c5cc7a11bdc5195ae6b7e22cc0d917cea51cac",
     "crc32": "8C808630",
     "rom": "analysis_wsc/input/Romancing Saga (J) [!].wsc",
-    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
     "status": "fixture start state with seven stones, no E4, C2=0"
   },
   {
-    "path": "checkpoint/sfc_recent_recovery/Savestate.mss",
+    "path": "analysis/work/resume_recovery/sfc_stop_candidate.mss",
     "size": 189509,
     "sha256": "2b1b706179ba82cf265b04415eb1f7affa7156dc5c21b2acbffb7e4d8099c3e7",
     "rom": "analysis/input_rom/Romancing Sa-Ga (Japan) (Rev 1).sfc",
-    "runtime": "analysis_wsc/tools/mesen-src/InteropDLL/obj.linux-x64/MesenCore.so",
-    "source": "analysis_wsc/work/mesen-home/RecentGames/Romancing Sa-Ga (Japan) (Rev 1).rgd",
-    "provenance": "Mesen RecentGames automatic SaveState; mtime 2026-09-11 04:16:30.700667 UTC; call-context log end 04:16:30.640668 UTC",
-    "status": "strong candidate for the immediate stop state; restore not executed and CPU-frame identity not verified"
+    "source": "Mesen RecentGames automatic SaveState",
+    "provenance": "mtime 2026-09-11 04:16:30.700667 UTC; prior call-context log end 04:16:30.640668 UTC",
+    "restore_status": "v3 successfully loaded this exact SHA-256",
+    "restore_observation": "frame=1602 PC=00:8488 DP=1200 depth=0",
+    "status": "loadability confirmed; exact equivalence to the original v2 stop instant beyond the saved-state contents not separately proven"
+  },
+  {
+    "path": "analysis/work/sfc_call_v5/call_entry.mss",
+    "size": 156080,
+    "sha256": "782cec5ac54d857027d1a8fd23946443f0c962736c1cc3aa04e611d370636fff",
+    "status": "corrected-controller v5 call-entry state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_call_v5/last.mss",
+    "size": 158800,
+    "sha256": "d188fa560dc5f76796b0169bccf23b7b397b488f79c610232e37a8665da922d5",
+    "status": "v5 bounded return state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_call_v6/call_entry.mss",
+    "size": 158958,
+    "sha256": "87f439c80b2a49feba63cebcc6c70b2951e5e9f3b599207296dd9587fe94d67e",
+    "status": "v6 nested-call entry state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_call_v6/last.mss",
+    "size": 158264,
+    "sha256": "6e4262cc9dc56252cb0a8cb45f4d5838fdebb1257a28902ccb0f9ab87b22bff8",
+    "status": "v6 matched parent-dispatch return stop; binary not stored in GitHub"
   }
 ]
