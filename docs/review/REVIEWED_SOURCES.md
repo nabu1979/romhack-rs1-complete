@@ -802,6 +802,27 @@
 - 他native command、menu、battle、interrupt、abort/load/reset、root event終了は未確認。
 - 次はA0D2停止状態からroot event終了→次root開始を1回だけ追い、old provenanceの破棄地点とnew generationの作成地点を確認する。
 
+### SFC_work_plan_and_partial_checkpoint.zip
+
+- Size: `495,727 bytes`
+- SHA-256: `3cf2a94e981e105cce2b9fbf46fbb7b589f6e6c0d37d7c934a88bdd28b52eb1c`
+- ZIP entries: `14`
+- Expanded total: `533,834 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 13/13一致
+- レビュー結果: **計画は採用／root lifecycleは部分観測として保留**
+- 計画反映先: `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md`
+- 部分観測反映先: `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md`
+- ユーザーが残作業順、依存、終了条件、単位ごとの確認停止を承認。本実装開始は別途明示承認が必要。
+- 画像・曲の表現可能性はprovenance完全解析を待たせない。save/RAM影響は配置確定前、容量確定は敵・画像・曲・codeのSFC形式実測後。
+- 共通試験を工程0へ追加。ROM/core/runner/state同定、合法callbackでの復元・保存、controller設定、API readbackとgame-side入力受付、log、保存state再読込み、明示停止、clean exit、Lua例外なしをPASS条件とする。
+- field開始候補v14は既知identity `130,003 bytes / 6f65db1c...` だが、次単位で実ファイル再取得・同定・復元・画面確認するまで利用可能とは扱わない。
+- root lifecycle部分観測ではframe5502 A0DEでdepth0/current=end=1A:FA5F、5503 9FB0、5582 mode01で9FF7→A01A ID0007を観測。同じDP1200/depth0でも別table側開始が起こり、old slot bytesが最初の入口時点で残る。
+- したがってID変化、DP、depth0、slot内容だけをroot generation判定に使えないという設計警告は維持。
+- ただしpart2はframe callback内createSavestateで例外、停止条件不一致、clean exitなし、candidate state再読込み未確認。root lifecycle完了・正常試験とは扱わない。
+- `root_end.mss` と `next_root_entry.mss` は非空exec-callback saveだがreload未検証。verified checkpointへ昇格しない。
+- 次はroot lifecycleを続けず、共通試験PASS→通常フィールド会話一例の順で進める。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 event→native→event復帰の限定動的確認」まで完了。第2工程は未完了。次の未レビュー成果物は、root event終了→次root event開始の1遷移におけるprovenance invalidation / generation確認。
+2026-09-11 の「残作業計画更新＋root lifecycle部分観測」までレビュー済み。承認済み次単位は**共通試験ログ・開始状態台帳**。そのPASS後に通常フィールド会話一例を検証する。第2工程は未完了。
