@@ -278,3 +278,24 @@ Current execution order:
 The artificial `0046 -> 002E` fixture remains useful for mechanism evidence but does not satisfy natural field reachability.
 
 Do not allocate final RAM or write production hooks yet.
+
+
+## Whole-conversation termination path
+
+A later static analysis of the naturally reached boat conversation identified a distinct original control-flow outcome:
+
+- child branch event `01FF` is raw `40 4B`,
+- native handler `00:B861` executes `STZ $9B; JMP A0DE`.
+
+This is not an ordinary child-return path.
+
+For provenance design, the candidate contract must therefore distinguish:
+
+1. **ordinary child return** — restore the surviving parent provenance after the engine selects the parent context,
+2. **whole-conversation termination** — the original engine explicitly clears call depth and exits; do not resurrect the former parent provenance.
+
+The insufficient-funds branch event `01C9` ends through the same `40 4B` termination path.
+
+This strengthens the rule that provenance reconciliation must follow the engine's actual control-flow outcome rather than blindly mapping every child end to the former parent.
+
+Successful boarding parent-resume remains unconfirmed and no production hook/RAM layout is selected.
