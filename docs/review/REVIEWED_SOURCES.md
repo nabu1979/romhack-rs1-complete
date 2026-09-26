@@ -599,6 +599,24 @@
 - 次の成果物は `WSC第1工程_F7接続検証の開始状態.md`。ChatExport上ではこの時点ではまだF7戦闘・報酬到達に成功していないことだけ確認し、その後の成果は先取りしない。
 - 元Work記録では `WSC_stage1_gate_assessment_checkpoint.zip` も保存されているが、今回は実体未取得のため未レビュー。
 
+
+
+### WSC第1工程_F7接続検証の開始状態.md
+
+- SHA-256: `31f78794c758ef648c62c024b60911ec3d019b797b8f1db2af2276007ffcc44b`
+- Size: `3,177 bytes`
+- レビュー結果: **採用（検証開始状態。A完了証拠ではない）**
+- 反映先: `research/confirmed/WSC_SHERYL_F7_CONNECTION_START_STATE_2026-09-10.md`
+- 通常play到達saveではなく、既存field保存状態にmap02/座標66,84/7石/C2=0を設定し、ROM自身のmap loadで検証用状態を生成。
+- ROM生成された会話0400 actorはE7BE、0EF7接触領域はE839/E8B4/E92F。IDを手書きしたfixtureではない。
+- 独立実行 `sheryl_f7_continuity_run.lua` でplayer inputから3E6A84固定戦闘入口と382419の0400 NPC再検索後座標読出しへ到達。E06D=F7と0400 actorの存在を動的確認。
+- ただし座標判定後は中止側へ戻り、承諾/F7戦闘/result00/0404/E4/C2/0405へは未到達。第1工程Aは未完了のまま。
+- `sheryl_battle_continuity.tsv` は前processとの同名log混在があるため証拠から除外。入口根拠は独立log `sheryl_f7_continuity_run.tsv`。
+- `sheryl_f7_positioned.lua` の位置/方向RAM変更試行は接触開始に至らず、F03B等の人工設定を通常配置/公式条件として採用しない。
+- 敵状態0x8000の人工終了callbackは準備したが今回未実行。新しいresult00/E4/C2/0405証拠ではない。
+- 次は保存済みmap02状態から位置・向き/接触だけを合わせてF7前後を観測。0404直接呼出しを接続確認の代用にしない。
+- ChatExport上ではこの後に複数の限定試行が続くが、次の別MD成果物は `WSC第1工程_完了報告_2026-09-11.md`。内容は先取りしない。
+
 ## 次のレビュー位置
 
-2026-09-10 の「終了条件最終評価」まで完了。
+2026-09-10 の「F7接続検証の開始状態」まで完了。
