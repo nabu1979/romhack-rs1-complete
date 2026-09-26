@@ -218,5 +218,19 @@
     "sha256": "3cf1014234cd5ab93815f4e09ab6e1acdbe05e80bb8e1a3c2e55ccd8e8e345be",
     "restore_status": "not separately reloaded in source unit",
     "status": "final same-field state after decline branch and window close; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/gray_board_selected/last.mss",
+    "size": 131741,
+    "sha256": "dd7e8891e4fbec0ba7c25fdf1e8a11bcfdc5fc7f96f288aa4bb7a23c100a142c",
+    "restore_status": "successfully loaded by gray_board_trace run",
+    "status": "selected 'board' branch state used for natural child-end/parent-return confirmation; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/gray_board_trace/last.mss",
+    "size": 130833,
+    "sha256": "0517b76b7991ab5050c090c7482dd80a8fec296ed11e53f3e9c9d49191520363",
+    "restore_status": "not separately reloaded in source unit",
+    "status": "stop at parent0130 dispatcher A0A5 after natural child0015 return; first resumed parent opcode not yet executed; binary not stored in GitHub"
   }
 ]
