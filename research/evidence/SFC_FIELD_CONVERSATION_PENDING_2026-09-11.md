@@ -4,7 +4,7 @@ Reviewed: 2026-09-27
 
 ## Status
 
-**Not completed.**
+**Partially resolved. Natural field conversation and child call are now confirmed; ordinary child-end parent resume remains unconfirmed.**
 
 The checkpoint shows field movement and verified input delivery, but does not show a natural normal-field conversation entering the event resolver or completing parent/child call-return.
 
@@ -124,3 +124,29 @@ Do not infer co-location from numerical proximity to the previously observed nat
 Current next step is static NPC/map reference tracing for `0355`, before further gameplay input.
 
 See `research/confirmed/SFC_NATURAL_CALL_CANDIDATES_2026-09-12.md`.
+
+
+## 2026-09-12 natural conversation update
+
+A later natural-input run resolved the earlier reachability problem.
+
+Confirmed:
+
+- field conversation parent `0130`,
+- normal resolver / mode1684=00,
+- DP=1200,
+- parent depth0,
+- opcode1B child call to `0015`,
+- child depth1,
+- parent cursor/end retained during child execution.
+
+The supplied decline branch then exits the conversation and returns to the field.
+
+Not confirmed:
+
+- child0015 ending through `A154 -> A168`,
+- parent0130 continuation through `A0A5`.
+
+Thus the previous "natural conversation not established" status is superseded. The remaining Unit 1 gap is specifically the ordinary child-end -> parent-resume path.
+
+See `research/confirmed/SFC_NATURAL_FIELD_CHILD_CALL_2026-09-12.md`.
