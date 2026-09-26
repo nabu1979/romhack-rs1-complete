@@ -1,14 +1,13 @@
 # rs1-complete
 
-このリポジトリには、**ユーザーが確定した内容、正規のプロジェクト資料、または検証・レビュー済みの技術資料のみ**を置く。
+SFC版『ロマンシング サ・ガ』完全版プロジェクトの、確認済み成果を共有・継承するためのリポジトリ。
 
-推論、未検証の実装、過去Workの中断状態、検討途中の案は、確認済み資料として昇格させない。
+このリポジトリの main には、ユーザーが確定した内容、または根拠を確認してレビュー済み・検証済みの資料だけを置く。
 
-## 現在登録している資料
+推論、未検証の実装、中断状態、検討途中の案は、確認済み成果として登録しない。
 
-- `docs/project/PROJECT_INSTRUCTIONS.md` — このProjectの正規運用方針
-- `docs/project/CHAT_WORK_PROTOCOL.md` — Chat / Work の正規運用プロトコル
-- `docs/operations/ROLE_SPLIT_2026-09-26.md` — 2026-09-26に確認した今後の役割分担
+## 現在の資料
+
+- `docs/operations/WORKFLOW.md` — 現行のGitHub中心運用
 - `research/confirmed/SFC_Sheryl_field_battle_connection_2026-09-23.md` — 9/23の既知正常状態についてレビュー済みの検証報告
-
-追加資料は、内容と位置付けを確認したうえで登録する。
+- `checkpoints/SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.md` — 9/23チェックポイントの識別・検証情報
