@@ -1,0 +1,107 @@
+# SFC remaining work plan — approved 2026-09-27
+
+Source artifact:
+
+`SFC_remaining_work_plan.md`
+
+Source SHA-256:
+
+`a64f10f63942512456adbf31bc0265416d934b206157812962a2061db53c74a8`
+
+Status:
+
+**User-approved research/execution plan.**
+
+This is not approval to start final implementation.
+
+## Preserved research policy
+
+Maintain:
+
+- SFC Rev.1 as the base,
+- current plan-3 / branch-dispatch-segment-overlay direction as a candidate rather than an already-proven final implementation,
+- original-game preservation requirements,
+- WSC primary-source priority for official additions,
+- completed Phase 1 results without redoing them,
+- historical PoC results only within their reviewed scope.
+
+Two ordering rules are explicitly approved:
+
+1. image/music expressibility work does **not** wait for provenance analysis to be globally complete,
+2. save/RAM impact is checked **before RAM/flag placement is finalized**, while capacity is finalized **after enemy/image/music/code representations have measured SFC sizes**.
+
+Every numbered unit stops at its own exit condition and returns for confirmation.
+
+## Remaining work and exit conditions
+
+| Order / artifact | Main risk / decision | Dependency | Exit condition | Approval |
+|---|---|---|---|---|
+| 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | approved as next unit; stop at completion |
+| 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | unit-by-unit |
+| 2. Enemy format / HP / F5 audit | original enemy format limits, HP40000, ID collision | existing enemy analysis | determine whether target behavior is representable in original format; identify only necessary local HP/F5 changes and known F5 reachability | unit-by-unit |
+| 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
+| 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
+| 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
+| 6. Minimal overlay connection specification | mixing original/added provenance; call/jump/return correctness | 1, 3 and reviewed resolver/boundary evidence | settle only required paths: provenance, ABI, context lifetime, permitted differences; do not exhaustively decode unknown paths | unit-by-unit |
+| 7. RAM / flags / save impact table | temporary-state collision and official-state persistence | candidate layout from 6 + confirmed Phase1 flags | separate persistent official state from transient metadata; test save/reload, initialization and revisit in required states **before final placement** | unit-by-unit |
+| 8. Measured capacity / reproducible build | 2 MiB fit and unauthorized original modifications | measured forms from 2,4,5,6,7 | report actual placement, sizes and margin; detect any unapproved original-byte modification; use 2 MiB if sufficient | unit-by-unit |
+| 9. Integration PoC / protection / regression report | integration failures invisible in isolated tests | required items from 1–8 | run one path from real entry through dialogue/conditions/flags/battle/result/reward/end/original return, save behavior, relevant interruption and original protection | confirmation required before Phase 3 |
+| 10. Start final implementation | unresolved-risk acceptance | integration PoC report | present remaining issues and adoption choices; user explicitly authorizes final implementation | **separate explicit approval required** |
+
+Units 2–5 are priority risks capable of forcing method changes.
+
+Graphics and music are independent risks of comparable importance and must not be indefinitely deferred merely because overlay provenance still has open questions.
+
+G&S is consulted only when an actual SFC-specific constraint warrants comparison.
+
+## Unit 0 common-test acceptance criteria
+
+A common environment/run is **PASS** only if all of the following are demonstrated in one bounded round trip:
+
+1. Identify actual ROM/core/runner/state files and record their hashes.
+2. Restore state from a main-CPU exec callback and record expected PC/DP/screen state.
+3. Confirm Port1 `SnesController` configuration.
+4. Record both API-side input state/readback and a game-side accepted effect; API success alone is not acceptance.
+5. Exercise logging, savestate creation from a legal main-CPU exec callback, reload that saved state, and explicit stop.
+6. Confirm runner exit code and absence of Lua exceptions.
+
+If a save request originates from a frame callback, defer actual `createSavestate` execution until the next main-CPU exec callback.
+
+Do not proceed to game-behavior conclusions when the common test fails.
+
+## Unit 1 start-state rule
+
+The previously recorded field-state candidate is:
+
+`analysis/work/sfc_call_v14/last.mss`
+
+- size: `130,003 bytes`
+- SHA-256: `6f65db1c521d86ee328d0cadd932e447243ea90b3c1bbac3169085c3fd9d2e64`
+
+It must be re-located from prior checkpoint material and then:
+
+- identity checked,
+- restored,
+- screen/state verified.
+
+Do not assume availability merely because its hash is documented.
+
+If it cannot be reused, reconstruct a field start through bounded recorded input.
+
+If expected input does not produce an expected short transition, investigate input configuration/readback/game acceptance rather than extending waits or adding periodic input.
+
+The prior artificial `0046 -> 002E` call-return fixture is **not** a substitute for natural field reachability.
+
+## Approval boundary
+
+This plan authorizes research units only according to the per-unit confirmation rule.
+
+It does **not** approve:
+
+- final RAM layout,
+- final production hook layout,
+- integrated production ROM,
+- BPS release,
+- final implementation start.
+
+Unit 10 requires a separate explicit user approval.
