@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-09「勝敗コード生成元」までレビュー完了**
+**2026-09-09「敗北後表示経路」までレビュー完了**
 
 している。
 
@@ -55,7 +55,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 空き枠境界は、通常の末尾連続空き配置で魔の島9枠、ダイアモンド側1枠。
 - 仕様の変更はなく、旧fixtureで保留した動的証拠を修正版ログへ更新した。
 
-次の旧Work成果物として想定されるのは、結果01/02を分けるstate bitと敗北後state4の表示経路の限定確認。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
+次の旧Work成果物として想定されるのは、state word各bitの書込元と状態表示の対応を追い、結果01/02の意味付けを詰める解析。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -135,6 +135,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_SHERYL_ENTRY_F7_CONNECTION_2026-09-09.md` — map02/AAの0400・0EF7配置と固定戦闘F7への静的接続
 - `research/confirmed/WSC_SHERYL_POSTBATTLE_REVISIT_2026-09-09.md` — F7後event、E4/C2更新、再訪・再戦抑止、C3訂正
 - `research/confirmed/WSC_BATTLE_RESULT_ORIGIN_2026-09-09.md` — battle結果code生成、RAM1FA4受渡し、結果01→state4の静的接続
+- `research/confirmed/WSC_LOSS_DISPLAY_PATH_2026-09-09.md` — C000=0後の限定動的表示確認とstate4内部経路
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
