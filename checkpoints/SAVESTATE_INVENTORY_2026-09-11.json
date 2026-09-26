@@ -60,5 +60,24 @@
     "size": 158264,
     "sha256": "6e4262cc9dc56252cb0a8cb45f4d5838fdebb1257a28902ccb0f9ab87b22bff8",
     "status": "v6 matched parent-dispatch return stop; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_call_v12/timeout_autosave.mss",
+    "size": 129822,
+    "sha256": "f27b40febb539d11b53a5b7338b8f891425696bd19625d4198621f79d64a2ca6",
+    "restore_status": "v13 successfully loaded this exact state",
+    "status": "normal-dialogue progress autosave after runner timeout; superseded by v14 for resume"
+  },
+  {
+    "path": "analysis/work/sfc_call_v14/last.mss",
+    "size": 130003,
+    "sha256": "6f65db1c521d86ee328d0cadd932e447243ea90b3c1bbac3169085c3fd9d2e64",
+    "status": "preferred castle-interior resume state for targeted normal-table opcode1B observation; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_call_v15/last.mss",
+    "size": 124206,
+    "sha256": "b65a29a88038c93bb2beb982d3c5e1c967774cd65b0fa4b288e3dc6e2fc24da0",
+    "status": "item-menu state; not preferred for normal-dialogue continuation; binary not stored in GitHub"
   }
 ]
