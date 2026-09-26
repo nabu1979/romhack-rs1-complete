@@ -1,0 +1,67 @@
+{
+  "source_zip": {
+    "name": "RS1_resume_checkpoint_2026-09-11.zip",
+    "size": 1772875,
+    "sha256": "7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19",
+    "entries": 336,
+    "zip_crc": "pass",
+    "internal_manifest_status": "stale_after_intentional_mesen_removal"
+  },
+  "selected_source_files": [
+    {
+      "path": "checkpoint/RESUME.md",
+      "size": 6311,
+      "sha256": "9dbd065dec4ee965235b1112922fe6f84fe43aef733b40a00b360d8b7cbe214f"
+    },
+    {
+      "path": "checkpoint/restore_sfc_recent.lua",
+      "size": 735,
+      "sha256": "e65bbdcad792c57bd9fff4b6ed0591b67c76d930a747f2f854f59c7297591b04"
+    },
+    {
+      "path": "analysis/tools/sfc_call_context_v2.lua",
+      "size": 1597,
+      "sha256": "4b13e6646f4f7d34590f6d8213fc536ca70405a6d8f90ace6ed9d9ce16d04f22"
+    },
+    {
+      "path": "analysis/work/sfc_call_context_v2.tsv",
+      "size": 1534,
+      "sha256": "8649f1878d39877ae3765d0e6c704ad999e7c7e479a2ef52f5822a559da845cc"
+    },
+    {
+      "path": "analysis/work/stage2_event_context.json",
+      "size": 2024,
+      "sha256": "ea45380d1823f6f7de3134ea39f3dec35813c2b3439bfcf2349d441c7c338789"
+    },
+    {
+      "path": "analysis/work/stage2_id_boundary.json",
+      "size": 1534,
+      "sha256": "2638f951ece0e8dafa851dd622d85c722e1f3958182b1edeeedc100304464137"
+    },
+    {
+      "path": "analysis/tools/build_overlay_poc.py",
+      "size": 5238,
+      "sha256": "eea4b9d199cb7e6d847525accc83827bd93eb72d891d4c5b7c65ccf0029e9281"
+    },
+    {
+      "path": "analysis/tools/verify_original_protection.py",
+      "size": 1845,
+      "sha256": "dea1fab143003da752574ff00e22d028795994f946e06695c4e7f5a114719656"
+    },
+    {
+      "path": "analysis/tools/resolver_matrix.py",
+      "size": 6290,
+      "sha256": "624be8822807de3a1ff8729901bfd72e3f55123b93e67a5114797b9eefd61409"
+    },
+    {
+      "path": "analysis/tools/rs1_f5_audit.py",
+      "size": 2404,
+      "sha256": "c48329dd1d59508dcabe3c06659d500b6f090ffc03e487d641369786a149d109"
+    },
+    {
+      "path": "analysis_wsc/tools/wsc_music_decode.py",
+      "size": 5174,
+      "sha256": "0ec4b3cde9870efc5910305b11ab8706fa9095c2d2992b7ea917776561243381"
+    }
+  ]
+}
