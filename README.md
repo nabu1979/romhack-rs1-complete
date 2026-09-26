@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-11「SFC第2工程 イベント呼出しと識別情報の保持」までレビュー完了**
+**2026-09-11「SFC第2工程 原版サブルーチン呼出し・復帰の動的確認」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。最初の単位では、既存overlay PoCの `index >= 0x0800` を本番の追加event識別条件には使わず、**追加側由来と識別できた要求だけを追加resolverへ送る**契約を第一候補とした。続く静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るため、WSC0400/0404/0405をそのまま追加event IDとして使えないことを確認した。またopcode1Bのsubroutine呼出しは9Bのdepthと8byte間隔のexecution slotに接続し、終了時に親slotへ戻る構造を持つため、追加側識別もslot単位へ結びつける方式が有力。具体的な識別field/RAM、通常event実行時DP、depth上限、abort時復帰は未確定で、次は短い原版subroutine呼出しの動的観測へ進む。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るためWSC0400/0404/0405をそのまま追加event IDにできないこと、opcode1Bが9B depthと8byte execution slotを使って親子文脈を管理することを確認した。続く限定動的試験では、controller設定を修正したrunnerで原版alternate-table route（1684 bit0=1）を観測し、DP=1200、depth `1→2→3→2→1`、親cursor保持、A0A5で親dispatch復帰まで確認した。これによりslot単位provenance案は強く支持されるが、通常会話table（bit0=0）、具体的RAM/marker、depth上限、異常復帰、interruptは未確定。次は通常会話table側を限定確認する。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は復元未検証のためbinary本体をGitHubへ置かず、hashと位置付けだけをcheckpoint台帳に残している。
 
@@ -82,7 +82,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 軽量化ZIPは336 entries / 1,772,875 bytes、ZIP CRC自体は正常。ただしMesen関連削除後に内部 `FILELIST.tsv` / `SHA256SUMS` を再生成していないため、`checkpoint/verify.py` は削除済みファイルをMISSINGとして失敗する。したがってZIP全体をmanifest検証済みとは扱わず、上記の個別抽出物を直接hash確認した資料として扱う。
 
-SFC RecentGamesの `Savestate.mss` は停止直後状態の強い候補だが、復元とCPU frame一致は未検証。既知正常checkpointへはまだ昇格させない。
+SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこからv5/v6の成功系列へ接続した。したがって「復元未検証」は解消。ただし元v2停止瞬間との完全同一性までは独立証明していない。
 
 ## 既存の後方基準
 
@@ -188,6 +188,7 @@ SFC RecentGamesの `Savestate.mss` は停止直後状態の強い候補だが、
 - `research/confirmed/WSC_PHASE1_COMPLETION_2026-09-11.md` — F7戦闘区間を挟んだ0404→E4/C2→0405→field復帰の限定動的接続と、第1工程A/B/C完了
 - `research/confirmed/SFC_PHASE2_EVENT_ID_DISCRIMINATION_BOUNDARY_2026-09-11.md` — 第2工程開始。数値だけの追加event判定を退け、追加側contextでの識別契約を第一候補として整理
 - `research/confirmed/SFC_PHASE2_EVENT_CALL_CONTEXT_RETENTION_2026-09-11.md` — 04xx直接jumpのnative衝突と、9B depth＋8byte execution slotによる親子呼出し・復帰構造を静的確認
+- `research/confirmed/SFC_PHASE2_ORIGINAL_CALL_RETURN_DYNAMIC_2026-09-11.md` — corrected-controller runnerでalternate tableのnested call-returnを動的確認。depth 1→2→3→2→1、親dispatch復帰まで
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
