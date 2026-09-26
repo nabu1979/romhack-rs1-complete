@@ -299,3 +299,27 @@ The insufficient-funds branch event `01C9` ends through the same `40 4B` termina
 This strengthens the rule that provenance reconciliation must follow the engine's actual control-flow outcome rather than blindly mapping every child end to the former parent.
 
 Successful boarding parent-resume remains unconfirmed and no production hook/RAM layout is selected.
+
+
+## Natural ordinary child-return confirmation
+
+A later natural-input field conversation has now confirmed the ordinary return side directly:
+
+`0130 -> 0015 -> 0130`
+
+Observed:
+
+- child0015 reaches current=end at `1A:8B87`,
+- A154 sees depth1,
+- A168 returns depth to0,
+- parent context `1A:E8A7..1A:EB00` survives unchanged,
+- A0A5 is reached with the parent cursor selected again.
+
+This closes the earlier gap where normal-table parent return was known only from an artificial entry-ID fixture.
+
+For provenance design, both relevant outcomes are now grounded in original runtime behavior:
+
+1. **ordinary child return** — parent context survives and is reselected; parent provenance must be restored,
+2. **whole-conversation termination** — `40 4B -> B861 -> STZ $9B -> A0DE`; former parent provenance must not be resurrected.
+
+This still does not finalize RAM layout, hook placement, abnormal-unwind handling, interrupt policy, or added-event encoding.
