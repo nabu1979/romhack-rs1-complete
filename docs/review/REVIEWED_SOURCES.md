@@ -990,6 +990,27 @@
 - Unit2Aは開始済みだが未完了。次の技術課題は候補VM命令の限定意味付けと最初の格納先への接続。
 - 元Work末尾の「この候補が実際にHPを読み出しているか確認する」は歴史的次step提案であり、現在の実行指示として扱わない。
 
+### SFC_HP_copy_path.zip
+
+- Size: `4,613 bytes`
+- SHA-256: `4fd16c351bd8597d02e963e83ee937446d413cfc3c9a35719fc7481ec41e9354`
+- ZIP entries: `4`
+- Expanded total: `8,324 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 3/3一致
+- レビュー結果: **採用（敵record先頭word→RAM2箇所コピーを静的確認。HP役割は強い推定）**
+- 反映先: `research/confirmed/SFC_HP_COPY_PATH_2026-09-12.md` / `checkpoints/SFC_HP_copy_path_checkpoint_2026-09-12.md`
+- VM解釈を更新。前回候補だった `27 96=word read` は撤回し、pointer1396 incrementと確認。
+- enemy index×16 + base8A08、bank1Eで16byte enemy recordを指す経路を確認。
+- record先頭wordを `7F:600E` へcopyし、1396を2進め、1398を進めず同じsource wordを `7F:6010` へ再copy。
+- この局所copyには32767 clamp/saturation/sign-bit rejectionを確認しない。
+- ただしこれは**copy時点だけ**の結論で、HP40000のbattle arithmetic安全性を意味しない。
+- `600E=current HP`、`6010=max HP` は対になった参照と初期化形から強い推定。役割確定はdamage/heal/death接続待ち。
+- literal `0E60/1060` xref候補は保存したが、全てをsemantic xrefとして扱わない。
+- HP40000安全性、修正要否、SFC安全上限は引き続き未確定。
+- Unit2Aは進行中・未完了。次に必要なのは600E/6010の役割確定とdamage/defeat経路への限定接続。
+- 元Work末尾の「両領域の役割を確定し、ダメージ・撃破判定へ接続」は歴史的次step提案であり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「HP読出し候補の切分け」までレビュー済み。Unit 2Aは**進行中・未完了**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
+2026-09-12「敵record先頭word→7F:600E/6010コピー経路」までレビュー済み。Unit 2Aは**進行中・未完了**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
