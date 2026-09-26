@@ -1,24 +1,136 @@
 # rs1-complete
 
-SFC版『ロマンシング サ・ガ』完全版プロジェクトの、確認済み成果を共有・継承するためのリポジトリ。
+SFC版『ロマンシング サ・ガ』を基準に、WSC版で公式に追加・補完された要素を必要最小限の差分で統合する「完全版」プロジェクト。
 
-このリポジトリの main には、ユーザーが確定した内容、または根拠を確認してレビュー済み・検証済みの資料だけを置く。
+## このプロジェクトで何をしているか
 
-推論、未検証の実装、中断状態、検討途中の案は、確認済み成果として登録しない。
+基準は **SFC版 Rev.1** とする。
 
-## 現在の資料
+目標は、SFC版の既存ストーリー、会話、イベント、ゲーム性、映像・音響上の雰囲気を可能な限り維持しながら、WSC版で公式に追加・補完された要素をSFC版へ戻すこと。
+
+現在の主要対象には、少なくとも次が含まれる。
+
+- シェラハ戦
+- 光のダイアモンド
+- 魔のエメラルド
+- WSC版で正常化されたデステニィストーン関連機能
+- 上記追加要素を成立させるために必要なイベント、敵、画像、音楽、状態管理
+
+G&S 6.5等の既存改造は技術資料・比較対象として利用するが、実装基盤そのものとはしない。独自ストーリー、独自バランス調整、既存要素の無関係な改変は原則として対象外。
+
+完成ROMそのものだけでなく、ROM解析、実装判断、検証方法を再現可能な形で残し、別のChat・Work・Codexでも継続できる状態を作ることも目的とする。
+
+## 現在このリポジトリで行っていること
+
+旧GPT Workで進めた解析・PoC・検証成果を、**古いものから1件ずつ時系列に再レビューしてGitHubへ移行している**。
+
+各成果物について次を行う。
+
+1. 元成果物そのものを確認する。
+2. 必要な場合だけChatExportから前後関係、後続の訂正、失敗理由を検索する。
+3. 現在のGitHub資料と照合する。
+4. 確認済み事実、未確定事項、推論、設計判断、後に訂正された結果を分離する。
+5. 確認できた内容だけを `research/confirmed/`、`tools/`、`checkpoints/` 等へ反映する。
+6. `docs/review/REVIEWED_SOURCES.md` に「どこまでレビュー済みか」を記録する。
+
+**時系列はレビュー順であり、正しさの優先順位ではない。** 後続成果物で古い結果が訂正された場合は、訂正関係をGitHub側へ反映する。
+
+## 現在のレビュー位置
+
+`docs/review/REVIEWED_SOURCES.md` が進捗の基準。
+
+2026-09-26時点では、
+
+**2026-09-09「魔の島分岐試験訂正」までレビュー完了**
+
+している。
+
+直近で確認された訂正は次の通り。
+
+- 魔の島渡航分岐は、修正版fixtureでAD=0〜15の全16件が静的解析と一致。
+- AD=0〜7は渡航依頼側、AD=8〜15はイベント02A8側。
+- 以前の12一致/4不一致はゲーム仕様ではなく旧fixtureの入口設定問題。
+- 同じ旧fixtureを使用していた過去のシェリル・空き枠13ケースの動的PASSは、再検証対象へ戻した。
+- 静的解析結果まで破棄したわけではない。
+
+次の旧Work成果物として想定されるのは、修正版fixtureによる過去13ケースの再検証。ただし、実際のレビュー順はユーザーが提示する次の成果物を優先する。
+
+## 既存の後方基準
+
+時系列レビューより先の2026-09-23には、シェリル会話からシェラハ戦、勝利、PUB復帰、戦闘後会話まで接続した既知正常状態がすでに存在する。
+
+- `research/confirmed/SFC_Sheryl_field_battle_connection_2026-09-23.md`
+- `checkpoints/SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.md`
+
+ただし、9/23の結果を使って9/8〜9/9の途中成果物を無条件に正当化しない。旧Work成果物は順番にレビューする。
+
+## ChatExportの扱い
+
+旧Work会話の一次ログを以下に保存している。
+
+`archive/source-logs/ChatExport_2026-09-24.zip`
+
+これは**正規仕様でも確認済み技術資料でもない**。
+
+用途は、元Work成果物レビュー時に以下を検索すること。
+
+- 前後関係
+- 後の訂正
+- 失敗理由
+- offset / hash / filename
+- 後続で維持されたか否定されたか
+
+166,195行を毎回読み込まず、対象成果物名、日付、offset、hash、固有語などで必要箇所だけ検索する。
+
+詳細な扱いは `docs/operations/WORKFLOW.md`、ファイル識別情報は `archive/source-logs/README.md` を参照する。
+
+## Chat / Work / Codex / GitHub / Mesen の役割
+
+- **Chat**: 要件整理、仕様判断、旧成果物レビュー、設計レビュー。
+- **Work**: 未知の技術事項の探索・調査。
+- **Codex**: 実装、builder、静的検証、自動化可能なテスト。
+- **GitHub**: レビュー済み仕様、確認済み調査結果、実装、検証記録の共有基盤。
+- **ユーザー + Mesen**: エミュレータ上の動的・最終確認。
+
+詳細は `docs/operations/WORKFLOW.md` を参照する。
+
+## 新しいChat / Work / Codexから再開する方法
+
+長い会話HANDOFFを前提にしない。
+
+1. この `README.md` を読む。
+2. `docs/operations/WORKFLOW.md` で運用ルールを確認する。
+3. `docs/review/REVIEWED_SOURCES.md` でレビュー済み位置を確認する。
+4. 必要な `research/confirmed/` またはcheckpointを読む。
+5. 次の未レビュー成果物から継続する。
+
+これでChatが上限に達しても、GitHubを共有すれば再開できる。
+
+## GitHubへ登録する基準
+
+確認済み成果として扱うのは、原則として次のもの。
+
+- ユーザーが確定した仕様・運用方針
+- 根拠を確認しレビュー済みの技術資料
+- 検証済みの実装・検証記録
+- 既知正常状態を特定するhash、manifest、再現情報
+
+推論、未検証実装、中断状態、検討途中の案は確認済み成果へ昇格させない。
+
+例外として `archive/source-logs/` には、位置付けを明示した一次ログを未レビュー原資料として隔離保存できる。
+
+## 現在の主要資料
 
 - `docs/operations/WORKFLOW.md` — 現行のGitHub中心運用
 - `docs/review/REVIEWED_SOURCES.md` — 元Work成果物のレビュー進捗
-- `research/confirmed/GS65_STATIC_FACTS_2026-09-08.md` — 9/8 G&S静的解析から抽出した確認済み事実
-- `research/confirmed/WSC_PRIMARY_FACTS_2026-09-08.md` — 9/8 WSC一次資料解析から抽出した確認済み事実
-- `research/confirmed/OVERLAY_RESOLVER_POC_2026-09-08.md` — 9/8 resolver overlay PoCの確認済み範囲
-- `research/confirmed/WSC_MAGIC_ISLAND_COMPLETION_FLAG_2026-09-09.md` — 魔の島終了状態と渡航会話への静的接続
+- `archive/source-logs/README.md` — ChatExport等の一次ログの識別情報
+- `research/confirmed/GS65_STATIC_FACTS_2026-09-08.md` — G&S静的解析から抽出した確認済み事実
+- `research/confirmed/WSC_PRIMARY_FACTS_2026-09-08.md` — WSC一次資料解析から抽出した確認済み事実
+- `research/confirmed/OVERLAY_RESOLVER_POC_2026-09-08.md` — resolver overlay PoCの確認済み範囲
+- `research/confirmed/WSC_MAGIC_ISLAND_COMPLETION_FLAG_2026-09-09.md` — 魔の島終了状態・渡航会話分岐と修正版16ケース
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
 - `tools/rs1_charset.py` / `tools/text_runs.py` — 文字列解析補助
-- `checkpoints/rs1_overlay_poc_checkpoint_2026-09-08.md` — overlay PoC ZIPのレビュー済み識別・検証情報
-- `checkpoints/WSC_magic_completion_checkpoint_2026-09-09.md` — 魔の島終了状態checkpointの識別・検証情報
-- `research/confirmed/SFC_Sheryl_field_battle_connection_2026-09-23.md` — 9/23の既知正常状態についてレビュー済みの検証報告
-- `checkpoints/SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.md` — 9/23チェックポイントの識別・検証情報
+- `research/confirmed/SFC_Sheryl_field_battle_connection_2026-09-23.md` — 9/23の既知正常状態
+- `checkpoints/SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.md` — 9/23 checkpoint識別・検証情報
