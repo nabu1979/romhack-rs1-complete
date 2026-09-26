@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-12「HP32767/32768/40000境界値実行試験」までレビュー完了**
+**2026-09-12「アイシャ敗北→救済加入→強制再戦開始」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。工程0の共通試験とUnit1の自然通常会話0130→0015→0130はPASS。Unit2Aではcurrent/max HP、減算、0下限、回復上限、unsigned比較、HP0分岐を接続してPASS。続くUnit2Bでは人工CPU/WRAM fixtureで原版VM/native演算を26ケース実行し、32767・32768・40000の保持、減算、overkill→0、heal cap、zero/positive branchが全件期待値一致した。reviewed arithmetic pathについて**HP40000用patchは不要**で、32767へfallbackする根拠もない。full suiteは観測完了後にouter timeoutでexit124だったためclean exitとは扱わないが、保存したcase26を別runでreplayし40000-7233=32767を再確認してexit0。したがってUnit2BはPASS/完了。ただしnormal battle entry、敵消去、勝敗確定、battle return、display、global safe max、F5は未確認。承認済み計画上の次単位はUnit2C「敵形式・F5限定監査」だが未着手。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2Bでは32767/32768/40000の26境界ケースが全件期待値一致し、reviewed arithmetic pathはHP40000 patch不要。続く原版アイシャ敗北実測では、通常入力の戦闘でHP1→0となり `C6DA→C6F3→9902→C6F4→CF8A→D030`、status00→20、戦闘終了→草原復帰→入力なし救済NPC加入→Aisha1/50・加入者100/100→敵2体との強制再戦開始まで確認した。これはUnit3の原版敗北側baselineとして保持するが、enemy defeat/victoryやShelah固定戦闘復帰を証明しない。同じ敗北を繰り返す必要はない。なお旧expected MesenCore実体がtruncated ELFになっていたため、旧hashを上書きせずrecovery core/runnerを別同定し、互換確認は今回経路に限定した。承認済み計画上の次単位は引き続きUnit2C「敵形式・F5限定監査」。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -200,6 +200,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_HP_COPY_PATH_2026-09-12.md` — enemy record先頭word→7F:600E/6010の同値copyを確認。後続解析でcurrent/max HP役割を確定
 - `research/confirmed/SFC_HP_ARITHMETIC_PATH_2026-09-12.md` — current/max HP、減算、回復上限、unsigned比較、HP0分岐を接続。Unit2A完了
 - `research/confirmed/SFC_HP_BOUNDARY_RUNTIME_2026-09-12.md` — 32767/32768/40000の26境界ケースを原版演算経路で実行。reviewed pathはHP40000 patch不要、Unit2B完了
+- `research/confirmed/SFC_AISHA_DEFEAT_RESCUE_2026-09-12.md` — 自然敗北でHP0分岐→草原復帰→救済加入→強制再戦開始を確認。Unit3原版loss baseline、target fixed battleは未確認
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
