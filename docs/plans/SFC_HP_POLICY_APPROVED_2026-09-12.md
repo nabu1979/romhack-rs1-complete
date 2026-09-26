@@ -150,3 +150,22 @@ Unit1: complete.
 Unit2: **not started in this policy review**.
 
 The old Work response's request to begin HP processing analysis is historical workflow text, not a current user instruction.
+
+
+## 2026-09-27 reviewed progress
+
+Unit2A is now **PASS / complete**.
+
+For the reviewed path, current/max HP storage, unsigned subtraction, heal cap, and zero judgment are connected. No 32767-specific failure was found in those operations.
+
+This does **not** yet approve HP40000 as battle-safe.
+
+Unit2B boundary runtime testing remains required before the final HP decision.
+
+Current status:
+
+- Unit0: complete
+- Unit1: complete
+- Unit2A: complete
+- Unit2B: planned next / not started
+- Unit2C: not started
