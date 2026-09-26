@@ -886,6 +886,27 @@
 - screen上NPC、natural interaction→0355、current Ismas stateからのreachabilityは未確認。
 - 元Work末尾の「イスマス序盤からオービルへ行けるか」は歴史的な確認質問であり、現在ユーザーへの質問・次taskとして扱わない。
 
+### SFC_gray_boat_call.zip
+
+- Size: `736,093 bytes`
+- SHA-256: `64e52caf8525effd753bd6674a744b4e5d641a20874f1247da1891c451ee0b16`
+- ZIP entries: `28`
+- Expanded total: `1,980,660 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 27/27一致
+- レビュー結果: **採用（自然入力で通常フィールド親→子呼出し確認。親再開は未確認）**
+- 反映先: `research/confirmed/SFC_NATURAL_FIELD_CHILD_CALL_2026-09-12.md` / `checkpoints/SFC_gray_boat_call_checkpoint_2026-09-12.md`
+- 3 bounded runはいずれもexit code0。ROM patch・CPU/RAM注入・人工event-ID差し替えなし。
+- frame2517に通常resolverでevent0130、mode1684=00、DP1200、depth0を観測。
+- frame2519にB385→B399→9FF7/A01Aでchild0015へ。depth0→1、child Y=0008。
+- parent slotは `1A:E8A7..1A:EB00` を保持し、child slotは `1A:8B48..1A:8B87` を使用。
+- これは人工fixture0046→002Eとは独立した自然入力のnormal-table child-call証拠。
+- decline選択後、ID01FFを同じdepth1で解決し、A0DE時にはdepth0へ戻る。後に9FB0を観測し、最終画面は同じfield/boat areaへ復帰。
+- ただしA154/A168→parent A0A5の通常child-end resumeは観測されず、PARENT_RESUMED markerもない。parent0130のE8A7以降再開は未確認。
+- decline branchが会話全体を終了するという解釈は強い推定で、途中全instructionの連続traceではない。
+- source screenshotは船案内promptと「のらない／のる」を保持するがbinary画像本体はGitHub未登録。ZIP identity/hashで追跡。
+- 元Work末尾の「のる側を静的確認する」は歴史的な次step提案であり、現在のユーザー依頼として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「event0355の配置照合」までレビュー済み。Unit 1は進行中・未完了。次の実行単位は、この旧Work質問から自動選択せずChatで明示的に決める。
+2026-09-12「自然フィールド会話0130→子0015」までレビュー済み。Unit 1は**自然child call確認済み／parent resume未確認**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
