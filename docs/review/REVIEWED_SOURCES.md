@@ -541,6 +541,24 @@
 - 次の成果物 `WSC第1工程_戦闘後フィールド復帰の限定確認.md` の存在と目的だけ確認。内容は先取りして確定資料へ入れていない。
 - 元Work記録では `sheryl_postbattle_retention.json` と `WSC_sheryl_retention_checkpoint.zip` も作成されているが、今回は実体未取得のため未レビュー。
 
+
+
+### WSC第1工程_戦闘後フィールド復帰の限定確認.md
+
+- SHA-256: `e11b02d31bfbf91981473dc50cf8cec94d6e392deabaca9d5f7690a3ac9adca3`
+- Size: `3,445 bytes`
+- レビュー結果: **採用**
+- 反映先: `research/confirmed/WSC_SHERYL_FIELD_REENTRY_2026-09-10.md`
+- field再入場は3E1ADA、全初期化3E19CEとは別経路。battle後に全NPC/eventを初期化してからpost-eventを処理するmodelは採用しない。
+- F0C0!=FFFFかつC000=2ならpost-eventを呼び、F191=3でevent実行loopへ進んだ後、0x3E1C2FでF0C0=FFFF。post-event IDは呼出し前ではなく実行後にclear。
+- NPC後始末3E07EFの直接書込み先に+5F会話ID、+54/+56座標はない。描画/登録linkやresource解除で論理NPC dataを保持する構造と**強く整合**する。
+- ただし3F3A7Eにはlink先への間接書込みがあるため、任意の壊れたlinkまで不変とは主張しない。
+- native80によるactor+5F=0400 NPC再検索との整合は強いが、実際のF7全区間でのNPC保持・再検索成功は動的未観測。
+- 0404→E4/C2更新→0405の既確認接続は維持。今回確定した主眼はF0C0 clear時点とfield復帰経路。
+- 第1工程全体はまだ完了扱いにせず、次は追加台詞の未確定文字・話者・表示対象へ進む。
+- 元Work記録では `sheryl_field_reentry.json` と `WSC_sheryl_field_reentry_checkpoint.zip` も作成されているが、今回は実体未取得のため未レビュー。
+- 次の成果物 `WSC第1工程_追加台詞の字形と話者の照合.md` の存在と目的だけ確認。内容は先取りして確定資料へ入れていない。
+
 ## 次のレビュー位置
 
-2026-09-10 の「シェリル戦闘前後の参照対象」まで完了。
+2026-09-10 の「戦闘後フィールド復帰の限定確認」まで完了。
