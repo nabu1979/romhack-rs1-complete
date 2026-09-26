@@ -30,6 +30,49 @@
 - 2026-09-26レビュー時に、構文コンパイル、literal record、RLE record、EOF後3-byte truncate、CLIでの適用・JSON出力を人工fixtureで確認。
 - このレビューでは実物のG&S IPSを再投入していないため、2026-09-08時点のG&S解析値そのものの再計算までは行っていない。
 
+### WSC版一次資料解析とSFC実装方式評価_2026-09-08.md
+
+- SHA-256: `169fc05984cd1630095716a285819a7be24e138d12b7981e6e3ea2a6c3c44925`
+- レビュー結果: **部分採用**
+- 理由: ROM直接確認、外部照合、未確定事項、設計判断が同一文書に含まれるため、原文全体を確認済み事実としては登録しない。
+- 反映先: `research/confirmed/WSC_PRIMARY_FACTS_2026-09-08.md`
+- 確認済みとして抽出: WSC ROM identity、Destiny Stone records、Magic Island event anchors、Sheraha F5 core stats、fixed battle F7、music ID 30とsequence/track boundaries。
+- 確認済みにしない: 案3の最終採用、2MiB確定、8-byte差分だけで実戦耐性まで正常化すること、HP40000のSFC側実装可否、F5全経路安全性、画像・音楽command semantics。
+
+### rs1_wsc_structure.yaml
+
+- SHA-256: `236e8af543f0b1fe8671e7f9771a1b483d974a6dfea0b47cdc9a97f7233ab871`
+- レビュー結果: **証拠資料として採用**
+- 反映先: `research/evidence/rs1_wsc_structure_2026-09-08.yaml`
+- 理由: ROM identity・主要table・official addition anchorsを機械可読で保持し、confidence欄で `event_sequence=rom_direct_with_opcode_semantics_pending`、`graphics=unresolved` を明示している。
+- このYAML単体を最終仕様とは扱わない。
+
+### wsc_probe.py
+
+- SHA-256: `0338148da48f51d5b56bb1a50facd43d7ae59387260ea6d1658b74259f733245`
+- レビュー結果: **採用**
+- 反映先: `tools/wsc_probe.py`
+- read-only tool。ROM identity、石records、F5、event anchors、F7、music tableを出力する。
+- 2026-09-26レビュー時に構文コンパイルと人工4MiB WSC fixtureで実行し、checksum、HP40000、core stats、JSON出力を確認。
+- 制限: WSC入力はsize `0x400000` しか拒否条件がなく、期待SHA-256を強制しない。SFC入力にもhash/size gateはない。実使用時は出力されたidentityを基準hashと照合する必要がある。
+- 今回は実物WSC/SFC ROMを再投入していないため、元解析結果の再計算ではない。
+
+### rs1_charset.py
+
+- SHA-256: `c1bde1fb6bd6a17b8d15a61ca005782b3292344fc527e0e61b91cf00a043fa8d`
+- レビュー結果: **採用**
+- 反映先: `tools/rs1_charset.py`
+- 2026-09-26レビュー時に構文コンパイルと、one-byte + `0x3F` prefixを含む人工文字列のencode/decodeを確認。
+- 制限: 同じ字形がone-byte表とKANJI表の両方にある場合、`encode()` はone-byte側を優先する。したがって文字列の意味的round-tripには使えるが、元byte列の一意な再生成器としては扱わない。
+
+### text_runs.py
+
+- SHA-256: `ee31b5174bfcb3711f8172961628a7f158c7ca2e64a81482f396dbef5e4d4dd4`
+- レビュー結果: **採用**
+- 反映先: `tools/text_runs.py`
+- 2026-09-26レビュー時に構文コンパイルと人工byte列からのoffset付きrun抽出を確認。
+- これはopcode decoderではなく、mixed bytecode中の「文字らしい連続列」を拾うheuristic tool。抽出結果だけでevent semanticsを確定しない。
+
 ## 次のレビュー位置
 
-2026-09-08 のこの成果物セットまで完了。
+2026-09-08 のWSC一次資料解析セットまで完了。
