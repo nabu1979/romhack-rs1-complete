@@ -1,0 +1,58 @@
+{
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "status": "Static structure consistent on two selected maps; SFC loader semantics and target rendering not dynamically verified",
+  "maps": [
+    {
+      "map_index": "0A",
+      "start": "0C06BF",
+      "end_exclusive": "0C0773",
+      "header_raw": "65 14 40 15 02 00 00 2e 00 08 64",
+      "selector": 5,
+      "target": {
+        "offset": "0C074C",
+        "raw": "48 00 24 0e 0e 12 4d 03 01 00",
+        "short": false,
+        "candidate_event": "034D",
+        "candidate_xy": [36,14]
+      },
+      "candidate_name_index": "2E",
+      "candidate_name_offset": "0E6EB0",
+      "candidate_name_raw": "bd c8 da c8 ff ff ff ff"
+    },
+    {
+      "map_index": "15",
+      "start": "0C0C7D",
+      "end_exclusive": "0C0CF2",
+      "header_raw": "6b 26 1a 27 00 00 00 2f 5c 07 70",
+      "selector": 16,
+      "target": {
+        "offset": "0C0CB6",
+        "raw": "00 0f 3c 4d 04 0d 55 03 00",
+        "short": false,
+        "candidate_event": "0355",
+        "candidate_xy": [60,77]
+      },
+      "candidate_name_index": "2F",
+      "candidate_name_offset": "0E6EB8",
+      "candidate_name_raw": "c0 f6 72 e4 ff ff ff ff"
+    }
+  ],
+  "evidence_levels": {
+    "direct": [
+      "map index15 placement block contains parsed event0355 record at 0C0CB6"
+    ],
+    "strong_inference": [
+      "name index2F is Orville under the fixed-width name-table interpretation",
+      "0355 initial placement coordinate is (60,77) under the bounded record-format interpretation",
+      "0355 likely belongs to an Orville guide/ship-information NPC when combined with child006E/0070 text"
+    ],
+    "unconfirmed": [
+      "runtime loader semantics",
+      "on-screen NPC identity",
+      "current coordinate/facing",
+      "visibility/condition fields",
+      "natural interaction reaches event0355",
+      "reachability from current Ismas state"
+    ]
+  }
+}
