@@ -102,7 +102,7 @@ Mesen関連binary/sourceは軽量化で削除されている。互換性参照�
 
 `resolver_matrix.py` は当時の外部headless runnerを要求するため、このGitHub回収物単独では動的実行できない。
 
-## 保存しなかっっもの
+## 保存しなかったもの
 
 - ROM本体・派生ROM
 - Mesen binary/source/builddeps/home
