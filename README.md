@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-10「魔の島名称参照の限定照合」までレビュー完了**
+**2026-09-10「シェリル台詞のSFC照合」までレビュー完了**
 
 している。
 
@@ -59,7 +59,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 終了条件監査では第1工程を未完了と判定。残件は (1) Magic Island取得・脱出・再実行防止、(2) 追加台詞のSFC新旧・話者確定、(3) Sheryl系列の最終接続の3単位へ集約した。
 - Magic Islandは0406の提案時空き9枠に加え、石消去後のmapF4 native接触側にも `C0=2 && 3F=0` を使う制限があるため、event command列だけを完全な取得条件表とは扱わない。
 
-次の旧Work成果物として想定されるのは、Sheryl系列の対象台詞をSFC原版と照合する `WSC第1工程_シェリル台詞のSFC照合.md`。実際のレビュー順はユーザーが提示する次の成果物を優先する。
+次の旧Work成果物として想定されるのは、終了条件A/B/Cを最新の解析・試験・動画根拠へ再対応させる `WSC第1工程_終了条件再監査_2026-09-10.md`。実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -155,6 +155,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_MAGIC_ISLAND_SFC_EXISTING_TEXT_MATCHES_2026-09-10.md` — Magic Island 28断片のうち初回7断片をSFC既存本文として確認、句読点shift仮説訂正
 - `research/confirmed/WSC_MAGIC_ISLAND_CONTEXT_TEXT_MATCHES_2026-09-10.md` — 空白・改行差を吸収してさらに2断片を既存本文と確認。計9断片
 - `research/confirmed/WSC_MAGIC_ISLAND_NAME_REFERENCE_TEXT_AUDIT_2026-09-10.md` — 2D B0/E8の限定名称展開で残る19断片の追加一致0件。19断片は追加系列候補として保持し全域不存在証明はしない
+- `research/confirmed/WSC_SHERYL_SFC_TEXT_COMPARISON_2026-09-10.md` — Sheryl 59断片を15種類へ集約。SFC部分対応候補2種類、追加系列候補13種類、原文保持
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
