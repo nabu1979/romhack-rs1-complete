@@ -169,3 +169,34 @@ Current status:
 - Unit2A: complete
 - Unit2B: planned next / not started
 - Unit2C: not started
+
+
+## 2026-09-27 boundary-runtime result
+
+Unit2B is now **PASS / complete**.
+
+For the reviewed original arithmetic path:
+
+- 26/26 artificial Mesen cases passed,
+- 32767 / 32768 / 40000 boundaries behaved as expected,
+- HP40000 survives the tested subtraction/heal-cap/zero-branch logic,
+- no local HP40000 arithmetic correction is required,
+- this test does not require fallback to32767.
+
+Current HP implementation policy therefore becomes:
+
+> retain WSC HP40000 and add no HP arithmetic patch unless a later real-battle integration check reveals a separate concrete failure.
+
+This is not a claim that40000 is the global SFC maximum or that65535 is safe.
+
+The full 26-case suite process exit was124 because of the outer runner timeout after observations completed. A separately saved case26 replay completed with exit0. Both facts are retained.
+
+Current status:
+
+- Unit0: complete
+- Unit1: complete
+- Unit2A: complete
+- Unit2B: complete
+- Unit2C: planned next / not started
+
+Real-battle defeat/removal/victory/battle-return remains unconfirmed.
