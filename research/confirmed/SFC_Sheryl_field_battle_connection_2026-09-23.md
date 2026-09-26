@@ -74,3 +74,22 @@ C2等のWSC状態番号をSFCでそのまま使用できるとはまだ判断し
 - 検査：`analysis/work/sheryl_event/verify_connection.py` / `validation.json`
 - 試作ROM SHA-256：`b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749`
 - エミュレータcore SHA-256：`15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57`
+
+
+## 2026-09-27 review note: HP40000 safety remains unproven
+
+The observed prototype used maxHP40000 and a reduced remaining HP for the final victory sequence.
+
+This does **not** establish:
+
+- an SFC safe upper limit of 40000,
+- an SFC safe upper limit of 32767,
+- the presence or absence of a signed-limit defect,
+- that full damage/healing/defeat arithmetic works across the relevant boundaries,
+- that an HP patch is required.
+
+Current HP policy is maintained in:
+
+`docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md`
+
+The HP storage/processing path must be mapped before any of those conclusions are promoted.
