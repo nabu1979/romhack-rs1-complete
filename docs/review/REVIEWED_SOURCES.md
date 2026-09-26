@@ -93,7 +93,8 @@
 - ROM本体・compiled Mesen binaryなし。
 - report、builder、protection verifier、resolver matrix、static tests、F5 audit、song30 decoder、runner source、保存済み結果を含む。
 - 内包reportは別添Markdownとbyte-identical。
-- 反映先: `checkpoints/rs1_overlay_poc_checkpoint_2026-09-08.md` および同ZIP。
+- 反映先: `checkpoints/rs1_overlay_poc_checkpoint_2026-09-08.md`
+- ZIP本体はGitHubへは登録せず、SHA-256・サイズ・構造・CRC検査結果をmanifestへ記録。
 - 2026-09-26レビュー時、含まれるPython 6本は構文compile成功。実SFC/WSC ROMは再投入していない。protection verifierのみ人工1MiB fixtureでpass/reject/truncationを再試験。
 
 ## 次のレビュー位置
