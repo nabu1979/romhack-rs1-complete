@@ -1,0 +1,26 @@
+{
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "method": "Static interpretation supported by ROM bytes; no dynamic execution",
+  "confirmed": {
+    "current_hp": "7F:600E + slot*0x100",
+    "maximum_hp": "7F:6010 + slot*0x100",
+    "damage": "current = max(current - u16[13D7], 0)",
+    "healing": "current = min(current + u16[13D7], maximum)",
+    "comparison_class": "unsigned multi-byte carry/equality in reviewed path",
+    "local_32767_clamp_found": false,
+    "zero_judgment": "after subtraction, current>0 continues; current==0 enters additional processing and battle-slot state update",
+    "zero_state_update": "OR 0x20 into 7F:600D + slot*0x100 in reviewed path"
+  },
+  "important_limits": [
+    "bit20 semantic name not assigned",
+    "separate path writes bit80 and must not be conflated",
+    "full defeat processing not traced",
+    "battle return not traced",
+    "HP display not traced",
+    "not all HP callers/paths traced",
+    "HP40000 not yet dynamically tested"
+  ],
+  "unit2a": "PASS",
+  "unit2b": "not_started",
+  "unit2b_candidate_values": [32767,32768,40000]
+}
