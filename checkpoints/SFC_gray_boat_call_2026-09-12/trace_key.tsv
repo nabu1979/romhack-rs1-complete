@@ -1,0 +1,16 @@
+phase	frame	tag	PC	D	X	Y	depth	mode	context
+contact	2517	WATCH_9FF7	00:9FF7	1200	0130	0020	0	00	root prior context
+contact	2517	WATCH_A01A	00:A01A	1200	0130	0000	0	00	root resolver
+contact	2517	WATCH_A070	00:A070	1200	0000	0000	0	00	parent current=1A:E89C end=1A:EB00
+contact	2519	WATCH_B385	00:B385	1200	0016	0000	0	00	parent current=1A:E8A4
+contact	2519	WATCH_B399	00:B399	1200	0000	0000	1	00	parent current=1A:E8A7
+contact	2519	WATCH_9FF7	00:9FF7	1200	0015	0000	1	00	child0015 request
+contact	2519	WATCH_A01A	00:A01A	1200	0015	0008	1	00	child0015 resolver
+contact	2519	WATCH_A070	00:A070	1200	0008	0008	1	00	child current=1A:8B48 end=1A:8B87; parent unchanged
+contact	2613	BOUNDED_STOP	00:8488	1200	00F9	0020	1	00	choice displayed; parent E8A7/EB00 preserved
+decline	2617	WATCH_A01A	00:A01A	1200	01FF	0008	1	00	choice target same depth
+decline	2617	WATCH_A070	00:A070	1200	0008	0008	1	00	child context replaced with 1B:8B49..8B4B
+decline	2619	WATCH_A0DE	00:A0DE	1200	0008	0020	0	00	parent slot E8A7/EB00; child slot 1B:8B4A..8B4B
+decline	2733	BOUNDED_STOP	00:8488	1200	00F8	0020	0	00	conversation closing
+finish	2735	WATCH_9FB0	00:9FB0	1200	01CE	0020	0	00	field-control return point
+finish	2853	BOUNDED_STOP	00:8488	1200	00F8	0020	0	00	field restored; no PARENT_RESUMED marker
