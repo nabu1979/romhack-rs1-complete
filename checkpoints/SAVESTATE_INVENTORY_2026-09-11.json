@@ -232,5 +232,26 @@
     "sha256": "0517b76b7991ab5050c090c7482dd80a8fec296ed11e53f3e9c9d49191520363",
     "restore_status": "not separately reloaded in source unit",
     "status": "stop at parent0130 dispatcher A0A5 after natural child0015 return; first resumed parent opcode not yet executed; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_hp_boundary/case_26_start.mss",
+    "size": 130392,
+    "sha256": "f5a38f38aab835e5988f9d50ba97ea28e31edfbbc3bcbfb2b0c20bc20599f5e9",
+    "restore_status": "successfully reloaded by standalone replay",
+    "status": "artificial Unit2B case26 start: HP40000/max40000/amount7233; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_hp_boundary/case_26_end.mss",
+    "size": 130421,
+    "sha256": "70032ecfa8081da0012c4fc4aa91fb3223eb50bec6ec8adb30853d7240d3d44c",
+    "restore_status": "not separately replayed",
+    "status": "full-suite artificial case26 end state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_hp_boundary/replay_end.mss",
+    "size": 124987,
+    "sha256": "f43eb233e420bf36990fa5dddcfdef9eeced5b929e7fc4bd038b4f56dafd723d",
+    "restore_status": "created at successful standalone replay end",
+    "status": "case26 replay PASS state after HP40000-7233=32767; replay process exit0; binary not stored in GitHub"
   }
 ]
