@@ -1,0 +1,75 @@
+schema_version: 1
+status: primary_source_analysis_checkpoint
+rom:
+  platform: WonderSwan Color
+  size: 0x400000
+  crc32: 9C98D97D
+  md5: a4862ef07e13231ae429a98ef667a74a
+  sha1: 06fcc9aad3ae478db6eed27621af4f56a6488a67
+  sha256: 82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412
+  external_header: false
+  cartridge_header:
+    start: 0x3FFFF6
+    size: 10
+    checksum: 0x0889
+    checksum_valid: true
+tables:
+  item_names:
+    start: 0x1D1000
+    count: 256
+    record_size: 10
+  monster_names:
+    start: 0x1D2720
+    count: 256
+    record_size: 10
+  armor_properties:
+    start: 0x1D4890
+    record_size: 5
+  destiny_stone_properties:
+    start: 0x1D5070
+    count: 10
+    record_size: 5
+  fixed_battles:
+    start: 0x1E23D8
+    first_id: 0x80
+    count: 128
+    record_size: 2
+  enemy_records:
+    start: 0x1F0000
+    count: 256
+    record_size: 0x28
+  enemy_graphic_frame_class:
+    start: 0x1F2800
+    count: 256
+    record_size: 1
+  music_pointers:
+    start: 0x340018
+    count_confirmed_through: 0x30
+    record_size: 4
+official_additions:
+  diamond:
+    item_id: 0xE4
+    property_offset: 0x1D5084
+  emerald:
+    item_id: 0xE8
+    property_offset: 0x1D5098
+  sheraha:
+    enemy_id: 0xF5
+    enemy_record: 0x1F2648
+    fixed_battle_id: 0xF7
+    fixed_battle_record: 0x1E24C6
+    music_id: 0x30
+    music_sequence: 0x330000
+    music_channel_offsets: [0x000D, 0x01B8, 0x05D2, 0x0878]
+event_anchors:
+  magic_island_eight_stone_condition: 0x0B502A
+  magic_island_stone_removal: 0x0A2578
+  escape_restore_plus_emerald: 0x0B33E4
+  emerald_reclaim_dialogue: 0x0B932A
+confidence:
+  rom_identity: rom_direct
+  item_records: rom_direct
+  enemy_core_stats: rom_direct
+  event_sequence: rom_direct_with_opcode_semantics_pending
+  music_identity: rom_direct_plus_wsr_cross_check
+  graphics: unresolved
