@@ -17,6 +17,6 @@ SFC版『ロマンシング サ・ガ』完全版プロジェクトの、確認�
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
 - `tools/rs1_charset.py` / `tools/text_runs.py` — 文字列解析補助
-- `checkpoints/rs1_overlay_poc_checkpoint_2026-09-08.md` / `.zip` — レビュー済みoverlay PoC checkpoint
+- `checkpoints/rs1_overlay_poc_checkpoint_2026-09-08.md` — overlay PoC ZIPのレビュー済み識別・検証情報（ZIP本体はGitHub未登録）
 - `research/confirmed/SFC_Sheryl_field_battle_connection_2026-09-23.md` — 9/23の既知正常状態についてレビュー済みの検証報告
 - `checkpoints/SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.md` — 9/23チェックポイントの識別・検証情報
