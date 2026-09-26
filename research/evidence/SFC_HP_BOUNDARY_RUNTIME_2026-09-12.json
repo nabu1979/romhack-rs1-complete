@@ -1,0 +1,42 @@
+{
+  "status": "Unit2B_PASS",
+  "method": "Artificial CPU/WRAM fixture executing original ROM VM/native paths",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "cases": 26,
+  "damage_cases": 17,
+  "heal_cases": 9,
+  "boundary_values": [32767,32768,40000],
+  "all_observations_match_expected": true,
+  "representative": [
+    {"op":"damage","hp":32767,"amount":1,"result":32766,"branch":"positive"},
+    {"op":"damage","hp":32768,"amount":0,"result":32768,"branch":"positive"},
+    {"op":"damage","hp":40000,"amount":1,"result":39999,"branch":"positive"},
+    {"op":"damage","hp":40000,"amount":40000,"result":0,"branch":"zero"},
+    {"op":"damage","hp":40000,"amount":40001,"result":0,"branch":"zero"},
+    {"op":"damage","hp":40000,"amount":7232,"result":32768,"branch":"positive"},
+    {"op":"damage","hp":40000,"amount":7233,"result":32767,"branch":"positive"},
+    {"op":"heal","hp":39999,"max":40000,"amount":2,"result":40000,"effective_amount":1}
+  ],
+  "decision": {
+    "hp40000_arithmetic_patch_required_for_reviewed_path": false,
+    "fallback_to_32767_required_by_this_test": false,
+    "hp40000_globally_battle_safe": false
+  },
+  "process": {
+    "full_suite_observations_complete": true,
+    "full_suite_exit_code": 124,
+    "full_suite_exit_note": "outer runner timeout after observations; not relabeled normal exit",
+    "checkpoint_replay_passed": true,
+    "checkpoint_replay_exit_code": 0
+  },
+  "limits": [
+    "artificial CPU/WRAM fixture",
+    "normal battle entry not executed",
+    "normal damage amount generation not executed",
+    "interrupt safety not proven",
+    "display not proven",
+    "enemy defeat/removal not proven",
+    "battle result/return not proven",
+    "F5 not tested"
+  ]
+}
