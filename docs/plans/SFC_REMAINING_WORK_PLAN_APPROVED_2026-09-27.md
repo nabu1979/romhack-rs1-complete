@@ -165,6 +165,23 @@ Evidence: `research/confirmed/SFC_NATURAL_FIELD_CHILD_CALL_2026-09-12.md`.
 
 The old Work response proposed examining the "board" branch next. That proposal is historical workflow text and does not itself select the next current task.
 
+### Unit 1 progress: board/decline branch semantics
+
+Static ROM analysis now confirms:
+
+- decline target `01FF` uses `40 4B`,
+- its native handler clears `$9B` and jumps to `A0DE`,
+- therefore decline explicitly terminates the whole conversation stack,
+- insufficient-funds event `01C9` ends through the same termination path.
+
+The successful "board" branch reaches a sequence ending in `1E 0B`. If common processing0B returns normally with depth1, the already-confirmed A0D2/end-check/A154/A168/A0A5 mechanism provides a route back to parent0130.
+
+That parent resume is still conditional/static only and Unit 1 remains incomplete.
+
+Evidence: `research/confirmed/SFC_BOAT_BOARD_BRANCH_STATIC_2026-09-12.md`.
+
+The old Work proposal to execute the boarding branch is historical text only; it does not authorize gameplay/payment/map movement.
+
 ## Approval boundary
 
 This plan authorizes research units only according to the per-unit confirmation rule.
