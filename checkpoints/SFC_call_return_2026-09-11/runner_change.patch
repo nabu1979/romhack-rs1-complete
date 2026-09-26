@@ -1,0 +1,30 @@
+--- mesen_headless_runner.cpp
++++ mesen_sfc_input_runner.cpp
+@@ -1,3 +1,4 @@
++#include "Shared/SettingTypes.h"
+ #include <chrono>
+ #include <fstream>
+ #include <iostream>
+@@ -7,6 +8,7 @@
+ 
+ extern "C" {
+ void InitDll();
++void SetSnesConfig(SnesConfig config);
+ void InitializeEmu(const char* homeFolder, void* windowHandle, void* viewerHandle,
+                    bool softwareRenderer, bool noAudio, bool noVideo, bool noInput);
+ void Pause();
+@@ -39,10 +41,13 @@
+   std::string lua_path = argv[2];
+   int timeout_seconds = std::stoi(argv[3]);
+   std::string script = read_text(lua_path);
+-  std::string home = "/workspace/scratch/6feb9947d653/analysis_wsc/work/mesen-home";
++  std::string home = "/workspace/scratch/6feb9947d653/analysis/work/sfc_call_input_home";
+ 
+   InitDll();
+   InitializeEmu(home.c_str(), nullptr, nullptr, true, true, true, true);
++  SnesConfig snesConfig{};
++  snesConfig.Port1.Type = ControllerType::SnesController;
++  SetSnesConfig(snesConfig);
+   Pause();
+   if(!LoadRom(rom.data(), nullptr)) {
+     std::cerr << "LoadRom failed\n";
