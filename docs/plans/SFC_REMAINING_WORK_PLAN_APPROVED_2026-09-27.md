@@ -123,6 +123,22 @@ Before more gameplay input, identify the NPC/map reference for `0355`. If it is 
 
 This advances Unit 1 evidence but does not satisfy its exit condition.
 
+### Unit 1 progress: event0355 placement narrowed
+
+A targeted placement comparison now directly links event `0355` to one parsed record in map index15.
+
+Strong inference only:
+
+- map index15 corresponds to オービル,
+- target initial coordinate is `(60,77)`,
+- the target is an Orville guide/ship-information NPC.
+
+Screen-level NPC identity, natural interaction and reachability remain unconfirmed.
+
+This is still progress within Unit 1 and does not satisfy the natural conversation exit condition.
+
+The old Work response asked whether Orville is quickly reachable from early Ismas. That historical question is **not** a current user instruction and does not itself choose the next execution unit.
+
 ## Approval boundary
 
 This plan authorizes research units only according to the per-unit confirmation rule.
