@@ -1,0 +1,57 @@
+{
+  "method": "static ROM instruction and dispatch-table inspection; no new CPU test",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "ranges": [
+    {
+      "start": "0x20a5",
+      "end_exclusive": "0x20d3",
+      "raw": "20c6a348ad7f16d02068c910b0034c72a1c93ff015c94cb011851938e9100a851c641ddaa61c7caba1682043a420"
+    },
+    {
+      "start": "0x2154",
+      "end_exclusive": "0x216b",
+      "raw": "3a859b851c061c061c061c641da61c20e4a3f0ea4ca5a0"
+    },
+    {
+      "start": "0x216b",
+      "end_exclusive": "0x21aa",
+      "raw": "20d3a320c6a360c904901a8df115206ba18df015da5a0b8b082205800128ab2b7afa4cd2a05a482034a3206ba1851f6885209ba61f061f2620201aa07a4ca5"
+    },
+    {
+      "start": "0x21c1",
+      "end_exclusive": "0x21c3",
+      "raw": "85b3"
+    },
+    {
+      "start": "0x2382",
+      "end_exclusive": "0x23c6",
+      "raw": "0ff007a58cd0037afa60a20058a0481ba58cf006a2005ca04823a9c08dc8168ec916a9018d7043a9188d71438c7243a97f8d7443a200088e7543a9800404205bdd7afa60"
+    },
+    {
+      "start": "0x23c6",
+      "end_exclusive": "0x23ee",
+      "raw": "b59e48aba19c48a90048ab68605ab49cc8949c3008b59d0980959df69e7ab59dd5a0d004b59cd59f"
+    },
+    {
+      "start": "0x3385",
+      "end_exclusive": "0x33a1",
+      "raw": "fa206ba148206ba14820d3a368851c68851de69ba61c20f79f4ca5a0"
+    },
+    {
+      "start": "0x1ff7",
+      "end_exclusive": "0x2071",
+      "raw": "5aad98128d96129ce912a59b851c641d061c061c061ca41c861f061f2620201aa07a60daaf1ea61c851caf1fa61c851da61fad84162901d041bf20a61c8522bf21a61c8523faa91ae41c90041a1a8005a62210011a999e12a9800423a522999c12a523999d12a61fbf22a61c999f12bf23a61c098099a012bb60"
+    }
+  ],
+  "opcode_1b_handler": "00:B385",
+  "native_dispatch_threshold_high_byte": "04",
+  "call_depth_field": "DP+$9B",
+  "stride": 8,
+  "pending": [
+    "runtime DP and slot limits",
+    "overlay-to-original call distinction",
+    "context provenance not bank alone",
+    "interrupt lifetime",
+    "bytecode bank crossing beyond existing supported region"
+  ]
+}
