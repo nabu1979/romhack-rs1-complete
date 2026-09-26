@@ -191,6 +191,20 @@ Magic Islandでは:
 
 ただし9/23の後続実装結果を使って、この9/11成果物の未確定事項を遡って確定したとは扱わない。
 
+## 後続の呼出し・復帰静的解析による具体化
+
+後続の `research/confirmed/SFC_PHASE2_EVENT_CALL_CONTEXT_RETENTION_2026-09-11.md` で、原版event engineの呼出し・復帰構造を必要範囲だけ静的に確認した。
+
+新たに確認した制約:
+
+- event bytecodeの直接jumpでは、先頭値04以上はnative処理側へ進み、WSC0400/0404/0405をそのまま追加会話IDとして置いてもresolverへ届かない。
+- opcode1Bのsubroutine呼出しは9Bをdepthとして進め、8byte間隔のexecution slotと接続する。
+- 終了側はdepthを戻し、親slotを再選択して実行loopへ復帰する構造。
+
+これにより、本書で未確定だったcontext識別の単位として **call depthに対応するexecution slot** が有力候補になった。
+
+ただし具体的な識別field / RAM / slot拡張方式は未確定。通常event実行時DP、depth上限、abort時復帰も動的確認前なので確定しない。
+
 ## 今回の停止位置
 
 第2工程は開始したが未完了。
