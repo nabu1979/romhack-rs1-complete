@@ -140,3 +140,19 @@ Do not begin boundary-value runtime tests until the destination and relevant jud
 The old Work response proposed confirming that this candidate really reads HP and then connecting it to the destination.
 
 That proposal is historical workflow text, not a current user request, and does not automatically authorize the next analysis unit.
+
+
+## Later correction from copy-path analysis
+
+A later bounded VM/native analysis supersedes one candidate interpretation in this file:
+
+- `27 96` is **not** treated as the word-read operation in this path,
+- it increments pointer variable1396.
+
+The later analysis also confirms that the selected enemy-record first word is copied unchanged to both `7F:600E` and `7F:6010`.
+
+See:
+
+`research/confirmed/SFC_HP_COPY_PATH_2026-09-12.md`
+
+The current/max HP role assignment remains a strong inference pending connection to damage/healing/defeat logic.
