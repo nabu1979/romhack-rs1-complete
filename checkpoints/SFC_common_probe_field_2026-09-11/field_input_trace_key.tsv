@@ -1,0 +1,8 @@
+frame	joy	game_ram_prefix	meaning
+3	0100	00010001	right accepted
+5	0100	00010001	right accepted
+6	0000	00000000	right released
+9	0080	80008000	A accepted
+11	0080	80008000	A accepted
+12	0000	00000000	A released
+7528-stop	-	-	BOUNDED_STOP at PC 00:8488, DP1200, mode00; no resolver/call-return observed
