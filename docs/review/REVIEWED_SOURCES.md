@@ -212,6 +212,20 @@
 - ChatExportには `WSC_battle_result_checkpoint.zip` 作成記録があるが、現在のChatからZIP本体を取得できないためZIP内部は未レビュー。
 - 次の成果物 `WSC第1工程_敗北後表示経路_2026-09-09.md` がこの残件を追っていることだけ確認。内容はまだ先取りして確定資料へ入れていない。
 
+
+
+### WSC第1工程_敗北後表示経路_2026-09-09.md
+
+- SHA-256: `b97106535b29a9c74c5557f2e7193c7e40286f3df1aed7e4c514981c986f07ef`
+- Size: `2,526 bytes`
+- レビュー結果: **採用**
+- 反映先: `research/confirmed/WSC_LOSS_DISPLAY_PATH_2026-09-09.md`
+- 通常field event中にC000だけを0へする限定動的試験で、state0→state4へ遷移し、SQUARESOFT logo・背景・opening scene開始まで到達することを確認。
+- state4は起動時にも使われるが、1FCA判定により敗北後はinternal path4、通常起動側は別pathを通るため、「起動時と同じ表示経路」とは扱わない。
+- 「titleへ直接復帰」「game-over専用画面を確認済み」は不採用。titleまでの全再生とSheraha実敗北からの通し試験は未実施。
+- 結果01/02を分ける `E000/0800` state wordの正式意味は未確定。E000は複数bit maskであり、0800にも未確認の状態名を付けない。
+- ChatExportには `WSC_loss_display_checkpoint.zip` 作成記録があるが、現在のChatからZIP本体を取得できないためZIP内部は未レビュー。
+
 ## 次のレビュー位置
 
-2026-09-09 の「勝敗コード生成元」まで完了。
+2026-09-09 の「敗北後表示経路」まで完了。
