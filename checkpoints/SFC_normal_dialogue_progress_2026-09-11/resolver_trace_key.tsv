@@ -1,0 +1,9 @@
+source	frame	tag	PC	D	X	Y	depth	mode1684	note
+v11	4390	WATCH_A01A	00:A01A	1200	0100	0000	0	00	normal resolver ID0100
+v11	4476	WATCH_A01A	00:A01A	1200	0278	0000	0	00	normal resolver ID0278
+v12	5465	WATCH_A01A	00:A01A	1200	0174	0000	0	00	normal resolver ID0174
+v11	4441	TICK	01:A5B9	1800	0000	003E	0	00	DP differs outside resolver
+v11	4921	TICK	01:A243	1800	0000	1161	0	00	DP differs outside resolver
+v13	7000	BOUNDED_STOP	00:8488	1200	00F0	0020	0	00	castle progress state chain
+v14	7180	BOUNDED_STOP	00:8488	1200	00EF	0020	0	00	preferred castle resume predecessor
+v15	7360	BOUNDED_STOP	00:893B	1200	00EE	0020	1	01	item menu; not preferred resume
