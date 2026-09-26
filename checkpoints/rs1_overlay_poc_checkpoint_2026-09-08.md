@@ -49,3 +49,22 @@ The checkpoint must not be interpreted as:
 Confirmed conclusions are extracted in:
 
 `research/confirmed/OVERLAY_RESOLVER_POC_2026-09-08.md`
+
+
+## Recovered source snapshots
+
+The lightweight 2026-09-11 resume checkpoint preserved source copies of several PoC tools. These have now been stored under:
+
+`checkpoints/RS1_resume_2026-09-11/`
+
+Recovered snapshots:
+
+- `analysis/tools/build_overlay_poc.py` — SHA-256 `eea4b9d199cb7e6d847525accc83827bd93eb72d891d4c5b7c65ccf0029e9281`
+- `analysis/tools/verify_original_protection.py` — SHA-256 `dea1fab143003da752574ff00e22d028795994f946e06695c4e7f5a114719656`
+- `analysis/tools/resolver_matrix.py` — SHA-256 `624be8822807de3a1ff8729901bfd72e3f55123b93e67a5114797b9eefd61409`
+- `analysis/tools/rs1_f5_audit.py` — SHA-256 `c48329dd1d59508dcabe3c06659d500b6f090ffc03e487d641369786a149d109`
+- `analysis_wsc/tools/wsc_music_decode.py` — SHA-256 `0ec4b3cde9870efc5910305b11ab8706fa9095c2d2992b7ea917776561243381`
+
+The Python snapshots compile under the 2026-09-26 review environment.
+
+They are **historical reproduction sources**, not the current production design. In particular, `build_overlay_poc.py` still contains the old `index >= 0x0800` PoC discriminator, which is explicitly rejected for production by the later phase-2 review. `resolver_matrix.py` also expects the historical external headless Mesen runtime, which is not stored in GitHub.
