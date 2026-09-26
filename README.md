@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-11「SFC第2工程 追加イベントIDの識別境界」までレビュー完了**
+**2026-09-11「SFC第2工程 イベント呼出しと識別情報の保持」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。最初の単位では、既存overlay PoCの `index >= 0x0800` を本番の追加event識別条件には使わず、**追加側由来と識別できた要求だけを追加resolverへ送る**契約を第一候補とした。原版由来の正常値・範囲外値は原版resolverへ残す。直接 `JSR A01A` byte列は3か所確認されているが、間接呼出しや全control-flowの網羅証明ではない。具体的な識別context、RAM、保持・解除方法は未確定で、次のレビュー単位となる。
+第2工程は開始済み。最初の単位では、既存overlay PoCの `index >= 0x0800` を本番の追加event識別条件には使わず、**追加側由来と識別できた要求だけを追加resolverへ送る**契約を第一候補とした。続く静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るため、WSC0400/0404/0405をそのまま追加event IDとして使えないことを確認した。またopcode1Bのsubroutine呼出しは9Bのdepthと8byte間隔のexecution slotに接続し、終了時に親slotへ戻る構造を持つため、追加側識別もslot単位へ結びつける方式が有力。具体的な識別field/RAM、通常event実行時DP、depth上限、abort時復帰は未確定で、次は短い原版subroutine呼出しの動的観測へ進む。
 
 ## 既存の後方基準
 
@@ -168,6 +168,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_SHERYL_F7_CONNECTION_START_STATE_2026-09-10.md` — ROM生成map02 fixtureから0EF7→0400→NPC再検索を動的再現。F7戦闘・報酬は未到達
 - `research/confirmed/WSC_PHASE1_COMPLETION_2026-09-11.md` — F7戦闘区間を挟んだ0404→E4/C2→0405→field復帰の限定動的接続と、第1工程A/B/C完了
 - `research/confirmed/SFC_PHASE2_EVENT_ID_DISCRIMINATION_BOUNDARY_2026-09-11.md` — 第2工程開始。数値だけの追加event判定を退け、追加側contextでの識別契約を第一候補として整理
+- `research/confirmed/SFC_PHASE2_EVENT_CALL_CONTEXT_RETENTION_2026-09-11.md` — 04xx直接jumpのnative衝突と、9B depth＋8byte execution slotによる親子呼出し・復帰構造を静的確認
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
