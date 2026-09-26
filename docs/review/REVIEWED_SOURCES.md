@@ -925,6 +925,27 @@
 - Unit1は自然child call確認済み、decline/不足終了形まで整理済み、ordinary parent resumeのみ未達。
 - 元Work末尾の「保存済み選択画面からのるを試す」は歴史的次step提案であり、現在のユーザー依頼・実行許可として扱わない。
 
+### SFC_gray_parent_return.zip
+
+- Size: `307,137 bytes`
+- SHA-256: `8c3b0acdcb04515ff6ffc2c8a31205cfca0ddc0b036fd67e70d321d179eb5c99`
+- ZIP entries: `18`
+- Expanded total: `905,430 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 17/17一致
+- レビュー結果: **採用（自然通常NPC会話の子終端→親復帰を動的確認）**
+- 反映先: `research/confirmed/SFC_NATURAL_FIELD_PARENT_RETURN_2026-09-12.md` / `checkpoints/SFC_gray_parent_return_checkpoint_2026-09-12.md`
+- 保存済み「のる」選択stateから自然経路を継続。ROM patch・CPU/RAM注入・人工event-ID差し替えなし。
+- restore時 depth1、parent `1A:E8A7..1A:EB00`、child `1A:8B71..1A:8B87`。
+- frame2658 A154でchild current=end `1A:8B87`、depth1。
+- 同frame A168でdepth0へ戻り、parent contextは同一。
+- A0A5でX0000、parent cursor `1A:E8A7` を確認してPARENT_RESUMED停止。
+- DP1200 / mode1684=00を全主要点で確認。checker PASS、exit code0。
+- 停止点は再開親opcodeの実行直前。支払い額、引落しtiming、乗船後のmap移動、会話全終了は未確認。
+- これでUnit1の終了条件「自然通常会話でresolver、DP、depth、親子cursor、親再開を一例で対応付ける」を満たす。
+- Unit1を**PASS / 完了**へ更新。
+- 元Work末尾の「次はHP40000・敵形式…」は歴史的な次step提案であり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「船会話のらない／のる分岐静的解析」までレビュー済み。Unit 1は**自然child call確認済み／ordinary parent resume未確認**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
+2026-09-12「自然通常NPC会話の子終端→親復帰」までレビュー済み。Unit 0・Unit 1は完了。承認済み残作業表上の次の**計画単位**はUnit 2「敵形式・HP・F5監査」だが、本レビューでは着手していない。
