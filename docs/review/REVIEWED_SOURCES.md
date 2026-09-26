@@ -434,6 +434,24 @@
 - ChatExportには `magic_input_gate_evidence.json` と `WSC_magic_input_gate_checkpoint.zip` 作成記録があるが、現在のChatでは実体未取得のため未レビュー。
 - 次は追加台詞のSFC既存 / WSC追加切り分けへ進む。ChatExport上には `WSC第1工程_魔の島台詞のSFC既存部分照合.md` が存在するが、内容は先取りして確定資料へ入れていない。
 
+
+
+### WSC第1工程_魔の島台詞のSFC既存部分照合.md
+
+- SHA-256: `f1c1e34219a08e5b019d79e5ab68b2d8bdde9de3d43e0af77303b74cfb60f415`
+- Size: `2,570 bytes`
+- レビュー結果: **採用**
+- 反映先: `research/confirmed/WSC_MAGIC_ISLAND_SFC_EXISTING_TEXT_MATCHES_2026-09-10.md`
+- Magic Island台帳28断片をSFC Rev.1会話領域0xD0000–0xE261Fへ照合。7断片でSFC原版の対応本文を確認。
+- 内訳は6断片が修正後の比較規則で本文完全一致、03FAの笑い声1断片が先頭余白を除いた本文12 bytes一致。表示命令まで同一とは扱わない。
+- 0072の帰還本文と03FAの通常応答はWSC新規本文として重複追加せず、SFC既存本文の保存を優先。
+- event番号・event全文・周辺演出までSFC/WSCで完全同一と証明したものではない。
+- WSC→SFCで句読点codeを一律に1段shiftする旧比較仮説は原版rawと一致せず訂正。句読点はrawのまま、観測された空白FE→FF差のみ必要箇所で扱う。
+- この訂正は `tools/rs1_charset.py` 全mappingの誤りを意味せず、旧比較時の一律shift仮説を否定するもの。
+- 残る21断片は未一致だが「WSC新規」確定ではない。改行・表示命令・漢字code・fragment分割を考慮した文脈照合が必要。
+- 元Work記録ではcompare script/JSONと `WSC_magic_sfc_text_checkpoint.zip` も作成されているが、今回は実体未取得のため未レビュー。
+- 次の成果物 `WSC第1工程_魔の島台詞の文脈照合.md` の存在と目的だけ確認。内容は先取りして確定資料へ入れていない。
+
 ## 次のレビュー位置
 
-2026-09-09 の「復帰演出中の通常操作ゲート」まで完了。
+2026-09-10 の「魔の島台詞のSFC既存部分照合」まで完了。
