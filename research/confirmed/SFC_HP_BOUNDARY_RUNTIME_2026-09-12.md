@@ -244,3 +244,15 @@ This is an integration question, not evidence that the arithmetic path itself ne
 The old Work response proposed next observing one real battle from HP zero through defeat and battle end.
 
 That is historical workflow text, not a current user request, and does not automatically start that battle test.
+
+
+## Later integration note
+
+A later natural battle confirms the mapped HP-zero branch on the **player-defeat** side and continues through field return/rescue/rematch.
+
+That result strengthens confidence that the zero branch is operational in normal battle flow, but it does not convert this artificial Unit2B fixture into natural HP40000 proof.
+
+The Unit2B decision remains:
+
+- no HP40000 arithmetic patch for the reviewed path,
+- natural enemy HP40000 / enemy defeat / victory still separate integration questions.
