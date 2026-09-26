@@ -103,5 +103,23 @@
     "size": 158922,
     "sha256": "2f67d86d264f73f0c19aa73869c055b94279c96999c0fb1c9a02dbea2bf56165",
     "status": "valid stop at parent dispatch resumed after 0046->002E->0046 call-return; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_native_boundary/entry.mss",
+    "size": 158362,
+    "sha256": "34ec29fd9132914f26a86ed9429d4c6f0d514f9e4e5245b95055b25f94583a46",
+    "status": "valid native-boundary entry state at event-side A17F/A184 observation; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_native_boundary/return.mss",
+    "size": 113186,
+    "sha256": "db0f3a40f4f4e91da9d4dac995ea453a89fbb819c9fc9a6f0869882950b8edc6",
+    "status": "valid state after matched native return and outer register restoration; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_native_boundary/last.mss",
+    "size": 113193,
+    "sha256": "a78aef5b8dca6ecc890300d35d13bd43e33ed62c895075da3f467c7853ac64a1",
+    "status": "preferred next resume: event continuation at 00:A0D2 after native0800 round trip; binary not stored in GitHub"
   }
 ]
