@@ -781,6 +781,27 @@
 - 未解決: native/menu/interrupt中のcontext ownership、root/abort/load/reset/repeated unwindのinvalidaton、safe RAM/capacity、1684等の復元粒度、ABI/register/DB/DP保存、Sheryl/Magic Islandの実SFC entry gate。
 - 次はnative/modalへの移行を1経路だけ追い、provenanceを保持・退避・破棄すべきlifecycle地点を確認する。
 
+### SFC_native_boundary_checkpoint.zip
+
+- Size: `839,566 bytes`
+- SHA-256: `d6a3c7c4123a611b65ff85d094127a8fcc547fe82a3fbd48dcc637c8e3822ffc`
+- ZIP entries: `24`
+- Expanded total: `1,152,865 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 23/23一致
+- レビュー結果: **採用（native command0800の一経路に限定した動的確認）**
+- 反映先: `research/confirmed/SFC_PHASE2_NATIVE_BOUNDARY_RETENTION_2026-09-11.md` / `checkpoints/SFC_native_boundary_checkpoint_2026-09-11.md`
+- 原版event0100内のnative command0800を、保存state読込＋A入力のみで観測。ROM/CPU/RAM注入なし。
+- A17F→A184→native→A188→A18D→A0D2を83 framesで往復。
+- native中DPは1200→1800→1200へ変化するが、event context `129B..12BB` の33 bytesはbegin/restoredで一致。
+- したがって今回の経路では、native側へ移っただけでevent provenanceを破棄してはいけない。同一event contextへ復帰する。
+- X/Y/DP/DBR/Pは原版outer sequenceで復元されたが、Aは `8000→8802` のまま。全CPU状態をbegin値へ巻き戻す設計は原版結果を破壊し得るため採らない。
+- WRAM1200..13FFの512byte比較では12F5がDA→87。広いWRAM snapshot/restoreも不適切。
+- A184/A188..A18Dはこの経路のprovenance保持/再選択を観察する候補境界にはなるが、本番hook位置・命令長・ABIを確定したものではない。
+- 初版scriptは命令境界誤りで失敗、2回目は全命令traceでtimeout。成功証拠は3回目のbounded run。
+- 他native command、menu、battle、interrupt、abort/load/reset、root event終了は未確認。
+- 次はA0D2停止状態からroot event終了→次root開始を1回だけ追い、old provenanceの破棄地点とnew generationの作成地点を確認する。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 追加識別の接続箇所と原版通過条件」まで完了。第2工程は未完了。次の未レビュー成果物は、overlay-relevantなnative/modal遷移1経路のcontext ownership / invalidation確認。
+2026-09-11 の「SFC第2工程 event→native→event復帰の限定動的確認」まで完了。第2工程は未完了。次の未レビュー成果物は、root event終了→次root event開始の1遷移におけるprovenance invalidation / generation確認。
