@@ -73,6 +73,29 @@
 - 2026-09-26レビュー時に構文コンパイルと人工byte列からのoffset付きrun抽出を確認。
 - これはopcode decoderではなく、mixed bytecode中の「文字らしい連続列」を拾うheuristic tool。抽出結果だけでevent semanticsを確定しない。
 
+### ロマサガ_overlay_PoC検証更新_2026-09-08.md
+
+- SHA-256: `4aa6eb9f0237123119077aa0e39aeba76e9e3ff5beba30e137e9cd489cbbbc3c`
+- レビュー結果: **部分採用**
+- 反映先: `research/confirmed/OVERLAY_RESOLVER_POC_2026-09-08.md`
+- 確認済みとして採用: 先行PoCのバンク間復帰誤りの訂正、修正版resolverの3072ケース観測一致、2ケースの追加側dispatch/return、原版保護検査、限定的なF5静的scan、曲30のbyte-token roundtrip。
+- 範囲外: 全イベント不変、追加台詞、戦闘、flag、save、interrupt、F5完全安全性、最終ID設計、最終容量。
+- `index >= 0x0800` は本番条件として不採用のまま。
+- 後続ChatExportも照合し、後のSFC input-runner設定漏れは「入力に依存しない3072ケースresolver比較を無効化しない」と明示されていることを確認。
+
+### rs1_overlay_poc_checkpoint.zip
+
+- SHA-256: `0f7781f892da414518171513a26359cda45bbd40a10a0900635452a254d0274d`
+- Size: `23,502 bytes`
+- レビュー結果: **採用**
+- ZIP CRC: pass
+- 21 entries / expanded 44,320 bytes
+- ROM本体・compiled Mesen binaryなし。
+- report、builder、protection verifier、resolver matrix、static tests、F5 audit、song30 decoder、runner source、保存済み結果を含む。
+- 内包reportは別添Markdownとbyte-identical。
+- 反映先: `checkpoints/rs1_overlay_poc_checkpoint_2026-09-08.md` および同ZIP。
+- 2026-09-26レビュー時、含まれるPython 6本は構文compile成功。実SFC/WSC ROMは再投入していない。protection verifierのみ人工1MiB fixtureでpass/reject/truncationを再試験。
+
 ## 次のレビュー位置
 
-2026-09-08 のWSC一次資料解析セットまで完了。
+2026-09-08 のoverlay resolver PoC更新セットまで完了。
