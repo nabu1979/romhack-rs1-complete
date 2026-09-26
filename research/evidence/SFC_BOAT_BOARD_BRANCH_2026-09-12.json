@@ -1,0 +1,46 @@
+{
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "events": {
+    "0015": {
+      "start": "0D0B48",
+      "end_exclusive": "0D0B87",
+      "raw": "8b 90 a2 3f 70 5b 96 10 8e 3f 45 3f 33 94 a8 ff 33 13 00 3f 6b 5b 96 10 a2 b1 a8 96 8f f9 11 17 18 a2 b0 9e 8b 11 18 a2 b2 17 19 01 ff 01 ff 15 10 15 1e 1f 28 3f 00 01 c9 47 17 01 1c 1e 0b"
+    },
+    "01C9": {
+      "start": "0D8609",
+      "end_exclusive": "0D8615",
+      "raw": "8e 3f 6b 4e ff 99 b1 a8 97 b7 40 4b"
+    },
+    "01FF": {
+      "start": "0D8B49",
+      "end_exclusive": "0D8B4B",
+      "raw": "40 4b"
+    },
+    "0130": {
+      "start": "0D689C",
+      "end_exclusive": "0D6B00"
+    }
+  },
+  "native": {
+    "choice19_handler": "00:B427",
+    "terminate_40_4B_handler": "00:B861",
+    "terminate_40_4B_effect": "PLX; JSR A334; STZ $9B; JMP A0DE",
+    "generic_1E_handler": "00:AF5A",
+    "normal_post_common_return": "A0D2"
+  },
+  "confirmed": [
+    "decline target 01FF uses 40 4B and explicitly clears call depth before event exit",
+    "insufficient-funds event01C9 ends in the same 40 4B termination path",
+    "choice1 enters the static sequence ending in 1E 0B"
+  ],
+  "conditional_static": [
+    "if common processing0B returns normally with depth1 and child0015 reaches end 1A:8B87, existing A0D2/end-check/A154/A168/A0A5 machinery can restore parent0130 at 1A:E8A7"
+  ],
+  "unconfirmed": [
+    "common0B preserves depth and returns normally on successful boarding",
+    "actual payment",
+    "boarding/map movement",
+    "dynamic parent0130 resume"
+  ],
+  "status": "Static success-path candidate; no boarding or parent-resume dynamic proof"
+}
