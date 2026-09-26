@@ -823,6 +823,30 @@
 - `root_end.mss` と `next_root_entry.mss` は非空exec-callback saveだがreload未検証。verified checkpointへ昇格しない。
 - 次はroot lifecycleを続けず、共通試験PASS→通常フィールド会話一例の順で進める。
 
+### SFC_common_probe_field_checkpoint.zip
+
+- Size: `1,211,255 bytes`
+- SHA-256: `800bb228a562fd29ed415eb51691edd6af9a62d4b3c265141ac43748d153659f`
+- ZIP entries: `78`
+- Expanded total: `4,594,773 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 77/77一致
+- レビュー結果: **共通試験PASS／通常フィールド会話は未完了**
+- 共通試験反映先: `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md`
+- 未完了会話反映先: `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md`
+- v14 field state `130,003 bytes / 6f65db1c...` を実体から再取得・hash一致・復元。
+- ROM/core/corrected runnerのidentityは既レビュー値と一致。Port1=SnesController。
+- save runは合法main-CPU exec callbackでstate作成、CPU+WRAM1200..13FFの期待値を保存してPASS_STOP、returncode0。
+- reload runは同stateを別プロセスで読み戻し、K/PC/D/DBR/A/X/Y/SP/PSとWRAM1200..13FFが期待値と完全一致、RELOAD_MATCH_PASS_STOP、returncode0。
+- accepted common-test formはsave/reloadを2 bounded processに分離し、同checkpointの短いinput diagnosticでgame-side deliveryを補完。ユーザーが工程0 PASSとして採用。
+- 廊下input diagnosticではrightがJOY1=0100、AがJOY1=0080となり、sampled game RAMにも対応bitが到達。解除後は0へ戻る。
+- したがって会話不応答をcontroller未設定・setInput失敗・API readbackだけの問題として再試行しない。
+- 通常会話resolver / parent-child / parent resumeは発生せず、Unit1は未完了。
+- 最新state `0cbff606...` はexec callback保存だがreload未確認。次単位はまずstate再読込み・画面/CPU確認を行う。
+- upper-roomの表示は後に設備と判断し、NPC証拠には使わない。廊下の人型表示も接触・相対位置未確定。
+- `field_exit/screen_024.ppm` は途中までの画像データで、画面判断から除外。
+- 次は待機延長や周期A入力ではなく、位置・向き・移動状態・contact/collision・会話受付gateへ調査を絞る。
+
 ## 次のレビュー位置
 
-2026-09-11 の「残作業計画更新＋root lifecycle部分観測」までレビュー済み。承認済み次単位は**共通試験ログ・開始状態台帳**。そのPASS後に通常フィールド会話一例を検証する。第2工程は未完了。
+2026-09-11 work sequenceの**共通試験gate PASS**まで確認済み。残作業計画のUnit 0は完了、Unit 1「通常フィールド会話一例」は進行中・未完了。次の未レビュー成果物は、最新廊下stateの再読込み確認と会話不応答条件の限定調査。
