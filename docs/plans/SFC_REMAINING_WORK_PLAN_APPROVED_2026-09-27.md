@@ -38,7 +38,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 |---|---|---|---|---|
 | 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | **PASS / completed 2026-09-27** |
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
-| 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **planned next / not started** |
+| 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **in progress / candidate load path identified** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | unit-by-unit |
 | 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | unit-by-unit |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
@@ -231,6 +231,40 @@ G&S 65535 handling remains a technical exploration hint only after a concrete SF
 Display/save paths are investigated only if the actual HP flow reaches them.
 
 Unit2A is therefore a **mapping unit**, not an implementation unit.
+
+### Unit 2A progress: enemy-record load candidate
+
+A bounded raw-ROM pass has identified a strong common-bytecode candidate around `0EA3EE..0EA440`.
+
+Direct observations retained:
+
+- selected enemy entries are 16-byte records,
+- candidate base value `8A08`,
+- sequence includes `04 1E`, `C1 10 E3 08 8A`, and `1F 05 F3 D8`,
+- called block `0ED8F3` is `27 96 27 96 06`.
+
+Candidate interpretation only:
+
+- bank selection,
+- index×16,
+- base addition,
+- word read/cursor advance,
+- HP semantics.
+
+Unknown and still required for Unit2A exit:
+
+- destination RAM,
+- current vs maximum HP identity,
+- post-load transform/clamp,
+- damage subtraction,
+- sign/range comparison,
+- defeat/zero judgment.
+
+The raw first words FE/FF=`FFFF` are not evidence that runtime HP65535 is valid. Likewise 16-bit storage does not prove HP40000 is safe.
+
+Evidence: `research/evidence/SFC_HP_LOAD_CANDIDATES_2026-09-12.md`.
+
+Unit2A remains incomplete.
 
 ## Approval boundary
 
