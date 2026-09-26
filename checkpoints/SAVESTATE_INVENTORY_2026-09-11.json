@@ -253,5 +253,26 @@
     "sha256": "f43eb233e420bf36990fa5dddcfdef9eeced5b929e7fc4bd038b4f56dafd723d",
     "restore_status": "created at successful standalone replay end",
     "status": "case26 replay PASS state after HP40000-7233=32767; replay process exit0; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/aisha_battle/field_ready/last.mss",
+    "size": 132248,
+    "sha256": "906e49e86b43239e0feab7240f953efba1cd936770963c24dcf07b54cdb65182",
+    "restore_status": "restored successfully under recovery core/runner",
+    "status": "Aisha grassland field-ready source for natural defeat/rescue work; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/aisha_battle/rescue_plant_finish/last.mss",
+    "size": 131468,
+    "sha256": "d3c14056ca2a87ceb3088312bc06d2cdd6cf04f2d410d84ca9d989ac97db091f",
+    "restore_status": "restored successfully for bounded no-input rescue transition capture",
+    "status": "post-HP0 defeat transition source; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/aisha_battle/rescue_transition_sequence/last.mss",
+    "size": 130975,
+    "sha256": "cdacdb38017deae10e9fc35494689f221ada561df511685a88d92b06aab0cc90",
+    "restore_status": "created at bounded frame180 rematch screen stop; not separately reload-verified in source unit",
+    "status": "Aisha1/50 + joined100/100 at forced two-enemy rematch screen; binary not stored in GitHub"
   }
 ]
