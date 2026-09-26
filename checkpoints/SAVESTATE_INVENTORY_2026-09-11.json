@@ -79,5 +79,29 @@
     "size": 124206,
     "sha256": "b65a29a88038c93bb2beb982d3c5e1c967774cd65b0fa4b288e3dc6e2fc24da0",
     "status": "item-menu state; not preferred for normal-dialogue continuation; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_call_v10/last.mss",
+    "size": 160993,
+    "sha256": "68a1daebca8908bb47138f00a94a1ffb72961fc5d1dbec4cedbebd5fe2112b62",
+    "status": "start state used for the explicit normal-table 0100->0046 entry-redirection fixture; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_normal_call_fixture/before_redirect.mss",
+    "size": 158318,
+    "sha256": "2764ad3fa0c17c205591996a258482cab51a242b66c078b710eefaee72a732c8",
+    "status": "valid fixture state immediately before the one-time entry ID/index redirection; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_normal_call_fixture/call_entry.mss",
+    "size": 158299,
+    "sha256": "799596f4dd8e2e14e2877fc2d1e54959c923892fede3a79c00f8a36b40e0f558",
+    "status": "valid normal-table event0046 opcode1B call-entry state after fixture redirection; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_normal_call_fixture/last.mss",
+    "size": 158922,
+    "sha256": "2f67d86d264f73f0c19aa73869c055b94279c96999c0fb1c9a02dbea2bf56165",
+    "status": "valid stop at parent dispatch resumed after 0046->002E->0046 call-return; binary not stored in GitHub"
   }
 ]
