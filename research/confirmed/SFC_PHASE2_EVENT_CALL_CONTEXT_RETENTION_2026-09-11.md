@@ -227,3 +227,16 @@ end比較にはbank値が直接含まれていない。
 次の単位は、**短い原版subroutine呼出しを動的観測し、DP / 9B / X-Y / 親子cursor / 復帰を確認すること**。
 
 全1024 eventの解析は行わない。本番event、完成ROM、BPSはまだ作成していない。
+
+
+## 回収した直接証拠と未完了試行
+
+2026-09-11 resume checkpointの軽量版から以下を回収した。
+
+- `research/evidence/SFC_PHASE2_stage2_event_context_2026-09-11.json` — 静的ROM range / opcode1B / depth field / strideの証拠snapshot。source SHA-256 `ea45380d1823f6f7de3134ea39f3dec35813c2b3439bfcf2349d441c7c338789`
+- `research/evidence/SFC_PHASE2_sfc_call_context_v2_2026-09-11.lua` — 次の動的確認を試した当時のLua。source SHA-256 `4b13e6646f4f7d34590f6d8213fc536ca70405a6d8f90ace6ed9d9ce16d04f22`
+- `research/evidence/SFC_PHASE2_sfc_call_context_v2_2026-09-11.tsv` — 上記試行log。source SHA-256 `8649f1878d39877ae3765d0e6c704ad999e7c7e479a2ef52f5822a559da845cc`
+
+TSVはframe1560までTICKを記録した後に `TIMEOUT` で終了し、観測中のdepthは0、slot値も目的の親子call状態を捉えていない。
+
+したがってこのv2試行は**失敗/TIMEOUT証拠**であり、本書末尾の「短い原版subroutine呼出しを動的観測する」という未完了事項を閉じない。再開時は同じ出力を上書きせず、別名の試験で入口到達方法を修正する。
