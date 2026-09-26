@@ -36,8 +36,8 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 
 | Order / artifact | Main risk / decision | Dependency | Exit condition | Approval |
 |---|---|---|---|---|
-| 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | approved as next unit; stop at completion |
-| 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | unit-by-unit |
+| 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | **PASS / completed 2026-09-27** |
+| 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **current / incomplete** |
 | 2. Enemy format / HP / F5 audit | original enemy format limits, HP40000, ID collision | existing enemy analysis | determine whether target behavior is representable in original format; identify only necessary local HP/F5 changes and known F5 reachability | unit-by-unit |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
@@ -68,6 +68,22 @@ A common environment/run is **PASS** only if all of the following are demonstrat
 If a save request originates from a frame callback, defer actual `createSavestate` execution until the next main-CPU exec callback.
 
 Do not proceed to game-behavior conclusions when the common test fails.
+
+### Unit 0 completion record
+
+Unit 0 is accepted as **PASS** from `SFC_common_probe_field_checkpoint.zip`.
+
+The accepted execution form used:
+
+- one bounded process to restore, exercise input, create a legal savestate and stop,
+- a second bounded process to reload and compare the exact CPU + WRAM snapshot,
+- a later short diagnostic in the same checkpoint to confirm right/A input at both SNES JOY1 and sampled game-side RAM.
+
+This differs from the earlier wording "all in one bounded round trip", but the user explicitly accepted this checkpoint as satisfying the intended common-test gate. The acceptance requirement is not weakened for future test environments: save/reload, input delivery and clean-stop evidence remain mandatory.
+
+Evidence: `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md`.
+
+Unit 1 is now active, but the natural normal-field conversation example is still incomplete.
 
 ## Unit 1 start-state rule
 
