@@ -1,0 +1,21 @@
+{
+  "status": "PASS: normal-table original call/return under explicit ID-redirection fixture",
+  "natural_reachability": "NOT tested",
+  "full_event_end_and_field_return": "NOT tested; stopped at parent dispatcher before final2bytes",
+  "fixture_changes": {
+    "cpu.x": ["0100", "0046"],
+    "WRAM121F": ["00", "8C"],
+    "WRAM1220": ["02", "00"]
+  },
+  "mode1684": "00 observed, not forcibly written",
+  "depth": "0 -> 1 -> 0",
+  "parent": "0046 1A:97CD..97D2",
+  "child": "002E 1A:90B8..90E1",
+  "parent_resume": "1A:97D0",
+  "kept_parent_at_all_logged_points": true,
+  "zip_sha256": "7d8ab5ff9b622fa4196222fac2c7852261e6beb35c8ad67151d1e73b039160ae",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "runner_sha256": "b0b03326d4d0ec203cddb4dc285e184e1c2d64fb0433e734ce739cd9067be64e",
+  "core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+  "artifact_note": "after_redirect.mss in source ZIP is zero bytes; trace FIXTURE_BEFORE/FIXTURE_AFTER and valid before_redirect/call_entry/last states remain."
+}
