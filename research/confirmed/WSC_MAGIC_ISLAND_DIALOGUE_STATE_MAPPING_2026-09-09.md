@@ -182,6 +182,14 @@ text断片の区切りは画面上の改頁・待機・組版まで確定した�
 
 ただし演出待ち中の通常入力・別接触gateは別残件。詳細は `research/confirmed/WSC_MAGIC_ISLAND_RETURN_TO_EXIT_CONNECTION_2026-09-09.md` を参照する。
 
+## 後続の字形・話者照合
+
+後続の `WSC第1工程_追加台詞の字形と話者の照合.md` のレビューにより、Magic Islandを含む対象87断片の97 codeをROM font字形と照合し、現在の文字対応表に訂正不要という結果を採用した。
+
+話者については、Wey=Quevin側・player反応候補・起床人物側等をevent文脈と表示設定へ対応させた。一方040Bの「Destiny Stoneは互いを呼ぶ」説明には特定話者を割り当てず、表示形式と物語上の話者を分ける。
+
+詳細は `research/confirmed/WSC_DIALOGUE_GLYPH_SPEAKER_AUDIT_2026-09-10.md` を参照する。
+
 ## この成果物で未確認
 
 - 全話者の直接証明
