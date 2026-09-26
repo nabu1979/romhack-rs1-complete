@@ -147,7 +147,7 @@ SHA-256:
 
 ただし今回の2断片はWSCでは石を渡した後の承諾系列で表示されるため、**本文がSFC既存でもWSC追加event内での表示は必要**。本文の新規性とevent内の使用位置を分けて扱う。
 
-残る19断片は未一致だが、SFCの2D名称参照をまだ展開していないため新規確定ではない。詳細は `research/confirmed/WSC_MAGIC_ISLAND_CONTEXT_TEXT_MATCHES_2026-09-10.md` を参照する。
+残る19断片は未一致だが、後続の限定照合で `2D B0 / 2D E8` の名称参照候補を展開しても新規一致は0件だった。これら19断片は追加系列候補として保持するが、2D handler全体や全動的文字列生成を網羅していないため、SFC全域での不存在までは確定しない。詳細は `research/confirmed/WSC_MAGIC_ISLAND_NAME_REFERENCE_TEXT_AUDIT_2026-09-10.md` を参照する。
 
 ## 次のレビュー対象
 
