@@ -205,3 +205,22 @@ These cases are proposals only and have not been executed.
 The old Work response proposed moving into Unit2B boundary-value execution.
 
 That is historical workflow text, not a current user request, and does not automatically start the runtime test.
+
+
+## Later natural-battle zero-path confirmation
+
+A later natural Aisha battle defeat confirms that the reviewed zero-HP path is reached from ordinary battle damage:
+
+`C6DA -> C6F3 -> 9902 -> C6F4 -> CF8A -> D030`
+
+Observed status transition:
+
+`00 -> 20`
+
+The game then exits battle, returns to the grassland, performs the rescue sequence, changes party state, and starts a forced rematch.
+
+This confirms downstream use of the zero branch in one original player-defeat case.
+
+It does **not** prove enemy HP40000, enemy defeat/victory handling, or global fixed-battle return semantics.
+
+See `research/confirmed/SFC_AISHA_DEFEAT_RESCUE_2026-09-12.md`.
