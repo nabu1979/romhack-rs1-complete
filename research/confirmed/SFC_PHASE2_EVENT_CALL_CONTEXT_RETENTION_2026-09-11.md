@@ -261,3 +261,23 @@ TSVはframe1560までTICKを記録した後に `TIMEOUT` で終了し、観測�
 同時に旧SFC headless runnerのPort1 controller設定漏れが判明した。旧v2/v3/v4のopening待機を「Lua inputがゲームへ届いた結果」とは扱わない。入力に依存しないresolver 3072-case比較の有効性には直結しない。
 
 未確認は `$1684 bit0=0` の通常会話table route、異常復帰、depth上限、interrupt、具体的な追加context実装。したがってslot単位provenanceは依然として**有力設計候補**であり、最終実装仕様ではない。
+
+
+## 通常table側の後続確認
+
+さらに `research/confirmed/SFC_PHASE2_NORMAL_CALL_RETURN_DYNAMIC_2026-09-11.md` で、`1684 bit0=0` 通常tableについても限定fixtureで:
+
+`0046 -> 002E -> 0046`
+
+のdepth `0 -> 1 -> 0`、親slot保持、子slot分離、A154/A168後の親slot復帰、A0A5親dispatch再開を動的に確認した。
+
+これにより、原版call-depth / 8byte execution-slotモデルは:
+
+- alternate table `bit0=1`
+- normal table `bit0=0`
+
+の両routeで限定動的に確認された。
+
+ただし通常table側は入口ID0100を0046へ一度差し替えるfixtureであり、0046のnatural reachabilityを示さない。また、provenance markerの実装場所・RAM割当・異常復帰・interrupt・任意depthは未確定。
+
+このため次の設計単位では、追加event識別を扱う候補地点を入口・opcode1B call・event終了/親復帰へ絞り込む。
