@@ -67,6 +67,23 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は復元未検証のためbinary本体をGitHubへ置かず、hashと位置付けだけをcheckpoint台帳に残している。
 
+## 2026-09-11 再開チェックポイント
+
+旧Work停止時の軽量化checkpointから、GitHub継続に必要な情報だけを抽出済み。
+
+- `checkpoints/RS1_resume_checkpoint_2026-09-11.md` — 軽量化ZIP identity、integrity制限、抽出物一覧
+- `docs/operations/RESUME_2026-09-11.md` — 停止位置と次の動的確認手順
+- `checkpoints/SAVESTATE_INVENTORY_2026-09-11.json` — WSC保存状態と未検証SFC RecentGames recovery候補
+- `research/evidence/ROM_INVENTORY_CORE_2026-09-11.json` — 再開に必要な主要ROM identity
+- `research/evidence/SFC_STAGE2_ID_BOUNDARY_2026-09-11.json`
+- `research/evidence/SFC_STAGE2_EVENT_CONTEXT_2026-09-11.json`
+- `tools/sfc_call_context_v2.lua`
+- `tools/restore_sfc_recent.lua`
+
+軽量化ZIPは336 entries / 1,772,875 bytes、ZIP CRC自体は正常。ただしMesen関連削除後に内部 `FILELIST.tsv` / `SHA256SUMS` を再生成していないため、`checkpoint/verify.py` は削除済みファイルをMISSINGとして失敗する。したがってZIP全体をmanifest検証済みとは扱わず、上記の個別抽出物を直接hash確認した資料として扱う。
+
+SFC RecentGamesの `Savestate.mss` は停止直後状態の強い候補だが、復元とCPU frame一致は未検証。既知正常checkpointへはまだ昇格させない。
+
 ## 既存の後方基準
 
 時系列レビューより先の2026-09-23には、シェリル会話からシェラハ戦、勝利、PUB復帰、戦闘後会話まで接続した既知正常状態がすでに存在する。
