@@ -1,0 +1,40 @@
+[
+  {
+    "role": "SFC base ROM",
+    "path": "analysis/input_rom/Romancing Sa-Ga (Japan) (Rev 1).sfc",
+    "size": 1048576,
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "sha1": "6ab826e716869d4065307186a09925dde7cd488d",
+    "crc32": "9684526D",
+    "copier_header_bytes": 0
+  },
+  {
+    "role": "WSC base ROM",
+    "path": "analysis_wsc/input/Romancing Saga (J) [!].wsc",
+    "size": 4194304,
+    "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "sha1": "06fcc9aad3ae478db6eed27621af4f56a6488a67",
+    "crc32": "9C98D97D",
+    "copier_header_bytes": 0
+  },
+  {
+    "role": "G&S 6.5 reconstructed headerless reference ROM",
+    "path": "analysis/work/gs65_headerless.sfc",
+    "size": 4194304,
+    "sha256": "f6e130d5d485289a5d93c2d04916459660b49edb885434e07253d66b26220c04",
+    "sha1": "ccc6f333779f7dd46cd2a5392b211b34ff25cc49",
+    "crc32": "AF288BB7",
+    "copier_header_bytes": 0,
+    "status": "technical reference only; not implementation base"
+  },
+  {
+    "role": "corrected overlay PoC ROM",
+    "path": "analysis/work/overlay_poc.sfc",
+    "size": 2097152,
+    "sha256": "8b784d5447aa2fae4d24d132636ac60263d65428798cc902a9d46c86da90f886",
+    "sha1": "f08761939f8a0e4e1e888a28bb7ec5d56de73538",
+    "crc32": "9D04D247",
+    "copier_header_bytes": 0,
+    "status": "historical PoC only; production discriminator unresolved"
+  }
+]
