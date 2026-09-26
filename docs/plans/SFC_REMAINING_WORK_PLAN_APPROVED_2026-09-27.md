@@ -37,7 +37,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | Order / artifact | Main risk / decision | Dependency | Exit condition | Approval |
 |---|---|---|---|---|
 | 0. Common test log / start-state ledger | confusing environment failure with game behavior | existing ROM/core/runner/state | record hashes; restore; controller/input configuration and actual acceptance; logging; savestate create/reload; clean explicit stop; no Lua exception | **PASS / completed 2026-09-27** |
-| 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **natural child call confirmed / parent resume pending** |
+| 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2. Enemy format / HP / F5 audit | original enemy format limits, HP40000, ID collision | existing enemy analysis | determine whether target behavior is representable in original format; identify only necessary local HP/F5 changes and known F5 reachability | unit-by-unit |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | unit-by-unit |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
@@ -181,6 +181,28 @@ That parent resume is still conditional/static only and Unit 1 remains incomplet
 Evidence: `research/confirmed/SFC_BOAT_BOARD_BRANCH_STATIC_2026-09-12.md`.
 
 The old Work proposal to execute the boarding branch is historical text only; it does not authorize gameplay/payment/map movement.
+
+### Unit 1 completion record
+
+The successful "board" continuation has now been dynamically observed from the saved natural conversation state.
+
+Confirmed in one complete natural example:
+
+- parent `0130` resolved in normal table,
+- child `0015` called at depth1,
+- parent cursor/end retained,
+- child reaches current=end `1A:8B87`,
+- A154/A168 returns depth `1 -> 0`,
+- parent context `1A:E8A7..1A:EB00` is reselected,
+- A0A5 is reached with X=`0000`,
+- script stops before the first resumed parent opcode,
+- checker passes and runner exits code0.
+
+This satisfies the approved Unit1 exit condition.
+
+Evidence: `research/confirmed/SFC_NATURAL_FIELD_PARENT_RETURN_2026-09-12.md`.
+
+The next **planned** research unit in the approved table is Unit2 (enemy format / HP / F5 audit), but this review does not start it automatically.
 
 ## Approval boundary
 
