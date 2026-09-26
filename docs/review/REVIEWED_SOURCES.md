@@ -907,6 +907,24 @@
 - source screenshotは船案内promptと「のらない／のる」を保持するがbinary画像本体はGitHub未登録。ZIP identity/hashで追跡。
 - 元Work末尾の「のる側を静的確認する」は歴史的な次step提案であり、現在のユーザー依頼として扱わない。
 
+### SFC_boat_board_branch.zip
+
+- Size: `5,395 bytes`
+- SHA-256: `67f2cb37411e3a240fd4dc701aca612d2aafa9c649644efb4ac5394d7c055015`
+- ZIP entries: `4`
+- Expanded total: `9,479 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 3/3一致
+- レビュー結果: **採用（のらない全体終了は確定／のる成功側parent resumeは条件付き静的のみ）**
+- 反映先: `research/confirmed/SFC_BOAT_BOARD_BRANCH_STATIC_2026-09-12.md` / `checkpoints/SFC_boat_board_branch_checkpoint_2026-09-12.md`
+- event01FF rawは `40 4B`。native dispatchは00:B861へ入り、`STZ $9B; JMP A0DE` を実行。したがって「のらない」はcall depthを0にして会話スタック全体を明示終了する。
+- child0015のchoice1は0D0B77から別sequenceへ進む。choice handlerにはinvalid/cancel stateもあるため固定2-target表として一般化しない。
+- 01C9は「お金がたりません」に対応するtextを含み、末尾が同じ `40 4B`。不足側も親復帰ではなく全体終了。
+- 成功側は末尾 `1E 0B`。generic1Eがcommon処理から正常復帰した場合A0D2へ戻るため、common0Bがdepth1を保ってchild endに到達すれば既存A154/A168/A0A5でparent0130へ戻る経路はある。
+- ただしcommon0Bの内部、実際の支払い・乗船・map移動、成功側parent0130 resumeは未確認。
+- Unit1は自然child call確認済み、decline/不足終了形まで整理済み、ordinary parent resumeのみ未達。
+- 元Work末尾の「保存済み選択画面からのるを試す」は歴史的次step提案であり、現在のユーザー依頼・実行許可として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「自然フィールド会話0130→子0015」までレビュー済み。Unit 1は**自然child call確認済み／parent resume未確認**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
+2026-09-12「船会話のらない／のる分岐静的解析」までレビュー済み。Unit 1は**自然child call確認済み／ordinary parent resume未確認**。次の実行単位は旧Work提案から自動選択せず、Chatで明示的に決める。
