@@ -208,16 +208,44 @@ The following remain explicitly unresolved:
 
 Observed zero bytes in an execution slot are **not** accepted as proof of free RAM.
 
+## Native-boundary observation
+
+A later limited dynamic test observed one original event -> native -> same event round trip for native command0800.
+
+Observed:
+
+- event-side native begin: `00:A17F`
+- JSL entry: `00:A184`
+- matched return: `00:A188`
+- restored outer state: `00:A18D`
+- event continuation: `00:A0D2`
+- frame span: 83
+- DP: `1200 -> 1800 -> 1200`
+- event context bytes `129B..12BB`: equal before/after
+- A register: `8000 -> 8802` and intentionally not restored by the observed original outer sequence
+- WRAM `1200..13FF`: not bit-identical; `12F5 DA -> 87`
+
+Design consequence for this observed path:
+
+- leaving event DP/context temporarily is **not** an event-lifetime end,
+- current event provenance must survive this native excursion,
+- provenance retention must not be implemented as whole-CPU or whole-WRAM snapshot restoration,
+- A must not be blindly rewound to its pre-native value,
+- candidate lifecycle observation points for this path are around `A184` entry and `A188..A18D` return.
+
+This does not prove all native/menu/modal paths behave the same.
+
 ## Next bounded unit
 
-Trace exactly one overlay-relevant transition into native/modal processing and back, or to its terminal handoff.
+From the saved `A0D2` continuation state, trace exactly one **root event end -> next root event start**.
 
 Goal:
 
-- determine which event context still owns execution during that transition,
-- determine whether overlay provenance must be retained, temporarily suspended, or discarded,
-- identify the lifecycle points that must be observed before selecting RAM layout.
+- identify where the old event context is no longer live,
+- observe how the root context area is reset/reused,
+- identify where an overlay provenance generation should be invalidated,
+- identify where the next root generation/context should be created.
 
-Do not expand this into a complete menu/interrupt audit.
+Do not expand this into a complete event-lifecycle audit.
 
 Do not allocate final RAM or write production hooks yet.
