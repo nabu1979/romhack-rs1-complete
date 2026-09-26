@@ -1,0 +1,29 @@
+{
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "records": {
+    "00": {"file":"0F0A08","raw":"1e 00 03 02 04 05 03 03 04 04 00 04 08 97 00 a0","first_word_le":30},
+    "01": {"file":"0F0A18","raw":"89 00 08 02 09 0a 08 07 09 09 00 09 12 97 00 a0","first_word_le":137},
+    "E8": {"file":"0F1888","raw":"f4 01 1e 00 1e 1e 1e 1e 1e 1e 1e 1e 03 a0 b1 20","first_word_le":500},
+    "F5": {"file":"0F1958","raw":"00 00 00 00 00 00 00 00 00 00 00 00 5a a0 00 a0","first_word_le":0},
+    "FE": {"file":"0F19E8","raw":"ff ff ff 00 32 5f 5f 4b 7d 46 00 5f 9c a0 4e 40","first_word_le":65535},
+    "FF": {"file":"0F19F8","raw":"ff ff ff 00 32 5f 5f 4b 87 46 00 5f a0 a0 4e 40","first_word_le":65535}
+  },
+  "candidate": {
+    "file_region": "0EA3EE..0EA440",
+    "base": "8A08",
+    "notable_sequences": ["04 1E","C1 10 E3 08 8A","1F 05 F3 D8"],
+    "called_block": {"file":"0ED8F3","raw":"27 96 27 96 06"},
+    "status": "strong enemy-record load candidate; HP semantics unproven"
+  },
+  "unknown": [
+    "HP destination RAM",
+    "current versus maximum HP",
+    "post-load transform/clamp",
+    "signed/range comparison",
+    "damage subtraction",
+    "healing/max HP",
+    "defeat/zero judgment",
+    "HP40000 safety",
+    "SFC safe upper limit"
+  ]
+}
