@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-11「残作業計画更新＋root lifecycle部分観測」までレビュー完了**
+**2026-09-11 work sequence「共通試験gate PASS」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、native command0800の一往復ではevent context保持、A非復元、WRAM差分を確認した。その後root終了→次開始を追う試行でA0DE→9FB0→mode01の9FF7/A01Aという部分観測は得たが、savestate callback例外・停止条件不一致・clean exitなし・state再読込み未確認のため正常完了とは扱わない。この失敗を受け、ユーザー承認済み残作業計画では工程0として共通試験を先行する。次は既存フィールド開始stateを再取得・同定し、ROM/core/runner/state、controller、game-side入力受付、log、合法savestate作成、再読込み、明示停止、clean exitを一往復で確認する。PASS後に通常フィールド会話一例を自然入力で検証する。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認し、native command0800の一往復ではevent context保持、A非復元、WRAM差分を確認した。root lifecycle試行は部分観測に留まり、その失敗を受けて工程0として共通試験を追加した。今回この共通試験はPASS。v14 field stateを実体から再取得・hash一致・復元し、ROM/core/corrected runner同定、合法savestate作成、別runでのCPU+WRAM完全一致再読込み、明示停止、returncode0を確認した。さらに廊下の短い診断でright/AがSNES JOY1とsampled game RAMまで到達することを確認したため、現在の会話不応答をcontroller未設定・setInput失敗・API readbackだけの問題としては扱わない。一方、自然な通常フィールド会話のresolver/親子call/親再開はまだ未確認。次は最新廊下stateを再読込み確認した上で、位置・向き・移動状態・contact/collision・会話受付gateへ調査を絞る。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -195,6 +195,8 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_PHASE2_NATIVE_BOUNDARY_RETENTION_2026-09-11.md` — native command0800の一往復でevent context保持、A非復元、WRAM差分を限定動的確認
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — ユーザー承認済み残作業順・依存・終了条件・承認境界
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
+- `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
+- `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
 - `research/evidence/SFC_OVERLAY_DISPATCH_CONTRACT_SOURCE_2026-09-11.json` — 上記設計整理に同梱された機械可読source snapshot
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
