@@ -740,6 +740,25 @@
 - 会話領域のliteral 1B 526件はbyte scan候補数にすぎず、526個のsubroutine命令とは扱わない。
 - 次は無作為入力ではなく、通常tableで実行可能かつopcode1Bを命令境界として持つ原版eventを1件だけ静的に特定し、そのeventを狙ってcall-returnを観測する。
 
+### SFC_normal_call_verified_checkpoint_2026-09-11.zip
+
+- Size: `647,635 bytes`
+- SHA-256: `7d8ab5ff9b622fa4196222fac2c7852261e6beb35c8ad67151d1e73b039160ae`
+- ZIP entries: `15`
+- Expanded total: `869,939 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS`: 14/14一致
+- レビュー結果: **採用（入口ID差し替えfixtureによる限定動的確認）**
+- 反映先: `research/confirmed/SFC_PHASE2_NORMAL_CALL_RETURN_DYNAMIC_2026-09-11.md` / `checkpoints/SFC_normal_call_verified_checkpoint_2026-09-11.md`
+- 最初の通常resolver A01A到達時だけ、X `0100→0046`、DP+1F/20 `0200→008C` へ差し替え。その後のchild ID、depth、親子pointer、復帰先、mode1684は人工変更していない。
+- 原版route `0046→002E→0046` を観測。depth `0→1→0`、mode1684=00、DP=1200。
+- B399以降、親slot0 `D0 97 1A D2 97 00 00 00` を子終了まで保持。子はslot1 `1A:90B8..90E1` を使用。
+- A154でchild current=end、A168でdepth0へ戻り、A0A5で親cursor `1A:97D0` / end `1A:97D2` を再選択して親dispatch再開。
+- checkerは親保持、depth、DP、mode1684、基準ROM SHA-256を検査してPASS。
+- 通常playで0046へ自然到達したこと、0046全文表示、親残り2byte後のfield復帰、任意depth、異常復帰、追加event相互呼出しは未確認。
+- ZIP内 `after_redirect.mss` は0 bytes。元報告の「変更前後の保存状態を保持」のうちafter_redirect savestate本体は成立しない。ただしFIXTURE_BEFORE/FIXTURE_AFTERの値はtraceに残り、before_redirect/call_entry/lastは有効。
+- alternate tableとnormal tableの両routeでdepth別8byte contextによるcall-return機構が限定動的に確認されたため、次は追加側provenanceを扱う境界をentry / opcode1B child call / parent restoreへ絞る。
+
 ## 次のレビュー位置
 
-2026-09-11 の「SFC第2工程 通常会話resolver到達と残件」まで完了。第2工程は未完了。次の未レビュー成果物は、通常tableで実行可能なopcode1B eventの特定と、その1件を使ったcall-return限定観測。
+2026-09-11 の「SFC第2工程 通常会話tableの子呼出し・親復帰」まで完了。第2工程は未完了。次の未レビュー成果物は、追加event provenanceを扱うentry / child call / return境界の絞り込み。
