@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-09「石の復帰から脱出への接続」までレビュー完了**
+**2026-09-09「復帰演出中の通常操作ゲート」までレビュー完了**
 
 している。
 
@@ -59,7 +59,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - 終了条件監査では第1工程を未完了と判定。残件は (1) Magic Island取得・脱出・再実行防止、(2) 追加台詞のSFC新旧・話者確定、(3) Sheryl系列の最終接続の3単位へ集約した。
 - Magic Islandは0406の提案時空き9枠に加え、石消去後のmapF4 native接触側にも `C0=2 && 3F=0` を使う制限があるため、event command列だけを完全な取得条件表とは扱わない。
 
-次の旧Work成果物として想定されるのは、Magic Islandの040B付与後から0072到達まで、演出待ち中に通常移動・接触処理へ戻らないかを確認した `WSC第1工程_復帰演出中の通常操作ゲート.md`。
+次の旧Work成果物として想定されるのは、追加台詞をSFC既存文面とWSC追加文面へ切り分ける解析。ChatExport上には `WSC第1工程_魔の島台詞のSFC既存部分照合.md` があるが、実際のレビュー順はユーザーが提示する次の成果物を優先する。
 
 ## 既存の後方基準
 
@@ -151,6 +151,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 - `research/confirmed/WSC_MAGIC_ISLAND_CONTACT_ACTOR_CONDITIONS_2026-09-09.md` — 4接触対象の保存map/座標/BF対応と公式BF=3→番号3/E17F接続
 - `docs/review/WSC_MAGIC_ISLAND_SCOPE_REFINEMENT_2026-09-09.md` — Magic Island残件を0408→0072の通常復帰系列へ縮小した工程範囲修正
 - `research/confirmed/WSC_MAGIC_ISLAND_RETURN_TO_EXIT_CONNECTION_2026-09-09.md` — 0408から0072までのevent graph、両位置経路の合流、付与後の選択肢/再付与branch不在
+- `research/confirmed/WSC_MAGIC_ISLAND_INPUT_GATE_2026-09-09.md` — event実行stateと通常入力gate。通常進行では石復帰から0072まで自由操作へ戻らず継続することを強く支持
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
