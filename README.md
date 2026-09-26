@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-26時点では、
 
-**2026-09-11「SFC第2工程 通常会話tableの子呼出し・親復帰」までレビュー完了**
+**2026-09-11「SFC第2工程 追加識別の接続箇所と原版通過条件」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。静的解析では、SFC event bytecodeの直接jumpで04xx以降がnative処理側へ入るためWSC0400/0404/0405をそのまま追加event IDにできないこと、opcode1Bが9B depthと8byte execution slotを使って親子文脈を管理することを確認した。限定動的試験では、alternate-table route（1684 bit0=1）でdepth `1→2→3→2→1`、normal-table route（bit0=0）でも入口IDを0100→0046へ一度だけ差し替えるfixtureで `0046→002E→0046` / depth `0→1→0` を確認し、いずれも親cursor保持と親dispatch復帰が成立した。これによりdepth別8byte contextモデルは両table routeで限定動的に裏付けられた。次は追加event provenanceを扱う候補地点を、entry / opcode1B child call / event end→parent restoreへ絞り、原版経路を奪わずに識別を設定・継承・復元できる条件を整理する。具体的RAM/marker、depth上限、異常復帰、interrupt、本番hookは未確定。
+第2工程は開始済み。数値だけの追加event識別を退け、追加側由来をcontextで識別する方向を第一候補としている。静的解析と限定動的試験により、alternate-tableとnormal-tableの両routeでdepth別8byte execution contextによるcall/return機構を確認した。その結果を基に、設計契約候補として「original-originはID値に関係なくoriginal semanticsへ通す」「overlayはapproved entryまたはoverlay-origin control transferだけが生成」「overlay parent→original childでは親overlay identityを保持」「jumpはdepthを増やさずcurrent identityを置換」「returnは原版engineの実際のunwindに追従してsurviving parent identityへ戻す」を整理した。候補接続点はentry、A01A resolver、B385..B39B call、A172..A1A4 jump、A154..A168/A0A5 return。ただしRAM配置、marker形式、hook span、native/menu/interrupt中のcontext寿命は未確定。次はoverlay-relevantなnative/modal遷移を1経路だけ追い、provenanceを保持・退避・破棄すべき地点を確認する。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -191,6 +191,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_PHASE2_ORIGINAL_CALL_RETURN_DYNAMIC_2026-09-11.md` — corrected-controller runnerでalternate tableのnested call-returnを動的確認。depth 1→2→3→2→1、親dispatch復帰まで
 - `research/confirmed/SFC_PHASE2_NORMAL_DIALOGUE_RESOLVER_PROGRESS_2026-09-11.md` — 通常table resolverへ到達し0100/0278/0174を確認
 - `research/confirmed/SFC_PHASE2_NORMAL_CALL_RETURN_DYNAMIC_2026-09-11.md` — 入口ID差し替えfixtureで0046→002E→0046、depth 0→1→0、親slot保持と親dispatch復帰を限定確認
+- `docs/design/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.md` — original/overlay provenanceの入口・resolver・call/jump・return責務を整理した設計契約候補。RAM/hookは未確定
 - `research/evidence/rs1_wsc_structure_2026-09-08.yaml` — レビュー済みWSC構造checkpoint
 - `tools/ips_tool.py` — IPS解析・適用補助
 - `tools/wsc_probe.py` — WSC一次資料probe
