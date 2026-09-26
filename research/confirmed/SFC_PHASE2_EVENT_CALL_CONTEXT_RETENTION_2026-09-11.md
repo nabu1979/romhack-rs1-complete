@@ -281,3 +281,19 @@ TSVはframe1560までTICKを記録した後に `TIMEOUT` で終了し、観測�
 ただし通常table側は入口ID0100を0046へ一度差し替えるfixtureであり、0046のnatural reachabilityを示さない。また、provenance markerの実装場所・RAM割当・異常復帰・interrupt・任意depthは未確定。
 
 このため次の設計単位では、追加event識別を扱う候補地点を入口・opcode1B call・event終了/親復帰へ絞り込む。
+
+
+## dispatch contractへの接続
+
+両table routeのcall/return限定動的確認を受け、後続の `docs/design/SFC_OVERLAY_DISPATCH_CONTRACT_CANDIDATE_2026-09-11.md` では識別情報の責務を:
+
+1. approved entry
+2. resolver dispatch
+3. call / jump transition
+4. return reconciliation
+
+へ整理した。
+
+ここでdepth/slotはprovenanceを結びつける**文脈候補**であり、depth番号そのものを安全なRAM添字として確定したわけではない。
+
+native処理・menu・中断等が同じdepth/context領域を再利用する可能性が残るため、stale overlay markerを防ぐlifecycle確認が次の残件。
