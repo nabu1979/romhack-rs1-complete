@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "method": "original ROM, saved-state resume and A-button input only; no ROM or CPU/RAM injection",
+  "scope": "one native command 0800; before/after equality, not every intermediate write or all native commands",
+  "frame_span": 83,
+  "native_begin": {"PC":"00:A17F","frame":4390,"D":"1200","A":"8000","SP":"1F1B","mode":"00"},
+  "native_entry": {"PC":"00:A184","frame":4390,"D":"1200","A":"8000","SP":"1F13"},
+  "native_return": {"PC":"00:A188","frame":4473,"D":"1200","A":"8802","SP":"1F13"},
+  "registers_restored": {"PC":"00:A18D","frame":4473,"D":"1200","A":"8802","SP":"1F1B"},
+  "event_continuation": {"PC":"00:A0D2","frame":4473,"D":"1200","A":"8802","SP":"1F1B"},
+  "event_context_bytes_equal": 33,
+  "context_range": "129B..12BB",
+  "registers_not_preserved": ["A"],
+  "ram_sample": {"range":"1200..13FF","differences":[{"address":"12F5","before":"DA","after":"87"}]},
+  "source_state_sha256": "68a1daebca8908bb47138f00a94a1ffb72961fc5d1dbec4cedbebd5fe2112b62",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+}
