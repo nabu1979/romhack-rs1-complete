@@ -132,7 +132,7 @@
     "exact hook instruction lengths and register/flag/DB/DP preservation",
     "SFC content-specific entry gates and required official predicates"
   ],
-  "next_unit": "Trace one root-event end and the next root-event start to identify provenance invalidation and new-generation creation points.",
+  "next_unit": "Common environment/start-state test; root lifecycle invalidation/generation remains unresolved.",
   "native_boundary_observation": {
     "status": "confirmed_for_one_original_native_command_0800_path",
     "frame_span": 83,
@@ -164,5 +164,63 @@
       ]
     },
     "implication": "retain current event provenance across this native excursion; do not equate temporary native execution with context invalidation"
+  },
+  "root_lifecycle_partial_observation": {
+    "status": "partial_only_test_not_cleanly_completed",
+    "observed_sequence": [
+      {
+        "frame": 5502,
+        "pc": "00:A0DE",
+        "dp": "1200",
+        "depth": 0,
+        "mode": "00",
+        "current_end": "1A:FA5F"
+      },
+      {
+        "frame": 5503,
+        "pc": "00:9FB0",
+        "dp": "1200",
+        "depth": 0,
+        "mode": "00"
+      },
+      {
+        "frame": 5582,
+        "pc": "00:9FF7",
+        "dp": "1200",
+        "depth": 0,
+        "mode": "01",
+        "x": "0007"
+      },
+      {
+        "frame": 5582,
+        "pc": "00:A01A",
+        "dp": "1200",
+        "depth": 0,
+        "mode": "01",
+        "x": "0007"
+      }
+    ],
+    "warning": [
+      "ID change alone is not a root-generation discriminator",
+      "DP=1200 and depth=0 alone are not a root-generation discriminator",
+      "old slot bytes may still be present at a later root-like entry",
+      "9FF7 is shared with child resolution and is not a global new-root hook"
+    ],
+    "defects": [
+      "createSavestate called from invalid frame callback",
+      "stop condition did not match subsequent mode01 route",
+      "no clean runner exit",
+      "candidate savestates not reload-verified"
+    ],
+    "lifecycle_closed": false
+  },
+  "approved_next_execution_gate": {
+    "plan": "docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md",
+    "next_unit": "common environment/start-state test",
+    "sequence": [
+      "locate and identity-check existing normal-field start state",
+      "pass common ROM/core/runner/state/input/save/reload/clean-exit test",
+      "verify one normal field conversation example"
+    ]
   }
 }
