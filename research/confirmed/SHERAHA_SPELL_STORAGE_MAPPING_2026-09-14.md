@@ -246,3 +246,28 @@ Therefore Unit2C remains **in progress**.
 The old Work response proposed next tracing one SFC consumer of the learned-bit region.
 
 That is historical workflow text, not a current user request, and is not automatically executed by this review.
+
+
+## Later WSC action-selection closure
+
+A later reviewed checkpoint reconstructs how the WSC normal-state AI consumes the learned bits and mana state.
+
+Confirmed there:
+
+- school search from current mana,
+- magic-attempt threshold from enemy AI + rank table,
+- learned-bit scan high-to-low within the selected school,
+- mana-cost filtering,
+- per-spell adoption threshold from intelligence + rank table,
+- Drain fallback,
+- PRNG recurrence,
+- persistent mana consumption,
+- 4096 PRNG-state and 27 state-variant CPU/model equality.
+
+This closes the WSC-side consumer semantics for the stored learned bits.
+
+It does **not** establish SFC-side equivalence.
+
+See:
+
+`research/confirmed/WSC_SHERAHA_ACTION_SELECTION_2026-09-14.md`
