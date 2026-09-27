@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / context RAM candidate + clear hooks confirmed; request setter pending** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / event-origin request->active handoff locally confirmed** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -660,7 +660,55 @@ Important boundary:
 
 Evidence: `research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md`.
 
-Unit2C remains in progress. The next unresolved lifecycle segment is the actual added-event request-setting / battle-start promotion path, not a need to re-open already closed defeat or generic-save questions.
+### Unit 2C progress: added-event request -> active battle context handoff
+
+The previously missing local lifecycle segment has now been exercised.
+
+Synthetic test event:
+
+- event ID0800,
+- bank22 event bytes `0E 09`,
+- existing battle selector09.
+
+The PoC:
+
+1. initializes context only on exact added-event resolver ownership,
+2. arms a one-shot pending request only when event slot/bank/cursor/end/command all match,
+3. always delegates to original field native handling,
+4. revalidates the pending request immediately before original battle startup,
+5. consumes the request once,
+6. promotes only a fully matching request to active added-battle context,
+7. retains active context after `02:8000` returns to VM80E2,
+8. clears state on the tested cleanup/load/alternate-start paths.
+
+Integrated trace reaches startup return at frame142 with:
+
+`01000009A50109000000000000000000`
+
+so the pending token is consumed and the active mark/definition/actual selector remain.
+
+Validation:
+
+- field-side guard cases: 8,
+- start-side guard/reuse cases: 11,
+- clear-path cases: 3,
+- total: 22/22 PASS,
+- original-delegate register-entry checks: 20/20,
+- adjacent-boundary checks: 22/22.
+
+The test confirms local fail-closed behavior for the exercised mismatch and consumed-token cases.
+
+Important boundaries:
+
+- entry into event resolver is artificial, not natural Sheryl/Sheraha progression,
+- `7F:FF00..FF0F` remains only a candidate RAM range,
+- field/context token values are PoC choices, not approved format,
+- multiple/nested added events and all exit/abort paths remain unproven,
+- dedicated Sheraha AI is not yet integrated.
+
+Evidence: `research/confirmed/SFC_BATTLE_ORIGIN_HANDOFF_2026-09-15.md`.
+
+Unit2C remains in progress. The local origin handoff is no longer the primary open gap; remaining work is dedicated-selector integration, final RAM/data placement, natural added-battle path and remaining lifecycle/integration coverage.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
