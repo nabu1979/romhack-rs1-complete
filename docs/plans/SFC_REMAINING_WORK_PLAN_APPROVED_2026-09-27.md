@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / WSC selector locally implemented and validated** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / selector→effect→next-AI locally confirmed** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -783,7 +783,48 @@ Important limits:
 
 Evidence: `research/confirmed/SFC_WSC_AI_SELECTOR_2026-09-15.md`.
 
-Unit2C remains in progress. The selector body itself is no longer an open question; the remaining work is continuous battle integration, real enemy data/formation, target/effect execution, final seed/RAM/lifecycle policy, and natural entry.
+### Unit 2C progress: selected action -> original effects -> next AI
+
+A 2026-09-16 checkpoint continues three selector-chosen actions through original SFC battle processing.
+
+Artificial input fixture:
+
+- player HP/max10000/10000,
+- enemy HP/max20000/40000,
+- WSC Sheraha mana/masks,
+- valid added-battle context,
+- private selector seeds chosen to produce each target action.
+
+Observed results:
+
+- Healing Water `81:00`: enemy HP20000 ->29245, water mana40 ->39, next AI at frame449,
+- Drain `64:00`: player HP10000 ->9599, enemy HP20000 ->20401, water mana unchanged, next AI at frame510,
+- Water Gun `81:04`: player HP10000 ->9001, enemy HP unchanged, water mana40 ->37, next AI at frame449.
+
+All three:
+
+- are selected by the dedicated selector rather than forced post-selection,
+- pass through original SFC target/effect processing,
+- preserve added-battle/private selector context,
+- reload the updated actor mana into next-AI work RAM,
+- retain the learned masks into the next AI entry.
+
+This closes the local connection:
+
+`selector -> original action execution/effect -> updated HP/mana -> next AI input`.
+
+Important limits:
+
+- the battle state is artificially prepared,
+- natural event/battle startup is not part of these runs,
+- WSC target/effect magnitude equivalence is not established,
+- only three actions are executed,
+- the second selector choice is not run,
+- final RAM/PRNG policy and full battle lifecycle remain open.
+
+Evidence: `research/confirmed/SFC_ACTION_EXECUTION_RETURN_TO_AI_2026-09-16.md`.
+
+Unit2C remains in progress. Target/effect execution is now locally proven for three representative actions; the remaining gap is natural continuous battle integration, real enemy/formation data, broader effect semantics, repeated-turn/full-battle behavior, and final RAM/PRNG/lifecycle policy.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
