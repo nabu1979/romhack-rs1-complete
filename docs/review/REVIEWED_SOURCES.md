@@ -1426,6 +1426,124 @@
 - combined runはWhirlpool選択前後までで、発動は未確認。
 - Unit2Cは**進行中・未完了**。
 
-## 次のレビュー位置
+### SFC_scoped_spawn_2026-09-16.md / checkpoint ZIP
+- Report Size: `5,736 bytes`
+- Report SHA-256: `b5f661719102ff180051aa60fac4837acc29307db4ebcb55717233dd6b1dc343`
+- ZIP Size: `1,849,576 bytes`
+- ZIP SHA-256: `157d519a7c7357c2ccfc71cfe97dbc7606551323332d6c51f5fd5dc319d2211d`
+- ZIP entries: `85`
+- Expanded total: `2,213,760 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（ROM側F5生成→原版actor init→定義loader→専用AIを確認）**
+- 反映先: `research/confirmed/SFC_SCOPED_SPAWN_2026-09-16.md` / `checkpoints/SFC_scoped_spawn_checkpoint_2026-09-16.md`
+- 前版のLua `6D→F5` 書換えを除去。ROM `22:810F` からF5を読み原版1体生成へ渡す。
+- fallback6件でregister/context/common RNG/formation8192byteが前版一致。
+- 16byte定義を実読出ししWhirlpool `81:07` 選択まで接続。
+- event0800 resolver入口は人工。
+- 後続base-statsで旧loader hookとallocation-failure branch targetの衝突を発見。spawn成立証拠は維持し継続ビルドは後続版へ更新。
 
-2026-09-16「拡張ROM定義→敵初期化→専用AI選択」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+### SFC_base_stats_2026-09-16.md / checkpoint ZIP
+- Report Size: `8,072 bytes`
+- Report SHA-256: `3f1e4d02b4d8f4286765f712cbd6167bba7c18ba6f4da655b68aa1101930a7b6`
+- ZIP Size: `2,505,633 bytes`
+- ZIP SHA-256: `3da6cccab1401ec881073e699fbfa3bdb1241cab423d396aac8d43519043e007`
+- ZIP entries: `138`
+- Expanded total: `3,124,148 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（WSC能力値8項目初期化＋旧loader hook不具合修正）**
+- 反映先: `research/confirmed/SFC_BASE_STATS_2026-09-16.md` / `checkpoints/SFC_base_stats_checkpoint_2026-09-16.md`
+- WSC値 `30,63,97,53,80,57,40,120` をactor base/currentへ展開。
+- 旧hook `09:F3B4..F3B7` がallocation failureのbranch target `09:F3B6` と衝突。hookを合流後 `09:F3B8` へ移動。
+- target1 + fallback7 + allocation-failure1の9件でreturn registers/context/stack一致。
+- integrated runでF5生成→24byte ROM read→HP40000/stat8→Whirlpool選択。
+- 全8statの戦闘効果同値までは未確認。
+
+### SFC_armor_mapping_2026-09-21.md / checkpoint ZIP
+- Report Size: `5,380 bytes`
+- Report SHA-256: `0be7cba1c8ce85c940f988992217f645050d4fb2d0648bc558df914b8ee9aa36`
+- ZIP Size: `2,524,663 bytes`
+- ZIP SHA-256: `7cda2e402e199c673236c26bece8363a7bf19bfadb3a7d393640e3746dd9ffa9`
+- ZIP entries: `146`
+- Expanded total: `3,171,204 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（防御180＋防具5組の耐性合成を静的対応し試作へ追加）**
+- 反映先: `research/confirmed/SFC_ARMOR_MAPPING_2026-09-21.md` / `checkpoints/SFC_armor_mapping_checkpoint_2026-09-21.md`
+- enemy body defense `B4` はactor+66。
+- BE/CE/D1/D3/C1の5防具は両版で5byte定義一致。
+- reviewed pathでは5組ともtype1、defense add0、resistance OR合成 `55 BC`。
+- post-init `B4 00 55 BC 00 00` は既存WSC battle RAMと一致。
+- prototypeへ6byte追加しbranch/write scope/original enemy-data保持を静的確認。
+- runtime保持・個別耐性効果はこの成果単独では未確認。
+
+### SFC_armor_runtime_2026-09-21.md / checkpoint ZIP
+- Report Size: `4,747 bytes`
+- Report SHA-256: `1ecb6da571184da40d4e2f351e3bc8b194f8959706c3555a7642e57c39b386b7`
+- ZIP Size: `3,874,781 bytes`
+- ZIP SHA-256: `cd3917189f6c0e1f658bdc4c8c6012973f759839553a1eec94dcd05f147b4c82`
+- ZIP entries: `194`
+- Expanded total: `5,112,337 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（防御・耐性値runtime保持＋術発動→敗北→title→context clear）**
+- 反映先: `research/confirmed/SFC_ARMOR_RUNTIME_2026-09-21.md` / `checkpoints/SFC_armor_runtime_checkpoint_2026-09-21.md`
+- `B4 00 55 BC 00 00` をAI選択まで保持。
+- HP40000/stat8/mana/learned/actionを維持し、first action `81:07`。
+- 水術実行でplayer HP60→0、title復帰、`7F:FF00..FF0F` all zero。
+- 初回savestate callback misuseはfailure history。
+- 個別耐性効果の網羅、勝利、normal event routeは未確認。
+
+### SFC_Sheraha_display_2026-09-22.md / checkpoint ZIP
+- Report Size: `6,849 bytes`
+- Report SHA-256: `1f929359ab216869685705151af509f6358bba619c0c1e469515b903b1b17868`
+- ZIP Size: `6,400,077 bytes`
+- ZIP SHA-256: `edbbcd5c7c6a20514cf1da8b431b71e64799cefdc1b49e89f834e17e293e40e1`
+- ZIP entries: `319`
+- Expanded total: `8,002,675 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（WSC由来名称・画像・paletteを追加戦闘F5へ限定接続）**
+- 反映先: `research/confirmed/SFC_SHERAHA_DISPLAY_2026-09-22.md` / `checkpoints/SFC_Sheraha_display_checkpoint_2026-09-22.md`
+- WSC 88x112 / 154tile sourceをruntime RAMと照合。
+- 色indexを保持してSNES planar4bppへ変換し右端透明8pxのみ追加。
+- 対象選択画面で「シェラハ」を目視確認。
+- HP40000/stat/defense-resistance/first AI actionを維持。
+- 6D controlでactor256byteとscreen RGBが変更前後完全一致。
+- normal event access、victory-field return、reward/BGMは未確認。
+
+### SFC_Sheraha_victory_return_2026-09-23.md / checkpoint ZIP
+- Report Size: `4,298 bytes`
+- Report SHA-256: `e492c3e50da8850577413f2e6a4297845adb2d18c3b851aef68a4a329319145d`
+- ZIP Size: `609,477 bytes`
+- ZIP SHA-256: `615abc9691543a94db70adcd9d82ffd0c27623dcea4f2df125d43bf1a2724e24`
+- ZIP entries: `25`
+- Expanded total: `690,591 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（人工入口でenemy HP0→消去→cleanupを確認しfield非復帰を6D controlで切分け）**
+- 反映先: `research/confirmed/SFC_SHERAHA_VICTORY_RETURN_2026-09-23.md` / `checkpoints/SFC_Sheraha_victory_return_checkpoint_2026-09-23.md`
+- currentHP50/maxHP40000 fixture。Drain→剣→Blizzard→剣でHP0。
+- enemy removal、`02:C001` cleanup、added context clear。
+- original enemy6Dも同じ人工startから同じ `1D:807B` 終端・同じ淡色画面へ到達。
+- actual field callerからの復帰は次成果物で確認。
+
+### SFC_Sheryl_field_battle_connection_2026-09-23.md / checkpoint ZIP
+- ZIP Size: `13,078,045 bytes`
+- ZIP SHA-256: `9c082ca0ba97583344e93785adf6942f096573c8081766352358fccc36baf3ac`
+- ZIP entries: `332`
+- Expanded total: `16,827,528 bytes`
+- ZIP CRC: pass
+- レビュー結果: **採用（field会話→シェラハ戦→勝利→酒場復帰→戦闘後台詞→会話終了）**
+- 反映先: `research/confirmed/SFC_Sheryl_field_battle_connection_2026-09-23.md` / `checkpoints/SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.md`
+- WSC0418戦闘前台詞→子event0800→専用戦闘→原版field復帰→WSC041A戦闘後台詞。
+- battle messageと親event slot干渉をsave/restoreで修正。
+- 戦闘後台詞は原版会話開始処理を新たに呼び表示状態を再初期化。
+- final victory exampleはcurrentHP50/maxHP40000。HP0/resultは直接注入していない。
+- `02:C001 -> 01:C139 -> 01:C164`、酒場再描画、戦闘後台詞、会話終了を観測。
+- target外NPC control screenは画素単位一致。
+- 7石、空き1枠、選択肢、E4報酬、完了状態、再訪、通常接近導線は未実装。
+- HP2A/2Bの後続レビューによりreviewed arithmetic pathのHP40000 patch不要は別途確定。ただしこの統合勝利例自体は全40000を削り切ったものではない。
+
+## レビュー完了位置
+
+**元Workの開始から最終成果までの時系列レビューを完了。**
+
+最終レビュー対象は2026-09-23の `SFC_Sheryl_field_battle_connection_2026-09-23`。未レビューの「次の元Work成果物」はない。
+
+今後は旧Work成果の移行ではなく、`docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` の現行残作業をGitHub上の確認済み成果から継続する。

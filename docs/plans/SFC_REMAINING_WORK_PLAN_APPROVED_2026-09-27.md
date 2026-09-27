@@ -14,6 +14,29 @@ Status:
 
 This is not approval to start final implementation.
 
+
+## Current consolidated status — review completed through 2026-09-23
+
+The chronological migration/review of the original Work sequence is complete.
+
+Authoritative current progress:
+- Unit 0: PASS.
+- Unit 1: PASS.
+- Unit 2A: PASS.
+- Unit 2B: PASS.
+- Unit 2C: PASS for the approved expressibility/F5-bounded-audit exit condition. Scoped ROM-side F5 creation, WSC stat/action data, defense/resistance and dedicated-selector integration are demonstrated. Final RAM/data placement is a later integration concern.
+- Unit 3: PASS. Bounded loss, victory cleanup, and field-origin Sheraha battle return are demonstrated.
+- Unit 4: PASS. WSC-derived Sheraha name, image and palette are converted and displayed with a bounded original-enemy control.
+- Unit 5: not completed.
+- Unit 6: in progress. Required provenance/dispatch/call-return mechanisms work in PoC form; final minimal overlay contract/layout is not frozen.
+- Unit 7: in progress. Transient context load/cleanup behavior is tested; persistent official event state and final RAM/flag placement remain.
+- Unit 8: not completed.
+- Unit 9: in progress. The field dialogue -> battle -> victory -> field redraw -> post-battle dialogue skeleton works, but official seven-stone/free-slot/choice/reward/completion/revisit conditions, save behavior and final regression set are not integrated.
+- Unit 10: separate explicit approval remains required.
+
+Historical progress notes below are retained for auditability. Where older paragraphs call a later-completed unit "current", "not started", "fixture only" or "still unresolved", this section and the status table supersede that temporal label while preserving the older evidence description.
+
+
 ## Preserved research policy
 
 Maintain:
@@ -40,14 +63,14 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / ROM definition→AI selection integrated; formation still fixture** |
-| 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
-| 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **PASS / completed 2026-09-27 review consolidation** |
+| 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **PASS / completed: bounded loss, victory cleanup, field-origin return** |
+| 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | **PASS / completed: scoped name/image/palette runtime display** |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
-| 6. Minimal overlay connection specification | mixing original/added provenance; call/jump/return correctness | 1, 3 and reviewed resolver/boundary evidence | settle only required paths: provenance, ABI, context lifetime, permitted differences; do not exhaustively decode unknown paths | unit-by-unit |
-| 7. RAM / flags / save impact table | temporary-state collision and official-state persistence | candidate layout from 6 + confirmed Phase1 flags | separate persistent official state from transient metadata; test save/reload, initialization and revisit in required states **before final placement** | unit-by-unit |
+| 6. Minimal overlay connection specification | mixing original/added provenance; call/jump/return correctness | 1, 3 and reviewed resolver/boundary evidence | settle only required paths: provenance, ABI, context lifetime, permitted differences; do not exhaustively decode unknown paths | **in progress / working PoC path established; final contract/layout pending** |
+| 7. RAM / flags / save impact table | temporary-state collision and official-state persistence | candidate layout from 6 + confirmed Phase1 flags | separate persistent official state from transient metadata; test save/reload, initialization and revisit in required states **before final placement** | **in progress / transient lifecycle tested; official persistent state and final placement pending** |
 | 8. Measured capacity / reproducible build | 2 MiB fit and unauthorized original modifications | measured forms from 2,4,5,6,7 | report actual placement, sizes and margin; detect any unapproved original-byte modification; use 2 MiB if sufficient | unit-by-unit |
-| 9. Integration PoC / protection / regression report | integration failures invisible in isolated tests | required items from 1–8 | run one path from real entry through dialogue/conditions/flags/battle/result/reward/end/original return, save behavior, relevant interruption and original protection | confirmation required before Phase 3 |
+| 9. Integration PoC / protection / regression report | integration failures invisible in isolated tests | required items from 1–8 | run one path from real entry through dialogue/conditions/flags/battle/result/reward/end/original return, save behavior, relevant interruption and original protection | **in progress / field-dialogue→battle→return skeleton passes; official conditions/reward/save/regression pending** |
 | 10. Start final implementation | unresolved-risk acceptance | integration PoC report | present remaining issues and adoption choices; user explicitly authorizes final implementation | **separate explicit approval required** |
 
 Units 2–5 are priority risks capable of forcing method changes.

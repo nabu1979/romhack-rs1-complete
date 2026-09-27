@@ -75,21 +75,14 @@ C2等のWSC状態番号をSFCでそのまま使用できるとはまだ判断し
 - 試作ROM SHA-256：`b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749`
 - エミュレータcore SHA-256：`15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57`
 
+## 2026-09-27 consolidated review note
 
-## 2026-09-27 review note: HP40000 safety remains unproven
+Later chronological review completed the HP-processing work that had not yet been reviewed when this file was first registered.
 
-The observed prototype used maxHP40000 and a reduced remaining HP for the final victory sequence.
+Confirmed elsewhere:
+- `research/confirmed/SFC_HP_ARITHMETIC_PATH_2026-09-12.md` maps current/max HP, damage floor-to-zero, heal-to-max and HP0 branch behavior.
+- `research/confirmed/SFC_HP_BOUNDARY_RUNTIME_2026-09-12.md` executes the reviewed original arithmetic path across 32767/32768/40000 boundary cases and finds no need for an HP40000 arithmetic patch in that reviewed path.
 
-This does **not** establish:
+This field->battle->field prototype still used maxHP40000 with remaining HP reduced to50 for the final victory sequence. It remains **not** a full natural 40000-HP depletion battle.
 
-- an SFC safe upper limit of 40000,
-- an SFC safe upper limit of 32767,
-- the presence or absence of a signed-limit defect,
-- that full damage/healing/defeat arithmetic works across the relevant boundaries,
-- that an HP patch is required.
-
-Current HP policy is maintained in:
-
-`docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md`
-
-The HP storage/processing path must be mapped before any of those conclusions are promoted.
+The correct limitation is therefore not "HP40000 arithmetic is unproven", but that this integrated victory example did not consume all40000 HP through ordinary battle damage.
