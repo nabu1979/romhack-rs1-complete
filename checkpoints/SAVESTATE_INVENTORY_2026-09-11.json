@@ -393,5 +393,26 @@
     "sha256": "98219f9cf8aac722dd519d4558336c5a434d1bc0151f790d8d3c377e8a508b59",
     "restore_status": "combined dispatch PoC post-startup VM80E2 checkpoint",
     "status": "source of 16-byte context copied into AI-entry boundary fixture; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_wsc_ai/field_bridge_entry.mss",
+    "size": 158329,
+    "sha256": "f462e1da93d9644a0d87d117a7a0fd08d3a2a19647debe85d5d14c8abfc432d0",
+    "restore_status": "selector combined-ROM field bridge entry checkpoint",
+    "status": "non-release selector integration state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_wsc_ai/battle_bridge_entry.mss",
+    "size": 157370,
+    "sha256": "c6e40d576f5de16fffdeb7f32f105025a9ba63303ddc904f57642405865a7907",
+    "restore_status": "selector combined-ROM battle-start wrapper checkpoint",
+    "status": "non-release selector integration state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_wsc_ai/after_startup.mss",
+    "size": 166402,
+    "sha256": "4216302223f6a62ac37d9e54b38cddfbfbdce2307aa0733860d05f2fc5c29002",
+    "restore_status": "post-startup VM80E2 with active context and private seed23:0C",
+    "status": "used as selector boundary input source; binary not stored in GitHub"
   }
 ]
