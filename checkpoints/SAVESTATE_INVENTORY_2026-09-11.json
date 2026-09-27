@@ -274,5 +274,12 @@
     "sha256": "cdacdb38017deae10e9fc35494689f221ada561df511685a88d92b06aab0cc90",
     "restore_status": "created at bounded frame180 rematch screen stop; not separately reload-verified in source unit",
     "status": "Aisha1/50 + joined100/100 at forced two-enemy rematch screen; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/aisha_battle/rescue_new_contact/last.mss",
+    "size": 130248,
+    "sha256": "aff467be0a63ab4cc4a2701093ca1271c49878badf2507ebd4de37a79568f4a8",
+    "restore_status": "restored successfully for natural loadout-read trace",
+    "status": "natural post-rescue field/contact source used to reach enemy7D loadout reader; binary not stored in GitHub"
   }
 ]
