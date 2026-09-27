@@ -1228,6 +1228,35 @@
 - 未確定: added contextの表現・寿命・clear、RAM割当、hook命令列、interrupt/reentry、target/effect一致、F5最終採用。
 - Unit2Cは**進行中・未完了**。
 
+### SFC_battle_hook_design_2026-09-15.md / checkpoint ZIP
+
+- Report Size: `13,781 bytes`
+- Report SHA-256: `f54d7303de270f5b40b61b7901add8fa3b7f3bdaf0807e99f0363c77a960e305`
+- ZIP Size: `692,160 bytes`
+- ZIP SHA-256: `ce59ae4e0388fac350cc4bf2ff682c5e408702cc70687cfc5c9fb2aa2c1241f2`
+- ZIP entries: `41`
+- Expanded total: `2,040,425 bytes`
+- ZIP CRC: pass
+- `checkpoint_files.json`: 40/40 payload hash一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（battle VM opcode03による追加bank呼出し＋原版行動再接続の局所PoC）**
+- 反映先: `research/confirmed/SFC_BATTLE_HOOK_CONNECTION_POC_2026-09-15.md` / `checkpoints/SFC_battle_hook_checkpoint_2026-09-15.md`
+- VM opcode03 `03 <lo> <hi> <bank>` は `00:DFD4` を通じてnative codeを呼び、RTL後にVMへ戻れる。
+- PoCは `1D:8451..8458` の8byteだけをnative-call bridgeへ置換し、追加bank20へ移行。
+- 非対象6条件では追加bank上で上書き前の原版VM命令を実行後、VM bank/cursorを明示復元して `1D:8459` へ戻る。
+- 対象術は `1D:853A`、Drain/basic equipmentは `1D:8633` へ再接続し、原版metadata生成後 `1D:864C` へ到達。
+- fallback6/6でaction、metadata、RNG、RAM1300..13FF、reviewed VM stack、SP、data bankが原版一致。
+- selected2/2で固定術81:07/B4、Drain64:00/10へ正常接続。固定行動PoCなのでRNG37:05は保持。
+- full WRAMは同値ではなく、各fallback caseで18byte差分あり。121C、16B3/16B5、使用済stack領域、7F:5800..5801。
+- この18byteを無害とは断定しない。interrupt/reentry/timing/別readerの同値性は未証明。
+- 試験用 `7F:FF00` はproduction RAMではない。
+- startup観測で `1D:80DE -> 02:8000 -> 02:BD3E ... -> 1D:80E2` と戻るが、action AIはその後。したがってactive added-battle contextはstartup native call return後も保持が必要。
+- cleanup候補 `1D:9552/95BA -> 02:8004 -> 02:C001` は確認したが、全終了経路の通過証明ではない。
+- pending requestとactive contextを分けるlifecycle案は技術提案。formal RAM allocation/init/clear/save-reset behaviorは未実装。
+- 2MiB probe ROMは最終容量決定ではない。
+- dedicated WSC AI本体、target/effect同値性、本番hook、context lifetimeは未完了。
+- Unit2Cは**進行中・未完了**。ユーザー判断が必要な新規仕様分岐は今回なし。
+
 ## 次のレビュー位置
 
-2026-09-15「F5参照監査＋専用AI再接続候補」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-15「追加bank native-call bridge＋原版行動再接続PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
