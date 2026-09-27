@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / SFC-WSC AI differences mapped** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / F5 table audit + reconnect points confirmed** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -528,6 +528,55 @@ Still unresolved:
 - final data placement.
 
 Evidence: `research/confirmed/SFC_WSC_SHERAHA_ACTION_COMPARISON_2026-09-15.md`.
+
+### Unit 2C progress: F5 bounded reference audit and reconnect points
+
+A structural audit now distinguishes "not present in known formation tables" from "globally unused."
+
+Confirmed:
+
+- normal selector records: 368,
+- fixed selector records: 128,
+- enemy placement cells: 1024,
+- F5 placement cells: 0,
+- selector values remain inside placement/occupancy group range00..3F,
+- original F5 retains a real loadout at `1E:A05A`,
+- documented status-record loadout-span audit finds F5 as the only owner of its 10-byte loadout span.
+
+Not confirmed:
+
+- global F5 unused status.
+
+Reason:
+
+- direct enemy-ID entry `02:B8C0` bypasses the reviewed formation tables,
+- one caller derives the ID from RAM1125,
+- full producer graph for RAM1125 is not closed,
+- 29 event-area raw F5 bytes remain unclassified.
+
+Therefore the evidence supports preserving original F5 data and resolving to Sheraha-specific data only under explicit added-battle provenance.
+
+The same checkpoint identifies local reconnect points for a dedicated selector:
+
+- logical normal-action entry candidate: `1D:8451`,
+- spell result -> `1D:853A`,
+- Drain/basic equipment result -> `1D:8633`,
+- common target-selection entry -> `1D:864C`.
+
+Three local resume cases overwrite poisoned metadata and reach864C with the expected original definition metadata.
+
+This is not a production hook proof.
+
+Remaining Unit2C work is now focused on:
+
+- added-battle origin/context representation,
+- context lifetime/clearing,
+- exact hook instruction sequence and return contract,
+- interrupt/reentry behavior,
+- target/effect equivalence as needed,
+- final F5 adoption/data placement.
+
+Evidence: `research/confirmed/SFC_F5_DISPATCH_AUDIT_2026-09-15.md`.
 
 Unit2C remains in progress.
 
