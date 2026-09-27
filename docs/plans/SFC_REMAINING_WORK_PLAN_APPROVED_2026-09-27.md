@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / spell-storage translation confirmed** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / WSC normal-action model restored** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -442,6 +442,42 @@ This is a **data-format translation result**, not an AI equivalence result.
 The learned mask yields 12 candidate spell IDs/names, but actual SFC candidate generation, selection probability/conditions, Drain representation and F5 collision safety remain unresolved.
 
 Evidence: `research/confirmed/SHERAHA_SPELL_STORAGE_MAPPING_2026-09-14.md`.
+
+### Unit 2C progress: WSC normal action-selection model
+
+The WSC target behavior for normal-state Sheraha has now been reconstructed.
+
+Confirmed:
+
+- choose a school from current mana using `R(9)` plus forward search,
+- qi may be selected despite no learned spells and then falls back to Drain,
+- magic-attempt threshold uses enemy-specific AI plus rank-dependent common bonus,
+- learned spells are scanned bit7->bit0 within the selected school,
+- insufficient-mana spells are skipped without consuming the adoption RNG,
+- spell adoption threshold uses intelligence plus a rank-dependent table,
+- if no spell is selected, action falls back to Drain,
+- mana consumption persists into later turns,
+- the tracked normal main path does not directly switch behavior on own HP or elapsed turn count,
+- target selection is a downstream stage.
+
+Validation:
+
+- 4096 incoming PRNG states at fixed rank0/intelligence80/initial mana: model vs original CPU action+RNG state, 0 mismatches,
+- 27 representative/state-variant cases: 0 mismatches,
+- water mana40->39 observed and retained for the next AI call.
+
+The 4096 result is a conditional state enumeration, **not measured battle frequency**.
+
+This closes the WSC target-AI side, not SFC implementation equivalence.
+
+Still required for Unit2C:
+
+- determine whether SFC battle AI can reproduce the same school/mask/mana/PRNG decision structure with bounded changes,
+- resolve Drain representation on SFC,
+- complete F5 structural/special-route collision audit,
+- decide final SFC data placement.
+
+Evidence: `research/confirmed/WSC_SHERAHA_ACTION_SELECTION_2026-09-14.md`.
 
 Unit2C remains in progress.
 
