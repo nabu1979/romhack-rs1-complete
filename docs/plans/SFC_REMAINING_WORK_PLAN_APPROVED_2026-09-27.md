@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / native-call bridge PoC confirmed; lifecycle/RAM pending** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / context RAM candidate + clear hooks confirmed; request setter pending** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -616,7 +616,51 @@ That lifecycle remains a proposal and is not yet implemented.
 
 Evidence: `research/confirmed/SFC_BATTLE_HOOK_CONNECTION_POC_2026-09-15.md`.
 
-Unit2C remains in progress. Production RAM allocation, context initialization/clearing, dedicated WSC selector body, preservation of the 18-byte residue where needed, and remaining target/effect integration are still open.
+### Unit 2C progress: context RAM candidate and explicit clear hooks
+
+A later scoped checkpoint tests `7F:FF00..FF0F` as a **candidate** 16-byte transient context region.
+
+Confirmed:
+
+- no access to `7F:F000..FFFF` in the reviewed 251-frame field/contact/battle-start window,
+- positive-control range `7F:6000..601F` recorded45 accesses,
+- normal save does not persist the candidate,
+- normal load leaves the candidate unchanged,
+- original reset initialization clears the candidate,
+- original battle cleanup leaves the candidate unchanged.
+
+Therefore transient context stored there would need explicit load/battle-end clearing.
+
+A non-release PoC adds two clear hooks:
+
+- load entry `00:8797`,
+- battle cleanup entry `02:C001`.
+
+Five original and five patched local routine executions confirm:
+
+- successful load clear,
+- checksum-rejected load clear,
+- battle cleanup clear,
+- original reset clear remains sufficient,
+- save behavior remains unchanged,
+- reviewed return A/P/SP/DP/DB values match original,
+- adjacent sentinel bytes survive the added clear hooks.
+
+Generated SRAM images are byte-identical:
+
+- 8192 bytes,
+- SHA-256 `4b7fdb672c3c803927e4ba62b6d1d270481640939d616098a8d767cc7f77a5f4`.
+
+Important boundary:
+
+- `7F:FF00..FF0F` is still not proven globally unused,
+- formal per-field offsets are not assigned,
+- added-event request creation is not connected,
+- request-to-active promotion at battle start is not connected.
+
+Evidence: `research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md`.
+
+Unit2C remains in progress. The next unresolved lifecycle segment is the actual added-event request-setting / battle-start promotion path, not a need to re-open already closed defeat or generic-save questions.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
