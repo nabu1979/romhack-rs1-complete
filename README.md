@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-15「SFC/WSCシェラハ行動選択比較」までレビュー完了**
+**2026-09-15「F5参照監査＋専用AI再接続候補」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2CではSFC原版enemy loadout容量7組／spell-side5組、WSC5pair→SFC格納変換 `28 00→A8 00`、WSC通常状態シェラハAIモデルを確認済み。9/15比較で、**格納形式は使えるがSFC原版AIの無変更流用ではWSC行動を再現できない**ことを確定した。差はF5 magic gateだけでなく、school start範囲、per-spell threshold、比較境界、PRNG値域/更新、法力不足・不採用後の候補再走査pointerにある。SFCではspell definition先頭byteをlearned maskの代わりに再走査し、非習得IDを選ぶ局所例も確認。31局所ケースはmodelと原版VMが全件一致（26 controlled RNG return、5 original RNG）。したがって敵別値128への変更だけでは不足。Sheraha専用selectorへ限定する案は技術的に合理的だが、まだ採用済み設計ではない。F5 collision safety、SFC rank-index source、target/effect同値性、selector hook/return、final placementが未完了。Unit2Cは進行中・未完了。本実装には進んでいない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2CではSFC原版enemy loadout容量7組／spell-side5組、WSC5pair→SFC格納変換 `28 00→A8 00`、WSC通常状態AI、SFC/WSC AI差分まで確認済み。さらにF5監査で、通常368＋固定128 selectorが参照する64×16=1024 placement cellには敵F5が0件と確認した。一方 `02:B8C0` にtable外direct enemy-ID entryが存在し、原版F5には `1E:A05A` の実loadoutもあるため、**F5をglobal free IDとは扱わない**。原版F5を保持し、added-battle provenanceかつtarget F5の場合だけ追加data/専用AIへ分岐する方向が原作保護上の候補。専用selector後はspell=`1D:853A`、Drain/basic equipment=`1D:8633`へ戻し、原版metadata生成を経て`1D:864C`へ接続できることを3局所caseで確認した。ただしこれはproduction hook証拠ではない。added contextの表現/寿命/clear、RAM、hook命令列、interrupt/reentry、target/effect同値性、F5最終採用が未確定。Unit2Cは進行中・未完了。本実装には進んでいない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -205,6 +205,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SHERAHA_SPELL_STORAGE_MAPPING_2026-09-14.md` — WSC術5pairのうち `28 00→A8 00` 変換でSFC loaderのpower/learned配列が一致。12候補を列挙、AI/確率は未確認
 - `research/confirmed/WSC_SHERAHA_ACTION_SELECTION_2026-09-14.md` — WSC通常状態AIを復元。系統/mana/AI閾値/learned scan/Drain fallback/PRNG/mana持越しを4096+27ケースでCPU一致、SFC同値性は未確認
 - `research/confirmed/SFC_WSC_SHERAHA_ACTION_COMPARISON_2026-09-15.md` — SFC原版AIとの差を31局所ケースで確認。格納変換は維持するが無変更AI流用は不可、専用selectorは提案段階
+- `research/confirmed/SFC_F5_DISPATCH_AUDIT_2026-09-15.md` — known normal/fixed formation1024 cellにF5なし。ただしdirect-ID経路あり。original F5保持＋added-context分岐を提案、853A/8633→864C再接続を3ケース確認
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
