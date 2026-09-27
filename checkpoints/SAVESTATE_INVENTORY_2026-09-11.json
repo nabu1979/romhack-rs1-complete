@@ -330,5 +330,19 @@
     "sha256": "bc1bbf02f8d8357eeb44a43665d2ab88f9b6fbf6551a25d2f1891a191ac62018",
     "restore_status": "created at successful observed normal-AI return",
     "status": "WSC Sheraha normal-AI exit checkpoint; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_compare/ai_entry.mss",
+    "size": 129241,
+    "sha256": "e71dace7e1b871f7ea5b5fa34429236499e419591bf83dee79fdf04fc9588ee2",
+    "restore_status": "used as the common VM8451 entry state for the 31 local SFC comparison cases",
+    "status": "artificial Shelah-like copied actor fixture; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_compare/first_read.mss",
+    "size": 129280,
+    "sha256": "9b628c01b444bd0876b2582a47d0f0641bda1db3e527f61e79bf289c9cc90c1b",
+    "restore_status": "intermediate observer state from corrected CPU-exec savestate path",
+    "status": "SFC action-comparison exploration state; not a production/integrated F5 proof; binary not stored in GitHub"
   }
 ]
