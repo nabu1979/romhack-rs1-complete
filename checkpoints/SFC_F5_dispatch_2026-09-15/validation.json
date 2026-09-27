@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "audit": {
+    "fixed_records": 128,
+    "normal_records": 368,
+    "enemy_group_cells": 1024,
+    "F5_cells": 0,
+    "documented_loadout_records": 232,
+    "F5_span_owners": ["F5"]
+  },
+  "resume_cases": 3,
+  "checks": [
+    "Selected spell -> original metadata load -> 864C",
+    "Selected base equipment -> original metadata load -> 864C",
+    "Poisoned metadata overwritten with original ROM value",
+    "No new AI or native hook installed"
+  ],
+  "limits": [
+    "Does not prove all event/bug references absent",
+    "Does not prove target/effect equivalence",
+    "Context lifecycle, memory allocation and hook instructions still require design"
+  ]
+}
