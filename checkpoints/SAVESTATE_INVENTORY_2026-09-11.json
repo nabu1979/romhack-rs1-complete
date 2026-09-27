@@ -414,5 +414,47 @@
     "sha256": "4216302223f6a62ac37d9e54b38cddfbfbdce2307aa0733860d05f2fc5c29002",
     "restore_status": "post-startup VM80E2 with active context and private seed23:0C",
     "status": "used as selector boundary input source; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_execution/healing_selected.mss",
+    "size": 125950,
+    "sha256": "e7540b05ce3f044386b2a11a266e13cf7cad1f5f99983aed9eeb2d11451e9a20",
+    "restore_status": "selected Healing Water at target/effect entry",
+    "status": "artificial selector/action execution checkpoint; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_execution/healing_next_ai.mss",
+    "size": 128651,
+    "sha256": "b14281ad673a4cde1b3e05bff56c78092a99c8525b0331f89c2f74a953e6b2ba",
+    "restore_status": "post-Healing Water next AI entry",
+    "status": "water mana39 and enemy HP29245; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_execution/drain_selected.mss",
+    "size": 125722,
+    "sha256": "f48ccab3ce5a840d7b66014aeba2e9e4ea8b37779386b9a17aa8f8cb7c2bb042",
+    "restore_status": "selected Drain at target/effect entry",
+    "status": "artificial selector/action execution checkpoint; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_execution/drain_next_ai.mss",
+    "size": 128937,
+    "sha256": "d8aeef911790a286b84b63bede0f4491e0f05660e1fbc60c8f97476badb0e817",
+    "restore_status": "post-Drain next AI entry",
+    "status": "playerHP9599 enemyHP20401; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_execution/watergun_selected.mss",
+    "size": 125842,
+    "sha256": "d8783c47a11f2e3807ebef2e06eeeb8770d6571927f8fc0f558861c7ab757d6c",
+    "restore_status": "selected Water Gun at target/effect entry",
+    "status": "artificial selector/action execution checkpoint; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_action_execution/watergun_next_ai.mss",
+    "size": 129488,
+    "sha256": "e7b1144c0a1b757d733ba765dcbec381db824b1f315dcc24bce6c4950a2199dc",
+    "restore_status": "post-Water Gun next AI entry",
+    "status": "playerHP9001 water mana37; binary not stored in GitHub"
   }
 ]
