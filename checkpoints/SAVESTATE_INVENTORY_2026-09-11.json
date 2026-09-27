@@ -344,5 +344,12 @@
     "sha256": "9b628c01b444bd0876b2582a47d0f0641bda1db3e527f61e79bf289c9cc90c1b",
     "restore_status": "intermediate observer state from corrected CPU-exec savestate path",
     "status": "SFC action-comparison exploration state; not a production/integrated F5 proof; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_battle_hook_design/battle_native_entry.mss",
+    "size": 126514,
+    "sha256": "820b52e7c7be5c98cd48c20b86e4e678ea835316e455ac070956eaaca6ffa9de",
+    "restore_status": "created at observed 02:C066 startup transition point; not independently reload-verified in source unit",
+    "status": "battle-start native-entry checkpoint used for context-lifetime observation; binary not stored in GitHub"
   }
 ]
