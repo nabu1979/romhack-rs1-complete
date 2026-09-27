@@ -1342,6 +1342,34 @@
 - 未完了: WSC selector実装、startup→AI/action連続確認、追加enemy data/formation、自然導線、target/effect、正式RAM/lifecycle。
 - 元Workの次工程提案は歴史的textとして扱い、自動実行しない。
 
+### SFC_WSC_AI_selector_2026-09-15.md / checkpoint ZIP
+
+- Report Size: `8,346 bytes`
+- Report SHA-256: `7436e1fda33464b282d3eb42dc99aeb05f58934649cff4b34e7a2ad65c8766ea`
+- ZIP Size: `1,152,064 bytes`
+- ZIP SHA-256: `2f4eb3886ea81cf2c1e54916f0ef291ffadfe7462498349044a1cd6799e5b583`
+- ZIP entries: `56`
+- Expanded total: `5,100,051 bytes`
+- ZIP CRC: pass
+- `file_hashes.json`: 55/55 payload hash一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（WSC式通常シェラハselectorをSFC65816上で局所実装・検証）**
+- 反映先: `research/confirmed/SFC_WSC_AI_SELECTOR_2026-09-15.md` / `checkpoints/SFC_WSC_AI_selector_checkpoint_2026-09-15.md`
+- fixed test action branchをWSC式selectorへ置換。
+- 4138/4138 selector casesでaction、各RNG bound/result/update/call count、final private RNGがmodel一致。
+- 4096 canonical statesは以前のWSC原版CPU `seed_replay.tsv` とaction/final RNGを直接照合して全一致。
+- 追加42 casesは既存WSC condition cases＋stat0/40/95/96/255 × rank0/15/255。
+- 80 spell costはWSC/SFCで80/80一致。
+- selectorはSFC共通RNGを進めず、private `7F:FF08/09`だけ更新。
+- startup PoCではcommon RNG23:0Cをprivate seedへcopyし、common RNGはadvanceしない。
+- このseed policyはWork側の暫定方式で、production仕様として未承認。battle-wide WSC RNG列一致の証拠ではない。
+- private scratchは `FF0A..FF0F`。全 `7F:FF00..FF0F` は依然candidateでglobal free proofなし。
+- fallback10/10は原版action/RNG/主要state＋`1300..13FF`256byte一致。
+- inherited `hp_1/hp_20000/hp_40000` labelsは今回HPを変更していないため、新しいHP境界試験として扱わない。
+- startup→selectorはまだ同一game stateの連続走行ではない。
+- 未完了: actual enemy data/loadout/formation、自然導線、target selection、spell/Drain execution、repeated-turn mana/state、final RNG/RAM/lifecycle、full battle equivalence。
+- Unit2Cは**進行中・未完了**。
+
 ## 次のレビュー位置
 
-2026-09-15「active context＋enemy IDのaction dispatch境界PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-15「WSC式シェラハselectorのSFC上局所実装」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
