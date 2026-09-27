@@ -1,0 +1,13 @@
+{
+  "status": "PASS within local selector scope",
+  "native_selector_cases": 4138,
+  "direct_original_WSC_seed_comparisons": 4096,
+  "all_rng_draws_checked": true,
+  "global_rng_unchanged_in_selector": true,
+  "original_fallback_cases": 10,
+  "startup_seed": "23:0C; copied without advancing global RNG",
+  "all_80_spell_costs_equal": true,
+  "full_battle_equivalence": false,
+  "normal_entry_or_enemy_loadout_integration": false,
+  "production_seed_policy_approved": false
+}
