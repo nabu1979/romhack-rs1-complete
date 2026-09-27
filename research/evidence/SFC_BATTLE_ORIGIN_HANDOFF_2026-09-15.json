@@ -1,0 +1,55 @@
+{
+  "status": "Unit2C_in_progress",
+  "report_sha256": "4d360127e60eb58e6f9ae810f3e46b8ee053877673642b20289ea79a683337e6",
+  "checkpoint_sha256": "67e4346952b9d8a4c3cb5c4a39d35844f82ef661623de53d407adb33c481bb1b",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "synthetic_event": {
+    "id": "0800",
+    "bank": "22",
+    "cursor": "8001",
+    "end": "8002",
+    "bytes": "0E 09",
+    "natural_game_entry": false
+  },
+  "candidate_context": {
+    "range": "7F:FF00-FF0F",
+    "globally_unused_proven": false,
+    "layout_is_production_final": false
+  },
+  "integrated_trace": [
+    {"point":"resolver_input","frame":0,"context":"00000000000000000000000000000000"},
+    {"point":"field_call","frame":0,"context":"01000000000000000000000000000000"},
+    {"point":"original_native_entry","frame":0,"context":"0100C709000000010000000000000000"},
+    {"point":"battle_start_wrapper","frame":92,"context":"0100C709000000010000000000000000"},
+    {"point":"original_02_8000","frame":93,"context":"01000009A50109000000000000000000"},
+    {"point":"vm_1D_80E2","frame":142,"context":"01000009A50109000000000000000000"}
+  ],
+  "validation": {
+    "integration": "PASS",
+    "guard_cases": 22,
+    "register_entry_checks": 20,
+    "neighbor_checks": 22,
+    "pending_is_one_shot": true,
+    "active_survives_startup_return": true
+  },
+  "clear_paths_tested": [
+    "known cleanup",
+    "normal load entry",
+    "alternate battle start"
+  ],
+  "design_status": {
+    "request_to_active_handoff_locally_confirmed": true,
+    "dedicated_ai_integrated": false,
+    "production_ram_allocated": false,
+    "production_implementation": false
+  },
+  "unresolved": [
+    "natural intended Sheraha entry",
+    "added enemy formation/data connection",
+    "dedicated WSC selector integration",
+    "final RAM allocation",
+    "multiple/nested added-event generalization",
+    "all battle exit/abort lifetime paths",
+    "interrupt/reentry/full-game equivalence"
+  ]
+}
