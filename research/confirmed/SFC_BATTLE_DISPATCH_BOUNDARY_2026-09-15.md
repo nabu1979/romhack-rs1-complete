@@ -194,3 +194,22 @@ Unit2C remains **in progress**.
 ## Historical next-step text
 
 Any old-Work proposal to integrate the WSC selector next is historical workflow text and is not automatically executed by this review.
+
+
+## Later 2026-09-15 WSC-selector update
+
+A later reviewed checkpoint replaces the fixed test action in the dedicated branch with the reconstructed WSC normal Sheraha selector.
+
+Confirmed there:
+
+- the selector itself runs as SFC 65816 code,
+- 4138 local selector cases match the model,
+- 4096 canonical states directly match the prior WSC original-CPU logs,
+- every checked RNG draw and final private RNG state match,
+- 10 non-target cases still return to original SFC behavior.
+
+The private seed policy remains provisional, and startup -> selector is still not one continuous gameplay run.
+
+See:
+
+`research/confirmed/SFC_WSC_AI_SELECTOR_2026-09-15.md`
