@@ -1086,6 +1086,32 @@
 - Unit3にはsupporting original-loss baselineとして記録するが、target fixed battle test完了にはしない。
 - 元Work末尾の「再戦後のparty表示とinput受付を確認する」は歴史的next-step提案で、現在の実行指示として扱わない。
 
+### SFC_loadout_capacity_checkpoint.zip
+
+- Size: `293,215 bytes`
+- SHA-256: `02a1b20883f565a9a5b134f4a424300f32f49c4399f399960aae52283489d74b`
+- ZIP entries: `23`
+- Expanded total: `586,970 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS.txt`: 21/21一致
+- レビュー結果: **採用（Unit2C開始。敵可変長loadout容量と自然read path確認）**
+- 反映先: `research/confirmed/SFC_LOADOUT_CAPACITY_2026-09-12.md` / `checkpoints/SFC_loadout_capacity_checkpoint_2026-09-12.md`
+- SFC enemy recordは16byte。+0C/+0Dはbank1Eのloadout pointer。
+- +0F上位3bitはequipment-like pair countで0..7組。
+- +0F下位5bitはspell/school存在maskで最大5組。各pairは2byte。
+- +0E bit7にoptional-prefix分岐あり。用途全体は未確定。
+- natural encounter ID7Dでnative `09:F085/F0CE/F128/F15C` 系の実readを確認。
+- ID7D loadout `1E:9D9B` から `31 02 38 02 34 02 C7 00` をframe3038で読出し。run exit0。
+- 初回VM限定observerが空だったことを「loadなし」と解釈しない。native実行中の機械的vm表示もevent-VM位置と解釈しない。
+- WSC Shelahのloadout6組・spell-side5組は9/8既存抽出の継承値で、今回WSC ROMを再readしていない。
+- **項目数だけなら SFC 7/5容量内に WSC 6/5が収まる。**
+- この容量事実だけを理由に既存敵全体を固定長化する必要はない。
+- ただしWSC spell acquisition byte意味、SFC spell candidate生成、action候補、選択確率、optional prefix変換は未確認。
+- F5はglobally blankではない。loadout pointer `1E:A05A`、equipment count5、既存10byte bodyを持つ。F5 collision safetyは未確定。
+- Aisha rescueの再戦UI/input追試はrequired nextから撤回。generic normal-loss→title試験もShelah前提として追加しない。既記録事実は維持。
+- Unit2Cは**進行中・未完了**。
+- 元Work末尾の「Shelah術法5組をWSC/SFCで照合する」は歴史的next-step提案であり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「アイシャ敗北→救済加入→強制再戦開始」までレビュー済み。承認済み計画上の次単位は引き続きUnit 2C「敵形式・F5限定監査」。Unit3には原版敗北側baselineが追加されたが、target fixed battleは未着手。
+2026-09-12「敵可変長loadout容量・自然read path」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
