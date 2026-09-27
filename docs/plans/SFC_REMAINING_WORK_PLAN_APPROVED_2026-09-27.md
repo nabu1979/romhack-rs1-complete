@@ -930,7 +930,7 @@ Accepted baseline mapping:
 - WSC ch1 → SFC program `21`, pitch +38,
 - WSC ch2/ch3 → SFC program `20`, pitch +2.
 
-A local v4 preview using actual RS1 BRR samples was accepted by the user as the no-embellishment baseline direction. Audio is not committed; hashes are in the checkpoint.
+A local v4 preview using actual RS1 BRR samples was accepted by the user as evidence for the no-embellishment baseline direction. The preview audio and its file hashes are not normative; the approved conversion policy and four-voice mapping are the baseline.
 
 G&S 6.5 does not supply a reusable Song 30 conversion in the checked original music pointer/waveform/sequence regions; those regions are byte-identical to the base ROM.
 
