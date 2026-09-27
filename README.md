@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-14「シェラハ術法5組のWSC→SFC格納変換」までレビュー完了**
+**2026-09-14「WSCシェラハ通常状態の行動決定モデル」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2CではSFC原版enemy loadout容量7組／spell-side5組とnatural native readerを確認済み。続く9/14 checkpointで、WSC F5の5pair `A8 B1 / A8 55 / A8 41 / 28 00 / A8 48` を追跡し、4組目だけ `28 00 -> A8 00` と変換すれば、SFC原版loaderがWSC観測と同一のpower/learned 20bytesへ展開することを局所試験で確認した。learned maskから12 spell ID/name候補も列挙できる。ただしこれはstorage/candidate-list前段までで、SFC learned-bit consumer、実際の術候補生成・選択、確率/turn/HP条件、Drain、F5 collision safety、integrated battleは未確認。したがってUnit2Cは進行中・未完了。本実装には進んでいない。 画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2CではSFC原版enemy loadout容量7組／spell-side5組とnatural native reader、WSC5pair→SFC格納変換 `28 00→A8 00` を確認済み。さらにWSC通常状態シェラハの行動決定を復元し、current manaから系統探索→enemy AI+rank補正で術試行→learned bit7→0順にmana条件/採用判定→不成立時Drainという主経路、PRNG更新、mana消費持越しを確定した。rank0/intelligence80/初期manaでincoming PRNG 4096状態を全列挙し、original CPUとmodelのaction＋target前RNG stateが全件一致。27代表/条件変更ケースもmismatch0。4096 countは実戦頻度ではなくconditional enumeration。tracked normal main pathではown HP/elapsed turnによる直接切替を確認せず、HP40000でもいやしの水選択を確認した。ただしSFC側でこのAIを同値再現できるか、Drain表現、全status/target semantics、F5 collision safety、final placementは未確認。Unit2Cは進行中・未完了。本実装には進んでいない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -203,6 +203,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_AISHA_DEFEAT_RESCUE_2026-09-12.md` — 自然敗北でHP0分岐→草原復帰→救済加入→強制再戦開始を確認。Unit3原版loss baseline、target fixed battleは未確認
 - `research/confirmed/SFC_LOADOUT_CAPACITY_2026-09-12.md` — SFC可変長敵loadout容量7組／spell-side5組とnatural native read pathを確認。WSC Shelah 6/5は数として収容、F5は既存loadoutあり
 - `research/confirmed/SHERAHA_SPELL_STORAGE_MAPPING_2026-09-14.md` — WSC術5pairのうち `28 00→A8 00` 変換でSFC loaderのpower/learned配列が一致。12候補を列挙、AI/確率は未確認
+- `research/confirmed/WSC_SHERAHA_ACTION_SELECTION_2026-09-14.md` — WSC通常状態AIを復元。系統/mana/AI閾値/learned scan/Drain fallback/PRNG/mana持越しを4096+27ケースでCPU一致、SFC同値性は未確認
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
