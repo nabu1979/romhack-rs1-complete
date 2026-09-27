@@ -1,0 +1,13 @@
+{
+  "purpose": "NON-RELEASE native-call/VM-return experiment, not dedicated AI implementation. Test byte $7F:FF00 is artificial input, NOT an allocated production context.",
+  "base_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "output_sha256": "259c6f47b055cfccf31f6e08832af02b5a159c64e51fbf2d3eb3eff86984a4cd",
+  "changes": [
+    {"offset":"0E8451","before":"20960cb1e360f41f","after":"030080200259841f","purpose":"action entry native call; same instruction boundary"},
+    {"offset":"100000","purpose":"20:8000 native test dispatcher"},
+    {"offset":"100080","purpose":"20:8080 restore VM bank and cursor"},
+    {"offset":"100100","purpose":"20:8100 lifted original VM instruction and native return"},
+    {"offset":"007FD7","before":"0a","after":"0b","purpose":"2MiB header"},
+    {"offset":"007FDC","before":"6c1793e8","after":"2e52d1ad","purpose":"checksum"}
+  ]
+}
