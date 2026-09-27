@@ -1198,6 +1198,36 @@
 - F5 collision safety、SFC rank-index source、専用selector hook/return、final placementは未完了。
 - 「共通AI/乱数を全敵向けに変更せずSheraha専用処理へ限定」は技術提案であり、採用済み設計ではない。
 
+### SFC_F5_dispatch_audit_2026-09-15.md / checkpoint ZIP
+
+- Report Size: `10,763 bytes`
+- Report SHA-256: `33c833c26384c7591bf08445d9847425cb6cf74817f159c64d0a0c23ca119d95`
+- ZIP Size: `203,042 bytes`
+- ZIP SHA-256: `6fbcb06c805ccf379c58bb2830ed8546eee034a0a401089c51d19914ecfc68ef`
+- ZIP entries: `25`
+- Expanded total: `509,375 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS.txt`: 24/24一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（F5の既知編成表非出現＋専用AI再接続3ケースを確認。global free判定はしない）**
+- 反映先: `research/confirmed/SFC_F5_DISPATCH_AUDIT_2026-09-15.md` / `checkpoints/SFC_F5_dispatch_checkpoint_2026-09-15.md`
+- 通常selector 368、固定selector 128、enemy placement 1024 cellを構造に沿って監査。
+- placement cell内の敵F5は0件。
+- 固定戦闘番号F5/F7と敵ID F5を混同しない。fixed tableの2byteも敵2体の列ではない。
+- 原版F5はname FFだがstatus/loadoutは非blank。loadout pointer `1E:A05A`、equipment5組、10byte body。
+- documented status record 232件のloadout spanではF5領域ownerはF5自身のみ。
+- ただし `02:B8C0` にtable外のdirect enemy-ID entryがあり、caller `02:BFC5` はRAM1125由来値を渡す。1125の全producerは未追跡。
+- event領域のraw F5 byte29箇所は未分類であり、敵参照とも非参照とも断定しない。
+- よって「既知表では未使用」は確定するが「全経路で空きF5」は不成立。
+- 専用normal-AIのlogical entry候補はcopy後のVM `1D:8451`。
+- spell結果は `1D:853A`、Drain/basic equipmentは `1D:8633` へ戻すと、原版metadata生成後に `1D:864C` へ接続できる。
+- 3局所case PASS: うずしお81:07→metadata B4、幻霧術89:03→B4、Drain64:00→10。
+- 13D0を55でpoisonしてから原版定義値へ更新されることを確認。
+- callbackによるVM位置変更はproduction hook実装証拠ではない。
+- design proposal: original F5を保持し、added-battle provenanceかつtarget F5のときだけ追加data/専用AIへ分岐。global AI/PRNGは変更しない。
+- 未確定: added contextの表現・寿命・clear、RAM割当、hook命令列、interrupt/reentry、target/effect一致、F5最終採用。
+- Unit2Cは**進行中・未完了**。
+
 ## 次のレビュー位置
 
-2026-09-15「SFC/WSCシェラハ行動選択比較」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-15「F5参照監査＋専用AI再接続候補」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
