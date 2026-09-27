@@ -1137,6 +1137,37 @@
 - early SFC stop logとWSC endFrame save error logは失敗履歴として保持し、成功根拠には使わない。
 - 元Work末尾の「SFC側候補生成処理へ進む」は歴史的next-step提案であり、現在の実行指示として扱わない。
 
+### WSC_Sheraha_action_analysis_2026-09-14.md / WSC_Sheraha_action_checkpoint_2026-09-14.zip
+
+- Report Size: `14,709 bytes`
+- Report SHA-256: `d21e54432e68a70e43b5e91d06f16751869ec9192286e88268b441593810a431`
+- ZIP Size: `259,717 bytes`
+- ZIP SHA-256: `038bb99211a202c0c58fc09c76e05d1b470141816057192359ce6bb9dc3b0fc7`
+- ZIP entries: `54`
+- Expanded total: `1,166,718 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS.txt`: 53/53 payload一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（WSC通常状態シェラハの行動決定モデルを復元。SFC同値性は未確認）**
+- 反映先: `research/confirmed/WSC_SHERAHA_ACTION_SELECTION_2026-09-14.md` / `checkpoints/WSC_Sheraha_action_checkpoint_2026-09-14.md`
+- school選択は `R(9)` 起点でcurrent mana>0の最初の系統。習得bitはこの段階で見ない。
+- 気はmana40だがlearned mask0。選ばれた場合は他の術系統を探し直さずfallback側へ進む。
+- magic試行判定は `q=min(255, enemyAI + commonBonus[rank])`。F5 enemyAI=128、rank0ではq=128。
+- 各系統内はlearned bit7→bit0順。mana不足候補はadoption RNGを消費せずskip。
+- spell採用閾値は `p=min(255, 2*intelligence + table[rank])`。今回intelligence80、rank0でp224。
+- spell不採用/使用不能時のfallbackは装備行動Drain。F5 action slotは実質1枠。
+- tracked PRNGは `x=(3x+y)&255; y=(y+1)&15; R(n)=x%n`。
+- mana消費は実行後も保持。いやしの水でwater40→39、次AI入口でも39。
+- tracked normal main pathにown HPやelapsed turnの直接分岐を確認しない。HP1/20000/40000の同seed試験で同action/同RNG結果。HP40000でもいやしの水選択を確認。
+- ただしこれは全ROMでHP依存が不存在という証明ではない。
+- target selectionはaction決定後。same-side/self、policy1の `floor(currentHP/5)` low8bit比較、random-list等を一部確認。全range/status exclusion semanticsは未復元。
+- rank0/stat80/initial mana固定でincoming PRNG 4096状態を全列挙し、original CPU vs modelのaction + target前RNG stateが4096/4096一致。
+- representative/state-variant 27ケースも全件一致。mismatch0。
+- 4096件のcountはconditional state enumerationで、実戦使用頻度ではない。
+- fixed条件でアイスジャベリンcount0だがwater mana0条件では選択例あり。「絶対に使わない」としない。
+- initial observerのRAM保存API誤りはfailure history。成功根拠はcorrected observer。
+- Unit2CではWSC target behavior側が具体化したが、SFC再現、Drain移植、F5 collision safety、final placementは未完了。
+
 ## 次のレビュー位置
 
-2026-09-14「シェラハ術法5組のWSC→SFC格納変換」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-14「WSCシェラハ通常状態の行動決定モデル」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
