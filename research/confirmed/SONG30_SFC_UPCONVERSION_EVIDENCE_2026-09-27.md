@@ -134,14 +134,11 @@ No new melody, counter-melody, chord progression or new section is added.
 
 ### Accepted v4 listening preview
 
-- length: 126.8754648526077 seconds
-- 44.1 kHz stereo
-- intro + two loop traversals
-- WAV SHA-256: `2e93ea3fb869f125e249160ec8ac19352547c247e40ca30fa85140571fab1469`
-- MP3 SHA-256: `11d82a8194c53c0bf3413d25feb11d2deaa2b92aa953d46b2b8495af257888d8`
-- audio files: **not committed**
+A local listening preview was produced as an implementation aid using the approved four-voice mapping, actual RS1 BRR samples and simplified SFC-style spatial processing.
 
-The user judged this result to be a strong SFC conversion without musical embellishment and approved it as the baseline direction.
+The user judged this result to be a strong SFC conversion without musical embellishment and approved the **conversion direction**, not the preview file bytes, as the baseline.
+
+The preview audio is not committed and its exact WAV/MP3 encoding, duration details and file hashes are intentionally not normative. A later real-driver render may differ while remaining conformant to the approved conversion policy.
 
 This listening judgment is a design acceptance, not proof of final SPC700 accuracy.
 
@@ -177,7 +174,7 @@ Confirmed:
 - the timing ratios described above,
 - invalidity of a one-to-one WSC-waveform→SFC-instrument inverse,
 - the four-voice Song 30 role mapping as an approved baseline direction,
-- the accepted v4 preview hashes and listening result,
+- the accepted v4 listening result as support for the conversion direction,
 - the checked G&S music regions are unchanged.
 
 Not yet confirmed:
