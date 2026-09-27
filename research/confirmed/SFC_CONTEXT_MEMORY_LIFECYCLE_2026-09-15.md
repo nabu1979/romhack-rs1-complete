@@ -266,3 +266,28 @@ Therefore the range remains a **candidate**, not an approved reserved RAM block.
 The source proposes connecting the added-event request setter next.
 
 That is historical workflow text, not a current user request, and is not automatically executed by this review.
+
+
+## Later 2026-09-15 battle-origin handoff update
+
+A later reviewed checkpoint connects the previously missing event-origin setter and request-to-active promotion path in a bounded PoC.
+
+Confirmed there:
+
+- exact synthetic event ID0800 ownership initializes the transient context,
+- a pending request is armed only when event slot/bank/cursor/end/command checks match,
+- original field-native processing still executes,
+- the request survives unrelated internal native dispatch,
+- matching battle startup consumes the request once and promotes it to active context,
+- active context remains after original startup returns at VM80E2,
+- tested mismatch/reuse cases fail closed,
+- cleanup/load/alternate-start paths clear the 16-byte candidate,
+- 22 guard/cleanup cases pass, including20 original-delegate register checks.
+
+This closes the **local request-setting -> battle-start promotion** segment for the PoC.
+
+It does not upgrade `7F:FF00..FF0F` to a proven globally free production allocation, nor does it integrate the dedicated Sheraha AI.
+
+See:
+
+`research/confirmed/SFC_BATTLE_ORIGIN_HANDOFF_2026-09-15.md`
