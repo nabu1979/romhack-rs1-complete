@@ -244,3 +244,22 @@ This materially advances Unit2C.
 The storage side is viable, but the AI side requires a Shelah-specific behavioral treatment or another equally bounded method.
 
 Unit2C remains **in progress**, because F5 collision safety and the SFC-side selector/hook/return design are not yet closed.
+
+
+## Later 2026-09-15 F5 dispatch-audit update
+
+A later reviewed checkpoint narrows the F5/hook question.
+
+Confirmed there:
+
+- enemy F5 appears in none of the reviewed normal/fixed formation-table cells,
+- this is not a global-unused proof because a direct enemy-ID path exists,
+- original F5 data should therefore remain preserved unless added-battle provenance explicitly selects Sheraha data,
+- a dedicated selector can locally reconnect to original metadata-generation at `1D:853A` for spells or `1D:8633` for Drain/basic equipment action, then reach common target-selection entry `1D:864C`,
+- three local reconnect cases pass.
+
+See:
+
+`research/confirmed/SFC_F5_DISPATCH_AUDIT_2026-09-15.md`
+
+This strengthens a context-gated Sheraha-specific selector as a design direction, but still does not approve a production hook or final F5 replacement.
