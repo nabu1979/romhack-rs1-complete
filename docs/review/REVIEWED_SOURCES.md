@@ -1168,6 +1168,36 @@
 - initial observerのRAM保存API誤りはfailure history。成功根拠はcorrected observer。
 - Unit2CではWSC target behavior側が具体化したが、SFC再現、Drain移植、F5 collision safety、final placementは未完了。
 
+### SFC_WSC_Sheraha_action_comparison_2026-09-15.md / checkpoint ZIP
+
+- Report Size: `12,695 bytes`
+- Report SHA-256: `440059520f45a8a0c40ac880d52483e78e8595f9e3ac38513927c32e0a2ebb83`
+- ZIP Size: `502,800 bytes`
+- ZIP SHA-256: `a5f3ebbc33e35b940c2d6dfb79d5d3f14c30879698a171a9ef70f26b6f4c458b`
+- ZIP entries: `43`
+- Expanded total: `1,613,608 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS.txt`: 42/42一致
+- ZIP内reportと別保管reportはbyte一致
+- レビュー結果: **採用（SFC原版AIはWSCシェラハと非同値。Unit2C進行）**
+- 反映先: `research/confirmed/SFC_WSC_SHERAHA_ACTION_COMPARISON_2026-09-15.md` / `checkpoints/SFC_WSC_Sheraha_action_comparison_checkpoint_2026-09-15.md`
+- 術5pairの格納変換と12術の初期ID/法力対応は維持。
+- ただし原版SFC AIをそのまま使ってもWSC行動は再現しない。
+- 差分: school start WSC0..8 / SFC0..9。
+- original F5 magic gate WSC128 / SFC0。
+- per-spell threshold WSC `min(255,2I+64+8r)` / SFC `min(255,2I+128+4r)`。
+- adoption条件 WSC `R(255)<p` / SFC `R(255)<=p`。
+- bound255乱数値域 WSC0..254 / SFC0..255。
+- PRNG y巡回 WSC0..15 / SFC0..14。
+- SFCでは法力不足/不採用後にlearned-mask pointerを復元せず、spell definition先頭byteを次のbit走査へ使う経路を確認。
+- water learned B1 / mana3では、0F不足後 pointer=`1D:E234`、値89を再走査し、local testで非習得ID0Bを選択。
+- 風mana1でfallback、闇mana2で非習得ID29を選ぶ例も確認。
+- 31局所ケース全件PASS。26件はbranch用RNG returnを制御、5件は原版RNG returnを使用。
+- checkerはselected action、target前RNG、全RNG call、p、gate override、pointer fallback、ROM/table anchorを照合。
+- integrated F5 battle、target一致、術の実発動/effect、自然頻度は未確認。
+- F5 collision safety、SFC rank-index source、専用selector hook/return、final placementは未完了。
+- 「共通AI/乱数を全敵向けに変更せずSheraha専用処理へ限定」は技術提案であり、採用済み設計ではない。
+
 ## 次のレビュー位置
 
-2026-09-14「WSCシェラハ通常状態の行動決定モデル」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-15「SFC/WSCシェラハ行動選択比較」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
