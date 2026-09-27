@@ -27,7 +27,7 @@ Authoritative current progress:
 - Unit 2C: PASS for the approved expressibility/F5-bounded-audit exit condition. Scoped ROM-side F5 creation, WSC stat/action data, defense/resistance and dedicated-selector integration are demonstrated. Final RAM/data placement is a later integration concern.
 - Unit 3: PASS. Bounded loss, victory cleanup, and field-origin Sheraha battle return are demonstrated.
 - Unit 4: PASS. WSC-derived Sheraha name, image and palette are converted and displayed with a bounded original-enemy control.
-- Unit 5: in progress. WSC song30 parser/control-flow and a measured SFC structural core are verified within a bounded probe. Audio controls, actual timing, full converted size and playback remain unresolved; not PASS.
+- Unit 5: in progress. WSC song30 parser/control-flow and structural core are verified. Shared SFC/WSC Battle 1, Battle 2 and Coup de Grace comparisons now constrain the conversion policy; the user approved a no-embellishment four-voice SFC-role baseline preview. Final SFC-driver encoding, exact playback controls, full converted size, transfer placement and in-game playback remain unresolved; not PASS.
 - Unit 6: in progress. Required provenance/dispatch/call-return mechanisms work in PoC form; final minimal overlay contract/layout is not frozen.
 - Unit 7: in progress. Transient context load/cleanup behavior is tested; persistent official event state and final RAM/flag placement remain.
 - Unit 8: not completed.
@@ -66,7 +66,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **PASS / completed 2026-09-27 review consolidation** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **PASS / completed: bounded loss, victory cleanup, field-origin return** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | **PASS / completed: scoped name/image/palette runtime display** |
-| 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | **in progress / bounded parser and structural-core results; audio/full capacity pending** |
+| 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | **in progress / conversion policy + accepted four-voice SFC baseline established; real-driver encoding/full capacity/playback pending** |
 | 6. Minimal overlay connection specification | mixing original/added provenance; call/jump/return correctness | 1, 3 and reviewed resolver/boundary evidence | settle only required paths: provenance, ABI, context lifetime, permitted differences; do not exhaustively decode unknown paths | **in progress / working PoC path established; final contract/layout pending** |
 | 7. RAM / flags / save impact table | temporary-state collision and official-state persistence | candidate layout from 6 + confirmed Phase1 flags | separate persistent official state from transient metadata; test save/reload, initialization and revisit in required states **before final placement** | **in progress / transient lifecycle tested; official persistent state and final placement pending** |
 | 8. Measured capacity / reproducible build | 2 MiB fit and unauthorized original modifications | measured forms from 2,4,5,6,7 | report actual placement, sizes and margin; detect any unapproved original-byte modification; use 2 MiB if sufficient | unit-by-unit |
@@ -900,7 +900,49 @@ Evidence: `research/confirmed/SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27.md`.
 - Original SFC duration table cannot express a duration of 5 using the same tick unit. A test-only doubled logical tick unit expresses all used durations.
 - The structural core containing notes, rests, ties, octaves and gotos measures 3487 bytes including the 16-byte header. Original bootstrap data starts at SPC $3000 after the sequence destination $2000, leaving 609 bytes within this 4096-byte gap for that particular core.
 - That margin excludes tempo, instruments, envelopes and modulation. It is not proof of final fit or an approved timing/timbre policy.
-- Unit 5 remains incomplete. Next: real timing and waveform/envelope/pitch controls, then complete conversion size and playback. No transition to Unit 6 or final implementation is authorized by this partial result.
+- Unit 5 remains incomplete. The structural result remains valid as a predecessor measurement, but its old resume wording about direct waveform/envelope mapping is superseded by the approved conversion policy below.
+
+## Unit 5 progress — 2026-09-27 SFC/WSC comparison and approved up-conversion baseline
+
+Authoritative new inputs:
+
+- `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md`
+- `research/confirmed/SONG30_SFC_UPCONVERSION_EVIDENCE_2026-09-27.md`
+- `checkpoints/SONG30_SFC_UPCONVERSION_BASELINE_2026-09-27.md`
+
+Confirmed comparison result:
+
+- Battle 1, Battle 2 and Coup de Grace all reduce SFC 8ch / programs `06,20–26` to WSC 4ch / waveform `1,3`.
+- the same WSC waveform can represent multiple original SFC programs, so waveform number is not an invertible instrument identity.
+- SFC pan/echo and secondary orchestration are reduced/lost in WSC.
+- timing is re-quantized rather than copying the SFC tempo command directly: the verified aligned ratios include `115/192` at SFC tempo145 and `113/192` at tempo148.
+
+User-approved conversion rule:
+
+- preserve WSC official musical content,
+- do not preserve WSC hardware degradation as the target sound,
+- restore the four surviving voices into recurring SFC RS1 battle roles,
+- do not add new melody, counter-melody, chord progression or new section.
+
+Accepted baseline mapping:
+
+- WSC ch0 → SFC program `06`, pitch +14,
+- WSC ch1 → SFC program `21`, pitch +38,
+- WSC ch2/ch3 → SFC program `20`, pitch +2.
+
+A local v4 preview using actual RS1 BRR samples was accepted by the user as the no-embellishment baseline direction. Audio is not committed; hashes are in the checkpoint.
+
+G&S 6.5 does not supply a reusable Song 30 conversion in the checked original music pointer/waveform/sequence regions; those regions are byte-identical to the base ROM.
+
+Current Unit 5 resume point:
+
+1. encode the accepted four-voice mapping in the real SFC RS1 sequence/control format,
+2. convert timing into real SFC driver timing,
+3. use original-driver instrument/tuning/volume/pan/echo controls,
+4. measure final bytes and transfer placement,
+5. produce isolated real-driver playback and check existing-song non-regression.
+
+Do not reopen broad shared-track comparison or add inferred missing four-channel orchestration unless a concrete implementation ambiguity requires it. A thicker 8ch reconstruction is a separate optional variant, not the baseline exit condition.
 
 ## Approval boundary
 
