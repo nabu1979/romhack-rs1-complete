@@ -1,6 +1,9 @@
 # 曲30：一次ROMの構造確認とSFC音符列の表現試験
 
 Date: 2026-09-27  
+
+> **Successor note (2026-09-27):** The structural/parser evidence in this report remains valid within its stated scope. Its final resume guidance about directly continuing WSC waveform/envelope/pitch mapping is superseded by `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` and `checkpoints/SONG30_SFC_UPCONVERSION_BASELINE_2026-09-27.md`. Shared SFC/WSC battle-track comparison established that WSC waveform numbers are not invertible SFC instrument identities.
+
 Starting main: `09b30a345bf3e89f530412138d647a85f3f8b5c7`
 
 ## 結論と適用範囲
