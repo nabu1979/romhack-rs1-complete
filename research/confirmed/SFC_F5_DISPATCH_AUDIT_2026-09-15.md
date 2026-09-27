@@ -269,3 +269,24 @@ Answer:
 - no global-unused proof.
 
 Therefore Unit2C remains **in progress**, but the reason has narrowed from generic "F5 safety unknown" to explicit added-context/hook/lifetime design plus remaining integration semantics.
+
+
+## Later 2026-09-15 battle-hook bridge update
+
+A later reviewed checkpoint supplies a concrete local mechanism for the previously open "production hook connection" question.
+
+Confirmed there:
+
+- original battle VM opcode03 can call added native code,
+- action entry `1D:8451..8458` can be replaced by an 8-byte native-call bridge in a non-release PoC,
+- non-target cases can execute the overwritten original VM instruction in added space and return to `1D:8459`,
+- target spell/Drain cases can reconnect through `1D:853A` / `1D:8633`,
+- six fallback cases match original action/metadata/RNG and reviewed work state,
+- full WRAM is not identical; 18 residual bytes remain,
+- startup native call returns before action AI, so active added-battle context must outlive startup.
+
+See:
+
+`research/confirmed/SFC_BATTLE_HOOK_CONNECTION_POC_2026-09-15.md`
+
+This does not allocate production RAM or complete lifecycle management. Original F5 remains preserved and the added-context gating direction remains a proposal rather than final architecture.
