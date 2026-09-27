@@ -1,0 +1,12 @@
+{
+  "purpose":"Scoped ROM-backed action definition after native actor initialization. Not a complete WSC enemy conversion: unspecified stats/armor/graphics remain fixture-native.",
+  "output_sha256":"9cac45fb5659c48b20bd6ee658dae0832adecb55c5ebef4a05451ead821ee2e6",
+  "payload":"409c506409a8b1a855a841a800a848",
+  "WSC_source_record":"00409cb4001e3f613550392878df6409be00ce00d100d300c100ffffffffa8b1a855a8412800a848",
+  "code_bytes":516,
+  "changes":[
+    {"offset":"04F3B4","before":"a6058307","after":"5c009021","purpose":"native actor initialization tail"},
+    {"offset":"109000","purpose":"21:9000 scoped definition reader"},
+    {"offset":"110100","before":"ffffffffffffffffffffffffffffff","after":"409c506409a8b1a855a841a800a848","purpose":"22:8100 ROM data; HP, stat, action, five SFC-format spell pairs"}
+  ]
+}
