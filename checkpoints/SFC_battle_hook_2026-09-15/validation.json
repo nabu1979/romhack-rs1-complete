@@ -1,0 +1,12 @@
+{
+  "original_cases": 6,
+  "patched_cases": 8,
+  "fallback_matches": 6,
+  "selected_returns": 2,
+  "fallback_ram_differences_each": 18,
+  "startup_returns_before_ai": true,
+  "production_context_allocated": false,
+  "lifecycle_verified": false,
+  "dedicated_ai_implemented": false,
+  "status": "PASS within stated scope"
+}
