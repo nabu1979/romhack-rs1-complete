@@ -1,0 +1,52 @@
+{
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "sfc_format": {
+    "enemy_record_bytes": 16,
+    "loadout_pointer_field": "+0C/+0D",
+    "loadout_bank": "1E",
+    "equipment_count_field": "+0F upper3bits",
+    "equipment_pair_capacity": 7,
+    "spell_presence_field": "+0F lower5bits",
+    "spell_pair_capacity": 5,
+    "pair_bytes": 2,
+    "optional_prefix_flag": "+0E bit7"
+  },
+  "natural_encounter": {
+    "enemy_id": "7D",
+    "record_offset": "0F11D8",
+    "hp_first_word": 81,
+    "loadout_pointer": "1E:9D9B",
+    "equipment_count": 4,
+    "spell_pair_count": 0,
+    "loadout_raw": "31 02 38 02 34 02 C7 00",
+    "target_read_frame": 3038,
+    "runner_exit_code": 0
+  },
+  "wsc_reference_inherited_not_reread": {
+    "loadout_non_ff_pairs": 6,
+    "spell_pairs": 5,
+    "source": "reviewed 2026-09-08 WSC extraction"
+  },
+  "count_fit": {
+    "loadout": true,
+    "spell_pairs": true,
+    "global_fixed_length_conversion_required_by_count": false
+  },
+  "f5": {
+    "loadout_pointer": "1E:A05A",
+    "equipment_count": 5,
+    "spell_pair_count": 0,
+    "body_bytes_excluding_optional_prefix": 10,
+    "globally_blank": false,
+    "collision_safe": false
+  },
+  "unconfirmed": [
+    "WSC spell acquisition semantics equal SFC spell pair semantics",
+    "Shelah action candidate equivalence",
+    "Shelah action probability equivalence",
+    "optional prefix translation",
+    "F5 structural and special-route collision safety",
+    "final new data placement and bank resolver"
+  ],
+  "unit2c": "in_progress"
+}
