@@ -1,0 +1,31 @@
+[
+  {
+    "name": "unmodified structural core",
+    "status": "PASS"
+  },
+  {
+    "name": "SFC wrong hash",
+    "status": "PASS: rejected",
+    "reason": "ROM identity mismatch: modified.rom"
+  },
+  {
+    "name": "WSC wrong hash",
+    "status": "PASS: rejected",
+    "reason": "ROM identity mismatch: modified.rom"
+  },
+  {
+    "name": "SFC core duration",
+    "status": "PASS: rejected",
+    "reason": "SFC emitted schedule mismatch"
+  },
+  {
+    "name": "SFC core loop target",
+    "status": "PASS: rejected",
+    "reason": "SFC loop target mismatch"
+  },
+  {
+    "name": "SFC core unknown command",
+    "status": "PASS: rejected",
+    "reason": "unexpected core command fe"
+  }
+]

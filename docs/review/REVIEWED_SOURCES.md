@@ -1547,3 +1547,15 @@
 最終レビュー対象は2026-09-23の `SFC_Sheryl_field_battle_connection_2026-09-23`。未レビューの「次の元Work成果物」はない。
 
 今後は旧Work成果の移行ではなく、`docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` の現行残作業をGitHub上の確認済み成果から継続する。
+
+## 旧Work移行完了後の新規調査 — 2026-09-27
+
+### SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27
+
+- 位置付け: 現行単位5の部分成果。旧Workレビューの再開ではない。
+- 添付SFC/WSC ROMは記録済みsize/SHA-256と一致。
+- 原版WSC parserの独立CPU fixture: 4 tracks、2,624音符/休符、即時状態/読み取り/loopの指定比較で差異0。
+- 音声再生・実時間・通常ゲームの動的試験とは区別。
+- SFC構造試作は3,487 bytes、原版bootstrap配置から見た4,096-byte gapに対して609 bytes残る。音色・tempo・envelope・modulationを含めた総容量は未確定。
+- 完全IRや試作楽曲binaryはcommitせず、ROM入力で再生成するスクリプト、限定summary、hash、再現手順を保存。
+- 単位5は進行中。確認済み部分だけを`research/confirmed/SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27.md`へ記録。最終実装の承認境界は維持。

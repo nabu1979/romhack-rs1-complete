@@ -27,7 +27,7 @@ Authoritative current progress:
 - Unit 2C: PASS for the approved expressibility/F5-bounded-audit exit condition. Scoped ROM-side F5 creation, WSC stat/action data, defense/resistance and dedicated-selector integration are demonstrated. Final RAM/data placement is a later integration concern.
 - Unit 3: PASS. Bounded loss, victory cleanup, and field-origin Sheraha battle return are demonstrated.
 - Unit 4: PASS. WSC-derived Sheraha name, image and palette are converted and displayed with a bounded original-enemy control.
-- Unit 5: not completed.
+- Unit 5: in progress. WSC song30 parser/control-flow and a measured SFC structural core are verified within a bounded probe. Audio controls, actual timing, full converted size and playback remain unresolved; not PASS.
 - Unit 6: in progress. Required provenance/dispatch/call-return mechanisms work in PoC form; final minimal overlay contract/layout is not frozen.
 - Unit 7: in progress. Transient context load/cleanup behavior is tested; persistent official event state and final RAM/flag placement remain.
 - Unit 8: not completed.
@@ -66,7 +66,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **PASS / completed 2026-09-27 review consolidation** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **PASS / completed: bounded loss, victory cleanup, field-origin return** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | **PASS / completed: scoped name/image/palette runtime display** |
-| 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
+| 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | **in progress / bounded parser and structural-core results; audio/full capacity pending** |
 | 6. Minimal overlay connection specification | mixing original/added provenance; call/jump/return correctness | 1, 3 and reviewed resolver/boundary evidence | settle only required paths: provenance, ABI, context lifetime, permitted differences; do not exhaustively decode unknown paths | **in progress / working PoC path established; final contract/layout pending** |
 | 7. RAM / flags / save impact table | temporary-state collision and official-state persistence | candidate layout from 6 + confirmed Phase1 flags | separate persistent official state from transient metadata; test save/reload, initialization and revisit in required states **before final placement** | **in progress / transient lifecycle tested; official persistent state and final placement pending** |
 | 8. Measured capacity / reproducible build | 2 MiB fit and unauthorized original modifications | measured forms from 2,4,5,6,7 | report actual placement, sizes and margin; detect any unapproved original-byte modification; use 2 MiB if sufficient | unit-by-unit |
@@ -888,6 +888,19 @@ Evidence: `research/confirmed/SFC_DEFINITION_LOADER_2026-09-16.md`.
 Unit2C remains in progress. The selector's action inputs can now originate in ROM, but production enemy creation/formation, full Sheraha definition, natural entry, selected-action execution in this integrated run, broader effect semantics and final RAM/PRNG/lifecycle policy remain open.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
+
+## Unit 5 progress — 2026-09-27 bounded parser / structural core
+
+Evidence: `research/confirmed/SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27.md`.
+
+- Both attached ROMs match the recorded base identities.
+- Original WSC parser bytes execute in an isolated 16-bit x86 fixture. Four tracks, 2624 note/rest events and the exercised loop back edge match the model; selected immediate channel/global writes also match.
+- This is parser execution, not normal-game timing, Mesen input/savestate validation or audio synthesis.
+- All tracks have 1053 source ticks of introduction and 4212 source ticks per loop.
+- Original SFC duration table cannot express a duration of 5 using the same tick unit. A test-only doubled logical tick unit expresses all used durations.
+- The structural core containing notes, rests, ties, octaves and gotos measures 3487 bytes including the 16-byte header. Original bootstrap data starts at SPC $3000 after the sequence destination $2000, leaving 609 bytes within this 4096-byte gap for that particular core.
+- That margin excludes tempo, instruments, envelopes and modulation. It is not proof of final fit or an approved timing/timbre policy.
+- Unit 5 remains incomplete. Next: real timing and waveform/envelope/pitch controls, then complete conversion size and playback. No transition to Unit 6 or final implementation is authorized by this partial result.
 
 ## Approval boundary
 
