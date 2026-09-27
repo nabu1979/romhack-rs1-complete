@@ -1,0 +1,65 @@
+{
+  "status": "WSC_normal_action_model_confirmed",
+  "unit2c": "in_progress",
+  "report_sha256": "d21e54432e68a70e43b5e91d06f16751869ec9192286e88268b441593810a431",
+  "checkpoint_sha256": "038bb99211a202c0c58fc09c76e05d1b470141816057192359ce6bb9dc3b0fc7",
+  "rom_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+  "selection": {
+    "school_start": "R(9)",
+    "school_search": "first school with positive current mana; learned bits not checked at this stage",
+    "magic_threshold": "q=min(255, enemyAI + commonBonus[min(rank,15)]); try spells if R(255)<=q",
+    "spell_scan": "learned bits bit7->bit0 within selected school",
+    "mana_rule": "skip if current mana < cost, without consuming adoption RNG",
+    "adoption_threshold": "p=min(255, 2*intelligence + table[min(rank,15)]); accept if R(255)<p",
+    "fallback": "Drain action 64:00"
+  },
+  "initial_mana": {
+    "water": 40,
+    "wind": 40,
+    "dark": 40,
+    "qi": 40,
+    "illusion": 40
+  },
+  "scan_order": {
+    "water": ["0F:うずしお","0D:あぶらじごく","0C:ウォーターガン","08:いやしの水"],
+    "wind": ["1E:ふぶき","1C:ライトニング","1A:ウインドバリア","18:アイスジャベリン"],
+    "dark": ["2E:ダークウェブ","28:影しばり"],
+    "qi": [],
+    "illusion": ["4E:雷幻術","4B:幻霧術"]
+  },
+  "prng": {
+    "state": ["0528=x","0529=y"],
+    "update": ["x=(3*x+y) mod 256","y=(y+1) mod 16"],
+    "return": "x mod n"
+  },
+  "validation": {
+    "native_seed_cases": 4096,
+    "state_variant_cases": 27,
+    "action_and_rng_mismatches": 0,
+    "mana_consumption_40_to_39_observed": true
+  },
+  "conditional_counts_rank0_stat80_initial_mana": {
+    "Drain": 2485,
+    "うずしお": 456,
+    "あぶらじごく": 17,
+    "ウォーターガン": 5,
+    "いやしの水": 3,
+    "ふぶき": 446,
+    "ライトニング": 28,
+    "ウインドバリア": 9,
+    "アイスジャベリン": 0,
+    "ダークウェブ": 412,
+    "影しばり": 23,
+    "雷幻術": 200,
+    "幻霧術": 12
+  },
+  "limits": [
+    "conditional enumeration is not measured battle frequency",
+    "tracked main path only for own-HP/turn nondependence",
+    "full status-condition handling not reconstructed",
+    "full target/range semantics not reconstructed",
+    "effects and animations not fully reconstructed",
+    "SFC equivalence not tested",
+    "F5 collision safety not established"
+  ]
+}
