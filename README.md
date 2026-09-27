@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-16「専用AI選択→原版行動実行→次回AI入口」までレビュー完了**
+**2026-09-16「拡張ROM定義→敵初期化→専用AI選択」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2Cではenemy loadout容量、WSC→SFC術格納変換、WSC通常AI、SFC/WSC AI差分、F5監査、native-call bridge、context RAM候補、event-origin handoff、context＋enemy-ID dispatch、WSC selector本体のSFC実装まで確認済み。9/16のaction-execution checkpointでは、人工戦闘状態からselectorが選んだHealing Water・Drain・Water Gunを原版target/effect処理へ渡し、HP/法力更新後に次のAI入口`1D:8451`まで連続到達した。Healing Waterはenemy20000→29245・water40→39、Drainはplayer10000→9599/enemy20000→20401、Water Gunはplayer10000→9001・water40→37。3件とも更新後manaとlearned masksが次回AI workへ戻り、added-battle/private selector stateも保持。これでselector→original effect→next AI inputの局所接続は成立した。ただし人工fixtureであり、WSC効果量一致、全12術、natural startup、real enemy data/formation、反復turn/full battle、最終RAM/PRNG/lifecycleは未完了。Unit2Cは進行中。本実装完了とは扱わない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2Cではenemy loadout容量、WSC→SFC術格納変換、WSC通常AI、SFC/WSC AI差分、F5監査、native-call bridge、context RAM候補、event-origin handoff、context＋enemy-ID dispatch、WSC selector、selector→原版effect→次AIまで確認済み。続く9/16 definition-loader checkpointでは、行動入力をLuaで毎回作らず、拡張ROM `22:8100..810E` の15byteからHP40000・stat80・Drain64:09・5 spell pairをactor初期化時に展開し、synthetic event0800→battle startup→actor init→ROM read→AI selectionを270 framesの一走行で接続した。ROM展開後にWhirlpool81:07を選択し、fallback7件ではactor256byte、全8件ではA/X/Y/DP/DB/P/SPとcontextを前版と一致させている。original enemy-data regionも未変更。ただしframe106でactor IDのみ6D→F5をRAM上で一度変更するfixtureが残り、正式な追加formation/enemy generationではない。armor・他stats・resistance・graphics/name等の完全なWSC敵定義、自然導線、統合runでの行動発動、反復turn/full battle、最終RAM/PRNG/lifecycleは未完了。Unit2Cは進行中。本実装完了とは扱わない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -212,6 +212,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_BATTLE_DISPATCH_BOUNDARY_2026-09-15.md` — active context＋enemy F5全一致時だけ固定test branch、fallback10件は原版AIと主要状態＋256byte work RAM一致。WSC AI/連続runは未完了
 - `research/confirmed/SFC_WSC_AI_SELECTOR_2026-09-15.md` — WSC通常selectorをSFC65816で実装。4138/4138 model一致、canonical4096はWSC原版CPUとも一致。seed/RAM/連続battle integrationは未確定
 - `research/confirmed/SFC_ACTION_EXECUTION_RETURN_TO_AI_2026-09-16.md` — Healing Water/Drain/Water Gunをselector選択後に原版effectへ通し、HP/mana更新→次AI入口まで確認。WSC効果量/自然battleは未確認
+- `research/confirmed/SFC_DEFINITION_LOADER_2026-09-16.md` — 拡張ROM15byte定義からHP40000/stat80/Drain/spell5組をactor初期化へ展開し、synthetic event→AI選択81:07まで270fで接続。enemy IDはfixture上で6D→F5
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
