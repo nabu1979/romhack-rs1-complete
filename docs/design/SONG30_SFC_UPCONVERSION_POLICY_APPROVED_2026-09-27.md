@@ -112,9 +112,9 @@ Do not copy G&S music data as an answer to Song 30 conversion.
 
 ## Current baseline and next implementation boundary
 
-The user accepted the v4 preview as a strong no-embellishment SFC conversion baseline.
+The user accepted the v4 listening preview as evidence that this no-embellishment conversion direction is appropriate.
 
-The audio files themselves are **not committed** because they contain derived game audio. Their hashes and reproduction characteristics are recorded in the Song 30 checkpoint.
+The preview file itself is **not a normative artifact**. Its exact encoded bytes, container/codec output and file hash are not part of the approved specification. What is fixed is the conversion policy and four-voice role mapping above.
 
 The next engineering task is not to redesign the musical conversion. It is to encode this approved baseline into the real SFC RS1 sequence/driver environment, measure final size/transfer requirements, and validate playback without changing existing songs.
 
