@@ -354,7 +354,7 @@ Unit2B is **PASS / complete**.
 
 Real-battle defeat/removal/result/return remains an integration gap, not a reason to reopen the arithmetic decision.
 
-Unit2C is now the next planned unit, but has not been started.
+At that checkpoint, Unit2C was the next planned unit and had not yet started. Later reviewed evidence below advances it to in progress.
 
 ## Supporting Unit 3 evidence obtained out of sequence
 
