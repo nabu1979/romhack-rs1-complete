@@ -41,7 +41,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 2026-09-27時点では、
 
-**2026-09-15「added event→battle startのrequest/active handoff PoC」までレビュー完了**
+**2026-09-15「active context＋enemy IDのaction dispatch境界PoC」までレビュー完了**
 
 している。
 
@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2Cではenemy loadout容量、WSC→SFC術格納変換、WSC通常AI、SFC/WSC AI差分、F5編成表監査、native-call bridge、context RAM候補＋clear hookまで確認済み。さらに9/15のorigin handoff PoCで、synthetic event ID0800のownershipからfield native call前にpending requestを一度だけarmし、battle start直前にslot/bank/cursor/end/selector/VM位置を再照合してconsume、valid時だけactive contextへ昇格し、原版 `02:8000` 復帰後のVM80E2まで保持できることを確認した。22 guard/cleanup casesは全件PASS（field8、start/reuse11、clear3）、original routineへdelegateする20 casesでA/X/Y/DP/DB/P保持、22/22で隣接境界保持を確認。条件不一致・消費済みrequest再使用はtested scopeでfail closed。ただしevent resolver入口は人工設定で、`7F:FF00..FF0F`は依然candidate、専用Sheraha AI・自然導線・追加enemy data/formation・全exit/abort・正式RAM配置は未完了。Unit2Cは進行中。本実装には進んでいない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
+第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2Cではenemy loadout容量、WSC→SFC術格納変換、WSC通常AI、SFC/WSC AI差分、F5監査、native-call bridge、context RAM候補、event-origin request→active handoffまで確認済み。続く9/15のdispatch PoCで、active context各field＋current enemy ID F5の全一致時だけ専用branchへ入り、対象外10件は原版AIへ戻る境界を確認した。fallback10/10でaction・metadata・RNG・SP・VM stack・data bank・context・`1300..13FF`256byteが原版一致。target2件は固定試験術81:07へ分岐し原版`1D:853A`から再接続した。combined ROMでもsynthetic origin handoffはVM80E2まで成立する。ただしaction比較はpost-startup context16byteを既存AI-entry fixtureへコピーした境界試験であり、battle start→AI/actionの連続走行ではない。WSC式専用AI、自然導線、追加enemy data/formation、target/effect、正式RAM/lifecycleは未完了。Unit2Cは進行中。本実装には進んでいない。画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
@@ -209,6 +209,7 @@ SFC RecentGamesの `Savestate.mss` は後続v3で実際にload成功し、そこ
 - `research/confirmed/SFC_BATTLE_HOOK_CONNECTION_POC_2026-09-15.md` — battle VM opcode03で追加bank native処理へ分岐し、fallback6件・selected2件を局所確認。18byte残差とcontext lifetime/RAMは未解決
 - `research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md` — `7F:FF00..FF0F`をcontext候補としてsave/load/reset/cleanupを確認。load/cleanup clear hookと8192byte SRAM一致を局所確認、global free/正式配置は未確定
 - `research/confirmed/SFC_BATTLE_ORIGIN_HANDOFF_2026-09-15.md` — synthetic added eventからpending requestをarmし、battle startでone-shot consume→active contextへ昇格。22 cases PASS、専用AI/正式RAMは未統合
+- `research/confirmed/SFC_BATTLE_DISPATCH_BOUNDARY_2026-09-15.md` — active context＋enemy F5全一致時だけ固定test branch、fallback10件は原版AIと主要状態＋256byte work RAM一致。WSC AI/連続runは未完了
 - `research/evidence/SFC_ROOT_LIFECYCLE_PARTIAL_2026-09-11.md` — A0DE→9FB0→mode01 resolverの部分観測。試験不備のため完了証拠にはしない
 - `research/confirmed/SFC_PHASE2_COMMON_TEST_GATE_2026-09-11.md` — v14 state、ROM/core/runner、入力、合法save、別run reload一致、clean stopを確認して工程0 PASS
 - `research/evidence/SFC_FIELD_CONVERSATION_PENDING_2026-09-11.md` — 廊下でright/Aのgame-side到達を確認したが自然会話は未成立。受付条件を次に限定調査
