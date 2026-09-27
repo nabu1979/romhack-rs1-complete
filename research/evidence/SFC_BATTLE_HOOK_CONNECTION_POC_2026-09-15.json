@@ -1,0 +1,74 @@
+{
+  "status": "Unit2C_in_progress",
+  "report_sha256": "f54d7303de270f5b40b61b7901add8fa3b7f3bdaf0807e99f0363c77a960e305",
+  "checkpoint_sha256": "ce59ae4e0388fac350cc4bf2ff682c5e408702cc70687cfc5c9fb2aa2c1241f2",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "vm_native_call": {
+    "opcode": "03 <lo> <hi> <bank>",
+    "handler": "00:DFD4",
+    "tested_entry_state": {"a_width":8,"xy_width":16,"dp":"1200","dbr":"00"}
+  },
+  "hook_probe": {
+    "original_action_entry": "1D:8451..8458",
+    "original_bytes": "20 96 0C B1 E3 60 F4 1F",
+    "probe_bytes": "03 00 80 20 02 59 84 1F",
+    "native_dispatch": "20:8000",
+    "native_return_helper": "20:8080",
+    "lifted_original_vm": "20:8100",
+    "artificial_context_address": "7F:FF00",
+    "artificial_context_is_production_allocated": false
+  },
+  "fallback_validation": {
+    "cases": 6,
+    "action_metadata_rng_match_original": true,
+    "ram_1300_13ff_match": true,
+    "rng_bytes_match": true,
+    "reviewed_vm_stack_match": true,
+    "cpu_sp_match": true,
+    "vm_stack_pointer_match": true,
+    "data_bank_match": true,
+    "full_wram_match": false,
+    "residual_byte_count_each": 18,
+    "residual_locations": ["121C","16B3","16B5","1EFE","1EFF","1F01..1F0B","7F:5800..5801"]
+  },
+  "selected_validation": [
+    {"context":1,"enemy":"F5","resume":"1D:853A","action":"81:07","metadata":"B4","common_entry":"1D:864C"},
+    {"context":2,"enemy":"F5","resume":"1D:8633","action":"64:00","metadata":"10","common_entry":"1D:864C"}
+  ],
+  "battle_start_observation": {
+    "start_vm_call":"1D:80DE -> 02:8000",
+    "native_start":"02:BD3E",
+    "formation_path":"02:BED8 -> 02:B82A",
+    "display_transition":"02:C066",
+    "return_vm":"1D:80E2",
+    "observation_frames":{"BD3E":202,"C066":217,"80E2":251},
+    "context_must_survive_start_call_return": true,
+    "alternate_start_static":"1D:80D7 -> 02:8050 -> 02:BD63"
+  },
+  "cleanup_candidates": ["1D:9552 -> 02:8004 -> 02:C001","1D:95BA -> 02:8004 -> 02:C001"],
+  "design_proposal": {
+    "separate_pending_request_and_active_context": true,
+    "clear_stale_context_at_next_start": true,
+    "keep_active_context_after_start_routine_returns": true,
+    "clear_at_battle_cleanup": true,
+    "clear_on_reset_and_normal_save_load": true,
+    "normal_save_persists_context": false,
+    "implemented": false
+  },
+  "validation": {
+    "original_cases": 6,
+    "patched_cases": 8,
+    "fallback_matches": 6,
+    "selected_returns": 2,
+    "status": "PASS within stated scope"
+  },
+  "unresolved": [
+    "production RAM allocation",
+    "complete lifecycle initialization and clearing",
+    "exact production hook and preservation policy",
+    "dedicated WSC selector body",
+    "interrupt/reentry/timing equivalence",
+    "target/effect equivalence",
+    "final F5/data placement"
+  ]
+}
