@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / WSC normal-action model restored** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / SFC-WSC AI differences mapped** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -478,6 +478,56 @@ Still required for Unit2C:
 - decide final SFC data placement.
 
 Evidence: `research/confirmed/WSC_SHERAHA_ACTION_SELECTION_2026-09-14.md`.
+
+### Unit 2C progress: SFC/WSC action-selection comparison
+
+The SFC original AI path has now been compared directly against the reconstructed WSC Sheraha model.
+
+The storage side remains usable, but **unmodified SFC AI is not equivalent to WSC Sheraha**.
+
+Material differences confirmed:
+
+- school-start random result range: WSC 0..8 vs SFC 0..9,
+- original F5 magic gate: WSC128 vs SFC0,
+- per-spell threshold:
+  - WSC `min(255,2I+64+8r)`,
+  - SFC `min(255,2I+128+4r)`,
+- acceptance boundary:
+  - WSC `R(255)<p`,
+  - SFC `R(255)<=p`,
+- bound255 random range:
+  - WSC 0..254,
+  - SFC 0..255,
+- PRNG y cycle:
+  - WSC 0..15,
+  - SFC 0..14,
+- after insufficient/rejected spell:
+  - WSC continues from the retained learned mask,
+  - SFC can continue scanning bits of the candidate spell-definition first byte.
+
+The SFC pointer behavior was observed directly and can yield non-learned IDs in local tests.
+
+Validation:
+
+- 31 local cases,
+- 26 controlled RNG-return cases,
+- 5 original RNG-return cases,
+- selected action, pre-target RNG state, every RNG draw, threshold and pointer fallback all match the ROM-derived comparison model,
+- mismatches: 0.
+
+This means changing only F5's enemy-specific value is insufficient.
+
+A narrow Sheraha-specific selector is now a technically justified **proposal**, because changing common AI/PRNG globally would broaden risk. It is not yet an approved production architecture.
+
+Still unresolved:
+
+- SFC correction-index source/value in the target battle,
+- target selection/effect equivalence,
+- F5 structural/special-route collision safety,
+- exact selector hook and return contract,
+- final data placement.
+
+Evidence: `research/confirmed/SFC_WSC_SHERAHA_ACTION_COMPARISON_2026-09-15.md`.
 
 Unit2C remains in progress.
 
