@@ -1,0 +1,46 @@
+{
+  "status": "Unit2C_in_progress",
+  "scope": "WSC learned spell storage and SFC loader-loop mapping only",
+  "checkpoint_sha256": "688680be79004007eaa0b5a9e34bdf603921f9a97f781028bd95783464039d8f",
+  "wsc": {
+    "enemy_id": "F5",
+    "record_offset": "1F2648",
+    "spell_pairs": ["A8 B1","A8 55","A8 41","28 00","A8 48"],
+    "observed_power": "00 28 00 28 00 28 00 28 00 28",
+    "observed_learned": "00 B1 00 55 00 41 00 00 00 48",
+    "learned_candidate_count": 12
+  },
+  "sfc": {
+    "loader_entry": "09:F19C",
+    "stop_before": "09:F1CA",
+    "direct_copy_power_matches_wsc": false,
+    "direct_copy_learned_matches_wsc": true,
+    "translated_pairs": ["A8 B1","A8 55","A8 41","A8 00","A8 48"],
+    "translated_power_matches_wsc": true,
+    "translated_learned_matches_wsc": true,
+    "required_translation": "28 00 -> A8 00"
+  },
+  "spell_candidates": [
+    {"id":"08","name":"いやしの水"},
+    {"id":"0C","name_wsc":"ウォーターガン","name_sfc":"ウオーターガン"},
+    {"id":"0D","name":"あぶらじごく"},
+    {"id":"0F","name":"うずしお"},
+    {"id":"18","name":"アイスジャベリン"},
+    {"id":"1A","name":"ウインドバリア"},
+    {"id":"1C","name":"ライトニング"},
+    {"id":"1E","name":"ふぶき"},
+    {"id":"28","name":"影しばり"},
+    {"id":"2E","name":"ダークウェブ"},
+    {"id":"4B","name":"幻霧術"},
+    {"id":"4E","name":"雷幻術"}
+  ],
+  "not_proven": [
+    "SFC learned-bit consumer produces the same selectable set",
+    "all 12 candidates are selectable in battle",
+    "selection probability equality",
+    "turn/HP condition equality",
+    "Drain pair action encoding",
+    "F5 collision safety",
+    "integrated battle equivalence"
+  ]
+}
