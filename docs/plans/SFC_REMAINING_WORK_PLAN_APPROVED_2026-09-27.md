@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / F5 table audit + reconnect points confirmed** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / native-call bridge PoC confirmed; lifecycle/RAM pending** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -578,7 +578,45 @@ Remaining Unit2C work is now focused on:
 
 Evidence: `research/confirmed/SFC_F5_DISPATCH_AUDIT_2026-09-15.md`.
 
-Unit2C remains in progress.
+### Unit 2C progress: battle native-call bridge PoC
+
+The original battle VM's opcode03 now provides a concrete local bridge mechanism.
+
+PoC result:
+
+- replace only VM `1D:8451..8458` with a native call,
+- call added code in bank20,
+- for non-target conditions, execute the overwritten original VM instruction in added VM space and explicitly restore VM bank/cursor to `1D:8459`,
+- for selected spell/Drain, reconnect through the already confirmed `853A` / `8633` metadata paths.
+
+Validation:
+
+- original cases: 6,
+- PoC cases: 8,
+- non-target fallback comparisons: 6/6,
+- selected reconnect cases: 2/2,
+- selected action, target metadata, RNG state, RAM1300..13FF, reviewed VM stack, SP and data bank match in fallback cases.
+
+Full WRAM is not identical.
+
+Each fallback case leaves 18 changed bytes in VM/native-call temporaries, used CPU-stack contents and prior-VM-cursor tracking.
+
+These differences are retained as an explicit compatibility risk rather than called harmless.
+
+The startup observation also shows that active added-battle context cannot be scoped only to the `02:8000` startup JSL; that call returns before action AI begins.
+
+The source proposes separating:
+
+- one-shot pending added-battle request,
+- active added-battle context,
+
+with clearing at cleanup/reset/load and defensive stale-context clearing at the next battle start.
+
+That lifecycle remains a proposal and is not yet implemented.
+
+Evidence: `research/confirmed/SFC_BATTLE_HOOK_CONNECTION_POC_2026-09-15.md`.
+
+Unit2C remains in progress. Production RAM allocation, context initialization/clearing, dedicated WSC selector body, preservation of the 18-byte residue where needed, and remaining target/effect integration are still open.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
