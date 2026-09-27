@@ -1,0 +1,52 @@
+{
+  "status": "Unit2C_in_progress",
+  "report_sha256": "440059520f45a8a0c40ac880d52483e78e8595f9e3ac38513927c32e0a2ebb83",
+  "checkpoint_sha256": "a5f3ebbc33e35b940c2d6dfb79d5d3f14c30879698a171a9ef70f26b6f4c458b",
+  "roms": {
+    "sfc_rev1_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "storage_translation_still_valid": true,
+  "original_sfc_ai_equivalent_to_wsc_sheraha": false,
+  "differences": {
+    "school_start_draw": {"wsc":"0..8","sfc":"0..9"},
+    "f5_magic_gate": {"wsc":128,"sfc":0},
+    "magic_gate_common_add": {"wsc":"8*r","sfc":"8*r"},
+    "spell_threshold": {"wsc":"min(255,2*I+64+8*r)","sfc":"min(255,2*I+128+4*r)"},
+    "spell_acceptance": {"wsc":"R(255)<p","sfc":"R(255)<=p"},
+    "rng_bound_255": {"wsc":"0..254","sfc":"0..255"},
+    "rng_y_cycle": {"wsc":"0..15","sfc":"0..14"},
+    "post_reject_scan": {
+      "wsc":"continues using retained learned-bit mask",
+      "sfc":"pointer can remain on spell-definition first byte and that byte is scanned as later candidate bits"
+    }
+  },
+  "pointer_trace_example": {
+    "school":"water",
+    "learned":"B1",
+    "mana":3,
+    "first_candidate":"0F",
+    "first_cost":9,
+    "pointer_after_failure":"1D:E234",
+    "pointer_value":"89",
+    "later_selected_id":"0B",
+    "later_id_is_in_original_B1_mask":false
+  },
+  "validation": {
+    "status":"PASS",
+    "native_cases":31,
+    "controlled_rng_cases":26,
+    "original_rng_cases":5,
+    "mismatches":0
+  },
+  "limits": [
+    "not integrated F5 battle",
+    "not target-selection equivalence",
+    "not actual spell execution/effect equivalence",
+    "not natural frequency measurement",
+    "SFC rank-index source/target value unresolved",
+    "F5 collision safety unresolved",
+    "production selector hook and return contract unresolved"
+  ],
+  "design_note": "A Sheraha-specific selector is a technical proposal only; no architecture is approved or implemented by this checkpoint."
+}
