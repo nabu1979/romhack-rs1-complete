@@ -1,0 +1,23 @@
+{
+  "rom_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+  "normal_ai_observed": true,
+  "native_seed_cases": 4096,
+  "state_variant_cases": 27,
+  "action_and_rng_mismatches": 0,
+  "mana_consumption_40_to_39_observed": true,
+  "counts": {
+    "64:00": 2485,
+    "81:00": 3,
+    "81:04": 5,
+    "81:05": 17,
+    "81:07": 456,
+    "83:02": 9,
+    "83:04": 28,
+    "83:06": 446,
+    "85:00": 23,
+    "85:06": 412,
+    "89:03": 12,
+    "89:06": 200
+  },
+  "scope": "Original WSC AI local selection and documented natural action. No SFC validation; conditional seed enumeration is not measured in-battle frequencies."
+}
