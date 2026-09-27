@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / context+enemy-ID action dispatch locally confirmed** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / WSC selector locally implemented and validated** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -744,7 +744,46 @@ Important boundary:
 
 Evidence: `research/confirmed/SFC_BATTLE_DISPATCH_BOUNDARY_2026-09-15.md`.
 
-Unit2C remains in progress. The next substantive integration gap is replacing the fixed branch with the WSC selector and then verifying startup -> action selection/execution continuously, while final RAM/data placement and lifecycle coverage remain open.
+### Unit 2C progress: WSC normal selector running on SFC
+
+The fixed-action branch has now been replaced by the reconstructed WSC normal Sheraha selector implemented in 65816 code.
+
+Selector validation:
+
+- 4138 local cases total,
+- 4096 canonical x=0..255 / y=0..15 states,
+- 42 additional WSC-condition and stat/rank cases,
+- selected action, every RNG bound/result/update, RNG call count and final private RNG state all match the model,
+- the canonical4096 states also directly match the prior WSC original-CPU `seed_replay.tsv`,
+- 80/80 spell costs match between the WSC and SFC tables.
+
+The selector uses a private candidate state in `7F:FF08..FF0F`.
+
+Current seeding PoC:
+
+- copy SFC RNG1210 to private x,
+- copy low4 bits of1211 to private y,
+- do not advance the common SFC RNG,
+- selector updates only the private stream.
+
+This is **provisional**, not approved battle-wide PRNG policy.
+
+Fallback preservation remains:
+
+- 10 non-target cases match original SFC action/metadata/common RNG/SP/VM stack/data bank/context,
+- `1300..13FF` work RAM matches in those10 cases.
+
+Important limits:
+
+- startup -> selector is still not one continuous game-state run,
+- actual added enemy data/loadout/formation is not integrated,
+- target selection and actual spell/Drain execution are not verified,
+- battle-wide WSC RNG-sequence equivalence is not established,
+- `7F:FF00..FF0F` is still not a final reserved RAM block.
+
+Evidence: `research/confirmed/SFC_WSC_AI_SELECTOR_2026-09-15.md`.
+
+Unit2C remains in progress. The selector body itself is no longer an open question; the remaining work is continuous battle integration, real enemy data/formation, target/effect execution, final seed/RAM/lifecycle policy, and natural entry.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
