@@ -1,0 +1,24 @@
+{
+  "status": "PASS scoped checks",
+  "native_routines_each": 5,
+  "clear_paths_verified": [
+    "reset initializer",
+    "successful load hook",
+    "checksum-rejected load hook",
+    "battle cleanup hook"
+  ],
+  "native_return_registers_equal": true,
+  "save_images_equal": true,
+  "watched_window": "7F:F000-FFFF",
+  "watched_accesses": 0,
+  "positive_control_accesses": 45,
+  "candidate": "7F:FF00-FF0F",
+  "globally_unused_proven": false,
+  "battle_origin_setting_connected": false,
+  "limitations": [
+    "artificial CPU entries; IRQ/NMI disabled for native probes",
+    "no full game reset/menu load/victory traversal",
+    "one encounter setup window; not all battle effects or DMA pathways",
+    "initial timeout excluded"
+  ]
+}
