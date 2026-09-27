@@ -367,3 +367,25 @@ Still unresolved:
 - final F5/data-placement adoption.
 
 No user value judgment was required by this checkpoint.
+
+
+## Later 2026-09-15 context-memory update
+
+A later reviewed checkpoint narrows the RAM/lifecycle question.
+
+Confirmed there:
+
+- candidate transient range `7F:FF00..FF0F` is outside the reviewed normal-save payload,
+- normal load leaves it unchanged,
+- original reset clear removes it,
+- original battle cleanup leaves it unchanged,
+- local hooks at `00:8797` and `02:C001` can clear exactly those 16 bytes while preserving the reviewed native return behavior,
+- original and clear-hook probe SRAM images are byte-identical.
+
+The candidate range still does **not** have a global free-RAM proof.
+
+The added-event request setter and request-to-active battle-context promotion are also still unconnected.
+
+See:
+
+`research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md`
