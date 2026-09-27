@@ -1,0 +1,6 @@
+stage	pointer	pointer_value	learned	meaning
+initial_scan	133D	B1	B1	water learned-bit mask
+candidate_0F	1D:E234	89	B1	spell0F definition first byte; cost9
+after_insufficient_mana	1D:E234	89	B1	pointer not restored to learned mask
+rescan	1D:E234	89	B1	89 bits scanned instead of B1
+later_selection	ID0B	cost2	B1	ID0B not present in original B1 learned mask
