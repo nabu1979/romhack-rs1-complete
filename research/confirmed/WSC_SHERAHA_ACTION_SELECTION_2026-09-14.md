@@ -353,3 +353,29 @@ Therefore Unit2C remains **in progress**.
 The source report completed the WSC normal-action analysis only.
 
 No SFC migration or implementation is authorized by this checkpoint.
+
+
+## Later SFC comparison result — 2026-09-15
+
+A later reviewed SFC/WSC comparison closes the previously unresolved "can SFC original AI reproduce this model unchanged?" question.
+
+Answer:
+
+**No.**
+
+The five-pair storage translation remains valid, but unmodified SFC Rev.1 action selection differs materially in:
+
+- school-start random range,
+- original F5 magic-use value,
+- per-spell threshold formula,
+- comparison boundary,
+- PRNG range/update cycle,
+- post-rejection / insufficient-mana candidate rescan behavior.
+
+Most importantly, the SFC rescan pointer can remain on a spell-definition byte instead of returning to the learned mask, allowing non-learned IDs into later candidate selection in local tests.
+
+See:
+
+`research/confirmed/SFC_WSC_SHERAHA_ACTION_COMPARISON_2026-09-15.md`
+
+This does not invalidate the WSC target model above. It changes the SFC migration conclusion: the model cannot be reproduced merely by storing translated data and leaving the original SFC AI untouched.
