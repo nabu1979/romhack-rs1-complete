@@ -2,6 +2,9 @@
 
 Status: **bounded research results verified; Unit 5 incomplete**.
 
+> **Resume guidance superseded (2026-09-27):** Keep this checkpoint as the verified structural predecessor. For current Unit 5 work, use `checkpoints/SONG30_SFC_UPCONVERSION_BASELINE_2026-09-27.md` and the approved design `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md`. Do not resume by mechanically mapping WSC waveform numbers to SFC instruments.
+
+
 This is a reproducible research checkpoint, not a replacement integrated ROM or a playable music release. The existing 2026-09-23 field/battle integration remains the integrated reference.
 
 ## Inputs and environment
