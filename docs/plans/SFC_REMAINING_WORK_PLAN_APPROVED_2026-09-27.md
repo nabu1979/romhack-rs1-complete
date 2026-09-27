@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / selector→effect→next-AI locally confirmed** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / ROM definition→AI selection integrated; formation still fixture** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -824,7 +824,45 @@ Important limits:
 
 Evidence: `research/confirmed/SFC_ACTION_EXECUTION_RETURN_TO_AI_2026-09-16.md`.
 
-Unit2C remains in progress. Target/effect execution is now locally proven for three representative actions; the remaining gap is natural continuous battle integration, real enemy/formation data, broader effect semantics, repeated-turn/full-battle behavior, and final RAM/PRNG/lifecycle policy.
+### Unit 2C progress: expansion-ROM definition -> actor init -> AI selection
+
+A later 2026-09-16 checkpoint removes the per-run Lua injection of the selector's action inputs.
+
+A scoped 15-byte definition at `22:8100..810E` provides:
+
+- HP40000,
+- intelligence-equivalent stat80,
+- Drain `64:09`,
+- five converted spell pairs.
+
+The reader hooks the original actor-initialization tail at `09:F3B4` and expands those fields into the original SFC actor work layout.
+
+Boundary comparison:
+
+- valid target cases:1,
+- non-target fallback cases:7,
+- fallback actor work area:256 bytes unchanged,
+- all8 return A/X/Y/DP/DB/P/SP and context match the prior ROM,
+- original enemy-data region remains unchanged.
+
+A single integrated run now reaches:
+
+`synthetic event0800 -> battle startup -> actor init -> expansion-ROM definition read -> AI input -> Whirlpool81:07`
+
+in270 frames.
+
+All15 definition bytes are observed from ROM and the loader executes once.
+
+Important remaining fixture:
+
+- at frame106 Lua still changes only the actor enemy ID `6D -> F5` in RAM,
+- therefore actual added formation/enemy generation is not yet connected.
+
+The definition is intentionally incomplete: armor, other stats, resistances, graphics/name and other WSC enemy fields are still inherited from the fixture.
+
+Evidence: `research/confirmed/SFC_DEFINITION_LOADER_2026-09-16.md`.
+
+Unit2C remains in progress. The selector's action inputs can now originate in ROM, but production enemy creation/formation, full Sheraha definition, natural entry, selected-action execution in this integrated run, broader effect semantics and final RAM/PRNG/lifecycle policy remain open.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
