@@ -63,7 +63,7 @@ G&S 6.5等の既存改造は技術資料・比較対象として利用するが�
 
 元報告が参照する `WSC_stage1_completed_checkpoint.zip` は現在のGitHubへ未登録で、今回の再レビューでも未取得。ZIP内部は確認済み扱いにしない。
 
-第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2CではSFC原版enemy loadout容量7組／spell-side5組とnatural native readerを確認済み。続く9/14 checkpointで、WSC F5の5pair `A8 B1 / A8 55 / A8 41 / 28 00 / A8 48` を追跡し、4組目だけ `28 00 -> A8 00` と変換すれば、SFC原版loaderがWSC観測と同一のpower/learned 20bytesへ展開することを局所試験で確認した。learned maskから12 spell ID/name候補も列挙できる。ただしこれはstorage/candidate-list前段までで、SFC learned-bit consumer、実際の術候補生成・選択、確率/turn/HP条件、Drain、F5 collision safety、integrated battleは未確認。したがってUnit2Cは進行中・未完了。本実装には進んでいない。
+第2工程は開始済み。工程0・Unit1・Unit2A・Unit2BはPASS。Unit2CではSFC原版enemy loadout容量7組／spell-side5組とnatural native readerを確認済み。続く9/14 checkpointで、WSC F5の5pair `A8 B1 / A8 55 / A8 41 / 28 00 / A8 48` を追跡し、4組目だけ `28 00 -> A8 00` と変換すれば、SFC原版loaderがWSC観測と同一のpower/learned 20bytesへ展開することを局所試験で確認した。learned maskから12 spell ID/name候補も列挙できる。ただしこれはstorage/candidate-list前段までで、SFC learned-bit consumer、実際の術候補生成・選択、確率/turn/HP条件、Drain、F5 collision safety、integrated battleは未確認。したがってUnit2Cは進行中・未完了。本実装には進んでいない。 画像・曲はprovenance完全解析を待たせず、save/RAM影響は配置確定前、容量確定は各資産形式の実測後。本実装開始は統合PoC報告後の別途明示承認が必要。
 
 2026-09-11停止時点の軽量resume checkpointも回収済み。軽量化後ZIPは **1,772,875 bytes / 336 entries / SHA-256 `7938f4230fd39ce8852c64f427a5723da04f730ec9ae7f6d476b3509281f5c19`** でZIP CRCは正常。ただしZIP内の `FILELIST.tsv` / `SHA256SUMS` / `checkpoint/verify.py` はMesen一式削除前の3041-file版を前提としており、現在の軽量ZIPの完全性証明には使わない。再開に有用なメタ情報・第2工程の直接証拠・歴史的PoC sourceだけを `checkpoints/RS1_resume_2026-09-11/` と `research/evidence/` へ選別回収した。SFC停止直後savestate候補は後続v3でload成功を確認済み。binary本体はGitHubへ置かず、hash・復元結果・位置付けをcheckpoint台帳に残している。
 
