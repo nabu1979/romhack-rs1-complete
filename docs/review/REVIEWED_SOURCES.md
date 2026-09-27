@@ -1398,6 +1398,34 @@
 - 未確認: 全12術、全体/状態異常、WSC target/effect量一致、natural Sheraha startup、real enemy data/formation、勝敗後、final RAM/PRNG policy。
 - Unit2Cは**進行中・未完了**。
 
+### SFC_definition_loader_2026-09-16.md / checkpoint ZIP
+
+- Report Size: `7,371 bytes`
+- Report SHA-256: `6de01ec834c9b2411aaef4c244bb5ed78e87625076609f0ef0d3fca4b409be67`
+- ZIP Size: `1,438,389 bytes`
+- ZIP SHA-256: `26cd6c2364247be25c39073f57318b9bf082d373975c0e0d7d9e1b2f0c38da36`
+- ZIP entries: `55`
+- Expanded total: `1,632,420 bytes`
+- ZIP CRC: pass
+- `file_hashes.json`: 54/54 payload hash一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（拡張ROM定義→敵初期化→専用AI選択の局所統合を確認）**
+- 反映先: `research/confirmed/SFC_DEFINITION_LOADER_2026-09-16.md` / `checkpoints/SFC_definition_loader_checkpoint_2026-09-16.md`
+- 定義は `22:8100..810E` の15byte: HP40000、stat80、Drain64:09、spell5 pair。
+- spell4組目は既確認の `28 00→A8 00` を適用。
+- 展開後 current/max mana = `00 28 00 28 00 28 00 28 00 28`、learned = `00 B1 00 55 00 41 00 00 00 48`。
+- 原版loaderはbank1Eを命令内に持つため、actor-init末尾 `09:F3B4` から scoped reader `21:9000` を呼ぶPoC。
+- valid1 caseでdocumented fieldsのみ変更。fallback7 casesはactor256byteが前版と完全一致。
+- 全8 casesでA/X/Y/DP/DB/P/SPとcontextが前版一致。
+- original enemy-data region `F0000..FFFFF` は前selector ROMと同一で、原版F5をglobal置換していない。
+- loaded stateから150 framesでAIへ進み、HP40000/stat80/mana/masks/actionを維持して Whirlpool `81:07` を選択。
+- combined runはsynthetic event0800から270 framesの一走行。frame106で15byte全read、frame142 startup return、frame270 AI selection。
+- private RNG `23:0C→52:0F`、rank0/stat80/mana条件でWSC modelとaction/final RNG一致。
+- ただしframe106で actor IDだけ `6D→F5` をLuaで1回変更している。正式な追加formation/enemy generationではない。
+- armor・他stats・resistance・graphics/name等は未移植。fixture由来状態を保持。
+- combined runはWhirlpool選択前後までで、発動は未確認。
+- Unit2Cは**進行中・未完了**。
+
 ## 次のレビュー位置
 
-2026-09-16「専用AI選択→原版行動実行→次回AI入口」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-16「拡張ROM定義→敵初期化→専用AI選択」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
