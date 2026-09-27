@@ -60,7 +60,7 @@ SFC側では少なくとも次を確認済み。
 - WSC ch2/ch3 → SFC program `20`, pitch +2
 - 新規旋律・対旋律・構成変更は加えない
 
-この方針で実RS1 BRR音色を用いたv4試聴版を作成し、ユーザーが「脚色なしでSFC音源に置き換えたもの」としてbaseline方向を承認した。試聴音声自体はGitHubへcommitせずhashのみcheckpointへ記録している。
+この方針で実RS1 BRR音色を用いたv4試聴版を作成し、ユーザーが「脚色なしでSFC音源に置き換えたもの」としてbaseline方向を承認した。試聴音声そのものやそのhashは正規基準にせず、固定するのは変換方針と4声マッピングである。
 
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md`
 - `research/confirmed/SONG30_SFC_UPCONVERSION_EVIDENCE_2026-09-27.md`
