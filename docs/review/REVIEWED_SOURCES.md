@@ -1316,6 +1316,32 @@
 - 元の未保存work directory消失後、handoff/resumeからsourceを復元し、hash照合後にintegrationと22 casesを再実行。採用根拠はZIP内rerun logs。
 - 元Work末尾の「次は専用AIへ統合」は歴史的next-stepであり、現在の実行指示として扱わない。
 
+### SFC_battle_dispatch_2026-09-15.md / checkpoint ZIP
+
+- Report Size: `5,792 bytes`
+- Report SHA-256: `2b03974368e356519108a3e64b84d716375061f398f5def1d4db434daa2f943d`
+- ZIP Size: `782,271 bytes`
+- ZIP SHA-256: `68611634a35f0fedce706715e0b3edfdea1fd8006ad0d8284529dd12bd7fdf35`
+- ZIP entries: `45`
+- Expanded total: `818,380 bytes`
+- ZIP CRC: pass
+- `file_hashes.json`: 44/44 payload hash一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（active context＋enemy IDによるaction dispatch境界を確認）**
+- 反映先: `research/confirmed/SFC_BATTLE_DISPATCH_BOUNDARY_2026-09-15.md` / `checkpoints/SFC_battle_dispatch_checkpoint_2026-09-15.md`
+- action entryはVM `1D:8451`。原版先頭8byteを追加領域へ移し、native `20:8800`を呼ぶ。
+- 対象条件はactive A5 / definition01 / actual selector09 / request selector09 / pending00 / live00 / enemy F5の全一致。
+- target2件（rank0/15）は固定術81:07へ分岐し、原版 `1D:853A` からmetadata生成へ接続。WSC AIではない。
+- fallback10件は原版AIへ復帰。
+- fallback10/10でaction、metadata、RNG、SP、VM stack、data bank、contextが原版一致。
+- `1300..13FF` の256byte work areaも10/10で原版一致。
+- combined ROMでもsynthetic event-origin handoffは142 framesでVM80E2へ到達し、context `01000009A50109000000000000000000` を維持。
+- ただしaction比較ではその16byteをAI-entry fixtureへコピーしており、battle start→AIの連続走行ではない。
+- enemy IDや判定条件もfixture上の人工設定。natural F5 encounterではない。
+- 原版enemy data `F0000..FFFFF` と原版PRNG codeは変更していない。
+- 未完了: WSC selector実装、startup→AI/action連続確認、追加enemy data/formation、自然導線、target/effect、正式RAM/lifecycle。
+- 元Workの次工程提案は歴史的textとして扱い、自動実行しない。
+
 ## 次のレビュー位置
 
-2026-09-15「added event→battle startのrequest/active handoff PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-15「active context＋enemy IDのaction dispatch境界PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
