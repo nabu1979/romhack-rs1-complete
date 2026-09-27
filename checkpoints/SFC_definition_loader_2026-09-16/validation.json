@@ -1,0 +1,15 @@
+{
+  "status": "PASS within scoped action-data definition",
+  "valid_loader_cases": 1,
+  "unchanged_fallback_cases": 7,
+  "register_context_matches": 8,
+  "ROM_definition_bytes_observed": 15,
+  "combined_event_to_selection": true,
+  "combined_frames": 270,
+  "action": [129,7],
+  "private_rng_end": [82,15],
+  "native_loads_in_combined_run": 1,
+  "original_enemy_data_unchanged": true,
+  "fixture_enemy_id_override": true,
+  "complete_WSC_enemy_conversion": false
+}
