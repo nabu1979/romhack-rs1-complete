@@ -320,3 +320,28 @@ Still unresolved:
 - complete battle-state lifetime/exit coverage.
 
 Unit2C remains **in progress**.
+
+
+## Later 2026-09-16 action-execution update
+
+A later reviewed checkpoint closes part of the selector-to-battle-processing gap.
+
+Using the same selector ROM and artificial battle inputs, three selector-chosen actions were allowed to continue through original SFC processing to the next AI entry:
+
+- Healing Water `81:00`,
+- Drain `64:00`,
+- Water Gun `81:04`.
+
+Observed:
+
+- Healing Water: enemy HP 20000 -> 29245, water mana40 ->39,
+- Drain: player HP10000 ->9599, enemy HP20000 ->20401,
+- Water Gun: player HP10000 ->9001, water mana40 ->37,
+- all three return to the next `1D:8451`,
+- updated mana and learned masks are present in the next AI work area.
+
+See:
+
+`research/confirmed/SFC_ACTION_EXECUTION_RETURN_TO_AI_2026-09-16.md`
+
+This does not establish WSC effect magnitudes, natural battle startup, or full-battle equivalence.
