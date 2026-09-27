@@ -372,5 +372,26 @@
     "sha256": "fb07c149d66ef4d533bd3b3da458f5e5ea8f7d612fa54595fb61087e8522682f",
     "restore_status": "created after original startup returned to VM80E2 with active context; used by cleanup/load tests",
     "status": "active-context post-startup PoC state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_battle_dispatch/field_bridge_entry.mss",
+    "size": 158331,
+    "sha256": "ceb252837c018d08da7d0683db70bbb6aa80479ef5393153fb542a97188f0edd",
+    "restore_status": "combined dispatch PoC field-bridge checkpoint",
+    "status": "non-release combined origin/action-dispatch state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_battle_dispatch/battle_bridge_entry.mss",
+    "size": 157372,
+    "sha256": "23a0cd618a9e6fdf40d4ee6bae221db5e83b325b6b5d1940d328df836c103078",
+    "restore_status": "combined dispatch PoC battle-start wrapper checkpoint",
+    "status": "non-release combined origin/action-dispatch state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_battle_dispatch/after_startup.mss",
+    "size": 166398,
+    "sha256": "98219f9cf8aac722dd519d4558336c5a434d1bc0151f790d8d3c377e8a508b59",
+    "restore_status": "combined dispatch PoC post-startup VM80E2 checkpoint",
+    "status": "source of 16-byte context copied into AI-entry boundary fixture; binary not stored in GitHub"
   }
 ]
