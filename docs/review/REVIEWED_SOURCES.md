@@ -1370,6 +1370,34 @@
 - 未完了: actual enemy data/loadout/formation、自然導線、target selection、spell/Drain execution、repeated-turn mana/state、final RNG/RAM/lifecycle、full battle equivalence。
 - Unit2Cは**進行中・未完了**。
 
+### SFC_action_execution_2026-09-16.md / checkpoint ZIP
+
+- Report Size: `6,463 bytes`
+- Report SHA-256: `36d5f9ecfb71713dbfb034ba5fd12b5dd5ed7db69cee92b048dbc97b5b4f21e6`
+- ZIP Size: `1,060,273 bytes`
+- ZIP SHA-256: `0e8b26ba95d341cda190308e5b11a43cfbef94be934107bfb4e70ab0bd429759`
+- ZIP entries: `41`
+- Expanded total: `1,860,389 bytes`
+- ZIP CRC: pass
+- `file_hashes.json`: 40/40 payload hash一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（専用selector→原版effect→HP/法力更新→次回AI入口を3行動で確認）**
+- 反映先: `research/confirmed/SFC_ACTION_EXECUTION_RETURN_TO_AI_2026-09-16.md` / `checkpoints/SFC_action_execution_checkpoint_2026-09-16.md`
+- 前回と同じselector ROMを再生成して使用。専用AI本体や原版effect処理への追加修正なし。
+- Healing Water `81:00`: player10000維持、enemy20000→29245、水mana40→39、frame449で次AI。
+- Drain `64:00`: player10000→9599、enemy20000→20401、水mana40、frame510で次AI。
+- Water Gun `81:04`: player10000→9001、enemy20000維持、水mana40→37、frame449で次AI。
+- 3ケースともselector入口乱数を人工設定したが、選択後にLuaでaction/HP/mana/RNG結果は上書きしていない。
+- action決定後 `1D:864C` から原版target/effect処理へ進み、HP/mana書込みを経て次の `1D:8451` へ戻る。
+- Healing enemy HP更新 `1D:9EAC`、Drain/Water Gun player damage `1D:C6EE`、Drain enemy heal `1D:8F91`、spell mana `1D:D85C`。
+- HP書込みはlow/high byte別々のためwrite callback途中値を最終HPと扱わず、post-action savestateの16bit値で判定。
+- next AI entryでwork mana10枠とactor mana10枠が一致。learned masksもactor側と一致。
+- added-battle identity/private selector stateも3件とも保持。
+- 次回selectorの選択そのものは未実行。
+- 初回Healing探索runはAI入口countとframe-callback savestate APIの問題があり成功証拠から除外。修正版3runはbudget未到達で正常終了。
+- 未確認: 全12術、全体/状態異常、WSC target/effect量一致、natural Sheraha startup、real enemy data/formation、勝敗後、final RAM/PRNG policy。
+- Unit2Cは**進行中・未完了**。
+
 ## 次のレビュー位置
 
-2026-09-15「WSC式シェラハselectorのSFC上局所実装」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-16「専用AI選択→原版行動実行→次回AI入口」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
