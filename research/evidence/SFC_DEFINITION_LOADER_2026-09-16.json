@@ -1,0 +1,37 @@
+{
+  "status":"Unit2C_in_progress",
+  "report_sha256":"6de01ec834c9b2411aaef4c244bb5ed78e87625076609f0ef0d3fca4b409be67",
+  "checkpoint_sha256":"26cd6c2364247be25c39073f57318b9bf082d373975c0e0d7d9e1b2f0c38da36",
+  "probe_sha256":"9cac45fb5659c48b20bd6ee658dae0832adecb55c5ebef4a05451ead821ee2e6",
+  "definition":{
+    "address":"22:8100-810E",
+    "bytes":"40 9C 50 64 09 A8 B1 A8 55 A8 41 A8 00 A8 48",
+    "length":15,
+    "hp":40000,
+    "stat":80,
+    "action":"64:09",
+    "spell_pairs":["A8:B1","A8:55","A8:41","A8:00","A8:48"],
+    "complete_WSC_enemy_conversion":false
+  },
+  "validation":{
+    "status":"PASS within scoped action-data definition",
+    "valid_loader_cases":1,
+    "unchanged_fallback_cases":7,
+    "register_context_matches":8,
+    "ROM_definition_bytes_observed":15,
+    "combined_event_to_selection":true,
+    "combined_frames":270,
+    "action":"81:07",
+    "private_rng_end":"52:0F",
+    "native_loads_in_combined_run":1,
+    "original_enemy_data_unchanged":true,
+    "fixture_enemy_id_override":true
+  },
+  "limitations":[
+    "enemy ID is changed 6D->F5 once in RAM by the fixture",
+    "no added formation/enemy-generation path",
+    "armor/other stats/resistances/graphics/name not converted",
+    "selected Whirlpool not executed in combined run",
+    "final RAM and PRNG policy unresolved"
+  ]
+}
