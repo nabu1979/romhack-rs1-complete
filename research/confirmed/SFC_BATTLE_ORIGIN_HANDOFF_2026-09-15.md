@@ -305,3 +305,24 @@ Unit2C remains **in progress**.
 The source proposes integrating the dedicated Sheraha AI next.
 
 That is historical workflow text, not a current user request, and is not automatically executed by this review.
+
+
+## Later 2026-09-15 action-dispatch boundary update
+
+A later reviewed checkpoint combines the active added-battle context with the current enemy ID at action entry.
+
+Confirmed there:
+
+- exact context + enemy F5 enters a dedicated test branch,
+- context mismatch or a different enemy returns to original SFC AI,
+- 10 fallback cases match original action/metadata/RNG and the reviewed 256-byte action work area,
+- 2 exact-match cases enter a fixed test spell branch,
+- prior event-origin -> startup handoff still succeeds in the combined ROM.
+
+The action test is still a boundary composition: the post-startup context bytes are copied into a pre-existing AI-entry fixture, so startup -> action selection is not yet one continuous gameplay run.
+
+The dedicated branch is not WSC AI.
+
+See:
+
+`research/confirmed/SFC_BATTLE_DISPATCH_BOUNDARY_2026-09-15.md`
