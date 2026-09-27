@@ -1288,6 +1288,34 @@
 - 候補RAMの正式予約、全場面未使用証明、event-origin request setter、request→active promotion、全終了/abort lifecycleは未完了。
 - 元Work末尾の「次は設定経路を接続」は歴史的next-stepであり、現在の実行指示として扱わない。
 
+### SFC_battle_origin_2026-09-15.md / checkpoint ZIP
+
+- Report Size: `7,590 bytes`
+- Report SHA-256: `4d360127e60eb58e6f9ae810f3e46b8ee053877673642b20289ea79a683337e6`
+- ZIP Size: `647,144 bytes`
+- ZIP SHA-256: `67e4346952b9d8a4c3cb5c4a39d35844f82ef661623de53d407adb33c481bb1b`
+- ZIP entries: `22`
+- Expanded total: `679,829 bytes`
+- ZIP CRC: pass
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（added event request→battle start active contextの局所handoffを確認）**
+- 反映先: `research/confirmed/SFC_BATTLE_ORIGIN_HANDOFF_2026-09-15.md` / `checkpoints/SFC_battle_origin_checkpoint_2026-09-15.md`
+- synthetic event ID0800、`22:8000=0E 09` を使用。通常プレイのシェラハ導線ではない。
+- exact event ownershipでcontext初期化し、field native call前にslot/bank/cursor/end/commandを照合してpending C7・live01を設定。
+- 原版 `01:8005` は常に呼ぶ。途中の別internal `01:8005` call（0F FE）はpendingを消費しない。
+- battle start wrapperでpending/origin/slot/event location/selector/VM位置を再照合し、pendingを一度だけconsume。
+- valid時のみactive A5・definition01・actual selector09を設定して原版 `02:8000` へ渡す。
+- integration traceではframe93でactiveへ昇格し、frame142のVM80E2復帰後もactive contextを保持。
+- 22 cases PASS: field8、begin/reuse11、clear3。
+- original routineへdelegateする20 casesでA上位8bitを含むA/X/Y/DP/DB/P保持を確認。追加call分のSP差も期待どおり。
+- 22/22で隣接 `7F:FEFF=69` / `7F:FF10=96` 保持。
+- consumed token再使用、条件不一致はtested scopeでfail closed。
+- cleanup/load/alternate startで16byte全clear。
+- candidate `7F:FF00..FF0F` は依然global free proofなし。今回のoffset/valueはPoC選択で正式仕様ではない。
+- 専用Sheraha AI、自然導線、追加enemy formation/data、全exit/abort、nested/multiple event、正式RAM配置は未完了。
+- 元の未保存work directory消失後、handoff/resumeからsourceを復元し、hash照合後にintegrationと22 casesを再実行。採用根拠はZIP内rerun logs。
+- 元Work末尾の「次は専用AIへ統合」は歴史的next-stepであり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-15「context RAM候補＋load/cleanup明示clear PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-15「added event→battle startのrequest/active handoff PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
