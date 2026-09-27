@@ -1,0 +1,17 @@
+CASE 1 water_0f resume=853A action=81 bit=07 slot=99 metadata=55
+VM 1 854C
+VM 1 8551
+VM 1 864C
+RESULT 1 action=81 bit=07 slot=99 metadata=B4 pointer=E23B steps=3
+CASE 2 illusion_4b resume=853A action=89 bit=03 slot=99 metadata=55
+VM 2 854C
+VM 2 8551
+VM 2 864C
+RESULT 2 action=89 bit=03 slot=99 metadata=B4 pointer=E50B steps=3
+CASE 3 drain_64 resume=8633 action=64 bit=99 slot=07 metadata=55
+VM 3 8638
+VM 3 8644
+VM 3 8649
+VM 3 864C
+RESULT 3 action=64 bit=00 slot=07 metadata=10 pointer=DDB7 steps=4
+SUCCESS 3 CASES
