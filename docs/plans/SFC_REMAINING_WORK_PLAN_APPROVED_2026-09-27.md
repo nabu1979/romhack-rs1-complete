@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / event-origin request->active handoff locally confirmed** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / context+enemy-ID action dispatch locally confirmed** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -708,7 +708,43 @@ Important boundaries:
 
 Evidence: `research/confirmed/SFC_BATTLE_ORIGIN_HANDOFF_2026-09-15.md`.
 
-Unit2C remains in progress. The local origin handoff is no longer the primary open gap; remaining work is dedicated-selector integration, final RAM/data placement, natural added-battle path and remaining lifecycle/integration coverage.
+### Unit 2C progress: active context + enemy-ID action dispatch
+
+The combined PoC now carries the prior origin-context format into the action-selection dispatch boundary.
+
+Dispatch requires exact match on:
+
+- active added-battle mark,
+- battle definition,
+- expected and actual battle selector,
+- no pending request,
+- no live field handoff,
+- current enemy ID F5.
+
+Exact-match cases enter a fixed test spell branch and reconnect through original spell preparation.
+
+All other tested cases execute the original SFC action selection.
+
+Validation:
+
+- original cases: 12,
+- patched cases: 12,
+- target test cases: 2,
+- fallback cases: 10,
+- fallback action/metadata/RNG/SP/VM-stack/data-bank/context all match original,
+- fallback `1300..13FF` work RAM matches byte-for-byte for all10 cases.
+
+The combined ROM also still completes the prior synthetic event-origin startup handoff.
+
+Important boundary:
+
+- startup and action-dispatch are not yet one continuous run,
+- the post-startup16-byte context is copied into an existing AI-entry fixture for the action comparison,
+- the target action is fixed `81:07`, not the reconstructed WSC selector.
+
+Evidence: `research/confirmed/SFC_BATTLE_DISPATCH_BOUNDARY_2026-09-15.md`.
+
+Unit2C remains in progress. The next substantive integration gap is replacing the fixed branch with the WSC selector and then verifying startup -> action selection/execution continuously, while final RAM/data placement and lifecycle coverage remain open.
 
 The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
