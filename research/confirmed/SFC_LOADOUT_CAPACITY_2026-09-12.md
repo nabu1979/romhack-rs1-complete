@@ -189,3 +189,27 @@ The old Work proposal to proceed immediately into the five-spell semantic compar
 - ROM read trace: `cf5d8c48a70d42f37a23ce3680cdb43275b089756076a92f241a467f5066c199`
 - run trace: `b184521faf3a44284eaabe71895bc1f3646dc3c75c92afff0a6141478784b7b6`
 - exit.json: `124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01`
+
+
+## Later 2026-09-14 spell-storage mapping update
+
+A later reviewed checkpoint advances the previously unresolved WSC/SFC spell-storage question.
+
+Confirmed there:
+
+- WSC five spell pairs: `A8 B1 / A8 55 / A8 41 / 28 00 / A8 48`,
+- direct SFC use of those bytes misplaces the fourth pair's power value,
+- translating only `28 00 -> A8 00` makes the original SFC loader produce the same observed power and learned-bit arrays as WSC,
+- 12 learned-bit-derived spell IDs/names can be enumerated.
+
+Still unresolved after that later checkpoint:
+
+- SFC learned-bit consumer / candidate generation,
+- actual battle selection of all 12,
+- probability / turn / HP conditions,
+- Drain representation,
+- F5 collision safety.
+
+See:
+
+`research/confirmed/SHERAHA_SPELL_STORAGE_MAPPING_2026-09-14.md`
