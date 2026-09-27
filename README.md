@@ -50,12 +50,26 @@ SFC側では少なくとも次を確認済み。
 
 ### 曲30の調査進捗（2026-09-27）
 
-単位5は進行中。WSC原版パーサー単体で4トラック・2,624音符/休符の読取りとループを確認した。SFC音符列の構造試作は3,487 bytesだが、音色・テンポ等を含む曲変換と実再生は未完了。
+単位5は進行中。WSC原版パーサー単体で4トラック・2,624音符/休符の読取りとループを確認済み。加えて、SFC/WSC双方に存在する Battle 1、Battle 2、決戦！サルーインを一次ROM/SPC由来データで比較し、WSC移植時の音響劣化・圧縮規則を確認した。
 
-- `research/confirmed/SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27.md`
-- `checkpoints/SONG30_REPRESENTABILITY_2026-09-27.md`
+3曲ともSFCでは8ch・program `06,20–26`、WSCでは4ch・waveform `1/3`へ縮退している。WSC waveform番号から元のSFC楽器を一意に逆引きできないため、曲30ではWSC音色を忠実トレースせず、**WSCの公式楽曲内容を保持してSFC版RS1の戦闘曲音源・役割へ戻す**方針をユーザー承認済み。
 
-次は同じ単位5の実時間・波形・envelope・pitch制御の対応付けを行う。この調査は上記9/23の統合済みROM状態を変更していない。
+脚色なし4声baseline:
+- WSC ch0 → SFC program `06`, pitch +14
+- WSC ch1 → SFC program `21`, pitch +38
+- WSC ch2/ch3 → SFC program `20`, pitch +2
+- 新規旋律・対旋律・構成変更は加えない
+
+この方針で実RS1 BRR音色を用いたv4試聴版を作成し、ユーザーが「脚色なしでSFC音源に置き換えたもの」としてbaseline方向を承認した。試聴音声自体はGitHubへcommitせずhashのみcheckpointへ記録している。
+
+- `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md`
+- `research/confirmed/SONG30_SFC_UPCONVERSION_EVIDENCE_2026-09-27.md`
+- `checkpoints/SONG30_SFC_UPCONVERSION_BASELINE_2026-09-27.md`
+- predecessor: `research/confirmed/SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27.md`
+
+G&S 6.5の確認済み原版音楽領域には曲30変換データはなく、今回の変換を既存パッチから流用する方針にはしない。
+
+次は変換方針を再設計せず、承認済み4声baselineを**実際のSFC RS1 sequence/driverへ符号化し、実時間、最終bytes、SPC転送条件、実再生、既存曲非影響**を検証する。この調査は上記9/23の統合済みROM状態をまだ変更していない。
 
 ## 現在の主な残作業
 
@@ -128,6 +142,7 @@ mainで確認済み成果として扱うのは原則として次。
 - `docs/review/REVIEWED_SOURCES.md` — 元Work全成果の時系列レビュー台帳
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
+- `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
 - `docs/reference/SFC_MANUAL_ANALYSIS.md` — SFC取扱説明書の構造化リファレンス
 - `research/confirmed/` — 確認済み技術事実・動的検証
 - `checkpoints/` — checkpoint identity・再現情報
