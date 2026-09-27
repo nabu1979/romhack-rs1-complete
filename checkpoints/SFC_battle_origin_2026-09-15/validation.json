@@ -1,0 +1,8 @@
+{
+  "integration": "PASS; synthetic resolver entry to original startup return",
+  "guard_cases": 22,
+  "register_entry_checks": 20,
+  "neighbor_checks": 22,
+  "production_implementation": false,
+  "global_ram_availability_proven": false
+}
