@@ -1,0 +1,13 @@
+{
+  "status": "PASS within boundary fixtures",
+  "original_cases": 12,
+  "patched_cases": 12,
+  "fallback_matches": 10,
+  "action_work_bytes_compared_per_fallback": 256,
+  "selected_test_actions": 2,
+  "startup_in_combined_rom": "PASS",
+  "full_startup_to_AI_continuous": false,
+  "WSC_AI_implemented": false,
+  "original_enemy_data_changed": false,
+  "original_rng_code_changed": false
+}
