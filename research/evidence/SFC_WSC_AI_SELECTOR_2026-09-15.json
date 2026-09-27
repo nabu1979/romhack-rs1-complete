@@ -1,0 +1,32 @@
+{
+  "status":"Unit2C_in_progress",
+  "report_sha256":"7436e1fda33464b282d3eb42dc99aeb05f58934649cff4b34e7a2ad65c8766ea",
+  "checkpoint_sha256":"2f4eb3886ea81cf2c1e54916f0ef291ffadfe7462498349044a1cd6799e5b583",
+  "probe_sha256":"120aa1cb60c4bc659f55e352f099d06113c7bfa3925f2a8e6d1a16187b3272d6",
+  "validation":{
+    "status":"PASS within local selector scope",
+    "native_selector_cases":4138,
+    "direct_original_WSC_seed_comparisons":4096,
+    "all_rng_draws_checked":true,
+    "global_rng_unchanged_in_selector":true,
+    "original_fallback_cases":10,
+    "startup_seed":"23:0C; copied without advancing global RNG",
+    "all_80_spell_costs_equal":true,
+    "full_battle_equivalence":false,
+    "normal_entry_or_enemy_loadout_integration":false,
+    "production_seed_policy_approved":false
+  },
+  "private_state":{
+    "range":"7F:FF08-FF0F",
+    "rng":["FF08","FF09"],
+    "globally_free_proven":false
+  },
+  "limitations":[
+    "startup to selector not continuous",
+    "real enemy data/loadout not integrated",
+    "target/effect execution not verified",
+    "private PRNG seeding policy provisional",
+    "battle-wide RNG sequence equivalence not established",
+    "HP-labelled inherited cases are not HP-change tests"
+  ]
+}
