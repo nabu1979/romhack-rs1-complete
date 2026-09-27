@@ -281,5 +281,40 @@
     "sha256": "aff467be0a63ab4cc4a2701093ca1271c49878badf2507ebd4de37a79568f4a8",
     "restore_status": "restored successfully for natural loadout-read trace",
     "status": "natural post-rescue field/contact source used to reach enemy7D loadout reader; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sheraha_spell_mapping/wsc_fixture_ready.mst",
+    "size": 25298,
+    "sha256": "412e9052a2a41d160e28e3f2cb6d521582408cd718670559afd65bbafbfb0a6e",
+    "restore_status": "created after documented WSC positioning fixture; used by current mapping run",
+    "status": "WSC artificial fixture-ready state for F5 spell-read observation; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sheraha_spell_mapping/wsc_battle_entry.mst",
+    "size": 28281,
+    "sha256": "6249b8ba0e3407c1ebc1b3048c2dd802862b13f22d077fa159ac317870a84b30",
+    "restore_status": "created at observed WSC battle start; not independently reload-verified in source unit",
+    "status": "WSC F5 battle-entry checkpoint; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sheraha_spell_mapping/wsc_f5_loaded.mst",
+    "size": 25448,
+    "sha256": "c36d4882fb4dd1a67e58b0935de15c587a6fa2ed2e212d59f3234512574c9512",
+    "restore_status": "created after F5 record load observation; not independently reload-verified in source unit",
+    "status": "WSC F5-loaded state paired with 64KiB WRAM dump; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sheraha_spell_mapping/sfc_pair_case1.mss",
+    "size": 124935,
+    "sha256": "896a4af596d2989ae47ac3b0053fb07a4537513af9d89c21f03f6e55280b3fbd",
+    "restore_status": "created at end of artificial direct-copy SFC loader case; not independently reload-verified",
+    "status": "SFC direct-WSC-bytes storage case; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sheraha_spell_mapping/sfc_pair_case2.mss",
+    "size": 124933,
+    "sha256": "1e63e2a7737e1a794b70eb63e4da1d86558856744173b35ef87166970efa743a",
+    "restore_status": "created at end of artificial translated SFC loader case; not independently reload-verified",
+    "status": "SFC translated 28 00 -> A8 00 storage case matching WSC work arrays; binary not stored in GitHub"
   }
 ]
