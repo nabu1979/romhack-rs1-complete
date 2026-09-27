@@ -1257,6 +1257,37 @@
 - dedicated WSC AI本体、target/effect同値性、本番hook、context lifetimeは未完了。
 - Unit2Cは**進行中・未完了**。ユーザー判断が必要な新規仕様分岐は今回なし。
 
+### SFC_context_memory_2026-09-15.md / checkpoint ZIP
+
+- Report Size: `10,151 bytes`
+- Report SHA-256: `e561de725a7ad2c5bea9f0aef57a2002e598dff9cb87a15c4afbd587e7871e23`
+- ZIP Size: `299,875 bytes`
+- ZIP SHA-256: `8e7d45f5b8ead00f7d97a5f0f0035cd634c48dc0e8bb2f1963ed5c0055146376`
+- ZIP entries: `32`
+- Expanded total: `470,649 bytes`
+- ZIP CRC: pass
+- `checkpoint_files.json`: 31/31 payload一致
+- ZIP内reportと別添reportはbyte一致
+- レビュー結果: **採用（context RAM候補のsave/load/reset/cleanup挙動＋明示clear hookを確認）**
+- 反映先: `research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md` / `checkpoints/SFC_context_memory_checkpoint_2026-09-15.md`
+- 候補 `7F:FF00..FF0F` 16byte。
+- reviewed通常saveは候補を保存しない。
+- reviewed通常loadは候補を復元/clearせず内容が残る。
+- original reset initializerはbank7F全体をclearするため候補も0。
+- original battle cleanupは候補を残す。
+- field/contact/start251 framesで `7F:F000..FFFF` access0。positive control `7F:6000..601F` は45 access。
+- これは今回windowの未使用観測でありglobal free proofではない。
+- PoC clear hookは `00:8797` load入口と `02:C001` cleanup入口。
+- original5 routine / patched5 routineを局所実行。
+- patched successful load / invalid load / cleanupで候補16byteを0、隣接69/96は保持。
+- resetはoriginal clearのまま。reset時は周辺bank7Fも0。
+- reviewed A/P/SP/DP/DBはoriginalとpatchedで一致。
+- load成功戻り値FFFF、checksum reject戻り値0001を維持。
+- original/patched SRAMは8192byte全一致、SHA-256 `4b7fdb672c3c803927e4ba62b6d1d270481640939d616098a8d767cc7f77a5f4`。
+- 初回reset試行timeoutはfailure historyで成功件数に含めない。
+- 候補RAMの正式予約、全場面未使用証明、event-origin request setter、request→active promotion、全終了/abort lifecycleは未完了。
+- 元Work末尾の「次は設定経路を接続」は歴史的next-stepであり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-15「追加bank native-call bridge＋原版行動再接続PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-15「context RAM候補＋load/cleanup明示clear PoC」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
