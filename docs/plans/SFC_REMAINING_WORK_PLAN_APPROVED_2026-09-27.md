@@ -40,7 +40,7 @@ Every numbered unit stops at its own exit condition and returns for confirmation
 | 1. One normal field conversation + input sequence | proving access to real normal-side parent/child behavior rather than only construction/fixture tables | unit 0 + reusable field state | enter by normal input; correlate resolver table selection, DP, depth, parent/child cursors and parent resume; retain entry/return state+log | **PASS / completed 2026-09-27** |
 | 2A. HP storage / processing-path map | whether HP40000 needs any correction at all | original enemy records + battle processing + existing analysis | map HP load destination, current/max HP, subtraction, sign/range tests and defeat judgment; identify minimal dynamic test points; static-only result must not be called safe | **PASS / completed 2026-09-27** |
 | 2B. HP boundary runtime test / change-size evaluation | signed/range boundary, damage/healing/defeat behavior | Unit 2A + bounded battle state | compare 32767/32768/40000 only where needed; observe retention, nonlethal/lethal behavior and relevant heal/max-HP path; if failure exists, identify smallest local correction or safe fallback limit | **PASS / completed 2026-09-27** |
-| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **planned next / not started** |
+| 2C. Enemy format / F5 bounded audit | original variable-length format expressibility and ID collision | sufficient HP representation knowledge + WSC target spec | determine whether required actions/equipment/resistances can be expressed; inspect structural F5 references and remaining special-route risk | **in progress / loadout capacity and natural reader confirmed** |
 | 3. Fixed battle + return limited test | win/loss event-return breakage | needed parts of 1 and 2 | identify target victory/loss/event return connection and pass one bounded example; no full battle-engine audit | **supporting original-loss baseline confirmed / target fixed battle not started** |
 | 4. Shelah image restoration / conversion | graphics format and size limits | WSC asset + SFC drawing analysis | identify official image/layout/palette; determine SFC conversion, size and any limited drawing differences | unit-by-unit |
 | 5. Track 30 intermediate representation / conversion | music commands, instruments, transfer capacity | WSC track30 + SFC music analysis | decode needed commands/loop; determine SFC representation and measured capacity without changing existing songs | unit-by-unit |
@@ -384,7 +384,44 @@ For this original Aisha baseline, repeating deliberate losses is unnecessary unl
 
 Evidence: `research/confirmed/SFC_AISHA_DEFEAT_RESCUE_2026-09-12.md`.
 
-The approved plan order remains unchanged: Unit2C is still the next planned unit.
+The approved plan order remains unchanged. Unit2C has now started.
+
+## Unit 2C progress: variable-length loadout capacity
+
+Confirmed from original SFC code and one natural encounter:
+
+- enemy record size: 16 bytes,
+- +0C/+0D loadout pointer into bank1E,
+- +0F upper3bits encode 0..7 equipment-like pairs,
+- +0F lower5bits encode presence of up to5 spell/school pairs,
+- each pair is2 bytes,
+- +0E bit7 selects an optional-prefix path,
+- natural enemy7D reads its loadout from1E:9D9B through the native09:F0xx path.
+
+Inherited WSC Shelah extraction, not re-read in this unit:
+
+- loadout pairs: 6 non-FF,
+- spell-side pairs: 5.
+
+Therefore **item count alone fits the SFC original format**, and there is no reason to globally fixed-length all enemy records merely to fit these counts.
+
+Still unresolved:
+
+- WSC/SFC spell semantics,
+- action candidate/probability representation,
+- optional-prefix need,
+- F5 structural/special-route collision safety.
+
+Important F5 correction:
+
+- F5 has an existing loadout pointer1E:A05A,
+- equipment count5,
+- existing10-byte body,
+- therefore F5 is not globally blank.
+
+Evidence: `research/confirmed/SFC_LOADOUT_CAPACITY_2026-09-12.md`.
+
+The extra Aisha rematch follow-up and a generic normal-loss/title prerequisite are not part of the current required path. Recorded observations remain valid; only those old next-step proposals are withdrawn.
 
 ## Approval boundary
 
