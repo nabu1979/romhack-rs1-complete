@@ -190,3 +190,21 @@ Locally confirmed now:
 > dedicated selector output -> original SFC target/effect processing -> HP/mana update -> next AI input.
 
 Unit2C remains **in progress** because the test uses an artificial battle state and does not yet provide full natural-battle integration or WSC effect equivalence.
+
+
+## Later 2026-09-16 expansion-ROM definition-loader update
+
+A later reviewed checkpoint replaces the artificial per-run HP/stat/action/mana/mask injection with a scoped definition loaded from expansion ROM during actor initialization.
+
+Confirmed there:
+
+- 15 bytes at `22:8100..810E` initialize HP40000, stat80, Drain64:09, five spell pairs, mana and learned masks,
+- the definition reader runs once at actor initialization,
+- seven non-target cases preserve the previous256-byte actor work area and return registers/context,
+- a single synthetic event->startup->definition read->AI-selection run reaches frame270 and selects Whirlpool81:07.
+
+The actor enemy ID is still changed6D->F5 once in RAM by the fixture, so production formation/enemy generation is not yet connected.
+
+See:
+
+`research/confirmed/SFC_DEFINITION_LOADER_2026-09-16.md`
