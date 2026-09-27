@@ -1,0 +1,52 @@
+{
+  "status": "Unit2C_in_progress",
+  "report_sha256": "e561de725a7ad2c5bea9f0aef57a2002e598dff9cb87a15c4afbd587e7871e23",
+  "checkpoint_sha256": "8e7d45f5b8ead00f7d97a5f0f0035cd634c48dc0e8bb2f1963ed5c0055146376",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "candidate": {
+    "range": "7F:FF00-FF0F",
+    "bytes": 16,
+    "globally_unused_proven": false,
+    "observed_window": "7F:F000-FFFF",
+    "observed_window_accesses": 0,
+    "positive_control_window": "7F:6000-601F",
+    "positive_control_accesses": 45,
+    "observation_frames": 251
+  },
+  "original_behavior": {
+    "normal_save_persists_candidate": false,
+    "normal_load_clears_candidate": false,
+    "reset_initializer_clears_candidate": true,
+    "battle_cleanup_clears_candidate": false
+  },
+  "clear_hook_probe": {
+    "load_entry": "00:8797",
+    "battle_cleanup_entry": "02:C001",
+    "successful_load_clears_candidate": true,
+    "invalid_load_clears_candidate": true,
+    "battle_cleanup_clears_candidate": true,
+    "adjacent_sentinels_preserved_for_hooks": true,
+    "native_return_registers_equal": true,
+    "production_allocation": false
+  },
+  "save_image": {
+    "bytes": 8192,
+    "original_sha256": "4b7fdb672c3c803927e4ba62b6d1d270481640939d616098a8d767cc7f77a5f4",
+    "patched_sha256": "4b7fdb672c3c803927e4ba62b6d1d270481640939d616098a8d767cc7f77a5f4",
+    "byte_identical": true
+  },
+  "validation": {
+    "native_routines_each": 5,
+    "status": "PASS scoped checks"
+  },
+  "unresolved": [
+    "global free-RAM proof",
+    "formal RAM reservation and field layout",
+    "added-event request setter",
+    "request-to-active promotion",
+    "full lifecycle over all starts/ends/aborts",
+    "dedicated selector PRNG integration",
+    "interrupt/reentry/full-game equivalence",
+    "target/effect integration"
+  ]
+}
