@@ -1,0 +1,14 @@
+{
+  "base_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "probe_sha256": "29f080d6de84c812730e48c021729bc8870eda16d89cac4a86194a46588afb5e",
+  "candidate": "7F:FF00-FF0F",
+  "global_free_proof": false,
+  "edits": [
+    {"offset":1943,"before":"c220290300","after":"5c008020ea","purpose":"save-load entry"},
+    {"offset":81921,"before":"0b08c22048","after":"5c808020ea","purpose":"battle cleanup entry"},
+    {"offset":1048576,"before":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","after":"08c23048dae220a900a20f009f00ff7fca10f9c230fa6828c2202903005c9c8700","purpose":"clear before native load; replay displaced instructions"},
+    {"offset":1048704,"before":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","after":"08c23048dae220a900a20f009f00ff7fca10f9c230fa68280b08c220485c06c002","purpose":"clear before native cleanup; replay displaced instructions"},
+    {"offset":32727,"before":"0a","after":"0b","purpose":"2MiB size"},
+    {"offset":32732,"before":"6c1793e8","after":"723c8dc3","purpose":"checksum"}
+  ]
+}
