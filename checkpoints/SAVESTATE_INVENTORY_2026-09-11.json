@@ -351,5 +351,26 @@
     "sha256": "820b52e7c7be5c98cd48c20b86e4e678ea835316e455ac070956eaaca6ffa9de",
     "restore_status": "created at observed 02:C066 startup transition point; not independently reload-verified in source unit",
     "status": "battle-start native-entry checkpoint used for context-lifetime observation; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_battle_origin/field_bridge_entry.mss",
+    "size": 158329,
+    "sha256": "362a0ed0286618c4e57032caa31b7a61233d09eda59e34fa96faa92154e2271b",
+    "restore_status": "created during rerun at field bridge entry; used by guard cases",
+    "status": "synthetic added-event handoff PoC state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_battle_origin/battle_bridge_entry.mss",
+    "size": 157370,
+    "sha256": "524ca0732c70d3d51130e615f2aeff9c0bca479898216a74720c17111f39bafd",
+    "restore_status": "created during rerun at battle-start wrapper; used by guard cases",
+    "status": "pending-request battle-origin PoC state; binary not stored in GitHub"
+  },
+  {
+    "path": "analysis/work/sfc_battle_origin/after_startup.mss",
+    "size": 166396,
+    "sha256": "fb07c149d66ef4d533bd3b3da458f5e5ea8f7d612fa54595fb61087e8522682f",
+    "restore_status": "created after original startup returned to VM80E2 with active context; used by cleanup/load tests",
+    "status": "active-context post-startup PoC state; binary not stored in GitHub"
   }
 ]
