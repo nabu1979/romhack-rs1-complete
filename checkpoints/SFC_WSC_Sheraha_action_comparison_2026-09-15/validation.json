@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "native_cases": 31,
+  "controlled_rng_cases": 26,
+  "original_rng_cases": 5,
+  "checked": [
+    "selected action",
+    "pre-target PRNG state",
+    "every RNG draw",
+    "p threshold",
+    "effective gate override",
+    "mask-pointer fallback trace",
+    "original ROM identity and table anchors"
+  ],
+  "limitations": [
+    "not integrated F5 battle",
+    "not actual spell execution or target equivalence",
+    "not a frequency measurement"
+  ]
+}
