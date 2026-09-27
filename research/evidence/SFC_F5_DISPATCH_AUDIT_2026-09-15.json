@@ -1,0 +1,57 @@
+{
+  "status": "Unit2C_in_progress",
+  "report_sha256": "33c833c26384c7591bf08445d9847425cb6cf74817f159c64d0a0c23ca119d95",
+  "checkpoint_sha256": "6fbcb06c805ccf379c58bb2830ed8546eee034a0a401089c51d19914ecfc68ef",
+  "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "formation_audit": {
+    "normal_records": 368,
+    "fixed_records": 128,
+    "enemy_group_cells": 1024,
+    "f5_cells": 0,
+    "selector_group_range": "00..3F",
+    "global_unused_proven": false
+  },
+  "f5_original": {
+    "name_bytes": "FF FF FF FF FF FF FF FF FF FF",
+    "status_raw": "00 00 00 00 00 00 00 00 00 00 00 00 5A A0 00 A0",
+    "loadout_pointer": "1E:A05A",
+    "equipment_pairs": 5,
+    "spell_pairs": 0,
+    "loadout_raw": "00 00 D4 00 D5 00 D6 00 D7 00",
+    "documented_span_owners": ["F5"]
+  },
+  "remaining_reference_risk": {
+    "direct_enemy_id_entry": "02:B8C0",
+    "known_caller": "02:BFC5",
+    "known_caller_value_source": "RAM1125",
+    "ram1125_full_producer_graph_closed": false,
+    "unclassified_event_f5_byte_count": 29
+  },
+  "selector_reconnect": {
+    "logical_entry": "1D:8451",
+    "spell_resume": "1D:853A",
+    "equipment_resume": "1D:8633",
+    "common_target_entry": "1D:864C",
+    "resume_cases": [
+      {"name":"water_0f","resume":"853A","action":"81:07","metadata":"B4","metadata_source":"1D:E23B"},
+      {"name":"illusion_4b","resume":"853A","action":"89:03","metadata":"B4","metadata_source":"1D:E50B"},
+      {"name":"drain_64","resume":"8633","action":"64:00","slot":7,"metadata":"10","metadata_source":"1D:DDB7"}
+    ],
+    "validation": "PASS"
+  },
+  "design_status": {
+    "preserve_original_f5": "recommended",
+    "gate_on_added_battle_context_and_target_f5": "recommended",
+    "global_common_ai_prng_change": "not recommended",
+    "approved_implementation": false
+  },
+  "unresolved": [
+    "added battle origin/context representation",
+    "context lifetime and clearing",
+    "RAM allocation",
+    "production hook instructions",
+    "interrupt/reentry behavior",
+    "target/effect equivalence",
+    "final F5 adoption"
+  ]
+}
