@@ -29,24 +29,15 @@ Current no-embellishment four-voice mapping:
 
 No new melody/counter-melody/section is part of this baseline.
 
-## Accepted preview identity
+## Historical listening preview
 
-The accepted v4 preview is a local listening artifact, not committed.
+The accepted v4 preview is a local listening artifact used to validate the conversion direction. It is not committed and is not a canonical binary artifact.
 
-| Artifact | SHA-256 |
-|---|---|
-| WAV | `2e93ea3fb869f125e249160ec8ac19352547c247e40ca30fa85140571fab1469` |
-| MP3 | `11d82a8194c53c0bf3413d25feb11d2deaa2b92aa953d46b2b8495af257888d8` |
+Its WAV/MP3 hashes and exact encoded bytes are intentionally **not** part of this checkpoint. Regenerating a byte-identical preview is not a requirement.
 
-WAV characteristics:
+The local renderer used actual SFC RS1 BRR samples for programs `06/20/21`, WSC Song 30 note/timing data and simplified SFC-style pan/echo.
 
-- 44.1 kHz stereo
-- 126.8754648526077 s
-- intro + two loop traversals
-
-The local renderer uses actual SFC RS1 BRR samples for programs `06/20/21`, WSC Song 30 note/timing data and simplified SFC-style pan/echo.
-
-It is **not** an SPC700/DSP-accurate final render.
+It is **not** an SPC700/DSP-accurate final render. The normative baseline is the conversion policy and four-voice mapping, not this preview file.
 
 ## Preview articulation fix
 
