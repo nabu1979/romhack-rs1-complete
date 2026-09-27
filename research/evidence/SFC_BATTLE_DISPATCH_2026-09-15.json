@@ -1,0 +1,29 @@
+{
+  "status":"Unit2C_in_progress",
+  "report_sha256":"2b03974368e356519108a3e64b84d716375061f398f5def1d4db434daa2f943d",
+  "checkpoint_sha256":"68611634a35f0fedce706715e0b3edfdea1fd8006ad0d8284529dd12bd7fdf35",
+  "validation":{
+    "status":"PASS within boundary fixtures",
+    "original_cases":12,
+    "patched_cases":12,
+    "fallback_matches":10,
+    "selected_test_actions":2,
+    "action_work_bytes_compared_per_fallback":256,
+    "startup_in_combined_rom":"PASS",
+    "full_startup_to_AI_continuous":false,
+    "WSC_AI_implemented":false
+  },
+  "target_condition":{
+    "FF04":"A5",
+    "FF05":"01",
+    "FF06":"09",
+    "FF03":"09",
+    "FF02":"00",
+    "FF07":"00",
+    "enemy_id":"F5"
+  },
+  "target_action":"81:07 fixed test spell",
+  "fallback_preserves_original":true,
+  "original_enemy_data_changed":false,
+  "original_rng_code_changed":false
+}
