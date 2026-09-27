@@ -1112,6 +1112,31 @@
 - Unit2Cは**進行中・未完了**。
 - 元Work末尾の「Shelah術法5組をWSC/SFCで照合する」は歴史的next-step提案であり、現在の実行指示として扱わない。
 
+### Sheraha_spell_storage_checkpoint_2026-09-14.zip
+
+- Size: `535,450 bytes`
+- SHA-256: `688680be79004007eaa0b5a9e34bdf603921f9a97f781028bd95783464039d8f`
+- ZIP entries: `29`
+- Expanded total: `681,590 bytes`
+- ZIP CRC: pass
+- `SHA256SUMS.txt`: 28/28 payload一致
+- Report: `deliverables/Sheraha_spell_storage_mapping_2026-09-14.md`
+- Report SHA-256: `41ff43fc8d61eaad790cb315c99c4ddd378daa5489c0c9ba2a41b1c94d60ba85`
+- レビュー結果: **採用（Unit2Cの術格納変換を確認。AI/行動選択は未確認）**
+- 反映先: `research/confirmed/SHERAHA_SPELL_STORAGE_MAPPING_2026-09-14.md` / `checkpoints/Sheraha_spell_storage_checkpoint_2026-09-14.md`
+- WSC F5末尾5pairは `A8 B1 / A8 55 / A8 41 / 28 00 / A8 48`。
+- WSC実行観測のpower `00 28 00 28 00 28 00 28 00 28`、learned `00 B1 00 55 00 41 00 00 00 48` を保持。
+- WSC bytesをSFC loaderへ単純投入するとlearnedは一致するが4組目power配置が不一致。
+- 4組目のみ `28 00 -> A8 00` と変換するとSFC原版loaderがWSC観測と同一のpower/learned 20bytesを生成。
+- SFC局所probeはROM file非改変。CPU/DP/WRAM人工設定、10 ROM-read return override、NMI/IRQ/DMA無効化のisolated test。
+- WSC側は既存人工position fixtureを再利用。battle start frame187、F5 read frames274-275、SUCCESS frame306。
+- WSC learned maskから12 spell ID/name候補を列挙。これは**候補集合**であり、12術すべての実戦選択観測ではない。
+- 「ウォーターガン」はWSC名、SFC既存名は「ウオーターガン」。既存SFC名称変更の根拠にはしない。
+- Drainはこの5pair block外で、12候補に含めない。
+- 未確認: SFC learned-bit consumer、candidate生成、各候補の実選択、確率/turn/HP条件、Drain action encoding、F5 collision safety、integrated battle。
+- early SFC stop logとWSC endFrame save error logは失敗履歴として保持し、成功根拠には使わない。
+- 元Work末尾の「SFC側候補生成処理へ進む」は歴史的next-step提案であり、現在の実行指示として扱わない。
+
 ## 次のレビュー位置
 
-2026-09-12「敵可変長loadout容量・自然read path」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
+2026-09-14「シェラハ術法5組のWSC→SFC格納変換」までレビュー済み。Unit 2Cは**進行中・未完了**。次の元Work成果物を時系列でレビューし、9/23まで継続する。
