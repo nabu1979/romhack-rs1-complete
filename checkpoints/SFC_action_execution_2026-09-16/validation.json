@@ -1,0 +1,13 @@
+{
+  "status": "PASS: selection through original effect processing to next AI entry",
+  "cases": [
+    {"case":"healing","action":[129,0],"frames":449,"player_hp_before":10000,"player_hp_after":10000,"enemy_hp_before":20000,"enemy_hp_after":29245,"mana_before":40,"mana_after":39,"next_ai_mana_matches_actor":true,"private_context_preserved":true},
+    {"case":"drain","action":[100,0],"frames":510,"player_hp_before":10000,"player_hp_after":9599,"enemy_hp_before":20000,"enemy_hp_after":20401,"mana_before":40,"mana_after":40,"next_ai_mana_matches_actor":true,"private_context_preserved":true},
+    {"case":"watergun","action":[129,4],"frames":449,"player_hp_before":10000,"player_hp_after":9001,"enemy_hp_before":20000,"enemy_hp_after":20000,"mana_before":40,"mana_after":37,"next_ai_mana_matches_actor":true,"private_context_preserved":true}
+  ],
+  "ROM_changed_since_selector": false,
+  "artificial_battle_inputs": true,
+  "natural_battle_start_included": false,
+  "all_spells_verified": false,
+  "WSC_effect_equivalence_verified": false
+}
