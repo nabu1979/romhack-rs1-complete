@@ -79,7 +79,9 @@ G&S 6.5の確認済み原版音楽領域には曲30変換データはなく、�
 
 原版65816による曲転送、ゲーム内選曲・シェラハ戦接続・回帰試験は未確認であり、曲そのものの評価と区別する。次の研究区間はUnit 6の最小overlay契約・provenance/ABIの収束。Unit 10のfinal implementationは別途明示承認が必要。上記9/23の統合済みROM状態は変更していない。
 
-**Unit 6の2026-09-28実行確認：**9/23の既知正常試作を同一hashで復元し、追加会話終了後の次root生成と、明示ID fixtureによる原版 `0204→0232→0230→00FF→終了` を実行比較した。共通hookのCPU/文脈、会話中・終了後の全WRAM、画面RGBが未改変原版ROMと一致。coreの未初期化read診断は記録しており原因未確定。最終RAM・全hook ABI・割込み/再入・他対象経路は未確認で、Unit 6全体は未PASS。現在の再開地点は `checkpoints/UNIT6_NEXT_ROOT_RUNTIME_2026-09-28.md`、確認済み範囲は `research/confirmed/SFC_UNIT6_NEXT_ROOT_RUNTIME_2026-09-28.md`。
+**Unit 6の2026-09-28実行確認：**9/23の既知正常試作を同一hashで復元し、追加会話終了後の次root生成と、明示ID fixtureによる原版 `0204→0232→0230→00FF→終了` を実行比較した。共通hookのCPU/文脈、会話中・終了後の全WRAM、画面RGBが未改変原版ROMと一致。coreの未初期化read診断は記録しており原因未確定。最終RAM・全hook ABI・割込み/再入・他対象経路は未確認で、Unit 6全体は未PASS。この範囲の報告は `research/confirmed/SFC_UNIT6_NEXT_ROOT_RUNTIME_2026-09-28.md`。
+
+**Unit 6の2026-09-29限定ABI比較：**原版イベントresolver入口の5 bytesをPoCから原版処理へ返す経路について、原版ROMと10条件×2実行で`00:A01F`のCPU・有効stackを比較し全条件一致。通常`0204`と人工境界ID6件は全WRAM一致。A等を人工変更した3件は現SPの未使用位置1 byteだけ差が残るため全WRAM一致とは扱わない。高IDの後続pointer処理・scope有効時・割込み/再入・最終RAMは未確認で、Unit 6は未PASS。現在の再開地点は `checkpoints/UNIT6_RESOLVER_ABI_RUNTIME_2026-09-29.md`、結果は `research/confirmed/SFC_UNIT6_RESOLVER_ABI_RUNTIME_2026-09-29.md`。
 
 ## 現在の主な残作業
 

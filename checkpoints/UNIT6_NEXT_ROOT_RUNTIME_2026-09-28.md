@@ -54,3 +54,7 @@
 Unit 7のRAM/flags/save確認より前に配置を固定しない。今回の差分0を、別の過去戦闘PoCで残った18-byte差分の解決とみなさない。Unit 9の全面統合やUnit 10の本実装には進めていない。
 
 次回推奨: **GPT-6 Sol / High**。実行環境・hash gate・原版との比較方法が再現可能になったため、次の限定ABI比較は既知手法に沿って進められる。最終的なモデル選択はユーザーが行う。
+
+## 後続確認
+
+2026-09-29に上記「次に残るUnit 6」のうち、原版resolver入口への通過ABIを10条件×2で比較した。結果、dead-stack 1 byte差を含む限定結果と新しい再開地点は `checkpoints/UNIT6_RESOLVER_ABI_RUNTIME_2026-09-29.md` を参照。本checkpointの再開指示より後続を優先する。

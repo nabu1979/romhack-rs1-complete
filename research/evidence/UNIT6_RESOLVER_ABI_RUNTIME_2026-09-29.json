@@ -1,0 +1,475 @@
+{
+  "status": "PASS bounded original resolver entry CPU and live-stack ABI with recorded dead-stack residue",
+  "case_count": 10,
+  "runner_processes": 20,
+  "cases": {
+    "natural_0204": {
+      "input_id": "0204",
+      "index_low_high": "0804",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": true,
+      "wram_differences": [],
+      "control_uninitialized_diagnostics": 2411,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "low_0000": {
+      "input_id": "0000",
+      "index_low_high": "0000",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": true,
+      "wram_differences": [],
+      "control_uninitialized_diagnostics": 2410,
+      "probe_uninitialized_diagnostics": 2411
+    },
+    "last_03ff": {
+      "input_id": "03FF",
+      "index_low_high": "FE07",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": true,
+      "wram_differences": [],
+      "control_uninitialized_diagnostics": 0,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "threshold_0400": {
+      "input_id": "0400",
+      "index_low_high": "0008",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": true,
+      "wram_differences": [],
+      "control_uninitialized_diagnostics": 0,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "above_07ff": {
+      "input_id": "07FF",
+      "index_low_high": "FE0F",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": true,
+      "wram_differences": [],
+      "control_uninitialized_diagnostics": 0,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "higher_0800": {
+      "input_id": "0800",
+      "index_low_high": "0010",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": true,
+      "wram_differences": [],
+      "control_uninitialized_diagnostics": 0,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "wrap_ffff": {
+      "input_id": "FFFF",
+      "index_low_high": "FEFF",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": true,
+      "wram_differences": [],
+      "control_uninitialized_diagnostics": 2410,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "a16_0400": {
+      "input_id": "0400",
+      "index_low_high": "0008",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": false,
+      "wram_differences": [
+        {
+          "address": "7E:1F07",
+          "probe": "31",
+          "control": "00",
+          "role": "current SP, next push position"
+        }
+      ],
+      "control_uninitialized_diagnostics": 0,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "flags_0400": {
+      "input_id": "0400",
+      "index_low_high": "0008",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": false,
+      "wram_differences": [
+        {
+          "address": "7E:1F07",
+          "probe": "22",
+          "control": "00",
+          "role": "current SP, next push position"
+        }
+      ],
+      "control_uninitialized_diagnostics": 2410,
+      "probe_uninitialized_diagnostics": 0
+    },
+    "dp_db_0400": {
+      "input_id": "0400",
+      "index_low_high": "0008",
+      "entry_pc": "00:A01A",
+      "original_continuation_pc": "00:A01F",
+      "registers_and_live_stack_equal": true,
+      "full_wram_equal": false,
+      "wram_differences": [
+        {
+          "address": "7E:1F07",
+          "probe": "35",
+          "control": "00",
+          "role": "current SP, next push position"
+        }
+      ],
+      "control_uninitialized_diagnostics": 2417,
+      "probe_uninitialized_diagnostics": 2418
+    }
+  },
+  "limitations": [
+    "All cases use an explicit source NPC-ID fixture; only 0204 is an ordinary original call input",
+    "High IDs and unusual CPU flags/registers are injected and stopped before downstream pointer use",
+    "Only the first five bytes and 00:A01F boundary are compared; not full event resolution or an interrupt test",
+    "Artificial A inputs leave one differing byte at 7E:SP (next push position); arbitrary later stack-relative reads of that unused slot are not proven absent",
+    "No global RAM/ID reservation, nested overlay/original return or Unit 6 completion claim"
+  ],
+  "identities": {
+    "original_rom": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "probe_rom": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "source_state": "f79889cef6f4f9ee99aa9b20040ff501831534801e51ee6b3eb4a19964215e74",
+    "core": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "runner": "9f35e5637858df451bd2115144faa1facf9c1332596c0860c292fbd72d325aed",
+    "observer": "69e408b68d16a2b1c84a0ee8759b9bd2a5c2bd7ffea5133a735cfecf4bb2c1a0"
+  },
+  "files": {
+    "natural_0204_probe/trace.tsv": {
+      "sha256": "6241f62533b97ad803437c1d6b3f833819b705e7574b41a3fceb604d3ce33edf",
+      "bytes": 3792
+    },
+    "natural_0204_probe/ram.bin": {
+      "sha256": "ef87d1daedb0bede85cb6a4e79ded2cb868b156b4457eb89e330ad7a5f4e91dd",
+      "bytes": 131072
+    },
+    "natural_0204_probe/job.lua": {
+      "sha256": "c045bc3d129aa27c2397393a2dd15c2aa7e7564339ec2497a2bb402b72db7538",
+      "bytes": 229
+    },
+    "natural_0204_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "natural_0204_control/trace.tsv": {
+      "sha256": "6241f62533b97ad803437c1d6b3f833819b705e7574b41a3fceb604d3ce33edf",
+      "bytes": 3792
+    },
+    "natural_0204_control/ram.bin": {
+      "sha256": "ef87d1daedb0bede85cb6a4e79ded2cb868b156b4457eb89e330ad7a5f4e91dd",
+      "bytes": 131072
+    },
+    "natural_0204_control/job.lua": {
+      "sha256": "6674a80dda3ff2dc18b8e1656133c56f1ad8575ad9789671d1e4b50d95d5e183",
+      "bytes": 231
+    },
+    "natural_0204_control/runner.log": {
+      "sha256": "e806f7453ad6b75fecf38cda4054f66f9aab46ba94f75d0c0bb99cf56bc3d325",
+      "bytes": 98851
+    },
+    "low_0000_probe/trace.tsv": {
+      "sha256": "b300a3188e7fa9361a4972c8c475df17e1b293a2fe58e14001504ac4dfcd68cc",
+      "bytes": 3792
+    },
+    "low_0000_probe/ram.bin": {
+      "sha256": "75d43591a1b9153fa062aee78fb776c3f3bcc9ef45787f9550ac1cc731dcdadf",
+      "bytes": 131072
+    },
+    "low_0000_probe/job.lua": {
+      "sha256": "c6e15b1fe3f91129b5f098b4f6e024ab6fbfc707e5efa60617db4df416ee85d5",
+      "bytes": 223
+    },
+    "low_0000_probe/runner.log": {
+      "sha256": "1dcecc2e298f0e8fb4092617ddb74673adb5d6e6e2102651e2e4ea5e78bca8ba",
+      "bytes": 98851
+    },
+    "low_0000_control/trace.tsv": {
+      "sha256": "b300a3188e7fa9361a4972c8c475df17e1b293a2fe58e14001504ac4dfcd68cc",
+      "bytes": 3792
+    },
+    "low_0000_control/ram.bin": {
+      "sha256": "75d43591a1b9153fa062aee78fb776c3f3bcc9ef45787f9550ac1cc731dcdadf",
+      "bytes": 131072
+    },
+    "low_0000_control/job.lua": {
+      "sha256": "f68b3d0605d28b0807b6ea092493dffad7047b08b63dfcc8a75df34cab4d2212",
+      "bytes": 225
+    },
+    "low_0000_control/runner.log": {
+      "sha256": "f6e34464022598b7edadb3890b3c522e0f80a8f0c521c60818bacb6584002ccb",
+      "bytes": 98810
+    },
+    "last_03ff_probe/trace.tsv": {
+      "sha256": "100ef0e1c2c0b97a009131220f2001135b7cfe51e22cd7363a1680b874279f80",
+      "bytes": 3792
+    },
+    "last_03ff_probe/ram.bin": {
+      "sha256": "220ff448d6858f8f290c8e42ae21461bd6a5eaac91f9cc8420406d9742c99beb",
+      "bytes": 131072
+    },
+    "last_03ff_probe/job.lua": {
+      "sha256": "db62d24a0b912f811cd7d90c6bf119b0439262155c9c16dcd48c52c4b63687d4",
+      "bytes": 227
+    },
+    "last_03ff_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "last_03ff_control/trace.tsv": {
+      "sha256": "100ef0e1c2c0b97a009131220f2001135b7cfe51e22cd7363a1680b874279f80",
+      "bytes": 3792
+    },
+    "last_03ff_control/ram.bin": {
+      "sha256": "220ff448d6858f8f290c8e42ae21461bd6a5eaac91f9cc8420406d9742c99beb",
+      "bytes": 131072
+    },
+    "last_03ff_control/job.lua": {
+      "sha256": "395fc265c44e40d284f505e1fe386c230ca7e0b32f8f08e44c9f232cc44c1c68",
+      "bytes": 229
+    },
+    "last_03ff_control/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "threshold_0400_probe/trace.tsv": {
+      "sha256": "a39f97de79e097be56bd76183d8a380851e9070bb8fb2ac7f91768deac4d1981",
+      "bytes": 3792
+    },
+    "threshold_0400_probe/ram.bin": {
+      "sha256": "8ccc6dde48aa39ebbba52df4c931dd36c3f5255ac37bb860d02187856518a49f",
+      "bytes": 131072
+    },
+    "threshold_0400_probe/job.lua": {
+      "sha256": "b58e4c3eb5378b54babb87cda65af594f537091f4e3b2da32d4b6b78cc7a69b8",
+      "bytes": 232
+    },
+    "threshold_0400_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "threshold_0400_control/trace.tsv": {
+      "sha256": "a39f97de79e097be56bd76183d8a380851e9070bb8fb2ac7f91768deac4d1981",
+      "bytes": 3792
+    },
+    "threshold_0400_control/ram.bin": {
+      "sha256": "8ccc6dde48aa39ebbba52df4c931dd36c3f5255ac37bb860d02187856518a49f",
+      "bytes": 131072
+    },
+    "threshold_0400_control/job.lua": {
+      "sha256": "0ad4f086bf88abe939a4807139081d70232f1a506468d97cbba83334ccdc8a8f",
+      "bytes": 234
+    },
+    "threshold_0400_control/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "above_07ff_probe/trace.tsv": {
+      "sha256": "0b39430ff0ad5fed1bed9503a8e755e7171befe9d21408d674b0b2d1424009c5",
+      "bytes": 3792
+    },
+    "above_07ff_probe/ram.bin": {
+      "sha256": "0c80780bef049775fef14e1c129728a5de36a98b67e787681c90d0ceffb9424a",
+      "bytes": 131072
+    },
+    "above_07ff_probe/job.lua": {
+      "sha256": "4544b8f352a4c272893f0b250adb1078a6a7d8da5e783a130470c2a0cb15752e",
+      "bytes": 228
+    },
+    "above_07ff_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "above_07ff_control/trace.tsv": {
+      "sha256": "0b39430ff0ad5fed1bed9503a8e755e7171befe9d21408d674b0b2d1424009c5",
+      "bytes": 3792
+    },
+    "above_07ff_control/ram.bin": {
+      "sha256": "0c80780bef049775fef14e1c129728a5de36a98b67e787681c90d0ceffb9424a",
+      "bytes": 131072
+    },
+    "above_07ff_control/job.lua": {
+      "sha256": "728e40de2adb0c7f7727e8788308ddd23e31e994092d469056709621c54d8fb6",
+      "bytes": 230
+    },
+    "above_07ff_control/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "higher_0800_probe/trace.tsv": {
+      "sha256": "f1cc2145f9328d4e40148c7ee1fc204f7fb9cdac31c8692dac87868d9a065c1b",
+      "bytes": 3792
+    },
+    "higher_0800_probe/ram.bin": {
+      "sha256": "b7d2bbb402b2121eafebd2bd5de2597cb6d2a1b6050c4028c022e96d5c1b17c4",
+      "bytes": 131072
+    },
+    "higher_0800_probe/job.lua": {
+      "sha256": "57a0aa1640330e338f832b8d896278ef7b04447835a0c87cf43e453a4734b92e",
+      "bytes": 229
+    },
+    "higher_0800_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "higher_0800_control/trace.tsv": {
+      "sha256": "f1cc2145f9328d4e40148c7ee1fc204f7fb9cdac31c8692dac87868d9a065c1b",
+      "bytes": 3792
+    },
+    "higher_0800_control/ram.bin": {
+      "sha256": "b7d2bbb402b2121eafebd2bd5de2597cb6d2a1b6050c4028c022e96d5c1b17c4",
+      "bytes": 131072
+    },
+    "higher_0800_control/job.lua": {
+      "sha256": "c30ca259d23c39a527b90df7f4016e11b30630e3f0b9cfbba1e3c7bc655d7908",
+      "bytes": 231
+    },
+    "higher_0800_control/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "wrap_ffff_probe/trace.tsv": {
+      "sha256": "1e577e2da187291bb4aafa3da19be0bbbd234f0d6ad4df26f48daad8af9bddf6",
+      "bytes": 3792
+    },
+    "wrap_ffff_probe/ram.bin": {
+      "sha256": "f648ceb63ad2216761769a3885884f2de680ec205c77f1cae8717b42304d7122",
+      "bytes": 131072
+    },
+    "wrap_ffff_probe/job.lua": {
+      "sha256": "753de89406b2256902b48ab23ddc5fda51e21a04e4b84607c4ffa327a6b55cc9",
+      "bytes": 228
+    },
+    "wrap_ffff_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "wrap_ffff_control/trace.tsv": {
+      "sha256": "1e577e2da187291bb4aafa3da19be0bbbd234f0d6ad4df26f48daad8af9bddf6",
+      "bytes": 3792
+    },
+    "wrap_ffff_control/ram.bin": {
+      "sha256": "f648ceb63ad2216761769a3885884f2de680ec205c77f1cae8717b42304d7122",
+      "bytes": 131072
+    },
+    "wrap_ffff_control/job.lua": {
+      "sha256": "4c39117cf0d8e2ca4fa73c5af82e5884d77ce5e10cc94ef1814eb6afffde7d49",
+      "bytes": 230
+    },
+    "wrap_ffff_control/runner.log": {
+      "sha256": "f6e34464022598b7edadb3890b3c522e0f80a8f0c521c60818bacb6584002ccb",
+      "bytes": 98810
+    },
+    "a16_0400_probe/trace.tsv": {
+      "sha256": "b8d0d56d7168cd3a8fe883d94ca6d4a145ea0205726b0e8caafd2fcac2ef0a56",
+      "bytes": 3792
+    },
+    "a16_0400_probe/ram.bin": {
+      "sha256": "05f4c5fe98dea79822c5ec8c3fa3af1efed94ec13185d3ea730a956a7e29df35",
+      "bytes": 131072
+    },
+    "a16_0400_probe/job.lua": {
+      "sha256": "f673d9e58982faa6346ea57156f0e230e03ee837fb0756a97a6890b9fe422f4a",
+      "bytes": 246
+    },
+    "a16_0400_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "a16_0400_control/trace.tsv": {
+      "sha256": "25c6077ddb95388d0894c55edd76c31e5b218f91a2548672fc42d7eb12000a06",
+      "bytes": 3792
+    },
+    "a16_0400_control/ram.bin": {
+      "sha256": "8ccc6dde48aa39ebbba52df4c931dd36c3f5255ac37bb860d02187856518a49f",
+      "bytes": 131072
+    },
+    "a16_0400_control/job.lua": {
+      "sha256": "b1ae7d61160936ea1efea8b9a79f09531192921178c905629c47f44b24c601c9",
+      "bytes": 248
+    },
+    "a16_0400_control/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "flags_0400_probe/trace.tsv": {
+      "sha256": "5203bc2ba29779a6c75e5acb9adbacb4c4acf72e2dd8cbb271382603f008911c",
+      "bytes": 3792
+    },
+    "flags_0400_probe/ram.bin": {
+      "sha256": "2df2c1ee9ed03cae0c9eca350479e08a0797a6c28a0776c62cbbec9ee5039848",
+      "bytes": 131072
+    },
+    "flags_0400_probe/job.lua": {
+      "sha256": "853152a675ed8d4e557423bd7ae717ce73239b60601c792f29e7100ac5dcec20",
+      "bytes": 258
+    },
+    "flags_0400_probe/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "flags_0400_control/trace.tsv": {
+      "sha256": "c118ee65faebc506aeabc875a574e4b40b68ed7e8abf5332625f983f544a7a78",
+      "bytes": 3792
+    },
+    "flags_0400_control/ram.bin": {
+      "sha256": "8ccc6dde48aa39ebbba52df4c931dd36c3f5255ac37bb860d02187856518a49f",
+      "bytes": 131072
+    },
+    "flags_0400_control/job.lua": {
+      "sha256": "f684b08d32377f9b89dd14cb22ce7b93e364640e9705a838864c6ad4b09b3d56",
+      "bytes": 260
+    },
+    "flags_0400_control/runner.log": {
+      "sha256": "f6e34464022598b7edadb3890b3c522e0f80a8f0c521c60818bacb6584002ccb",
+      "bytes": 98810
+    },
+    "dp_db_0400_probe/trace.tsv": {
+      "sha256": "251ff41426c52d18b3b897fe83e35386c10432371cdc4d4134b651c6eb0028d9",
+      "bytes": 3792
+    },
+    "dp_db_0400_probe/ram.bin": {
+      "sha256": "5a694822f522cd3155116a8bf1a16bb13da7c0f71a93fd9811e3d83b5a5849fd",
+      "bytes": 131072
+    },
+    "dp_db_0400_probe/job.lua": {
+      "sha256": "ab22d4a0b7e0845fde9a6b09f15ca14dcb4f359a39f7221c4c666c598cef142a",
+      "bytes": 270
+    },
+    "dp_db_0400_probe/runner.log": {
+      "sha256": "5e048cf12f2dbb67a6f5a4384deb1396686d28cc36d008e8d4b6436ab7a5a0c3",
+      "bytes": 99138
+    },
+    "dp_db_0400_control/trace.tsv": {
+      "sha256": "ef9b529c8c76de399b127a61fed4dccb4cbd86918d87f4a26db44a546cdfc789",
+      "bytes": 3792
+    },
+    "dp_db_0400_control/ram.bin": {
+      "sha256": "0173ec2f95c821eb885675222ff6debdd9f8dd1a6b61e8fababfb0184788372f",
+      "bytes": 131072
+    },
+    "dp_db_0400_control/job.lua": {
+      "sha256": "a15b29b0656ec7afd25240a2e6de4204e95131bc4d0a01f48faedb966cf8923b",
+      "bytes": 272
+    },
+    "dp_db_0400_control/runner.log": {
+      "sha256": "4dfcdc4afad2740ed0465f3c820220a5210e788222626148b6d143b2c7dcc01c",
+      "bytes": 99097
+    }
+  }
+}
