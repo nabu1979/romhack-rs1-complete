@@ -49,6 +49,9 @@ jobs:
               assert needle in html, needle
           print('PASS static WSR checks')
           PY
+          node --check tools/rs1-save-viewer/assets/audio/wsr/wsr-player.js
+          node --check tools/rs1-save-viewer/assets/audio/wsr/wsr-runtime.js
+          test "$(git hash-object tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.js)" = "96570cbff7a216ea3338df1fdb39ca3d110eb4f5"
 
       - name: Browser WSR self-test
         shell: bash
