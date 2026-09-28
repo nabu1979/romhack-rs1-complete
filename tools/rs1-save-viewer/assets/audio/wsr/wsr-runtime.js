@@ -8,6 +8,7 @@
   const TARGET_RATE = 48000;
   const DEFAULT_REFRESH_RATE = 75.5;
   const canvas = document.getElementById('canvas');
+  const CI_PCM_TEST = new URLSearchParams(location.search).has('ci-pcm');
 
   let module = null;
   let coreReady = false;
@@ -108,6 +109,8 @@
 
   async function requireRunningAudio() {
     const context = ensureAudio();
+    // Headless CI validates generated PCM independently of browser autoplay policy.
+    if (CI_PCM_TEST) return context;
     if (context.state !== 'running') {
       const timeout = new Promise((_, reject) =>
         setTimeout(() => reject(new Error('ブラウザが音声再生を許可していません。もう一度▶を押してください。')), 1500)
