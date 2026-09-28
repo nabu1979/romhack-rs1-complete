@@ -76,6 +76,7 @@
     runtimeFrame.src = RUNTIME_URL;
     runtimeFrame.title = 'WSR playback runtime';
     runtimeFrame.setAttribute('aria-hidden', 'true');
+    runtimeFrame.setAttribute('allow', 'autoplay');
     runtimeFrame.tabIndex = -1;
     document.body.append(runtimeFrame);
   }
@@ -132,6 +133,12 @@
 
   playButton.addEventListener('click', async () => {
     try {
+      // Browser audio permission is transient. Unlock it synchronously inside the
+      // actual user click, before any await/fetch/promise boundary.
+      const immediateApi = runtime();
+      if (immediateApi && typeof immediateApi.unlockAudio === 'function') {
+        immediateApi.unlockAudio();
+      }
       const track = selectedTrack();
       if (loadedTrack === track) {
         const api = await waitForReady();
@@ -165,6 +172,10 @@
 
   restartButton.addEventListener('click', async () => {
     try {
+      const immediateApi = runtime();
+      if (immediateApi && typeof immediateApi.unlockAudio === 'function') {
+        immediateApi.unlockAudio();
+      }
       const track = selectedTrack();
       if (loadedTrack !== track || !playing) {
         await startFromBeginning(track);
