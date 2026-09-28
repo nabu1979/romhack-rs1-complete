@@ -19,10 +19,6 @@
   let lastError = null;
 
   let audioContext = null;
-  let audioNode = null;
-  const audioQueue = [];
-  let currentAudio = null;
-  let currentAudioIndex = 0;
 
   function notify(type, extra = {}) {
     parent.postMessage({ source: 'rs1-wsr-runtime', type, ...extra }, '*');
@@ -39,38 +35,12 @@
     try { window.FS.mkdir(path); } catch (_) {}
   }
 
-  function clearAudio() {
-    audioQueue.length = 0;
-    currentAudio = null;
-    currentAudioIndex = 0;
-  }
+  function clearAudio() {}
 
-  function enqueueAudio(offset, frames) {
-    if (!window.Module || !window.Module.HEAP16 || frames <= 0) return;
+  function enqueueAudio(_offset, frames) {
+    if (frames <= 0) return;
     audioCallbackCount++;
     audioFrameCount += frames;
-    const sampleCount = frames << 1;
-    const source = new Int16Array(window.Module.HEAP16.buffer, offset, sampleCount);
-    const copy = new Int16Array(sampleCount);
-    copy.set(source);
-    audioQueue.push(copy);
-    if (audioQueue.length > 32) audioQueue.splice(0, audioQueue.length - 24);
-  }
-
-  function consumeAudio(event) {
-    const left = event.outputBuffer.getChannelData(0);
-    const right = event.outputBuffer.getChannelData(1);
-    left.fill(0); right.fill(0);
-    for (let frame = 0; frame < left.length; frame++) {
-      while (!currentAudio || currentAudioIndex >= currentAudio.length) {
-        currentAudio = audioQueue.shift() || null;
-        currentAudioIndex = 0;
-        if (!currentAudio) break;
-      }
-      if (!currentAudio) break;
-      left[frame] = currentAudio[currentAudioIndex++] / 32768;
-      right[frame] = currentAudio[currentAudioIndex++] / 32768;
-    }
   }
 
   function ensureAudio() {
@@ -78,9 +48,8 @@
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) throw new Error('Web Audio APIに対応していません。');
       audioContext = new AudioCtx({ sampleRate: 44100 });
-      audioNode = audioContext.createScriptProcessor(2048, 0, 2);
-      audioNode.onaudioprocess = consumeAudio;
-      audioNode.connect(audioContext.destination);
+      // The vendored webЯcade core's RWebAudio backend reads this exact global.
+      window.readyAudioContext = audioContext;
     }
     return audioContext.resume();
   }
@@ -159,6 +128,7 @@
   function pause() {
     if (!coreStarted || paused) return;
     window.Module._cmd_pause();
+    window.Module._cmd_audio_stop();
     paused = true;
     clearAudio();
     notify('paused');
@@ -167,6 +137,7 @@
   async function resume() {
     if (!coreStarted) throw new Error('まだWSRを読み込んでいません。');
     await ensureAudio();
+    window.Module._cmd_audio_start();
     window.Module._cmd_unpause();
     paused = false;
     notify('resumed');
@@ -175,6 +146,7 @@
   async function stop() {
     if (!coreStarted) { notify('stopped'); return; }
     window.Module._cmd_pause();
+    window.Module._cmd_audio_stop();
     paused = true;
     if (startStateReady) {
       try { window.Module._cmd_load_state(); } catch (_) {}
@@ -188,6 +160,7 @@
     await ensureAudio();
     if (startStateReady) window.Module._cmd_load_state();
     clearAudio();
+    window.Module._cmd_audio_start();
     window.Module._cmd_unpause();
     paused = false;
     notify('resumed');
