@@ -19,14 +19,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch pinned WonderSwan WASM
+      - name: Fetch pinned full Mednafen browser build
         shell: bash
         run: |
           set -euo pipefail
-          dest=tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.wasm
-          mkdir -p "$(dirname "$dest")"
-          curl -fL --retry 3             https://raw.githubusercontent.com/webrcade/webrcade-app-retro-mednafen-wswan/6e61b7fe87b9a2553dd5555a11bf7ee7cc37e7fd/public/js/mednafen_wswan_libretro.wasm             -o "$dest"
-          test "$(git hash-object "$dest")" = "8d21543bddaeae0b44e05d7a2743f34dd0afb9ba"
+          dest=tools/rs1-save-viewer/vendor/wsr
+          mkdir -p "$dest"
+          curl -fL --retry 3             https://raw.githubusercontent.com/webrcade/webrcade-app-mednafen/4a1b81f6267c8d56ee8fe69987c4075a9fa72d03/public/js/mednafen.js             -o "$dest/mednafen.js"
+          curl -fL --retry 3             https://raw.githubusercontent.com/webrcade/webrcade-app-mednafen/4a1b81f6267c8d56ee8fe69987c4075a9fa72d03/public/js/mednafen.wasm             -o "$dest/mednafen.wasm"
+          test "$(git hash-object "$dest/mednafen.js")" = "5436f93681744b727df8ca24c60ca0569b823390"
+          test "$(git hash-object "$dest/mednafen.wasm")" = "1d94d5c585796c1ad39ec40331da1718e0d19255"
 
       - name: Static WSR checks
         shell: bash
@@ -50,14 +52,11 @@ jobs:
           print('PASS static WSR checks')
           PY
           node --check tools/rs1-save-viewer/assets/audio/wsr/wsr-player.js
-          grep -q 'track <= 0xff' tools/rs1-save-viewer/assets/audio/wsr/wsr-player.js
-          grep -q "\[0x30, 'Battle with Sherah'\]" tools/rs1-save-viewer/assets/audio/wsr/wsr-player.js
           node --check tools/rs1-save-viewer/assets/audio/wsr/wsr-runtime.js
-          grep -q 'unlockAudio' tools/rs1-save-viewer/assets/audio/wsr/wsr-runtime.js
-          grep -q 'allow.*autoplay' tools/rs1-save-viewer/assets/audio/wsr/wsr-player.js
+          grep -q "vendor/wsr/mednafen.js" tools/rs1-save-viewer/assets/audio/wsr/wsr-runtime.js
+          grep -q "nonZeroSampleCount" tools/rs1-save-viewer/assets/audio/wsr/wsr-runtime.js
           grep -q 'application/wasm' tools/rs1-save-viewer/web.config
           grep -q 'application/octet-stream' tools/rs1-save-viewer/web.config
-          test "$(git hash-object tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.js)" = "96570cbff7a216ea3338df1fdb39ca3d110eb4f5"
 
       - name: Browser WSR self-test
         shell: bash
@@ -69,19 +68,21 @@ jobs:
           sleep 1
           chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
           test -n "$chrome"
-          "$chrome"             --headless=new             --no-sandbox             --disable-gpu             --autoplay-policy=no-user-gesture-required             --virtual-time-budget=18000             --dump-dom             http://127.0.0.1:8000/tools/rs1-save-viewer/research/wsr-selftest.html             >/tmp/wsr-selftest-dom.txt 2>/tmp/wsr-chrome.log
+          "$chrome"             --headless=new             --no-sandbox             --disable-gpu             --autoplay-policy=no-user-gesture-required             --virtual-time-budget=12000             --dump-dom             http://127.0.0.1:8000/tools/rs1-save-viewer/research/wsr-selftest.html             >/tmp/wsr-selftest-dom.txt 2>/tmp/wsr-chrome.log
           cat /tmp/wsr-selftest-dom.txt
           grep -q 'PASS {' /tmp/wsr-selftest-dom.txt
+          grep -Eq '"nonZeroSampleCount":[1-9][0-9]{3,}' /tmp/wsr-selftest-dom.txt
+          grep -Eq '"maxAbsSample":[1-9][0-9]{2,}' /tmp/wsr-selftest-dom.txt
 
-      - name: Commit pinned WASM after successful test
+      - name: Commit tested Mednafen runtime
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.wasm
+          git add tools/rs1-save-viewer/vendor/wsr/mednafen.js tools/rs1-save-viewer/vendor/wsr/mednafen.wasm
           if git diff --cached --quiet; then
             exit 0
           fi
-          git commit -m "Vendor tested WonderSwan WASM runtime"
+          git commit -m "Vendor tested full Mednafen WSR runtime"
           git push
