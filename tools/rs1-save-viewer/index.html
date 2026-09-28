@@ -111,10 +111,10 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 </section>
 
 <section class="paper music wsr-music" aria-label="WonderSwanゲーム音楽">
- <div class="music-select-row"><select id="wsrSelect" aria-label="WSCの曲を選ぶ"><option value="48">Battle with Sherah</option></select></div>
- <div class="music-row"><div class="transport"><button id="wsrPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="wsrStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="wsrRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button></div><div class="wsr-track-meta">WSC / WSR Track $30</div></div>
+ <div class="music-select-row"><select id="wsrSelect" aria-label="WSRの曲番号を選ぶ"></select></div>
+ <div class="music-row"><div class="transport"><button id="wsrPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="wsrStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="wsrRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button></div><div class="wsr-track-meta">WSC / WSR selector $00–$FF</div></div>
  <p id="wsrStatus" class="music-status wsr-status" role="status" aria-live="polite">WSR再生エンジンを準備しています…</p>
- <p class="music-note">元のWSRをブラウザ内のWonderSwanエミュレーションで直接再生します。WAV等への事前変換は行いません。</p>
+ <p class="music-note">元のWSRをブラウザ内のWonderSwanエミュレーションで直接再生します。WSR自体には曲数・曲名一覧がないため、全256セレクタを選択可能にしています。未使用番号や無音になる番号を含む可能性があります。</p>
 </section>
 <details class="reference" open><summary>主人公8人 — キャラ選択画面から取得</summary><div id="characterGallery" class="character-gallery paper"></div></details>
 <details class="reference"><summary>参照画面</summary><div class="reference-images"><figure><img src="assets/reference/male-004.png" width="256" height="239" alt="男性キャラ選択画面"><figcaption>男性4人の選択画面</figcaption></figure><figure><img src="assets/reference/female-080.png" width="256" height="239" alt="女性キャラ選択画面"><figcaption>女性4人の選択画面</figcaption></figure></div><div class="reference-images"><figure><img width="256" height="224" src="assets/reference/save-select.png" alt="共有されたセーブ選択画面"><figcaption>共有されたセーブ選択画面</figcaption></figure><figure><img width="256" height="239" src="assets/reference/menu.png" alt="ゲーム実行で取得したメニュー"><figcaption>ゲーム実行で取得したメニュー</figcaption></figure></div></details>
