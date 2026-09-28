@@ -1,0 +1,87 @@
+name: Scan WSR selectors 00-30
+
+on:
+  push:
+    branches: [feature/wsr-player]
+    paths:
+      - '.github/workflows/scan-wsr-selectors.yml'
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build scanner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/wsr-scan
+          cp tools/rs1-save-viewer/vendor/wsr/mednafen.js /tmp/wsr-scan/
+          cp tools/rs1-save-viewer/vendor/wsr/mednafen.wasm /tmp/wsr-scan/
+          cp tools/rs1-save-viewer/assets/audio/wsr/SWJ-SQRC07.wsr /tmp/wsr-scan/
+
+          cat > /tmp/wsr-scan/index.html <<'EOF'
+          <!doctype html><html><head><meta charset="utf-8"><title>WSR scan</title></head>
+          <body><canvas id="canvas" width="224" height="144"></canvas><pre id="result">WAIT</pre>
+          <script>
+          window.system={updateInputDeviceData(){return 0;},setRefreshRate(){}};
+          </script>
+          <script src="mednafen.js"></script>
+          <script>
+          (async()=>{
+            const out=document.getElementById('result');
+            const source=new Uint8Array(await (await fetch('SWJ-SQRC07.wsr')).arrayBuffer());
+            const footer=source.length-0x20;
+            const rows=[];
+            try{
+              for(let track=0;track<=0x30;track++){
+                let callbacks=0,samples=0,nonZero=0,maxAbs=0;
+                const mod=await mednafen({locateFile:p=>p.endsWith('.wasm')?'mednafen.wasm':p});
+                mod.canvas=document.getElementById('canvas');
+                mod._emInit();
+                if(typeof mod._Wswan_SetLanguage==='function') mod._Wswan_SetLanguage(1);
+                const bytes=new Uint8Array(source);
+                bytes[footer+5]=track;
+                const path='/game.wsr';
+                mod.FS.writeFile(path,bytes);
+                window.audioCallback=(offset,length)=>{
+                  callbacks++;
+                  samples+=length;
+                  const pcm=new Int16Array(mod.HEAP16.buffer,offset,Math.min(length,8192));
+                  for(let i=0;i<pcm.length;i++){
+                    const a=Math.abs(pcm[i]);
+                    if(a) nonZero++;
+                    if(a>maxAbs) maxAbs=a;
+                  }
+                };
+                const load=mod.cwrap('LoadGame','number',['string','string']);
+                const rc=load(null,path);
+                if(!rc) throw new Error('LoadGame failed '+track);
+                for(let i=0;i<190;i++) mod._emStep();
+                rows.push({track:track.toString(16).toUpperCase().padStart(2,'0'),callbacks,samples,nonZero,maxAbs,audible:nonZero>1000&&maxAbs>100});
+              }
+              const audible=rows.filter(r=>r.audible).map(r=>r.track);
+              const expected=["00","01","02","03","04","05","06","07","08","09","0B","0C","0D","0E","0F","10","11","12","13","14","15","16","17","18","19","1A","1B","1C","1D","1E","1F","20","21","22","23","25","26","29","2A","30"];
+              const pass=JSON.stringify(audible)===JSON.stringify(expected);
+              out.textContent=(pass?'PASS ':'FAIL ')+JSON.stringify({audible,rows});
+            }catch(e){
+              out.textContent='FAIL '+(e&&e.stack?e.stack:String(e));
+            }
+          })();
+          </script></body></html>
+          EOF
+
+      - name: Run scanner
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/wsr-scan
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 1
+          chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          "$chrome" --headless=new --no-sandbox --disable-gpu --virtual-time-budget=60000 --dump-dom             http://127.0.0.1:8000/ >/tmp/scan-dom.txt 2>/tmp/chrome.log || true
+          cat /tmp/scan-dom.txt
+          grep -q 'PASS {' /tmp/scan-dom.txt
