@@ -1,0 +1,35 @@
+name: Export RS1 Save Viewer ZIP
+
+on:
+  push:
+    branches: [feature/wsr-player]
+    paths:
+      - '.github/workflows/export-rs1-save-viewer.yml'
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build corrected WSR ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f rs1-save-viewer-wsr-mednafen.zip
+          cd tools
+          zip -r ../rs1-save-viewer-wsr-mednafen.zip rs1-save-viewer >/tmp/zip.log
+          cd ..
+          unzip -t rs1-save-viewer-wsr-mednafen.zip
+          test -f tools/rs1-save-viewer/vendor/wsr/mednafen.js
+          test -f tools/rs1-save-viewer/vendor/wsr/mednafen.wasm
+          test ! -f tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.js
+          test ! -f tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.wasm
+          grep -q 'nonZeroSampleCount' tools/rs1-save-viewer/assets/audio/wsr/wsr-runtime.js
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rs1-save-viewer-wsr-mednafen
+          path: rs1-save-viewer-wsr-mednafen.zip
+          if-no-files-found: error
+          retention-days: 1
