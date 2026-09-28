@@ -9,21 +9,38 @@ Play the original WonderSwan Sound Rip (WSR) directly in the browser. No WAV/MP3
 Current source:
 
 - file: `assets/audio/wsr/SWJ-SQRC07.wsr`
-- known mapping: selector `$30` (`0x30`) = Battle with Sherah
-- supplied M3U mapping: `SWJ-SQRC07.wsr::WSR,$30,...`
+- supplied single-track M3U mapping: `SWJ-SQRC07.wsr::WSR,$30,Battle with Sherah,...`
 
 ## WSR selector model
 
 The WSR footer stores a one-byte initial song number. Full Mednafen detects the `WSRF` footer and, on reset, loads the selected song number into the V30MZ AX register before execution.
 
-The WSR format does not contain a song count or built-in track-title table. The viewer therefore exposes the complete one-byte selector range:
+The WSR format itself does not contain a song count or built-in title table.
 
-- `$00` through `$FF`
-- `$30` is labeled `Battle with Sherah` because that mapping is confirmed by the supplied M3U
-- unknown selectors are shown by number only
-- unused selectors, aliases, or silent selectors may exist; the viewer does not guess which are valid tracks
+## Titled playlist adopted for the viewer
 
-If a complete M3U/catalog is obtained later, selector labels can be added without changing playback architecture.
+A historical HCS64 forum post by Warpstar (2009-02-26) provides a "Fully titled and timed playlist for Romancing SaGa WSC" containing 40 selector entries.
+
+Source:
+
+- https://www.hcs64.com/mboard/forumlong.php?showpage=11&showthread=39
+- metadata copy: `research/wsr-tracks.json`
+
+The viewer now displays only those 40 catalogued selector values.
+
+The HCS64 list is community-maintained metadata, not an official Square Enix track list. Therefore:
+
+- selector values and timing come from the WSR archive playlist
+- display titles are shortened to match the existing SFC/SPC naming style where an equivalent title exists
+- the exact HCS64 wording is retained in `sourceTitle` inside `research/wsr-tracks.json`
+- selectors absent from the playlist are hidden from the UI
+- absence from the playlist is not, by itself, proof that every omitted selector is technically silent
+
+This distinction matters because an attempted one-process automated scan of all `$00`–`$30` selectors did not complete within the browser harness. The scan failure is a harness limitation, not evidence about any individual selector.
+
+The 40 adopted selectors are:
+
+`$22 $18 $1F $14 $07 $10 $17 $01 $0B $09 $0E $02 $1D $03 $19 $1C $0C $11 $06 $0F $13 $1A $05 $1B $16 $15 $12 $04 $08 $00 $23 $1E $29 $25 $2A $20 $21 $26 $0D $30`
 
 ## Architecture
 
@@ -70,7 +87,7 @@ The song selector is consumed during startup. Therefore:
 
 ## Controls
 
-- selector dropdown: `$00` through `$FF`
+- dropdown: the 40 HCS64-catalogued tracks
 - play / pause
 - stop
 - restart from the selected track's initial state
@@ -97,7 +114,7 @@ Verified 2026-09-28 using full Mednafen and selector `$30`:
 
 An earlier isolated full-Mednafen probe also produced 510,683 non-zero samples with maximum amplitude 12,951.
 
-These checks prove that selector `$30` generates non-silent PCM in the browser runtime. They still do not substitute for human listening to confirm perceptual/musical correctness.
+The user subsequently confirmed normal audible playback on both XREA-hosted Chrome environments and identified that many unlisted selectors were silent in manual sampling. The current 40-track dropdown uses the historical WSR playlist as the catalog boundary rather than extrapolating from those partial listening checks.
 
 The CI uses a PCM-only test mode to separate core output verification from Chrome autoplay policy. Normal playback does not use that mode.
 
@@ -110,4 +127,4 @@ For local IIS testing the viewer includes `web.config`:
 
 ## Merge condition
 
-Do not treat the feature as confirmed on `main` until the user has heard the WSR successfully in a normal browser and confirmed that `$30` is the intended Battle with Sherah.
+WSR playback itself has now been audibly confirmed by the user. Before merging to `main`, confirm the revised 40-track dropdown and titles in the normal browser UI.
