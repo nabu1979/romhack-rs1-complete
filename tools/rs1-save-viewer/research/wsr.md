@@ -91,7 +91,7 @@ The song selector is consumed during startup. Therefore:
 - previous track
 - play / pause
 - next track
-- random play: selects a different catalogued track and starts it immediately
+- shuffle: toggles on/off; when enabled, advancing to the next track chooses a different catalogued track at random
 - repeat: cycles one track → all tracks → off
 
 WSR files do not emit a browser-visible natural track-end event because the emulated song can continue looping. The repeat controller therefore uses the HCS64 playlist duration recorded for each selector as the transition boundary. In repeat-off mode playback is stopped at that boundary; repeat-one reloads the same selector; repeat-all advances to the next catalogued selector.

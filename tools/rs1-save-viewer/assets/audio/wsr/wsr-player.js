@@ -64,13 +64,13 @@
   let playing = false;
   let paused = false;
   let stopped = true;
+  let shuffleEnabled = false;
   let repeatMode = 'off';
   let endTimer = 0;
   let endAt = 0;
   let remainingMs = 0;
 
   playButton.disabled = true;
-  randomButton.disabled = true;
 
   function hexTrack(track) {
     return '$' + Number(track).toString(16).toUpperCase().padStart(2, '0');
@@ -109,17 +109,21 @@
     playButton.setAttribute('aria-label', showPlay ? '再生' : '一時停止');
   }
 
+  function syncShuffleButton() {
+    const label = shuffleEnabled ? 'ランダム再生オン' : 'ランダム再生オフ';
+    randomButton.title = label;
+    randomButton.setAttribute('aria-label', label);
+    randomButton.setAttribute('aria-pressed', String(shuffleEnabled));
+    randomButton.classList.toggle('mode-active', shuffleEnabled);
+  }
+
   function syncRepeatButton() {
-    const states = {
-      off: { text: '↻', label: '繰り返しオフ' },
-      one: { text: '↻¹', label: '1曲繰り返し' },
-      all: { text: '↻∞', label: '全体繰り返し' }
-    };
-    const state = states[repeatMode];
-    repeatButton.textContent = state.text;
-    repeatButton.title = state.label;
-    repeatButton.setAttribute('aria-label', state.label);
-    repeatButton.classList.toggle('repeat-active', repeatMode !== 'off');
+    const labels = { off: '繰り返しオフ', one: '1曲繰り返し', all: '全体繰り返し' };
+    const label = labels[repeatMode];
+    repeatButton.title = label;
+    repeatButton.setAttribute('aria-label', label);
+    repeatButton.classList.toggle('mode-active', repeatMode !== 'off');
+    repeatButton.classList.toggle('repeat-one', repeatMode === 'one');
   }
 
   function trackDurationMs(track) {
@@ -154,7 +158,7 @@
     }, wait);
   }
 
-  function nextTrack(delta = 1) {
+  function sequentialTrack(delta = 1) {
     const current = selectedTrack();
     const currentIndex = Math.max(0, WSR_TRACKS.findIndex(item => item.track === current));
     return WSR_TRACKS[(currentIndex + delta + WSR_TRACKS.length) % WSR_TRACKS.length].track;
@@ -166,6 +170,10 @@
     let next = current;
     while (next === current) next = WSR_TRACKS[Math.floor(Math.random() * WSR_TRACKS.length)].track;
     return next;
+  }
+
+  function nextTrack(delta = 1) {
+    return delta > 0 && shuffleEnabled ? randomTrack() : sequentialTrack(delta);
   }
 
   async function handleTrackEnd(track) {
@@ -210,7 +218,6 @@
   function destroyRuntime() {
     runtimeReady = false;
     playButton.disabled = true;
-    randomButton.disabled = true;
     clearEndTimer(false);
     loadedTrack = null;
     playing = false;
@@ -302,15 +309,9 @@
     void onTrackSelectionChange();
   }
 
-  async function playRandomTrack() {
-    try {
-      const immediateApi = runtime();
-      if (immediateApi && typeof immediateApi.unlockAudio === 'function') immediateApi.unlockAudio();
-      trackSelect.value = String(randomTrack());
-      await startFromBeginning(selectedTrack());
-    } catch (error) {
-      message('WSR再生エラー: ' + (error && error.message ? error.message : error), true);
-    }
+  function toggleShuffle() {
+    shuffleEnabled = !shuffleEnabled;
+    syncShuffleButton();
   }
 
   function cycleRepeatMode() {
@@ -321,7 +322,7 @@
   trackSelect.addEventListener('change', () => { void onTrackSelectionChange(); });
   prevButton.addEventListener('click', () => moveTrackSelection(-1));
   nextButton.addEventListener('click', () => moveTrackSelection(1));
-  randomButton.addEventListener('click', () => { void playRandomTrack(); });
+  randomButton.addEventListener('click', toggleShuffle);
   repeatButton.addEventListener('click', cycleRepeatMode);
 
   addEventListener('message', event => {
@@ -332,7 +333,6 @@
     if (data.type === 'ready') {
       runtimeReady = true;
       playButton.disabled = false;
-      randomButton.disabled = false;
       return;
     }
     if (data.type === 'started') {
@@ -368,6 +368,7 @@
 
   populateTracks();
   syncPlayButton();
+  syncShuffleButton();
   syncRepeatButton();
   if (location.protocol !== 'file:') {
     prepareRuntime();

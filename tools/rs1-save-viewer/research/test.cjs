@@ -14,7 +14,8 @@ for (const match of html.matchAll(/(?:src="|url\("|image: ')(assets\/[^"')]+)/g)
 }
 assert(html.includes('532ms steps(2,end)'));
 class Element {
-  constructor() { this.children = []; this.dataset = {}; this.listeners = {}; this.classList = { toggle() {} }; }
+  constructor() { this.children = []; this.dataset = {}; this.listeners = {}; this.attributes = {}; this.classList = { toggle() {} }; }
+  setAttribute(name, value) { this.attributes[name] = String(value); }
   append(...children) { this.children.push(...children); }
   replaceChildren() { this.children = []; }
   addEventListener(name, fn) { this.listeners[name] = fn; }
@@ -59,12 +60,16 @@ elements.musicPrev.listeners.click();
 assert.equal(elements.musicSelect.value, '24');
 elements.musicNext.listeners.click();
 assert.equal(elements.musicSelect.value, '31');
+elements.musicRandom.listeners.click();
+assert.equal(elements.musicRandom.attributes['aria-pressed'], 'true');
+elements.musicRandom.listeners.click();
+assert.equal(elements.musicRandom.attributes['aria-pressed'], 'false');
 elements.musicRepeat.listeners.click();
-assert.equal(elements.musicRepeat.textContent, '↻¹');
+assert.equal(elements.musicRepeat.attributes['aria-label'], '1曲繰り返し');
 elements.musicRepeat.listeners.click();
-assert.equal(elements.musicRepeat.textContent, '↻∞');
+assert.equal(elements.musicRepeat.attributes['aria-label'], '全体繰り返し');
 elements.musicRepeat.listeners.click();
-assert.equal(elements.musicRepeat.textContent, '↻');
+assert.equal(elements.musicRepeat.attributes['aria-label'], '繰り返しオフ');
 elements.musicSelect.value = '2'; elements.musicSelect.listeners.change();
 elements.musicPlay.listeners.click();
 const spcDataSource = fs.readFileSync(path.join(root, 'assets/audio/spc-data.js'), 'utf8');
