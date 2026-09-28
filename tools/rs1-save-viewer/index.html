@@ -89,6 +89,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  <div class="music-select-row"><select id="musicSelect" aria-label="曲を選ぶ"></select></div>
  <div class="music-row"><div class="transport"><button id="musicPrev" class="icon-command" type="button" title="前の曲" aria-label="前の曲">⏮</button><button id="musicPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="musicNext" class="icon-command" type="button" title="次の曲" aria-label="次の曲">⏭</button></div></div>
  <input type="checkbox" id="spc-player-toggle" hidden>
+ <input type="checkbox" id="spc-player-loop" hidden>
  <div id="spc-player-container">
   <div id="spc-player-interface" class="spc-player">
    <div id="spc-player-header" class="header"><label for="spc-player-toggle" class="toggle header-button" title="プレイヤー表示切替"></label><div class="now-playing"><span class="title">SPC Player</span></div><a class="stop close header-button" title="停止" aria-label="停止"><span class="control-symbol">■</span></a></div>
@@ -96,7 +97,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
     <div class="track-info" aria-hidden="true"><h2 class="title"></h2><h3 class="subtitle"></h3><div class="details"></div></div>
     <div class="seek-container"><span class="track-time-elapsed" aria-hidden="true">0:00</span><span id="rs1TrackElapsed">0:00</span><div class="seek"><span class="seek-preview"></span></div><span class="track-duration">0:00</span></div>
     <div id="spc-player-controls" class="controls" aria-hidden="true">
-     <div class="group-left"><a class="play" title="再生" aria-label="再生"><span class="control-symbol">▶</span></a><a class="pause hidden" title="一時停止" aria-label="一時停止"><span class="control-symbol">Ⅱ</span></a><a id="spc-player-skip" class="hidden" title="次へ"></a></div>
+     <div class="group-left"><a class="play" title="再生" aria-label="再生"><span class="control-symbol">▶</span></a><a class="pause hidden" title="一時停止" aria-label="一時停止"><span class="control-symbol">Ⅱ</span></a><a id="spc-player-skip" class="hidden" title="次へ"></a><a class="restart" title="先頭から" aria-label="先頭から"><span class="control-symbol">↺</span></a><label for="spc-player-loop" class="loop" title="くり返す"><span class="control-symbol">↻</span></label></div>
      <div id="spc-player-volume" class="volume"><span class="volume-level">100%</span><span aria-hidden="true">音量</span><div class="volume-control"><input type="range" id="volume-slider" title="音量" min="0" max="100" value="100"><div class="volume-track"><div class="volume-fill"></div><div class="volume-thumb"></div></div></div></div>
     </div>
     <div id="track-list-container" class="hidden"><div class="overflow-indicator top"></div><div class="track-list-scrollbox"><ul class="track-list"></ul></div><div class="overflow-indicator bottom"></div></div>
