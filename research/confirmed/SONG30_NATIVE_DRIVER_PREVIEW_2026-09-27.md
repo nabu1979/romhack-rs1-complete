@@ -120,3 +120,7 @@ GitHubへ保存するのはbuilder、検査、aggregate evidence、hash、再現
 - `research/evidence/SONG30_REPRESENTABILITY_CORRECTED_2026-09-28.json` / `SONG30_NEGATIVE_CHECKS_CORRECTED_2026-09-28.json`: rest/tie訂正後の従来probe。旧JSONは歴史的記録として保持する。
 
 現在のWORKFLOWでは常設GitHub Actionsは廃止済み。今回の検証はWork内で明示実行し、workflowは追加しない。
+
+## 試聴結果の後続判断（2026-09-28）
+
+ユーザーがこの4声曲の現行試聴結果を「曲は完璧、これ以上はない」と明示評価し、音楽的結果を採用した。User decision and Unit 5 exit scope are documented in `checkpoints/SONG30_LISTENING_ACCEPTANCE_2026-09-28.md`. The native replay observations above remain independent technical facts; no full-game test is implied.

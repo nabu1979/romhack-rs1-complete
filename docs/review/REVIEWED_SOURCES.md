@@ -1570,3 +1570,9 @@
 - **訂正:** 旧SFC構造probeのrest/tie符号が逆だった。正しくはrest=`B4..C2`、tie=`C3..D1`。builder/consumerを訂正。旧JSON/hashは歴史的記録として残し、訂正後証拠を `*_CORRECTED_2026-09-28.json` に保存。WSC parser証拠と訂正後3,487-byte容量値は維持。
 - ROM、完全IR、楽曲binary、raw trace、SPC/WAVはcommitせず、再現script・集約検証・hashを保存。ユーザー向け試聴ファイルは別途提供済み。
 - Unit5は「最初の実driver試聴版を提供、ユーザー試聴待ち」。最終完成・採用・Unit10承認ではない。この境界で停止。
+
+## 曲30のユーザー試聴結果・研究出口 — 2026-09-28
+
+- ユーザーは、提供済みSFC原版driverの4声曲30を試聴して「曲は完璧、これ以上はない。進めて」と明示評価した。現行音楽結果を採用し、音の追加調整は不要。
+- `checkpoints/SONG30_LISTENING_ACCEPTANCE_2026-09-28.md` で判断の出所と適用範囲を明記。既存の製造・容量・実再生結果は `research/confirmed/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md` に保持。
+- Unit 5は**研究/変換の計画上の出口でPASS**。ゲーム内65816 transfer/曲選択/統合/Mesen/最終ROMは別の未確認事項。Unit10の別承認は維持。

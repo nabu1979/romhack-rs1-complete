@@ -1,7 +1,9 @@
 # Song30 native-driver listening preview checkpoint
 
 Manufactured 2026-09-27 UTC; saved 2026-09-28.  
-Status: **first real RS1-driver four-voice preview available; waiting for user listening. Unit 5 remains in progress, not final PASS/adoption.**
+Status at the time of capture: **first real RS1-driver four-voice preview available; waiting for user listening.**
+
+**Successor 2026-09-28:** User listened and accepted the sound with no further musical adjustment. Unit 5 research/conversion exit is PASS. Current resume point: `checkpoints/SONG30_LISTENING_ACCEPTANCE_2026-09-28.md`. The original SPC/ROM integration limitations below remain.
 
 Manufacturing base main: `9a38499d83de41774c459983e21a610fbb3fe852`.  
 Publication base main: `8eba487f1c5ab3ae09626ec336bd196c433d58ab`.

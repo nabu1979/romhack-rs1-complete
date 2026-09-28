@@ -50,7 +50,7 @@ SFC側では少なくとも次を確認済み。
 
 ### 曲30の調査進捗（2026-09-27）
 
-単位5は進行中。WSC原版パーサー単体で4トラック・2,624音符/休符の読取りとループを確認済み。加えて、SFC/WSC双方に存在する Battle 1、Battle 2、決戦！サルーインを一次ROM/SPC由来データで比較し、WSC移植時の音響劣化・圧縮規則を確認した。
+単位5の研究・変換の出口は2026-09-28にPASS（ゲーム統合は未実施）。以下はその経過。WSC原版パーサー単体で4トラック・2,624音符/休符の読取りとループを確認済み。加えて、SFC/WSC双方に存在する Battle 1、Battle 2、決戦！サルーインを一次ROM/SPC由来データで比較し、WSC移植時の音響劣化・圧縮規則を確認した。
 
 3曲ともSFCでは8ch・program `06,20–26`、WSCでは4ch・waveform `1/3`へ縮退している。WSC waveform番号から元のSFC楽器を一意に逆引きできないため、曲30ではWSC音色を忠実トレースせず、**WSCの公式楽曲内容を保持してSFC版RS1の戦闘曲音源・役割へ戻す**方針をユーザー承認済み。
 
@@ -69,15 +69,15 @@ SFC側では少なくとも次を確認済み。
 
 G&S 6.5の確認済み原版音楽領域には曲30変換データはなく、今回の変換を既存パッチから流用する方針にはしない。
 
-**2026-09-28更新：承認済み4声baselineの最初の原版SFC driver試聴版を製造し、SPC/WAVを提供済み。現在はユーザー試聴待ち。** 原版SPC700 driver・BRR・DSP経路（libgme）で128秒、2回のloop復帰を検証した。sequence/controlは3,564 bytes、曲領域残余532 bytes。原版driver/sample bytesと入力ROMは変更していない。単位5全体の最終PASS・最終採用・ゲーム内統合とは区別する。
+**2026-09-28更新：曲30の原版SFC driver試聴版をユーザーが実際に聴き、「曲は完璧、これ以上はない」と評価。現行4声の音楽的結果は採用、追加の音調整は不要。Unit 5の研究・変換完了条件はPASS。** 原版SPC700 driver・BRR・DSP経路（libgme）で128秒、2回のloop復帰を検証した。sequence/controlは3,564 bytes、曲領域残余532 bytes。原版driver/sample bytesと入力ROMは変更していない。単位5全体の最終PASS・最終採用・ゲーム内統合とは区別する。
 
-- 現在の再開地点: `checkpoints/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`
+- 現在の再開地点: `checkpoints/SONG30_LISTENING_ACCEPTANCE_2026-09-28.md`
 - 製造・検証・技術的選択: `research/confirmed/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`
 - builder: `tools/song30_native_preview.py`
 
 旧SFC構造試作のrest/tie符号は逆だったため訂正した（正しくはrest=`B4..C2`, tie=`C3..D1`）。WSC parser・note/loop解析は維持。旧試作のhashと確認範囲の訂正は上記reportを参照する。
 
-次はユーザーの試聴結果を記録し、次の作業範囲を決める。試聴前の追加調整・別アレンジ・推定8ch化・シェラハ戦への統合・Unit10へ進まない。上記9/23の統合済みROM状態は変更していない。
+原版65816による曲転送、ゲーム内選曲・シェラハ戦接続・回帰試験は未確認であり、曲そのものの評価と区別する。次の研究区間はUnit 6の最小overlay契約・provenance/ABIの収束。Unit 10のfinal implementationは別途明示承認が必要。上記9/23の統合済みROM状態は変更していない。
 
 ## 現在の主な残作業
 
