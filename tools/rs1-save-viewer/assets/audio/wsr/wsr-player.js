@@ -157,16 +157,13 @@
     throw new Error('WSR再生エンジンの初期化が完了しませんでした。');
   }
 
-  async function ensureTrackRuntime(track) {
-    if (loadedTrack !== null && loadedTrack !== track) {
-      destroyRuntime();
-    }
+  async function ensureTrackRuntime() {
     prepareRuntime();
     return waitForReady();
   }
 
   async function startFromBeginning(track = selectedTrack()) {
-    const apiPromise = ensureTrackRuntime(track);
+    const apiPromise = ensureTrackRuntime();
     const [buffer, api] = await Promise.all([prepareWsr(), apiPromise]);
     await api.play(buffer.slice(0), track);
     loadedTrack = track;
@@ -198,10 +195,19 @@
     }
   });
 
-  function onTrackSelectionChange() {
-    const track = selectedTrack();
-    if (loadedTrack !== null && loadedTrack !== track) destroyRuntime();
+  async function onTrackSelectionChange() {
+    const wasPlaying = playing && !paused && !stopped;
+    const immediateApi = runtime();
+    if (wasPlaying && immediateApi && typeof immediateApi.unlockAudio === 'function') {
+      immediateApi.unlockAudio();
+    }
     if (!runtimeFrame && location.protocol !== 'file:') prepareRuntime();
+    if (!wasPlaying) return;
+    try {
+      await startFromBeginning(selectedTrack());
+    } catch (error) {
+      message('WSR再生エラー: ' + (error && error.message ? error.message : error), true);
+    }
   }
 
   function moveTrackSelection(delta) {
@@ -209,10 +215,10 @@
     const currentIndex = Math.max(0, WSR_TRACKS.findIndex(item => item.track === current));
     const nextIndex = (currentIndex + delta + WSR_TRACKS.length) % WSR_TRACKS.length;
     trackSelect.value = String(WSR_TRACKS[nextIndex].track);
-    onTrackSelectionChange();
+    void onTrackSelectionChange();
   }
 
-  trackSelect.addEventListener('change', onTrackSelectionChange);
+  trackSelect.addEventListener('change', () => { void onTrackSelectionChange(); });
   prevButton.addEventListener('click', () => moveTrackSelection(-1));
   nextButton.addEventListener('click', () => moveTrackSelection(1));
 

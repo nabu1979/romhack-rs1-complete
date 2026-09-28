@@ -13,6 +13,7 @@
   let module = null;
   let coreReady = false;
   let coreStarted = false;
+  let currentTrack = null;
   let emulationActive = false;
   let paused = false;
   let startStateReady = false;
@@ -152,40 +153,44 @@
     loopTimer = setInterval(emulationStep, 1000 / refreshRate);
   }
 
+  function loadTrack(buffer, track) {
+    const bytes = patchTrack(buffer, track);
+    module.FS.writeFile(GAME_PATH, bytes);
+
+    // Mednafen's LoadGame() closes the currently loaded game before opening
+    // the new WSR. Reusing this Emscripten instance keeps the already-unlocked
+    // AudioContext alive while changing selectors.
+    const load = module.cwrap('LoadGame', 'number', ['string', 'string']);
+    const rc = load(null, GAME_PATH);
+    if (!rc) throw new Error('MednafenがWSRを読み込めませんでした。');
+
+    coreStarted = true;
+    currentTrack = track & 0xff;
+    emulationActive = true;
+    paused = false;
+    startStateReady = false;
+
+    try {
+      module._emSaveState();
+      startStateReady = module.FS.analyzePath(STATE_PATH).exists;
+    } catch (_) {
+      startStateReady = false;
+    }
+  }
+
   async function play(buffer, track) {
     if (!coreReady || !module) throw new Error('WSR再生エンジンはまだ準備中です。');
     await requireRunningAudio();
     clearAudio();
 
-    if (!coreStarted) {
-      const bytes = patchTrack(buffer, track);
-      module.FS.writeFile(GAME_PATH, bytes);
-
-      const load = module.cwrap('LoadGame', 'number', ['string', 'string']);
-      const rc = load(null, GAME_PATH);
-      if (!rc) throw new Error('MednafenがWSRを読み込めませんでした。');
-
-      coreStarted = true;
+    if (!coreStarted || currentTrack !== (track & 0xff)) {
+      loadTrack(buffer, track);
+    } else if (startStateReady) {
+      try { module._emLoadState(); } catch (_) {}
       emulationActive = true;
       paused = false;
-
-      try {
-        module._emSaveState();
-        startStateReady = module.FS.analyzePath(STATE_PATH).exists;
-      } catch (_) {
-        startStateReady = false;
-      }
-
-      ensureLoop();
-      notify('started');
-      return;
     }
 
-    if (startStateReady) {
-      try { module._emLoadState(); } catch (_) {}
-    }
-    emulationActive = true;
-    paused = false;
     ensureLoop();
     notify('started');
   }
@@ -261,6 +266,7 @@
     getStats: () => ({
       coreReady,
       coreStarted,
+      currentTrack,
       emulationActive,
       paused,
       startStateReady,
