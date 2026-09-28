@@ -1,0 +1,118 @@
+name: Probe full Mednafen WSR audio
+
+on:
+  push:
+    branches: [feature/wsr-player]
+    paths:
+      - '.github/workflows/probe-full-mednafen-wsr.yml'
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch pinned full Mednafen browser build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/wsr-probe
+          curl -fL --retry 3             https://raw.githubusercontent.com/webrcade/webrcade-app-mednafen/4a1b81f6267c8d56ee8fe69987c4075a9fa72d03/public/js/mednafen.js             -o /tmp/wsr-probe/mednafen.js
+          curl -fL --retry 3             https://raw.githubusercontent.com/webrcade/webrcade-app-mednafen/4a1b81f6267c8d56ee8fe69987c4075a9fa72d03/public/js/mednafen.wasm             -o /tmp/wsr-probe/mednafen.wasm
+          cp tools/rs1-save-viewer/assets/audio/wsr/SWJ-SQRC07.wsr /tmp/wsr-probe/SWJ-SQRC07.wsr
+
+      - name: Create browser probe
+        shell: bash
+        run: |
+          cat > /tmp/wsr-probe/index.html <<'EOF'
+          <!doctype html><html><head><meta charset="utf-8"><title>probe</title></head>
+          <body><canvas id="canvas" width="224" height="144"></canvas><pre id="result">WAIT</pre>
+          <script>
+          window.system = {
+            updateInputDeviceData(){ return 0; },
+            setRefreshRate(v){ window.__refreshRate = v; }
+          };
+          window.__module = null;
+          window.__callbacks = 0;
+          window.__frames = 0;
+          window.__nonZero = 0;
+          window.__maxAbs = 0;
+          window.__errors = [];
+          window.onerror = (m,s,l,c,e) => { window.__errors.push(String(e||m)); };
+          </script>
+          <script src="mednafen.js"></script>
+          <script>
+          (async () => {
+            const out = document.getElementById('result');
+            try {
+              if (typeof mednafen !== 'function') throw new Error('mednafen factory missing');
+              const mod = await mednafen({
+                locateFile(path){ return path.endsWith('.wasm') ? 'mednafen.wasm' : path; }
+              });
+              window.__module = mod;
+              mod.canvas = document.getElementById('canvas');
+              mod._emInit();
+              if (typeof mod._Wswan_SetLanguage === 'function') mod._Wswan_SetLanguage(1);
+
+              const resp = await fetch('SWJ-SQRC07.wsr');
+              if (!resp.ok) throw new Error('WSR HTTP '+resp.status);
+              const bytes = new Uint8Array(await resp.arrayBuffer());
+              const footer = bytes.length - 0x20;
+              if (String.fromCharCode(...bytes.slice(footer, footer+4)) !== 'WSRF') throw new Error('WSRF missing');
+              bytes[footer + 5] = 0x30;
+
+              const path='/game.wsr';
+              mod.FS.writeFile(path, bytes);
+
+              window.audioCallback = (offset, length) => {
+                window.__callbacks++;
+                window.__frames += length;
+                const count = Math.min(length * 2, 8192);
+                const pcm = new Int16Array(mod.HEAP16.buffer, offset, count);
+                for (let i=0;i<pcm.length;i++) {
+                  const a = Math.abs(pcm[i]);
+                  if (a !== 0) window.__nonZero++;
+                  if (a > window.__maxAbs) window.__maxAbs = a;
+                }
+              };
+
+              const load = mod.cwrap('LoadGame','number',['string','string']);
+              const rc = load(null, path);
+              if (rc === 0) throw new Error('LoadGame returned 0');
+
+              const start=performance.now();
+              while(performance.now()-start < 4500) {
+                mod._emStep();
+                await new Promise(r=>setTimeout(r,13));
+              }
+              const stats={
+                rc,
+                callbacks:window.__callbacks,
+                frames:window.__frames,
+                nonZero:window.__nonZero,
+                maxAbs:window.__maxAbs,
+                refreshRate:window.__refreshRate||null,
+                errors:window.__errors
+              };
+              const pass=stats.callbacks>20 && stats.frames>10000 && stats.nonZero>1000 && stats.maxAbs>100;
+              out.textContent=(pass?'PASS ':'FAIL ')+JSON.stringify(stats);
+            } catch(e) {
+              out.textContent='FAIL '+(e&&e.stack?e.stack:String(e));
+            }
+          })();
+          </script></body></html>
+          EOF
+
+      - name: Run Chrome probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/wsr-probe
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/wsr-probe-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 1
+          chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          "$chrome"             --headless=new             --no-sandbox             --disable-gpu             --virtual-time-budget=9000             --dump-dom             http://127.0.0.1:8000/             >/tmp/wsr-probe-dom.txt 2>/tmp/wsr-probe-chrome.log || true
+          cat /tmp/wsr-probe-dom.txt
+          grep -q 'PASS {' /tmp/wsr-probe-dom.txt
