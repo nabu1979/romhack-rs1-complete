@@ -51,7 +51,32 @@
       // The vendored webЯcade core's RWebAudio backend reads this exact global.
       window.readyAudioContext = audioContext;
     }
-    return audioContext.resume();
+    return audioContext;
+  }
+
+  function unlockAudio() {
+    try {
+      const context = ensureAudio();
+      // This method is intentionally called synchronously from the parent page's
+      // user click. Do not insert an await before calling it from wsr-player.js.
+      const promise = context.resume();
+      if (promise && typeof promise.catch === 'function') {
+        promise.catch(error => fail(new Error('音声再生を開始できません: ' + (error && error.message ? error.message : error))));
+      }
+      return context.state;
+    } catch (error) {
+      fail(error);
+      throw error;
+    }
+  }
+
+  async function requireRunningAudio() {
+    const context = ensureAudio();
+    if (context.state !== 'running') await context.resume();
+    if (context.state !== 'running') {
+      throw new Error('ブラウザが音声再生を許可していません。もう一度▶を押してください。');
+    }
+    return context;
   }
 
   function patchTrack(buffer, track) {
@@ -92,7 +117,7 @@
 
   async function play(buffer, track) {
     if (!coreReady) throw new Error('WSR再生エンジンはまだ準備中です。');
-    await ensureAudio();
+    await requireRunningAudio();
     clearAudio();
 
     if (!coreStarted) {
@@ -136,7 +161,7 @@
 
   async function resume() {
     if (!coreStarted) throw new Error('まだWSRを読み込んでいません。');
-    await ensureAudio();
+    await requireRunningAudio();
     window.Module._cmd_audio_start();
     window.Module._cmd_unpause();
     paused = false;
@@ -157,7 +182,7 @@
 
   async function restart() {
     if (!coreStarted) throw new Error('まだWSRを読み込んでいません。');
-    await ensureAudio();
+    await requireRunningAudio();
     if (startStateReady) window.Module._cmd_load_state();
     clearAudio();
     window.Module._cmd_audio_start();
@@ -212,7 +237,8 @@
     resume,
     stop,
     restart,
-    getStats: () => ({ coreReady, coreStarted, emulationActive, paused, startStateReady, audioCallbackCount, audioFrameCount, mainLoopCount, lastError })
+    unlockAudio,
+    getStats: () => ({ coreReady, coreStarted, emulationActive, paused, startStateReady, audioCallbackCount, audioFrameCount, mainLoopCount, audioContextState: audioContext ? audioContext.state : 'none', lastError })
   };
 
   const coreScript = document.createElement('script');
