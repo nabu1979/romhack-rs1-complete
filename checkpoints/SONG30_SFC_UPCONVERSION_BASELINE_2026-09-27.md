@@ -1,6 +1,8 @@
 # Song30 SFC up-conversion baseline checkpoint — 2026-09-27
 
-Status: **conversion policy approved; four-voice listening baseline accepted; Unit 5 still incomplete for real SFC-driver encoding/playback.**
+Status at this historical checkpoint: **conversion policy approved; four-voice listening baseline accepted; native manufacture then pending.**
+
+**Successor (2026-09-28):** Native SPC/WAV manufacture and bounded playback checks are complete; user listening is pending. Use `checkpoints/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md` for current state. Unit5 is not final PASS. The predecessor structural rest/tie inversion is corrected there; retain only its unaffected WSC evidence and revalidated size measurement.
 
 Starting main before this update:
 
@@ -14,7 +16,7 @@ Read in this order:
 2. `research/confirmed/SONG30_SFC_UPCONVERSION_EVIDENCE_2026-09-27.md`
 3. predecessor structural checkpoint: `research/confirmed/SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27.md`
 
-The predecessor 3,487-byte structural core remains valid only within its stated structural-measurement scope. Its old resume instruction to directly map WSC waveform/envelope behavior into SFC sound should not be used as the current conversion strategy.
+The predecessor size measurement is still 3,487 bytes after correction, but its original rest/tie encoding and old output hash are obsolete; see the successor report. Its old resume instruction to directly map WSC waveform/envelope behavior into SFC sound should not be used as the current conversion strategy.
 
 ## Approved baseline
 

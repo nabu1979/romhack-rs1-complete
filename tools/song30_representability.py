@@ -264,7 +264,7 @@ def make_sfc_core(tracks, lengths):
                     token_counts['octave'] += 1
             for i, part in enumerate(parts):
                 kind = 'rest' if pitch is None else 'note' if i == 0 else 'tie'
-                key_code = 13 if pitch is None else key if i == 0 else 12
+                key_code = 12 if pitch is None else key if i == 0 else 13
                 body.append(key_code*15 + lengths.index(part))
                 token_counts[kind] += 1
                 expected_segments.append([kind, pitch, part, tick])
@@ -295,7 +295,7 @@ def verify_sfc_core(core, metadata, tracks, lengths):
                     require(octave is not None, 'SFC octave undefined')
                     held_pitch = octave*12+key-10
                     kind = 'note'
-                elif key == 12:
+                elif key == 13:
                     require(held_pitch is not None, 'SFC tie without pitch')
                     kind = 'tie'
                 else:

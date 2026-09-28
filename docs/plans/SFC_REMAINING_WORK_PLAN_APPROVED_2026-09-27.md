@@ -27,7 +27,7 @@ Authoritative current progress:
 - Unit 2C: PASS for the approved expressibility/F5-bounded-audit exit condition. Scoped ROM-side F5 creation, WSC stat/action data, defense/resistance and dedicated-selector integration are demonstrated. Final RAM/data placement is a later integration concern.
 - Unit 3: PASS. Bounded loss, victory cleanup, and field-origin Sheraha battle return are demonstrated.
 - Unit 4: PASS. WSC-derived Sheraha name, image and palette are converted and displayed with a bounded original-enemy control.
-- Unit 5: in progress. WSC song30 parser/control-flow and structural core are verified. Shared SFC/WSC Battle 1, Battle 2 and Coup de Grace comparisons now constrain the conversion policy; the user approved a no-embellishment four-voice SFC-role baseline preview. Final SFC-driver encoding, exact playback controls, full converted size, transfer placement and in-game playback remain unresolved; not PASS.
+- Unit 5: in progress; first native RS1-driver four-voice SPC/WAV preview delivered (2026-09-28), awaiting user listening. 3,564-byte sequence/control data fits the original SPC song gap; 128-second native playback, pitch, loop and tie gates verified. Original driver/sample bytes unchanged. Final adoption and full-game transfer/selection/integration remain unverified; not final PASS. Current checkpoint: `checkpoints/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`.
 - Unit 6: in progress. Required provenance/dispatch/call-return mechanisms work in PoC form; final minimal overlay contract/layout is not frozen.
 - Unit 7: in progress. Transient context load/cleanup behavior is tested; persistent official event state and final RAM/flag placement remain.
 - Unit 8: not completed.
@@ -934,7 +934,7 @@ A local v4 preview using actual RS1 BRR samples was accepted by the user as evid
 
 G&S 6.5 does not supply a reusable Song 30 conversion in the checked original music pointer/waveform/sequence regions; those regions are byte-identical to the base ROM.
 
-Current Unit 5 resume point:
+Historical pre-manufacture resume point (superseded by the native-driver preview checkpoint below):
 
 1. encode the accepted four-voice mapping in the real SFC RS1 sequence/control format,
 2. convert timing into real SFC driver timing,
@@ -957,3 +957,17 @@ It does **not** approve:
 - final implementation start.
 
 Unit 10 requires a separate explicit user approval.
+
+## Unit 5 progress — 2026-09-28 first native-driver preview delivered
+
+The explicit Song30 manufacturing request authorized the first listening baseline. This bounded step is complete; it does not expand Unit10 or final-production approval.
+
+- `research/confirmed/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md` records implementation choices, native execution results, sizes, transfer limitations and existing-song non-impact.
+- `checkpoints/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md` is the current resume point and reproduction procedure.
+- Approved four-voice policy retained. Existing WSC parser, notes/rests, loops and duration partitioning reused.
+- Complete sequence/control size3,564 bytes at `$2000..$2DEB`; gap margin532 bytes; two dynamic samples end at `$6599`.
+- Saved SPC replayed128 seconds in original RS1 machine code/BRR/DSP emulation and separately loaded by system libgme. Two loop returns, pitches and tie gates checked.
+- The predecessor SFC structural probe had inverted rest/tie labels/opcodes. Corrected tool and newly named evidence retain the3,487-byte measurement; the old hash describes an obsolete specimen. WSC parser evidence is unaffected.
+- No ROM, original song, shared driver or BRR mutation; no game integration performed.
+- Stop here pending human listening. No extra sound adjustments, variants, inferred8ch, event integration or next major Unit in this work.
+- Next: record listening feedback and bound the next task. Recommended model for that review: GPT-6 Sol / Medium, subject to user choice.

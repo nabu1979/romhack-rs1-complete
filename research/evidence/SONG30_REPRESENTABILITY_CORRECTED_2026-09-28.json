@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "scope": "Unit5 partial: parser/control-flow and SFC structural core, not audio equivalence",
+  "sfc": {
+    "analysis_scale": 2,
+    "bootstrap_blocks": [
+      {
+        "header_file_offset": 132610,
+        "sha256": "989d826b85117b47187b90730ea22f2e8ed489407d0dd47bc51ff95b15351f4e",
+        "size": 4867,
+        "spc_end_exclusive": 6915,
+        "spc_start": 2048
+      },
+      {
+        "header_file_offset": 137481,
+        "sha256": "1818485073cae472b648e24c931833b2748c4caf3872aac067616e91f7501971",
+        "size": 48,
+        "spc_end_exclusive": 7984,
+        "spc_start": 7936
+      },
+      {
+        "header_file_offset": 137533,
+        "sha256": "f64d569e778d4d33313570069d50427ea501cd9424a3d0b05d5e095c766c2cfb",
+        "size": 3968,
+        "spc_end_exclusive": 65152,
+        "spc_start": 61184
+      },
+      {
+        "header_file_offset": 141505,
+        "sha256": "717ed0848a6cdcd80def20cbda97b5d211d0b586880da3183859f83ef55e5d81",
+        "size": 512,
+        "spc_end_exclusive": 61184,
+        "spc_start": 60672
+      },
+      {
+        "header_file_offset": 142021,
+        "sha256": "71648bd6d54d3dcdc7eca2ef0be3daeb48cd9a22f349cd0ca2f22400680a55d8",
+        "size": 6144,
+        "spc_end_exclusive": 18432,
+        "spc_start": 12288
+      },
+      {
+        "header_file_offset": 148169,
+        "sha256": "99e1a06fcc2fe1cdf4e9fad1d745d2432bd8d507dbf00d5e44767173d33c3d41",
+        "size": 64,
+        "spc_end_exclusive": 7744,
+        "spc_start": 7680
+      },
+      {
+        "header_file_offset": 148237,
+        "sha256": "ff04da1b7856a07b1d595128fc24498e85f9dd15677fab1da45bebde52a1d641",
+        "size": 1024,
+        "spc_end_exclusive": 60672,
+        "spc_start": 59648
+      },
+      {
+        "header_file_offset": 149265,
+        "sha256": "5bbac679b89cb27f00b0ded326bc70dfc5f25884be4c5567057a1d3adc378259",
+        "size": 32,
+        "spc_end_exclusive": 7776,
+        "spc_start": 7744
+      },
+      {
+        "header_file_offset": 149301,
+        "sha256": "05e77a37391c89fd9938ec4b5a44bfc0730da78cf3b382d2518322227a501dd9",
+        "size": 18,
+        "spc_end_exclusive": 7826,
+        "spc_start": 7808
+      }
+    ],
+    "command_pointer_table_spc": 6448,
+    "command_width_table_spc": 6540,
+    "core_bytes": 3487,
+    "core_gap_margin": 609,
+    "core_includes_header_bytes": 16,
+    "core_sha256": "202e1b8984a35140b5c03beaf85d37309a7bba84a2d107d00b35f5a24f9064a8",
+    "driver_spc_start": 2048,
+    "driver_transfer_header": 132610,
+    "duration_table": [
+      192,
+      144,
+      96,
+      64,
+      72,
+      48,
+      32,
+      36,
+      24,
+      16,
+      12,
+      8,
+      6,
+      4,
+      3
+    ],
+    "duration_table_spc": 6644,
+    "excluded": [
+      "tempo and hardware clock equivalence",
+      "instrument/waveform and tuning mapping",
+      "envelope/pitch modulation/volume commands",
+      "driver runtime/DSP/audio validation",
+      "music selection/upload integration"
+    ],
+    "gap_bytes": 4096,
+    "next_bootstrap_occupied_address": 12288,
+    "sequence_destination": 8192,
+    "unscaled_unrepresentable_durations": [
+      5
+    ]
+  },
+  "source_roms": {
+    "sfc": {
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "size": 1048576
+    },
+    "wsc": {
+      "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+      "size": 4194304
+    }
+  },
+  "status": "PASS for bounded checks; Unit5 remains incomplete",
+  "tracks": [
+    {
+      "channel": 0,
+      "command_counts": {
+        "80": 1,
+        "82": 1,
+        "8F": 1,
+        "9B": 1,
+        "9D": 1,
+        "9E": 1,
+        "9F": 1,
+        "A1": 16,
+        "A5": 1,
+        "AB": 1,
+        "AE": 8
+      },
+      "first_pass_ticks": 5265,
+      "intro_ticks": 1053,
+      "loop_marker": 51,
+      "loop_ticks": 4212,
+      "native_parser": {
+        "emulator": "Unicorn 2.1.4",
+        "fetch_trace_sha256": "4d0e01b38ba1baa58a39c93d2e166451549c16ff1b5ecf2776e12ff77aa43879",
+        "fetched_events": 413,
+        "global_timing_word_compared": true,
+        "immediate_control_fields_compared": [
+          0,
+          4,
+          5,
+          12,
+          14,
+          15,
+          16,
+          17,
+          46,
+          52,
+          56,
+          57
+        ],
+        "instructions": 29354,
+        "logical_ticks": 9477,
+        "loop_returns_observed": 2,
+        "mismatches": 0,
+        "note_or_rest_events": 363,
+        "note_trace_sha256": "85ab1d45471bd13128c8dc9d3527dd3cc0bf849050f154e38566cb2dfee47c70",
+        "post_note_channel_state_sha256": "c665440ab51f7865164075db2353d703895852f5a07970b837aaa054f6935d2b",
+        "stack_balanced": true
+      },
+      "note_or_rest_count": 186,
+      "sfc_core_bytes": 480,
+      "sfc_core_token_counts": {
+        "goto": 1,
+        "note": 166,
+        "octave": 28,
+        "rest": 55,
+        "tie": 200
+      },
+      "sfc_core_verification": {
+        "first_pass_segments": 421,
+        "first_pass_ticks": 10530,
+        "loop_ticks": 8424,
+        "mismatches": 0,
+        "original_source_note_onsets_compared": 166,
+        "second_loop_segments": 394
+      },
+      "source_bound": 440,
+      "source_parsed_end": 440,
+      "source_start": 13,
+      "token_count": 219
+    },
+    {
+      "channel": 1,
+      "command_counts": {
+        "80": 1,
+        "82": 1,
+        "9B": 1,
+        "9D": 6,
+        "9E": 6,
+        "9F": 1,
+        "A1": 2,
+        "A5": 1,
+        "AB": 1,
+        "AE": 3
+      },
+      "first_pass_ticks": 5265,
+      "intro_ticks": 1053,
+      "loop_marker": 655,
+      "loop_ticks": 4212,
+      "native_parser": {
+        "emulator": "Unicorn 2.1.4",
+        "fetch_trace_sha256": "1d9dc1c3470e90ea3494d604c983fbe86106cd8107008ad4264866c33b3b9172",
+        "fetched_events": 943,
+        "global_timing_word_compared": true,
+        "immediate_control_fields_compared": [
+          0,
+          4,
+          5,
+          12,
+          14,
+          15,
+          16,
+          17,
+          46,
+          52,
+          56,
+          57
+        ],
+        "instructions": 67949,
+        "logical_ticks": 9477,
+        "loop_returns_observed": 2,
+        "mismatches": 0,
+        "note_or_rest_events": 911,
+        "note_trace_sha256": "aa6d8448e077497c3cbd631ab76c54911ddb68e640af181b77eae2228baec9f1",
+        "post_note_channel_state_sha256": "f7c8a5bd21680c7dec66eb2a050ab313ed631c8ec209bbc94c22960f2728eefb",
+        "stack_balanced": true
+      },
+      "note_or_rest_count": 503,
+      "sfc_core_bytes": 1357,
+      "sfc_core_token_counts": {
+        "goto": 1,
+        "note": 425,
+        "octave": 232,
+        "rest": 142,
+        "tie": 323
+      },
+      "sfc_core_verification": {
+        "first_pass_segments": 890,
+        "first_pass_ticks": 10530,
+        "loop_ticks": 8424,
+        "mismatches": 0,
+        "original_source_note_onsets_compared": 425,
+        "second_loop_segments": 719
+      },
+      "source_bound": 1490,
+      "source_parsed_end": 1490,
+      "source_start": 440,
+      "token_count": 526
+    },
+    {
+      "channel": 2,
+      "command_counts": {
+        "80": 1,
+        "82": 1,
+        "8F": 1,
+        "94": 1,
+        "95": 2,
+        "9B": 1,
+        "9D": 11,
+        "9E": 12,
+        "9F": 12,
+        "A1": 2,
+        "A5": 1,
+        "AB": 4
+      },
+      "first_pass_ticks": 5265,
+      "intro_ticks": 1053,
+      "loop_marker": 1670,
+      "loop_ticks": 4212,
+      "native_parser": {
+        "emulator": "Unicorn 2.1.4",
+        "fetch_trace_sha256": "1a6e0acd7abac9b0d0252e54a6c28494ba757637d4770f618be6db1d0d24a732",
+        "fetched_events": 593,
+        "global_timing_word_compared": true,
+        "immediate_control_fields_compared": [
+          0,
+          4,
+          5,
+          12,
+          14,
+          15,
+          16,
+          17,
+          46,
+          52,
+          56,
+          57
+        ],
+        "instructions": 38767,
+        "logical_ticks": 9477,
+        "loop_returns_observed": 2,
+        "mismatches": 0,
+        "note_or_rest_events": 506,
+        "note_trace_sha256": "334857bf0c8ebf810ee7a1e875ad61adef0bca87b74b741bf692ad2e0b16a7cc",
+        "post_note_channel_state_sha256": "f48ba4b2c77466e6e2303d243b55aad6db3bfa792c9d7f59dc2dc6855dd53f96",
+        "stack_balanced": true
+      },
+      "note_or_rest_count": 294,
+      "sfc_core_bytes": 614,
+      "sfc_core_token_counts": {
+        "goto": 1,
+        "note": 222,
+        "octave": 24,
+        "rest": 123,
+        "tie": 218
+      },
+      "sfc_core_verification": {
+        "first_pass_segments": 563,
+        "first_pass_ticks": 10530,
+        "loop_ticks": 8424,
+        "mismatches": 0,
+        "original_source_note_onsets_compared": 222,
+        "second_loop_segments": 421
+      },
+      "source_bound": 2168,
+      "source_parsed_end": 2168,
+      "source_start": 1490,
+      "token_count": 343
+    },
+    {
+      "channel": 3,
+      "command_counts": {
+        "80": 1,
+        "82": 1,
+        "9B": 1,
+        "9D": 1,
+        "9E": 1,
+        "9F": 10,
+        "A1": 6,
+        "A5": 1,
+        "AB": 1
+      },
+      "first_pass_ticks": 5265,
+      "intro_ticks": 1053,
+      "loop_marker": 2346,
+      "loop_ticks": 4212,
+      "native_parser": {
+        "emulator": "Unicorn 2.1.4",
+        "fetch_trace_sha256": "e3c73dd7d1111e281634fb30628f9c5c28398b9bc15dc0efac056eafcf065fc0",
+        "fetched_events": 880,
+        "global_timing_word_compared": true,
+        "immediate_control_fields_compared": [
+          0,
+          4,
+          5,
+          12,
+          14,
+          15,
+          16,
+          17,
+          46,
+          52,
+          56,
+          57
+        ],
+        "instructions": 63059,
+        "logical_ticks": 9477,
+        "loop_returns_observed": 2,
+        "mismatches": 0,
+        "note_or_rest_events": 844,
+        "note_trace_sha256": "006c02f458a85a33c2309da87adfdcfd9806ae8036b77dde129e7f04219fd1c5",
+        "post_note_channel_state_sha256": "4677d44ae9e316669c2c3831b2eb482ecaba51d7ad2723eeafa62b13df4be056",
+        "stack_balanced": true
+      },
+      "note_or_rest_count": 463,
+      "sfc_core_bytes": 1020,
+      "sfc_core_token_counts": {
+        "goto": 1,
+        "note": 387,
+        "octave": 109,
+        "rest": 133,
+        "tie": 279
+      },
+      "sfc_core_verification": {
+        "first_pass_segments": 799,
+        "first_pass_ticks": 10530,
+        "loop_ticks": 8424,
+        "mismatches": 0,
+        "original_source_note_onsets_compared": 387,
+        "second_loop_segments": 657
+      },
+      "source_bound": 3132,
+      "source_parsed_end": 3131,
+      "source_start": 2168,
+      "token_count": 486
+    }
+  ],
+  "wsc_song": {
+    "bound": 3345468,
+    "bounded_bytes": 3132,
+    "durations": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      14,
+      15,
+      17,
+      18,
+      22,
+      23,
+      24,
+      29,
+      30,
+      36,
+      44,
+      45,
+      47,
+      58,
+      59,
+      81,
+      88,
+      108,
+      117
+    ],
+    "id": 48,
+    "native_driver_file_bank": 3407872,
+    "native_fixture_cs": 16384,
+    "sha256": "41f4fd9515d4e923846c195afb36a01f97c8661005ec88d45f57319228f154a5",
+    "source_offset": 3342336,
+    "timing_word_values": [
+      3962,
+      4015,
+      4069,
+      4096
+    ],
+    "unparsed_tail_bytes": 1,
+    "used_commands": [
+      "80",
+      "82",
+      "8F",
+      "94",
+      "95",
+      "9B",
+      "9D",
+      "9E",
+      "9F",
+      "A1",
+      "A5",
+      "AB",
+      "AE"
+    ],
+    "used_waveform_indices": [
+      1,
+      3
+    ],
+    "waveform_hashes": {
+      "1": "60c69a3e87bf5c4f1e546bec45f262690bcf5494c4ecac2616bf2f731afa152a",
+      "3": "a8faed6abbf35c12a4b26e40f6feb19d736d90045c83b9f9a31f638d323e6811"
+    },
+    "waveform_table_file_offset": 3426894
+  }
+}

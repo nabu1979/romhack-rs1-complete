@@ -1,0 +1,275 @@
+{
+  "status": "provisional real-driver listening baseline; not final adoption",
+  "source_roms": {
+    "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "sequence": {
+    "bytes": 3564,
+    "sha256": "ca6dc9015cdeb2b1a45e3d0a1aa275e0d59c3da68d17ef44bea167d128bc25fe",
+    "start": 8192,
+    "end_exclusive": 11756,
+    "remaining_bytes": 532,
+    "track_bytes": [
+      480,
+      1376,
+      697,
+      995
+    ]
+  },
+  "dynamic_samples": [
+    {
+      "program": 32,
+      "sample_id": 1,
+      "start": 18432,
+      "end": 22653,
+      "bytes": 4221,
+      "loop": 18459,
+      "tuning": 23,
+      "adsr": [
+        255,
+        224
+      ],
+      "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3"
+    },
+    {
+      "program": 33,
+      "sample_id": 8,
+      "start": 22653,
+      "end": 26010,
+      "bytes": 3357,
+      "loop": 25686,
+      "tuning": 255,
+      "adsr": [
+        255,
+        239
+      ],
+      "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691"
+    }
+  ],
+  "echo_region": [
+    49152,
+    59392
+  ],
+  "choices": {
+    "program": [
+      6,
+      33,
+      32,
+      32
+    ],
+    "pitch_correction": [
+      14,
+      38,
+      2,
+      2
+    ],
+    "volume": [
+      120,
+      165,
+      105,
+      115
+    ],
+    "volume_reference": [
+      7,
+      8,
+      9,
+      9
+    ],
+    "pan": [
+      64,
+      80,
+      32,
+      100
+    ],
+    "echo": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "tempo": {
+      "3962": 168,
+      "4015": 170,
+      "4069": 173,
+      "4096": 174
+    },
+    "source_tick_seconds": 0.01325,
+    "sfc_timer_seconds": 0.0045,
+    "duration_multiplier": 2
+  },
+  "native_verification": [
+    {
+      "channel": 0,
+      "segments": 834,
+      "note_attacks": 329,
+      "ties_checked": 422,
+      "last_tick": 19278,
+      "sequence_mismatches": 0,
+      "pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    },
+    {
+      "channel": 1,
+      "segments": 1647,
+      "note_attacks": 791,
+      "ties_checked": 601,
+      "last_tick": 19276,
+      "sequence_mismatches": 0,
+      "pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    },
+    {
+      "channel": 2,
+      "segments": 991,
+      "note_attacks": 377,
+      "ties_checked": 393,
+      "last_tick": 19188,
+      "sequence_mismatches": 0,
+      "pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    },
+    {
+      "channel": 3,
+      "segments": 1461,
+      "note_attacks": 704,
+      "ties_checked": 511,
+      "last_tick": 19188,
+      "sequence_mismatches": 0,
+      "pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    }
+  ],
+  "timing_verification": [
+    {
+      "channel": 0,
+      "native_model_max_error_seconds": 0.003133160086875364,
+      "wsc_continuous_reference_max_error_seconds": 0.048271551521736455,
+      "loop_boundaries": [
+        {
+          "tick": 2106,
+          "native_seconds": 14.0252587890625,
+          "wsc_continuous_reference_seconds": 14.025087301612562
+        },
+        {
+          "tick": 10530,
+          "native_seconds": 69.9244345703125,
+          "wsc_continuous_reference_seconds": 69.9488683914109
+        },
+        {
+          "tick": 18954,
+          "native_seconds": 125.8279228515625,
+          "wsc_continuous_reference_seconds": 125.87264948120924
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "native_model_max_error_seconds": 0.002843943851475572,
+      "wsc_continuous_reference_max_error_seconds": 0.049552801521755896,
+      "loop_boundaries": [
+        {
+          "tick": 2106,
+          "native_seconds": 14.02503515625,
+          "wsc_continuous_reference_seconds": 14.025087301612562
+        },
+        {
+          "tick": 10530,
+          "native_seconds": 69.924369140625,
+          "wsc_continuous_reference_seconds": 69.9488683914109
+        },
+        {
+          "tick": 18954,
+          "native_seconds": 125.827857421875,
+          "wsc_continuous_reference_seconds": 125.87264948120924
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "native_model_max_error_seconds": 0.003276955764093259,
+      "wsc_continuous_reference_max_error_seconds": 0.04952350464674282,
+      "loop_boundaries": [
+        {
+          "tick": 2106,
+          "native_seconds": 14.024685546875,
+          "wsc_continuous_reference_seconds": 14.025087301612562
+        },
+        {
+          "tick": 10530,
+          "native_seconds": 69.92417773437501,
+          "wsc_continuous_reference_seconds": 69.9488683914109
+        },
+        {
+          "tick": 18954,
+          "native_seconds": 125.827666015625,
+          "wsc_continuous_reference_seconds": 125.87264948120924
+        }
+      ]
+    },
+    {
+      "channel": 3,
+      "native_model_max_error_seconds": 0.004665744905807401,
+      "wsc_continuous_reference_max_error_seconds": 0.05114850464674703,
+      "loop_boundaries": [
+        {
+          "tick": 2106,
+          "native_seconds": 14.023751953125,
+          "wsc_continuous_reference_seconds": 14.025087301612562
+        },
+        {
+          "tick": 10530,
+          "native_seconds": 69.92340234375,
+          "wsc_continuous_reference_seconds": 69.9488683914109
+        },
+        {
+          "tick": 18954,
+          "native_seconds": 125.826890625,
+          "wsc_continuous_reference_seconds": 125.87264948120924
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "sample_rate": 32000,
+    "seconds": 128,
+    "channels": 2,
+    "peak": 13402,
+    "clipped_samples": 0,
+    "rms": 2228.6315890779665
+  },
+  "artifacts": {
+    "song30-provisional.spc": {
+      "bytes": 66048,
+      "sha256": "be18648fbae8f42367a75cd58e8be69cc3941f792775d257a0695b745b252eff"
+    },
+    "song30-provisional.wav": {
+      "bytes": 16384044,
+      "sha256": "203ada9c2e4136d366e3f92013a17fc99ca76450423082c6d95e942a23a134c7"
+    }
+  },
+  "original_roms_modified": false,
+  "driver_modified": false,
+  "samples_modified": false,
+  "driver_and_sample_RAM_bytes_unchanged_after_playback": true,
+  "game_integration_tested": false,
+  "hardware_tested": false,
+  "recorded_date": "2026-09-28",
+  "manufacturing_base_main": "9a38499d83de41774c459983e21a610fbb3fe852",
+  "publication_base_main": "8eba487f1c5ab3ae09626ec336bd196c433d58ab",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "rebuild_byte_identical": [
+    "song30.sequence",
+    "song30-provisional.spc",
+    "song30-provisional.wav"
+  ],
+  "limits": [
+    "provisional; human listening pending",
+    "SPC CPU/DSP fixture, not full SNES or Mesen",
+    "65816 bulk transfer and in-game song selection not exercised",
+    "WSC continuous-time reference, not a new real-hardware audio capture"
+  ]
+}

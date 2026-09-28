@@ -2,9 +2,11 @@
 
 Date: 2026-09-27  
 
-> **Successor note (2026-09-27):** The structural/parser evidence in this report remains valid within its stated scope. Its final resume guidance about directly continuing WSC waveform/envelope/pitch mapping is superseded by `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` and `checkpoints/SONG30_SFC_UPCONVERSION_BASELINE_2026-09-27.md`. Shared SFC/WSC battle-track comparison established that WSC waveform numbers are not invertible SFC instrument identities.
+> **Successor note (2026-09-27):** The WSC parser evidence remains valid. A later native-driver test found the SFC rest/tie inversion described in the correction below; do not treat the original SFC byte-consumer agreement as native validation. Its final resume guidance about directly continuing WSC waveform/envelope/pitch mapping is superseded by `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` and `checkpoints/SONG30_SFC_UPCONVERSION_BASELINE_2026-09-27.md`. Shared SFC/WSC battle-track comparison established that WSC waveform numbers are not invertible SFC instrument identities.
 
 Starting main: `09b30a345bf3e89f530412138d647a85f3f8b5c7`
+
+> **訂正（2026-09-28）:** 原版RS1ではrest=`B4..C2`、tie=`C3..D1`。旧builderとconsumerの共通誤りにより逆の符号を確認済みと記した。toolを訂正し、人工列の原版CPU/DSP試験と従来probe再実行で検証した。WSC側は影響なし。旧core hashは歴史的誤符号の試作を指し、再生入力に使わない。訂正後も3,487 bytes、hashは `202e1b8984a35140b5c03beaf85d37309a7bba84a2d107d00b35f5a24f9064a8`。現在の実driver試聴版は別の3,564-byte列。詳細は `research/confirmed/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`、訂正後証拠は `research/evidence/SONG30_REPRESENTABILITY_CORRECTED_2026-09-28.json`。
 
 ## 結論と適用範囲
 
@@ -98,7 +100,7 @@ Unicorn `2.1.4` / x86 16-bitで、原版ROM bytesを次の配置に置いた。
 - command dispatch table: SPC `$1930`; 引数長表: `$198C`。
 - `EB`: octave setter `$0F31`。
 - `F1`: absolute sequence jump `$100F`。
-- note code `00..B3`、tie `B4..C2`、rest `C3..D1`の原版読出し/先読み経路を確認。
+- note code `00..B3`、rest `B4..C2`、tie `C3..D1`。初稿はrest/tieを逆に記していたため上記訂正を適用する。
 - main CPU file `$0201D4`が曲転送先`$2000`を設定する。
 - bootstrap file `$022AC5`のblockがSPC `$3000..$47FF`へ6,144 bytesを転送する。`$4800`まで曲領域として使えると解釈してはならない。
 

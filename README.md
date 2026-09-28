@@ -69,7 +69,15 @@ SFC側では少なくとも次を確認済み。
 
 G&S 6.5の確認済み原版音楽領域には曲30変換データはなく、今回の変換を既存パッチから流用する方針にはしない。
 
-次は変換方針を再設計せず、承認済み4声baselineを**実際のSFC RS1 sequence/driverへ符号化し、実時間、最終bytes、SPC転送条件、実再生、既存曲非影響**を検証する。この調査は上記9/23の統合済みROM状態をまだ変更していない。
+**2026-09-28更新：承認済み4声baselineの最初の原版SFC driver試聴版を製造し、SPC/WAVを提供済み。現在はユーザー試聴待ち。** 原版SPC700 driver・BRR・DSP経路（libgme）で128秒、2回のloop復帰を検証した。sequence/controlは3,564 bytes、曲領域残余532 bytes。原版driver/sample bytesと入力ROMは変更していない。単位5全体の最終PASS・最終採用・ゲーム内統合とは区別する。
+
+- 現在の再開地点: `checkpoints/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`
+- 製造・検証・技術的選択: `research/confirmed/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`
+- builder: `tools/song30_native_preview.py`
+
+旧SFC構造試作のrest/tie符号は逆だったため訂正した（正しくはrest=`B4..C2`, tie=`C3..D1`）。WSC parser・note/loop解析は維持。旧試作のhashと確認範囲の訂正は上記reportを参照する。
+
+次はユーザーの試聴結果を記録し、次の作業範囲を決める。試聴前の追加調整・別アレンジ・推定8ch化・シェラハ戦への統合・Unit10へ進まない。上記9/23の統合済みROM状態は変更していない。
 
 ## 現在の主な残作業
 

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "original driver: C3 tie / B4 rest",
+    "status": "PASS",
+    "decoded_segments": 4,
+    "note_attacks": 2
+  },
+  {
+    "name": "original Battle2 sequence/sample startup",
+    "status": "PASS",
+    "active_voice_mask": 255,
+    "dynamic_samples": 7,
+    "peak": 18511
+  },
+  {
+    "name": "reject altered native pitch opcode",
+    "status": "PASS",
+    "reason": "native sequence mismatch ch0"
+  },
+  {
+    "name": "system libgme C API SPC playback",
+    "status": "PASS",
+    "seconds": 128,
+    "peak": 18741
+  }
+]

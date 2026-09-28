@@ -1559,3 +1559,14 @@
 - SFC構造試作は3,487 bytes、原版bootstrap配置から見た4,096-byte gapに対して609 bytes残る。音色・tempo・envelope・modulationを含めた総容量は未確定。
 - 完全IRや試作楽曲binaryはcommitせず、ROM入力で再生成するスクリプト、限定summary、hash、再現手順を保存。
 - 単位5は進行中。確認済み部分だけを`research/confirmed/SONG30_STRUCTURE_AND_SFC_CORE_2026-09-27.md`へ記録。最終実装の承認境界は維持。
+
+## 曲30の原版driver製造・試聴引き渡し — 2026-09-28
+
+- 対象: `research/confirmed/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md` / `checkpoints/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`。
+- 承認済み4声baselineを維持し、既存WSC parser・音符/休符・loop・duration分割を再利用。原版SFC driver/BRR/DSP経路で128秒のSPC/WAVを製造・検証。
+- sequence/control3,564 bytes、SPC `$2000..$2DEB`、残余532 bytes。dynamic BRR7,578 bytesは `$4800..$6599`。
+- 原版CPUの4,933 segments /2,201 attacks一致、1,927 tie境界の不要KOFFなし、2回loop復帰。保存SPCの別libgme API再生、pin済みbackend再buildでのbyte再現も確認。
+- 原版driver/sample bytes・入力ROM・既存曲を変更していない。ゲーム内転送/曲選択/イベント統合・実機音声・人間の聴感は未確認。
+- **訂正:** 旧SFC構造probeのrest/tie符号が逆だった。正しくはrest=`B4..C2`、tie=`C3..D1`。builder/consumerを訂正。旧JSON/hashは歴史的記録として残し、訂正後証拠を `*_CORRECTED_2026-09-28.json` に保存。WSC parser証拠と訂正後3,487-byte容量値は維持。
+- ROM、完全IR、楽曲binary、raw trace、SPC/WAVはcommitせず、再現script・集約検証・hashを保存。ユーザー向け試聴ファイルは別途提供済み。
+- Unit5は「最初の実driver試聴版を提供、ユーザー試聴待ち」。最終完成・採用・Unit10承認ではない。この境界で停止。
