@@ -1,0 +1,292 @@
+{
+  "source": {
+    "name": "HCS Forum – fully titled and timed playlist for Romancing SaGa WSC",
+    "url": "https://www.hcs64.com/mboard/forumlong.php?showpage=11&showthread=39",
+    "postedBy": "Warpstar",
+    "postedDate": "2009-02-26",
+    "note": "Community-maintained WSR archive playlist; not an official Square Enix track list."
+  },
+  "normalization": "display title is shortened to match the existing SFC/SPC title style where an equivalent title exists; sourceTitle preserves the HCS playlist wording.",
+  "tracks": [
+    {
+      "selector": "22",
+      "title": "Overture (part 1)",
+      "sourceTitle": "Opening Overture - Dawn of the Romance (Overture - Opening Theme) (part 1)",
+      "duration": "1:22",
+      "fade": 0
+    },
+    {
+      "selector": "18",
+      "title": "Overture (part 2)",
+      "sourceTitle": "Opening Overture - Dawn of the Romance (Overture - Opening Theme) (part 2)",
+      "duration": "1:43",
+      "fade": 10
+    },
+    {
+      "selector": "1F",
+      "title": "Theme of Albert",
+      "sourceTitle": "Theme of Albert - The Young Nobleman (Albert)",
+      "duration": "1:14",
+      "fade": 10
+    },
+    {
+      "selector": "14",
+      "title": "Theme of Sif",
+      "sourceTitle": "Theme of Sif - Warrior of the Iced Land (Sif)",
+      "duration": "1:32",
+      "fade": 10
+    },
+    {
+      "selector": "07",
+      "title": "Theme of Claudia",
+      "sourceTitle": "Theme of Claudia - Song of the Nature (Claudia)",
+      "duration": "1:27",
+      "fade": 10
+    },
+    {
+      "selector": "10",
+      "title": "Theme of Gray",
+      "sourceTitle": "Theme of Gray - Adventurous Spirit (Gray)",
+      "duration": "1:14",
+      "fade": 10
+    },
+    {
+      "selector": "17",
+      "title": "Theme of Jamil",
+      "sourceTitle": "Theme of Jamil - Hello My Friends! (Jamil)",
+      "duration": "1:56",
+      "fade": 10
+    },
+    {
+      "selector": "01",
+      "title": "Theme of Aisha",
+      "sourceTitle": "Theme of Aisha - Out in the Steppe (Aisha)",
+      "duration": "1:50",
+      "fade": 10
+    },
+    {
+      "selector": "0B",
+      "title": "Theme of Barbara",
+      "sourceTitle": "Theme of Barbara - Dance Through The Road (Barbara)",
+      "duration": "1:05",
+      "fade": 10
+    },
+    {
+      "selector": "09",
+      "title": "Theme of Captain Hawk",
+      "sourceTitle": "Theme of Captain Hawk - Ladyluck (Captain Hawk)",
+      "duration": "1:02",
+      "fade": 10
+    },
+    {
+      "selector": "0E",
+      "title": "Step Into the Unknown",
+      "sourceTitle": "Step into the Unknown (Dungeon 1)",
+      "duration": "2:04",
+      "fade": 10
+    },
+    {
+      "selector": "02",
+      "title": "The Conflict",
+      "sourceTitle": "The Conflict (Battle 1)",
+      "duration": "1:37",
+      "fade": 10
+    },
+    {
+      "selector": "1D",
+      "title": "Victory!",
+      "sourceTitle": "Victory!",
+      "duration": "0:31",
+      "fade": 10
+    },
+    {
+      "selector": "03",
+      "title": "Glory of the Knight",
+      "sourceTitle": "Glory of the Knight",
+      "duration": "2:43",
+      "fade": 10
+    },
+    {
+      "selector": "19",
+      "title": "The Salute",
+      "sourceTitle": "The Salute (Title Acquisition)",
+      "duration": "0:15",
+      "fade": 0
+    },
+    {
+      "selector": "1C",
+      "title": "Sailing the Ocean",
+      "sourceTitle": "Sailing the Ocean (Voyage)",
+      "duration": "1:32",
+      "fade": 10
+    },
+    {
+      "selector": "0C",
+      "title": "Palace of the Dream",
+      "sourceTitle": "Palace of the Dream (Palace Theme)",
+      "duration": "1:43",
+      "fade": 10
+    },
+    {
+      "selector": "11",
+      "title": "Crystal City",
+      "sourceTitle": "Crystal City",
+      "duration": "1:26",
+      "fade": 10
+    },
+    {
+      "selector": "06",
+      "title": "Lost in the Forest",
+      "sourceTitle": "Lost in the Forest (Forest of Illusion)",
+      "duration": "1:31",
+      "fade": 10
+    },
+    {
+      "selector": "0F",
+      "title": "The Conspiracy",
+      "sourceTitle": "The Conspiracy (Dungeon 2)",
+      "duration": "0:41",
+      "fade": 10
+    },
+    {
+      "selector": "13",
+      "title": "Hurry Out!",
+      "sourceTitle": "Hurry Out! (Escape!)",
+      "duration": "0:39",
+      "fade": 10
+    },
+    {
+      "selector": "1A",
+      "title": "Shop Around the Town!",
+      "sourceTitle": "Shop Around the Town! (South Estermil)",
+      "duration": "1:07",
+      "fade": 10
+    },
+    {
+      "selector": "05",
+      "title": "Horrible Shadow",
+      "sourceTitle": "Horrible Shadow (Sewers)",
+      "duration": "1:25",
+      "fade": 10
+    },
+    {
+      "selector": "1B",
+      "title": "Dim Gleam of Emerald",
+      "sourceTitle": "Dim Gleam of Emerald (Island of Magic)",
+      "duration": "1:20",
+      "fade": 10
+    },
+    {
+      "selector": "16",
+      "title": "The Four Wills",
+      "sourceTitle": "The Four Wills (Four Kings' Dungeon)",
+      "duration": "1:37",
+      "fade": 10
+    },
+    {
+      "selector": "15",
+      "title": "Beat Them Up!",
+      "sourceTitle": "Beat Them Up! (Battle 2)",
+      "duration": "2:52",
+      "fade": 10
+    },
+    {
+      "selector": "12",
+      "title": "A Requiem",
+      "sourceTitle": "A Requiem",
+      "duration": "1:04",
+      "fade": 10
+    },
+    {
+      "selector": "04",
+      "title": "Deserted Village",
+      "sourceTitle": "Deserted Village (Brokenhearted Aisha)",
+      "duration": "2:14",
+      "fade": 10
+    },
+    {
+      "selector": "08",
+      "title": "Theme of Solitude",
+      "sourceTitle": "Theme of Solitude",
+      "duration": "1:52",
+      "fade": 10
+    },
+    {
+      "selector": "00",
+      "title": "Destined Fate",
+      "sourceTitle": "Destined Fate (Ordeal)",
+      "duration": "2:43",
+      "fade": 10
+    },
+    {
+      "selector": "23",
+      "title": "Heartful Tears",
+      "sourceTitle": "Heartful Tears (Wipe Your Tears Away)",
+      "duration": "2:16",
+      "fade": 10
+    },
+    {
+      "selector": "1E",
+      "title": "The Forbidden Realm",
+      "sourceTitle": "The Forbidden Realm (Last Dungeon)",
+      "duration": "1:15",
+      "fade": 10
+    },
+    {
+      "selector": "29",
+      "title": "Beat of the Evil",
+      "sourceTitle": "Beat of the Evil (Devil Revival)",
+      "duration": "1:14",
+      "fade": 10
+    },
+    {
+      "selector": "25",
+      "title": "Coup de Grace",
+      "sourceTitle": "Coup de Grace (Decisive Battle! Saruuin)",
+      "duration": "2:24",
+      "fade": 10
+    },
+    {
+      "selector": "2A",
+      "title": "Ending Theme (part 1)",
+      "sourceTitle": "Ending Theme - The SaGa (Ending Theme) (part 1)",
+      "duration": "4:16",
+      "fade": 10
+    },
+    {
+      "selector": "20",
+      "title": "Ending Theme (part 2)",
+      "sourceTitle": "Ending Theme - The SaGa (Ending Theme) (part 2)",
+      "duration": "1:58",
+      "fade": 0
+    },
+    {
+      "selector": "21",
+      "title": "Ending Theme (part 3)",
+      "sourceTitle": "Ending Theme - The SaGa (Ending Theme) (part 3)",
+      "duration": "3:36",
+      "fade": 0
+    },
+    {
+      "selector": "26",
+      "title": "Barbara's Tango",
+      "sourceTitle": "Barbara's Tango (Tango Frontier)",
+      "duration": "0:18",
+      "fade": 0
+    },
+    {
+      "selector": "0D",
+      "title": "Good Night!",
+      "sourceTitle": "Good Night!",
+      "duration": "0:06",
+      "fade": 0
+    },
+    {
+      "selector": "30",
+      "title": "Battle with Sherah",
+      "sourceTitle": "Battle with Sherah",
+      "duration": "2:06",
+      "fade": 10
+    }
+  ]
+}
