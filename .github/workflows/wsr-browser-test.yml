@@ -46,9 +46,16 @@ jobs:
           for needle in [
               'assets/audio/wsr/wsr-player.js',
               'id="wsrPlay"',
-              'WSC / WSR selector $00–$FF',
+              'WSC / WSR 40 tracks',
           ]:
               assert needle in html, needle
+          import json
+          meta=json.loads(Path('tools/rs1-save-viewer/research/wsr-tracks.json').read_text())
+          assert len(meta['tracks']) == 40
+          selectors=[t['selector'] for t in meta['tracks']]
+          assert len(set(selectors)) == 40
+          assert selectors[-1] == '30'
+          assert meta['tracks'][-1]['title'] == 'Battle with Sherah'
           print('PASS static WSR checks')
           PY
           node --check tools/rs1-save-viewer/assets/audio/wsr/wsr-player.js
