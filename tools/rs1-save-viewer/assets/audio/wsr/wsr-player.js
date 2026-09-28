@@ -24,6 +24,9 @@
   let paused = false;
   let stopped = true;
 
+  playButton.disabled = true;
+  restartButton.disabled = true;
+
   function hexTrack(track) {
     return '$' + Number(track).toString(16).toUpperCase().padStart(2, '0');
   }
@@ -83,6 +86,8 @@
 
   function destroyRuntime() {
     runtimeReady = false;
+    playButton.disabled = true;
+    restartButton.disabled = true;
     loadedTrack = null;
     playing = false;
     paused = false;
@@ -202,6 +207,8 @@
     const track = loadedTrack === null ? selectedTrack() : loadedTrack;
     if (data.type === 'ready') {
       runtimeReady = true;
+      playButton.disabled = false;
+      restartButton.disabled = false;
       message(trackLabel(selectedTrack()) + ' — 停止中');
       return;
     }
