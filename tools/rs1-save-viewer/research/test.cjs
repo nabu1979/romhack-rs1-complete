@@ -46,6 +46,7 @@ const sprites = element => walk(element).filter(child => child.className === 'sp
 assert.equal(sprites(elements.characterGallery).length, 8);
 assert(sprites(elements.characterGallery).every(sprite => sprite.height === 25));
 assert.equal(elements.musicSelect.children.length, 42);
+assert.deepEqual(Array.from(elements.musicSelect.children, option => Number(option.value)), [33,24,31,20,7,16,23,1,11,9,14,2,29,3,25,28,12,17,6,15,19,26,5,27,22,21,18,4,8,0,35,30,41,37,42,32,39,38,13,10,34,40]);
 assert.equal(elements.musicSelect.value, '31');
 assert(elements.musicPrev && elements.musicPlay && elements.musicNext);
 assert(elements.wsrPrev && elements.wsrPlay && elements.wsrNext);
@@ -55,7 +56,7 @@ assert(!html.includes('class="loop-control"'));
 assert(!elements.wsrStop && !elements.wsrRestart);
 assert(!elements.musicStatus && !elements.wsrStatus);
 elements.musicPrev.listeners.click();
-assert.equal(elements.musicSelect.value, '30');
+assert.equal(elements.musicSelect.value, '24');
 elements.musicNext.listeners.click();
 assert.equal(elements.musicSelect.value, '31');
 elements.musicSelect.value = '2'; elements.musicSelect.listeners.change();
