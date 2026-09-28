@@ -79,7 +79,7 @@ G&S 6.5の確認済み原版音楽領域には曲30変換データはなく、�
 
 原版65816による曲転送、ゲーム内選曲・シェラハ戦接続・回帰試験は未確認であり、曲そのものの評価と区別する。次の研究区間はUnit 6の最小overlay契約・provenance/ABIの収束。Unit 10のfinal implementationは別途明示承認が必要。上記9/23の統合済みROM状態は変更していない。
 
-**Unit 6の2026-09-28部分成果：**9/23の既知正常ZIP・原版ROM・traceを限定再照合し、元会話入口のguard、子・native・戦闘文脈の保持、勝利後の新しい会話開始、対象外NPC画面一致を確認。最終RAM配置・root再利用・ABI/割込み・全対象経路は未確認で、Unit 6は未PASS。`research/confirmed/SFC_UNIT6_OVERLAY_BOUNDARY_REVIEW_2026-09-28.md` と `checkpoints/UNIT6_OVERLAY_CONTRACT_PARTIAL_2026-09-28.md` に再開点を記録。
+**Unit 6の2026-09-28実行確認：**9/23の既知正常試作を同一hashで復元し、追加会話終了後の次root生成と、明示ID fixtureによる原版 `0204→0232→0230→00FF→終了` を実行比較した。共通hookのCPU/文脈、会話中・終了後の全WRAM、画面RGBが未改変原版ROMと一致。coreの未初期化read診断は記録しており原因未確定。最終RAM・全hook ABI・割込み/再入・他対象経路は未確認で、Unit 6全体は未PASS。現在の再開地点は `checkpoints/UNIT6_NEXT_ROOT_RUNTIME_2026-09-28.md`、確認済み範囲は `research/confirmed/SFC_UNIT6_NEXT_ROOT_RUNTIME_2026-09-28.md`。
 
 ## 現在の主な残作業
 

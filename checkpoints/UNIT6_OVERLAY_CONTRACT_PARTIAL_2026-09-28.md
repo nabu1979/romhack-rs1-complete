@@ -35,3 +35,7 @@ Unit 6では、9/11の論理契約候補を9/12自然復帰、9/15 battle contex
 - 次回はroot再利用/終了・標的外fallbackの一経路を優先し、必要なら9/23ビルダーの局所補助を使う。Unit 6のprovenance/ABI/context寿命/差分を全部満たすまでPASSにしない。
 
 次回推奨: **GPT-6 Astra / High**。rootとnested経路の未確定条件が相互依存し、hook ABIと元挙動を同時に比較する逆解析が必要。最終選択は次Work開始前にユーザーが行う。
+
+## 後続の限定実行確認
+
+2026-09-28の継続Workで、次rootの対象再会話と、原版IDを一度だけ渡すfixtureの原版解決・終了を動的確認した。本文の「新しい動的試作はない」「次回はroot再利用を確認」は本書作成時点の履歴。現在の再開地点は `checkpoints/UNIT6_NEXT_ROOT_RUNTIME_2026-09-28.md`。Unit 6全体は引き続き未PASSで、9/11 root未完了試験や全root一般解を遡って完了扱いしない。
