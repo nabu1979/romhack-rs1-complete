@@ -20,7 +20,7 @@
 - `UNIT6_resolver_abi_checkpoint_2026-09-29.zip`
 - Library file ID `libfile_71cf8966deb88191a10f631f96a3360d`
 - 731,952 bytes / SHA-256 `1bb3afd9126db8764768afec7fbb301c99327c386d12b927e9b029e0c6e8541c`
-- 84 entries、ZIP CRC PASS。20実行のtrace、全WRAM snapshot、job、runner log、環境・実行manifest、結果JSONおよび各ファイルhashのmanifest。旧検証器が人工条件のdead-stack差を全WRAM不一致として止めたrun logも保存し、最終判定は修正済み検証器で`--verify-only`した結果を参照。
+- 84 entries、ZIP CRC PASS。20実行のtrace、全WRAM snapshot、job、runner log、環境・実行manifest、結果JSONおよび各ファイルhashのmanifest。最終判定は人工条件のdead-stack差を明示的に記録する検証器で`--verify-only`した結果を参照。初回の過度に厳しい全WRAM一致判定は不採用。
 
 ## 再現
 
