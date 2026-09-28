@@ -45,6 +45,17 @@ The WSR path uses WebAssembly and is intended for HTTP(S) hosting. The SRM reade
 
 ## Verification
 
-`research/wsr-selftest.html` is a browser self-test. It loads the same runtime and WSR, selects `0x30`, runs the emulation loop, and reports PASS only when the runtime advances and WonderSwan audio callbacks are observed.
+`research/wsr-selftest.html` is a browser self-test. It loads the same runtime and WSR, selects `0x30`, exercises play / pause / resume / restart / stop, and reports PASS only when the runtime advances and WonderSwan audio callbacks are observed.
 
-Do not treat the feature as merged/confirmed on `main` until this browser test and manual listening are complete.
+Automated browser test PASS on 2026-09-28 (GitHub Actions run `36369484634`):
+
+- initial play: 112 emulation loops / 112 audio callbacks / 82,293 audio frames
+- pause: loop and audio callback counts remained unchanged
+- resume: counts advanced to 175 / 175
+- restart: counts advanced to 237 / 237
+- stop: paused state confirmed with counts unchanged
+- runtime error: none
+
+This verifies browser execution through the WonderSwan core and audio generation. It does **not** substitute for human listening: audible content, musical correctness, and whether the selected song is perceptually the intended Battle with Sherah remain to be checked by the user.
+
+Do not treat the feature as merged/confirmed on `main` until manual listening is complete.
