@@ -14,88 +14,100 @@ Current source:
 
 ## WSR selector model
 
-The WSR footer stores a one-byte initial song number, and the player starts the V30MZ with the requested song number in AX. The WSR format does not contain a song count or a built-in track-title table.
+The WSR footer stores a one-byte initial song number. Full Mednafen detects the `WSRF` footer and, on reset, loads the selected song number into the V30MZ AX register before execution.
 
-For that reason the viewer exposes the complete one-byte selector range:
+The WSR format does not contain a song count or built-in track-title table. The viewer therefore exposes the complete one-byte selector range:
 
-- `$00` through `$FF` (256 selector values)
+- `$00` through `$FF`
 - `$30` is labeled `Battle with Sherah` because that mapping is confirmed by the supplied M3U
 - unknown selectors are shown by number only
-- unused selectors, duplicate aliases, or silent selectors may exist; the viewer does not guess which are musically valid
+- unused selectors, aliases, or silent selectors may exist; the viewer does not guess which are valid tracks
 
-If a complete M3U/catalog is obtained later, selector labels can be added without changing the playback architecture.
+If a complete M3U/catalog is obtained later, selector labels can be added without changing playback architecture.
 
 ## Architecture
 
-The existing SPC player remains unchanged. WSR playback runs in a small same-origin iframe so that the Emscripten globals (`Module`, `FS`, emulator callbacks) cannot collide with the SPC player.
+The existing SPC player remains unchanged. WSR playback runs in a same-origin hidden iframe so its Emscripten globals and audio runtime remain isolated from the SPC player.
 
 ```
 index.html
   -> assets/audio/wsr/wsr-player.js
       -> hidden wsr-runtime.html
           -> wsr-runtime.js
-              -> vendor/wsr/mednafen_wswan_libretro.js
-              -> vendor/wsr/mednafen_wswan_libretro.wasm
+              -> vendor/wsr/mednafen.js
+              -> vendor/wsr/mednafen.wasm
+              -> full Mednafen WonderSwan WSR handling
+              -> PCM callback
               -> Web Audio API
 ```
 
-The WSR file itself is retained unchanged in the repository. On playback, a copy is made in browser memory and the WSR footer's initial song selector byte is set to the selected value. The original file bytes are not modified or written back.
+The WSR file itself is retained unchanged in the repository. On playback, a copy is made in browser memory and the WSR footer's initial song selector byte is set to the selected value. The original file is never rewritten.
 
-The selector offset follows the WSR footer: footer starts at `fileSize - 0x20`, selector byte at footer `+0x05`.
+The selector offset is footer start `fileSize - 0x20`, byte `+0x05`.
+
+## Why full Mednafen is required
+
+The first prototype used the browser build of Libretro Beetle WonderSwan. That was an implementation mistake.
+
+The inspected Beetle fork contains WSR-oriented ROM-size padding but does not include full Mednafen's WSR startup state. In particular it did not:
+
+- detect `WSRF` and enter WSR mode
+- retain a current WSR song number
+- set V30MZ AX to that song number during reset
+
+As a result, the prototype could advance the emulator and invoke audio callbacks while still producing silent PCM. The original CI only counted callbacks and therefore falsely passed.
+
+Full Mednafen explicitly implements WSR detection and WSR reset semantics. It replaced the Beetle prototype.
 
 ## Track switching
 
-A running WonderSwan core cannot simply reuse the previous initial state for a different selector because the song number is consumed during startup. Therefore:
+The song selector is consumed during startup. Therefore:
 
-- restart/stop/pause of the same selector reuse the initial emulation state
-- changing to a different selector destroys the hidden runtime iframe
+- pause/resume/restart/stop of the same selector reuse an initial Mednafen state
+- changing selector destroys the hidden runtime and starts a clean Mednafen instance
 - the new runtime loads a fresh in-memory WSR copy with the newly selected footer byte
 - the original WSR file remains unchanged
-
-This isolates each selector's startup state and avoids cross-track contamination.
 
 ## Controls
 
 - selector dropdown: `$00` through `$FF`
 - play / pause
 - stop
-- restart from the selected track's initial emulation state
+- restart from the selected track's initial state
 
 ## Browser constraints
 
-The WSR path uses WebAssembly and is intended for HTTP(S) hosting. The SRM reader remains independent and read-only. Direct `file://` use is not supported for WSR playback.
+WSR playback uses WebAssembly and Web Audio and is intended for HTTP(S) hosting. Direct `file://` use is not supported.
+
+The runtime is created before playback and play/restart remain disabled until ready. `unlockAudio()` is called synchronously inside the user's click before asynchronous work, preserving Chrome's transient user-gesture audio permission.
 
 ## Verification
 
-`research/wsr-selftest.html` verifies WSR execution in a real headless browser.
+The current CI requires actual non-zero PCM, not just callback activity.
 
-The test starts fresh runtimes for selector `$00` and selector `$30`, confirming that both selector values can be injected independently and that the WonderSwan core advances and emits audio callbacks.
+Verified 2026-09-28 using full Mednafen and selector `$30`:
 
-The transport test for `$30` also checks play / pause / resume / restart / stop.
+- callbacks: 384 after the initial playback interval
+- PCM samples: 244,112
+- non-zero PCM samples: 230,214
+- maximum absolute sample: 12,951
+- refresh rate: 75.5 Hz
+- runtime error: none
+- pause / resume / restart / stop: passed
 
-A passing automated test proves browser execution and audio generation. It does **not** prove that every one of the 256 selector values maps to a distinct valid musical track. The WSR format itself does not provide that metadata. Human listening or an authoritative M3U/catalog is still needed to identify and name the valid repertoire.
+An earlier isolated full-Mednafen probe also produced 510,683 non-zero samples with maximum amplitude 12,951.
 
-Do not treat the feature as merged/confirmed on `main` until manual listening is complete.
+These checks prove that selector `$30` generates non-silent PCM in the browser runtime. They still do not substitute for human listening to confirm perceptual/musical correctness.
 
-
-## Real-browser audio permission
-
-The first browser implementation passed CI with Chrome's autoplay restriction disabled. That did not prove that a normal interactive browser would allow Web Audio playback.
-
-The current implementation therefore:
-
-- creates the WSR runtime before playback and disables the play/restart buttons until the runtime is ready
-- calls `unlockAudio()` synchronously from the user's actual play/restart click, before any `await`, fetch, or other promise boundary
-- gives the hidden same-origin iframe `allow="autoplay"`
-- reports an explicit error if the audio context is still not running after the user gesture
-
-This must still be confirmed by manual listening in a normal browser.
+The CI uses a PCM-only test mode to separate core output verification from Chrome autoplay policy. Normal playback does not use that mode.
 
 ## IIS
 
-For local IIS testing the viewer includes `web.config` with explicit MIME mappings:
+For local IIS testing the viewer includes `web.config`:
 
 - `.wasm` -> `application/wasm`
 - `.wsr` -> `application/octet-stream`
 
-This avoids IIS rejecting the two WSR playback resources as unknown static file types.
+## Merge condition
+
+Do not treat the feature as confirmed on `main` until the user has heard the WSR successfully in a normal browser and confirmed that `$30` is the intended Battle with Sherah.
