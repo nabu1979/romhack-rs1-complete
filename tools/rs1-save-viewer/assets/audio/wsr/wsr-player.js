@@ -4,9 +4,49 @@
   const WSR_FILE = 'assets/audio/wsr/SWJ-SQRC07.wsr';
   const DEFAULT_TRACK = 0x30;
   const RUNTIME_URL = 'assets/audio/wsr/wsr-runtime.html';
-  const KNOWN_TITLES = new Map([
-    [0x30, 'Battle with Sherah']
-  ]);
+  const WSR_TRACKS = [
+    { track: 0x22, title: 'Overture (part 1)', duration: '1:22' },
+    { track: 0x18, title: 'Overture (part 2)', duration: '1:43' },
+    { track: 0x1F, title: 'Theme of Albert', duration: '1:14' },
+    { track: 0x14, title: 'Theme of Sif', duration: '1:32' },
+    { track: 0x07, title: 'Theme of Claudia', duration: '1:27' },
+    { track: 0x10, title: 'Theme of Gray', duration: '1:14' },
+    { track: 0x17, title: 'Theme of Jamil', duration: '1:56' },
+    { track: 0x01, title: 'Theme of Aisha', duration: '1:50' },
+    { track: 0x0B, title: 'Theme of Barbara', duration: '1:05' },
+    { track: 0x09, title: 'Theme of Captain Hawk', duration: '1:02' },
+    { track: 0x0E, title: 'Step Into the Unknown', duration: '2:04' },
+    { track: 0x02, title: 'The Conflict', duration: '1:37' },
+    { track: 0x1D, title: 'Victory!', duration: '0:31' },
+    { track: 0x03, title: 'Glory of the Knight', duration: '2:43' },
+    { track: 0x19, title: 'The Salute', duration: '0:15' },
+    { track: 0x1C, title: 'Sailing the Ocean', duration: '1:32' },
+    { track: 0x0C, title: 'Palace of the Dream', duration: '1:43' },
+    { track: 0x11, title: 'Crystal City', duration: '1:26' },
+    { track: 0x06, title: 'Lost in the Forest', duration: '1:31' },
+    { track: 0x0F, title: 'The Conspiracy', duration: '0:41' },
+    { track: 0x13, title: 'Hurry Out!', duration: '0:39' },
+    { track: 0x1A, title: 'Shop Around the Town!', duration: '1:07' },
+    { track: 0x05, title: 'Horrible Shadow', duration: '1:25' },
+    { track: 0x1B, title: 'Dim Gleam of Emerald', duration: '1:20' },
+    { track: 0x16, title: 'The Four Wills', duration: '1:37' },
+    { track: 0x15, title: 'Beat Them Up!', duration: '2:52' },
+    { track: 0x12, title: 'A Requiem', duration: '1:04' },
+    { track: 0x04, title: 'Deserted Village', duration: '2:14' },
+    { track: 0x08, title: 'Theme of Solitude', duration: '1:52' },
+    { track: 0x00, title: 'Destined Fate', duration: '2:43' },
+    { track: 0x23, title: 'Heartful Tears', duration: '2:16' },
+    { track: 0x1E, title: 'The Forbidden Realm', duration: '1:15' },
+    { track: 0x29, title: 'Beat of the Evil', duration: '1:14' },
+    { track: 0x25, title: 'Coup de Grace', duration: '2:24' },
+    { track: 0x2A, title: 'Ending Theme (part 1)', duration: '4:16' },
+    { track: 0x20, title: 'Ending Theme (part 2)', duration: '1:58' },
+    { track: 0x21, title: 'Ending Theme (part 3)', duration: '3:36' },
+    { track: 0x26, title: "Barbara's Tango", duration: '0:18' },
+    { track: 0x0D, title: 'Good Night!', duration: '0:06' },
+    { track: 0x30, title: 'Battle with Sherah', duration: '2:06' }
+  ];
+  const TRACK_BY_ID = new Map(WSR_TRACKS.map(item => [item.track, item]));
   const $ = id => document.getElementById(id);
 
   const trackSelect = $('wsrSelect');
@@ -32,16 +72,17 @@
   }
 
   function trackLabel(track) {
-    const known = KNOWN_TITLES.get(Number(track));
-    return known ? hexTrack(track) + ' — ' + known : hexTrack(track);
+    const item = TRACK_BY_ID.get(Number(track));
+    return item ? hexTrack(track) + ' — ' + item.title : hexTrack(track);
   }
 
   function populateTracks() {
     const fragment = document.createDocumentFragment();
-    for (let track = 0; track <= 0xff; track++) {
+    for (const item of WSR_TRACKS) {
       const option = document.createElement('option');
-      option.value = String(track);
-      option.textContent = trackLabel(track);
+      option.value = String(item.track);
+      option.textContent = hexTrack(item.track) + ' — ' + item.title;
+      option.dataset.duration = item.duration;
       fragment.append(option);
     }
     trackSelect.replaceChildren(fragment);
