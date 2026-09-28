@@ -69,7 +69,7 @@ SFC側では少なくとも次を確認済み。
 
 G&S 6.5の確認済み原版音楽領域には曲30変換データはなく、今回の変換を既存パッチから流用する方針にはしない。
 
-**2026-09-28更新：曲30の原版SFC driver試聴版をユーザーが実際に聴き、「曲は完璧、これ以上はない」と評価。現行4声の音楽的結果は採用、追加の音調整は不要。Unit 5の研究・変換完了条件はPASS。** 原版SPC700 driver・BRR・DSP経路（libgme）で128秒、2回のloop復帰を検証した。sequence/controlは3,564 bytes、曲領域残余532 bytes。原版driver/sample bytesと入力ROMは変更していない。単位5全体の最終PASS・最終採用・ゲーム内統合とは区別する。
+**2026-09-28更新：曲30の原版SFC driver試聴版をユーザーが実際に聴き、「曲は完璧、これ以上はない」と評価。現行4声の音楽的結果は採用、追加の音調整は不要。Unit 5の研究・変換完了条件はPASS。** 続く指示「現状の4声で固定して進めて」により、曲30はこの4声採用版で固定し、推定8声化・別アレンジは実施しない。 原版SPC700 driver・BRR・DSP経路（libgme）で128秒、2回のloop復帰を検証した。sequence/controlは3,564 bytes、曲領域残余532 bytes。原版driver/sample bytesと入力ROMは変更していない。単位5全体の最終PASS・最終採用・ゲーム内統合とは区別する。
 
 - 現在の再開地点: `checkpoints/SONG30_LISTENING_ACCEPTANCE_2026-09-28.md`
 - 製造・検証・技術的選択: `research/confirmed/SONG30_NATIVE_DRIVER_PREVIEW_2026-09-27.md`
@@ -78,6 +78,8 @@ G&S 6.5の確認済み原版音楽領域には曲30変換データはなく、�
 旧SFC構造試作のrest/tie符号は逆だったため訂正した（正しくはrest=`B4..C2`, tie=`C3..D1`）。WSC parser・note/loop解析は維持。旧試作のhashと確認範囲の訂正は上記reportを参照する。
 
 原版65816による曲転送、ゲーム内選曲・シェラハ戦接続・回帰試験は未確認であり、曲そのものの評価と区別する。次の研究区間はUnit 6の最小overlay契約・provenance/ABIの収束。Unit 10のfinal implementationは別途明示承認が必要。上記9/23の統合済みROM状態は変更していない。
+
+**Unit 6の2026-09-28部分成果：**9/23の既知正常ZIP・原版ROM・traceを限定再照合し、元会話入口のguard、子・native・戦闘文脈の保持、勝利後の新しい会話開始、対象外NPC画面一致を確認。最終RAM配置・root再利用・ABI/割込み・全対象経路は未確認で、Unit 6は未PASS。`research/confirmed/SFC_UNIT6_OVERLAY_BOUNDARY_REVIEW_2026-09-28.md` と `checkpoints/UNIT6_OVERLAY_CONTRACT_PARTIAL_2026-09-28.md` に再開点を記録。
 
 ## 現在の主な残作業
 

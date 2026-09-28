@@ -1,0 +1,17 @@
+{
+  "checkpoint_sha256": "9c082ca0ba97583344e93785adf6942f096573c8081766352358fccc36baf3ac",
+  "sfc_rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "zip_entries_crc_pass": 332,
+  "checked_manifest_edits": 14,
+  "verified_original_hook_offsets": [
+    "0xc0d6",
+    "0xc139"
+  ],
+  "reported_probe_rom_sha256": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+  "reported_probe_base_sha256": "aff5231b1721b97bba882ea9e9fb7d6a20aac8c35fa788ee9c60699bc9b53b5f",
+  "trace_order_battle_cleanup_field_return_postdialogue": true,
+  "trace_battle_max_hp_40000_remaining_hp_reduced_to_50": true,
+  "postdialogue_context_flags_cleared": true,
+  "other_npc_frame_rgb_equal": true,
+  "scope": "Static audit of a previous recorded PoC; no new dynamic replay, no production RAM/ABI guarantee"
+}
