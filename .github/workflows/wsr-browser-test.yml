@@ -1,0 +1,78 @@
+name: WSR browser test
+
+on:
+  push:
+    branches: [feature/wsr-player]
+    paths:
+      - 'tools/rs1-save-viewer/**'
+      - '.github/workflows/wsr-browser-test.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  browser-test:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch pinned WonderSwan WASM
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest=tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.wasm
+          mkdir -p "$(dirname "$dest")"
+          curl -fL --retry 3             https://raw.githubusercontent.com/webrcade/webrcade-app-retro-mednafen-wswan/6e61b7fe87b9a2553dd5555a11bf7ee7cc37e7fd/public/js/mednafen_wswan_libretro.wasm             -o "$dest"
+          test "$(git hash-object "$dest")" = "8d21543bddaeae0b44e05d7a2743f34dd0afb9ba"
+
+      - name: Static WSR checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('tools/rs1-save-viewer/assets/audio/wsr/SWJ-SQRC07.wsr')
+          b=p.read_bytes()
+          assert len(b)==196608, len(b)
+          h=len(b)-0x20
+          assert b[h:h+4] == b'WSRF'
+          assert b[h+5] == 0
+          html=Path('tools/rs1-save-viewer/index.html').read_text()
+          for needle in [
+              'assets/audio/wsr/wsr-player.js',
+              'id="wsrPlay"',
+              'WSC / WSR Track $30',
+          ]:
+              assert needle in html, needle
+          print('PASS static WSR checks')
+          PY
+
+      - name: Browser WSR self-test
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/rs1-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 1
+          chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          test -n "$chrome"
+          "$chrome"             --headless=new             --no-sandbox             --disable-gpu             --autoplay-policy=no-user-gesture-required             --virtual-time-budget=12000             --dump-dom             http://127.0.0.1:8000/tools/rs1-save-viewer/research/wsr-selftest.html             >/tmp/wsr-selftest-dom.txt 2>/tmp/wsr-chrome.log
+          cat /tmp/wsr-selftest-dom.txt
+          grep -q 'PASS {' /tmp/wsr-selftest-dom.txt
+
+      - name: Commit pinned WASM after successful test
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/rs1-save-viewer/vendor/wsr/mednafen_wswan_libretro.wasm
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Vendor tested WonderSwan WASM runtime"
+          git push

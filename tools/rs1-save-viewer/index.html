@@ -54,6 +54,10 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 #spc-player-container,#spc-player-interface,#spc-player-content{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important}
 #spc-player-container{display:block!important;overflow:visible!important}.spc-player{--seek_fill:#c9b77b;--seek_bar:var(--shade);--rs1-seek-progress:0%;margin-top:14px!important;border-top:1px solid var(--shade);padding-top:12px!important}.spc-player .header{display:none!important}.spc-player .track-info{display:none!important}.spc-player .seek-container{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;float:none!important;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;font-size:11px;font-variant-numeric:tabular-nums}.spc-player .track-time-elapsed{display:none!important}.spc-player .seek{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:10px;background-color:var(--shade);background-image:linear-gradient(to right,var(--seek_fill) 0%,var(--seek_fill) var(--rs1-seek-progress),var(--seek_bar) var(--rs1-seek-progress))!important;cursor:pointer}.spc-player .seek-preview{position:absolute;left:0;top:-28px;width:max-content;min-width:34px;padding:1px 4px;background:var(--shade);color:#fff;text-align:center;pointer-events:none}.spc-player .controls{display:none!important}.spc-player .hidden{display:none!important}#spc-player-toggle{display:none!important}.spc-player .toggle{display:none!important}.spc-player .track-list,.spc-player .up-next{display:none!important}.spc-player:not(.shown) .seek-container{display:none!important}
 @media(max-width:540px){.music-row{gap:8px}.transport{gap:4px}.icon-command,.loop-control{width:38px;height:38px}}
+
+.wsr-runtime-frame{position:absolute!important;left:-10000px!important;top:0!important;width:224px!important;height:144px!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.wsr-track-meta{font-size:12px;white-space:nowrap}
+.wsr-status.error{color:#8b0000}
 </style>
 </head>
 <body>
@@ -104,6 +108,13 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  </div>
  <p id="musicStatus" class="music-status" role="status" aria-live="polite">曲を選び、▶ を押してください。</p>
  <p class="music-note">提供された42曲のSPCをSPC700/S-DSPエミュレーションで再生します。<span class="engine-note">再生エンジンのみ初回にインターネットから読み込みます。</span></p>
+</section>
+
+<section class="paper music wsr-music" aria-label="WonderSwanゲーム音楽">
+ <div class="music-select-row"><select id="wsrSelect" aria-label="WSCの曲を選ぶ"><option value="48">Battle with Sherah</option></select></div>
+ <div class="music-row"><div class="transport"><button id="wsrPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="wsrStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="wsrRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button></div><div class="wsr-track-meta">WSC / WSR Track $30</div></div>
+ <p id="wsrStatus" class="music-status wsr-status" role="status" aria-live="polite">WSR再生エンジンを準備しています…</p>
+ <p class="music-note">元のWSRをブラウザ内のWonderSwanエミュレーションで直接再生します。WAV等への事前変換は行いません。</p>
 </section>
 <details class="reference" open><summary>主人公8人 — キャラ選択画面から取得</summary><div id="characterGallery" class="character-gallery paper"></div></details>
 <details class="reference"><summary>参照画面</summary><div class="reference-images"><figure><img src="assets/reference/male-004.png" width="256" height="239" alt="男性キャラ選択画面"><figcaption>男性4人の選択画面</figcaption></figure><figure><img src="assets/reference/female-080.png" width="256" height="239" alt="女性キャラ選択画面"><figcaption>女性4人の選択画面</figcaption></figure></div><div class="reference-images"><figure><img width="256" height="224" src="assets/reference/save-select.png" alt="共有されたセーブ選択画面"><figcaption>共有されたセーブ選択画面</figcaption></figure><figure><img width="256" height="239" src="assets/reference/menu.png" alt="ゲーム実行で取得したメニュー"><figcaption>ゲーム実行で取得したメニュー</figcaption></figure></div></details>
@@ -482,5 +493,6 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  restore();
 })();
 </script>
+<script src="assets/audio/wsr/wsr-player.js"></script>
 </body>
 </html>
