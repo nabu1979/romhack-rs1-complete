@@ -18,9 +18,39 @@
     const response = await fetch('../assets/audio/wsr/SWJ-SQRC07.wsr');
     if (!response.ok) throw new Error('WSR fetch ' + response.status);
     await api.play(await response.arrayBuffer(), 0x30);
-    await wait(3500);
-    const stats = api.getStats();
-    result.textContent = (stats.mainLoopCount > 20 && stats.audioCallbackCount > 0 && !stats.lastError ? 'PASS ' : 'FAIL ') + JSON.stringify(stats);
+    await wait(1800);
+    const playing = api.getStats();
+
+    api.pause();
+    await wait(500);
+    const paused = api.getStats();
+
+    await api.resume();
+    await wait(1000);
+    const resumed = api.getStats();
+
+    await api.restart();
+    await wait(1000);
+    const restarted = api.getStats();
+
+    await api.stop();
+    await wait(200);
+    const stopped = api.getStats();
+
+    const pass =
+      playing.mainLoopCount > 20 &&
+      playing.audioCallbackCount > 0 &&
+      paused.paused === true &&
+      paused.mainLoopCount <= playing.mainLoopCount + 1 &&
+      resumed.paused === false &&
+      resumed.mainLoopCount > paused.mainLoopCount + 10 &&
+      resumed.audioCallbackCount > paused.audioCallbackCount &&
+      restarted.mainLoopCount > resumed.mainLoopCount + 10 &&
+      restarted.audioCallbackCount > resumed.audioCallbackCount &&
+      stopped.paused === true &&
+      !stopped.lastError;
+
+    result.textContent = (pass ? 'PASS ' : 'FAIL ') + JSON.stringify({ playing, paused, resumed, restarted, stopped });
   } catch (error) {
     result.textContent = 'FAIL ' + (error && error.stack ? error.stack : error);
   }
