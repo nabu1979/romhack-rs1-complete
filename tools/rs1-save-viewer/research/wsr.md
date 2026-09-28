@@ -6,12 +6,24 @@ Status: implementation branch `feature/wsr-player`.
 
 Play the original WonderSwan Sound Rip (WSR) directly in the browser. No WAV/MP3/OGG pre-conversion is used.
 
-Initial target:
+Current source:
 
 - file: `assets/audio/wsr/SWJ-SQRC07.wsr`
-- title: Battle with Sherah
-- selector: `$30` (`0x30`)
-- M3U source mapping supplied with the WSR: `SWJ-SQRC07.wsr::WSR,$30,...`
+- known mapping: selector `$30` (`0x30`) = Battle with Sherah
+- supplied M3U mapping: `SWJ-SQRC07.wsr::WSR,$30,...`
+
+## WSR selector model
+
+The WSR footer stores a one-byte initial song number, and the player starts the V30MZ with the requested song number in AX. The WSR format does not contain a song count or a built-in track-title table.
+
+For that reason the viewer exposes the complete one-byte selector range:
+
+- `$00` through `$FF` (256 selector values)
+- `$30` is labeled `Battle with Sherah` because that mapping is confirmed by the supplied M3U
+- unknown selectors are shown by number only
+- unused selectors, duplicate aliases, or silent selectors may exist; the viewer does not guess which are musically valid
+
+If a complete M3U/catalog is obtained later, selector labels can be added without changing the playback architecture.
 
 ## Architecture
 
@@ -27,35 +39,40 @@ index.html
               -> Web Audio API
 ```
 
-The WSR file itself is retained unchanged in the repository. On playback, a copy is made in browser memory and the WSR footer's initial song selector byte is set to `0x30`. The original file bytes are not modified or written back.
+The WSR file itself is retained unchanged in the repository. On playback, a copy is made in browser memory and the WSR footer's initial song selector byte is set to the selected value. The original file bytes are not modified or written back.
 
-The selector offset follows the WSR footer used by the inspected Oswan/Modizer implementation: footer starts at `fileSize - 0x20`, song selector at footer `+0x05`.
+The selector offset follows the WSR footer: footer starts at `fileSize - 0x20`, selector byte at footer `+0x05`.
+
+## Track switching
+
+A running WonderSwan core cannot simply reuse the previous initial state for a different selector because the song number is consumed during startup. Therefore:
+
+- restart/stop/pause of the same selector reuse the initial emulation state
+- changing to a different selector destroys the hidden runtime iframe
+- the new runtime loads a fresh in-memory WSR copy with the newly selected footer byte
+- the original WSR file remains unchanged
+
+This isolates each selector's startup state and avoids cross-track contamination.
 
 ## Controls
 
+- selector dropdown: `$00` through `$FF`
 - play / pause
 - stop
-- restart from the initial emulation state
-
-The first emulated state is saved after startup and is reused for stop/restart. This avoids recreating the whole Emscripten runtime for normal transport operations.
+- restart from the selected track's initial emulation state
 
 ## Browser constraints
 
-The WSR path uses WebAssembly and is intended for HTTP(S) hosting. The SRM reader remains independent and read-only. The WSR UI reports that direct `file://` use is not supported for the WSR runtime.
+The WSR path uses WebAssembly and is intended for HTTP(S) hosting. The SRM reader remains independent and read-only. Direct `file://` use is not supported for WSR playback.
 
 ## Verification
 
-`research/wsr-selftest.html` is a browser self-test. It loads the same runtime and WSR, selects `0x30`, exercises play / pause / resume / restart / stop, and reports PASS only when the runtime advances and WonderSwan audio callbacks are observed.
+`research/wsr-selftest.html` verifies WSR execution in a real headless browser.
 
-Automated browser test PASS on 2026-09-28 (GitHub Actions run `36369484634`):
+The test starts fresh runtimes for selector `$00` and selector `$30`, confirming that both selector values can be injected independently and that the WonderSwan core advances and emits audio callbacks.
 
-- initial play: 112 emulation loops / 112 audio callbacks / 82,293 audio frames
-- pause: loop and audio callback counts remained unchanged
-- resume: counts advanced to 175 / 175
-- restart: counts advanced to 237 / 237
-- stop: paused state confirmed with counts unchanged
-- runtime error: none
+The transport test for `$30` also checks play / pause / resume / restart / stop.
 
-This verifies browser execution through the WonderSwan core and audio generation. It does **not** substitute for human listening: audible content, musical correctness, and whether the selected song is perceptually the intended Battle with Sherah remain to be checked by the user.
+A passing automated test proves browser execution and audio generation. It does **not** prove that every one of the 256 selector values maps to a distinct valid musical track. The WSR format itself does not provide that metadata. Human listening or an authoritative M3U/catalog is still needed to identify and name the valid repertoire.
 
 Do not treat the feature as merged/confirmed on `main` until manual listening is complete.
