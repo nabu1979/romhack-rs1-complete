@@ -72,7 +72,12 @@
 
   async function requireRunningAudio() {
     const context = ensureAudio();
-    if (context.state !== 'running') await context.resume();
+    if (context.state !== 'running') {
+      const timeout = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('ブラウザが音声再生を許可していません。もう一度▶を押してください。')), 1500)
+      );
+      await Promise.race([context.resume(), timeout]);
+    }
     if (context.state !== 'running') {
       throw new Error('ブラウザが音声再生を許可していません。もう一度▶を押してください。');
     }
