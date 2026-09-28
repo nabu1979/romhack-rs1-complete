@@ -52,10 +52,8 @@
   const trackSelect = $('wsrSelect');
   const prevButton = $('wsrPrev');
   const playButton = $('wsrPlay');
-  const stopButton = $('wsrStop');
-  const restartButton = $('wsrRestart');
   const nextButton = $('wsrNext');
-  if (!trackSelect || !prevButton || !playButton || !stopButton || !restartButton || !nextButton) return;
+  if (!trackSelect || !prevButton || !playButton || !nextButton) return;
 
   let runtimeFrame = null;
   let runtimeReady = false;
@@ -66,7 +64,6 @@
   let stopped = true;
 
   playButton.disabled = true;
-  restartButton.disabled = true;
 
   function hexTrack(track) {
     return '$' + Number(track).toString(16).toUpperCase().padStart(2, '0');
@@ -128,7 +125,6 @@
   function destroyRuntime() {
     runtimeReady = false;
     playButton.disabled = true;
-    restartButton.disabled = true;
     loadedTrack = null;
     playing = false;
     paused = false;
@@ -202,36 +198,6 @@
     }
   });
 
-  stopButton.addEventListener('click', async () => {
-    try {
-      if (!runtimeFrame || !runtimeReady) {
-        return;
-      }
-      const api = await waitForReady();
-      await api.stop();
-    } catch (error) {
-      message('WSR停止エラー: ' + (error && error.message ? error.message : error), true);
-    }
-  });
-
-  restartButton.addEventListener('click', async () => {
-    try {
-      const immediateApi = runtime();
-      if (immediateApi && typeof immediateApi.unlockAudio === 'function') {
-        immediateApi.unlockAudio();
-      }
-      const track = selectedTrack();
-      if (loadedTrack !== track || !playing) {
-        await startFromBeginning(track);
-      } else {
-        const api = await waitForReady();
-        await api.restart();
-      }
-    } catch (error) {
-      message('WSR再生エラー: ' + (error && error.message ? error.message : error), true);
-    }
-  });
-
   function onTrackSelectionChange() {
     const track = selectedTrack();
     if (loadedTrack !== null && loadedTrack !== track) destroyRuntime();
@@ -258,7 +224,6 @@
     if (data.type === 'ready') {
       runtimeReady = true;
       playButton.disabled = false;
-      restartButton.disabled = false;
       return;
     }
     if (data.type === 'started' || data.type === 'resumed') {

@@ -80,7 +80,7 @@ Full Mednafen explicitly implements WSR detection and WSR reset semantics. It re
 
 The song selector is consumed during startup. Therefore:
 
-- pause/resume/restart/stop of the same selector reuse an initial Mednafen state
+- pause/resume of the same selector reuse the current Mednafen instance
 - changing selector destroys the hidden runtime and starts a clean Mednafen instance
 - the new runtime loads a fresh in-memory WSR copy with the newly selected footer byte
 - the original WSR file remains unchanged
@@ -88,15 +88,15 @@ The song selector is consumed during startup. Therefore:
 ## Controls
 
 - dropdown: the 40 HCS64-catalogued tracks
+- previous track
 - play / pause
-- stop
-- restart from the selected track's initial state
+- next track
 
 ## Browser constraints
 
 WSR playback uses WebAssembly and Web Audio and is intended for HTTP(S) hosting. Direct `file://` use is not supported.
 
-The runtime is created before playback and play/restart remain disabled until ready. `unlockAudio()` is called synchronously inside the user's click before asynchronous work, preserving Chrome's transient user-gesture audio permission.
+The runtime is created before playback and the play button remains disabled until ready. `unlockAudio()` is called synchronously inside the user's click before asynchronous work, preserving Chrome's transient user-gesture audio permission.
 
 ## Verification
 
@@ -125,6 +125,6 @@ For local IIS testing the viewer includes `web.config`:
 - `.wasm` -> `application/wasm`
 - `.wsr` -> `application/octet-stream`
 
-## Merge condition
+## Main integration
 
-WSR playback itself has now been audibly confirmed by the user. Before merging to `main`, confirm the revised 40-track dropdown and titles in the normal browser UI.
+WSR playback was audibly confirmed by the user and integrated into `main`.
