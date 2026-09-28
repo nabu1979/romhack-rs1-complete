@@ -76,3 +76,26 @@ The transport test for `$30` also checks play / pause / resume / restart / stop.
 A passing automated test proves browser execution and audio generation. It does **not** prove that every one of the 256 selector values maps to a distinct valid musical track. The WSR format itself does not provide that metadata. Human listening or an authoritative M3U/catalog is still needed to identify and name the valid repertoire.
 
 Do not treat the feature as merged/confirmed on `main` until manual listening is complete.
+
+
+## Real-browser audio permission
+
+The first browser implementation passed CI with Chrome's autoplay restriction disabled. That did not prove that a normal interactive browser would allow Web Audio playback.
+
+The current implementation therefore:
+
+- creates the WSR runtime before playback and disables the play/restart buttons until the runtime is ready
+- calls `unlockAudio()` synchronously from the user's actual play/restart click, before any `await`, fetch, or other promise boundary
+- gives the hidden same-origin iframe `allow="autoplay"`
+- reports an explicit error if the audio context is still not running after the user gesture
+
+This must still be confirmed by manual listening in a normal browser.
+
+## IIS
+
+For local IIS testing the viewer includes `web.config` with explicit MIME mappings:
+
+- `.wasm` -> `application/wasm`
+- `.wsr` -> `application/octet-stream`
+
+This avoids IIS rejecting the two WSR playback resources as unknown static file types.
