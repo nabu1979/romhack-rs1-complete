@@ -1,0 +1,39 @@
+name: Export RS1 Save Viewer ZIP
+
+on:
+  push:
+    branches: [feature/wsr-player]
+    paths:
+      - '.github/workflows/export-rs1-save-viewer.yml'
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build 40-track WSR ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f rs1-save-viewer-wsr-40tracks.zip
+          cd tools
+          zip -r ../rs1-save-viewer-wsr-40tracks.zip rs1-save-viewer >/tmp/zip.log
+          cd ..
+          unzip -t rs1-save-viewer-wsr-40tracks.zip
+          grep -q 'WSC / WSR 40 tracks' tools/rs1-save-viewer/index.html
+          python3 - <<'PY'
+          import json
+          p='tools/rs1-save-viewer/research/wsr-tracks.json'
+          d=json.load(open(p,encoding='utf-8'))
+          assert len(d['tracks']) == 40
+          assert d['tracks'][-1]['selector'] == '30'
+          assert d['tracks'][-1]['title'] == 'Battle with Sherah'
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rs1-save-viewer-wsr-40tracks
+          path: rs1-save-viewer-wsr-40tracks.zip
+          if-no-files-found: error
+          retention-days: 1
