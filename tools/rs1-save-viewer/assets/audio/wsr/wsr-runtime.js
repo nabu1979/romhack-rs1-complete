@@ -1,24 +1,33 @@
 (() => {
   'use strict';
 
-  const CORE_JS = '../../../vendor/wsr/mednafen_wswan_libretro.js';
-  const CORE_WASM = '../../../vendor/wsr/mednafen_wswan_libretro.wasm';
-  const GAME_PATH = '/home/web_user/retroarch/game.bin';
-  const STATE_PATH = '/home/web_user/retroarch/userdata/states/game.state';
-  const canvas = document.getElementById('wsrCanvas');
+  const CORE_JS = '../../../vendor/wsr/mednafen.js';
+  const CORE_WASM = '../../../vendor/wsr/mednafen.wasm';
+  const GAME_PATH = '/game.wsr';
+  const STATE_PATH = '/state';
+  const TARGET_RATE = 48000;
+  const DEFAULT_REFRESH_RATE = 75.5;
+  const canvas = document.getElementById('canvas');
 
+  let module = null;
   let coreReady = false;
   let coreStarted = false;
   let emulationActive = false;
   let paused = false;
   let startStateReady = false;
   let loopTimer = 0;
-  let audioCallbackCount = 0;
-  let audioFrameCount = 0;
-  let mainLoopCount = 0;
+  let refreshRate = DEFAULT_REFRESH_RATE;
   let lastError = null;
 
   let audioContext = null;
+  let audioNode = null;
+  const audioQueue = [];
+  let currentBlock = null;
+  let currentIndex = 0;
+  let audioCallbackCount = 0;
+  let audioSampleCount = 0;
+  let nonZeroSampleCount = 0;
+  let maxAbsSample = 0;
 
   function notify(type, extra = {}) {
     parent.postMessage({ source: 'rs1-wsr-runtime', type, ...extra }, '*');
@@ -31,43 +40,70 @@
     notify('error', { message: text });
   }
 
-  function safeMkdir(path) {
-    try { window.FS.mkdir(path); } catch (_) {}
+  function clearAudio() {
+    audioQueue.length = 0;
+    currentBlock = null;
+    currentIndex = 0;
   }
 
-  function clearAudio() {}
-
-  function enqueueAudio(_offset, frames) {
-    if (frames <= 0) return;
+  function enqueueAudio(offset, length) {
+    if (!module || !module.HEAP16 || length <= 0) return;
     audioCallbackCount++;
-    audioFrameCount += frames;
+    audioSampleCount += length;
+
+    const source = new Int16Array(module.HEAP16.buffer, offset, length);
+    const copy = new Int16Array(length);
+    copy.set(source);
+
+    for (let i = 0; i < copy.length; i++) {
+      const a = Math.abs(copy[i]);
+      if (a !== 0) nonZeroSampleCount++;
+      if (a > maxAbsSample) maxAbsSample = a;
+    }
+
+    audioQueue.push(copy);
+    // About 0.7s of stereo 48kHz PCM is ample for this simple player.
+    while (audioQueue.length > 80) audioQueue.shift();
+  }
+
+  function consumeAudio(event) {
+    const left = event.outputBuffer.getChannelData(0);
+    const right = event.outputBuffer.getChannelData(1);
+    left.fill(0);
+    right.fill(0);
+
+    for (let frame = 0; frame < left.length; frame++) {
+      while (!currentBlock || currentIndex + 1 >= currentBlock.length) {
+        currentBlock = audioQueue.shift() || null;
+        currentIndex = 0;
+        if (!currentBlock) break;
+      }
+      if (!currentBlock) break;
+
+      left[frame] = currentBlock[currentIndex++] / 32768;
+      right[frame] = currentBlock[currentIndex++] / 32768;
+    }
   }
 
   function ensureAudio() {
     if (!audioContext) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) throw new Error('Web Audio APIに対応していません。');
-      audioContext = new AudioCtx({ sampleRate: 44100 });
-      // The vendored webЯcade core's RWebAudio backend reads this exact global.
-      window.readyAudioContext = audioContext;
+      audioContext = new AudioCtx({ sampleRate: TARGET_RATE });
+      audioNode = audioContext.createScriptProcessor(2048, 0, 2);
+      audioNode.onaudioprocess = consumeAudio;
+      audioNode.connect(audioContext.destination);
     }
     return audioContext;
   }
 
   function unlockAudio() {
-    try {
-      const context = ensureAudio();
-      // This method is intentionally called synchronously from the parent page's
-      // user click. Do not insert an await before calling it from wsr-player.js.
-      const promise = context.resume();
-      if (promise && typeof promise.catch === 'function') {
-        promise.catch(error => fail(new Error('音声再生を開始できません: ' + (error && error.message ? error.message : error))));
-      }
-      return context.state;
-    } catch (error) {
-      fail(error);
-      throw error;
+    const context = ensureAudio();
+    const promise = context.resume();
+    if (promise && typeof promise.catch === 'function') {
+      promise.catch(error => fail(new Error('音声再生を開始できません: ' + (error && error.message ? error.message : error))));
     }
+    return context.state;
   }
 
   async function requireRunningAudio() {
@@ -87,26 +123,19 @@
   function patchTrack(buffer, track) {
     const bytes = new Uint8Array(buffer);
     if (bytes.length <= 0x20) throw new Error('WSRファイルが短すぎます。');
-    const header = bytes.length - 0x20;
-    if (bytes[header] !== 0x57 || bytes[header + 1] !== 0x53 || bytes[header + 2] !== 0x52 || bytes[header + 3] !== 0x46) {
+    const footer = bytes.length - 0x20;
+    if (bytes[footer] !== 0x57 || bytes[footer + 1] !== 0x53 || bytes[footer + 2] !== 0x52 || bytes[footer + 3] !== 0x46) {
       throw new Error('WSRヘッダー（WSRF）を確認できません。');
     }
     const patched = new Uint8Array(bytes);
-    patched[header + 5] = track & 0xff;
+    patched[footer + 5] = track & 0xff;
     return patched;
   }
 
   function emulationStep() {
-    if (!emulationActive || paused) return;
+    if (!emulationActive || paused || !module) return;
     try {
-      window.Module._emscripten_mainloop();
-      mainLoopCount++;
-      if (!startStateReady) {
-        try {
-          window.Module._cmd_save_state();
-          if (window.FS.analyzePath(STATE_PATH).exists) startStateReady = true;
-        } catch (_) {}
-      }
+      module._emStep();
     } catch (error) {
       fail(error);
       emulationActive = false;
@@ -117,123 +146,106 @@
 
   function ensureLoop() {
     if (loopTimer) return;
-    loopTimer = setInterval(emulationStep, 1000 / 60);
+    loopTimer = setInterval(emulationStep, 1000 / refreshRate);
   }
 
   async function play(buffer, track) {
-    if (!coreReady) throw new Error('WSR再生エンジンはまだ準備中です。');
+    if (!coreReady || !module) throw new Error('WSR再生エンジンはまだ準備中です。');
     await requireRunningAudio();
     clearAudio();
 
     if (!coreStarted) {
       const bytes = patchTrack(buffer, track);
-      window.FS.writeFile(GAME_PATH, bytes);
-      try {
-        window.Module.callMain(['-v', GAME_PATH]);
-      } catch (error) {
-        if (error !== 'unwind' && !(error && error.name === 'ExitStatus')) throw error;
-      }
-      window.Module._rwebaudio_enable();
-      window.Module._cmd_audio_reinit();
+      module.FS.writeFile(GAME_PATH, bytes);
+
+      const load = module.cwrap('LoadGame', 'number', ['string', 'string']);
+      const rc = load(null, GAME_PATH);
+      if (!rc) throw new Error('MednafenがWSRを読み込めませんでした。');
+
       coreStarted = true;
       emulationActive = true;
       paused = false;
-      startStateReady = false;
+
+      try {
+        module._emSaveState();
+        startStateReady = module.FS.analyzePath(STATE_PATH).exists;
+      } catch (_) {
+        startStateReady = false;
+      }
+
       ensureLoop();
       notify('started');
       return;
     }
 
     if (startStateReady) {
-      window.Module._cmd_load_state();
-      clearAudio();
+      try { module._emLoadState(); } catch (_) {}
     }
-    window.Module._cmd_unpause();
-    paused = false;
     emulationActive = true;
+    paused = false;
     ensureLoop();
     notify('started');
   }
 
   function pause() {
     if (!coreStarted || paused) return;
-    window.Module._cmd_pause();
-    window.Module._cmd_audio_stop();
     paused = true;
     clearAudio();
+    if (audioContext) audioContext.suspend().catch(() => {});
     notify('paused');
   }
 
   async function resume() {
     if (!coreStarted) throw new Error('まだWSRを読み込んでいません。');
     await requireRunningAudio();
-    window.Module._cmd_audio_start();
-    window.Module._cmd_unpause();
     paused = false;
+    emulationActive = true;
+    ensureLoop();
     notify('resumed');
   }
 
   async function stop() {
-    if (!coreStarted) { notify('stopped'); return; }
-    window.Module._cmd_pause();
-    window.Module._cmd_audio_stop();
-    paused = true;
-    if (startStateReady) {
-      try { window.Module._cmd_load_state(); } catch (_) {}
+    if (!coreStarted) {
+      notify('stopped');
+      return;
     }
+    paused = true;
     clearAudio();
+    if (startStateReady) {
+      try { module._emLoadState(); } catch (_) {}
+    }
+    if (audioContext) await audioContext.suspend().catch(() => {});
     notify('stopped');
   }
 
   async function restart() {
     if (!coreStarted) throw new Error('まだWSRを読み込んでいません。');
     await requireRunningAudio();
-    if (startStateReady) window.Module._cmd_load_state();
+    if (startStateReady) {
+      try { module._emLoadState(); } catch (_) {}
+    }
     clearAudio();
-    window.Module._cmd_audio_start();
-    window.Module._cmd_unpause();
     paused = false;
+    emulationActive = true;
+    ensureLoop();
     notify('resumed');
   }
 
-  window.emulator = {
-    audioCallback: enqueueAudio,
-    getHashFileExtension: () => 'wsr',
-    getRaHash: () => null,
-    getRomPointer: () => 0,
-    getRomPointerLength: () => 0,
-    isJapanese: () => true,
-    isRotated: () => false,
-    onCheatAdded: () => {},
-    onCheatsLoadEnd: () => {},
-    onCheatsLoadStart: () => {},
-    raHttpRequest: () => {}
-  };
-
-  window.Module = {
-    canvas,
-    noInitialRun: true,
-    locateFile(path) {
-      return path.endsWith('.wasm') ? new URL(CORE_WASM, location.href).href : path;
-    },
-    print(text) { console.log('[WSR core]', text); },
-    printErr(text) { console.warn('[WSR core]', text); },
-    onAbort(message) { fail(new Error('WSR core abort: ' + message)); },
-    onExit(code) { if (code) fail(new Error('WSR core exit: ' + code)); },
-    preInit() {
-      [
-        '/home', '/home/web_user', '/home/web_user/retroarch',
-        '/home/web_user/retroarch/system', '/home/web_user/retroarch/userdata',
-        '/home/web_user/retroarch/userdata/system', '/home/web_user/retroarch/userdata/saves',
-        '/home/web_user/retroarch/userdata/states', '/home/web_user/retroarch/userdata/shaders',
-        '/home/web_user/retroarch/userdata/config'
-      ].forEach(safeMkdir);
-    },
-    onRuntimeInitialized() {
-      coreReady = true;
-      notify('ready');
+  window.system = {
+    updateInputDeviceData() { return 0; },
+    setRefreshRate(value) {
+      if (Number.isFinite(value) && value > 1 && value < 1000) {
+        refreshRate = value;
+        if (loopTimer) {
+          clearInterval(loopTimer);
+          loopTimer = 0;
+          ensureLoop();
+        }
+      }
     }
   };
+
+  window.audioCallback = enqueueAudio;
 
   window.RS1WsrRuntime = {
     isReady: () => coreReady,
@@ -243,18 +255,49 @@
     stop,
     restart,
     unlockAudio,
-    getStats: () => ({ coreReady, coreStarted, emulationActive, paused, startStateReady, audioCallbackCount, audioFrameCount, mainLoopCount, audioContextState: audioContext ? audioContext.state : 'none', lastError })
+    getStats: () => ({
+      coreReady,
+      coreStarted,
+      emulationActive,
+      paused,
+      startStateReady,
+      audioCallbackCount,
+      audioSampleCount,
+      nonZeroSampleCount,
+      maxAbsSample,
+      refreshRate,
+      audioContextState: audioContext ? audioContext.state : 'none',
+      lastError
+    })
   };
+
+  async function initCore() {
+    if (typeof window.mednafen !== 'function') throw new Error('Mednafenの初期化関数を確認できません。');
+    module = await window.mednafen({
+      locateFile(path) {
+        return path.endsWith('.wasm') ? new URL(CORE_WASM, location.href).href : path;
+      }
+    });
+    module.canvas = canvas;
+    module._emInit();
+    if (typeof module._Wswan_SetLanguage === 'function') module._Wswan_SetLanguage(1);
+    coreReady = true;
+    notify('ready');
+  }
 
   const coreScript = document.createElement('script');
   coreScript.src = CORE_JS;
-  coreScript.onerror = () => fail(new Error('WSRコアのJavaScriptを読み込めません。'));
+  coreScript.onload = () => initCore().catch(fail);
+  coreScript.onerror = () => fail(new Error('MednafenのJavaScriptを読み込めません。'));
   document.head.append(coreScript);
 
   addEventListener('beforeunload', () => {
     emulationActive = false;
     clearInterval(loopTimer);
     loopTimer = 0;
+    if (audioNode) {
+      try { audioNode.disconnect(); } catch (_) {}
+    }
     if (audioContext) audioContext.close().catch(() => {});
   });
 })();
