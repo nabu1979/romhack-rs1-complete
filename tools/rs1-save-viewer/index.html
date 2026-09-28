@@ -49,7 +49,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 .reference .sprite img{width:calc(32px * var(--sprite-scale));height:calc(25px * var(--sprite-scale));max-width:none}
 @media(max-width:540px){.character-gallery{gap:18px 6px}.gallery-character{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.sprite-strip{animation:none}}
-.music{margin-top:24px}.music-select-row{margin-bottom:12px}.music-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music select{display:block;width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--shade);padding:9px;min-width:0}.music-note{font-size:12px;margin:12px 0 0}.music .engine-note{opacity:.85}.transport{display:flex;align-items:center;gap:8px}.icon-command{border:0;background:transparent;width:42px;height:42px;padding:0;display:inline-grid;place-items:center;font-size:24px;line-height:1}.icon-command:hover{color:var(--selected)}
+.music{margin-top:24px}.music-select-row{margin-bottom:12px}.music-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music select{display:block;width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--shade);padding:9px;min-width:0}.music-note{font-size:12px;margin:12px 0 0}.music .engine-note{opacity:.85}.transport{display:flex;align-items:center;gap:8px}.icon-command{border:0;background:transparent;width:42px;height:42px;padding:0;display:inline-grid;place-items:center;font-size:24px;line-height:1}.icon-command:hover,.icon-command.repeat-active{color:var(--selected)}
 /* Keep every visible SPC interface part in normal document flow. The library may apply its own player positioning; these overrides prevent the seek row from detaching while the page scrolls. */
 #spc-player-container,#spc-player-interface,#spc-player-content{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important}
 #spc-player-container{display:block!important;overflow:visible!important}.spc-player{--seek_fill:#c9b77b;--seek_bar:var(--shade);--rs1-seek-progress:0%;margin-top:14px!important;border-top:1px solid var(--shade);padding-top:12px!important}.spc-player .header{display:none!important}.spc-player .track-info{display:none!important}.spc-player .seek-container{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;float:none!important;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;font-size:11px;font-variant-numeric:tabular-nums}.spc-player .track-time-elapsed{display:none!important}.spc-player .seek{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:10px;background-color:var(--shade);background-image:linear-gradient(to right,var(--seek_fill) 0%,var(--seek_fill) var(--rs1-seek-progress),var(--seek_bar) var(--rs1-seek-progress))!important;cursor:pointer}.spc-player .seek-preview{position:absolute;left:0;top:-28px;width:max-content;min-width:34px;padding:1px 4px;background:var(--shade);color:#fff;text-align:center;pointer-events:none}.spc-player .controls{display:none!important}.spc-player .hidden{display:none!important}#spc-player-toggle{display:none!important}.spc-player .toggle{display:none!important}.spc-player .track-list,.spc-player .up-next{display:none!important}.spc-player:not(.shown) .seek-container{display:none!important}
@@ -87,7 +87,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 <p id="assetWarning" class="asset-warning" hidden></p>
 <section class="paper music" aria-label="ゲーム音楽">
  <div class="music-select-row"><select id="musicSelect" aria-label="曲を選ぶ"></select></div>
- <div class="music-row"><div class="transport"><button id="musicPrev" class="icon-command" type="button" title="前の曲" aria-label="前の曲">⏮</button><button id="musicPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="musicNext" class="icon-command" type="button" title="次の曲" aria-label="次の曲">⏭</button></div></div>
+ <div class="music-row"><div class="transport"><button id="musicPrev" class="icon-command" type="button" title="前の曲" aria-label="前の曲">⏮</button><button id="musicPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="musicNext" class="icon-command" type="button" title="次の曲" aria-label="次の曲">⏭</button><button id="musicRandom" class="icon-command" type="button" title="ランダム再生" aria-label="ランダム再生">🔀</button><button id="musicRepeat" class="icon-command" type="button" title="繰り返しオフ" aria-label="繰り返しオフ">↻</button></div></div>
  <input type="checkbox" id="spc-player-toggle" hidden>
  <input type="checkbox" id="spc-player-loop" hidden>
  <div id="spc-player-container">
@@ -110,7 +110,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 
 <section class="paper music wsr-music" aria-label="WonderSwanゲーム音楽">
  <div class="music-select-row"><select id="wsrSelect" aria-label="WSRの曲番号を選ぶ"></select></div>
- <div class="music-row"><div class="transport"><button id="wsrPrev" class="icon-command" type="button" title="前の曲" aria-label="前の曲">⏮</button><button id="wsrPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="wsrNext" class="icon-command" type="button" title="次の曲" aria-label="次の曲">⏭</button></div></div>
+ <div class="music-row"><div class="transport"><button id="wsrPrev" class="icon-command" type="button" title="前の曲" aria-label="前の曲">⏮</button><button id="wsrPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="wsrNext" class="icon-command" type="button" title="次の曲" aria-label="次の曲">⏭</button><button id="wsrRandom" class="icon-command" type="button" title="ランダム再生" aria-label="ランダム再生">🔀</button><button id="wsrRepeat" class="icon-command" type="button" title="繰り返しオフ" aria-label="繰り返しオフ">↻</button></div></div>
  <p class="music-note">元のWSRをブラウザ内のWonderSwanエミュレーションで直接再生します。HCS64のRomancing SaGa WSC用WSRプレイリストで確認されている40曲だけを表示しています。プレイリスト未掲載のセレクタは一覧から除外しています。</p>
 </section>
 <details class="reference" open><summary>主人公8人 — キャラ選択画面から取得</summary><div id="characterGallery" class="character-gallery paper"></div></details>
@@ -132,6 +132,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  const musicSelect = $('musicSelect');
  let loadedMusicId = null;
  let musicIsPlaying = false;
+ let musicRepeatMode = 'off';
  const spcCache = new Map();
  const formatMusicTime = seconds => {
    const safe = Math.max(0, Math.floor(Number(seconds) || 0));
@@ -161,6 +162,31 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  musicSelect.value = '31';
  function musicMessage(text) { if (/エラー|読み込めません/.test(text) && globalThis.console) globalThis.console.error(text); }
  function syncMusicPlayButton() { const button = $('musicPlay'); const paused = !musicIsPlaying; button.textContent = paused ? '▶' : 'Ⅱ'; button.title = paused ? '再生' : '一時停止'; button.setAttribute('aria-label', paused ? '再生' : '一時停止'); }
+ function syncMusicRepeatButton() {
+   const button = $('musicRepeat');
+   const states = {
+     off: { text: '↻', label: '繰り返しオフ' },
+     one: { text: '↻¹', label: '1曲繰り返し' },
+     all: { text: '↻∞', label: '全体繰り返し' }
+   };
+   const state = states[musicRepeatMode];
+   button.textContent = state.text;
+   button.title = state.label;
+   button.setAttribute('aria-label', state.label);
+   button.classList.toggle('repeat-active', musicRepeatMode !== 'off');
+ }
+ function nextMusicId(delta = 1) {
+   const current = Number(musicSelect.value);
+   const currentIndex = Math.max(0, MUSIC_IDS.indexOf(current));
+   return MUSIC_IDS[(currentIndex + delta + MUSIC_IDS.length) % MUSIC_IDS.length];
+ }
+ function randomMusicId() {
+   const current = Number(musicSelect.value);
+   if (MUSIC_IDS.length < 2) return current;
+   let next = current;
+   while (next === current) next = MUSIC_IDS[Math.floor(Math.random() * MUSIC_IDS.length)];
+   return next;
+ }
  function getSpcPlayer() { return globalThis.SMWCentral && globalThis.SMWCentral.SPCPlayer; }
  function decodeSpc(id) {
    if (spcCache.has(id)) return spcCache.get(id);
@@ -181,7 +207,20 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    spc.onPause = () => { musicIsPlaying = false; syncMusicPlayButton(); musicMessage(MUSIC_TITLES[loadedMusicId] + ' — 一時停止'); };
    spc.onRestart = () => { musicIsPlaying = true; syncMusicPlayButton(); $('rs1TrackElapsed').textContent = '0:00'; document.querySelector('#spc-player-interface .seek')?.style.setProperty('--rs1-seek-progress','0%'); musicMessage(MUSIC_TITLES[loadedMusicId] + ' — 先頭から再生'); };
    spc.onStop = () => { musicIsPlaying = false; syncMusicPlayButton(); $('rs1TrackElapsed').textContent = '0:00'; document.querySelector('#spc-player-interface .seek')?.style.setProperty('--rs1-seek-progress','0%'); musicMessage((MUSIC_TITLES[loadedMusicId] || MUSIC_TITLES[Number(musicSelect.value)]) + ' — 停止'); };
-   spc.onEnd = () => { musicIsPlaying = false; syncMusicPlayButton(); musicMessage('再生が終わりました。'); };
+   spc.onEnd = () => {
+     if (musicRepeatMode === 'one') {
+       loadSelectedSpc();
+       return;
+     }
+     if (musicRepeatMode === 'all') {
+       musicSelect.value = String(nextMusicId(1));
+       loadSelectedSpc();
+       return;
+     }
+     musicIsPlaying = false;
+     syncMusicPlayButton();
+     musicMessage('再生が終わりました。');
+   };
  }
  function loadSelectedSpc() {
    const id = Number(musicSelect.value);
@@ -226,16 +265,25 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    if (wasPlaying) loadSelectedSpc();
  }
  function moveMusicSelection(delta) {
-   const current = Number(musicSelect.value);
-   const currentIndex = Math.max(0, MUSIC_IDS.indexOf(current));
-   const nextIndex = (currentIndex + delta + MUSIC_IDS.length) % MUSIC_IDS.length;
-   musicSelect.value = String(MUSIC_IDS[nextIndex]);
+   musicSelect.value = String(nextMusicId(delta));
    onMusicSelectionChange();
+ }
+ function playRandomMusic() {
+   musicSelect.value = String(randomMusicId());
+   loadedMusicId = null;
+   loadSelectedSpc();
+ }
+ function cycleMusicRepeatMode() {
+   musicRepeatMode = musicRepeatMode === 'off' ? 'one' : musicRepeatMode === 'one' ? 'all' : 'off';
+   syncMusicRepeatButton();
  }
  musicSelect.addEventListener('change', onMusicSelectionChange);
  $('musicPrev').addEventListener('click', () => moveMusicSelection(-1));
  $('musicNext').addEventListener('click', () => moveMusicSelection(1));
+ $('musicRandom').addEventListener('click', playRandomMusic);
+ $('musicRepeat').addEventListener('click', cycleMusicRepeatMode);
  syncMusicPlayButton();
+ syncMusicRepeatButton();
  setInterval(updateLoopAwareSeek, 100);
  if (typeof addEventListener === 'function') addEventListener('load', setupSpcHooks);
  const SIZE = 8192;

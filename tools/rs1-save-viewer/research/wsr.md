@@ -81,8 +81,8 @@ Full Mednafen explicitly implements WSR detection and WSR reset semantics. It re
 The song selector is consumed during startup. Therefore:
 
 - pause/resume of the same selector reuse the current Mednafen instance
-- changing selector destroys the hidden runtime and starts a clean Mednafen instance
-- the new runtime loads a fresh in-memory WSR copy with the newly selected footer byte
+- selector changes reuse the same hidden Mednafen/Web Audio runtime
+- Mednafen `LoadGame()` closes the current WSR internally and loads a fresh in-memory copy with the newly selected footer byte
 - the original WSR file remains unchanged
 
 ## Controls
@@ -91,6 +91,10 @@ The song selector is consumed during startup. Therefore:
 - previous track
 - play / pause
 - next track
+- random play: selects a different catalogued track and starts it immediately
+- repeat: cycles one track → all tracks → off
+
+WSR files do not emit a browser-visible natural track-end event because the emulated song can continue looping. The repeat controller therefore uses the HCS64 playlist duration recorded for each selector as the transition boundary. In repeat-off mode playback is stopped at that boundary; repeat-one reloads the same selector; repeat-all advances to the next catalogued selector.
 
 ## Browser constraints
 

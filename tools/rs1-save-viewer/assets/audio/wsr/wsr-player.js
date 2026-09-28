@@ -53,7 +53,9 @@
   const prevButton = $('wsrPrev');
   const playButton = $('wsrPlay');
   const nextButton = $('wsrNext');
-  if (!trackSelect || !prevButton || !playButton || !nextButton) return;
+  const randomButton = $('wsrRandom');
+  const repeatButton = $('wsrRepeat');
+  if (!trackSelect || !prevButton || !playButton || !nextButton || !randomButton || !repeatButton) return;
 
   let runtimeFrame = null;
   let runtimeReady = false;
@@ -62,8 +64,13 @@
   let playing = false;
   let paused = false;
   let stopped = true;
+  let repeatMode = 'off';
+  let endTimer = 0;
+  let endAt = 0;
+  let remainingMs = 0;
 
   playButton.disabled = true;
+  randomButton.disabled = true;
 
   function hexTrack(track) {
     return '$' + Number(track).toString(16).toUpperCase().padStart(2, '0');
@@ -102,6 +109,84 @@
     playButton.setAttribute('aria-label', showPlay ? '再生' : '一時停止');
   }
 
+  function syncRepeatButton() {
+    const states = {
+      off: { text: '↻', label: '繰り返しオフ' },
+      one: { text: '↻¹', label: '1曲繰り返し' },
+      all: { text: '↻∞', label: '全体繰り返し' }
+    };
+    const state = states[repeatMode];
+    repeatButton.textContent = state.text;
+    repeatButton.title = state.label;
+    repeatButton.setAttribute('aria-label', state.label);
+    repeatButton.classList.toggle('repeat-active', repeatMode !== 'off');
+  }
+
+  function trackDurationMs(track) {
+    const item = TRACK_BY_ID.get(Number(track));
+    if (!item) return 0;
+    const parts = item.duration.split(':').map(Number);
+    return ((parts[0] * 60) + parts[1]) * 1000;
+  }
+
+  function clearEndTimer(preserveRemaining = false) {
+    if (preserveRemaining && endTimer && endAt) {
+      remainingMs = Math.max(1, endAt - performance.now());
+    } else if (!preserveRemaining) {
+      remainingMs = 0;
+    }
+    if (endTimer) clearTimeout(endTimer);
+    endTimer = 0;
+    endAt = 0;
+  }
+
+  function scheduleTrackEnd(track, delay = 0) {
+    clearEndTimer(false);
+    const wait = delay > 0 ? delay : trackDurationMs(track);
+    if (wait <= 0) return;
+    remainingMs = wait;
+    endAt = performance.now() + wait;
+    endTimer = setTimeout(() => {
+      endTimer = 0;
+      endAt = 0;
+      remainingMs = 0;
+      void handleTrackEnd(track);
+    }, wait);
+  }
+
+  function nextTrack(delta = 1) {
+    const current = selectedTrack();
+    const currentIndex = Math.max(0, WSR_TRACKS.findIndex(item => item.track === current));
+    return WSR_TRACKS[(currentIndex + delta + WSR_TRACKS.length) % WSR_TRACKS.length].track;
+  }
+
+  function randomTrack() {
+    const current = selectedTrack();
+    if (WSR_TRACKS.length < 2) return current;
+    let next = current;
+    while (next === current) next = WSR_TRACKS[Math.floor(Math.random() * WSR_TRACKS.length)].track;
+    return next;
+  }
+
+  async function handleTrackEnd(track) {
+    if (!playing || paused || stopped || loadedTrack !== track) return;
+    try {
+      if (repeatMode === 'one') {
+        await startFromBeginning(track);
+        return;
+      }
+      if (repeatMode === 'all') {
+        trackSelect.value = String(nextTrack(1));
+        await startFromBeginning(selectedTrack());
+        return;
+      }
+      const api = runtime();
+      if (api) await api.stop();
+    } catch (error) {
+      message('WSR再生エラー: ' + (error && error.message ? error.message : error), true);
+    }
+  }
+
   function runtime() {
     try {
       return runtimeFrame && runtimeFrame.contentWindow && runtimeFrame.contentWindow.RS1WsrRuntime;
@@ -125,6 +210,8 @@
   function destroyRuntime() {
     runtimeReady = false;
     playButton.disabled = true;
+    randomButton.disabled = true;
+    clearEndTimer(false);
     loadedTrack = null;
     playing = false;
     paused = false;
@@ -211,16 +298,31 @@
   }
 
   function moveTrackSelection(delta) {
-    const current = selectedTrack();
-    const currentIndex = Math.max(0, WSR_TRACKS.findIndex(item => item.track === current));
-    const nextIndex = (currentIndex + delta + WSR_TRACKS.length) % WSR_TRACKS.length;
-    trackSelect.value = String(WSR_TRACKS[nextIndex].track);
+    trackSelect.value = String(nextTrack(delta));
     void onTrackSelectionChange();
+  }
+
+  async function playRandomTrack() {
+    try {
+      const immediateApi = runtime();
+      if (immediateApi && typeof immediateApi.unlockAudio === 'function') immediateApi.unlockAudio();
+      trackSelect.value = String(randomTrack());
+      await startFromBeginning(selectedTrack());
+    } catch (error) {
+      message('WSR再生エラー: ' + (error && error.message ? error.message : error), true);
+    }
+  }
+
+  function cycleRepeatMode() {
+    repeatMode = repeatMode === 'off' ? 'one' : repeatMode === 'one' ? 'all' : 'off';
+    syncRepeatButton();
   }
 
   trackSelect.addEventListener('change', () => { void onTrackSelectionChange(); });
   prevButton.addEventListener('click', () => moveTrackSelection(-1));
   nextButton.addEventListener('click', () => moveTrackSelection(1));
+  randomButton.addEventListener('click', () => { void playRandomTrack(); });
+  repeatButton.addEventListener('click', cycleRepeatMode);
 
   addEventListener('message', event => {
     if (!runtimeFrame || event.source !== runtimeFrame.contentWindow) return;
@@ -230,20 +332,30 @@
     if (data.type === 'ready') {
       runtimeReady = true;
       playButton.disabled = false;
+      randomButton.disabled = false;
       return;
     }
-    if (data.type === 'started' || data.type === 'resumed') {
+    if (data.type === 'started') {
       playing = true; paused = false; stopped = false;
       syncPlayButton();
+      scheduleTrackEnd(selectedTrack());
+      return;
+    }
+    if (data.type === 'resumed') {
+      playing = true; paused = false; stopped = false;
+      syncPlayButton();
+      scheduleTrackEnd(selectedTrack(), remainingMs);
       return;
     }
     if (data.type === 'paused') {
       playing = true; paused = true; stopped = false;
+      clearEndTimer(true);
       syncPlayButton();
       return;
     }
     if (data.type === 'stopped') {
       playing = false; paused = false; stopped = true;
+      clearEndTimer(false);
       syncPlayButton();
       return;
     }
@@ -256,6 +368,7 @@
 
   populateTracks();
   syncPlayButton();
+  syncRepeatButton();
   if (location.protocol !== 'file:') {
     prepareRuntime();
     prepareWsr().catch(error => message('WSR読込エラー: ' + error.message, true));
