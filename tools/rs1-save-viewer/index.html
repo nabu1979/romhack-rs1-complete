@@ -49,7 +49,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 .reference .sprite img{width:calc(32px * var(--sprite-scale));height:calc(25px * var(--sprite-scale));max-width:none}
 @media(max-width:540px){.character-gallery{gap:18px 6px}.gallery-character{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.sprite-strip{animation:none}}
-.music{margin-top:24px}.music-select-row{margin-bottom:12px}.music-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music select{display:block;width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--shade);padding:9px;min-width:0}.music-status,.music-note{font-size:12px;margin:12px 0 0}.music-status{min-height:20px}.music .engine-note{opacity:.85}.transport{display:flex;align-items:center;gap:8px}.icon-command{border:0;background:transparent;width:42px;height:42px;padding:0;display:inline-grid;place-items:center;font-size:24px;line-height:1}.icon-command:hover,.loop-control:hover{color:var(--selected)}.loop-control{position:relative;width:42px;height:42px;display:inline-grid;place-items:center;cursor:pointer;font-size:26px;line-height:1}.loop-control input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.loop-control input:checked + .loop-glyph{color:var(--selected)}.loop-control:focus-within{outline:2px solid black;outline-offset:2px}
+.music{margin-top:24px}.music-select-row{margin-bottom:12px}.music-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music select{display:block;width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--shade);padding:9px;min-width:0}.music-note{font-size:12px;margin:12px 0 0}.music .engine-note{opacity:.85}.transport{display:flex;align-items:center;gap:8px}.icon-command{border:0;background:transparent;width:42px;height:42px;padding:0;display:inline-grid;place-items:center;font-size:24px;line-height:1}.icon-command:hover,.loop-control:hover{color:var(--selected)}.loop-control{position:relative;width:42px;height:42px;display:inline-grid;place-items:center;cursor:pointer;font-size:26px;line-height:1}.loop-control input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.loop-control input:checked + .loop-glyph{color:var(--selected)}.loop-control:focus-within{outline:2px solid black;outline-offset:2px}
 /* Keep every visible SPC interface part in normal document flow. The library may apply its own player positioning; these overrides prevent the seek row from detaching while the page scrolls. */
 #spc-player-container,#spc-player-interface,#spc-player-content{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important}
 #spc-player-container{display:block!important;overflow:visible!important}.spc-player{--seek_fill:#c9b77b;--seek_bar:var(--shade);--rs1-seek-progress:0%;margin-top:14px!important;border-top:1px solid var(--shade);padding-top:12px!important}.spc-player .header{display:none!important}.spc-player .track-info{display:none!important}.spc-player .seek-container{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;float:none!important;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;font-size:11px;font-variant-numeric:tabular-nums}.spc-player .track-time-elapsed{display:none!important}.spc-player .seek{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:10px;background-color:var(--shade);background-image:linear-gradient(to right,var(--seek_fill) 0%,var(--seek_fill) var(--rs1-seek-progress),var(--seek_bar) var(--rs1-seek-progress))!important;cursor:pointer}.spc-player .seek-preview{position:absolute;left:0;top:-28px;width:max-content;min-width:34px;padding:1px 4px;background:var(--shade);color:#fff;text-align:center;pointer-events:none}.spc-player .controls{display:none!important}.spc-player .hidden{display:none!important}#spc-player-toggle{display:none!important}.spc-player .toggle{display:none!important}.spc-player .track-list,.spc-player .up-next{display:none!important}.spc-player:not(.shown) .seek-container{display:none!important}
@@ -57,7 +57,6 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 
 .wsr-runtime-frame{position:absolute!important;left:-10000px!important;top:0!important;width:224px!important;height:144px!important;border:0!important;opacity:0!important;pointer-events:none!important}
 .wsr-track-meta{font-size:12px;white-space:nowrap}
-.wsr-status.error{color:#8b0000}
 </style>
 </head>
 <body>
@@ -89,7 +88,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 <p id="assetWarning" class="asset-warning" hidden></p><p class="footer">読み取り専用・端末内処理。最新版は同じファイルを選び直してください。</p>
 <section class="paper music" aria-label="ゲーム音楽">
  <div class="music-select-row"><select id="musicSelect" aria-label="曲を選ぶ"></select></div>
- <div class="music-row"><div class="transport"><button id="musicPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="musicStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="musicRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button><label class="loop-control" title="くり返す"><input id="spc-player-loop" type="checkbox" aria-label="くり返す"><span class="loop-glyph" aria-hidden="true">↻</span></label></div></div>
+ <div class="music-row"><div class="transport"><button id="musicPrev" class="icon-command" type="button" title="前の曲" aria-label="前の曲">⏮</button><button id="musicPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="musicStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="musicRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button><button id="musicNext" class="icon-command" type="button" title="次の曲" aria-label="次の曲">⏭</button><label class="loop-control" title="くり返す"><input id="spc-player-loop" type="checkbox" aria-label="くり返す"><span class="loop-glyph" aria-hidden="true">↻</span></label></div></div>
  <input type="checkbox" id="spc-player-toggle" hidden>
  <div id="spc-player-container">
   <div id="spc-player-interface" class="spc-player">
@@ -106,14 +105,12 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    </div>
   </div>
  </div>
- <p id="musicStatus" class="music-status" role="status" aria-live="polite">曲を選び、▶ を押してください。</p>
  <p class="music-note">提供された42曲のSPCをSPC700/S-DSPエミュレーションで再生します。<span class="engine-note">再生エンジンのみ初回にインターネットから読み込みます。</span></p>
 </section>
 
 <section class="paper music wsr-music" aria-label="WonderSwanゲーム音楽">
  <div class="music-select-row"><select id="wsrSelect" aria-label="WSRの曲番号を選ぶ"></select></div>
- <div class="music-row"><div class="transport"><button id="wsrPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="wsrStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="wsrRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button></div><div class="wsr-track-meta">WSC / WSR 40 tracks</div></div>
- <p id="wsrStatus" class="music-status wsr-status" role="status" aria-live="polite">WSR再生エンジンを準備しています…</p>
+ <div class="music-row"><div class="transport"><button id="wsrPrev" class="icon-command" type="button" title="前の曲" aria-label="前の曲">⏮</button><button id="wsrPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="wsrStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="wsrRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button><button id="wsrNext" class="icon-command" type="button" title="次の曲" aria-label="次の曲">⏭</button></div><div class="wsr-track-meta">WSC / WSR 40 tracks</div></div>
  <p class="music-note">元のWSRをブラウザ内のWonderSwanエミュレーションで直接再生します。HCS64のRomancing SaGa WSC用WSRプレイリストで確認されている40曲だけを表示しています。プレイリスト未掲載のセレクタは一覧から除外しています。</p>
 </section>
 <details class="reference" open><summary>主人公8人 — キャラ選択画面から取得</summary><div id="characterGallery" class="character-gallery paper"></div></details>
@@ -129,6 +126,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  const $ = id => document.getElementById(id);
  // Track numbers follow the original Rev 1 music table. SPC data is embedded for file:// use.
  const MUSIC_TITLES = ['試練','アイシャ','バトル1','騎士の誇り','傷心のアイシャ','下水道','迷いの森','クローディア','孤独のテーマ','キャプテンホーク','冒険者のテーマ','バーバラ','宮殿のテーマ','宿屋','ダンジョン1','ダンジョン2','グレイ','クリスタルシティ','レクイエム','脱出！','シフ','バトル2','四天王のダンジョン','ジャミル','オープニングタイトル','称号獲得','南エスタミル','魔の島','船旅','勝利！','ラストダンジョン','アルベルト','エンディング後半部','オーバーチュア','エスタミル（未使用曲）','涙を拭いて',null,'決戦！サルーイン',"Barbara's Tango",'スタッフロール','孤独のテーマ2（未使用曲）','邪神復活','エンディング前半部'];
+ const MUSIC_IDS = MUSIC_TITLES.flatMap((title, id) => title ? [id] : []);
  const musicSelect = $('musicSelect');
  let loadedMusicId = null;
  let musicIsPlaying = false;
@@ -161,7 +159,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    musicSelect.append(option);
  }
  musicSelect.value = '31';
- function musicMessage(text) { $('musicStatus').textContent = text; }
+ function musicMessage(text) { if (/エラー|読み込めません/.test(text) && globalThis.console) globalThis.console.error(text); }
  function syncMusicPlayButton() { const button = $('musicPlay'); const paused = !musicIsPlaying; button.textContent = paused ? '▶' : 'Ⅱ'; button.title = paused ? '再生' : '一時停止'; button.setAttribute('aria-label', paused ? '再生' : '一時停止'); }
  function getSpcPlayer() { return globalThis.SMWCentral && globalThis.SMWCentral.SPCPlayer; }
  function decodeSpc(id) {
@@ -221,13 +219,22 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
      if (play) play.click(); else loadSelectedSpc();
    }
  });
- musicSelect.addEventListener('change', () => {
+ function onMusicSelectionChange() {
    const wasPlaying = musicIsPlaying;
    loadedMusicId = null;
    if (!wasPlaying) { musicIsPlaying = false; syncMusicPlayButton(); }
-   musicMessage(MUSIC_TITLES[Number(musicSelect.value)] + ' — 停止中');
    if (wasPlaying) loadSelectedSpc();
- });
+ }
+ function moveMusicSelection(delta) {
+   const current = Number(musicSelect.value);
+   const currentIndex = Math.max(0, MUSIC_IDS.indexOf(current));
+   const nextIndex = (currentIndex + delta + MUSIC_IDS.length) % MUSIC_IDS.length;
+   musicSelect.value = String(MUSIC_IDS[nextIndex]);
+   onMusicSelectionChange();
+ }
+ musicSelect.addEventListener('change', onMusicSelectionChange);
+ $('musicPrev').addEventListener('click', () => moveMusicSelection(-1));
+ $('musicNext').addEventListener('click', () => moveMusicSelection(1));
  $('musicStop').addEventListener('click', () => {
    const spc = getSpcPlayer();
    const stop = document.querySelector('#spc-player-header .stop');
@@ -244,7 +251,6 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    if (restart) restart.click();
  });
  syncMusicPlayButton();
- musicMessage(MUSIC_TITLES[Number(musicSelect.value)] + ' — 停止中');
  setInterval(updateLoopAwareSeek, 100);
  $('spc-player-loop').addEventListener('change', updateLoopAwareSeek);
  if (typeof addEventListener === 'function') addEventListener('load', setupSpcHooks);

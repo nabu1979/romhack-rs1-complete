@@ -50,11 +50,12 @@
   const $ = id => document.getElementById(id);
 
   const trackSelect = $('wsrSelect');
+  const prevButton = $('wsrPrev');
   const playButton = $('wsrPlay');
   const stopButton = $('wsrStop');
   const restartButton = $('wsrRestart');
-  const status = $('wsrStatus');
-  if (!trackSelect || !playButton || !stopButton || !restartButton || !status) return;
+  const nextButton = $('wsrNext');
+  if (!trackSelect || !prevButton || !playButton || !stopButton || !restartButton || !nextButton) return;
 
   let runtimeFrame = null;
   let runtimeReady = false;
@@ -94,8 +95,7 @@
   }
 
   function message(text, isError = false) {
-    status.textContent = text;
-    status.classList.toggle('error', isError);
+    if (isError && globalThis.console) globalThis.console.error(text);
   }
 
   function syncPlayButton() {
@@ -172,7 +172,6 @@
   async function startFromBeginning(track = selectedTrack()) {
     const apiPromise = ensureTrackRuntime(track);
     const [buffer, api] = await Promise.all([prepareWsr(), apiPromise]);
-    message(trackLabel(track) + ' — 初期化中');
     await api.play(buffer.slice(0), track);
     loadedTrack = track;
   }
@@ -206,7 +205,6 @@
   stopButton.addEventListener('click', async () => {
     try {
       if (!runtimeFrame || !runtimeReady) {
-        message(trackLabel(selectedTrack()) + ' — 停止');
         return;
       }
       const api = await waitForReady();
@@ -234,12 +232,23 @@
     }
   });
 
-  trackSelect.addEventListener('change', () => {
+  function onTrackSelectionChange() {
     const track = selectedTrack();
     if (loadedTrack !== null && loadedTrack !== track) destroyRuntime();
-    message(trackLabel(track) + ' — 停止中');
     if (!runtimeFrame && location.protocol !== 'file:') prepareRuntime();
-  });
+  }
+
+  function moveTrackSelection(delta) {
+    const current = selectedTrack();
+    const currentIndex = Math.max(0, WSR_TRACKS.findIndex(item => item.track === current));
+    const nextIndex = (currentIndex + delta + WSR_TRACKS.length) % WSR_TRACKS.length;
+    trackSelect.value = String(WSR_TRACKS[nextIndex].track);
+    onTrackSelectionChange();
+  }
+
+  trackSelect.addEventListener('change', onTrackSelectionChange);
+  prevButton.addEventListener('click', () => moveTrackSelection(-1));
+  nextButton.addEventListener('click', () => moveTrackSelection(1));
 
   addEventListener('message', event => {
     if (!runtimeFrame || event.source !== runtimeFrame.contentWindow) return;
@@ -250,25 +259,21 @@
       runtimeReady = true;
       playButton.disabled = false;
       restartButton.disabled = false;
-      message(trackLabel(selectedTrack()) + ' — 停止中');
       return;
     }
     if (data.type === 'started' || data.type === 'resumed') {
       playing = true; paused = false; stopped = false;
       syncPlayButton();
-      message(trackLabel(track) + ' — 再生中');
       return;
     }
     if (data.type === 'paused') {
       playing = true; paused = true; stopped = false;
       syncPlayButton();
-      message(trackLabel(track) + ' — 一時停止');
       return;
     }
     if (data.type === 'stopped') {
       playing = false; paused = false; stopped = true;
       syncPlayButton();
-      message(trackLabel(track) + ' — 停止');
       return;
     }
     if (data.type === 'error') {
@@ -280,10 +285,7 @@
 
   populateTracks();
   syncPlayButton();
-  if (location.protocol === 'file:') {
-    message('WSR再生はWASMを使用するため、HTTP(S)で公開したページから利用してください。');
-  } else {
-    message(trackLabel(DEFAULT_TRACK) + ' — 停止中');
+  if (location.protocol !== 'file:') {
     prepareRuntime();
     prepareWsr().catch(error => message('WSR読込エラー: ' + error.message, true));
   }
