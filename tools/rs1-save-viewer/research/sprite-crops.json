@@ -1,0 +1,146 @@
+[
+  {
+    "id": 0,
+    "key": "albert",
+    "crop": [
+      136,
+      79,
+      16,
+      25
+    ],
+    "sources": [
+      "male-004",
+      "male-016"
+    ],
+    "frame_pixel_sha256": [
+      "bf28e538f8724ff0c9f868d8ccef2f323d31deb36948f9faec42fd490a4835fd",
+      "7ec3345fc1caa6c5b821f4761b72c63feb9e20e245167c5009d73991b4658ccf"
+    ]
+  },
+  {
+    "id": 1,
+    "key": "jamil",
+    "crop": [
+      136,
+      111,
+      16,
+      25
+    ],
+    "sources": [
+      "male-004",
+      "male-016"
+    ],
+    "frame_pixel_sha256": [
+      "3716972d1d0da8621f3c4c9bea66677430b3bea26e668224eb68d2952802ec35",
+      "f51ca1681c98981b502af0214640dc0c4b363e98891b32736edf1ee7a443b303"
+    ]
+  },
+  {
+    "id": 2,
+    "key": "gray",
+    "crop": [
+      136,
+      143,
+      16,
+      25
+    ],
+    "sources": [
+      "male-004",
+      "male-016"
+    ],
+    "frame_pixel_sha256": [
+      "ab3ed44b137239868681fe6e3ec516315c7eb7a828f9c0c9a7106c483fba03f3",
+      "5459c553213c58999a50ed368e6b3f182be3254731ba51f7d47b83493b87c6c2"
+    ]
+  },
+  {
+    "id": 3,
+    "key": "hawk",
+    "crop": [
+      136,
+      175,
+      16,
+      25
+    ],
+    "sources": [
+      "male-004",
+      "male-016"
+    ],
+    "frame_pixel_sha256": [
+      "7fdefc578738c7c4f7d46ce9e45bb8637260c8489aa74ea21db96b4f474ceb2b",
+      "2bcfe67f7fc3f3fcf65c8dda163b44bdf7feca47072df726cd4c757a3c4d5fb7"
+    ]
+  },
+  {
+    "id": 4,
+    "key": "aisha",
+    "crop": [
+      136,
+      79,
+      16,
+      25
+    ],
+    "sources": [
+      "female-080",
+      "female-096"
+    ],
+    "frame_pixel_sha256": [
+      "b5bc6a6ecd557e48f4f07e2286e94bcb88d1c54c435f8bb987a1c84bf980fca6",
+      "847f7372d43ea2af7d57adb302472f1699c6139b62a97d5d432ad702600ef8af"
+    ]
+  },
+  {
+    "id": 5,
+    "key": "claudia",
+    "crop": [
+      136,
+      111,
+      16,
+      25
+    ],
+    "sources": [
+      "female-080",
+      "female-096"
+    ],
+    "frame_pixel_sha256": [
+      "080a677384a9165c515ab250e0d092b7e420da29f17a751f25db7c0a1746c070",
+      "95ebbb74c9382c6a1fda1d7708e354b2a67d37fd338c921bfb8f325dbac3b2ab"
+    ]
+  },
+  {
+    "id": 6,
+    "key": "barbara",
+    "crop": [
+      136,
+      143,
+      16,
+      25
+    ],
+    "sources": [
+      "female-080",
+      "female-096"
+    ],
+    "frame_pixel_sha256": [
+      "22295d9316a9272445b7510173e74d5f171a43f5e77fc85cfe05dd212d2bca1b",
+      "67bac53bdbb997cf9ea6c41cdd2a5b3a1dedeef8e60b77c511995952c5a35d9e"
+    ]
+  },
+  {
+    "id": 7,
+    "key": "sif",
+    "crop": [
+      136,
+      175,
+      16,
+      25
+    ],
+    "sources": [
+      "female-080",
+      "female-096"
+    ],
+    "frame_pixel_sha256": [
+      "2785cf6ca2b83aceb9022947f506fbcc28b799ad303ddd90dda020ff393ccc22",
+      "a5bcd40ec244cb13f3a9598f0ee091f0ebcccd9812c36e4c0e5ea0450a8679b9"
+    ]
+  }
+]

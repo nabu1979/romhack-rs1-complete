@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a5a73">
+<title>ロマサガ 進行状況 v12</title>
+<style>
+/* Frame and palette from SFC Rev 1. Captured using a Y-button press, then right and A for the save selector. */
+:root{--frame:url("assets/menu-frame.png")}
+:root{--paper:#847b5a;--back:#4a5a73;--edge:#ad9c6b;--shade:#635a39;--ink:#000;--selected:#ff0000}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font-family:"MS Gothic","Osaka-Mono",monospace;font-size:16px;line-height:1.65;letter-spacing:.02em}
+button,input{font:inherit}button{color:inherit;cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid black;outline-offset:4px}
+.app{max-width:780px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:baseline;color:#fff;margin-bottom:18px;gap:12px}h1{font-size:18px;margin:0;font-weight:normal}header small{white-space:nowrap;font-size:12px;color:#e0e5ec}
+.paper{position:relative;background:var(--paper);border:6px solid var(--shade);border-image:var(--frame) 8 / 8px / 0 stretch;box-shadow:3px 3px 0 #212121;padding:19px 18px}
+.source{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:20px}.source-text{min-width:0}.file-name{overflow-wrap:anywhere;font-size:14px}.meta{font-size:12px;margin-top:3px}
+.choose{position:relative;display:inline-block;white-space:nowrap;padding:7px 4px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}.choose:before{content:'▶ ';font-size:12px}.choose:hover{color:var(--selected)}.choose:focus-within{outline:2px solid black;outline-offset:4px}
+.choose input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.slot{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;min-height:310px;width:100%;font-weight:normal}.slot-title{font-size:19px;white-space:nowrap}.slot:hover:not(:disabled) .slot-title,.slot:focus-visible .slot-title,.slot.selected .slot-title{color:var(--selected)}.slot-description{display:block;font-size:14px;margin-top:9px}.slot-bottom{margin-top:auto;padding-top:28px;font-size:12px}.slot:disabled{opacity:1}
+.notice{font-size:13px;margin-top:21px;color:#fff;min-height:44px;overflow-wrap:anywhere}.notice.error{color:#ffe6a7}.detail-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.detail-head h2{font-weight:normal;font-size:22px;margin:0}.command{border:0;background:transparent;padding:8px 0}.command:hover{color:var(--selected)}
+.section-title{font-size:15px;margin:24px 0 10px;font-weight:normal;border-bottom:1px solid var(--shade);padding-bottom:5px}.stats{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}.stat{display:flex;justify-content:space-between;gap:14px}.stat dt,.stat dd{margin:0}.pending{font-size:13px}.item-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin:0;padding:0;list-style:none}.item-list li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.unknown-note{font-size:12px;margin:24px 0 0}.footer{font-size:12px;color:#e0e5ec;margin-top:20px}.reference{margin-top:20px;color:#fff;font-size:12px}.reference summary{cursor:pointer}.reference-images{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.reference figure{margin:0;max-width:100%}.reference img{display:block;width:256px;max-width:100%;height:auto;image-rendering:pixelated}.reference figcaption{margin-top:5px}a{color:inherit}[hidden]{display:none!important}
+@media(max-width:540px){.app{padding-left:12px;padding-right:12px}h1{font-size:15px}.source{flex-direction:column;align-items:flex-start;gap:10px}.paper{padding:15px 12px}.slots{gap:8px}.slot{padding:16px 9px;min-height:295px}.slot-title{font-size:15px}.slot-description{font-size:12px}.slot-bottom{font-size:11px}.stats,.item-list{grid-template-columns:1fr}.detail-head h2{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.choose,.command{transition:color .1s}}
+
+/* Character images stay at integer multiples of the original 16 × 24 pixels. */
+.source-actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.mode-command{font-size:12px;text-decoration:underline;text-underline-offset:4px}
+.mode-note{color:#fff;font-size:13px;margin:0 0 14px}
+.slot-party{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:15px}
+.slot-info{display:flex;align-items:flex-start;gap:12px;margin-top:12px;min-height:52px}
+.sprite{width:32px;height:50px;image-rendering:pixelated;object-fit:contain;flex-shrink:0}
+.slot-time{font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slot-place{margin-top:auto;padding-top:28px;color:#fff;font-size:15px}
+.slot-empty{font-size:15px;margin-top:10px}
+.detail-character{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.detail-character .sprite{width:48px;height:75px}
+.character-name{font-size:20px}.detail-meta{font-size:13px;margin:3px 0}
+.asset-warning{color:#ffebbb;font-size:13px}
+@media(max-width:540px){.slot-info{gap:5px}.slot-time{font-size:13px}.slot-party,.slot-place{font-size:13px}.source-actions{flex-direction:row;align-items:center;gap:18px}.slot{min-height:340px}.detail-head{gap:8px}}
+
+/* Two actual 16x24 poses; one pose lasts 16 SNES frames. NTSC cycle ≈ 532 ms. */
+.sprite{--sprite-scale:2;display:inline-block;position:relative;overflow:hidden;width:calc(16px * var(--sprite-scale));height:calc(25px * var(--sprite-scale));flex-shrink:0}
+.sprite-strip{display:block!important;width:calc(32px * var(--sprite-scale))!important;height:calc(25px * var(--sprite-scale))!important;max-width:none!important;image-rendering:pixelated;animation:march 532ms steps(2,end) infinite}
+.detail-character .sprite{--sprite-scale:3}
+@keyframes march{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.character-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 12px;color:#000;margin-top:12px}
+.gallery-character{display:flex;align-items:center;gap:10px;flex-direction:column;font-size:13px;text-align:center}
+.reference .sprite img{width:calc(32px * var(--sprite-scale));height:calc(25px * var(--sprite-scale));max-width:none}
+@media(max-width:540px){.character-gallery{gap:18px 6px}.gallery-character{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.sprite-strip{animation:none}}
+.music{margin-top:24px}.music-select-row{margin-bottom:12px}.music-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.music select{display:block;width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--shade);padding:9px;min-width:0}.music-status,.music-note{font-size:12px;margin:12px 0 0}.music-status{min-height:20px}.music .engine-note{opacity:.85}.transport{display:flex;align-items:center;gap:8px}.icon-command{border:0;background:transparent;width:42px;height:42px;padding:0;display:inline-grid;place-items:center;font-size:24px;line-height:1}.icon-command:hover,.loop-control:hover{color:var(--selected)}.loop-control{position:relative;width:42px;height:42px;display:inline-grid;place-items:center;cursor:pointer;font-size:26px;line-height:1}.loop-control input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.loop-control input:checked + .loop-glyph{color:var(--selected)}.loop-control:focus-within{outline:2px solid black;outline-offset:2px}
+/* Keep every visible SPC interface part in normal document flow. The library may apply its own player positioning; these overrides prevent the seek row from detaching while the page scrolls. */
+#spc-player-container,#spc-player-interface,#spc-player-content{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important}
+#spc-player-container{display:block!important;overflow:visible!important}.spc-player{--seek_fill:#c9b77b;--seek_bar:var(--shade);--rs1-seek-progress:0%;margin-top:14px!important;border-top:1px solid var(--shade);padding-top:12px!important}.spc-player .header{display:none!important}.spc-player .track-info{display:none!important}.spc-player .seek-container{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;float:none!important;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;font-size:11px;font-variant-numeric:tabular-nums}.spc-player .track-time-elapsed{display:none!important}.spc-player .seek{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;height:10px;background-color:var(--shade);background-image:linear-gradient(to right,var(--seek_fill) 0%,var(--seek_fill) var(--rs1-seek-progress),var(--seek_bar) var(--rs1-seek-progress))!important;cursor:pointer}.spc-player .seek-preview{position:absolute;left:0;top:-28px;width:max-content;min-width:34px;padding:1px 4px;background:var(--shade);color:#fff;text-align:center;pointer-events:none}.spc-player .controls{display:none!important}.spc-player .hidden{display:none!important}#spc-player-toggle{display:none!important}.spc-player .toggle{display:none!important}.spc-player .track-list,.spc-player .up-next{display:none!important}.spc-player:not(.shown) .seek-container{display:none!important}
+@media(max-width:540px){.music-row{gap:8px}.transport{gap:4px}.icon-command,.loop-control{width:38px;height:38px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><h1>ロマンシング サ・ガ　進行状況</h1><small>v13</small></header>
+<section id="listView" aria-label="セーブ枠の選択">
+ <div class="paper source">
+  <div class="source-text"><div id="fileName" class="file-name">セーブデータを選んでください</div><div id="fileMeta" class="meta">SFC版 SRM / SAV</div></div>
+  <div class="source-actions"><label class="choose">ファイルを選ぶ<input id="fileInput" aria-label="セーブファイルを選ぶ" type="file" accept=".srm,.sav,application/octet-stream"></label><button id="modeBtn" class="command mode-command" type="button" hidden>見本を見る</button></div>
+ </div>
+ <p id="modeNote" class="mode-note"></p><div id="slotList" class="slots"></div>
+ <div id="notice" class="notice" role="status" aria-live="polite">ファイルを選ぶと読み込みます。進行値の表示は差分データの解析後に対応します。</div>
+</section>
+<section id="detailView" class="paper" aria-label="進行状況" hidden>
+ <div class="detail-head"><h2 id="heroName" tabindex="-1">セーブ 1</h2><button id="backBtn" class="command">◀ もどる</button></div>
+ <div id="detailCharacter" class="detail-character"></div><p id="detailMode" class="detail-meta"></p>
+ <h3 class="section-title">内部進行値</h3>
+ <dl class="stats">
+  <div class="stat"><dt>戦闘回数</dt><dd class="pending">未解析</dd></div>
+  <div class="stat"><dt>善行値</dt><dd class="pending">未解析</dd></div>
+  <div class="stat"><dt>悪行値</dt><dd class="pending">未解析</dd></div>
+  <div class="stat"><dt>慈善値</dt><dd class="pending">未解析</dd></div>
+ </dl>
+ <h3 class="section-title">ディスティニーストーン</h3><ul id="stones" class="item-list"></ul>
+ <h3 class="section-title">主要な進行状態</h3>
+ <ul class="item-list"><li>最終試練<span class="pending">未解析</span></li><li>冥府<span class="pending">未解析</span></li><li>オールドキャッスル<span class="pending">未解析</span></li></ul>
+ <p class="unknown-note">「未解析」は未所持・未達成を意味しません。主人公・使用枠以外の値は引き続き解析中です。</p>
+</section>
+<p id="assetWarning" class="asset-warning" hidden></p><p class="footer">読み取り専用・端末内処理。最新版は同じファイルを選び直してください。</p>
+<section class="paper music" aria-label="ゲーム音楽">
+ <div class="music-select-row"><select id="musicSelect" aria-label="曲を選ぶ"></select></div>
+ <div class="music-row"><div class="transport"><button id="musicPlay" class="icon-command" type="button" title="再生" aria-label="再生">▶</button><button id="musicStop" class="icon-command stop" type="button" title="停止" aria-label="停止">■</button><button id="musicRestart" class="icon-command" type="button" title="最初に戻る" aria-label="最初に戻る">↺</button><label class="loop-control" title="くり返す"><input id="spc-player-loop" type="checkbox" aria-label="くり返す"><span class="loop-glyph" aria-hidden="true">↻</span></label></div></div>
+ <input type="checkbox" id="spc-player-toggle" hidden>
+ <div id="spc-player-container">
+  <div id="spc-player-interface" class="spc-player">
+   <div id="spc-player-header" class="header"><label for="spc-player-toggle" class="toggle header-button" title="プレイヤー表示切替"></label><div class="now-playing"><span class="title">SPC Player</span></div><a class="stop close header-button" title="停止" aria-label="停止"><span class="control-symbol">■</span></a></div>
+   <div id="spc-player-content" class="player-content">
+    <div class="track-info" aria-hidden="true"><h2 class="title"></h2><h3 class="subtitle"></h3><div class="details"></div></div>
+    <div class="seek-container"><span class="track-time-elapsed" aria-hidden="true">0:00</span><span id="rs1TrackElapsed">0:00</span><div class="seek"><span class="seek-preview"></span></div><span class="track-duration">0:00</span></div>
+    <div id="spc-player-controls" class="controls" aria-hidden="true">
+     <div class="group-left"><a class="play" title="再生" aria-label="再生"><span class="control-symbol">▶</span></a><a class="pause hidden" title="一時停止" aria-label="一時停止"><span class="control-symbol">Ⅱ</span></a><a id="spc-player-skip" class="hidden" title="次へ"></a><a class="restart" title="先頭から" aria-label="先頭から"><span class="control-symbol">↺</span></a><label for="spc-player-loop" class="loop" title="くり返す"><span class="control-symbol">↻</span></label></div>
+     <div id="spc-player-volume" class="volume"><span class="volume-level">100%</span><span aria-hidden="true">音量</span><div class="volume-control"><input type="range" id="volume-slider" title="音量" min="0" max="100" value="100"><div class="volume-track"><div class="volume-fill"></div><div class="volume-thumb"></div></div></div></div>
+    </div>
+    <div id="track-list-container" class="hidden"><div class="overflow-indicator top"></div><div class="track-list-scrollbox"><ul class="track-list"></ul></div><div class="overflow-indicator bottom"></div></div>
+    <div id="spc-player-up-next" class="up-next hidden"><span>Up Next: </span><a id="spc-player-up-next-link"></a></div>
+   </div>
+  </div>
+ </div>
+ <p id="musicStatus" class="music-status" role="status" aria-live="polite">曲を選び、▶ を押してください。</p>
+ <p class="music-note">提供された42曲のSPCをSPC700/S-DSPエミュレーションで再生します。<span class="engine-note">再生エンジンのみ初回にインターネットから読み込みます。</span></p>
+</section>
+<details class="reference" open><summary>主人公8人 — キャラ選択画面から取得</summary><div id="characterGallery" class="character-gallery paper"></div></details>
+<details class="reference"><summary>参照画面</summary><div class="reference-images"><figure><img src="assets/reference/male-004.png" width="256" height="239" alt="男性キャラ選択画面"><figcaption>男性4人の選択画面</figcaption></figure><figure><img src="assets/reference/female-080.png" width="256" height="239" alt="女性キャラ選択画面"><figcaption>女性4人の選択画面</figcaption></figure></div><div class="reference-images"><figure><img width="256" height="224" src="assets/reference/save-select.png" alt="共有されたセーブ選択画面"><figcaption>共有されたセーブ選択画面</figcaption></figure><figure><img width="256" height="239" src="assets/reference/menu.png" alt="ゲーム実行で取得したメニュー"><figcaption>ゲーム実行で取得したメニュー</figcaption></figure></div></details>
+<noscript><p class="notice error">JavaScriptが無効です。HTMLをJavaScriptが動作するブラウザで開いてください。</p></noscript>
+</main>
+<script src="assets/audio/spc-data.js"></script>
+<script src="https://unpkg.com/@smwcentral/spc-player@2.0.2/dist/spc.js"></script>
+<script>
+
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ // Track numbers follow the original Rev 1 music table. SPC data is embedded for file:// use.
+ const MUSIC_TITLES = ['試練','アイシャ','バトル1','騎士の誇り','傷心のアイシャ','下水道','迷いの森','クローディア','孤独のテーマ','キャプテンホーク','冒険者のテーマ','バーバラ','宮殿のテーマ','宿屋','ダンジョン1','ダンジョン2','グレイ','クリスタルシティ','レクイエム','脱出！','シフ','バトル2','四天王のダンジョン','ジャミル','オープニングタイトル','称号獲得','南エスタミル','魔の島','船旅','勝利！','ラストダンジョン','アルベルト','エンディング後半部','オーバーチュア','エスタミル（未使用曲）','涙を拭いて',null,'決戦！サルーイン',"Barbara's Tango",'スタッフロール','孤独のテーマ2（未使用曲）','邪神復活','エンディング前半部'];
+ const musicSelect = $('musicSelect');
+ let loadedMusicId = null;
+ let musicIsPlaying = false;
+ const spcCache = new Map();
+ const formatMusicTime = seconds => {
+   const safe = Math.max(0, Math.floor(Number(seconds) || 0));
+   return Math.floor(safe / 60) + ':' + String(safe % 60).padStart(2, '0');
+ };
+ function updateLoopAwareSeek() {
+   const seek = document.querySelector('#spc-player-interface .seek');
+   const elapsed = $('rs1TrackElapsed');
+   if (!seek || !elapsed || loadedMusicId === null) return;
+   const track = globalThis.RS1_SPC_TRACKS && globalThis.RS1_SPC_TRACKS[String(loadedMusicId)];
+   const duration = Number(track && track.length) || 0;
+   if (duration <= 0) return;
+   const spc = getSpcPlayer();
+   const backend = spc && spc.Backend;
+   if (!backend || backend.status !== 1 || backend.spcPointer === null) return;
+   const absoluteTime = Math.max(0, Number(backend.getTime()) || 0);
+   const looping = $('spc-player-loop').checked;
+   const shownTime = looping ? (absoluteTime % duration) : Math.min(absoluteTime, duration);
+   const percent = Math.max(0, Math.min(100, (shownTime / duration) * 100));
+   elapsed.textContent = formatMusicTime(shownTime);
+   seek.style.setProperty('--rs1-seek-progress', percent + '%');
+ }
+ for (const [id, title] of MUSIC_TITLES.entries()) {
+   if (!title) continue;
+   const option = document.createElement('option');
+   option.value = String(id); option.textContent = title;
+   musicSelect.append(option);
+ }
+ musicSelect.value = '31';
+ function musicMessage(text) { $('musicStatus').textContent = text; }
+ function syncMusicPlayButton() { const button = $('musicPlay'); const paused = !musicIsPlaying; button.textContent = paused ? '▶' : 'Ⅱ'; button.title = paused ? '再生' : '一時停止'; button.setAttribute('aria-label', paused ? '再生' : '一時停止'); }
+ function getSpcPlayer() { return globalThis.SMWCentral && globalThis.SMWCentral.SPCPlayer; }
+ function decodeSpc(id) {
+   if (spcCache.has(id)) return spcCache.get(id);
+   const track = globalThis.RS1_SPC_TRACKS && globalThis.RS1_SPC_TRACKS[String(id)];
+   if (!track) throw new Error('SPCデータがありません。');
+   const binary = atob(track.data);
+   const bytes = new Uint8Array(binary.length);
+   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+   spcCache.set(id, bytes.buffer);
+   return bytes.buffer;
+ }
+ function setupSpcHooks() {
+   const spc = getSpcPlayer();
+   if (!spc || spc.__rs1Hooks) return;
+   spc.__rs1Hooks = true;
+   spc.onError = error => musicMessage('SPC再生エラー: ' + error);
+   spc.onPlay = () => { musicIsPlaying = true; syncMusicPlayButton(); musicMessage(MUSIC_TITLES[loadedMusicId] + ' — 再生中'); };
+   spc.onPause = () => { musicIsPlaying = false; syncMusicPlayButton(); musicMessage(MUSIC_TITLES[loadedMusicId] + ' — 一時停止'); };
+   spc.onRestart = () => { musicIsPlaying = true; syncMusicPlayButton(); $('rs1TrackElapsed').textContent = '0:00'; document.querySelector('#spc-player-interface .seek')?.style.setProperty('--rs1-seek-progress','0%'); musicMessage(MUSIC_TITLES[loadedMusicId] + ' — 先頭から再生'); };
+   spc.onStop = () => { musicIsPlaying = false; syncMusicPlayButton(); $('rs1TrackElapsed').textContent = '0:00'; document.querySelector('#spc-player-interface .seek')?.style.setProperty('--rs1-seek-progress','0%'); musicMessage((MUSIC_TITLES[loadedMusicId] || MUSIC_TITLES[Number(musicSelect.value)]) + ' — 停止'); };
+   spc.onEnd = () => { musicIsPlaying = false; syncMusicPlayButton(); musicMessage('再生が終わりました。'); };
+ }
+ function loadSelectedSpc() {
+   const id = Number(musicSelect.value);
+   const spc = getSpcPlayer();
+   if (!spc) {
+     musicMessage('SPC再生エンジンを読み込めません。インターネット接続を確認してください。');
+     return;
+   }
+   if (typeof spc.loadSPC !== 'function') {
+     musicMessage('SPC再生エンジンを初期化しています。もう一度再生してください。');
+     return;
+   }
+   try {
+     setupSpcHooks();
+     spc.loadSPC(decodeSpc(id));
+     loadedMusicId = id;
+     $('rs1TrackElapsed').textContent = '0:00';
+     document.querySelector('#spc-player-interface .seek')?.style.setProperty('--rs1-seek-progress','0%');
+     musicIsPlaying = true;
+     syncMusicPlayButton();
+     musicMessage(MUSIC_TITLES[id] + ' — 再生中');
+   } catch (error) {
+     musicMessage('SPC再生エラー: ' + (error && error.message ? error.message : error));
+   }
+ }
+ $('musicPlay').addEventListener('click', () => {
+   const id = Number(musicSelect.value);
+   const spc = getSpcPlayer();
+   if (loadedMusicId !== id || !spc) return loadSelectedSpc();
+   if (musicIsPlaying) {
+     const pause = document.querySelector('#spc-player-controls .pause');
+     if (pause) pause.click();
+   } else {
+     const play = document.querySelector('#spc-player-controls .play');
+     if (play) play.click(); else loadSelectedSpc();
+   }
+ });
+ musicSelect.addEventListener('change', () => {
+   const wasPlaying = musicIsPlaying;
+   loadedMusicId = null;
+   if (!wasPlaying) { musicIsPlaying = false; syncMusicPlayButton(); }
+   musicMessage(MUSIC_TITLES[Number(musicSelect.value)] + ' — 停止中');
+   if (wasPlaying) loadSelectedSpc();
+ });
+ $('musicStop').addEventListener('click', () => {
+   const spc = getSpcPlayer();
+   const stop = document.querySelector('#spc-player-header .stop');
+   if (spc && stop && loadedMusicId !== null) stop.click();
+   musicIsPlaying = false;
+   syncMusicPlayButton();
+   musicMessage((MUSIC_TITLES[loadedMusicId] || MUSIC_TITLES[Number(musicSelect.value)]) + ' — 停止');
+ });
+ $('musicRestart').addEventListener('click', () => {
+   const id = Number(musicSelect.value);
+   const spc = getSpcPlayer();
+   if (loadedMusicId !== id || !spc) return loadSelectedSpc();
+   const restart = document.querySelector('#spc-player-controls .restart');
+   if (restart) restart.click();
+ });
+ syncMusicPlayButton();
+ musicMessage(MUSIC_TITLES[Number(musicSelect.value)] + ' — 停止中');
+ setInterval(updateLoopAwareSeek, 100);
+ $('spc-player-loop').addEventListener('change', updateLoopAwareSeek);
+ if (typeof addEventListener === 'function') addEventListener('load', setupSpcHooks);
+ const SIZE = 8192;
+ const CHARACTERS = {
+   albert: { id: 0, name: 'アルベルト', image: 'assets/characters/albert.png' },
+   jamil: { id: 1, name: 'ジャミル', image: 'assets/characters/jamil.png' },
+   gray: { id: 2, name: 'グレイ', image: 'assets/characters/gray.png' },
+   hawk: { id: 3, name: 'ホーク', image: 'assets/characters/hawk.png' },
+   aisha: { id: 4, name: 'アイシャ', image: 'assets/characters/aisha.png' },
+   claudia: { id: 5, name: 'クローディア', image: 'assets/characters/claudia.png' },
+   barbara: { id: 6, name: 'バーバラ', image: 'assets/characters/barbara.png' },
+   sif: { id: 7, name: 'シフ', image: 'assets/characters/sif.png' }
+ };
+ const CHARACTER_IDS = Object.keys(CHARACTERS);
+ // This fixture is transcribed from the supplied screenshot, not decoded SRAM.
+ const EXAMPLE_SLOTS = [
+   { state: 'saved', character: 'albert', party: ['アルベルト'], time: '0:01', place: 'イスマス' },
+   { state: 'saved', character: 'gray', party: ['グレイ', 'ガラハド', 'ミリアム'], time: '0:04', place: 'ジェルトン' },
+   { state: 'empty' }
+ ];
+ const stones = ['火のルビー','水のアクアマリン','土のトパーズ','風のオパール','光のダイヤモンド','闇のブラックダイア','気のムーンストーン','邪のエメラルド','幻のアメジスト','魔のオブシダン'];
+ let sequence = 0, selectedSlot = 0, mode = 'data', lastSave = null;
+ let records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
+ function node(tag, className, text) {
+   const element = document.createElement(tag);
+   element.className = className || '';
+   if (text !== undefined) element.textContent = text;
+   return element;
+ }
+ function message(text, error = false) {
+   $('notice').textContent = text;
+   $('notice').classList.toggle('error', error);
+ }
+ function sprite(key) {
+   const character = CHARACTERS[key];
+   if (!character) return null;
+   const wrapper = node('span', 'sprite');
+   const image = node('img', 'sprite-strip');
+   image.src = character.image;
+   image.alt = character.name;
+   image.width = 32; image.height = 25;
+   image.onerror = () => {
+     $('assetWarning').hidden = false;
+     $('assetWarning').textContent = '画像を読み込めません。ZIPを展開し、index.htmlとassetsフォルダを同じ場所に置いてください。';
+   };
+   wrapper.append(image);
+   return wrapper;
+ }
+ // Provenance: see research/format.md. All offsets are relative to an SRAM slot.
+ // The game renders the save-list character from +0x08, not the name bytes.
+ function decodeSlots(bytes) {
+   if (bytes.length !== SIZE) throw new Error('8,192バイトのSRAMが必要です');
+   const word = address => bytes[address] | (bytes[address + 1] << 8);
+   let recognized = false;
+   const result = [0, 1, 2].map(index => {
+     const base = index * 0xA00;
+     if (word(base + 0x9FE) !== 0xCDCD) return { state: 'empty' };
+     recognized = true;
+     let checksum = 0;
+     for (let offset = 0; offset < 0x9FC; offset += 2) checksum = (checksum + word(base + offset)) & 0xFFFF;
+     if (checksum !== word(base + 0x9FC)) return { state: 'damaged' };
+     const characterId = bytes[base + 8];
+     // Bit 6 at +0x0B switches the game's drawing resource to a special variant.
+     const special = (bytes[base + 0x0B] & 0x40) !== 0;
+     const key = special ? null : CHARACTER_IDS[characterId];
+     return { state: 'saved', character: key || null, characterId,
+       party: [key ? CHARACTERS[key].name : special ? '特殊グラフィック（未対応）' : '未対応キャラ ID ' + characterId],
+       identityNote: '標準名（入力名・仲間の解析は未対応）'
+     };
+   });
+   if (!recognized) throw new Error('保存枠の識別印がありません。ロマサガの有効なセーブを確認できませんでした。');
+   return result;
+ }
+ function renderSlots() {
+   $('slotList').replaceChildren();
+   records.forEach((record, index) => {
+     const button = node('button', 'paper slot' + (index === selectedSlot ? ' selected' : ''));
+     button.type = 'button';
+     button.dataset.slot = index;
+     button.disabled = record.state === 'empty' || record.state === 'unloaded' || record.state === 'damaged';
+     button.append(node('span', 'slot-title', 'セーブ ' + (index + 1)));
+     if (record.state === 'saved') {
+       const info = node('span', 'slot-info');
+       const image = sprite(record.character);
+       if (image) info.append(image);
+       info.append(node('span', 'slot-time', record.time || '時間未解析'));
+       button.append(info);
+       const party = node('span', 'slot-party');
+       (record.party || []).forEach(name => party.append(node('span', '', name)));
+       button.append(party, node('span', 'slot-place', record.place || '地名未解析'));
+     } else {
+       const description = record.state === 'empty' ? 'なし' : record.state === 'damaged' ? 'データ不整合' : '未読込';
+       button.append(node('span', 'slot-empty', description));
+       if (record.state === 'unknown') button.append(node('span', 'slot-bottom', '枠の使用有無も未判定'));
+     }
+     button.onclick = () => openDetail(index);
+     $('slotList').append(button);
+   });
+ }
+ function openDetail(index) {
+   selectedSlot = index;
+   renderSlots();
+   $('listView').hidden = true;
+   $('detailView').hidden = false;
+   $('heroName').textContent = 'セーブ ' + (index + 1);
+   $('detailCharacter').replaceChildren();
+   const record = records[index];
+   const image = sprite(record.character);
+   if (image) $('detailCharacter').append(image);
+   const info = node('div');
+   info.append(node('div', 'character-name', CHARACTERS[record.character]?.name || '未対応のキャラ画像'));
+   info.append(node('p', 'detail-meta', '時間 ' + (record.time || '未解析') + '　場所 ' + (record.place || '未解析')));
+   if (record.party) info.append(node('p', 'detail-meta', record.party.join('　')));
+   $('detailCharacter').append(info);
+   $('detailMode').textContent = mode === 'example' ? '共有画像に基づく表示見本です。SRMの解析結果ではありません。' : '主人公をセーブデータから識別しました。表示名は標準名です。入力名・仲間・時間・地名・進行値は未解析です。';
+   $('heroName').focus();
+ }
+ function setMode(next) {
+   const parsed = next === 'data' ? decodeSlots(lastSave.data) : EXAMPLE_SLOTS;
+   mode = next;
+   selectedSlot = 0;
+   $('detailView').hidden = true;
+   $('listView').hidden = false;
+   if (mode === 'example') {
+     records = EXAMPLE_SLOTS;
+     $('fileName').textContent = '共有画像に基づく表示見本';
+     $('fileMeta').textContent = 'アルベルト / グレイ';
+     $('modeNote').textContent = '見本表示 — 読み込んだセーブデータの内容ではありません。';
+     message('SRMを選ぶとデータ画面に切り替わります。主人公はSRMから自動判定します。');
+   } else {
+     records = parsed;
+     $('fileName').textContent = lastSave.name;
+     $('fileMeta').textContent = '8,192 バイト' + (lastSave.cached ? '・前回読込のコピー' : '・今回選択したデータ');
+     $('modeNote').textContent = lastSave.cached ? '前回のコピーです。最新版は同じSRMを選び直してください。' : 'SRM読込済み — 主人公と枠の使用有無を判定しました。';
+     message(records.some(record => record.state === 'damaged') ? 'チェックサムが一致しない枠があります。その枠の内容は表示しません。' : '主人公タイプを標準名で表示しています。戦闘回数などの進行値は解析待ちです。', records.some(record => record.state === 'damaged'));
+   }
+   $('modeBtn').hidden = !lastSave;
+   $('modeBtn').textContent = mode === 'example' ? '読込データを見る' : '見本を見る';
+   renderSlots();
+ }
+ function openDb() {
+   return new Promise((resolve, reject) => {
+     const request = indexedDB.open('rs1-save-viewer', 1);
+     request.onupgradeneeded = () => request.result.createObjectStore('cache');
+     request.onsuccess = () => resolve(request.result);
+     request.onerror = () => reject(request.error);
+     request.onblocked = () => reject(new Error('保存領域を開けません'));
+   });
+ }
+ async function cache(save, token) {
+   let db;
+   try {
+     db = await openDb();
+     if (token !== sequence) return;
+     await new Promise((resolve, reject) => {
+       const tx = db.transaction('cache', 'readwrite');
+       tx.objectStore('cache').put({ name: save.name, data: [...save.data], saved: Date.now() }, 'last');
+       tx.oncomplete = resolve;
+       tx.onerror = () => reject(tx.error);
+       tx.onabort = () => reject(tx.error);
+     });
+   } catch (error) {
+     if (token === sequence && mode === 'data') message('読み込み済みです。このブラウザでは前回データを保持できません。');
+   } finally { if (db) db.close(); }
+ }
+ async function restore() {
+   let db;
+   const token = sequence;
+   try {
+     db = await openDb();
+     const entry = await new Promise((resolve, reject) => {
+       const request = db.transaction('cache').objectStore('cache').get('last');
+       request.onsuccess = () => resolve(request.result);
+       request.onerror = () => reject(request.error);
+     });
+     if (token === sequence && entry && Array.isArray(entry.data) && entry.data.length === SIZE) {
+       lastSave = { name: entry.name, data: new Uint8Array(entry.data), cached: true };
+       setMode('data');
+     }
+   } catch (error) {} finally { if (db) db.close(); }
+ }
+ function read(file) {
+   return new Promise((resolve, reject) => {
+     const reader = new FileReader();
+     reader.onload = () => resolve(new Uint8Array(reader.result));
+     reader.onerror = () => reject(reader.error || new Error('読み取りに失敗しました'));
+     reader.onabort = () => reject(new Error('読み取りが中断されました'));
+     reader.readAsArrayBuffer(file);
+   });
+ }
+ $('fileInput').addEventListener('change', async event => {
+   const file = event.target.files && event.target.files[0];
+   event.target.value = '';
+   if (!file) return;
+   const token = ++sequence;
+   // Clear the visible example while loading so it cannot look like parsed data.
+   records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
+   renderSlots();
+   $('modeNote').textContent = '選択したファイルを読み込み中です。';
+   $('fileName').textContent = file.name;
+   $('fileMeta').textContent = '読み込み中…';
+   $('modeBtn').hidden = true;
+   if (file.size !== SIZE) {
+     $('fileMeta').textContent = file.size.toLocaleString() + ' バイト';
+     $('modeNote').textContent = '読み込みできませんでした。';
+     message('8,192バイトのSRAMを選んでください。', true);
+     return;
+   }
+   try {
+     const data = await read(file);
+     if (token !== sequence) return;
+     if (data.length !== SIZE) throw new Error('読み取り中にファイルサイズが変わりました');
+     decodeSlots(data); // Validate before replacing the last successfully read file.
+     lastSave = { name: file.name, data, cached: false };
+     setMode('data');
+     await cache(lastSave, token);
+   } catch (error) {
+     if (token !== sequence) return;
+     $('fileMeta').textContent = '読み込み失敗';
+     $('modeNote').textContent = '読み込みできませんでした。';
+     message('読み込めませんでした：' + (error.message || String(error)), true);
+   }
+ });
+ $('modeBtn').onclick = () => { ++sequence; setMode(mode === 'example' ? 'data' : 'example'); };
+ $('backBtn').onclick = () => {
+   $('detailView').hidden = true;
+   $('listView').hidden = false;
+   $('slotList').children[selectedSlot].focus();
+ };
+ for (const name of stones) {
+   const item = node('li', '', name);
+   item.append(node('span', 'pending', '未解析'));
+   $('stones').append(item);
+ }
+ $('fileName').textContent = 'セーブデータを選んでください';
+ $('fileMeta').textContent = 'SFC版 SRM / SAV';
+ $('modeNote').textContent = '主人公8人の識別と足踏み表示に対応';
+ message('8,192バイトのSRMを選んでください。元ファイルへの書き込みは行いません。');
+ renderSlots();
+ for (const [key, character] of Object.entries(CHARACTERS)) {
+   const cell = node('div', 'gallery-character');
+   cell.append(sprite(key), node('span', '', character.name));
+   $('characterGallery').append(cell);
+ }
+ restore();
+})();
+</script>
+</body>
+</html>

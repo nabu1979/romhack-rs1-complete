@@ -1,0 +1,422 @@
+[
+  {
+    "musicId": 0,
+    "filename": "29 Destined Fate.spc",
+    "spcTitle": "Destined Fate",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 163,
+    "fade": 7450
+  },
+  {
+    "musicId": 1,
+    "filename": "07 Theme of Aisha.spc",
+    "spcTitle": "Theme of Aisha",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 110,
+    "fade": 8410
+  },
+  {
+    "musicId": 2,
+    "filename": "11 The Conflict.spc",
+    "spcTitle": "The Conflict",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 113,
+    "fade": 12380
+  },
+  {
+    "musicId": 3,
+    "filename": "13 Glory of the Knight.spc",
+    "spcTitle": "Glory of the Knight",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 166,
+    "fade": 6419
+  },
+  {
+    "musicId": 4,
+    "filename": "27 Deserted Village.spc",
+    "spcTitle": "Deserted Village",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 135,
+    "fade": 13060
+  },
+  {
+    "musicId": 5,
+    "filename": "22 Horrible Shadow.spc",
+    "spcTitle": "Horrible Shadow",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 85,
+    "fade": 13949
+  },
+  {
+    "musicId": 6,
+    "filename": "18 Lost in the Forest.spc",
+    "spcTitle": "Lost in the Forest",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 92,
+    "fade": 7490
+  },
+  {
+    "musicId": 7,
+    "filename": "04 Theme of Claudia.spc",
+    "spcTitle": "Theme of Claudia",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 86,
+    "fade": 10300
+  },
+  {
+    "musicId": 8,
+    "filename": "28 Theme of Solitude.spc",
+    "spcTitle": "Theme of Solitude",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 113,
+    "fade": 9660
+  },
+  {
+    "musicId": 9,
+    "filename": "09 Theme of Captain Hawk.spc",
+    "spcTitle": "Theme of Captain Hawk",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 62,
+    "fade": 11330
+  },
+  {
+    "musicId": 10,
+    "filename": "36 Bard's Tale.spc",
+    "spcTitle": "Bard's Tale",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 73,
+    "fade": 7910
+  },
+  {
+    "musicId": 11,
+    "filename": "08 Theme of Barbara.spc",
+    "spcTitle": "Theme of Barbara",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 65,
+    "fade": 8080
+  },
+  {
+    "musicId": 12,
+    "filename": "16 Palace of the Dream.spc",
+    "spcTitle": "Palace of the Dream",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 104,
+    "fade": 5500
+  },
+  {
+    "musicId": 13,
+    "filename": "99 Good Night!.spc",
+    "spcTitle": "Good Night!",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 7,
+    "fade": 0
+  },
+  {
+    "musicId": 14,
+    "filename": "10 Step Into the Unknown.spc",
+    "spcTitle": "Step Into the Unknown",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 150,
+    "fade": 6440
+  },
+  {
+    "musicId": 15,
+    "filename": "19 The Conspiracy.spc",
+    "spcTitle": "The Conspiracy",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 41,
+    "fade": 11039
+  },
+  {
+    "musicId": 16,
+    "filename": "05 Theme of Gray.spc",
+    "spcTitle": "Theme of Gray",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 74,
+    "fade": 8949
+  },
+  {
+    "musicId": 17,
+    "filename": "17 Crystal City.spc",
+    "spcTitle": "Crystal City",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 85,
+    "fade": 10210
+  },
+  {
+    "musicId": 18,
+    "filename": "26 A Requiem.spc",
+    "spcTitle": "A Requiem",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 64,
+    "fade": 14330
+  },
+  {
+    "musicId": 19,
+    "filename": "20 Hurry Out!.spc",
+    "spcTitle": "Hurry Out!",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 39,
+    "fade": 19070
+  },
+  {
+    "musicId": 20,
+    "filename": "03 Theme of Sif.spc",
+    "spcTitle": "Theme of Sif",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 92,
+    "fade": 7750
+  },
+  {
+    "musicId": 21,
+    "filename": "25 Beat Them Up!.spc",
+    "spcTitle": "Beat Them Up!",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 172,
+    "fade": 11789
+  },
+  {
+    "musicId": 22,
+    "filename": "24 The Four Wills.spc",
+    "spcTitle": "The Four Wills",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 97,
+    "fade": 6599
+  },
+  {
+    "musicId": 23,
+    "filename": "06 Theme of Jamil.spc",
+    "spcTitle": "Theme of Jamil",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 116,
+    "fade": 6629
+  },
+  {
+    "musicId": 24,
+    "filename": "01b Overture (part 2).spc",
+    "spcTitle": "Overture (part 2)",
+    "game": "Romancing SaGa",
+    "dumper": "YK",
+    "artist": "Kenji Ito",
+    "length": 103,
+    "fade": 5000
+  },
+  {
+    "musicId": 25,
+    "filename": "14 The Salute.spc",
+    "spcTitle": "The Salute",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 15,
+    "fade": 0
+  },
+  {
+    "musicId": 26,
+    "filename": "21 Shop Around the Town!.spc",
+    "spcTitle": "Shop Around the Town!",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 134,
+    "fade": 8119
+  },
+  {
+    "musicId": 27,
+    "filename": "23 Dim Gleam of Emerald.spc",
+    "spcTitle": "Dim Gleam of Emerald",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 88,
+    "fade": 9189
+  },
+  {
+    "musicId": 28,
+    "filename": "15 Sailing the Ocean.spc",
+    "spcTitle": "Sailing the Ocean",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 92,
+    "fade": 13650
+  },
+  {
+    "musicId": 29,
+    "filename": "12 Victory!.spc",
+    "spcTitle": "Victory!",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 31,
+    "fade": 14289
+  },
+  {
+    "musicId": 30,
+    "filename": "31 The Forbidden Realm.spc",
+    "spcTitle": "The Forbidden Realm",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 74,
+    "fade": 8060
+  },
+  {
+    "musicId": 31,
+    "filename": "02 Theme of Albert.spc",
+    "spcTitle": "Theme of Albert",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 73,
+    "fade": 8369
+  },
+  {
+    "musicId": 32,
+    "filename": "34b Ending Theme (part 2).spc",
+    "spcTitle": "Ending Theme (part 2)",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 117,
+    "fade": 0
+  },
+  {
+    "musicId": 33,
+    "filename": "01a Overture (part 1).spc",
+    "spcTitle": "Overture (part 1)",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 88,
+    "fade": 5169
+  },
+  {
+    "musicId": 34,
+    "filename": "38 Walking Down the Street.spc",
+    "spcTitle": "Walking Down the Street",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 41,
+    "fade": 10800
+  },
+  {
+    "musicId": 35,
+    "filename": "30 Heartful Tears.spc",
+    "spcTitle": "Heartful Tears",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Nobuo Uematsu, Kenji Ito",
+    "length": 138,
+    "fade": 5080
+  },
+  {
+    "musicId": 37,
+    "filename": "33 Coup de Grace.spc",
+    "spcTitle": "Coup de Grace",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 144,
+    "fade": 6379
+  },
+  {
+    "musicId": 38,
+    "filename": "35 Barbara's Tango.spc",
+    "spcTitle": "Barbara's Tango",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 18,
+    "fade": 0
+  },
+  {
+    "musicId": 39,
+    "filename": "34c Ending Theme (part 3).spc",
+    "spcTitle": "Ending Theme (part 3)",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 216,
+    "fade": 0
+  },
+  {
+    "musicId": 40,
+    "filename": "37 Night of the Shooting Star.spc",
+    "spcTitle": "Night of the Shooting Star",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 62,
+    "fade": 7309
+  },
+  {
+    "musicId": 41,
+    "filename": "32 Beat of the Evil.spc",
+    "spcTitle": "Beat of the Evil",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 75,
+    "fade": 13039
+  },
+  {
+    "musicId": 42,
+    "filename": "34a Ending Theme (part 1).spc",
+    "spcTitle": "Ending Theme (part 1)",
+    "game": "Romancing SaGa",
+    "dumper": "Datschge",
+    "artist": "Kenji Ito",
+    "length": 258,
+    "fade": 9980
+  }
+]
