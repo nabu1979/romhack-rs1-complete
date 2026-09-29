@@ -40,3 +40,10 @@ loadはエミュレータ内の試験用SRAMを使い、元の利用者saveは�
 overlay→原版子→overlay親、必要なjump/unwind、interrupt/reentry、魔の島接続、最終RAM配置は後続。Unit 7前に最終RAM予約を確定せず、Unit 10の本実装は別承認のまま。
 
 次回推奨: **GPT-6 Astra / High**。native/abort/callerの制御flowとcontext lifetimeを突き合わせ、保持・破棄の条件を判断する未知が残るため。ユーザーが次回のモデルを選択して継続する。
+
+
+## 同日後続のnative/abort確認
+
+このcheckpointの「次の範囲」は後続の `checkpoints/UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md` で実行した。scope有効中のnative `0800` 復帰はscope/contextを保持し、会話全体abort `01FF -> B861 -> A0DE` は親を復活させない一方、9/23 PoCにstale `FF10/FF11`を残すことを確認した。guard付きabort-tail PoCはactive時に `FF10/FF11/FF41` だけを無効化し、scope無効controlでは全WRAM一致した。
+
+現在の再開地点は `checkpoints/UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md`。本checkpointの旧「次」記述より後続checkpointを優先する。

@@ -33,15 +33,18 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 - 人工的にAを変更した3件は、現在SP位置の未使用stack 1 byteのみ差が残るため、全WRAM一致とは扱わない。
 - scope有効の人工状態で原版save/loadを4条件×2実行し、load成功2件・checksum失敗・終端印失敗で、PoCが文脈・scope・退避有効印の19 bytesを消し、原版の戻りCPU・live stackを保持することを確認。
 - 成功2件はその19 bytes以外のWRAM差なし。失敗2件は使用済みstackに3 bytesの差があり、全WRAM一致とは扱わない。退避payload本体は有効印を消して残す。
-- 実メニューload、失敗後の親event復帰、scope有効中のnative/abort、return/reentry、最終RAM配置は未確認。
+- scope有効中のnative `0800` 往復を実行し、scopeとevent contextを保持したまま同一eventへ復帰し、native側のA副作用も巻き戻さないことを確認。
+- 原版の会話全体終了 `01FF → 40 4B → B861 → A0DE` では親eventは復活しない一方、9/23 PoCでは `FF10/FF11` がfield復帰後も残るstale provenanceを確認。
+- `B865` の終了tailだけをguard付きhelperへ渡す限定PoCで、active overlay時だけ `FF10/FF11/FF41` を無効化。未修正版との差は全WRAM上その3 bytesだけで、scope無効controlは131,072 bytes完全一致。
+- 実メニューload、失敗load後の生きた親event復帰、overlay→原版子→overlay親、必要なjump/連続unwind、interrupt/reentry、最終RAM配置は未確認。
 - Unit 6全体はまだPASSではない。
 
 現在の再開地点：
 
-- `checkpoints/UNIT6_SCOPE_LOAD_RUNTIME_2026-09-29.md`
-- `research/confirmed/SFC_UNIT6_SCOPE_LOAD_RUNTIME_2026-09-29.md`
+- `checkpoints/UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md`
+- `research/confirmed/SFC_UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md`
 
-次は、scope有効中のnative→event復帰と会話全体のabortを必要経路に限定して確認する。load失敗時の消去が実際のcallerへの復帰と両立するかも未確認として残し、親を保持するreturnと破棄する全体終了を区別する。
+次は、**overlay→原版子→overlay親の通常return**を必要最小限のfixtureで確認する。その後、WSC対象経路に必要なjump／連続unwindだけを追い、残るhookに対してinterrupt/reentry方針を判断する。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 
@@ -180,8 +183,8 @@ mainで確認済み成果として扱うのは原則として次。
 
 - `docs/operations/WORKFLOW.md` — GitHub中心運用
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
-- `checkpoints/UNIT6_SCOPE_LOAD_RUNTIME_2026-09-29.md` — 現在の再開地点
-- `research/confirmed/SFC_UNIT6_SCOPE_LOAD_RUNTIME_2026-09-29.md` — 現在のUnit 6確認結果
+- `checkpoints/UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md` — 現在の再開地点
+- `research/confirmed/SFC_UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md` — 現在のUnit 6確認結果
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
 - `docs/reference/SFC_MANUAL_ANALYSIS.md` — SFC取扱説明書の構造化リファレンス

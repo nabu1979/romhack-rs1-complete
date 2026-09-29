@@ -323,3 +323,24 @@ For provenance design, both relevant outcomes are now grounded in original runti
 2. **whole-conversation termination** — `40 4B -> B861 -> STZ $9B -> A0DE`; former parent provenance must not be resurrected.
 
 This still does not finalize RAM layout, hook placement, abnormal-unwind handling, interrupt policy, or added-event encoding.
+
+
+## Active-overlay native/abort runtime follow-up — 2026-09-29
+
+A bounded runtime fixture starting from the reviewed 9/23 postbattle overlay state tested two distinct lifetime boundaries.
+
+For native command `0800`, the observed path `A17F -> A184 -> native -> A188 -> A18D -> A0D2` retained `FF10/FF11=5A03` and the event context across the excursion. X/Y/P/DP/DB/SP returned to their event-side values while A kept the native side effect. Therefore this native excursion is **not** a provenance invalidation boundary.
+
+For whole-conversation termination, a controlled overlay parent called original event `01FF`, which reaches `B861 -> STZ $9B -> A0DE`. The engine did not take `A154/A168` and did not resurrect the parent, but the 9/23 PoC left `FF10/FF11=5A03` live after field return. The original abort is therefore a real provenance invalidation boundary that the PoC had not handled.
+
+A bounded candidate leaves `B861..B864` untouched and hooks only the `B865` tail. When `FF10=5A`, the helper clears `FF10/FF11/FF41`, preserves the backup payload, executes the displaced `STZ $9B`, and continues at the original `A0DE`. In the active-scope comparison the only full-WRAM differences from the stale run were those three flag bytes; with scope inactive, patched and unpatched final 131,072-byte WRAM images were identical.
+
+Design consequence:
+
+1. ordinary native excursion — retain current provenance,
+2. ordinary child return — restore the surviving parent provenance,
+3. whole-conversation abort — invalidate the active conversation provenance and do not restore discarded parents.
+
+The `B865 / 21:BA00` helper and `7F:FFxx` addresses remain **PoC candidates**, not production hook/RAM allocation. Overlay→original child→overlay parent return, required direct-jump/repeated-unwind behavior and interrupt/reentry remain to be closed before the minimal Unit 6 contract can be frozen.
+
+Evidence: `research/confirmed/SFC_UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md`.

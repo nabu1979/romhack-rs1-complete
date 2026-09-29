@@ -1,0 +1,211 @@
+{
+  "status": "PASS bounded active-overlay native return and guarded whole-conversation abort invalidation",
+  "native_return": {
+    "path": [
+      "00:A17F",
+      "00:A184",
+      "01:BEB7",
+      "00:A188",
+      "00:A18D",
+      "00:A0D2"
+    ],
+    "scope_survives_native": true,
+    "event_context_equal_begin_restored": true,
+    "cpu_non_A_preserved": true,
+    "a_side_effect_preserved": true,
+    "dp_excursion": "1200->1800->1200",
+    "scope_cleared_only_after_root_exit": true
+  },
+  "abort_before_fix": {
+    "path": [
+      "overlay parent",
+      "01FF",
+      "00:B861",
+      "00:A0DE",
+      "field"
+    ],
+    "parent_resurrected": false,
+    "depth_cleared": true,
+    "stale_scope_observed": "5A03"
+  },
+  "abort_fix": {
+    "hook": "00:B865 replaces only STZ $9B; JMP $A0DE tail with JML 21:BA00",
+    "clears": [
+      "7F:FF10",
+      "7F:FF11",
+      "7F:FF41"
+    ],
+    "backup_payload_retained": true,
+    "parent_resurrected": false,
+    "field_scope_after_abort": "0000",
+    "scope_inactive_control_full_wram_equal": true,
+    "active_stale_vs_fixed_wram_differences": [
+      "7F:FF10",
+      "7F:FF11",
+      "7F:FF41"
+    ],
+    "event_exit_cpu_equal_to_unfixed": true
+  },
+  "limitations": [
+    "The active parent is a controlled mini-script redirected at the reviewed A0A5 dispatcher from the 9/23 postbattle savestate.",
+    "The abort target 01FF is an original event and B861 is naturally existing original termination behavior, but this is not a natural gameplay route into 01FF from Sheryl.",
+    "The B865/21:BA00 patch is a Unit 6 PoC candidate, not final production hook/RAM allocation.",
+    "Interrupt/reentry, overlay jump, repeated unwind, and final RAM allocation remain open."
+  ],
+  "identities": {
+    "poc_rom": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "source_state": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839",
+    "core": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "runner": "7f074359c4e2d2d5dbdc328831349ab19be42111c18e46b4be00bed6309dbf86",
+    "observer": "4a36ef17b96b1a6c1714d70d41b8d2765884b3536ebe5ee60598843e7396c1ba"
+  },
+  "probe_roms": {
+    "native": "676c40d04cfbcb6471deb20a6b689e2b90eb57c55e891e3e42d67b726580531c",
+    "abort_stale": "f72dab8630fe299bec82b504570526a4ed20bd7d60999088e8d1358d230b7f64",
+    "abort_fix": "c52dc2c26e1545c5403ffc5e80e5a34c3c1c3e6a3f0927ebcf6724f5d4b7921c",
+    "abort_control_unpatched": "f72dab8630fe299bec82b504570526a4ed20bd7d60999088e8d1358d230b7f64",
+    "abort_control_fixed": "c52dc2c26e1545c5403ffc5e80e5a34c3c1c3e6a3f0927ebcf6724f5d4b7921c"
+  },
+  "files": {
+    "native/trace.tsv": {
+      "sha256": "cebaf7ed23f6fc1af40a3a193b1582ad01abe88a1b311b0063ba1ad8204a3125",
+      "bytes": 3946
+    },
+    "native/result.txt": {
+      "sha256": "6c5609b244723907d556e9a0cecebab0fd2b9ddf99190b2e6aab8bb34faf6bd1",
+      "bytes": 86
+    },
+    "native/restored.ram": {
+      "sha256": "d52c806eac96c485c86bf947e32682c96e7ce64c4473e1c9844c7a1d540ffb32",
+      "bytes": 131072
+    },
+    "native/injected.ram": {
+      "sha256": "55173365f0a9dfbbbcf419faf481a24271ce09e51e4ad8244a71996f6d700dc1",
+      "bytes": 131072
+    },
+    "native/final.ram": {
+      "sha256": "478a2b85a6ed3123cbf6e295c262d5591bf850d152dc38261d6007c03ab935bc",
+      "bytes": 131072
+    },
+    "native/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "native/job.lua": {
+      "sha256": "586aea663fd1f0ce0fced1d063b2cab7c17de707310bfa138e2e583e8dd4f74f",
+      "bytes": 224
+    },
+    "abort_stale/trace.tsv": {
+      "sha256": "63489835e09392a1174bcea8e9764359f2fa327242ce937f3b6ccdf6bbe7cf8b",
+      "bytes": 2694
+    },
+    "abort_stale/result.txt": {
+      "sha256": "5fd6e29291417252c484ac222b9ea8ecc7a32a62bd1176dc886f198b32e811be",
+      "bytes": 90
+    },
+    "abort_stale/restored.ram": {
+      "sha256": "d52c806eac96c485c86bf947e32682c96e7ce64c4473e1c9844c7a1d540ffb32",
+      "bytes": 131072
+    },
+    "abort_stale/injected.ram": {
+      "sha256": "75c7dcf07572ffd475ab6406a4448195256c9a9a441c03f9a059a0f06f8bedd4",
+      "bytes": 131072
+    },
+    "abort_stale/final.ram": {
+      "sha256": "9d79890a794eb97b54cbb77f657e93d51160106ed8de7b1f16e8b52ae3df0649",
+      "bytes": 131072
+    },
+    "abort_stale/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "abort_stale/job.lua": {
+      "sha256": "2e3d742dd1f0c58d0d5fcc9e334b44dfd19bde71b74aabe5dc372b61d1010033",
+      "bytes": 286
+    },
+    "abort_fix/trace.tsv": {
+      "sha256": "6a38b3c851f59e8950e82d9185725046c81eee9f535ca11a34c917927d4f1eff",
+      "bytes": 2691
+    },
+    "abort_fix/result.txt": {
+      "sha256": "e17fd850fa9f915d0014c81e9e19ff0b8a80d3d1f462bc38f185d6e978fc1b06",
+      "bytes": 88
+    },
+    "abort_fix/restored.ram": {
+      "sha256": "d52c806eac96c485c86bf947e32682c96e7ce64c4473e1c9844c7a1d540ffb32",
+      "bytes": 131072
+    },
+    "abort_fix/injected.ram": {
+      "sha256": "75c7dcf07572ffd475ab6406a4448195256c9a9a441c03f9a059a0f06f8bedd4",
+      "bytes": 131072
+    },
+    "abort_fix/final.ram": {
+      "sha256": "7e29088138dfa938c4997624fbfe831e0cd2cf08f08f4e16a1a361d1bfd33d0d",
+      "bytes": 131072
+    },
+    "abort_fix/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "abort_fix/job.lua": {
+      "sha256": "8e52d60baf6735a478310391f454772e093a561952c0e48def4d34ad4f242412",
+      "bytes": 254
+    },
+    "abort_control_unpatched/trace.tsv": {
+      "sha256": "33a026c4d76568439ddda733204be985f19bd6a4c1cb8d44196d45dade3204ed",
+      "bytes": 2691
+    },
+    "abort_control_unpatched/result.txt": {
+      "sha256": "f39c5f3ec98693485d683d1ed5740218a640d3b5e44ada7e08b881250153c062",
+      "bytes": 102
+    },
+    "abort_control_unpatched/restored.ram": {
+      "sha256": "d52c806eac96c485c86bf947e32682c96e7ce64c4473e1c9844c7a1d540ffb32",
+      "bytes": 131072
+    },
+    "abort_control_unpatched/injected.ram": {
+      "sha256": "1062f2fcef192e64c8b63750c9a0d9756a2071f3f5903b22a78b06e97e3de0cf",
+      "bytes": 131072
+    },
+    "abort_control_unpatched/final.ram": {
+      "sha256": "ee270e7ef531e1be3fd70ab9a8bb568165254a7c28ebaffd751a04dc0312f61a",
+      "bytes": 131072
+    },
+    "abort_control_unpatched/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "abort_control_unpatched/job.lua": {
+      "sha256": "9801fd5d1d05943c26c0fdcc3774fb60436c985e8f7959dde4a43d371a0a1de4",
+      "bytes": 281
+    },
+    "abort_control_fixed/trace.tsv": {
+      "sha256": "33a026c4d76568439ddda733204be985f19bd6a4c1cb8d44196d45dade3204ed",
+      "bytes": 2691
+    },
+    "abort_control_fixed/result.txt": {
+      "sha256": "5d54c18fcf4446e367aef802a4913ff46c30f8d43f5b704995fcfebbf8f21a25",
+      "bytes": 98
+    },
+    "abort_control_fixed/restored.ram": {
+      "sha256": "d52c806eac96c485c86bf947e32682c96e7ce64c4473e1c9844c7a1d540ffb32",
+      "bytes": 131072
+    },
+    "abort_control_fixed/injected.ram": {
+      "sha256": "1062f2fcef192e64c8b63750c9a0d9756a2071f3f5903b22a78b06e97e3de0cf",
+      "bytes": 131072
+    },
+    "abort_control_fixed/final.ram": {
+      "sha256": "ee270e7ef531e1be3fd70ab9a8bb568165254a7c28ebaffd751a04dc0312f61a",
+      "bytes": 131072
+    },
+    "abort_control_fixed/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "abort_control_fixed/job.lua": {
+      "sha256": "0426c9e7bea3aaeb667e4c793de31e03b05c60a54eab8798145bfb838883a07e",
+      "bytes": 273
+    }
+  }
+}
