@@ -33,3 +33,7 @@
 scopeが有効な場合のnative子、通常load成功/失敗、abortでowner・会話・退避印が持ち越されないかを必要経路に限定して検証する。続いてoverlay→原版子→overlay親、jump/繰返しunwind、必要なinterrupt/reentryと魔の島接続を範囲ごとに判断する。今回の境界一致から全経路のABIや最終RAM配置は推定しない。Unit 7より前に最終配置を固定せず、Unit 9/10へ進まない。
 
 次回推奨: **GPT-6 Astra / High**。scope有効中の分岐とabortでは未知の経路・状態遷移を比較し、誤った寿命契約を固定する影響が大きい。次回の実作業開始前にユーザーが最終選択する。
+
+## 同日後続のload確認
+
+現在の再開地点は `checkpoints/UNIT6_SCOPE_LOAD_RUNTIME_2026-09-29.md`。原版save/loadの直接入口fixtureで成功2件と失敗2件を比較し、現行PoCの文脈消去と戻りCPU保持を確認した。native/abortと失敗load後の親eventへの復帰は依然未確認。本checkpointの残作業一覧より後続checkpointを優先する。

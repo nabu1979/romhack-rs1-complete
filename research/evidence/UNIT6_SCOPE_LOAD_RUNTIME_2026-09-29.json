@@ -1,0 +1,529 @@
+{
+  "status": "PASS bounded scope-active load success and two rejection paths",
+  "case_pairs": 4,
+  "runner_processes": 8,
+  "cases": {
+    "success_pre": {
+      "fixture": {
+        "slot": 0,
+        "scope_phase": 1,
+        "reject": "none"
+      },
+      "load_return_cpu": {
+        "tag": "LOAD_RETURN",
+        "pc": "00:8FFF",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A4",
+        "d": "0000",
+        "db": "00",
+        "sp": "1F01"
+      },
+      "return_cpu_equal": true,
+      "save_images_equal": true,
+      "load_does_not_modify_sram": true,
+      "clear_precedes_original_validation": true,
+      "clear_hook_entry_cpu_restored": true,
+      "original_context_retained": true,
+      "poc_clear_addresses": [
+        "7F:FF00",
+        "7F:FF01",
+        "7F:FF02",
+        "7F:FF03",
+        "7F:FF04",
+        "7F:FF05",
+        "7F:FF06",
+        "7F:FF07",
+        "7F:FF08",
+        "7F:FF09",
+        "7F:FF0A",
+        "7F:FF0B",
+        "7F:FF0C",
+        "7F:FF0D",
+        "7F:FF0E",
+        "7F:FF0F",
+        "7F:FF10",
+        "7F:FF11",
+        "7F:FF41"
+      ],
+      "backup_payload_retained_and_flag_cleared": true,
+      "adjacent_sentinels_preserved": true,
+      "live_stack_equal": true,
+      "other_wram_equal_outside_dead_stack": true,
+      "dead_stack_differences": [],
+      "core_uninitialized_read_diagnostics": {
+        "original": 0,
+        "poc": 0
+      }
+    },
+    "success_post": {
+      "fixture": {
+        "slot": 1,
+        "scope_phase": 3,
+        "reject": "none"
+      },
+      "load_return_cpu": {
+        "tag": "LOAD_RETURN",
+        "pc": "00:8FFF",
+        "a": "FFFF",
+        "x": "0A00",
+        "y": "11FC",
+        "p": "A4",
+        "d": "0000",
+        "db": "00",
+        "sp": "1F01"
+      },
+      "return_cpu_equal": true,
+      "save_images_equal": true,
+      "load_does_not_modify_sram": true,
+      "clear_precedes_original_validation": true,
+      "clear_hook_entry_cpu_restored": true,
+      "original_context_retained": true,
+      "poc_clear_addresses": [
+        "7F:FF00",
+        "7F:FF01",
+        "7F:FF02",
+        "7F:FF03",
+        "7F:FF04",
+        "7F:FF05",
+        "7F:FF06",
+        "7F:FF07",
+        "7F:FF08",
+        "7F:FF09",
+        "7F:FF0A",
+        "7F:FF0B",
+        "7F:FF0C",
+        "7F:FF0D",
+        "7F:FF0E",
+        "7F:FF0F",
+        "7F:FF10",
+        "7F:FF11",
+        "7F:FF41"
+      ],
+      "backup_payload_retained_and_flag_cleared": true,
+      "adjacent_sentinels_preserved": true,
+      "live_stack_equal": true,
+      "other_wram_equal_outside_dead_stack": true,
+      "dead_stack_differences": [],
+      "core_uninitialized_read_diagnostics": {
+        "original": 2956,
+        "poc": 0
+      }
+    },
+    "bad_checksum": {
+      "fixture": {
+        "slot": 0,
+        "scope_phase": 1,
+        "reject": "checksum"
+      },
+      "load_return_cpu": {
+        "tag": "LOAD_RETURN",
+        "pc": "00:8FFF",
+        "a": "0001",
+        "x": "0000",
+        "y": "0000",
+        "p": "25",
+        "d": "0000",
+        "db": "00",
+        "sp": "1F01"
+      },
+      "return_cpu_equal": true,
+      "save_images_equal": true,
+      "load_does_not_modify_sram": true,
+      "clear_precedes_original_validation": true,
+      "clear_hook_entry_cpu_restored": true,
+      "original_context_retained": true,
+      "poc_clear_addresses": [
+        "7F:FF00",
+        "7F:FF01",
+        "7F:FF02",
+        "7F:FF03",
+        "7F:FF04",
+        "7F:FF05",
+        "7F:FF06",
+        "7F:FF07",
+        "7F:FF08",
+        "7F:FF09",
+        "7F:FF0A",
+        "7F:FF0B",
+        "7F:FF0C",
+        "7F:FF0D",
+        "7F:FF0E",
+        "7F:FF0F",
+        "7F:FF10",
+        "7F:FF11",
+        "7F:FF41"
+      ],
+      "backup_payload_retained_and_flag_cleared": true,
+      "adjacent_sentinels_preserved": true,
+      "live_stack_equal": true,
+      "other_wram_equal_outside_dead_stack": true,
+      "dead_stack_differences": [
+        {
+          "address": "7E:1EF5",
+          "original": "0E",
+          "poc": "00"
+        },
+        {
+          "address": "7E:1EF6",
+          "original": "B4",
+          "poc": "00"
+        },
+        {
+          "address": "7E:1EF7",
+          "original": "07",
+          "poc": "00"
+        }
+      ],
+      "core_uninitialized_read_diagnostics": {
+        "original": 2956,
+        "poc": 0
+      }
+    },
+    "bad_terminator": {
+      "fixture": {
+        "slot": 0,
+        "scope_phase": 3,
+        "reject": "terminator"
+      },
+      "load_return_cpu": {
+        "tag": "LOAD_RETURN",
+        "pc": "00:8FFF",
+        "a": "0000",
+        "x": "0000",
+        "y": "0000",
+        "p": "26",
+        "d": "0000",
+        "db": "00",
+        "sp": "1F01"
+      },
+      "return_cpu_equal": true,
+      "save_images_equal": true,
+      "load_does_not_modify_sram": true,
+      "clear_precedes_original_validation": true,
+      "clear_hook_entry_cpu_restored": true,
+      "original_context_retained": true,
+      "poc_clear_addresses": [
+        "7F:FF00",
+        "7F:FF01",
+        "7F:FF02",
+        "7F:FF03",
+        "7F:FF04",
+        "7F:FF05",
+        "7F:FF06",
+        "7F:FF07",
+        "7F:FF08",
+        "7F:FF09",
+        "7F:FF0A",
+        "7F:FF0B",
+        "7F:FF0C",
+        "7F:FF0D",
+        "7F:FF0E",
+        "7F:FF0F",
+        "7F:FF10",
+        "7F:FF11",
+        "7F:FF41"
+      ],
+      "backup_payload_retained_and_flag_cleared": true,
+      "adjacent_sentinels_preserved": true,
+      "live_stack_equal": true,
+      "other_wram_equal_outside_dead_stack": true,
+      "dead_stack_differences": [
+        {
+          "address": "7E:1EF5",
+          "original": "0E",
+          "poc": "00"
+        },
+        {
+          "address": "7E:1EF6",
+          "original": "B4",
+          "poc": "00"
+        },
+        {
+          "address": "7E:1EF7",
+          "original": "07",
+          "poc": "00"
+        }
+      ],
+      "core_uninitialized_read_diagnostics": {
+        "original": 0,
+        "poc": 0
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic native save/load entries with IRQ/NMI/DMA disabled; not menu/gameplay reachability",
+    "Scope, battle context and backup marks/payload are controlled fixtures",
+    "Backup payload is invalidated by flag clearing, not erased",
+    "Failed-load return to a live outer overlay may need special treatment; routine-local clear is not proof of safe conversation continuation",
+    "Native child, abort, pending outer wrapper return, interrupts/reentry and final RAM allocation remain open"
+  ],
+  "identities": {
+    "original_rom": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "poc_rom": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "state": "f79889cef6f4f9ee99aa9b20040ff501831534801e51ee6b3eb4a19964215e74",
+    "core": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "runner": "9f35e5637858df451bd2115144faa1facf9c1332596c0860c292fbd72d325aed",
+    "observer": "85e44f3a78bbc3a8f26e61f517364237eda76a89ac1164073ced6e4edbed59c2",
+    "shared_helper": "5bc58af7dfe5ccacdea8d6f573d8819b60d9f4a512672f268679b7bf0f5891f2"
+  },
+  "files": {
+    "success_pre_original/trace.tsv": {
+      "sha256": "119ee405ef1b820d9a0b24451860bf49d4dcf76bfb7f46139d02def9188416c9",
+      "bytes": 1289
+    },
+    "success_pre_original/saved.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "success_pre_original/load_input.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "success_pre_original/after_load.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "success_pre_original/before_load.ram": {
+      "sha256": "9a9cfe5281f2be5f46f00975a46d19b26cc4fa749ea22b4e5565aa032f31c09a",
+      "bytes": 131072
+    },
+    "success_pre_original/after_load.ram": {
+      "sha256": "3df4ecb5c93006b819daa292f55b4d0d73793b3f3de2d31125c358a209c46d2c",
+      "bytes": 131072
+    },
+    "success_pre_original/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "success_pre_original/job.lua": {
+      "sha256": "ad3893a32691ba4d3dcc519d9c8e97941d84cdcc7ce85f8184a0f411926fd841",
+      "bytes": 270
+    },
+    "success_pre_poc/trace.tsv": {
+      "sha256": "e042fbf1546b0e34ef16d2490ad8535939c403e7d491e5450b57fd08b51ac3ca",
+      "bytes": 1934
+    },
+    "success_pre_poc/saved.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "success_pre_poc/load_input.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "success_pre_poc/after_load.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "success_pre_poc/before_load.ram": {
+      "sha256": "9a9cfe5281f2be5f46f00975a46d19b26cc4fa749ea22b4e5565aa032f31c09a",
+      "bytes": 131072
+    },
+    "success_pre_poc/after_load.ram": {
+      "sha256": "ad35e95b4dc640a8d3a9ff0cb38f03067d75674c73ebc3f3b34d0e8780c0244a",
+      "bytes": 131072
+    },
+    "success_pre_poc/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "success_pre_poc/job.lua": {
+      "sha256": "b5cc0b5c149281c0e28cb05c12624ee44b85afeb45f2c51f8fa12732780ebdff",
+      "bytes": 265
+    },
+    "success_post_original/trace.tsv": {
+      "sha256": "e7b61896ea5c5ecc8e6bf04d874816668b74f340f042ee0a346a6277c2bc8232",
+      "bytes": 1289
+    },
+    "success_post_original/saved.sram": {
+      "sha256": "38955c7eca003e3cc6213a8151b16563152c55cde33cd818030c14404895a39b",
+      "bytes": 8192
+    },
+    "success_post_original/load_input.sram": {
+      "sha256": "38955c7eca003e3cc6213a8151b16563152c55cde33cd818030c14404895a39b",
+      "bytes": 8192
+    },
+    "success_post_original/after_load.sram": {
+      "sha256": "38955c7eca003e3cc6213a8151b16563152c55cde33cd818030c14404895a39b",
+      "bytes": 8192
+    },
+    "success_post_original/before_load.ram": {
+      "sha256": "b9340f89eb2e558d7bca7c8a19da24224bbb887cf377f6282c2ac033dfda6c7c",
+      "bytes": 131072
+    },
+    "success_post_original/after_load.ram": {
+      "sha256": "068b60c759a160f0ef0f290e0fff6177aef0a498434e62bcb590334c6c1cf3db",
+      "bytes": 131072
+    },
+    "success_post_original/runner.log": {
+      "sha256": "df8dd4df2eb02b9c60435d3c4aa822acb312ba5ffa01c8c15de6a9504759443e",
+      "bytes": 121196
+    },
+    "success_post_original/job.lua": {
+      "sha256": "83baae29fcbf5057a3185541d580c369ee60cc059d9562a844c4c32d8ed79b15",
+      "bytes": 271
+    },
+    "success_post_poc/trace.tsv": {
+      "sha256": "328021a8eb768905264fcbfb48040986189b74633f049f2384be04d152cc9871",
+      "bytes": 1934
+    },
+    "success_post_poc/saved.sram": {
+      "sha256": "38955c7eca003e3cc6213a8151b16563152c55cde33cd818030c14404895a39b",
+      "bytes": 8192
+    },
+    "success_post_poc/load_input.sram": {
+      "sha256": "38955c7eca003e3cc6213a8151b16563152c55cde33cd818030c14404895a39b",
+      "bytes": 8192
+    },
+    "success_post_poc/after_load.sram": {
+      "sha256": "38955c7eca003e3cc6213a8151b16563152c55cde33cd818030c14404895a39b",
+      "bytes": 8192
+    },
+    "success_post_poc/before_load.ram": {
+      "sha256": "b9340f89eb2e558d7bca7c8a19da24224bbb887cf377f6282c2ac033dfda6c7c",
+      "bytes": 131072
+    },
+    "success_post_poc/after_load.ram": {
+      "sha256": "829d02c506a66839e024fec43a4efcbfe7c6c4e98f9dd40a0ff677a2bbcf0a1b",
+      "bytes": 131072
+    },
+    "success_post_poc/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "success_post_poc/job.lua": {
+      "sha256": "e8305fa42250898567492f932e72927de1daab6719c389129574ec3d94c2d8d9",
+      "bytes": 266
+    },
+    "bad_checksum_original/trace.tsv": {
+      "sha256": "f723ffff32ee54d88472025de7c2402e5118dcb5058e41eb3e97675240845b49",
+      "bytes": 1504
+    },
+    "bad_checksum_original/saved.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "bad_checksum_original/load_input.sram": {
+      "sha256": "15362f190e415b4854a06573fd5dcd8968c856a2f98a9c7380b834ee5fa5b20e",
+      "bytes": 8192
+    },
+    "bad_checksum_original/after_load.sram": {
+      "sha256": "15362f190e415b4854a06573fd5dcd8968c856a2f98a9c7380b834ee5fa5b20e",
+      "bytes": 8192
+    },
+    "bad_checksum_original/before_load.ram": {
+      "sha256": "9a9cfe5281f2be5f46f00975a46d19b26cc4fa749ea22b4e5565aa032f31c09a",
+      "bytes": 131072
+    },
+    "bad_checksum_original/after_load.ram": {
+      "sha256": "297a16619f966585725c571e68f3238955de28821cb69eff01e8bb8f5eca0c4b",
+      "bytes": 131072
+    },
+    "bad_checksum_original/runner.log": {
+      "sha256": "df8dd4df2eb02b9c60435d3c4aa822acb312ba5ffa01c8c15de6a9504759443e",
+      "bytes": 121196
+    },
+    "bad_checksum_original/job.lua": {
+      "sha256": "ecaeebf6dc9554f4697971d3bf525b6d961d5c0c7fe74eb4f6c6443c75dd7ca7",
+      "bytes": 275
+    },
+    "bad_checksum_poc/trace.tsv": {
+      "sha256": "12b6031be3154cb3d301ec310daecf279c7bc2ba9e0bdbcde8efe0a842e2f341",
+      "bytes": 2149
+    },
+    "bad_checksum_poc/saved.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "bad_checksum_poc/load_input.sram": {
+      "sha256": "15362f190e415b4854a06573fd5dcd8968c856a2f98a9c7380b834ee5fa5b20e",
+      "bytes": 8192
+    },
+    "bad_checksum_poc/after_load.sram": {
+      "sha256": "15362f190e415b4854a06573fd5dcd8968c856a2f98a9c7380b834ee5fa5b20e",
+      "bytes": 8192
+    },
+    "bad_checksum_poc/before_load.ram": {
+      "sha256": "9a9cfe5281f2be5f46f00975a46d19b26cc4fa749ea22b4e5565aa032f31c09a",
+      "bytes": 131072
+    },
+    "bad_checksum_poc/after_load.ram": {
+      "sha256": "8e47a9edf8e5483782bd74823f51669aeb7d08cc563dbd307e717119bb412994",
+      "bytes": 131072
+    },
+    "bad_checksum_poc/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bad_checksum_poc/job.lua": {
+      "sha256": "5a0a17ee83de14174a7cdb06ef0c05d4e7615eefb35cedc4e488119e42661503",
+      "bytes": 270
+    },
+    "bad_terminator_original/trace.tsv": {
+      "sha256": "1620c7f18072172dc0a9bd73924655d52c692bde06dc552990fcfb91f6935038",
+      "bytes": 1504
+    },
+    "bad_terminator_original/saved.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "bad_terminator_original/load_input.sram": {
+      "sha256": "0e585afc7d7d7656e6a2310a0d5adca4ae133f0ee9fbffc4ab441d536384e4ce",
+      "bytes": 8192
+    },
+    "bad_terminator_original/after_load.sram": {
+      "sha256": "0e585afc7d7d7656e6a2310a0d5adca4ae133f0ee9fbffc4ab441d536384e4ce",
+      "bytes": 8192
+    },
+    "bad_terminator_original/before_load.ram": {
+      "sha256": "0b784ae7d64c7d0fa0c91a60fad31fe982e24a83a42558dbee7ae843c54795c0",
+      "bytes": 131072
+    },
+    "bad_terminator_original/after_load.ram": {
+      "sha256": "c7bc38b9ca05aad543586510d2b017615a96f078d96b77b20b79568132a2d176",
+      "bytes": 131072
+    },
+    "bad_terminator_original/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bad_terminator_original/job.lua": {
+      "sha256": "3257f66f7d0dbe0ffee691fef7abd66226c70c376bc46c9ae100f21e18a73748",
+      "bytes": 279
+    },
+    "bad_terminator_poc/trace.tsv": {
+      "sha256": "a361c407b0e84fcd24cf14a8de38f97a90c6c739d89ea7246bd7bda3a108b5b6",
+      "bytes": 2149
+    },
+    "bad_terminator_poc/saved.sram": {
+      "sha256": "21ad021fc69dc6d4f3ec0d1bbd2bbdaf90945f1f263ddf45946b07dcde2ac36a",
+      "bytes": 8192
+    },
+    "bad_terminator_poc/load_input.sram": {
+      "sha256": "0e585afc7d7d7656e6a2310a0d5adca4ae133f0ee9fbffc4ab441d536384e4ce",
+      "bytes": 8192
+    },
+    "bad_terminator_poc/after_load.sram": {
+      "sha256": "0e585afc7d7d7656e6a2310a0d5adca4ae133f0ee9fbffc4ab441d536384e4ce",
+      "bytes": 8192
+    },
+    "bad_terminator_poc/before_load.ram": {
+      "sha256": "0b784ae7d64c7d0fa0c91a60fad31fe982e24a83a42558dbee7ae843c54795c0",
+      "bytes": 131072
+    },
+    "bad_terminator_poc/after_load.ram": {
+      "sha256": "8e47a9edf8e5483782bd74823f51669aeb7d08cc563dbd307e717119bb412994",
+      "bytes": 131072
+    },
+    "bad_terminator_poc/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bad_terminator_poc/job.lua": {
+      "sha256": "44a1ec091e26f9b161153699753e2ccb2bb030adcbe04b62adf4a94d0ff87624",
+      "bytes": 274
+    }
+  }
+}
