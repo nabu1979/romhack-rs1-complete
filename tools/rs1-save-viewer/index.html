@@ -19,8 +19,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 .choose input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.slot{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;min-height:310px;width:100%;font-weight:normal}.slot-title{font-size:19px;white-space:nowrap}.slot:hover:not(:disabled) .slot-title,.slot:focus-visible .slot-title,.slot.selected .slot-title{color:var(--selected)}.slot-description{display:block;font-size:14px;margin-top:9px}.slot-bottom{margin-top:auto;padding-top:28px;font-size:12px}.slot:disabled{opacity:1}
 .notice{font-size:13px;margin-top:21px;color:#fff;min-height:44px;overflow-wrap:anywhere}.notice.error{color:#ffe6a7}.detail-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.detail-head h2{font-weight:normal;font-size:22px;margin:0}.command{border:0;background:transparent;padding:8px 0}.command:hover{color:var(--selected)}
-.section-title{font-size:15px;margin:24px 0 10px;font-weight:normal;border-bottom:1px solid var(--shade);padding-bottom:5px}.stats{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}.stat{display:flex;justify-content:space-between;gap:14px}.stat dt,.stat dd{margin:0}.pending{font-size:13px}.item-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin:0;padding:0;list-style:none}.item-list li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.unknown-note{font-size:12px;margin:24px 0 0}.reference{margin-top:20px;color:#fff;font-size:12px}.reference summary{cursor:pointer}.reference-images{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.reference figure{margin:0;max-width:100%}.reference img{display:block;width:256px;max-width:100%;height:auto;image-rendering:pixelated}.reference figcaption{margin-top:5px}a{color:inherit}[hidden]{display:none!important}
-@media(max-width:540px){.app{padding-left:12px;padding-right:12px}h1{font-size:15px}.source{flex-direction:column;align-items:flex-start;gap:10px}.paper{padding:15px 12px}.slots{gap:8px}.slot{padding:16px 9px;min-height:295px}.slot-title{font-size:15px}.slot-description{font-size:12px}.slot-bottom{font-size:11px}.stats,.item-list{grid-template-columns:1fr}.detail-head h2{font-size:18px}}
+.section-title{font-size:15px;margin:24px 0 10px;font-weight:normal;border-bottom:1px solid var(--shade);padding-bottom:5px}.stats{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}.stat{display:flex;justify-content:space-between;gap:14px}.stat dt,.stat dd{margin:0}.pending{font-size:13px}.progress-focus{border-bottom:2px solid var(--shade);padding:2px 0 20px;margin-bottom:18px}.battle-focus{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:2px 0 10px}.battle-focus .label{font-size:18px}.battle-focus #battleCount{font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.progress-values{margin:6px 0 0}.priority-section{margin-top:18px}.priority-section .section-title{margin-top:14px}.item-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;margin:0;padding:0;list-style:none}.item-list li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.unknown-note{font-size:12px;margin:24px 0 0}.reference{margin-top:20px;color:#fff;font-size:12px}.reference summary{cursor:pointer}.reference-images{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.reference figure{margin:0;max-width:100%}.reference img{display:block;width:256px;max-width:100%;height:auto;image-rendering:pixelated}.reference figcaption{margin-top:5px}a{color:inherit}[hidden]{display:none!important}
+@media(max-width:540px){.app{padding-left:12px;padding-right:12px}h1{font-size:15px}.source{flex-direction:column;align-items:flex-start;gap:10px}.paper{padding:15px 12px}.slots{gap:8px}.slot{padding:16px 9px;min-height:295px}.slot-title{font-size:15px}.slot-description{font-size:12px}.slot-bottom{font-size:11px}.stats,.item-list{grid-template-columns:1fr}.detail-head h2{font-size:18px}.battle-focus #battleCount{font-size:30px}}
 @media(prefers-reduced-motion:no-preference){.choose,.command{transition:color .1s}}
 
 /* Character images stay at integer multiples of the original 16 × 24 pixels. */
@@ -70,6 +70,19 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 </section>
 <section id="detailView" class="paper" aria-label="進行状況" hidden>
  <div class="detail-head"><h2 id="heroName" tabindex="-1">セーブ 1</h2><button id="backBtn" class="command">◀ もどる</button></div>
+ <section class="progress-focus" aria-label="重要な進行状況">
+  <div class="battle-focus"><span class="label">戦闘回数</span><strong id="battleCount">—</strong></div>
+  <h3 class="section-title">三地点関連</h3>
+  <dl class="stats progress-values">
+   <div class="stat"><dt>善行値</dt><dd id="virtueValue">—</dd></div>
+   <div class="stat"><dt>悪行値</dt><dd id="infamyValue">—</dd></div>
+   <div class="stat"><dt>慈善値</dt><dd id="charityValue">—</dd></div>
+  </dl>
+  <ul class="item-list priority-section"><li>最終試練<span id="routeFinal">—</span></li><li>冥府<span id="routeUnderworld">—</span></li><li>オールドキャッスル<span id="routeCastle">—</span></li></ul>
+ </section>
+ <section class="priority-section" aria-label="ディスティニーストーン所持状態">
+  <h3 class="section-title">ディスティニーストーン</h3><ul id="stones" class="item-list"></ul>
+ </section>
  <div id="detailCharacter" class="detail-character"></div>
  <h3 class="section-title">セーブ情報</h3>
  <dl class="stats">
@@ -80,19 +93,12 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
   <div class="stat"><dt>母</dt><dd id="motherClass">—</dd></div>
   <div class="stat"><dt>所持金</dt><dd id="goldValue">—</dd></div>
   <div class="stat"><dt>ジュエル</dt><dd id="jewelValue">—</dd></div>
-  <div class="stat"><dt>戦闘回数</dt><dd id="battleCount">—</dd></div>
-  <div class="stat"><dt>善行値</dt><dd id="virtueValue">—</dd></div>
-  <div class="stat"><dt>悪行値</dt><dd id="infamyValue">—</dd></div>
-  <div class="stat"><dt>慈善値</dt><dd id="charityValue">—</dd></div>
  </dl>
  <h3 class="section-title">能力</h3><dl id="attributes" class="stats"></dl>
  <h3 class="section-title">術法</h3><ul id="spells" class="item-list"></ul>
  <h3 class="section-title">装備</h3><ul id="equipment" class="item-list"></ul>
  <h3 class="section-title">所持品</h3><ul id="inventory" class="item-list"></ul>
- <h3 class="section-title">ディスティニーストーン</h3><ul id="stones" class="item-list"></ul>
- <h3 class="section-title">三地点情報</h3>
- <ul class="item-list"><li>最終試練<span id="routeFinal">—</span></li><li>冥府<span id="routeUnderworld">—</span></li><li>オールドキャッスル<span id="routeCastle">—</span></li></ul>
- <p class="unknown-note">三地点はハオラーンから情報を得たかを表示します。ディスティニーストーンは原版Rev 1で取得フラグを特定できた6種を表示し、残りは「未解析」とします。</p>
+ <p class="unknown-note">三地点はハオラーンから情報を得たかを表示します。ディスティニーストーンは現在の所持品と現在パーティーの装備から所持状態を判定します。</p>
 </section>
 <p id="assetWarning" class="asset-warning" hidden></p>
 <section class="paper music" aria-label="ゲーム音楽">
@@ -318,9 +324,16 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  };
  const CHARACTER_IDS = Object.keys(CHARACTERS);
  const STONE_DEFS = [
-   ['ruby','火のルビー'],['aquamarine','水のアクアマリン'],['topaz','土のトパーズ'],['opal','風のオパール'],
-   ['diamond','光のダイヤモンド'],['blackDiamond','闇のブラックダイア'],['moonstone','気のムーンストーン'],
-   ['emerald','邪のエメラルド'],['amethyst','幻のアメジスト'],['obsidian','魔のオブシダン']
+   { label:'火のルビー', names:['ルビー'] },
+   { label:'水のアクアマリン', names:['アクアマリン'] },
+   { label:'土のトパーズ', names:['トパーズ'] },
+   { label:'風のオパール', names:['オパール'] },
+   { label:'光のダイヤモンド', names:['ダイヤモンド','ダイアモンド'] },
+   { label:'闇のブラックダイア', names:['ブラックダイア','ブラックダイヤ'] },
+   { label:'気のムーンストーン', names:['ムーンストーン'] },
+   { label:'邪のエメラルド', names:['エメラルド'] },
+   { label:'幻のアメジスト', names:['アメジスト'] },
+   { label:'魔のオブシダン', names:['オブシダンソード'] }
  ];
  let sequence = 0, selectedSlot = 0, lastSave = null;
  let records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
@@ -381,6 +394,23 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
      list.append(item);
    });
  }
+ function currentItemNames(record) {
+   const names = new Set();
+   (record.inventory || []).forEach(item => names.add(item.name));
+   (record.party || []).forEach(member => {
+     (member.weapons || []).forEach(item => names.add(item.name));
+     (member.armor || []).forEach(item => names.add(item.name));
+   });
+   return names;
+ }
+ function renderStonePossession(record) {
+   const names = currentItemNames(record);
+   const rows = STONE_DEFS.map(stone => [
+     stone.label,
+     stone.names.some(name => names.has(name)) ? '所持中' : 'なし'
+   ]);
+   renderSimpleList('stones', rows, 'なし');
+ }
  function renderParsedDetail(record) {
    const parsed = record && record.state === 'saved';
    const protagonist = parsed ? record.protagonist : null;
@@ -426,8 +456,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    renderSimpleList('equipment', equipmentRows, parsed ? 'なし' : '—');
    renderSimpleList('inventory', parsed ? record.inventory.map(item => [item.name, '×' + item.count]) : [], parsed ? 'なし' : '—');
 
-   const stoneRows = STONE_DEFS.map(([key, name]) => [name, parsed && record.stones[key] ? record.stones[key].label : '未解析']);
-   renderSimpleList('stones', stoneRows, '未解析');
+   if (parsed) renderStonePossession(record);
+   else renderSimpleList('stones', [], '—');
    setDetailText('routeFinal', parsed ? (record.routes.finalTrial ? '情報入手済み' : '未入手') : null);
    setDetailText('routeUnderworld', parsed ? (record.routes.underworld ? '情報入手済み' : '未入手') : null);
    setDetailText('routeCastle', parsed ? (record.routes.oldCastle ? '情報入手済み' : '未入手') : null);
