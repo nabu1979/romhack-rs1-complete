@@ -361,3 +361,18 @@ This dynamically closes the required one-level contract:
 It does not establish arbitrary nesting. Before adding direct-jump or multi-level-unwind mechanisms, inspect the actual WSC target transitions and test only the paths required by the official additions.
 
 Evidence: `research/confirmed/SFC_UNIT6_OVERLAY_ORIGINAL_RETURN_RUNTIME_2026-09-29.md`.
+
+## 2026-09-29 required direct-jump runtime update
+
+Review of the actual WSC Sheryl/Sheraha and normal Magic Island target graph showed that direct jump is a required operation, while another repeated/multi-level-unwind fixture is not currently required by those paths.
+
+Required examples include overlay→original `0406→03FA`, `040E/041E→0072` and exits to `00FF`, plus overlay→overlay `0405→0412/0413/0414`, `0406→0407` and `040B→040C`.
+
+A bounded runtime fixture then confirmed:
+
+- active-scope low-ID `00FF` continues through the original event-jump resolver at unchanged depth;
+- raw `04 12` follows the original SFC native-command branch and reaches `A184`, so WSC0412 cannot be copied as a global SFC event ID;
+- an exact source-context candidate at `A172` can replace the current logical identity with a registered overlay target without adding call depth;
+- when scope is inactive, the same candidate delegates to the original native branch with matching CPU/slot state at `A184`.
+
+This supports the existing segment+instruction-offset metadata candidate. It does **not** freeze `A172` as the production hook, allocate final RAM, or reserve WSC IDs globally. See `research/confirmed/SFC_UNIT6_DIRECT_JUMP_RUNTIME_2026-09-29.md`.

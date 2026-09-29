@@ -1,0 +1,71 @@
+{
+  "status": "PASS bounded required direct-jump provenance contract",
+  "date": "2026-09-29",
+  "source_roms": {
+    "sfc_rev1_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "connection_poc_sha256": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "source_state_sha256": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839",
+    "mesen_core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57"
+  },
+  "reviewed_required_transitions": {
+    "overlay_to_original": [
+      "0406->03FA",
+      "040E/041E->0072",
+      "multiple overlay events -> 00FF"
+    ],
+    "overlay_to_overlay": [
+      "0405->0412/0413/0414",
+      "0406->0407",
+      "040B->040C"
+    ],
+    "bounded_calls": [
+      "0407->041F then 041F->0420->0421 by jumps",
+      "0072 calls 0194 and 0174 sequentially; reviewed targets do not create a required multi-level unwind"
+    ],
+    "repeated_or_multilevel_unwind_fixture_required": false
+  },
+  "runtime": {
+    "original_jump_00ff_active_scope_original_resolver": true,
+    "original_jump_00ff_depth_unchanged": true,
+    "original_jump_00ff_final_wram_equal_scope_inactive_control": true,
+    "unfixed_0412_classified_as_native_at_a184": true,
+    "source_authorized_candidate_hook": "00:A172 -> 21:BC00",
+    "candidate_target": "22:BD00..BD01",
+    "candidate_depth_unchanged": true,
+    "scope_inactive_candidate_delegates_to_original_native_boundary": true,
+    "scope_inactive_a184_cpu_equal_to_unfixed": true,
+    "cases": 5
+  },
+  "probe_roms": {
+    "base_sha256": "c7328ad8b7dd20b130e947638296fbef0b39021794a58b81cc42ad554be37099",
+    "fixed_sha256": "9c4bca9e47f32e217c48d27bf21377cb5d4066ced8386330a90312ee401eeb61",
+    "helper_bytes": 76
+  },
+  "tools": {
+    "observer_sha256": "f4a1fb8d6f7b2d07d2c56cf8120d9d427ecfad34c13776d7a92d779a0f220309",
+    "replay_sha256": "f0d984c10d66bf1812bfeaa8360fd62379b9ddc2f28096f9c93f2846f88abea5",
+    "result_sha256": "e485aeb7165a6b4ca63f11871305416f1ea84f552ef8a835290f38e5870879bb"
+  },
+  "private_checkpoint": {
+    "name": "UNIT6_direct_jump_checkpoint_2026-09-29.zip",
+    "library_file_id": "libfile_3e0ed82c0168819194d3ad2a2bc9483d",
+    "bytes": 513744,
+    "sha256": "bd7c0bfde0da69c0c8cbb8bf634a8f2430d732e89689cd8bb07a1489d390351a",
+    "entries": 50,
+    "crc_pass": true,
+    "excludes": [
+      "ROMs",
+      "generated probe ROMs",
+      "savestates",
+      "MesenCore"
+    ]
+  },
+  "limitations": [
+    "0412 is represented by source-offset metadata in a bounded fixture; WSC0412 is not allocated as an SFC global ID.",
+    "The A172 helper and expansion addresses are proof-of-contract locations, not final production hook/layout.",
+    "The inactive native control stops at A184 before executing command0412.",
+    "Interrupt/reentry and failed-load return to a live outer overlay caller remain open.",
+    "The no-repeated-unwind conclusion is limited to the reviewed official-addition target graph."
+  ]
+}
