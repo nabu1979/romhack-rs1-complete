@@ -344,3 +344,20 @@ Design consequence:
 The `B865 / 21:BA00` helper and `7F:FFxx` addresses remain **PoC candidates**, not production hook/RAM allocation. Overlay→original child→overlay parent return, required direct-jump/repeated-unwind behavior and interrupt/reentry remain to be closed before the minimal Unit 6 contract can be frozen.
 
 Evidence: `research/confirmed/SFC_UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md`.
+
+
+## Overlay parent -> original child -> overlay parent runtime follow-up — 2026-09-29
+
+A bounded active-overlay parent at `22:B900..B904` executed original opcode1B call target `002E`. The engine advanced the bank22 parent cursor to `B903`, increased depth `0 -> 1`, resolved original child slot1 at `1A:90B8..90E1`, and kept `FF10/FF11=5A03` active while the original child executed.
+
+At child end, `A154` observed child current=end `1A:90E1`; `A168` reduced depth to0 and reselected the preserved bank22 parent slot `22:B903..B904`. The next `A0A5` resumed the overlay parent at `B903` with the same scope. Parent opcode15 then reached `B904`, and only the existing root-wrapper cleanup invalidated the scope.
+
+A scope-inactive control used the same probe ROM and input sequence. Corresponding call/resolver/return CPU state matched, and after normal root cleanup the final 131,072-byte WRAM images were byte-identical.
+
+This dynamically closes the required one-level contract:
+
+> overlay parent provenance survives while an original child owns the current execution slot, and the same overlay parent provenance is selected again when the original engine performs an ordinary child return.
+
+It does not establish arbitrary nesting. Before adding direct-jump or multi-level-unwind mechanisms, inspect the actual WSC target transitions and test only the paths required by the official additions.
+
+Evidence: `research/confirmed/SFC_UNIT6_OVERLAY_ORIGINAL_RETURN_RUNTIME_2026-09-29.md`.

@@ -56,3 +56,9 @@ python3 <repo>/tools/unit6_native_abort_replay.py <private-workspace> \
 
 The run directory must be fresh. Probe ROMs, savestates and full WRAM dumps remain private and are
 not committed to GitHub.
+
+## 同日後続のoverlay→original→overlay通常return
+
+次の通常return項目は `checkpoints/UNIT6_OVERLAY_ORIGINAL_RETURN_RUNTIME_2026-09-29.md` で実行済み。active overlay親から原版子002Eを呼び、depth `0→1→0`、原版子slot、bank22親slotの保持・再選択、scope保持、root終了時cleanupまで確認した。scope無効controlとの最終全WRAMも一致した。
+
+現在の再開地点は後続checkpoint。direct jump／複数段unwindは、WSC対象経路に実際に必要かを先に確認してから試験する。

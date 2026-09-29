@@ -1,0 +1,95 @@
+{
+  "status": "PASS bounded overlay-to-original-child-to-overlay-parent ordinary return",
+  "path": [
+    "22:B900 parent",
+    "00:B385 call",
+    "original 002E / 1A:90B8..90E1",
+    "00:A154",
+    "00:A168",
+    "22:B903 parent resume",
+    "22:B904 root end"
+  ],
+  "depth": "0->1->0",
+  "scope_active_through_child_and_parent_resume": true,
+  "original_child_id": "002E",
+  "parent_slot_retained": "22:B903..B904",
+  "parent_resumed": true,
+  "abort_path_used": false,
+  "scope_cleared_only_at_root_wrapper_exit": true,
+  "scope_inactive_control_common_cpu_equal": true,
+  "scope_inactive_control_final_full_wram_equal": true,
+  "limitations": [
+    "The overlay parent is a controlled four-byte mini-script redirected at A0A5 from the reviewed postbattle savestate.",
+    "Original child 002E is selected because its ordinary return behavior is already reviewed; this does not claim Sheryl naturally calls 002E.",
+    "Periodic A input advances the original child; side effects are fixture-local and the active/control comparison shares the same input sequence.",
+    "This does not prove arbitrary depth, direct jump, repeated unwind, interrupt/reentry, or final RAM allocation."
+  ],
+  "identities": {
+    "poc_rom": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "source_state": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839",
+    "core": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "runner": "7f074359c4e2d2d5dbdc328831349ab19be42111c18e46b4be00bed6309dbf86",
+    "observer": "60e407d1a8c73d5e6c675ddb0c98cbc3a05c97607fa2c28711c3bd024a911f6d"
+  },
+  "probe_rom": {
+    "sha256": "4012914cda8eef5aa2228df84d591f5685ae5142882559fd7d91c518f4131ddb"
+  },
+  "files": {
+    "active/trace.tsv": {
+      "sha256": "10ac1de3f75f04d345b458ce2f0649d5b54303eca5aebaa6fd717f6f9f59b4c9",
+      "bytes": 10925
+    },
+    "active/result.txt": {
+      "sha256": "7822181240b6cf64daac8abb6ce870ac677b9e97c817c19a41e589c4f5dae60d",
+      "bytes": 94
+    },
+    "active/restored.ram": {
+      "sha256": "d52c806eac96c485c86bf947e32682c96e7ce64c4473e1c9844c7a1d540ffb32",
+      "bytes": 131072
+    },
+    "active/injected.ram": {
+      "sha256": "8e42eb1cdc2d4e4e71403b1df27a0f93479a12ba827551bbb623fed4de964ccb",
+      "bytes": 131072
+    },
+    "active/final.ram": {
+      "sha256": "08586fe8221445e51232cfab20abb4c4dccab9feef463aafbb17bdb78eb73bff",
+      "bytes": 131072
+    },
+    "active/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "active/job.lua": {
+      "sha256": "3b9541056aa80a1d3ef71eea19bc3441ecb5ad6b3d07abc0b28e67f270dbee70",
+      "bytes": 241
+    },
+    "scope_inactive_control/trace.tsv": {
+      "sha256": "dc136d70065f44d2b8cdc60f49486ed2ffaaab9b6291c67915c1579d67706ffa",
+      "bytes": 10925
+    },
+    "scope_inactive_control/result.txt": {
+      "sha256": "7822181240b6cf64daac8abb6ce870ac677b9e97c817c19a41e589c4f5dae60d",
+      "bytes": 94
+    },
+    "scope_inactive_control/restored.ram": {
+      "sha256": "d52c806eac96c485c86bf947e32682c96e7ce64c4473e1c9844c7a1d540ffb32",
+      "bytes": 131072
+    },
+    "scope_inactive_control/injected.ram": {
+      "sha256": "1062f2fcef192e64c8b63750c9a0d9756a2071f3f5903b22a78b06e97e3de0cf",
+      "bytes": 131072
+    },
+    "scope_inactive_control/final.ram": {
+      "sha256": "08586fe8221445e51232cfab20abb4c4dccab9feef463aafbb17bdb78eb73bff",
+      "bytes": 131072
+    },
+    "scope_inactive_control/runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "scope_inactive_control/job.lua": {
+      "sha256": "d2d29254c1198c7efe22e06170e5d5f5d2689ea085a2e0572e1578b22db8e6b7",
+      "bytes": 256
+    }
+  }
+}

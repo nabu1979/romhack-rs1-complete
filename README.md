@@ -36,15 +36,17 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 - scope有効中のnative `0800` 往復を実行し、scopeとevent contextを保持したまま同一eventへ復帰し、native側のA副作用も巻き戻さないことを確認。
 - 原版の会話全体終了 `01FF → 40 4B → B861 → A0DE` では親eventは復活しない一方、9/23 PoCでは `FF10/FF11` がfield復帰後も残るstale provenanceを確認。
 - `B865` の終了tailだけをguard付きhelperへ渡す限定PoCで、active overlay時だけ `FF10/FF11/FF41` を無効化。未修正版との差は全WRAM上その3 bytesだけで、scope無効controlは131,072 bytes完全一致。
-- 実メニューload、失敗load後の生きた親event復帰、overlay→原版子→overlay親、必要なjump/連続unwind、interrupt/reentry、最終RAM配置は未確認。
+- overlay親 `22:B900` から原版子 `002E` をopcode1Bで呼び、depth `0→1→0`、原版子slot `1A:90B8..90E1`、overlay親 `22:B903` 復帰を実行確認。scopeは子実行・親復帰中も `5A03` を保持し、親root終了時だけ消える。
+- 同じ親子fixtureのscope無効controlと終了時全WRAM 131,072 bytesが完全一致し、active scopeの存在が原版子の最終machine stateへ余分な差を残さないことを確認。
+- 実メニューload、失敗load後の生きた親event復帰、WSC対象に必要なdirect jump／連続unwind、interrupt/reentry、最終RAM配置は未確認。
 - Unit 6全体はまだPASSではない。
 
 現在の再開地点：
 
-- `checkpoints/UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md`
-- `research/confirmed/SFC_UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md`
+- `checkpoints/UNIT6_OVERLAY_ORIGINAL_RETURN_RUNTIME_2026-09-29.md`
+- `research/confirmed/SFC_UNIT6_OVERLAY_ORIGINAL_RETURN_RUNTIME_2026-09-29.md`
 
-次は、**overlay→原版子→overlay親の通常return**を必要最小限のfixtureで確認する。その後、WSC対象経路に必要なjump／連続unwindだけを追い、残るhookに対してinterrupt/reentry方針を判断する。
+次はWSCのシェリル／シェラハ・魔の島の対象event遷移を再点検し、**direct jumpや複数段unwindが本当に必要か**を先に確定する。必要な経路だけ追加fixtureを作り、不要な一般化試験は行わない。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 
@@ -183,8 +185,8 @@ mainで確認済み成果として扱うのは原則として次。
 
 - `docs/operations/WORKFLOW.md` — GitHub中心運用
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
-- `checkpoints/UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md` — 現在の再開地点
-- `research/confirmed/SFC_UNIT6_NATIVE_ABORT_RUNTIME_2026-09-29.md` — 現在のUnit 6確認結果
+- `checkpoints/UNIT6_OVERLAY_ORIGINAL_RETURN_RUNTIME_2026-09-29.md` — 現在の再開地点
+- `research/confirmed/SFC_UNIT6_OVERLAY_ORIGINAL_RETURN_RUNTIME_2026-09-29.md` — 現在のUnit 6確認結果
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
 - `docs/reference/SFC_MANUAL_ANALYSIS.md` — SFC取扱説明書の構造化リファレンス
