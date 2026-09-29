@@ -25,7 +25,6 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 
 /* Character images stay at integer multiples of the original 16 × 24 pixels. */
 .source-actions{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.mode-command{font-size:12px;text-decoration:underline;text-underline-offset:4px}
 .mode-note{color:#fff;font-size:13px;margin:0 0 14px}
 .slot-party{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:15px}
 .slot-info{display:flex;align-items:flex-start;gap:12px;margin-top:12px;min-height:52px}
@@ -64,14 +63,14 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 <section id="listView" aria-label="セーブ枠の選択">
  <div class="paper source">
   <div class="source-text"><div id="fileName" class="file-name">セーブデータを選んでください</div><div id="fileMeta" class="meta">SFC版 SRM / SAV</div></div>
-  <div class="source-actions"><label class="choose">ファイルを選ぶ<input id="fileInput" aria-label="セーブファイルを選ぶ" type="file" accept=".srm,.sav,application/octet-stream"></label><button id="modeBtn" class="command mode-command" type="button" hidden>見本を見る</button></div>
+  <div class="source-actions"><label class="choose">ファイルを選ぶ<input id="fileInput" aria-label="セーブファイルを選ぶ" type="file" accept=".srm,.sav,application/octet-stream"></label></div>
  </div>
  <p id="modeNote" class="mode-note"></p><div id="slotList" class="slots"></div>
  <div id="notice" class="notice" role="status" aria-live="polite">ファイルを選ぶと、セーブ内容と内部進行値を解析します。</div>
 </section>
 <section id="detailView" class="paper" aria-label="進行状況" hidden>
  <div class="detail-head"><h2 id="heroName" tabindex="-1">セーブ 1</h2><button id="backBtn" class="command">◀ もどる</button></div>
- <div id="detailCharacter" class="detail-character"></div><p id="detailMode" class="detail-meta"></p>
+ <div id="detailCharacter" class="detail-character"></div>
  <h3 class="section-title">セーブ情報</h3>
  <dl class="stats">
   <div class="stat"><dt>入力名</dt><dd id="savedName">—</dd></div>
@@ -318,18 +317,12 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    sif: { id: 7, name: 'シフ', image: 'assets/characters/sif.png' }
  };
  const CHARACTER_IDS = Object.keys(CHARACTERS);
- // This fixture is transcribed from the supplied screenshot, not decoded SRAM.
- const EXAMPLE_SLOTS = [
-   { state: 'saved', character: 'albert', party: ['アルベルト'], time: '0:01', place: 'イスマス' },
-   { state: 'saved', character: 'gray', party: ['グレイ', 'ガラハド', 'ミリアム'], time: '0:04', place: 'ジェルトン' },
-   { state: 'empty' }
- ];
  const STONE_DEFS = [
    ['ruby','火のルビー'],['aquamarine','水のアクアマリン'],['topaz','土のトパーズ'],['opal','風のオパール'],
    ['diamond','光のダイヤモンド'],['blackDiamond','闇のブラックダイア'],['moonstone','気のムーンストーン'],
    ['emerald','邪のエメラルド'],['amethyst','幻のアメジスト'],['obsidian','魔のオブシダン']
  ];
- let sequence = 0, selectedSlot = 0, mode = 'data', lastSave = null;
+ let sequence = 0, selectedSlot = 0, lastSave = null;
  let records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
  function node(tag, className, text) {
    const element = document.createElement(tag);
@@ -389,7 +382,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    });
  }
  function renderParsedDetail(record) {
-   const parsed = mode === 'data' && record && record.state === 'saved';
+   const parsed = record && record.state === 'saved';
    const protagonist = parsed ? record.protagonist : null;
    setDetailText('savedName', protagonist?.name);
    setDetailText('dominantHand', protagonist ? (protagonist.leftHanded ? '左利き' : '右利き') : null);
@@ -476,45 +469,30 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    const image = sprite(record.character);
    if (image) $('detailCharacter').append(image);
    const info = node('div');
-   const displayName = mode === 'data' && record.protagonist && record.protagonist.name
+   const displayName = record.protagonist && record.protagonist.name
      ? record.protagonist.name
      : (CHARACTERS[record.character]?.name || '未対応のキャラ画像');
    info.append(node('div', 'character-name', displayName));
    info.append(node('p', 'detail-meta', '時間 ' + (record.time || '未解析') + '　場所 ' + (record.place || '未解析')));
    const names = partyNames(record);
    if (names.length) info.append(node('p', 'detail-meta', names.join('　')));
-   if (mode === 'data' && record.locationId !== undefined) {
+   if (record.locationId !== undefined) {
      const locationHex = record.locationId.toString(16).toUpperCase().padStart(4, '0');
      info.append(node('p', 'detail-meta', 'Location ' + locationHex + '　X ' + record.x + '　Y ' + record.y));
    }
    $('detailCharacter').append(info);
-   $('detailMode').textContent = mode === 'example'
-     ? '共有画像に基づく表示見本です。SRMの解析結果ではありません。'
-     : '原版Rev 1のSAVE/LOAD形式に基づくSRM解析結果です。';
    renderParsedDetail(record);
    $('heroName').focus();
  }
- function setMode(next) {
-   const parsed = next === 'data' ? decodeSlots(lastSave.data) : EXAMPLE_SLOTS;
-   mode = next;
+ function applyLoadedSave() {
+   records = decodeSlots(lastSave.data);
    selectedSlot = 0;
    $('detailView').hidden = true;
    $('listView').hidden = false;
-   if (mode === 'example') {
-     records = EXAMPLE_SLOTS;
-     $('fileName').textContent = '共有画像に基づく表示見本';
-     $('fileMeta').textContent = 'アルベルト / グレイ';
-     $('modeNote').textContent = '見本表示 — 読み込んだセーブデータの内容ではありません。';
-     message('SRMを選ぶとデータ画面に切り替わります。主人公はSRMから自動判定します。');
-   } else {
-     records = parsed;
-     $('fileName').textContent = lastSave.name;
-     $('fileMeta').textContent = '8,192 バイト' + (lastSave.cached ? '・前回読込のコピー' : '・今回選択したデータ');
-     $('modeNote').textContent = lastSave.cached ? '前回のコピーです。最新版は同じSRMを選び直してください。' : 'SRM読込済み — セーブ内容と進行値を解析しました。';
-     message(records.some(record => record.state === 'damaged') ? 'チェックサムが一致しない枠があります。その枠の内容は表示しません。' : '入力名・仲間・時間・現在地・戦闘回数・進行値・能力・装備・術法・所持品を解析しました。', records.some(record => record.state === 'damaged'));
-   }
-   $('modeBtn').hidden = !lastSave;
-   $('modeBtn').textContent = mode === 'example' ? '読込データを見る' : '見本を見る';
+   $('fileName').textContent = lastSave.name;
+   $('fileMeta').textContent = '8,192 バイト' + (lastSave.cached ? '・前回読込のコピー' : '・今回選択したデータ');
+   $('modeNote').textContent = lastSave.cached ? '前回のコピーです。最新版は同じSRMを選び直してください。' : 'SRM読込済み — セーブ内容と進行値を解析しました。';
+   message(records.some(record => record.state === 'damaged') ? 'チェックサムが一致しない枠があります。その枠の内容は表示しません。' : '入力名・仲間・時間・現在地・戦闘回数・進行値・能力・装備・術法・所持品を解析しました。', records.some(record => record.state === 'damaged'));
    renderSlots();
  }
  function openDb() {
@@ -539,7 +517,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
        tx.onabort = () => reject(tx.error);
      });
    } catch (error) {
-     if (token === sequence && mode === 'data') message('読み込み済みです。このブラウザでは前回データを保持できません。');
+     if (token === sequence) message('読み込み済みです。このブラウザでは前回データを保持できません。');
    } finally { if (db) db.close(); }
  }
  async function restore() {
@@ -554,7 +532,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
      });
      if (token === sequence && entry && Array.isArray(entry.data) && entry.data.length === SIZE) {
        lastSave = { name: entry.name, data: new Uint8Array(entry.data), cached: true };
-       setMode('data');
+       applyLoadedSave();
      }
    } catch (error) {} finally { if (db) db.close(); }
  }
@@ -572,13 +550,11 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    event.target.value = '';
    if (!file) return;
    const token = ++sequence;
-   // Clear the visible example while loading so it cannot look like parsed data.
    records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
    renderSlots();
    $('modeNote').textContent = '選択したファイルを読み込み中です。';
    $('fileName').textContent = file.name;
    $('fileMeta').textContent = '読み込み中…';
-   $('modeBtn').hidden = true;
    if (file.size !== SIZE) {
      $('fileMeta').textContent = file.size.toLocaleString() + ' バイト';
      $('modeNote').textContent = '読み込みできませんでした。';
@@ -591,7 +567,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
      if (data.length !== SIZE) throw new Error('読み取り中にファイルサイズが変わりました');
      decodeSlots(data); // Validate before replacing the last successfully read file.
      lastSave = { name: file.name, data, cached: false };
-     setMode('data');
+     applyLoadedSave();
      await cache(lastSave, token);
    } catch (error) {
      if (token !== sequence) return;
@@ -600,7 +576,6 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
      message('読み込めませんでした：' + (error.message || String(error)), true);
    }
  });
- $('modeBtn').onclick = () => { ++sequence; setMode(mode === 'example' ? 'data' : 'example'); };
  $('backBtn').onclick = () => {
    $('detailView').hidden = true;
    $('listView').hidden = false;
