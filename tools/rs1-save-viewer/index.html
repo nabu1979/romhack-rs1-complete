@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#4a5a73">
-<title>ロマサガ 進行状況 v12</title>
+<title>ロマサガ 進行状況 v14</title>
 <style>
 /* Frame and palette from SFC Rev 1. Captured using a Y-button press, then right and A for the save selector. */
 :root{--frame:url("assets/menu-frame.png")}
@@ -60,29 +60,40 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 </head>
 <body>
 <main class="app">
-<header><h1>ロマンシング サ・ガ　進行状況</h1><small>v13</small></header>
+<header><h1>ロマンシング サ・ガ　進行状況</h1><small>v14</small></header>
 <section id="listView" aria-label="セーブ枠の選択">
  <div class="paper source">
   <div class="source-text"><div id="fileName" class="file-name">セーブデータを選んでください</div><div id="fileMeta" class="meta">SFC版 SRM / SAV</div></div>
   <div class="source-actions"><label class="choose">ファイルを選ぶ<input id="fileInput" aria-label="セーブファイルを選ぶ" type="file" accept=".srm,.sav,application/octet-stream"></label><button id="modeBtn" class="command mode-command" type="button" hidden>見本を見る</button></div>
  </div>
  <p id="modeNote" class="mode-note"></p><div id="slotList" class="slots"></div>
- <div id="notice" class="notice" role="status" aria-live="polite">ファイルを選ぶと読み込みます。進行値の表示は差分データの解析後に対応します。</div>
+ <div id="notice" class="notice" role="status" aria-live="polite">ファイルを選ぶと、セーブ内容と内部進行値を解析します。</div>
 </section>
 <section id="detailView" class="paper" aria-label="進行状況" hidden>
  <div class="detail-head"><h2 id="heroName" tabindex="-1">セーブ 1</h2><button id="backBtn" class="command">◀ もどる</button></div>
  <div id="detailCharacter" class="detail-character"></div><p id="detailMode" class="detail-meta"></p>
- <h3 class="section-title">内部進行値</h3>
+ <h3 class="section-title">セーブ情報</h3>
  <dl class="stats">
-  <div class="stat"><dt>戦闘回数</dt><dd class="pending">未解析</dd></div>
-  <div class="stat"><dt>善行値</dt><dd class="pending">未解析</dd></div>
-  <div class="stat"><dt>悪行値</dt><dd class="pending">未解析</dd></div>
-  <div class="stat"><dt>慈善値</dt><dd class="pending">未解析</dd></div>
+  <div class="stat"><dt>入力名</dt><dd id="savedName">—</dd></div>
+  <div class="stat"><dt>利き腕</dt><dd id="dominantHand">—</dd></div>
+  <div class="stat"><dt>HP</dt><dd id="hpValue">—</dd></div>
+  <div class="stat"><dt>父</dt><dd id="fatherClass">—</dd></div>
+  <div class="stat"><dt>母</dt><dd id="motherClass">—</dd></div>
+  <div class="stat"><dt>所持金</dt><dd id="goldValue">—</dd></div>
+  <div class="stat"><dt>ジュエル</dt><dd id="jewelValue">—</dd></div>
+  <div class="stat"><dt>戦闘回数</dt><dd id="battleCount">—</dd></div>
+  <div class="stat"><dt>善行値</dt><dd id="virtueValue">—</dd></div>
+  <div class="stat"><dt>悪行値</dt><dd id="infamyValue">—</dd></div>
+  <div class="stat"><dt>慈善値</dt><dd id="charityValue">—</dd></div>
  </dl>
+ <h3 class="section-title">能力</h3><dl id="attributes" class="stats"></dl>
+ <h3 class="section-title">術法</h3><ul id="spells" class="item-list"></ul>
+ <h3 class="section-title">装備</h3><ul id="equipment" class="item-list"></ul>
+ <h3 class="section-title">所持品</h3><ul id="inventory" class="item-list"></ul>
  <h3 class="section-title">ディスティニーストーン</h3><ul id="stones" class="item-list"></ul>
- <h3 class="section-title">主要な進行状態</h3>
- <ul class="item-list"><li>最終試練<span class="pending">未解析</span></li><li>冥府<span class="pending">未解析</span></li><li>オールドキャッスル<span class="pending">未解析</span></li></ul>
- <p class="unknown-note">「未解析」は未所持・未達成を意味しません。主人公・使用枠以外の値は引き続き解析中です。</p>
+ <h3 class="section-title">三地点情報</h3>
+ <ul class="item-list"><li>最終試練<span id="routeFinal">—</span></li><li>冥府<span id="routeUnderworld">—</span></li><li>オールドキャッスル<span id="routeCastle">—</span></li></ul>
+ <p class="unknown-note">三地点はハオラーンから情報を得たかを表示します。ディスティニーストーンは原版Rev 1で取得フラグを特定できた6種を表示し、残りは「未解析」とします。</p>
 </section>
 <p id="assetWarning" class="asset-warning" hidden></p>
 <section class="paper music" aria-label="ゲーム音楽">
@@ -118,6 +129,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 <noscript><p class="notice error">JavaScriptが無効です。HTMLをJavaScriptが動作するブラウザで開いてください。</p></noscript>
 </main>
 <script src="assets/audio/spc-data.js"></script>
+<script src="assets/save-parser.js"></script>
 <script src="https://unpkg.com/@smwcentral/spc-player@2.0.2/dist/spc.js"></script>
 <script>
 
@@ -312,7 +324,11 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    { state: 'saved', character: 'gray', party: ['グレイ', 'ガラハド', 'ミリアム'], time: '0:04', place: 'ジェルトン' },
    { state: 'empty' }
  ];
- const stones = ['火のルビー','水のアクアマリン','土のトパーズ','風のオパール','光のダイヤモンド','闇のブラックダイア','気のムーンストーン','邪のエメラルド','幻のアメジスト','魔のオブシダン'];
+ const STONE_DEFS = [
+   ['ruby','火のルビー'],['aquamarine','水のアクアマリン'],['topaz','土のトパーズ'],['opal','風のオパール'],
+   ['diamond','光のダイヤモンド'],['blackDiamond','闇のブラックダイア'],['moonstone','気のムーンストーン'],
+   ['emerald','邪のエメラルド'],['amethyst','幻のアメジスト'],['obsidian','魔のオブシダン']
+ ];
  let sequence = 0, selectedSlot = 0, mode = 'data', lastSave = null;
  let records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
  function node(tag, className, text) {
@@ -340,30 +356,88 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    wrapper.append(image);
    return wrapper;
  }
- // Provenance: see research/format.md. All offsets are relative to an SRAM slot.
- // The game renders the save-list character from +0x08, not the name bytes.
+ // Provenance: see research/format.md. The parser restores the compressed
+ // character records and the directly saved WRAM $1000-$11FB block.
  function decodeSlots(bytes) {
-   if (bytes.length !== SIZE) throw new Error('8,192バイトのSRAMが必要です');
-   const word = address => bytes[address] | (bytes[address + 1] << 8);
-   let recognized = false;
-   const result = [0, 1, 2].map(index => {
-     const base = index * 0xA00;
-     if (word(base + 0x9FE) !== 0xCDCD) return { state: 'empty' };
-     recognized = true;
-     let checksum = 0;
-     for (let offset = 0; offset < 0x9FC; offset += 2) checksum = (checksum + word(base + offset)) & 0xFFFF;
-     if (checksum !== word(base + 0x9FC)) return { state: 'damaged' };
-     const characterId = bytes[base + 8];
-     // Bit 6 at +0x0B switches the game's drawing resource to a special variant.
-     const special = (bytes[base + 0x0B] & 0x40) !== 0;
-     const key = special ? null : CHARACTER_IDS[characterId];
-     return { state: 'saved', character: key || null, characterId,
-       party: [key ? CHARACTERS[key].name : special ? '特殊グラフィック（未対応）' : '未対応キャラ ID ' + characterId],
-       identityNote: '標準名（入力名・仲間の解析は未対応）'
-     };
+   if (!globalThis.RS1SaveParser) throw new Error('セーブ解析モジュールを読み込めません');
+   return globalThis.RS1SaveParser.decodeSlots(bytes).map(record => {
+     if (record.state !== 'saved') return record;
+     const key = record.specialGraphic ? null : CHARACTER_IDS[record.characterId];
+     const partyNames = record.party.map(member => member.name || ('キャラID ' + member.id));
+     return { ...record, character: key || null, partyNames };
    });
-   if (!recognized) throw new Error('保存枠の識別印がありません。ロマサガの有効なセーブを確認できませんでした。');
-   return result;
+ }
+ function partyNames(record) {
+   return record.partyNames || record.party || [];
+ }
+ function setDetailText(id, value) {
+   $(id).textContent = value === undefined || value === null || value === '' ? '—' : String(value);
+ }
+ function renderSimpleList(id, rows, emptyText = 'なし') {
+   const list = $(id);
+   list.replaceChildren();
+   if (!rows.length) {
+     const item = node('li', '', emptyText);
+     item.append(node('span', '', ''));
+     list.append(item);
+     return;
+   }
+   rows.forEach(([label, value]) => {
+     const item = node('li', '', label);
+     item.append(node('span', '', value));
+     list.append(item);
+   });
+ }
+ function renderParsedDetail(record) {
+   const parsed = mode === 'data' && record && record.state === 'saved';
+   const protagonist = parsed ? record.protagonist : null;
+   setDetailText('savedName', protagonist?.name);
+   setDetailText('dominantHand', protagonist ? (protagonist.leftHanded ? '左利き' : '右利き') : null);
+   setDetailText('hpValue', protagonist ? protagonist.hp + ' / ' + protagonist.maxHp : null);
+   setDetailText('fatherClass', protagonist?.father);
+   setDetailText('motherClass', protagonist?.mother);
+   setDetailText('goldValue', parsed ? record.gold + '金' : null);
+   setDetailText('jewelValue', parsed ? record.jewels : null);
+   setDetailText('battleCount', parsed ? record.battleCount : null);
+   setDetailText('virtueValue', parsed ? record.virtue : null);
+   setDetailText('infamyValue', parsed ? record.infamy : null);
+   setDetailText('charityValue', parsed ? record.charity : null);
+
+   const attributes = $('attributes');
+   attributes.replaceChildren();
+   if (protagonist) {
+     Object.entries(protagonist.stats).forEach(([name, value]) => {
+       const row = node('div', 'stat');
+       row.append(node('dt', '', name), node('dd', '', String(value)));
+       attributes.append(row);
+     });
+   }
+
+   renderSimpleList('spells', protagonist ? protagonist.spells.map(spell => [
+     spell.name,
+     spell.current + '/' + spell.max + '　習得' + spell.learnedCount
+   ]) : [], parsed ? 'なし' : '—');
+
+   const equipmentRows = [];
+   if (protagonist) {
+     protagonist.weapons.forEach((item, i) => equipmentRows.push([
+       '武器' + (i + 1) + ' ' + item.name,
+       '熟練度 ' + item.proficiency
+     ]));
+     const armorLabels = ['頭','体','腕','足','首','指','盾'];
+     protagonist.armor.forEach(item => equipmentRows.push([
+       armorLabels[item.slot] || ('防具' + (item.slot + 1)),
+       item.name
+     ]));
+   }
+   renderSimpleList('equipment', equipmentRows, parsed ? 'なし' : '—');
+   renderSimpleList('inventory', parsed ? record.inventory.map(item => [item.name, '×' + item.count]) : [], parsed ? 'なし' : '—');
+
+   const stoneRows = STONE_DEFS.map(([key, name]) => [name, parsed && record.stones[key] ? record.stones[key].label : '未解析']);
+   renderSimpleList('stones', stoneRows, '未解析');
+   setDetailText('routeFinal', parsed ? (record.routes.finalTrial ? '情報入手済み' : '未入手') : null);
+   setDetailText('routeUnderworld', parsed ? (record.routes.underworld ? '情報入手済み' : '未入手') : null);
+   setDetailText('routeCastle', parsed ? (record.routes.oldCastle ? '情報入手済み' : '未入手') : null);
  }
  function renderSlots() {
    $('slotList').replaceChildren();
@@ -380,7 +454,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
        info.append(node('span', 'slot-time', record.time || '時間未解析'));
        button.append(info);
        const party = node('span', 'slot-party');
-       (record.party || []).forEach(name => party.append(node('span', '', name)));
+       partyNames(record).forEach(name => party.append(node('span', '', name)));
        button.append(party, node('span', 'slot-place', record.place || '地名未解析'));
      } else {
        const description = record.state === 'empty' ? 'なし' : record.state === 'damaged' ? 'データ不整合' : '未読込';
@@ -402,11 +476,144 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    const image = sprite(record.character);
    if (image) $('detailCharacter').append(image);
    const info = node('div');
-   info.append(node('div', 'character-name', CHARACTERS[record.character]?.name || '未対応のキャラ画像'));
+   info.append(node('div', 'character-name', mode === 'data' && record.protagonist?.name ? record.protagonist.name : (CHARACTERS[record.character]?.name || '未対応のキャラ画像')));
    info.append(node('p', 'detail-meta', '時間 ' + (record.time || '未解析') + '　場所 ' + (record.place || '未解析')));
-   if (record.party) info.append(node('p', 'detail-meta', record.party.join('　')));
+   const names = partyNames(record);
+   if (names.length) info.append(node('p', 'detail-meta', names.join('　')));
+   if (mode === 'data' && record.locationId !== undefined) info.append(node('p', 'detail-meta', 'Location 
+ }
+ function setMode(next) {
+   const parsed = next === 'data' ? decodeSlots(lastSave.data) : EXAMPLE_SLOTS;
+   mode = next;
+   selectedSlot = 0;
+   $('detailView').hidden = true;
+   $('listView').hidden = false;
+   if (mode === 'example') {
+     records = EXAMPLE_SLOTS;
+     $('fileName').textContent = '共有画像に基づく表示見本';
+     $('fileMeta').textContent = 'アルベルト / グレイ';
+     $('modeNote').textContent = '見本表示 — 読み込んだセーブデータの内容ではありません。';
+     message('SRMを選ぶとデータ画面に切り替わります。主人公はSRMから自動判定します。');
+   } else {
+     records = parsed;
+     $('fileName').textContent = lastSave.name;
+     $('fileMeta').textContent = '8,192 バイト' + (lastSave.cached ? '・前回読込のコピー' : '・今回選択したデータ');
+     $('modeNote').textContent = lastSave.cached ? '前回のコピーです。最新版は同じSRMを選び直してください。' : 'SRM読込済み — セーブ内容と進行値を解析しました。';
+     message(records.some(record => record.state === 'damaged') ? 'チェックサムが一致しない枠があります。その枠の内容は表示しません。' : '入力名・仲間・時間・現在地・戦闘回数・進行値・能力・装備・術法・所持品を解析しました。', records.some(record => record.state === 'damaged'));
+   }
+   $('modeBtn').hidden = !lastSave;
+   $('modeBtn').textContent = mode === 'example' ? '読込データを見る' : '見本を見る';
+   renderSlots();
+ }
+ function openDb() {
+   return new Promise((resolve, reject) => {
+     const request = indexedDB.open('rs1-save-viewer', 1);
+     request.onupgradeneeded = () => request.result.createObjectStore('cache');
+     request.onsuccess = () => resolve(request.result);
+     request.onerror = () => reject(request.error);
+     request.onblocked = () => reject(new Error('保存領域を開けません'));
+   });
+ }
+ async function cache(save, token) {
+   let db;
+   try {
+     db = await openDb();
+     if (token !== sequence) return;
+     await new Promise((resolve, reject) => {
+       const tx = db.transaction('cache', 'readwrite');
+       tx.objectStore('cache').put({ name: save.name, data: [...save.data], saved: Date.now() }, 'last');
+       tx.oncomplete = resolve;
+       tx.onerror = () => reject(tx.error);
+       tx.onabort = () => reject(tx.error);
+     });
+   } catch (error) {
+     if (token === sequence && mode === 'data') message('読み込み済みです。このブラウザでは前回データを保持できません。');
+   } finally { if (db) db.close(); }
+ }
+ async function restore() {
+   let db;
+   const token = sequence;
+   try {
+     db = await openDb();
+     const entry = await new Promise((resolve, reject) => {
+       const request = db.transaction('cache').objectStore('cache').get('last');
+       request.onsuccess = () => resolve(request.result);
+       request.onerror = () => reject(request.error);
+     });
+     if (token === sequence && entry && Array.isArray(entry.data) && entry.data.length === SIZE) {
+       lastSave = { name: entry.name, data: new Uint8Array(entry.data), cached: true };
+       setMode('data');
+     }
+   } catch (error) {} finally { if (db) db.close(); }
+ }
+ function read(file) {
+   return new Promise((resolve, reject) => {
+     const reader = new FileReader();
+     reader.onload = () => resolve(new Uint8Array(reader.result));
+     reader.onerror = () => reject(reader.error || new Error('読み取りに失敗しました'));
+     reader.onabort = () => reject(new Error('読み取りが中断されました'));
+     reader.readAsArrayBuffer(file);
+   });
+ }
+ $('fileInput').addEventListener('change', async event => {
+   const file = event.target.files && event.target.files[0];
+   event.target.value = '';
+   if (!file) return;
+   const token = ++sequence;
+   // Clear the visible example while loading so it cannot look like parsed data.
+   records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
+   renderSlots();
+   $('modeNote').textContent = '選択したファイルを読み込み中です。';
+   $('fileName').textContent = file.name;
+   $('fileMeta').textContent = '読み込み中…';
+   $('modeBtn').hidden = true;
+   if (file.size !== SIZE) {
+     $('fileMeta').textContent = file.size.toLocaleString() + ' バイト';
+     $('modeNote').textContent = '読み込みできませんでした。';
+     message('8,192バイトのSRAMを選んでください。', true);
+     return;
+   }
+   try {
+     const data = await read(file);
+     if (token !== sequence) return;
+     if (data.length !== SIZE) throw new Error('読み取り中にファイルサイズが変わりました');
+     decodeSlots(data); // Validate before replacing the last successfully read file.
+     lastSave = { name: file.name, data, cached: false };
+     setMode('data');
+     await cache(lastSave, token);
+   } catch (error) {
+     if (token !== sequence) return;
+     $('fileMeta').textContent = '読み込み失敗';
+     $('modeNote').textContent = '読み込みできませんでした。';
+     message('読み込めませんでした：' + (error.message || String(error)), true);
+   }
+ });
+ $('modeBtn').onclick = () => { ++sequence; setMode(mode === 'example' ? 'data' : 'example'); };
+ $('backBtn').onclick = () => {
+   $('detailView').hidden = true;
+   $('listView').hidden = false;
+   $('slotList').children[selectedSlot].focus();
+ };
+ $('fileName').textContent = 'セーブデータを選んでください';
+ $('fileMeta').textContent = 'SFC版 SRM / SAV';
+ $('modeNote').textContent = '原版Rev 1のセーブ内容・進行値解析に対応';
+ message('8,192バイトのSRMを選んでください。元ファイルへの書き込みは行いません。');
+ renderSlots();
+ for (const [key, character] of Object.entries(CHARACTERS)) {
+   const cell = node('div', 'gallery-character');
+   cell.append(sprite(key), node('span', '', character.name));
+   $('characterGallery').append(cell);
+ }
+ restore();
+})();
+</script>
+<script src="assets/audio/wsr/wsr-player.js"></script>
+</body>
+</html>
+ + record.locationId.toString(16).toUpperCase().padStart(4,'0') + '　X ' + record.x + '　Y ' + record.y));
    $('detailCharacter').append(info);
-   $('detailMode').textContent = mode === 'example' ? '共有画像に基づく表示見本です。SRMの解析結果ではありません。' : '主人公をセーブデータから識別しました。表示名は標準名です。入力名・仲間・時間・地名・進行値は未解析です。';
+   $('detailMode').textContent = mode === 'example' ? '共有画像に基づく表示見本です。SRMの解析結果ではありません。' : '原版Rev 1のSAVE/LOAD形式に基づくSRM解析結果です。';
+   renderParsedDetail(record);
    $('heroName').focus();
  }
  function setMode(next) {
