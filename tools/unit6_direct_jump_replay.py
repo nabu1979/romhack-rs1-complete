@@ -27,27 +27,29 @@ def parse(p:Path):
   c=line.split('\t');r={'frame':int(c[0]),'tag':c[1]};r.update(x.split('=',1) for x in c[2:]);rows.append(r)
  return rows
 def branch(b,op,label,fix,labels):
+ # BNE/F0 style short branch; op is raw opcode.
  b.append(op);b.append(0);fix.append((len(b)-1,label))
 def helper():
  b=bytearray();labels={};fix=[]
  def p(h):b.extend(bytes.fromhex(h))
  def mark(x):labels[x]=len(b)
- p('08 48')
- p('AF10FF7F C95A');branch(b,0xD0,'delegate',fix,labels)
- p('AD9E12 C922');branch(b,0xD0,'delegate',fix,labels)
- p('AD9C12 C920');branch(b,0xD0,'delegate',fix,labels)
- p('AD9D12 C9BA');branch(b,0xD0,'delegate',fix,labels)
+ # Preserve caller P/A while checking the bounded source context.
+ p('08 48')                         # PHP; PHA
+ p('AF10FF7F C95A');branch(b,0xD0,'delegate',fix,labels) # scope marker
+ p('AD9E12 C922');branch(b,0xD0,'delegate',fix,labels)   # bank22
+ p('AD9C12 C920');branch(b,0xD0,'delegate',fix,labels)   # source low BA20
+ p('AD9D12 C9BA');branch(b,0xD0,'delegate',fix,labels)   # source high
  # Source metadata says this exact instruction is overlay jump WSC0412.
  # Replace logical identity in-place (no call depth increment) with registered target 22:BD00..BD01.
  p('A900 8D9C12 A9BD 8D9D12 A922 8D9E12 A901 8D9F12 A9BD 8DA012 68 28 5CA5A000')
  mark('delegate')
- p('68 28 C904')
- branch(b,0x90,'low',fix,labels)
- p('5C76A100')
- mark('low');p('5C90A100')
+ p('68 28 C904')                    # restore A/P; original CMP #04
+ branch(b,0x90,'low',fix,labels)    # BCC original event-jump side
+ p('5C76A100')                      # native side begins with STA $15F1
+ mark('low');p('5C90A100')          # original event-jump side
  for pos,label in fix:
   off=labels[label]-(pos+1)
-  assert -128<=off<=127;b[pos]=off&0xff
+  assert -128<=off<=127;(b.__setitem__(pos,off&0xff))
  return bytes(b)
 def build(base:bytes,fixed:bool):
  b=bytearray(base)
@@ -63,14 +65,18 @@ def build(base:bytes,fixed:bool):
 def first(rows,tag):return next(r for r in rows if r['tag']==tag)
 def verify(runs:Path):
  rows={n:parse(runs/n/'trace.tsv') for n in CASES};tags={n:[r['tag'] for r in rs] for n,rs in rows.items()}
+ # Required overlay->original low-ID jump already follows original resolver without depth growth.
  for n in ('original_active','original_inactive'):
   assert 'EVENT_JUMP_BRANCH' in tags[n] and 'EVENT_JUMP_RESOLVE' in tags[n] and 'RESOLVE_CORE' in tags[n]
   assert 'NATIVE_JSL' not in tags[n]
   rc=first(rows[n],'RESOLVE_CORE');assert rc['x']=='00FF' and rc['depth']=='00'
   rd=first(rows[n],'RESOLVE_DONE');assert rd['current']=='1A:E04E-E04F' and rd['depth']=='00'
  assert (runs/'original_active'/'final.ram').read_bytes()==(runs/'original_inactive'/'final.ram').read_bytes()
- u=rows['overlay_unfixed'];assert 'JUMP_CLASSIFY' in tags['overlay_unfixed'] and 'NATIVE_BRANCH' in tags['overlay_unfixed'] and 'NATIVE_JSL' in tags['overlay_unfixed'];assert first(u,'NATIVE_JSL')['depth']=='00'
+ # Active 04xx direct jump is misclassified as native before candidate hook.
+ u=rows['overlay_unfixed'];assert 'JUMP_CLASSIFY' in tags['overlay_unfixed'] and 'NATIVE_BRANCH' in tags['overlay_unfixed'] and 'NATIVE_JSL' in tags['overlay_unfixed'];assert 'JUMP_TARGET' not in tags['overlay_unfixed'];assert first(u,'NATIVE_JSL')['depth']=='00'
+ # Fixed active case consumes exact source metadata, does not increment depth, and executes overlay target.
  f=rows['overlay_fixed'];assert 'JUMP_HELPER' in tags['overlay_fixed'];assert 'NATIVE_JSL' not in tags['overlay_fixed'];dispatch=[r for r in f if r['tag']=='HOOK_A0A5' and r['current']=='22:BD00-BD01'];assert dispatch and dispatch[0]['depth']=='00' and dispatch[0]['scope']=='5A03';assert first(f,'EVENT_EXIT')['current']=='22:BD01-BD01';assert first(f,'WRAPPER_CLEAR_DONE')['scope']=='0000'
+ # With scope inactive, the same patched ROM delegates to the exact original native boundary.
  c=rows['overlay_fixed_inactive'];assert 'JUMP_HELPER' in tags['overlay_fixed_inactive'] and 'NATIVE_JSL' in tags['overlay_fixed_inactive']
  ub=first(u,'NATIVE_JSL');cb=first(c,'NATIVE_JSL')
  for k in ('pc','a','x','y','p','d','db','sp','depth','current','mode'):
@@ -106,7 +112,7 @@ def main():
   for n,cfg in CASES.items():
    d=runs/n;d.mkdir();job={'source':str(state),'output':str(d),'ptr':cfg['ptr'],'finish':cfg['finish'],'scope_control':cfg['scope_control'],'stop_at_native':cfg['stop_at_native']};(d/'job.lua').write_text('return '+lua(job)+'\n');rom=runs/('direct_fixed.sfc' if cfg['rom']=='fixed' else 'direct_base.sfc')
    with (d/'runner.log').open('w') as log:p=subprocess.run([str(runner),str(rom),str(obs),'20'],cwd=root,env=os.environ|{'RS1_UNIT6_DIRECT_JUMP_JOB':str(d/'job.lua')},stdout=log,stderr=subprocess.STDOUT,timeout=30)
-   exe[n]={'exit_code':p.returncode};(runs/'execution.json').write_text(json.dumps(exe,indent=2)+'\n')
+   exe[n]={'exit_code':p.returncode};(runs/'execution.json').write_text(json.dumps(exe,indent=2)+'\n');
    if p.returncode:raise RuntimeError(f'{n}: exit {p.returncode}')
  assert json.loads((runs/'environment.json').read_text())==env;report=verify(runs);report['identities']=env;report['probe_roms']=json.loads((runs/'rom.json').read_text());report['files']={}
  for n in CASES:

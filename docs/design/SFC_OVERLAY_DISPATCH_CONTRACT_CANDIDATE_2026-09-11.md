@@ -376,3 +376,27 @@ A bounded runtime fixture then confirmed:
 - when scope is inactive, the same candidate delegates to the original native branch with matching CPU/slot state at `A184`.
 
 This supports the existing segment+instruction-offset metadata candidate. It does **not** freeze `A172` as the production hook, allocate final RAM, or reserve WSC IDs globally. See `research/confirmed/SFC_UNIT6_DIRECT_JUMP_RUNTIME_2026-09-29.md`.
+
+
+## 2026-09-29 patched low-ID supplement and next exposure boundary
+
+The four-case base/fixed × active/inactive 00FF/depth0 supplement closes the
+patched low-ID delegation gap. Original resolver target and sampled
+PC/A/X/Y/P/DP/DB/SP, slot/depth/table/scope and live stack match. All final
+128 KiB WRAM images are identical. Popped-stack differences at intermediate
+boundaries are recorded; this is not continuous whole-WRAM equality.
+
+The present 76-byte direct-jump helper checks scope/source metadata and writes
+five current-slot bytes individually. It creates no shared pending-transition
+token. Therefore the next interrupt/reentry review must inspect observers of
+that real read/write window and the surviving entry/transition/lifetime hook
+roles. A token's exposure is relevant only if a later candidate actually uses
+one. This is a narrowing of the next investigation, not a frozen hook layout
+or an interrupt-safety conclusion.
+
+The helper still addresses the private depth0 slot. Do not promote it to
+arbitrary-depth production code. Ordinary native and original-child returns
+remain covered only by their existing bounded fixtures.
+
+Evidence: `research/confirmed/SFC_UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md`.
+Restart: `checkpoints/UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md`.

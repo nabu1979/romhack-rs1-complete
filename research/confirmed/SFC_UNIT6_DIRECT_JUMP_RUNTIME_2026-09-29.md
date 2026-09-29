@@ -84,3 +84,17 @@ Reproducible scripts:
 - Interrupt/reentry remains untested.
 - Failed-load return to a live outer overlay caller remains unclosed.
 - Final RAM/flag allocation remains Unit 7 work.
+
+
+## Later supplement and source-identity repair — 2026-09-29
+
+`SFC_UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md` adds the previously missing
+patched-ROM low-ID control and records explicit intermediate stack differences.
+It also reviews this report's private raw evidence: ZIP identity/CRC, all35
+recorded file hashes and saved-trace checker PASS. No original five-case
+emulator rerun was performed.
+
+The GitHub replay script initially differed textually from its recorded
+execution hash. It is now restored byte-for-byte from the private checkpoint
+to SHA-256 `f0d984c10d66bf1812bfeaa8360fd62379b9ddc2f28096f9c93f2846f88abea5`.
+Builder/helper output is unchanged. Historical evidence hashes are retained.

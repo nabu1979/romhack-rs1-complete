@@ -55,3 +55,13 @@ python3 <repo>/tools/unit6_direct_jump_replay.py <private-workspace> \
 ```
 
 `--verify-only` is valid only when the recorded environment hashes still match.
+
+
+## Later supplement — 2026-09-29
+
+Current restart: `checkpoints/UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md`.
+The patched-ROM low-ID gap is closed by four supplemental 00FF/depth0 cases.
+The original five-case evidence remains unchanged. Its raw evidence has now
+been rechecked without emulation, and the GitHub builder is restored to the
+exact archived execution hash. The current helper has no pending-transition
+token; scope/slot read-write exposure is the concrete next boundary.
