@@ -476,11 +476,23 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    const image = sprite(record.character);
    if (image) $('detailCharacter').append(image);
    const info = node('div');
-   info.append(node('div', 'character-name', mode === 'data' && record.protagonist?.name ? record.protagonist.name : (CHARACTERS[record.character]?.name || '未対応のキャラ画像')));
+   const displayName = mode === 'data' && record.protagonist && record.protagonist.name
+     ? record.protagonist.name
+     : (CHARACTERS[record.character]?.name || '未対応のキャラ画像');
+   info.append(node('div', 'character-name', displayName));
    info.append(node('p', 'detail-meta', '時間 ' + (record.time || '未解析') + '　場所 ' + (record.place || '未解析')));
    const names = partyNames(record);
    if (names.length) info.append(node('p', 'detail-meta', names.join('　')));
-   if (mode === 'data' && record.locationId !== undefined) info.append(node('p', 'detail-meta', 'Location 
+   if (mode === 'data' && record.locationId !== undefined) {
+     const locationHex = record.locationId.toString(16).toUpperCase().padStart(4, '0');
+     info.append(node('p', 'detail-meta', 'Location ' + locationHex + '　X ' + record.x + '　Y ' + record.y));
+   }
+   $('detailCharacter').append(info);
+   $('detailMode').textContent = mode === 'example'
+     ? '共有画像に基づく表示見本です。SRMの解析結果ではありません。'
+     : '原版Rev 1のSAVE/LOAD形式に基づくSRM解析結果です。';
+   renderParsedDetail(record);
+   $('heroName').focus();
  }
  function setMode(next) {
    const parsed = next === 'data' ? decodeSlots(lastSave.data) : EXAMPLE_SLOTS;
@@ -597,145 +609,6 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  $('fileName').textContent = 'セーブデータを選んでください';
  $('fileMeta').textContent = 'SFC版 SRM / SAV';
  $('modeNote').textContent = '原版Rev 1のセーブ内容・進行値解析に対応';
- message('8,192バイトのSRMを選んでください。元ファイルへの書き込みは行いません。');
- renderSlots();
- for (const [key, character] of Object.entries(CHARACTERS)) {
-   const cell = node('div', 'gallery-character');
-   cell.append(sprite(key), node('span', '', character.name));
-   $('characterGallery').append(cell);
- }
- restore();
-})();
-</script>
-<script src="assets/audio/wsr/wsr-player.js"></script>
-</body>
-</html>
- + record.locationId.toString(16).toUpperCase().padStart(4,'0') + '　X ' + record.x + '　Y ' + record.y));
-   $('detailCharacter').append(info);
-   $('detailMode').textContent = mode === 'example' ? '共有画像に基づく表示見本です。SRMの解析結果ではありません。' : '原版Rev 1のSAVE/LOAD形式に基づくSRM解析結果です。';
-   renderParsedDetail(record);
-   $('heroName').focus();
- }
- function setMode(next) {
-   const parsed = next === 'data' ? decodeSlots(lastSave.data) : EXAMPLE_SLOTS;
-   mode = next;
-   selectedSlot = 0;
-   $('detailView').hidden = true;
-   $('listView').hidden = false;
-   if (mode === 'example') {
-     records = EXAMPLE_SLOTS;
-     $('fileName').textContent = '共有画像に基づく表示見本';
-     $('fileMeta').textContent = 'アルベルト / グレイ';
-     $('modeNote').textContent = '見本表示 — 読み込んだセーブデータの内容ではありません。';
-     message('SRMを選ぶとデータ画面に切り替わります。主人公はSRMから自動判定します。');
-   } else {
-     records = parsed;
-     $('fileName').textContent = lastSave.name;
-     $('fileMeta').textContent = '8,192 バイト' + (lastSave.cached ? '・前回読込のコピー' : '・今回選択したデータ');
-     $('modeNote').textContent = lastSave.cached ? '前回のコピーです。最新版は同じSRMを選び直してください。' : 'SRM読込済み — 主人公と枠の使用有無を判定しました。';
-     message(records.some(record => record.state === 'damaged') ? 'チェックサムが一致しない枠があります。その枠の内容は表示しません。' : '主人公タイプを標準名で表示しています。戦闘回数などの進行値は解析待ちです。', records.some(record => record.state === 'damaged'));
-   }
-   $('modeBtn').hidden = !lastSave;
-   $('modeBtn').textContent = mode === 'example' ? '読込データを見る' : '見本を見る';
-   renderSlots();
- }
- function openDb() {
-   return new Promise((resolve, reject) => {
-     const request = indexedDB.open('rs1-save-viewer', 1);
-     request.onupgradeneeded = () => request.result.createObjectStore('cache');
-     request.onsuccess = () => resolve(request.result);
-     request.onerror = () => reject(request.error);
-     request.onblocked = () => reject(new Error('保存領域を開けません'));
-   });
- }
- async function cache(save, token) {
-   let db;
-   try {
-     db = await openDb();
-     if (token !== sequence) return;
-     await new Promise((resolve, reject) => {
-       const tx = db.transaction('cache', 'readwrite');
-       tx.objectStore('cache').put({ name: save.name, data: [...save.data], saved: Date.now() }, 'last');
-       tx.oncomplete = resolve;
-       tx.onerror = () => reject(tx.error);
-       tx.onabort = () => reject(tx.error);
-     });
-   } catch (error) {
-     if (token === sequence && mode === 'data') message('読み込み済みです。このブラウザでは前回データを保持できません。');
-   } finally { if (db) db.close(); }
- }
- async function restore() {
-   let db;
-   const token = sequence;
-   try {
-     db = await openDb();
-     const entry = await new Promise((resolve, reject) => {
-       const request = db.transaction('cache').objectStore('cache').get('last');
-       request.onsuccess = () => resolve(request.result);
-       request.onerror = () => reject(request.error);
-     });
-     if (token === sequence && entry && Array.isArray(entry.data) && entry.data.length === SIZE) {
-       lastSave = { name: entry.name, data: new Uint8Array(entry.data), cached: true };
-       setMode('data');
-     }
-   } catch (error) {} finally { if (db) db.close(); }
- }
- function read(file) {
-   return new Promise((resolve, reject) => {
-     const reader = new FileReader();
-     reader.onload = () => resolve(new Uint8Array(reader.result));
-     reader.onerror = () => reject(reader.error || new Error('読み取りに失敗しました'));
-     reader.onabort = () => reject(new Error('読み取りが中断されました'));
-     reader.readAsArrayBuffer(file);
-   });
- }
- $('fileInput').addEventListener('change', async event => {
-   const file = event.target.files && event.target.files[0];
-   event.target.value = '';
-   if (!file) return;
-   const token = ++sequence;
-   // Clear the visible example while loading so it cannot look like parsed data.
-   records = [0, 1, 2].map(() => ({ state: 'unloaded' }));
-   renderSlots();
-   $('modeNote').textContent = '選択したファイルを読み込み中です。';
-   $('fileName').textContent = file.name;
-   $('fileMeta').textContent = '読み込み中…';
-   $('modeBtn').hidden = true;
-   if (file.size !== SIZE) {
-     $('fileMeta').textContent = file.size.toLocaleString() + ' バイト';
-     $('modeNote').textContent = '読み込みできませんでした。';
-     message('8,192バイトのSRAMを選んでください。', true);
-     return;
-   }
-   try {
-     const data = await read(file);
-     if (token !== sequence) return;
-     if (data.length !== SIZE) throw new Error('読み取り中にファイルサイズが変わりました');
-     decodeSlots(data); // Validate before replacing the last successfully read file.
-     lastSave = { name: file.name, data, cached: false };
-     setMode('data');
-     await cache(lastSave, token);
-   } catch (error) {
-     if (token !== sequence) return;
-     $('fileMeta').textContent = '読み込み失敗';
-     $('modeNote').textContent = '読み込みできませんでした。';
-     message('読み込めませんでした：' + (error.message || String(error)), true);
-   }
- });
- $('modeBtn').onclick = () => { ++sequence; setMode(mode === 'example' ? 'data' : 'example'); };
- $('backBtn').onclick = () => {
-   $('detailView').hidden = true;
-   $('listView').hidden = false;
-   $('slotList').children[selectedSlot].focus();
- };
- for (const name of stones) {
-   const item = node('li', '', name);
-   item.append(node('span', 'pending', '未解析'));
-   $('stones').append(item);
- }
- $('fileName').textContent = 'セーブデータを選んでください';
- $('fileMeta').textContent = 'SFC版 SRM / SAV';
- $('modeNote').textContent = '主人公8人の識別と足踏み表示に対応';
  message('8,192バイトのSRMを選んでください。元ファイルへの書き込みは行いません。');
  renderSlots();
  for (const [key, character] of Object.entries(CHARACTERS)) {
