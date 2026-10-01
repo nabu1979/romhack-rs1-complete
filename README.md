@@ -133,10 +133,12 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 2. `docs/operations/WORKFLOW.md` を読む。
 3. `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` で現在の残作業と承認境界を確認する。
 4. README記載の現在checkpointを読む。
-5. 対象作業に必要な `research/confirmed/` とcheckpoint台帳を読む。
-6. 実装・調査を継続する。
+5. 対象作業に必要な `research/confirmed/` とcheckpoint台帳、対象Issueを読む。
+6. GitHubだけでは不足するprivate state / raw evidenceが必要と明記されている場合だけ、対応するprivate handoff bundleを取得してmanifest/hashを確認する。
+7. 基準ROM等は記録されたSHA-256に一致するユーザー管理binaryを別途供給し、MesenCore等の実行基盤は新環境で構築する。
+8. 実装・調査を継続する。
 
-長いHANDOFF、旧Work会話全文、9/11時点のresumeを再開の前提にしない。
+旧来の長いHANDOFF、旧Work会話全文、9/11時点のresumeを再開の前提にしない。新しいprivate handoff bundleは、GitHubに置かない実験資材が後続作業に必要な場合だけ補助的に使用する。
 
 ## Chat / Work / Codex / GitHub / Mesen
 
