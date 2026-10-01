@@ -1,7 +1,8 @@
 # GitHub中心の運用方針
 
 2026-09-26 作成  
-2026-10-01 Issueによる作業計画・引き継ぎ運用を追記
+2026-10-01 Issueによる作業計画・引き継ぎ運用を追記  
+2026-10-01 GitHub外private handoff bundle運用を追記
 
 このリポジトリは、SFC版『ロマンシング サ・ガ』完全版プロジェクトの確認済み成果を共有・継承するための基盤とする。
 
@@ -98,6 +99,65 @@ Issueの完了は、そのIssueで扱った問い・作業単位の完了を意�
 Work/Codexの途中結果や完了報告はIssueコメントへ残してよい。そこから確認済み技術資料へ昇格させる内容は、Chatレビューと既存の「GitHubへ登録する基準」に従う。
 
 Issueの有無はmain変更の許可条件そのものではない。リポジトリ変更は、ユーザーまたはChatの最新の明示指示と、既存のGitHub登録基準に従う。
+
+## GitHub外private handoff bundle
+
+別のWork、Codex、Antigravity等が作業を継続するとき、**GitHubだけでは必要なprivate state / raw evidence /実験入力を再取得できない場合に限り**、作業終了時にダウンロード可能な引き継ぎZIPを作成する。
+
+このbundleはGitHubの代替や正本ではない。設計、確認済み事実、再現script、checkpoint、Issue等は可能な限りGitHubへ残し、bundleはGitHubへ置かない実験資材を補完する。
+
+### bundleを作る条件
+
+次のようなGitHub外資材へ後続作業が依存するときに作成する。
+
+- savestate
+- raw trace / snapshot / capture
+- private fixtureや中間生成物
+- 再生成不能、または再生成コストが高い比較データ
+- GitHubへ置かないその他のprivate evidence
+
+GitHubだけで再構築できる場合は、bundleを毎回作る必要はない。
+
+### bundleの基本構成
+
+必要に応じて次を含める。
+
+- `HANDOFF.md`
+  - repository名
+  - 基準main commit
+  - 対象Issueまたは作業目的
+  - 最新checkpoint
+  - bundleが必要な理由
+  - 各private fileの用途
+  - 新環境での再開手順
+- file manifest
+- 各fileのSHA-256
+- 必要なprivate state / raw evidence / fixture
+- GitHub上の再現scriptや資料との対応関係
+
+GitHubで取得できるsource、script、documentをbundleへ大量に複製しない。新環境では原則として最新mainを取得し、bundleは不足するprivate資材だけを補う。
+
+### ROMと実行環境
+
+原版ROMはhandoff bundleへ原則として含めない。必要な基準ROMの種類、サイズ、SHA-256を記録し、ユーザーが新しい実行環境へ別途供給する。
+
+probe ROMや派生binaryは、GitHub上のbuilderと基準ROMから再生成できる場合は、完成binaryを持ち回るより再生成を優先する。再生成できない、または検証済み実行物そのものが証拠として必要な場合だけprivate bundleへ含める。
+
+MesenCore等の実行基盤binaryもbundleへ原則として含めない。新しい環境側で構築する。再現性のため、既知であれば当時使用したversion / commit / binary hash / build条件 / runner設定を記録する。
+
+過去のMesenCoreと同一binaryでの再現と、新環境で構築したMesenCoreによる再検証は区別して記録する。
+
+### 引き継ぎの優先順位
+
+新しい実行環境では原則として次の順で再開する。
+
+1. GitHubの最新main、README、WORKFLOW、plan、最新checkpoint、対象Issueを確認する。
+2. 必要なprivate handoff bundleを展開し、manifest/hashを検証する。
+3. ユーザー管理の基準ROM等、bundleへ含めないbinary inputを指定hashで供給する。
+4. MesenCoreその他の実行基盤を新環境で構築する。
+5. GitHub記載の再現手順とbundle内のprivate stateを使って作業を継続する。
+
+bundle内の資料やraw evidenceも、存在するだけで確認済み技術事実へ昇格しない。採否はGitHub上のreviewed資料と同じ基準で判断する。
 
 ## Work → Codex
 
