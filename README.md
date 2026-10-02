@@ -48,10 +48,10 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 
 現在の再開地点：
 
-- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows`
 - `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/evidence/UNIT6_NMI_EXPOSURE_2026-10-02.json`
+- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows` — 現在進行中作業のtracking。2026-10-02のIssue運用変更後は作業ゲートとして扱わない。
 
 一段overlay callと既知field stateでの限定NMI exposure確認は完了した。次は、必要なentry/native経路で未通過NMI分岐やIRQ有効化がhelperと重なるかを確認する。自然なNMIは今回のtimingでは待機loopへだけ復帰し、helper内の20か所はpending NMIを明示的に挟んだ試験である。一般interrupt安全性やUnit 6全体のPASSとは扱わない。
 
@@ -131,23 +131,24 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 ## 新しいChat / Work / Codexから再開する方法
 
-1. この `README.md` を読む。
-2. `docs/operations/WORKFLOW.md` を読む。
-3. `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` で現在の残作業と承認境界を確認する。
-4. README記載の現在checkpointを読む。
-5. 対象作業に必要な `research/confirmed/` とcheckpoint台帳、対象Issueを読む。
-6. GitHubだけでは不足するprivate state / raw evidenceが必要と明記されている場合だけ、対応するprivate handoff bundleを取得してmanifest/hashを確認する。
-7. 基準ROM等は記録されたSHA-256に一致するユーザー管理binaryを別途供給し、MesenCore等の実行基盤は新環境で構築する。
-8. 実装・調査を継続する。
+1. この `README.md` と `docs/operations/WORKFLOW.md` を読む。
+2. current work briefが指定されている場合は `docs/work-briefs/` の該当briefを入口にする。briefがない場合はREADME記載のplan / checkpoint / confirmedから再開する。
+3. briefまたはREADMEが参照する `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md`、最新checkpoint、必要な `research/confirmed/` が最新mainと整合することを確認する。
+4. Issueがリンクされている場合はtracking情報として確認するが、open状態や旧Acceptanceを作業ゲートにしない。
+5. GitHubだけでは不足するprivate state / raw evidenceが必要と明記されている場合だけ、対応するprivate handoff bundleを取得してmanifest/hashを確認する。
+6. 基準ROM等は記録されたSHA-256に一致するユーザー管理binaryを別途供給し、MesenCore等の実行基盤は新環境で構築する。
+7. work briefまたは最新checkpointに残された実行部分を継続する。
+
+まとまった委譲では、Chatが可能な静的解析・比較・既存証拠の統合・検証設計を先に済ませ、Work / CodexにはChatで閉じられなかった残差だけを渡す。詳細は `docs/work-briefs/README.md`。
 
 旧来の長いHANDOFF、旧Work会話全文、9/11時点のresumeを再開の前提にしない。新しいprivate handoff bundleは、GitHubに置かない実験資材が後続作業に必要な場合だけ補助的に使用する。
 
 ## Chat / Work / Codex / GitHub / Mesen
 
-- **Chat**: 要件整理、仕様判断、必要時の成果・設計レビュー
-- **Work**: 未知の技術事項の探索・調査・自己検証・確認済み成果への昇格
-- **Codex**: 実装、builder、静的検証、自動化可能なテスト、自己検証・確認済み成果への昇格
-- **GitHub**: 確定仕様、確認済み調査結果、実装、検証記録の共有基盤
+- **Chat**: 要件整理、仕様判断に加え、可能な静的解析・比較・既存証拠の統合・検証設計を先に実施し、必要ならwork briefを作る
+- **Work**: Chatで閉じられなかった未知、private/runtime依存、長時間・大量の探索を実行し、自己検証して成果を昇格
+- **Codex**: Chatで前処理した残差の実装、builder、反復debug、自動検証、多数ファイル編集を実行し、自己検証して成果を昇格
+- **GitHub**: 確定仕様、confirmed、checkpoint、work brief、実装・検証記録の共有基盤。Issueは軽量なtracking入口
 - **ユーザー + Mesen**: 明示的に人間確認が必要なエミュレータ上の試聴・操作・最終確認
 
 詳細は `docs/operations/WORKFLOW.md`。
@@ -198,7 +199,8 @@ mainで確認済み成果として扱うのは原則として次。
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
 - `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md` — 現在の再開地点
 - `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md` — 現在のUnit 6確認結果
-- Issue #5 — required-path NMI/IRQ reachabilityの現在作業
+- Issue #5 — required-path NMI/IRQ reachabilityの現在作業tracking（作業ゲートではない）
+- `docs/work-briefs/README.md` — Chat-first / work brief / Issue軽量化運用
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
 - `docs/reference/SFC_MANUAL_ANALYSIS.md` — SFC取扱説明書の構造化リファレンス
