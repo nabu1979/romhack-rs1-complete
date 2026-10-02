@@ -18,45 +18,59 @@ G&S 6.5等は技術資料・比較対象として利用するが実装基盤そ�
 
 ## 現在の作業地点
 
-**現在は Unit 8「measured capacity / reproducible build」。**
+**現在は Unit 9「integration PoC / protection / regression report」。**
 
-Unit 0〜7は、それぞれの承認済み範囲でPASSしている。
+Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 
-Unit 7は2026-10-03に完了。最終的な状態配置は次。
+### Unit 8完了結果
 
-- persistent official progress: event flag B8 / WRAM $10F9 high nibble
-  - 0 = PRE_SHERYL
-  - 1 = SHERYL_DONE
-  - 2 = MAGIC_RETURN_READY
-  - 3 = MAGIC_DONE
-- adjacent B9 low nibbleは独立して保持
-- transient battle / selector context: 7F:FF00..FF0F
-- transient overlay scope: 7F:FF10..FF11
-- 9/23 PoCの FF20..FF41 parent backupは最終配置へ採用しない
+2 MiB capacity/reproducibility specimenを2回独立生成し、byte一致を確認した。
 
-Unit 7 runtimeでは、B8=0..3 × 原版/PoCのnative SAVE→live RAM変更→LOADを8ケース実行し、全件でB8復元、B9保持、checksum/terminator正常を確認。PoC側ではFF00..FF11がload時に無効化され、隣接FF12は保持された。原版00:818Aによる$10F9の0初期化も動的確認済み。
+- 追加1 MiBの予約量: **33,500 bytes**
+- 残余: **1,015,076 bytes**
+- 使用率: **3.1948%**
+- 空き: **96.8052%**
+- reproducible output SHA-256: `c494e5baac7ffe414de6b8a7bfc6db02c74de67bcda0c7063d6a82a84f75a311`
 
-consumer境界fixtureでは、stage 0/1/2/3をそれぞれ mask 00/01/03/05へ分類し、予約値4/15はFFでfail-closed。これはstorage/branch境界の確認であり、実イベント配線はUnit 9。
+原版1 MiB側の変更は、2 MiB化に必要なROM-size byte `007FD7` とchecksum/complement `007FDC..007FDF` の5 bytesだけ。承認外original-byte変更は0。
 
-Unit 7正本：
+9/23統合PoCのexpansion領域は、古いPoC機構も含めた**保守的superset**として容量計測に使っている。最終hook配置や最終production architectureへそのまま採用したわけではない。
 
-- `research/confirmed/SFC_UNIT7_FLAG_ALLOCATION_STATIC_2026-10-03.md`
-- `research/confirmed/SFC_UNIT7_TRANSIENT_RAM_STATIC_2026-10-03.md`
-- `research/confirmed/SFC_UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md`
-- `research/evidence/UNIT7_PERSISTENCE_RUNTIME_2026-10-03.json`
-- `checkpoints/UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md`
+Unit 8正本：
 
-現在の次作業はUnit 8。すでに測定済みのenemy/image/music/code表現と、Unit 7で固定したRAM/flag配置を用いて、
+- `research/confirmed/SFC_UNIT8_CAPACITY_BUILD_2026-10-03.md`
+- `research/evidence/UNIT8_CAPACITY_BUILD_2026-10-03.json`
+- `checkpoints/UNIT8_CAPACITY_BUILD_2026-10-03.md`
+- `tools/unit8_capacity_build.py`
 
-1. 追加code/data/assetsの明示的placement map
-2. 実測sizeと残余margin
-3. 再現build
-4. 承認外original-byte変更の検出
-5. 2 MiBで収まるかの判定
+**ROMサイズ方針は2 MiBを維持する。** Unit 9で必要な統合実装は、残余1,015,076 bytesの範囲で収める。具体的なrequired implementationがこの残余を超える場合だけcapacityを再オープンする。
 
-を閉じる。
+### Unit 9の現在地点
 
-full official event integrationはUnit 9であり、Unit 8へ前倒ししない。Unit 10の最終実装開始には引き続き別途明示承認が必要。
+既存の既知正常skeletonでは、
+
+Sheryl field dialogue → Sheraha battle → victory → field redraw → post-battle dialogue → conversation end
+
+まで接続済み。
+
+Unit 9で残る主対象：
+
+- 個別7石所持条件
+- 初回の空き1枠条件
+- 承諾／中止分岐
+- 勝利後の光のダイアモンド付与
+- B8による完了・再訪・再戦分岐
+- 通常の接近・会話導線
+- 光のダイアモンドの装備定義・効果
+- 魔の島／魔のエメラルド統合
+- 曲30のゲーム内転送・選曲・シェラハ戦接続
+- gameplay/menu levelのsave behavior
+- required interruption/protection
+- 原版回帰・保護確認
+
+Unit 6のconnection contract、Unit 7のRAM/flag配置、Unit 8の2 MiB budgetを固定入力として使う。具体的なrequired-path evidenceが出た場合だけ、該当する限定範囲を再オープンする。
+
+Unit 10の最終実装開始には引き続き別途明示承認が必要。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 
@@ -125,8 +139,6 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 - 光のダイアモンドの装備定義と効果
 - 魔の島／魔のエメラルドのSFC統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
-- 永続状態と最終RAM/flag配置
-- 追加データ配置、容量、再現build
 - 統合回帰・save/reload・原版保護確認
 
 ## 新しいChat / Work / Codexから再開する方法
