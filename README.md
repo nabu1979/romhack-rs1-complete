@@ -18,43 +18,49 @@ G&S 6.5等は技術資料・比較対象として利用するが実装基盤そ�
 
 ## 現在の作業地点
 
-**現在は Unit 7「RAM / flags / save impact table」に移行。**
+**現在は Unit 7「RAM / flags / save impact table」の割当・実証段階。**
 
 Unit 0〜6は、それぞれの承認済み研究・検証範囲でPASSしている。Unit 5の曲30はSFC原版driverによる4声版をユーザー試聴済みで、現行4声を採用版として固定している。
 
-Unit 6は2026-10-02、既存の確認済み証拠をminimal overlay contractへ統合し、approved planの限定exit条件を満たしたためPASSとした。新しいエミュレータ実行は追加していない。
+Unit 7の静的整理で、永続状態と一時状態を分離した。
 
-Unit 6で確定した最小契約：
+確認済み：
 
-- 原版由来のeventは数値IDやbankだけでoverlayへ奪わず、原版resolver/semanticsを維持する。
-- overlayはapproved entryまたは登録済みoverlay sourceからだけ認証する。WSCの`04xx` IDをSFCのglobal namespaceとして予約しない。
-- requiredな一段callは、原版opcode1Bのcontext生成後に`A01A`でsourceを認証してchild slotを設定し、ordinary returnは原版`A154/A168`へ任せる。独立B385-side hookやordinary-return hookは不要。
-- overlay→原版childも同じ親contextへ復帰する。reviewed公式経路は追加の任意depth nesting／複数段unwindを要求しない。
-- direct jumpは低い原版targetを原版resolverへ通し、overlay targetだけsource metadataで同depthのlogical identityを置換する。
-- tested native excursionではprovenanceを保持し、whole-conversation abortでは破棄する。loadではtransient contextを無効化する。
-- 実際のcall/jumpの5-store windowに対するNMI、countdown expiry、限定した実戦闘IRQ ownershipから、現契約にshared token・interrupt mask・追加return hookを導入する根拠は得られなかった。
-- unobserved IRQ caller、failed-load後のlive overlay caller、generic interrupt safetyは一般的な未確認事項として残るが、現時点でrequired公式経路に結び付かないためUnit 6のblockerにはしない。
-- final RAM/flag placement、persistent official event state、production hook layoutはUnit 6では確定しない。
+- SFC原版の1セーブ枠は `0x0A00` bytes。
+- 枠 `+0x800..+0x9FB` はWRAM `$1000..$11FB` を保存する。
+- WRAM `$109D..$10FC` は192個の4bit event flagで、原版SAVE/LOADの対象に含まれる。
+- persistent official stateは現在のrequired graphでは次の3論理状態に縮約できる。
+  - `SHERYL_DONE` — 光のダイアモンド取得後の再訪／再戦抑止
+  - `MAGIC_RETURN_READY` — WSC C0=2相当の魔の島帰路状態
+  - `MAGIC_DONE` — WSC AD bit3相当の魔の島完了／通常再渡航抑止
+- WSC C3、3D/3F、F0C0/C000、overlay scope、追加戦闘context等は別のpersistent完了stateとして保持しない。
+- C0=1の拒否状態は、確認済みrequired graph内に0との区別を読む後続consumerがないため、現時点では独立したpersistent stateを割り当てない。
+- 永続状態は、空きが実証できればSFC原版event flagへ載せるのが第一候補。これならSRAM形式拡張は不要。
+- 一方、既存 `7F:FFxx` PoC領域は原版SAVEで保存されないため、persistent stateの単独保存先には使わない。
 
-Unit 6の正本：
+Unit 7の正本：
 
-- `research/confirmed/SFC_UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md`
-- `checkpoints/UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md`
+- `research/confirmed/SFC_UNIT7_PERSISTENCE_BOUNDARY_2026-10-02.md`
+- `checkpoints/UNIT7_PERSISTENCE_MAPPING_2026-10-02.md`
 
-現在の次作業はUnit 7。transient metadataと、シェリル完了／再訪・魔の島進行／完了などのpersistent official stateを分離し、SFC側のsave/reload・初期化・再訪を必要状態で確認してから最終RAM/flag配置を決める。
+現在の残差は**実アドレス割当の証明**。
 
-Unit 7の入口：
+GitHub上の資料だけでは、特定のSFC event flag番号が原版で未使用であること、新規ゲーム時の初期値、最終候補high-WRAM範囲の全体非衝突までは証明できない。したがって、未表示のflag番号や `7F:FFxx` を「空いている」と推測で固定しない。
 
-- `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md`
-- `checkpoints/UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md`
-- `research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md`
-- `research/confirmed/SFC_BATTLE_ORIGIN_HANDOFF_2026-09-15.md`
-- `research/confirmed/WSC_SHERYL_DIALOGUE_STATE_MAPPING_2026-09-09.md`
-- `research/confirmed/WSC_SHERYL_POSTBATTLE_REVISIT_2026-09-09.md`
-- `research/confirmed/WSC_MAGIC_ISLAND_DIALOGUE_STATE_MAPPING_2026-09-09.md`
-- `research/confirmed/WSC_MAGIC_ISLAND_COMPLETION_FLAG_2026-09-09.md`
+次の作業には基準SFC Rev.1 ROMが必要：
 
-Unit 7の静的なstate mapping開始にはprivate handoff bundleやROMは不要。具体的なsave/reload、collision、runtime reachability確認が必要になった時点で、記録済みidentityに一致するprivate入力を使う。
+`c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b`
+
+ROM取得後に限定して実施する内容：
+
+1. candidate event flagの原版read/write・native参照・初期化を監査
+2. 3論理stateの最小安全割当を決定
+3. final transient high-WRAM範囲の衝突監査
+4. 原版SAVE → live RAM変更 → 原版LOADでpersistent state復元を確認
+5. load時にtransient stateだけが無効化されることを確認
+6. Sheryl再訪、Magic帰路、Magic完了のrequired consumerを境界比較
+
+直前のUnit 6 private handoff bundleは、この割当監査の決定的入力ではない。まず必要なのは上記hashに一致する原版ROM。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 
@@ -201,6 +207,8 @@ mainで確認済み成果として扱うのは原則として次。
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
 - `checkpoints/UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md` — Unit 6完了checkpoint／Unit 7再開境界
 - `research/confirmed/SFC_UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md` — confirmed minimal overlay contract
+- `checkpoints/UNIT7_PERSISTENCE_MAPPING_2026-10-02.md` — Unit 7 current restart boundary
+- `research/confirmed/SFC_UNIT7_PERSISTENCE_BOUNDARY_2026-10-02.md` — persistent/transient state separation and logical state model
 - `docs/work-briefs/README.md` — Chat-first / work brief / Issue軽量化運用
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
