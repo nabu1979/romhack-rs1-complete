@@ -146,11 +146,13 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 Dots等へ案件運営を明示的に委任した場合も、同じrepo内の資料から再開する。委任時のモデル選択と前処理担当は [WORKFLOW](docs/operations/WORKFLOW.md) に従い、通常Chatの新規起動を必須にしない。直接実行するエージェントや委譲先が、上位repoやDotsのmemoryを読める必要はない。案件の技術条件・確定仕様・人間承認は変えず、この記載だけで自律実行を開始しない。
 
-旧来の長いHANDOFF、旧Work会話全文、9/11時点のresumeを再開の前提にしない。新しいprivate handoff bundleは、GitHubに置かない実験資材が後続作業に必要な場合だけ補助的に使用する。
+旧来の長いHANDOFF、旧Work会話全文、9/11時点のresumeを再開の前提にしない。既存のprivate handoff bundleは、GitHubに置かない実験資材が後続作業に必要な場合だけ補助的に使用する。
+
+**引継ぎZIP、HANDOFF.md、引継ぎ用work brief等の作成・更新は、ユーザーが明示的に指示した場合に限る。** 使用量の枯渇や環境移行に備えた自動作成は行わず、通常の成果・証拠保存とconfirmed / checkpoint / README / planの必要な更新で現在地点を記録する。詳細は [WORKFLOWの引継ぎ資料の作成方針](docs/operations/WORKFLOW.md#引継ぎ資料の作成方針)。
 
 ## Chat / Work / Codex / GitHub / Mesen
 
-- **Chat**: 要件整理、仕様判断に加え、可能な静的解析・比較・既存証拠の統合・検証設計を先に実施し、必要ならwork briefを作る
+- **Chat**: 要件整理、仕様判断に加え、可能な静的解析・比較・既存証拠の統合・検証設計を先に実施し、ユーザーの明示指示がある場合にwork briefを作る
 - **Work**: Chatで閉じられなかった未知、private/runtime依存、長時間・大量の探索を実行し、自己検証して成果を昇格
 - **Codex**: Chatで前処理した残差の実装、builder、反復debug、自動検証、多数ファイル編集を実行し、自己検証して成果を昇格
 - **GitHub**: 確定仕様、confirmed、checkpoint、work brief、実装・検証記録の共有基盤。Issueは軽量なtracking入口
