@@ -7,7 +7,7 @@
 2026-10-02 Chat-first / work brief / Issue軽量化運用を追記  
 2026-10-02 直接実行 / 委任実行のモデル選択と前処理担当を整理
 
-2026-10-02 引継ぎ資料の作成をユーザーの明示指示時に限定
+2026-10-02 引継ぎ専用資料の常設運用を廃止し、明示指示時のみ作成
 
 このリポジトリは、SFC版『ロマンシング サ・ガ』完全版プロジェクトの確認済み成果を共有・継承するための基盤とする。
 
@@ -198,74 +198,13 @@ Work / Codexの途中結果や完了報告はIssueコメントへ残してよい
 
 Issueの有無やopen / closed状態はmain変更の許可条件そのものではない。
 
-## 引継ぎ資料の作成方針
+## 引継ぎ専用資料
 
-2026-10-02のユーザー指示により、**引継ぎ資料の作成・更新は、ユーザーが明示的に指示した場合に限る**。対象は引継ぎZIP、private handoff bundle、`HANDOFF.md`、引継ぎ用work briefなど、別環境へ作業を渡すために整備する資料とする。
+通常の再開可能性は、confirmed、checkpoint、README、plan等のproject正本を必要な範囲で更新することで確保する。
 
-別環境への移行は主に現環境の使用量が枯渇したときに必要となり、その時点では資料を作成できない可能性がある。ただし、備えとして毎回資料を整備して使用量を消費することを避けるため、この可能性を理由に自動作成しない。通常の作業指示、作業の区切り、Issueのclose、private資材の存在、案件運営の一般的な委任だけでは、引継ぎ資料の作成指示と扱わない。
+**引継ぎZIP、private handoff bundle、HANDOFF.md、引継ぎ用work brief等の専用資料は、ユーザーが明示的に作成・更新を指示した場合のみ作る。** 作業の区切り、Issueのclose、private資材の存在、使用量枯渇への備え、案件運営の一般的な委任を作成理由にしない。
 
-通常の成果・証拠保存、confirmed、checkpoint、README、planの必要な更新は継続する。現在地点と未解決事項はこれらの正本に簡潔に記録し、既存の引継ぎ資料は必要時に参照する。引継ぎ準備だけを目的とする再梱包、manifest/hashの再整備、復元検査、追加検証は、明示指示のない通常作業へ加えない。
-
-## GitHub外private handoff bundle
-
-ユーザーが引継ぎZIPの作成を明示的に指示し、**GitHubだけでは必要なprivate state / raw evidence /実験入力を再取得できない場合に限り**、ダウンロード可能な引き継ぎZIPを作成する。
-
-このbundleはGitHubの代替や正本ではない。設計、確認済み事実、再現script、checkpoint、Issue等は可能な限りGitHubへ残し、bundleはGitHubへ置かない実験資材を補完する。
-
-### bundleを作る条件
-
-ユーザーの明示的な作成指示を前提とし、次のようなGitHub外資材へ後続作業が依存するときに作成する。
-
-- savestate
-- raw trace / snapshot / capture
-- private fixtureや中間生成物
-- 再生成不能、または再生成コストが高い比較データ
-- GitHubへ置かないその他のprivate evidence
-
-GitHub外資材が必要でも、作成指示がなければbundleを自動作成しない。GitHubだけで再構築できる場合は、bundleを作る必要はない。
-
-### bundleの基本構成
-
-必要に応じて次を含める。
-
-- `HANDOFF.md`
-  - repository名
-  - 基準main commit
-  - 対象Issueまたは作業目的
-  - 最新checkpoint
-  - bundleが必要な理由
-  - 各private fileの用途
-  - 新環境での再開手順
-- file manifest
-- 各fileのSHA-256
-- 必要なprivate state / raw evidence / fixture
-- GitHub上の再現scriptや資料との対応関係
-
-GitHubで取得できるsource、script、documentをbundleへ大量に複製しない。新環境では原則として最新mainを取得し、bundleは不足するprivate資材だけを補う。
-
-### ROMと実行環境
-
-原版ROMはhandoff bundleへ原則として含めない。必要な基準ROMの種類、サイズ、SHA-256を記録し、ユーザーが新しい実行環境へ別途供給する。
-
-probe ROMや派生binaryは、GitHub上のbuilderと基準ROMから再生成できる場合は、完成binaryを持ち回るより再生成を優先する。再生成できない、または検証済み実行物そのものが証拠として必要な場合だけprivate bundleへ含める。
-
-MesenCore等の実行基盤binaryもbundleへ原則として含めない。新しい環境側で構築する。再現性のため、既知であれば当時使用したversion / commit / binary hash / build条件 / runner設定を記録する。
-
-過去のMesenCoreと同一binaryでの再現と、新環境で構築したMesenCoreによる再検証は区別して記録する。
-
-### 引き継ぎの優先順位
-
-新しい実行環境では原則として次の順で再開する。
-
-1. GitHubの最新main、README、WORKFLOWを確認する。
-2. 現在のwork briefが指定されている場合はそれを入口にし、記載されたplan、latest checkpoint、confirmed資料が最新mainと整合することを確認する。work briefがない場合はREADME記載のplan / checkpoint / confirmedから再開する。
-3. Issueがリンクされている場合はtracking情報として確認するが、open状態や旧Acceptanceを作業ゲートにしない。
-4. 必要なprivate handoff bundleを展開し、manifest/hashを検証する。
-5. ユーザー管理の基準ROM等、bundleへ含めないbinary inputを指定hashで供給する。
-6. MesenCoreその他の実行基盤を新環境で構築する。
-7. GitHub記載の再現手順とbundle内のprivate stateを使って残作業を継続する。
-
-bundle内の資料やraw evidenceも、存在するだけで確認済み技術事実へ昇格しない。採否はGitHub上の確認済み資料と同じ検証基準で判断する。
+明示指示があった場合も、既存のproject正本を再記述・再梱包することを避け、GitHubだけでは再取得できないprivate入力や、その時点で後続環境に本当に必要な情報だけを補う。既存のhandoff資料やprivate bundleは、project正本から参照されている場合に限り補助入力として利用する。
 
 ## Work → Codex
 
