@@ -53,13 +53,29 @@ Sheryl field dialogue → Sheraha battle → victory → field redraw → post-b
 
 まで接続済み。
 
+さらにSheryl側のgate/reward componentはbounded runtime PASS。
+
+確認済み：
+
+- 7石条件は `26/E0/E1/E2/E3/E6/E9`。party装備＋原版common inventory 62 recordsを対象に判定する。
+- B8=0の初回側では、原版common inventoryに1枠以上の空きが必要。
+- B8>=1は完了／再訪側として分類し、再戦・重複報酬へ進めない。
+- 報酬成功時は最初の空きcommon inventory recordへ `E4,count01` を追加し、B8を `0→1` へ更新、隣接B9を保持する。
+- common inventory 62 records満杯時は報酬を書かず、B8も更新しない。
+- B8>=1ではDiamondを重複付与しない。
+
+Confirmed:
+
+- `research/confirmed/SFC_UNIT9_SHERYL_GATE_REWARD_RUNTIME_2026-10-03.md`
+- `research/evidence/UNIT9_SHERYL_GATE_REWARD_RUNTIME_2026-10-03.json`
+
 Unit 9で残る主対象：
 
-- 個別7石所持条件
-- 初回の空き1枠条件
-- 承諾／中止分岐
-- 勝利後の光のダイアモンド付与
-- B8による完了・再訪・再戦分岐
+- 確認済み7石／空き枠gateの実Sheryl dialogue skeletonへの接続
+- 2択の承諾／中止UIとcontrol flow
+- 勝利時だけ確認済みDiamond報酬処理を実行する接続
+- 敗北／abort時に報酬・B8更新を行わないことの保証
+- B8によるofficial revisit text／再訪・再戦分岐の実event接続
 - 通常の接近・会話導線
 - 光のダイアモンドの装備定義・効果
 - 魔の島／魔のエメラルド統合
@@ -130,11 +146,11 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
-- 個別7石所持条件
-- 初回の空き1枠条件
+- 確認済み7石／空き枠gateの既存Sheryl skeletonへの接続
 - 承諾／中止分岐
-- 勝利後の光のダイアモンド付与
-- 完了状態と再訪／再戦分岐
+- 勝利時限定の確認済みDiamond報酬処理の接続
+- 敗北／abort時の非付与保証
+- 完了状態とofficial revisit／再戦抑止の実event接続
 - 通常の接近・会話導線
 - 光のダイアモンドの装備定義と効果
 - 魔の島／魔のエメラルドのSFC統合
