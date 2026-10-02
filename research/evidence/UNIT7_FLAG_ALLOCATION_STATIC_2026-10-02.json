@@ -1,0 +1,96 @@
+{
+  "status": "PASS static candidate audit; runtime validation still required",
+  "date": "2026-10-02",
+  "rom": {
+    "bytes": 1048576,
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+  },
+  "candidate": {
+    "flag_index": "B8",
+    "wram_byte": "10F9",
+    "nibble": "high",
+    "adjacent_flag_same_byte": "B9",
+    "native_save_slot_offset": "8F9",
+    "proposed_encoding": {
+      "0": "PRE_SHERYL",
+      "1": "SHERYL_DONE",
+      "2": "MAGIC_RETURN_READY",
+      "3": "MAGIC_DONE",
+      "4-15": "reserved/invalid"
+    }
+  },
+  "event_script_conservative_scan": {
+    "range": "0D0000-0E261D",
+    "flag_opcodes": ["28", "29", "2A", "2B", "3A", "3B", "3D"],
+    "candidate_hits": [],
+    "zero_possible_direct_indices": [
+      "14", "17", "19", "2E", "2F", "30", "35", "37", "38", "39",
+      "3E", "55", "56", "58", "60", "61", "62", "64", "7C", "8C",
+      "91", "97", "A5", "A6", "A7", "B2", "B8", "B9", "BA", "BC"
+    ],
+    "note": "Raw conservative scan can overcount other flags, but B8 has zero flag-opcode-plus-operand occurrences."
+  },
+  "bank16_17_condition_pair_scan": {
+    "pattern": "01 B8",
+    "bank16_hits": [],
+    "bank17_hits": []
+  },
+  "bank19_native_tables": {
+    "table_19_8040": {
+      "record_size": 16,
+      "record_count": 65,
+      "candidate_first_byte_hits": []
+    },
+    "table_19_8060": {
+      "record_size": 5,
+      "record_count": 35,
+      "candidate_first_byte_hits": []
+    }
+  },
+  "bank02_targeted_review": {
+    "reader_paths": ["01:CF0D", "01:CF6E", "01:D070"],
+    "result": "B8 was not identified as a parsed condition-flag operand in the targeted map-condition code/data review.",
+    "limit": "No generic exhaustive bank02 stream parser is claimed by this evidence."
+  },
+  "candidate_wram_literal_access_scan": {
+    "range": "000000-0CFFFF",
+    "address": "10F9",
+    "recognized_absolute_addressing_opcodes": 50,
+    "hits": [],
+    "limit": "Negative literal scan only; indirect/native table readers are separately reviewed."
+  },
+  "native_flag_helpers": {
+    "reader_cpu": "00:C7A4",
+    "writer_cpu": "00:C7BD",
+    "reader_uses_base": "109D",
+    "writer_preserves_neighbor_nibble": true
+  },
+  "initialization": {
+    "common_clear_cpu": "00:818A",
+    "clears_wram": "0000-16FF",
+    "candidate_byte_in_range": true,
+    "signature_prefix": "5a da c2 20 a2 00 00 a9 00 00 9f 00 00 00 e8 e8 e0 00 17 d0 f5 8f 00 00"
+  },
+  "native_save_load": {
+    "save_copy_cpu": "00:86E0..86EF",
+    "load_copy_cpu": "00:8844..8853",
+    "copy_wram": "1000-11FB",
+    "bytes": 508,
+    "candidate_byte_in_range": true,
+    "candidate_slot_offset": "8F9",
+    "save_signature": "18 69 00 08 a8 a2 00 10 a9 fb 01 8b 54 70 00 ab",
+    "load_signature": "18 69 00 08 aa a0 00 10 a9 fb 01 8b 54 00 70 ab"
+  },
+  "progress_model": {
+    "reason": "The required official path is ordered: Sheryl completion -> Magic Island return phase -> Magic Island completion. The states are milestones, not independent booleans.",
+    "refusal_c0_1": "Does not advance the progress nibble from SHERYL_DONE because no reviewed required-path consumer distinguishes refusal from the ordinary non-return-ready state.",
+    "single_nibble_sufficient_for_required_graph": true
+  },
+  "runtime_still_required": [
+    "native SAVE -> live mutation -> native LOAD roundtrip for B8 while preserving adjacent B9",
+    "required consumer behavior for Sheryl revisit, Magic return-ready, and Magic completion/travel suppression",
+    "negative controls for original paths and neighboring flag state",
+    "final transient high-WRAM collision/lifecycle validation"
+  ],
+  "tool": "tools/unit7_flag_allocation_audit.py"
+}
