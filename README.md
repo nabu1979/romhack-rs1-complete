@@ -18,49 +18,66 @@ G&S 6.5等は技術資料・比較対象として利用するが実装基盤そ�
 
 ## 現在の作業地点
 
-**現在は Unit 7「RAM / flags / save impact table」の割当・実証段階。**
+**現在は Unit 7「RAM / flags / save impact table」のruntime検証段階。**
 
 Unit 0〜6は、それぞれの承認済み研究・検証範囲でPASSしている。Unit 5の曲30はSFC原版driverによる4声版をユーザー試聴済みで、現行4声を採用版として固定している。
 
-Unit 7の静的整理で、永続状態と一時状態を分離した。
+Unit 7は、ユーザー提供の基準SFC Rev.1 ROMをSHA-256照合したうえで静的割当まで進んだ。
 
-確認済み：
+### persistent official state
 
-- SFC原版の1セーブ枠は `0x0A00` bytes。
-- 枠 `+0x800..+0x9FB` はWRAM `$1000..$11FB` を保存する。
-- WRAM `$109D..$10FC` は192個の4bit event flagで、原版SAVE/LOADの対象に含まれる。
-- persistent official stateは現在のrequired graphでは次の3論理状態に縮約できる。
-  - `SHERYL_DONE` — 光のダイアモンド取得後の再訪／再戦抑止
-  - `MAGIC_RETURN_READY` — WSC C0=2相当の魔の島帰路状態
-  - `MAGIC_DONE` — WSC AD bit3相当の魔の島完了／通常再渡航抑止
-- WSC C3、3D/3F、F0C0/C000、overlay scope、追加戦闘context等は別のpersistent完了stateとして保持しない。
-- C0=1の拒否状態は、確認済みrequired graph内に0との区別を読む後続consumerがないため、現時点では独立したpersistent stateを割り当てない。
-- 永続状態は、空きが実証できればSFC原版event flagへ載せるのが第一候補。これならSRAM形式拡張は不要。
-- 一方、既存 `7F:FFxx` PoC領域は原版SAVEで保存されないため、persistent stateの単独保存先には使わない。
+原版event flag **B8**（WRAM `$10F9` high nibble、native save slot `+0x8F9`）を、required graphの順序付き進行値として使う候補を選定した。
 
-Unit 7の正本：
+- `0 = PRE_SHERYL`
+- `1 = SHERYL_DONE`
+- `2 = MAGIC_RETURN_READY`
+- `3 = MAGIC_DONE`
+- `4..15` は未使用／予約
+
+3つの独立flagではなく1 nibbleで足りる。魔の島required pathはDiamond `E4` を明示的に要求するため、確認済み公式経路は Sheryl完了 → Magic Island帰路 → Magic Island完了 の順で進む。拒否側C0=1は進行値を1のまま維持する。
+
+原版初期化は `$10F9` を0にし、原版SAVE/LOADは `$1000..$11FB` を既存SRAM枠へ往復するため、B8のためのSRAM形式拡張は不要。
+
+静的監査では、原版event flag命令、reviewed native condition/table、`$10F9` direct literal access等にB8を使用する衝突は確認されていない。bank02の全indirect data streamを完全列挙したという主張ではないため、runtime実証前に「全ゲームで絶対未使用」とは扱わない。
+
+### transient execution state
+
+最終候補は **`7F:FF00..FF11` の18 bytes**まで縮小した。
+
+- `FF00..FF0F` — added-battle request/active context + Sheraha selector-private state
+- `FF10..FF11` — overlay scope / lifetime
+
+9/23 PoCで使った `FF20..FF40` parent backup と `FF41` valid markは、後続Unit 6証拠によりrequired graphには不要。原版execution slotと `A154/A168` ordinary unwindがrequiredな一段callのparentを保持するため、本番候補として予約しない。
+
+Rev.1 ROMのbounded direct-control-flow / block-move監査では、resetの意図したbank7F zero clear以外に `7F:FF00..FF11` へ到達するreviewed original accessは確認されていない。これはindirect dispatchを含む全ゲームの数学的完全証明ではなく、既存runtime evidenceと組み合わせたrequired-path allocation判断。
+
+### supplied private inputs
+
+今回のprivate handoff `RS1_UNIT6_INTERRUPT_BRANCHES_2026-10-02.zip` はmanifest **633/633件のsize/hash一致**を確認済み。必要なPoC ROMとsavestateは再利用可能。
+
+ただしhandoffは設計どおりMesenCore本体を含まない。ROMはすでに供給・照合済みで、現在のexecution blockerはruntime coreだけ。
+
+Unit 7の現在の正本：
 
 - `research/confirmed/SFC_UNIT7_PERSISTENCE_BOUNDARY_2026-10-02.md`
-- `checkpoints/UNIT7_PERSISTENCE_MAPPING_2026-10-02.md`
+- `research/confirmed/SFC_UNIT7_FLAG_ALLOCATION_STATIC_2026-10-03.md`
+- `research/confirmed/SFC_UNIT7_TRANSIENT_RAM_STATIC_2026-10-03.md`
+- `checkpoints/UNIT7_STATIC_ALLOCATION_2026-10-03.md`
 
-現在の残差は**実アドレス割当の証明**。
+### 次の限定runtime
 
-GitHub上の資料だけでは、特定のSFC event flag番号が原版で未使用であること、新規ゲーム時の初期値、最終候補high-WRAM範囲の全体非衝突までは証明できない。したがって、未表示のflag番号や `7F:FFxx` を「空いている」と推測で固定しない。
+既存 `tools/unit6_scope_load_probe.lua` のnative SAVE/LOAD fixtureを再利用し、探索をやり直さない。
 
-次の作業には基準SFC Rev.1 ROMが必要：
+1. B8=1/2/3、隣接B9=nonzero sentinelを `$10F9` に設定
+2. 原版SAVE
+3. SRAM slot `+0x8F9` とchecksum/terminatorを確認
+4. live `$10F9` を別値へ変更
+5. `7F:FF00..FF11` にnonzero transient stateを設定
+6. 原版/PoC LOAD
+7. B8復元、B9保持、PoC側transient invalidationを確認
+8. Sheryl `B8>=1`、Magic帰路 `B8==2`、Magic完了 `B8==3` のconsumer境界を限定fixtureで確認
 
-`c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b`
-
-ROM取得後に限定して実施する内容：
-
-1. candidate event flagの原版read/write・native参照・初期化を監査
-2. 3論理stateの最小安全割当を決定
-3. final transient high-WRAM範囲の衝突監査
-4. 原版SAVE → live RAM変更 → 原版LOADでpersistent state復元を確認
-5. load時にtransient stateだけが無効化されることを確認
-6. Sheryl再訪、Magic帰路、Magic完了のrequired consumerを境界比較
-
-直前のUnit 6 private handoff bundleは、この割当監査の決定的入力ではない。まず必要なのは上記hashに一致する原版ROM。
+full event integrationはUnit 9であり、Unit 7へ前倒ししない。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 
@@ -207,8 +224,10 @@ mainで確認済み成果として扱うのは原則として次。
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
 - `checkpoints/UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md` — Unit 6完了checkpoint／Unit 7再開境界
 - `research/confirmed/SFC_UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md` — confirmed minimal overlay contract
-- `checkpoints/UNIT7_PERSISTENCE_MAPPING_2026-10-02.md` — Unit 7 current restart boundary
 - `research/confirmed/SFC_UNIT7_PERSISTENCE_BOUNDARY_2026-10-02.md` — persistent/transient state separation and logical state model
+- `research/confirmed/SFC_UNIT7_FLAG_ALLOCATION_STATIC_2026-10-03.md` — B8 progress nibble static allocation
+- `research/confirmed/SFC_UNIT7_TRANSIENT_RAM_STATIC_2026-10-03.md` — `7F:FF00..FF11` transient allocation
+- `checkpoints/UNIT7_STATIC_ALLOCATION_2026-10-03.md` — Unit 7 current restart boundary
 - `docs/work-briefs/README.md` — Chat-first / work brief / Issue軽量化運用
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
