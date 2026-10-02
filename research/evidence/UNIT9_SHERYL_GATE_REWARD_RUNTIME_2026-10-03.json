@@ -1,0 +1,87 @@
+{
+  "status": "PASS Unit 9 bounded Sheryl gate/reward semantics",
+  "date": "2026-10-03",
+  "inputs": {
+    "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "state": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839",
+    "core": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "runner": "2a73052887a03dd111a19f6561c2828ca6f4ee16c94f1e85200e0429d3d6a743"
+  },
+  "sfc_item_identity": {
+    "diamond": "E4",
+    "emerald": "E8",
+    "sheryl_required_stones": [
+      "26",
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E6",
+      "E9"
+    ],
+    "basis": [
+      "reviewed WSC/SFC primary analysis states SFC already contains E4 Diamond and E8 Emerald",
+      "Rev.1 equipment-performance table contains the same E0..E9 stone records at the compared indices",
+      "WSC official condition graph enumerates 26/E0/E1/E2/E3/E6/E9 before Sheryl/Sheraha"
+    ]
+  },
+  "original_search_contract": {
+    "cpu": "00:B450",
+    "file_offset": "003450",
+    "signature_sha256": "de307814d2f52bf25912d727177ec38fe306642dec1e0ae85d99af6f212506fa",
+    "party_count": "$119D",
+    "equipment_records_per_character": 15,
+    "equipment_base": "$0045 + character_index*$80",
+    "common_inventory_base": "$101D",
+    "common_inventory_records": 62,
+    "note": "The bounded fixture mirrors this search geometry and restores DP scratch bytes used internally."
+  },
+  "fixture": {
+    "rom_sha256": "45164e53e857fa170786acaa154e7097b4187cccd2c0d96a95ab2c2560d4548f",
+    "helper_code_sha256": "c244f87519ff69c43c0924b51706bdf3b3705e807dabbe0cb8d6557dfd132254",
+    "helper_code_bytes": 259
+  },
+  "gate_results": {
+    "inventory_all_seven": "eligible",
+    "equipment_all_seven": "eligible",
+    "mixed_inventory_equipment": "eligible",
+    "missing_26": "ineligible",
+    "missing_E0": "ineligible",
+    "missing_E1": "ineligible",
+    "missing_E2": "ineligible",
+    "missing_E3": "ineligible",
+    "missing_E6": "ineligible",
+    "missing_E9": "ineligible",
+    "common_first62_full_last2_physical_records_free": "ineligible",
+    "B8_stage1": "revisit/completed"
+  },
+  "reward_results": {
+    "stage0_with_free_slot": {
+      "result": "success",
+      "inserted": "E4 count01 at first free common slot",
+      "B8": "0->1",
+      "B9": "preserved"
+    },
+    "stage0_first62_full": {
+      "result": "fail/no write"
+    },
+    "stage1_with_free_slot": {
+      "result": "fail/no duplicate reward"
+    }
+  },
+  "scratch_preservation": {
+    "before": {
+      "DP2A": "A6",
+      "DP2B": "5D"
+    },
+    "after_all_gate_cases": {
+      "DP2A": "A6",
+      "DP2B": "5D"
+    }
+  },
+  "boundary": [
+    "This proves SFC-side inventory/state semantics only.",
+    "Choice UI, accept/cancel branch wiring, battle/result integration and full official event flow remain Unit 9 work.",
+    "The helper fixture is a bounded validation implementation, not the final production hook/event layout."
+  ]
+}
