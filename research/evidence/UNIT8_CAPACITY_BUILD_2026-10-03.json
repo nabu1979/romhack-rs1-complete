@@ -1,0 +1,134 @@
+{
+  "status": "PASS Unit 8 measured capacity / reproducible-build specimen",
+  "date": "2026-10-03",
+  "inputs": {
+    "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "connection_poc": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "song30_spc": "be18648fbae8f42367a75cd58e8be69cc3941f792775d257a0695b745b252eff",
+    "song30_sequence": "ca6dc9015cdeb2b1a45e3d0a1aa275e0d59c3da68d17ef44bea167d128bc25fe"
+  },
+  "output": {
+    "bytes": 2097152,
+    "sha256": "c494e5baac7ffe414de6b8a7bfc6db02c74de67bcda0c7063d6a82a84f75a311",
+    "header_rom_size_byte": "0B",
+    "checksum": "318A",
+    "complement": "CE75",
+    "checksum_xor_complement": "FFFF",
+    "whole_rom_sum16": "318A"
+  },
+  "intervals": [
+    {
+      "name": "historical_bank20_superset",
+      "file": "100000..100A0B",
+      "cpu": "20:8000..8A0B",
+      "bytes": 2572,
+      "source": "reviewed 9/23 integrated PoC expansion envelope"
+    },
+    {
+      "name": "historical_bank21_superset",
+      "file": "108000..10B81C",
+      "cpu": "21:8000..B81C",
+      "bytes": 14365,
+      "source": "reviewed 9/23 integrated PoC expansion envelope"
+    },
+    {
+      "name": "historical_bank22_superset",
+      "file": "110000..113177",
+      "cpu": "22:8000..B177",
+      "bytes": 12664,
+      "source": "reviewed 9/23 integrated PoC expansion envelope"
+    },
+    {
+      "name": "unit6_abort_helper",
+      "file": "10BA00..10BA28",
+      "cpu": "21:BA00..BA28",
+      "bytes": 41,
+      "sha256": "0fece8390386e92635d99952e093309f2023ec840a91ea9b58570817af6939ff"
+    },
+    {
+      "name": "unit6_direct_jump_helper",
+      "file": "10BC00..10BC4B",
+      "cpu": "21:BC00..BC4B",
+      "bytes": 76,
+      "sha256": "57aa0be28e3fd89a535b79a27fa22c6893c828ef575cbd8710dcc0e74de05ac8"
+    },
+    {
+      "name": "unit6_overlay_call_helper",
+      "file": "10BE00..10BED9",
+      "cpu": "21:BE00..BED9",
+      "bytes": 218,
+      "sha256": "d96a74f85c44002cd0e2c9c259441f1e94acb5f4f49dbb016bc11c767c5c5e80"
+    },
+    {
+      "name": "song30_sequence",
+      "file": "118000..118DEB",
+      "cpu": "23:8000..8DEB",
+      "bytes": 3564,
+      "sha256": "ca6dc9015cdeb2b1a45e3d0a1aa275e0d59c3da68d17ef44bea167d128bc25fe"
+    }
+  ],
+  "capacity": {
+    "expansion_bytes": 1048576,
+    "reserved_bytes": 33500,
+    "free_bytes": 1015076,
+    "reserved_percent": 3.1948089599609375,
+    "free_percent": 96.80519104003906
+  },
+  "exact_subpayloads": {
+    "sheraha_definition_stats_armor_spawn": {
+      "cpu": "22:8100..811D",
+      "bytes": 30
+    },
+    "sheraha_planar_4bpp_12x14_tiles": {
+      "cpu": "22:9000..A4FF",
+      "bytes": 5376
+    },
+    "sheraha_palette_16_colors": {
+      "cpu": "22:A500..A51F",
+      "bytes": 32
+    },
+    "sheraha_name_new_bytes": 0,
+    "song30_sequence": {
+      "cpu": "23:8000..8DEB",
+      "bytes": 3564
+    },
+    "unit7_storage_rom_bytes": 0
+  },
+  "envelope_sha256": {
+    "bank20": "48d03b28407d1d921b655313c187710c3f681e6c3a68e0dcaf9988bba1d3239f",
+    "bank21": "c174cfcd4ceba23d9b900d126faee598221b7a787bf3bc64afac5ce54c218262",
+    "bank22": "18ee05211e3dada1f0e8ce2a96b6bc2392d906c7ee670bc3dd171fb0bb62fd5c"
+  },
+  "reproducibility": {
+    "independent_builds": 2,
+    "byte_identical": true,
+    "sha256": "c494e5baac7ffe414de6b8a7bfc6db02c74de67bcda0c7063d6a82a84f75a311",
+    "public_builder": "tools/unit8_capacity_build.py"
+  },
+  "protection": {
+    "original_changed_offsets": [
+      "007FD7",
+      "007FDC",
+      "007FDD",
+      "007FDE",
+      "007FDF"
+    ],
+    "meaning": [
+      "ROM size exponent",
+      "checksum complement low",
+      "checksum complement high",
+      "checksum low",
+      "checksum high"
+    ],
+    "unauthorized_original_changes": 0,
+    "expansion_outside_declared_intervals_non_ff": 0
+  },
+  "boundaries": {
+    "capacity_specimen_not_release_rom": true,
+    "historical_envelopes_are_conservative_superset": true,
+    "historical_envelopes_contain_obsolete_poc_mechanisms": true,
+    "current_helper_slots_are_measured_representations_not_final_hook_layout": true,
+    "unit9_full_event_integration_not_included": true,
+    "two_mib_capacity_decision": "sufficient for all Unit0-7 measured representations with 1,015,076 expansion bytes remaining; final Unit9 integration must stay inside that remaining margin or reopen capacity"
+  }
+}
