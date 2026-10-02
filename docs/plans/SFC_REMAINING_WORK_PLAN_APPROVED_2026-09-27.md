@@ -978,4 +978,4 @@ The user listened to the delivered four-voice original-driver Song30 and said: ã
 
 Unit 5 reaches its bounded research exit condition: WSC commands/loop decoded; RS1 format emitted and tested on the actual RS1 SPC driver/BRR/DSP path; final isolated sequence/control size3,564 bytes (532 bytes of music-gap headroom), original driver and sample data untouched. This is not a full-game integration PASS. Remaining original 65816 transfer, selection, runtime co-existence and Sheraha event connection are covered by the later approved research/integration boundaries; Unit10 still requires separate explicit approval. Do not change the accepted sound without new user review.
 
-The next bounded work is Unit6's minimal overlay contract/provenance and ABI closure, using existing PoC evidence, then stop at that unit's exit for confirmation. 
+The next bounded work is Unit6's minimal overlay contract/provenance and ABI closure, using existing PoC evidence. At the Unit6 exit, evaluate the approved exit conditions under the current WORKFLOW and promote or continue based on the recorded evidence; a separate Chat/model review is not a mandatory gate. 
