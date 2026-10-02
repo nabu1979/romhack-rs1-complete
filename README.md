@@ -18,66 +18,45 @@ G&S 6.5等は技術資料・比較対象として利用するが実装基盤そ�
 
 ## 現在の作業地点
 
-**現在は Unit 7「RAM / flags / save impact table」のruntime検証段階。**
+**現在は Unit 8「measured capacity / reproducible build」。**
 
-Unit 0〜6は、それぞれの承認済み研究・検証範囲でPASSしている。Unit 5の曲30はSFC原版driverによる4声版をユーザー試聴済みで、現行4声を採用版として固定している。
+Unit 0〜7は、それぞれの承認済み範囲でPASSしている。
 
-Unit 7は、ユーザー提供の基準SFC Rev.1 ROMをSHA-256照合したうえで静的割当まで進んだ。
+Unit 7は2026-10-03に完了。最終的な状態配置は次。
 
-### persistent official state
+- persistent official progress: event flag B8 / WRAM $10F9 high nibble
+  - 0 = PRE_SHERYL
+  - 1 = SHERYL_DONE
+  - 2 = MAGIC_RETURN_READY
+  - 3 = MAGIC_DONE
+- adjacent B9 low nibbleは独立して保持
+- transient battle / selector context: 7F:FF00..FF0F
+- transient overlay scope: 7F:FF10..FF11
+- 9/23 PoCの FF20..FF41 parent backupは最終配置へ採用しない
 
-原版event flag **B8**（WRAM `$10F9` high nibble、native save slot `+0x8F9`）を、required graphの順序付き進行値として使う候補を選定した。
+Unit 7 runtimeでは、B8=0..3 × 原版/PoCのnative SAVE→live RAM変更→LOADを8ケース実行し、全件でB8復元、B9保持、checksum/terminator正常を確認。PoC側ではFF00..FF11がload時に無効化され、隣接FF12は保持された。原版00:818Aによる$10F9の0初期化も動的確認済み。
 
-- `0 = PRE_SHERYL`
-- `1 = SHERYL_DONE`
-- `2 = MAGIC_RETURN_READY`
-- `3 = MAGIC_DONE`
-- `4..15` は未使用／予約
+consumer境界fixtureでは、stage 0/1/2/3をそれぞれ mask 00/01/03/05へ分類し、予約値4/15はFFでfail-closed。これはstorage/branch境界の確認であり、実イベント配線はUnit 9。
 
-3つの独立flagではなく1 nibbleで足りる。魔の島required pathはDiamond `E4` を明示的に要求するため、確認済み公式経路は Sheryl完了 → Magic Island帰路 → Magic Island完了 の順で進む。拒否側C0=1は進行値を1のまま維持する。
+Unit 7正本：
 
-原版初期化は `$10F9` を0にし、原版SAVE/LOADは `$1000..$11FB` を既存SRAM枠へ往復するため、B8のためのSRAM形式拡張は不要。
-
-静的監査では、原版event flag命令、reviewed native condition/table、`$10F9` direct literal access等にB8を使用する衝突は確認されていない。bank02の全indirect data streamを完全列挙したという主張ではないため、runtime実証前に「全ゲームで絶対未使用」とは扱わない。
-
-### transient execution state
-
-最終候補は **`7F:FF00..FF11` の18 bytes**まで縮小した。
-
-- `FF00..FF0F` — added-battle request/active context + Sheraha selector-private state
-- `FF10..FF11` — overlay scope / lifetime
-
-9/23 PoCで使った `FF20..FF40` parent backup と `FF41` valid markは、後続Unit 6証拠によりrequired graphには不要。原版execution slotと `A154/A168` ordinary unwindがrequiredな一段callのparentを保持するため、本番候補として予約しない。
-
-Rev.1 ROMのbounded direct-control-flow / block-move監査では、resetの意図したbank7F zero clear以外に `7F:FF00..FF11` へ到達するreviewed original accessは確認されていない。これはindirect dispatchを含む全ゲームの数学的完全証明ではなく、既存runtime evidenceと組み合わせたrequired-path allocation判断。
-
-### supplied private inputs
-
-今回のprivate handoff `RS1_UNIT6_INTERRUPT_BRANCHES_2026-10-02.zip` はmanifest **633/633件のsize/hash一致**を確認済み。必要なPoC ROMとsavestateは再利用可能。
-
-ただしhandoffは設計どおりMesenCore本体を含まない。ROMはすでに供給・照合済みで、現在のexecution blockerはruntime coreだけ。
-
-Unit 7の現在の正本：
-
-- `research/confirmed/SFC_UNIT7_PERSISTENCE_BOUNDARY_2026-10-02.md`
 - `research/confirmed/SFC_UNIT7_FLAG_ALLOCATION_STATIC_2026-10-03.md`
 - `research/confirmed/SFC_UNIT7_TRANSIENT_RAM_STATIC_2026-10-03.md`
-- `checkpoints/UNIT7_STATIC_ALLOCATION_2026-10-03.md`
+- `research/confirmed/SFC_UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md`
+- `research/evidence/UNIT7_PERSISTENCE_RUNTIME_2026-10-03.json`
+- `checkpoints/UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md`
 
-### 次の限定runtime
+現在の次作業はUnit 8。すでに測定済みのenemy/image/music/code表現と、Unit 7で固定したRAM/flag配置を用いて、
 
-既存 `tools/unit6_scope_load_probe.lua` のnative SAVE/LOAD fixtureを再利用し、探索をやり直さない。
+1. 追加code/data/assetsの明示的placement map
+2. 実測sizeと残余margin
+3. 再現build
+4. 承認外original-byte変更の検出
+5. 2 MiBで収まるかの判定
 
-1. B8=1/2/3、隣接B9=nonzero sentinelを `$10F9` に設定
-2. 原版SAVE
-3. SRAM slot `+0x8F9` とchecksum/terminatorを確認
-4. live `$10F9` を別値へ変更
-5. `7F:FF00..FF11` にnonzero transient stateを設定
-6. 原版/PoC LOAD
-7. B8復元、B9保持、PoC側transient invalidationを確認
-8. Sheryl `B8>=1`、Magic帰路 `B8==2`、Magic完了 `B8==3` のconsumer境界を限定fixtureで確認
+を閉じる。
 
-full event integrationはUnit 9であり、Unit 7へ前倒ししない。
+full official event integrationはUnit 9であり、Unit 8へ前倒ししない。Unit 10の最終実装開始には引き続き別途明示承認が必要。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 
@@ -227,7 +206,8 @@ mainで確認済み成果として扱うのは原則として次。
 - `research/confirmed/SFC_UNIT7_PERSISTENCE_BOUNDARY_2026-10-02.md` — persistent/transient state separation and logical state model
 - `research/confirmed/SFC_UNIT7_FLAG_ALLOCATION_STATIC_2026-10-03.md` — B8 progress nibble static allocation
 - `research/confirmed/SFC_UNIT7_TRANSIENT_RAM_STATIC_2026-10-03.md` — `7F:FF00..FF11` transient allocation
-- `checkpoints/UNIT7_STATIC_ALLOCATION_2026-10-03.md` — Unit 7 current restart boundary
+- `research/confirmed/SFC_UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md` — Unit 7 runtime closure
+- `checkpoints/UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md` — Unit 7 completion / Unit 8 restart boundary
 - `docs/work-briefs/README.md` — Chat-first / work brief / Issue軽量化運用
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
