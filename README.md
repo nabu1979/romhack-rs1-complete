@@ -48,6 +48,7 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 
 現在の再開地点：
 
+- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows`
 - `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/evidence/UNIT6_NMI_EXPOSURE_2026-10-02.json`
@@ -143,11 +144,11 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 ## Chat / Work / Codex / GitHub / Mesen
 
-- **Chat**: 要件整理、仕様判断、成果レビュー、設計レビュー
-- **Work**: 未知の技術事項の探索・調査
-- **Codex**: 実装、builder、静的検証、自動化可能なテスト
-- **GitHub**: レビュー済み仕様、確認済み調査結果、実装、検証記録の共有基盤
-- **ユーザー + Mesen**: エミュレータ上の動的・最終確認
+- **Chat**: 要件整理、仕様判断、必要時の成果・設計レビュー
+- **Work**: 未知の技術事項の探索・調査・自己検証・確認済み成果への昇格
+- **Codex**: 実装、builder、静的検証、自動化可能なテスト、自己検証・確認済み成果への昇格
+- **GitHub**: 確定仕様、確認済み調査結果、実装、検証記録の共有基盤
+- **ユーザー + Mesen**: 明示的に人間確認が必要なエミュレータ上の試聴・操作・最終確認
 
 詳細は `docs/operations/WORKFLOW.md`。
 
@@ -185,7 +186,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 mainで確認済み成果として扱うのは原則として次。
 
 - ユーザーが確定した仕様・運用方針
-- 根拠を確認しレビュー済みの技術資料
+- 根拠を確認し、Acceptance conditionまたは明示された検証条件を満たした技術資料
 - 検証済みの実装・検証記録
 - 既知正常状態を特定するhash、manifest、再現情報
 
@@ -195,8 +196,9 @@ mainで確認済み成果として扱うのは原則として次。
 
 - `docs/operations/WORKFLOW.md` — GitHub中心運用
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
-- `checkpoints/UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md` — 現在の再開地点
-- `research/confirmed/SFC_UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md` — 現在のUnit 6確認結果
+- `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md` — 現在の再開地点
+- `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md` — 現在のUnit 6確認結果
+- Issue #5 — required-path NMI/IRQ reachabilityの現在作業
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
 - `docs/reference/SFC_MANUAL_ANALYSIS.md` — SFC取扱説明書の構造化リファレンス
