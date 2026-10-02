@@ -1,0 +1,1740 @@
+{
+  "status": "PASS bounded initial gate connection",
+  "base_commit": "b121dca1d7ac0f5e8bb673ff304c4e7201e25c01",
+  "executed_utc_date": "2026-10-02",
+  "inputs": {
+    "poc": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "state": "7da74716332503e8b1829dcd06ef853edbccb91a130c4b78526f54065bb2bc37",
+    "core": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "runner": "2b22a5ebe970e7d520cde1bf13670bc647ef00b8c0641e698ca37aa2c5235b38"
+  },
+  "build": {
+    "base_choice_sha256": "2477d50c5239764ac211514beb05c1ce26d6896ad30c773f78bcdf13399d588c",
+    "output_sha256": "0ddce952a92faa779c52980d3483caf0a29f936279380862b584ee0fd307533e",
+    "gate_sha256": "a2b96c1bb8df4ac84b8c789be65fe4d4c3e1993576cc44db54750e07a9e9915b",
+    "gate_bytes": 259,
+    "gate_labels": {
+      "gate": 48640,
+      "gate_stones": 48659,
+      "gate_no": 48718,
+      "stop_gate": 48723,
+      "reward": 48726,
+      "reward_stage_fail": 48776,
+      "reward_fail": 48777,
+      "stop_reward": 48782,
+      "scan_item": 48785,
+      "party_next": 48805,
+      "equip_loop": 48812,
+      "char_advance": 48828,
+      "inv_start": 48836,
+      "inv_loop": 48842,
+      "scan_found": 48859,
+      "scan_restore": 48860,
+      "find_free": 48868,
+      "free_loop": 48874,
+      "free_found": 48897
+    },
+    "wrapper_sha256": "f4210e3dd7ce8cab86cfa59d86858f1936bf43f77bd35bac76bc21d910687985",
+    "wrapper_bytes": 172,
+    "wrapper_labels": {
+      "map_ok": 45092,
+      "no_post": 45196,
+      "native": 45218
+    },
+    "extra_allocated_bytes": 270,
+    "changed_original_offsets": [
+      "007FDC",
+      "007FDD",
+      "007FDE",
+      "007FDF"
+    ],
+    "original_default_helper_unchanged": true,
+    "choice_builder": {
+      "base_sha256": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+      "wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+      "output_sha256": "2477d50c5239764ac211514beb05c1ce26d6896ad30c773f78bcdf13399d588c",
+      "script_bytes": 83,
+      "script_sha256": "837d70e1405d87947e8e27b263700076c31606e6ac22289cd6b6ab7f127ebba0",
+      "script_cpu": "22:BA00..BA53",
+      "helper_bytes": 97,
+      "helper_sha256": "d2b324e7be4dd34625e568d2ba32d4792a95af69e1d375eb80fc4369b2a62b2c",
+      "jump_source": "22:BA4D",
+      "post_eligibility_bytes": 20,
+      "post_eligibility_sha256": "9bbc9212ca3214ddb8203355148221f808a03dcc1a624b2826faaaeeb527d817",
+      "transient_accept_marker": "7F:FF11=04, private PoC choice; cleared by existing wrapper",
+      "accept_target": "22:B012..B015",
+      "decline": "inline 10 15 11 15 then root completion",
+      "edits": [
+        {
+          "offset": 1128960,
+          "bytes": 83,
+          "before_sha256": "8a9e9985f1932b3eb40d16d639625a3df6fff47c8ad9415c505c73e89a386237",
+          "after_sha256": "837d70e1405d87947e8e27b263700076c31606e6ac22289cd6b6ab7f127ebba0"
+        },
+        {
+          "offset": 1096704,
+          "bytes": 97,
+          "before_sha256": "ebc268f66ffc82cd381e869fedf1e07d99697e800d4a0a38175d18f623afc3c5",
+          "after_sha256": "d2b324e7be4dd34625e568d2ba32d4792a95af69e1d375eb80fc4369b2a62b2c"
+        },
+        {
+          "offset": 1096960,
+          "bytes": 20,
+          "before_sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a",
+          "after_sha256": "9bbc9212ca3214ddb8203355148221f808a03dcc1a624b2826faaaeeb527d817"
+        },
+        {
+          "offset": 1093730,
+          "bytes": 5,
+          "before_sha256": "010d61d7e0a3f4ec003d5e4cc7551c5d246417258ee510d93f3d0cc9b7d4558d",
+          "after_sha256": "e705bcbd9e571b8724654c75072aafd89c4a878cf21b31c179f7128af35ac13b"
+        },
+        {
+          "offset": 8562,
+          "bytes": 4,
+          "before_sha256": "5820e759e177fdb13d8fa8405686965953b479facd03c2a4b7593ceb9a74027b",
+          "after_sha256": "2ec3972ceff5cf56b854adef7ff6a1b4adee010d3a9342d3be0d6a823d1e5722"
+        },
+        {
+          "offset": 1094203,
+          "bytes": 31,
+          "before_sha256": "9f7dddadfe087da2b219662f77d4c1819d33be96525e6df907256ab258a85f8b",
+          "after_sha256": "ddea2130ff51ac95af29217ba2b2e0ae6de221932b7038005c5a65e416e0dc78"
+        }
+      ],
+      "changed_original_offsets": [
+        "002172",
+        "002173",
+        "002174",
+        "002175",
+        "007FDC",
+        "007FDD",
+        "007FDE",
+        "007FDF"
+      ],
+      "boundary": "native choice integration into historical skeleton; gate/reward, production hook/RAM layout and Unit9 overall remain open"
+    },
+    "boundary": "Initial eligibility and completed-state no-battle routing only; denied uses original dialogue, not official full-bag/revisit text. Reward helper bytes are retained but unreachable in this integration."
+  },
+  "reproducible_builds": 2,
+  "cases": {
+    "common_accept": {
+      "runtime": {
+        "result": "ACCEPT_BATTLE_START",
+        "frames": 256,
+        "gates": 1,
+        "battles": 1,
+        "choices": 1,
+        "inputs": 256,
+        "scope": "5A04",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 1,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": 160
+    },
+    "common_decline": {
+      "runtime": {
+        "result": "DECLINE_FIELD_RETURN",
+        "frames": 222,
+        "gates": 1,
+        "battles": 0,
+        "choices": 1,
+        "inputs": 221,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 1,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": 160
+    },
+    "equipped": {
+      "runtime": {
+        "result": "CHOICE_WAIT",
+        "frames": 190,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 189,
+        "scope": "5A01",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 1,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": 160
+    },
+    "mixed": {
+      "runtime": {
+        "result": "CHOICE_WAIT",
+        "frames": 190,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 189,
+        "scope": "5A01",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 1,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": 160
+    },
+    "zero_count": {
+      "runtime": {
+        "result": "CHOICE_WAIT",
+        "frames": 190,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 189,
+        "scope": "5A01",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 1,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": 160
+    },
+    "missing_26": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "missing_E0": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "missing_E1": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "missing_E2": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "missing_E3": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "missing_E6": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "missing_E9": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "full62": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 0,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "stage_1": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 2,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "stage_2": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 2,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "stage_3": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 2,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    },
+    "stage_15": {
+      "runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 1,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "gate_result": 2,
+      "scratch_restored": true,
+      "inventory_and_progress_unchanged": true,
+      "entry_frame": 96,
+      "return_frame": 96,
+      "choice_frame": null
+    }
+  },
+  "controls": {
+    "missing_26": {
+      "native_cpu_entry_equal": true,
+      "registers": {
+        "pc": "00:980C",
+        "a": "0003",
+        "x": "00FF",
+        "y": "0000",
+        "p": "20",
+        "d": "1800",
+        "db": "01",
+        "sp": "1F11"
+      },
+      "control_runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 0,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      }
+    },
+    "full62": {
+      "native_cpu_entry_equal": true,
+      "registers": {
+        "pc": "00:980C",
+        "a": "0003",
+        "x": "00FF",
+        "y": "0000",
+        "p": "20",
+        "d": "1800",
+        "db": "01",
+        "sp": "1F11"
+      },
+      "control_runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 0,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      }
+    },
+    "stage_1": {
+      "native_cpu_entry_equal": true,
+      "registers": {
+        "pc": "00:980C",
+        "a": "0003",
+        "x": "00FF",
+        "y": "0000",
+        "p": "20",
+        "d": "1800",
+        "db": "01",
+        "sp": "1F11"
+      },
+      "control_runtime": {
+        "result": "ORIGINAL_FIELD_RETURN",
+        "frames": 133,
+        "gates": 0,
+        "battles": 0,
+        "choices": 0,
+        "inputs": 132,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      }
+    }
+  },
+  "private_files": {
+    "build.json": {
+      "bytes": 4090,
+      "sha256": "5587f6b23ff602612ec2219b7df4d8007db076822e762efd9e85160609c8ad7d"
+    },
+    "common_accept/choice_wait.mss": {
+      "bytes": 142916,
+      "sha256": "8eecdff0fd62de1ba528c007f542b222253eeb113e5ac8fc0eb3be9ccec1edfb"
+    },
+    "common_accept/choice_wait.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "common_accept/choice_wait.ram": {
+      "bytes": 131072,
+      "sha256": "96f14fa1e35910097e94f8b77112640cbfcc4664b2d83150257f6136dc7f840c"
+    },
+    "common_accept/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "common_accept/final.mss": {
+      "bytes": 131487,
+      "sha256": "d6d3ba0ef0ba5a2b71b73b5ae0a7b4e7effd7dcf4fb3f47dd97f15943ac844da"
+    },
+    "common_accept/final.png": {
+      "bytes": 258,
+      "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+    },
+    "common_accept/final.ram": {
+      "bytes": 131072,
+      "sha256": "326adec5698181c816b126aff1af871ca61965ab6ca165b7c9eb6df355e27f0d"
+    },
+    "common_accept/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "46d8a1d40c3e55a7b851cc1fa941946449b3d949698572b581526c45596b52ca"
+    },
+    "common_accept/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "9babcd4a5de871e02c6475b963b82c4719a252b2d78098ec4b6d39557842ee8a"
+    },
+    "common_accept/gate_return.mss": {
+      "bytes": 143213,
+      "sha256": "caa805eb2b2a256c4610bf0815509f2bb698035edc76351133d9c3f6290ed474"
+    },
+    "common_accept/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "07e75f9724854bac24366beab2f77d176c127a0d78cddc17eba7dd94a06a6f94"
+    },
+    "common_accept/job.lua": {
+      "bytes": 883,
+      "sha256": "8fd57980dea11c899182a5fae660c2efce2d8439e6120fbb928cad82ef1698ca"
+    },
+    "common_accept/result.json": {
+      "bytes": 127,
+      "sha256": "1123959c1d79cec166afb2efa53212c845b11fcd010b4a9cd10b40f792e822e2"
+    },
+    "common_accept/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "common_accept/selection.png": {
+      "bytes": 5479,
+      "sha256": "38b66e2a5d7e2117ddadc2a6ab843866283fc29d1d114cfa26ddbe01ce89d8da"
+    },
+    "common_accept/setup.mss": {
+      "bytes": 137832,
+      "sha256": "817278e28630add8b1fc9872dcdde131acc2df985a1834239872fb6c18f03ca6"
+    },
+    "common_accept/setup.ram": {
+      "bytes": 131072,
+      "sha256": "b0e6f9fad1907993935b869ede448e518b7d5d077af0ed3dfbd2e47423ec8658"
+    },
+    "common_accept/trace.tsv": {
+      "bytes": 1916,
+      "sha256": "34d2875a05d7e72ebdab70469c2a1e3570c5b1085bd9b43624f6c42436d4aa31"
+    },
+    "common_decline/choice_wait.mss": {
+      "bytes": 142916,
+      "sha256": "8eecdff0fd62de1ba528c007f542b222253eeb113e5ac8fc0eb3be9ccec1edfb"
+    },
+    "common_decline/choice_wait.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "common_decline/choice_wait.ram": {
+      "bytes": 131072,
+      "sha256": "96f14fa1e35910097e94f8b77112640cbfcc4664b2d83150257f6136dc7f840c"
+    },
+    "common_decline/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "common_decline/final.mss": {
+      "bytes": 143031,
+      "sha256": "feda01f6722a4d9f9b224d3048f4d013f827c62bf1f3ac2f271b37997badb0a5"
+    },
+    "common_decline/final.png": {
+      "bytes": 6358,
+      "sha256": "3db074910dae5dd89ac8d054b7e41b5a9e9984bef137e63af1e3559dfb83cc4c"
+    },
+    "common_decline/final.ram": {
+      "bytes": 131072,
+      "sha256": "db5efd88d5840f5d0cb464456429de5dd3cb5332f777d9efb97da94ce294e357"
+    },
+    "common_decline/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "46d8a1d40c3e55a7b851cc1fa941946449b3d949698572b581526c45596b52ca"
+    },
+    "common_decline/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "9babcd4a5de871e02c6475b963b82c4719a252b2d78098ec4b6d39557842ee8a"
+    },
+    "common_decline/gate_return.mss": {
+      "bytes": 143213,
+      "sha256": "caa805eb2b2a256c4610bf0815509f2bb698035edc76351133d9c3f6290ed474"
+    },
+    "common_decline/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "07e75f9724854bac24366beab2f77d176c127a0d78cddc17eba7dd94a06a6f94"
+    },
+    "common_decline/job.lua": {
+      "bytes": 885,
+      "sha256": "7230efb2a9d297a7d4d3af80457c3688179751a80c00aa970d9348b0eec77160"
+    },
+    "common_decline/result.json": {
+      "bytes": 128,
+      "sha256": "0582df51f3e3dac60bff4a8542ff5f8430ce1c89e5e76d1c4f597e391dac18b7"
+    },
+    "common_decline/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "common_decline/selection.png": {
+      "bytes": 5478,
+      "sha256": "79eaac485cdbe6106d14be1d8885cc5af6d420679e3155a7a6b3e7d798a7e97e"
+    },
+    "common_decline/setup.mss": {
+      "bytes": 137832,
+      "sha256": "817278e28630add8b1fc9872dcdde131acc2df985a1834239872fb6c18f03ca6"
+    },
+    "common_decline/setup.ram": {
+      "bytes": 131072,
+      "sha256": "b0e6f9fad1907993935b869ede448e518b7d5d077af0ed3dfbd2e47423ec8658"
+    },
+    "common_decline/trace.tsv": {
+      "bytes": 1758,
+      "sha256": "91115ca23c34865d58197b56e0ebfe299204573e9018a57e80dad881e64bf18d"
+    },
+    "control_full62/execution.json": {
+      "bytes": 452,
+      "sha256": "b06d6b8ec913b1d39888987dc5c74e061031af793f5f519fe9baa4b2de53cc2f"
+    },
+    "control_full62/final.mss": {
+      "bytes": 143081,
+      "sha256": "266bd4ac5981c6ec3f5540c0d053d8fc76de3e7e7b4e94007b5442d935926351"
+    },
+    "control_full62/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "control_full62/final.ram": {
+      "bytes": 131072,
+      "sha256": "79b8f5b423508dc90b4f356c237d68806c302ab9f85f25cb60649b7605ed5e85"
+    },
+    "control_full62/job.lua": {
+      "bytes": 696,
+      "sha256": "cd5c7db1e9be2daa181cc8c65fce64fa592853a4cc0bc899b9fbf5a2ec8bfcbb"
+    },
+    "control_full62/result.json": {
+      "bytes": 129,
+      "sha256": "7653c4db95e2170d9713fd994ac8281c21dbeeca4903ea511b6ede3c03b269af"
+    },
+    "control_full62/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control_full62/setup.mss": {
+      "bytes": 137835,
+      "sha256": "a91a9c44907b940fc1f75f0107ab058309ce750cae1ecc5ff384239f8cccadb4"
+    },
+    "control_full62/setup.ram": {
+      "bytes": 131072,
+      "sha256": "97ad2d0ec8955fb3f1aedb35a4a866d630155ae23691716efaae39afa21e72aa"
+    },
+    "control_full62/trace.tsv": {
+      "bytes": 801,
+      "sha256": "de7608b4d7cbfc6af2d69a65a69d0203ef436290909aee2a46f8f4f00c03699a"
+    },
+    "control_missing_26/execution.json": {
+      "bytes": 452,
+      "sha256": "b06d6b8ec913b1d39888987dc5c74e061031af793f5f519fe9baa4b2de53cc2f"
+    },
+    "control_missing_26/final.mss": {
+      "bytes": 143081,
+      "sha256": "9a22535cfbf8119511bcd5253b0f3694ece803ddd7ab39100672bae0589b106e"
+    },
+    "control_missing_26/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "control_missing_26/final.ram": {
+      "bytes": 131072,
+      "sha256": "73240b616f9270cfd8be63fa20b3270ec2e9caa12ff76270ca59d98bc1b52649"
+    },
+    "control_missing_26/job.lua": {
+      "bytes": 889,
+      "sha256": "75cec1fe3d2fd6e54f9b33d1c7a17c76b073d53ae48c4382b4a191167d6ceb1c"
+    },
+    "control_missing_26/result.json": {
+      "bytes": 129,
+      "sha256": "7653c4db95e2170d9713fd994ac8281c21dbeeca4903ea511b6ede3c03b269af"
+    },
+    "control_missing_26/runner.log": {
+      "bytes": 99097,
+      "sha256": "d7ef4c8566e4b66cacb9277cd3b12d90ac9042becf7528d769a1bfd29902c1f2"
+    },
+    "control_missing_26/setup.mss": {
+      "bytes": 137834,
+      "sha256": "5249a18e7cf8badd0d4c697394c01162dc01ab2671a561305ea6e40598bdcf24"
+    },
+    "control_missing_26/setup.ram": {
+      "bytes": 131072,
+      "sha256": "8ab3208a454a7b5a964838015d9e5d826f36b40c4b968b66925bc4ba8a44d71a"
+    },
+    "control_missing_26/trace.tsv": {
+      "bytes": 801,
+      "sha256": "de7608b4d7cbfc6af2d69a65a69d0203ef436290909aee2a46f8f4f00c03699a"
+    },
+    "control_stage_1/execution.json": {
+      "bytes": 452,
+      "sha256": "b06d6b8ec913b1d39888987dc5c74e061031af793f5f519fe9baa4b2de53cc2f"
+    },
+    "control_stage_1/final.mss": {
+      "bytes": 143082,
+      "sha256": "0bfec92063fcc1a18bc3ed7e48461e4b007c234604507431d3d7fe7a7e164546"
+    },
+    "control_stage_1/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "control_stage_1/final.ram": {
+      "bytes": 131072,
+      "sha256": "0a785a8079d59665804e06c67c3c4fc06e68fec9225698dc9c7752929035b227"
+    },
+    "control_stage_1/job.lua": {
+      "bytes": 883,
+      "sha256": "7f1fb4d6bfdd7a520737643cab1102b1f17ca021ec85adf0fb4020f73181f466"
+    },
+    "control_stage_1/result.json": {
+      "bytes": 129,
+      "sha256": "7653c4db95e2170d9713fd994ac8281c21dbeeca4903ea511b6ede3c03b269af"
+    },
+    "control_stage_1/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control_stage_1/setup.mss": {
+      "bytes": 137835,
+      "sha256": "cf2a41208acc0a54473d7f1764aed4eae4dd3862bcb7e55759a4123bb618471b"
+    },
+    "control_stage_1/setup.ram": {
+      "bytes": 131072,
+      "sha256": "ed4880836b92f0eaf7e687f5d64336a63b9a34d1f34314b39fe5c8863656d8b9"
+    },
+    "control_stage_1/trace.tsv": {
+      "bytes": 801,
+      "sha256": "a1e7ae02e5f436eea2b62871ae5ef41d93e82dbb85bcc00de00ddd48190e00eb"
+    },
+    "equipped/choice_wait.mss": {
+      "bytes": 142916,
+      "sha256": "30819368c45ae8314a56741098f43d881e6b002c7c914eab1dde2ca8bdd601f2"
+    },
+    "equipped/choice_wait.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "equipped/choice_wait.ram": {
+      "bytes": 131072,
+      "sha256": "d09dbe6ccb5bbc42a407ec681fd335627cfc04c80b70837ee65cb0f4546a85b8"
+    },
+    "equipped/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "equipped/final.mss": {
+      "bytes": 142996,
+      "sha256": "1cf33203417b403f57ec5dbe98e42aad6fe02e0e001c8081dbca775f5872d2af"
+    },
+    "equipped/final.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "equipped/final.ram": {
+      "bytes": 131072,
+      "sha256": "64f779d7ecfa35be7e2f0dc66fc5fa87aecf626d6857a6be55b2e456ab5e16d3"
+    },
+    "equipped/gate_entry.mss": {
+      "bytes": 143126,
+      "sha256": "09e3c4af796665331e66fa33a6f41a7e1507ccf3682a1e7a148c87bb3ca34896"
+    },
+    "equipped/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "f962396082d3068a6491cd34618631a3a0c931ce11cf3aeead6c5f8a7dbc1ba8"
+    },
+    "equipped/gate_return.mss": {
+      "bytes": 143156,
+      "sha256": "e1ea2d650f136abf11e920006474e5c534803d32897aa1296acb769ae857a1fb"
+    },
+    "equipped/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "83829e10fd100dc63443f49fcb4c291659b5867f8027861330389d1ad0e73871"
+    },
+    "equipped/job.lua": {
+      "bytes": 876,
+      "sha256": "127cd3850aba128cefdea6094de841e43274777b526f7aebf0dadac51c5e3cd0"
+    },
+    "equipped/result.json": {
+      "bytes": 119,
+      "sha256": "e951fd3ced05ef3e6cf2bf98e39fe1544f8e815ec16621e0837505fd734ef1f6"
+    },
+    "equipped/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "equipped/setup.mss": {
+      "bytes": 137831,
+      "sha256": "b2ec52c476549677acaf312d1cd4df76032f63bf94e1f9888d2571b582e89e9a"
+    },
+    "equipped/setup.ram": {
+      "bytes": 131072,
+      "sha256": "e0d2b289fa379f92c8b7daca96a1067beefcf818111de3670aa33ddbe8609a28"
+    },
+    "equipped/trace.tsv": {
+      "bytes": 1428,
+      "sha256": "a93be2125e2e198c47645ab82434e9cf2bde8cdb8ea06add74adf76f5125c241"
+    },
+    "full62/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "full62/final.mss": {
+      "bytes": 143079,
+      "sha256": "de0f3cef33121d48731aba9c50dee150fa49ad816a3cd22950bf895923d4d69a"
+    },
+    "full62/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "full62/final.ram": {
+      "bytes": 131072,
+      "sha256": "d18c6dbe5a0e45e1b3ac92180c2e924078b0f547ef2e54bfc7c485f99d8a2fae"
+    },
+    "full62/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "983c9104d8d058f13a54c65fa7ed2d8f5ca5fce30892e6cb80e9bdcff785f343"
+    },
+    "full62/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "9a6b181f833f85961751511a7ffb4095728c58773f96332871e6280226189ebd"
+    },
+    "full62/gate_return.mss": {
+      "bytes": 143236,
+      "sha256": "b51ccef86ac78380164dc788eada4fcf3e02e0ea0fcc3c69bdab2044e7594e7d"
+    },
+    "full62/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "8a9f8db7c52839c66733eb8631944b8d016db556e639d236a23d81687715f413"
+    },
+    "full62/job.lua": {
+      "bytes": 688,
+      "sha256": "0a05bb3b349b6020bd1c1233fbdfc3603ea3008989236e17566ff75aa99af3d2"
+    },
+    "full62/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "full62/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "full62/setup.mss": {
+      "bytes": 137832,
+      "sha256": "18631ec83da974b5aefda4f456ec185e1afc6f555406e297f5e3ced9f60b2335"
+    },
+    "full62/setup.ram": {
+      "bytes": 131072,
+      "sha256": "97ad2d0ec8955fb3f1aedb35a4a866d630155ae23691716efaae39afa21e72aa"
+    },
+    "full62/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "missing_26/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "missing_26/final.mss": {
+      "bytes": 143079,
+      "sha256": "12b06d4d0fcbcc67213a00375ca55e4972361e53da15c82ad9ab4735beffca76"
+    },
+    "missing_26/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "missing_26/final.ram": {
+      "bytes": 131072,
+      "sha256": "ffb01fb526d2dca04de2b49ae3ce95b4d882542cdd9690fdbe88d5afa284eb64"
+    },
+    "missing_26/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "87b8978349f1be16e7d754da0f4f215774d7046cb143d80fe673aafa7e8eb566"
+    },
+    "missing_26/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "d5a378c1944d39b68e41b190fc0e7edf6c373fdee75df641987ff45702209caa"
+    },
+    "missing_26/gate_return.mss": {
+      "bytes": 143219,
+      "sha256": "3c8f76ae78a3788c64a3a96fcb2d29916f8774dc283d3ee937bd400c2298f0b0"
+    },
+    "missing_26/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "f09488642c17ecc84ca0a8dcefad307eef45686c5d7b7cc76d123cc609b01953"
+    },
+    "missing_26/job.lua": {
+      "bytes": 881,
+      "sha256": "c578a3e6042ddfe764d5b927a44d02f1816234c3bf62ddad4aa080837df58cbc"
+    },
+    "missing_26/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "missing_26/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_26/setup.mss": {
+      "bytes": 137831,
+      "sha256": "96cc478cd9b9d3f4e2137aeba26beed65cfc9f42ac804bc3a5f488c116b3cecd"
+    },
+    "missing_26/setup.ram": {
+      "bytes": 131072,
+      "sha256": "8ab3208a454a7b5a964838015d9e5d826f36b40c4b968b66925bc4ba8a44d71a"
+    },
+    "missing_26/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "missing_E0/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "missing_E0/final.mss": {
+      "bytes": 143079,
+      "sha256": "0cab3c83affbac5e2149bbdaf845b266566f3379ecf78a8cd54dca5b52b8b063"
+    },
+    "missing_E0/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "missing_E0/final.ram": {
+      "bytes": 131072,
+      "sha256": "34a1ed21bb972eed90136acbb744589e6efe6a888723b86fd8b9530038074d31"
+    },
+    "missing_E0/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "78984d5c1bcc7636f1eaa9bf4dbd6f187737fc5ac55ded46c8a0cb0c096df9a2"
+    },
+    "missing_E0/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "48e35c2aadf2a1227dfb78395c8b0171c559b38f4d5bc9026afb35205362ff3a"
+    },
+    "missing_E0/gate_return.mss": {
+      "bytes": 143220,
+      "sha256": "7967d932cd9d32b6c6f4b2b5a7c8093da203f94415502692fc4837a0c63ea990"
+    },
+    "missing_E0/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "40b30da1263c1aabcfc7a68e779c9d1d046f146821d6c4aa79ad91ee926f1ad8"
+    },
+    "missing_E0/job.lua": {
+      "bytes": 880,
+      "sha256": "fc7410447af45f616aad75234335ec08efdcf33ae2328fd71185687f42e794f7"
+    },
+    "missing_E0/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "missing_E0/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_E0/setup.mss": {
+      "bytes": 137831,
+      "sha256": "ce8b9d9cc79ddc39aea41bce28e6332510a64268301dfa5f18046a68c22275a4"
+    },
+    "missing_E0/setup.ram": {
+      "bytes": 131072,
+      "sha256": "119ee6ccc4c53f10e14bd46546c624aa92a5200e183657707c83374bb2277de9"
+    },
+    "missing_E0/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "missing_E1/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "missing_E1/final.mss": {
+      "bytes": 143077,
+      "sha256": "5b382337682838851bc3712b0b55d2f702aa9a33871e004970b952e42cce3fc5"
+    },
+    "missing_E1/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "missing_E1/final.ram": {
+      "bytes": 131072,
+      "sha256": "e953f6a744d9b04af50a441e3f4eb6457c0514ad3c1716eeb40e13fa1b573646"
+    },
+    "missing_E1/gate_entry.mss": {
+      "bytes": 143124,
+      "sha256": "4f85b6c7b14f20cacefaf483f3965c28ead2fd810af246112c9a26ea3153f908"
+    },
+    "missing_E1/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "aeb5912811dd122a4b505e2a42a0797dd3d507dc28faf3643b65c64ff9b0501a"
+    },
+    "missing_E1/gate_return.mss": {
+      "bytes": 143159,
+      "sha256": "6b84efd754b9de1803287e8e662419c9c5329c59a7e7d4819d71e74611c099ae"
+    },
+    "missing_E1/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "7d9e1c866eae4a1934149888c7256613a25cc347a91bf2d5d85f9f65ead3e925"
+    },
+    "missing_E1/job.lua": {
+      "bytes": 880,
+      "sha256": "38d997d5ffa3e42452f2f74607db6cef78ffc650c96185d238ababe4c1076c83"
+    },
+    "missing_E1/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "missing_E1/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_E1/setup.mss": {
+      "bytes": 137830,
+      "sha256": "419e3a09ea3f7f66b2d8c392b8db7f9e8ab9cc0170d52a666e42eae5655d188f"
+    },
+    "missing_E1/setup.ram": {
+      "bytes": 131072,
+      "sha256": "544fa0952f071e83dc066d3ed7373f7d6401cb20e202129ea57ef41b77860781"
+    },
+    "missing_E1/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "missing_E2/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "missing_E2/final.mss": {
+      "bytes": 143078,
+      "sha256": "9644d662234975c117d7d348bbf220b927b24e1c322dcff5bab9c19be34da6ab"
+    },
+    "missing_E2/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "missing_E2/final.ram": {
+      "bytes": 131072,
+      "sha256": "78a094060217df64704c7ddead82143d7ecefe0239d82363d661f2c55f4d82a8"
+    },
+    "missing_E2/gate_entry.mss": {
+      "bytes": 143124,
+      "sha256": "9b7990a14f1fe4fa7271ea6e232d3f2c6b5545abca75e68d20b3fdbfc74fee45"
+    },
+    "missing_E2/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "6074070ac080c6b5bcc96024b0a479bcb6cf49069284eee27f24097a01a699e6"
+    },
+    "missing_E2/gate_return.mss": {
+      "bytes": 143219,
+      "sha256": "6fc2716dd5850386a12fa4fd76a88d589977c5c5b64ea45a9d386badb6de5dcf"
+    },
+    "missing_E2/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "f7c10656b364fac26f9a40fd5c2b26619986e8f4fd6f619e4502d9b04633628e"
+    },
+    "missing_E2/job.lua": {
+      "bytes": 880,
+      "sha256": "bb80cdd50c0fd88c1bdd96be7fc8f91103648ea12869d16d1301cc48311e3404"
+    },
+    "missing_E2/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "missing_E2/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_E2/setup.mss": {
+      "bytes": 137830,
+      "sha256": "de0c5186c50f95ef946b14514cb714e8a998a3eaca9470851c05ff583dd93800"
+    },
+    "missing_E2/setup.ram": {
+      "bytes": 131072,
+      "sha256": "3298cb697a3ee7aa51d6ee8d4079c40f6f7166d0bd0c0ec484c0cde92978177e"
+    },
+    "missing_E2/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "missing_E3/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "missing_E3/final.mss": {
+      "bytes": 143076,
+      "sha256": "52552be438073ba1da1bf6799d1b78abedc2e8a7bf3b9bb11205544604e805be"
+    },
+    "missing_E3/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "missing_E3/final.ram": {
+      "bytes": 131072,
+      "sha256": "302ecb8633ff5bb5fe4eaa2d2b2cda20a89d8a8a9103a538920c3f998b237f1f"
+    },
+    "missing_E3/gate_entry.mss": {
+      "bytes": 143124,
+      "sha256": "7ffe62b953ccfd05ec16baac1206d22203d567db3b120227ae64d2abfda72305"
+    },
+    "missing_E3/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "7a020edf108167905132394907fc91d5e5764fff4989a6693111faa383de2268"
+    },
+    "missing_E3/gate_return.mss": {
+      "bytes": 143231,
+      "sha256": "daf38b835106adf6b8c1614e04e2181d4a418006c689e9e398c47717d04975fe"
+    },
+    "missing_E3/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "8908cb506e20d3fbd717d48d2f4377d46f5662e45867cf9de6cf4a546e76cb5c"
+    },
+    "missing_E3/job.lua": {
+      "bytes": 880,
+      "sha256": "1ef0648011ba0a54f08c2363927067889302af206b66ceab733594264967f6d2"
+    },
+    "missing_E3/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "missing_E3/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_E3/setup.mss": {
+      "bytes": 137831,
+      "sha256": "a0d15af7cff9b931a4b2ff5c59a8b352e1c583af4ec99db5838bbba0309bf60e"
+    },
+    "missing_E3/setup.ram": {
+      "bytes": 131072,
+      "sha256": "da76d2c240921bd2d346bcb76d0cf79200f3d41245a5609499189c5705994264"
+    },
+    "missing_E3/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "missing_E6/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "missing_E6/final.mss": {
+      "bytes": 143078,
+      "sha256": "2034e12fb797ea1b344cfbd28a06a932df54a6569f642872a83b3bb46d0bba6c"
+    },
+    "missing_E6/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "missing_E6/final.ram": {
+      "bytes": 131072,
+      "sha256": "27247c3acda9b56a9e58bf2a798f8a33d8c341e5a57b39e975c21bd8897ab4e8"
+    },
+    "missing_E6/gate_entry.mss": {
+      "bytes": 143124,
+      "sha256": "cf8104f3da33996cb582d60d2cbe10dbdf765bd34921496c3fb0bf3610ee7343"
+    },
+    "missing_E6/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "028ed7f8471c50f69cda4c7e52c6683569a810ccee76ea904483acd9dfed9c79"
+    },
+    "missing_E6/gate_return.mss": {
+      "bytes": 143274,
+      "sha256": "dff754d169ee0d03e050bc9c638da56c2202f4895d501427d774adba20ba82be"
+    },
+    "missing_E6/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "72d672e81fd28776af9e963309562dabf47889e856e1de6e09f51fa0b3f7ac02"
+    },
+    "missing_E6/job.lua": {
+      "bytes": 880,
+      "sha256": "49e89acdc31a06c099034235963642994446e6edb3bba37fb3464d2ff17cfbbd"
+    },
+    "missing_E6/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "missing_E6/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_E6/setup.mss": {
+      "bytes": 137830,
+      "sha256": "756b0ce5a039fcb3447f3c389699332ddb33fbe2bf5a5ce45cc485f71f24ad2c"
+    },
+    "missing_E6/setup.ram": {
+      "bytes": 131072,
+      "sha256": "84996e2e20a51ab4c99b9f25c05ca5071b2a32dc587a267f0fcc79814e88be2b"
+    },
+    "missing_E6/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "missing_E9/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "missing_E9/final.mss": {
+      "bytes": 143077,
+      "sha256": "c8ed50bb3846c3c88eeded0da0fc04c837d9a18f707bd03b42fd10440423659e"
+    },
+    "missing_E9/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "missing_E9/final.ram": {
+      "bytes": 131072,
+      "sha256": "6cd3e2fbdbf915324b0feef4a8d5f107f9e1c8fbf6c0bb6adb7d1d5004d4ad70"
+    },
+    "missing_E9/gate_entry.mss": {
+      "bytes": 143124,
+      "sha256": "481dc2899e7e8f147fb245cc7a0b18b463372b6ff68804617316f4ae88fc66cf"
+    },
+    "missing_E9/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "3749cab0af3b093934b89027d07f390a10bbaa51cafe3c09a49897e3a5ef9cef"
+    },
+    "missing_E9/gate_return.mss": {
+      "bytes": 143244,
+      "sha256": "3083568fefd815df7ee17f09007e72b058351babfd4ea28f4bbc83d288cc362d"
+    },
+    "missing_E9/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "6cdebb28f82bdb462d464f099115ec36f109ff020503e53bd63cb88c0da88d19"
+    },
+    "missing_E9/job.lua": {
+      "bytes": 880,
+      "sha256": "f5ca52e19d614df272977dcdd8ce675b3ca1d62c331d7af8a81225095148cda4"
+    },
+    "missing_E9/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "missing_E9/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_E9/setup.mss": {
+      "bytes": 137830,
+      "sha256": "3717a35b9117f4951c747fbf65a1009fbb53be92ff6ab93a119432d16ef6141f"
+    },
+    "missing_E9/setup.ram": {
+      "bytes": 131072,
+      "sha256": "200647024d111d7269162fe4ca283f5db6a2831ca5510080af6fd0988640c39e"
+    },
+    "missing_E9/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "87cfba7939c2297a5e10bb200eb0882f63a092ec7b21290e44edc02c791938fe"
+    },
+    "mixed/choice_wait.mss": {
+      "bytes": 142917,
+      "sha256": "e66b07966aff1dbc2820b5c66f5965bdcf0e57059ad1e5412bbd5917e7c2f2bf"
+    },
+    "mixed/choice_wait.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "mixed/choice_wait.ram": {
+      "bytes": 131072,
+      "sha256": "559cf795473b692d6b93a7adc18c1a181de9acbe288b040f0af5947fea267259"
+    },
+    "mixed/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "mixed/final.mss": {
+      "bytes": 142996,
+      "sha256": "45d8d3ad3680f8006eb65884aaa91c930984787d91efe93cafa65e2f19417009"
+    },
+    "mixed/final.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "mixed/final.ram": {
+      "bytes": 131072,
+      "sha256": "389f257838adaf815626a423f9f43f4d502b868bb3c0cca3c4c8b1dae7adbe4f"
+    },
+    "mixed/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "b64831f788e60a6e8519d5031cdcffdacc9392320d3ba975d4606ff7ede380cd"
+    },
+    "mixed/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "55b9e32b08caef1c869b7a5f69f0ed6467249e6b205b8c04128a7ae166b92083"
+    },
+    "mixed/gate_return.mss": {
+      "bytes": 143247,
+      "sha256": "68c853a4fa9f19c0e769f5099bcbead410eae38277b1063f3ba0ce3561e01724"
+    },
+    "mixed/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "b2ed78fb8a402dc24f0cd89c0797459287940613aa961d69d2fff3b28851ea8b"
+    },
+    "mixed/job.lua": {
+      "bytes": 873,
+      "sha256": "0b3fb433e1617a98736fec715cb23a16eadba10d8ce89b3d9b0b1390ac524b08"
+    },
+    "mixed/result.json": {
+      "bytes": 119,
+      "sha256": "e951fd3ced05ef3e6cf2bf98e39fe1544f8e815ec16621e0837505fd734ef1f6"
+    },
+    "mixed/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mixed/setup.mss": {
+      "bytes": 137832,
+      "sha256": "012f3a77254486379929bd355971382df12dfc70d4ad2e51854a0e2fbdc18b9d"
+    },
+    "mixed/setup.ram": {
+      "bytes": 131072,
+      "sha256": "669e5e9a3f6b884194a792708cd6c5e50ebbea2996af1b17f97adb32a697b76b"
+    },
+    "mixed/trace.tsv": {
+      "bytes": 1428,
+      "sha256": "879c44bd17e72050f5455e1a348d6a437b0045dbad61e166f3c57d391627c78a"
+    },
+    "stage_1/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "stage_1/final.mss": {
+      "bytes": 143080,
+      "sha256": "900f61b0668de2e4e9f06736ecd05aa5f2c133dc7f1d4c2350c06bff26fb7b97"
+    },
+    "stage_1/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "stage_1/final.ram": {
+      "bytes": 131072,
+      "sha256": "3c5cde46bc7e03b71b7e02536d10b140eab562ca5ca42a88ccf95682a72026c5"
+    },
+    "stage_1/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "99c8cbbe5dbe5881ff1914e929905f9e1269fbf95aca467a868a10e1846a930c"
+    },
+    "stage_1/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "77ea8b6bd29c5ffc67cc99f1182804dad6652d6b66fca3b435c3586833a202b5"
+    },
+    "stage_1/gate_return.mss": {
+      "bytes": 143127,
+      "sha256": "0981d3eb059c572f6537ded2d127454ee13eccb7885726d831d6e06ceb24c430"
+    },
+    "stage_1/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "77ea8b6bd29c5ffc67cc99f1182804dad6652d6b66fca3b435c3586833a202b5"
+    },
+    "stage_1/job.lua": {
+      "bytes": 875,
+      "sha256": "34ca46bade8a095e8eeeaaad6ba1763ced9cb49364604c74fc99723bc1b79a7a"
+    },
+    "stage_1/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "stage_1/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage_1/setup.mss": {
+      "bytes": 137832,
+      "sha256": "aeca648fe0e6705dce079fceefd87c57a9c5ddcf51852b67506ec611d48b0c8d"
+    },
+    "stage_1/setup.ram": {
+      "bytes": 131072,
+      "sha256": "ed4880836b92f0eaf7e687f5d64336a63b9a34d1f34314b39fe5c8863656d8b9"
+    },
+    "stage_1/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "9eb438f5e8455e2ce73f59d3056c95116117225ed16adbd16037ed241e08c824"
+    },
+    "stage_15/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "stage_15/final.mss": {
+      "bytes": 143080,
+      "sha256": "d2dede1ef97560abcec640d620310efb012e6d120ab33afded3aa59181ffed33"
+    },
+    "stage_15/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "stage_15/final.ram": {
+      "bytes": 131072,
+      "sha256": "3ac387dffd83daf489d377409d5a65d8ee709952d4e66d84a6f73b4366f64afb"
+    },
+    "stage_15/gate_entry.mss": {
+      "bytes": 143125,
+      "sha256": "98f4d4c783da2f9f4b7a5be642f5865738d0868bc62750b4368f7d4be8eca0e8"
+    },
+    "stage_15/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "fd5ef99891d32ddb2b77393462844ddb28f9db479cb53fc456f177763a77999b"
+    },
+    "stage_15/gate_return.mss": {
+      "bytes": 143127,
+      "sha256": "698ca1b1b510d5c44e4936d99eb6e1064015125c4e6d3688cac5c665b2d0b210"
+    },
+    "stage_15/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "fd5ef99891d32ddb2b77393462844ddb28f9db479cb53fc456f177763a77999b"
+    },
+    "stage_15/job.lua": {
+      "bytes": 877,
+      "sha256": "e8b2c5a01eb5e85272d3aae21fa2318054f1a4597c222bda3368764250d08b2a"
+    },
+    "stage_15/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "stage_15/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage_15/setup.mss": {
+      "bytes": 137832,
+      "sha256": "6669251b0baf5a3533ba26848198182788ff282817db506cc30a84a7f8c076bd"
+    },
+    "stage_15/setup.ram": {
+      "bytes": 131072,
+      "sha256": "fa23cd393453a345f6f79919da1f10d9bf45447bb1df0aa03d322c358c6fa9cc"
+    },
+    "stage_15/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "0053b9947ed008275511e02fec7ac259b88aa4cb9a763cf76a9675b700675fef"
+    },
+    "stage_2/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "stage_2/final.mss": {
+      "bytes": 143080,
+      "sha256": "cadb7a3c85a4dbbc09ca408e694a93b17da26caae28c7d387b6da1e84033a5fd"
+    },
+    "stage_2/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "stage_2/final.ram": {
+      "bytes": 131072,
+      "sha256": "c504f7dc712e3af5c6c11fa8eb7edc0fc6075360e6685b6b07bf028c8145e085"
+    },
+    "stage_2/gate_entry.mss": {
+      "bytes": 143126,
+      "sha256": "fd53298bb4dd21dc670bb51091e10a9dcd39083eb6dd40f7da22140118b24e07"
+    },
+    "stage_2/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "befad28a92515ffd161f0a7761257e7a41edf9d18d3df970e5b2867d349da502"
+    },
+    "stage_2/gate_return.mss": {
+      "bytes": 143127,
+      "sha256": "c4ed8ddb3989650bb1c1d2dc6b5b1eff96afeb878881a4c2143a5da1092a984a"
+    },
+    "stage_2/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "befad28a92515ffd161f0a7761257e7a41edf9d18d3df970e5b2867d349da502"
+    },
+    "stage_2/job.lua": {
+      "bytes": 875,
+      "sha256": "7339525e7bc4c2365e118893a874901b30b95719c452f3a5ad9bc3daefa00a14"
+    },
+    "stage_2/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "stage_2/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage_2/setup.mss": {
+      "bytes": 137832,
+      "sha256": "dd234d68f2c10c867d5a0c1ba2efb9ab1bca00e2170b496a0be68d6dc17020cf"
+    },
+    "stage_2/setup.ram": {
+      "bytes": 131072,
+      "sha256": "47c2e5593cf89e7044af62a2adbb4f789a3ce890360ac10b313500bdb10912c1"
+    },
+    "stage_2/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "29220ae5073aeeaaa635dee765a1ee98bcf143f5df779535c1278d0cf3b19811"
+    },
+    "stage_3/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "stage_3/final.mss": {
+      "bytes": 143080,
+      "sha256": "54510a98a2ec0d3e710b377338b5f5307357374879e1056d7e0a335a59c9bece"
+    },
+    "stage_3/final.png": {
+      "bytes": 6362,
+      "sha256": "fc939d858df734e4997dd856c56e13c66a6b1307796c12cbea581182df075449"
+    },
+    "stage_3/final.ram": {
+      "bytes": 131072,
+      "sha256": "eecc58f031a4bb504ce14ec586e2180e9658022d63f4dea758932c0eebd6460d"
+    },
+    "stage_3/gate_entry.mss": {
+      "bytes": 143126,
+      "sha256": "108c42ff0fca1332a45f7e7ccff80dc64eef1735a915badd8d3f09a04cab0579"
+    },
+    "stage_3/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "e852ee390efe305f74d9144d3e348eb42871b7da4ecb8e53c39071e59402f30b"
+    },
+    "stage_3/gate_return.mss": {
+      "bytes": 143127,
+      "sha256": "1c04f3a0c1bad1e5a9d974d9f778dd4e02c7db79caa11d13feb1afa898cf4f19"
+    },
+    "stage_3/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "e852ee390efe305f74d9144d3e348eb42871b7da4ecb8e53c39071e59402f30b"
+    },
+    "stage_3/job.lua": {
+      "bytes": 875,
+      "sha256": "63040d183af891ad9b5b5cf71377d1561b1c599da5abc9d63e89cc8707746cd7"
+    },
+    "stage_3/result.json": {
+      "bytes": 129,
+      "sha256": "6117836e87cad0203ed9076e929402938bf201a15d855f46ff4164472559bca2"
+    },
+    "stage_3/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage_3/setup.mss": {
+      "bytes": 137832,
+      "sha256": "0592fe6374f55af7c6fe66baa7e44027b6fe68ddc2b49fef038324abda97dc37"
+    },
+    "stage_3/setup.ram": {
+      "bytes": 131072,
+      "sha256": "21a76a27d0e65818501dfd8d22fc972af7e59cba2d5883a6c54596b2f262c1d2"
+    },
+    "stage_3/trace.tsv": {
+      "bytes": 1440,
+      "sha256": "2155bc437dc361150cb01ebba35394486b9c02ab37c953c23a40af5c1cfe5c29"
+    },
+    "zero_count/choice_wait.mss": {
+      "bytes": 142916,
+      "sha256": "e838e3b6f38d0cf6a7983371547db2bd5ab93016bfc48c325b8f039b4fee9879"
+    },
+    "zero_count/choice_wait.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "zero_count/choice_wait.ram": {
+      "bytes": 131072,
+      "sha256": "747cc8fb2ad0d725ffbf6f7290ffe44c3afec57d0c7a4e99412cfe2ae54ddb39"
+    },
+    "zero_count/execution.json": {
+      "bytes": 452,
+      "sha256": "9a6cbbe55245f5ba5661402a80586fcb9f9c5d97d7537772170f31fa5366c985"
+    },
+    "zero_count/final.mss": {
+      "bytes": 142996,
+      "sha256": "f1bbcd06924043b9b17d1f303143f4959d8daadf4e08adf29fae8b70a54e5b75"
+    },
+    "zero_count/final.png": {
+      "bytes": 5486,
+      "sha256": "4a8cdd82a9ae20aba5be6480d39c814a72b7784c9a93ae31185bdfcb6d224f72"
+    },
+    "zero_count/final.ram": {
+      "bytes": 131072,
+      "sha256": "fc61067e65a47674aec109476afb0576fca5b98722d56b831c3ff199063642fb"
+    },
+    "zero_count/gate_entry.mss": {
+      "bytes": 143126,
+      "sha256": "7f86878d4486451e96b0d8896eed76c5e7b63d8213bc9e82bc692793a31b829f"
+    },
+    "zero_count/gate_entry.ram": {
+      "bytes": 131072,
+      "sha256": "2d590a1e19bfd4863bec7e6a6bc19116f503d6041b9c5dc1ee9cccab44f7ccb5"
+    },
+    "zero_count/gate_return.mss": {
+      "bytes": 143156,
+      "sha256": "7f2bf1d1d0bd90e2f8c9b9cc16e9f3d896a8791bb016149ee305099da27f0dd4"
+    },
+    "zero_count/gate_return.ram": {
+      "bytes": 131072,
+      "sha256": "1805cf7c6d19f38a4dd04bfd80bdc4aeb68983a7222ee94454a5fcc252c83722"
+    },
+    "zero_count/job.lua": {
+      "bytes": 692,
+      "sha256": "d9875b4d5b6812a0f39b92864192eae9ebdff8a38f160193341a30b5f8415454"
+    },
+    "zero_count/result.json": {
+      "bytes": 119,
+      "sha256": "e951fd3ced05ef3e6cf2bf98e39fe1544f8e815ec16621e0837505fd734ef1f6"
+    },
+    "zero_count/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "zero_count/setup.mss": {
+      "bytes": 137832,
+      "sha256": "89884ca54c61ca8b9536f565a88e1197c3bac19ed0046573f271d6a3fb5378ad"
+    },
+    "zero_count/setup.ram": {
+      "bytes": 131072,
+      "sha256": "1a9b655425a3262cf68580bb8314451b1de03186fa733c8323a3bde6427f90b1"
+    },
+    "zero_count/trace.tsv": {
+      "bytes": 1428,
+      "sha256": "a93be2125e2e198c47645ab82434e9cf2bde8cdb8ea06add74adf76f5125c241"
+    }
+  },
+  "tools": {
+    "unit9_sheryl_gate_connection_fixture.py": "a53fa777591e7df7d42b5ae4f1030c7fb9157a3200893954780c9211a190fbaf",
+    "unit9_sheryl_gate_connection_probe.lua": "937ff8e41962b16a44383ad2263e0ede48369fa462f353b1528e970b227c7727",
+    "unit9_sheryl_gate_connection_replay.py": "f77df77b0c855dbf9d937d154182dfa7fbb2f9989a51c7b73921634636f56b0b"
+  },
+  "gate_component_sha256": "1348d6e703a6db8f6b7e5f278255e563f45ac6329b4566daa5fbb4433a910511",
+  "limitations": [
+    "One-member prepared map02 field position; initial possession/progress are synthetic fixtures, all subsequent movement/dialogue/choice uses native input.",
+    "Denied/completed routes use original SFC dialogue. Official full-bag failure and revisit text are not connected; return2 is not permission for official revisit text, which also requires seven stones.",
+    "Accept stops at 02:8000 before battle initialization. Victory/defeat/reward integration remains unverified.",
+    "Historical skeleton retains FF20..FF41; no production-layout or full interruption/regression claim.",
+    "No new other-map/NPC, party-size, world approach, menu-save or reserved-stage consumer validation."
+  ],
+  "runtime": {
+    "core_version_from_exported_API": "2.1.1",
+    "core_build_date_from_exported_API": "Sep 8 2026, 10:40:18",
+    "core_source_commit_from_bundle_provenance": "137ae7ce3bf3f539d007e2c4ef3cb3b6c97672a1",
+    "source_commit_independently_verified": false,
+    "settingtypes_header_sha256": "7427baa2051459d0e7d9bb13bd9ddfd5406b72c2010c82536b8dfdd09fa4ac04",
+    "compiler": "g++13.3.0 Ubuntu13.3.0-6ubuntu2~24.04",
+    "runner_build_flags": [
+      "-std=c++17",
+      "-O2"
+    ],
+    "port1": "SnesController",
+    "emulation_speed": 0,
+    "per_process_home": true,
+    "emulator_timeout_seconds": 45,
+    "outer_timeout_seconds": 55,
+    "provenance": "Same verified core/runner binary hashes as the preceding choice result; no binary rebuild this task."
+  },
+  "runner_source_sha256": "3420835e38227a2895327f0ae29e75e0cf7ea7c44b5fc675abea1be5f87dcaf3",
+  "sfc_base_identity": {
+    "bytes": 1048576,
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "consumed_directly_by_incremental_builder": false
+  },
+  "private_source_state": {
+    "sha256": "7da74716332503e8b1829dcd06ef853edbccb91a130c4b78526f54065bb2bc37",
+    "bytes": 143051,
+    "path_in_preceding_choice_archive": "prepare/final.mss",
+    "source_archive": {
+      "filename": "RS1_UNIT9_SHERYL_CHOICE_EVIDENCE_2026-10-03.zip",
+      "bytes": 2852980,
+      "sha256": "1ad625be16929ae1df815b0f913daf294930e07ba9098627d67570298b60121e",
+      "validated_payload_files": 138,
+      "zip_crc_pass": true,
+      "size_and_hash_pass": true,
+      "library_file_id": "libfile_35c400631e7c81919cf2c341aa6eed3c",
+      "file_id": "file_00000000d5ac820baf7f7d5c2342920f"
+    }
+  },
+  "execution_ledger_note": "Each runtime invocation recorded its exit status and exact inputs/observer. Three completed positive cases were retained via --resume after the checker was corrected to distinguish the final CHOICE_WAIT log tag from the native00:BADA wait boundary. All17 cases and3 controls were checked by final --verify-only. A development observer with the wrong return bank was excluded from PASS evidence.",
+  "compatibility_check": {
+    "default_gate_reward_fixture_sha256": "45164e53e857fa170786acaa154e7097b4187cccd2c0d96a95ab2c2560d4548f",
+    "unchanged": true
+  },
+  "private_evidence_archive": {
+    "filename": "RS1_UNIT9_SHERYL_GATE_CONNECTION_EVIDENCE_2026-10-02.zip",
+    "bytes": 13685441,
+    "sha256": "42878f76466bb826061eeafc5378941a7e9ccc1123f94e7c9aaa34699f3e8c66",
+    "validated_payload_files": 286,
+    "zip_crc_pass": true,
+    "size_and_hash_pass": true,
+    "library_file_id": "libfile_34638fccba9c8191be57c5d2c9c4c7dd",
+    "file_id": "file_000000001cb4820ba13d7c71301a0305"
+  },
+  "static_checks": {
+    "python_compile": "PASS, three changed Python tools",
+    "markdown": "PASS, seven materialized Markdown files including all changed Markdown",
+    "published_tool_hashes": "PASS",
+    "github_actions": "No workflows in baseline tree; no Actions invoked",
+    "verify_only": "PASS, final17 cases and3 controls"
+  }
+}

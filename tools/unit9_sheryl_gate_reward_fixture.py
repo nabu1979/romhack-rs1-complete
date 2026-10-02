@@ -34,8 +34,8 @@ class Asm:
                 self.b[pos+1]=(addr>>8)&0xff
         return bytes(self.b)
 
-def build_code():
-    a=Asm()
+def build_code(org=0x8000, callable_gate=False):
+    a=Asm(org)
 
     # gate -> A: 00 ineligible, 01 eligible, 02 completed/revisit
     a.label("gate")
@@ -50,7 +50,11 @@ def build_code():
     a.jsr("find_free"); a.br(0x90,"gate_no")
     a.emit(0xA9,0x01); a.jmp("stop_gate")
     a.label("gate_no"); a.emit(0xA9,0x00); a.jmp("stop_gate")
-    a.label("stop_gate"); a.emit(0xEA); a.br(0x80,"stop_gate")
+    a.label("stop_gate")
+    if callable_gate:
+        a.emit(0x6B,0xEA,0xEA)  # RTL; same length as the validation stop loop.
+    else:
+        a.emit(0xEA); a.br(0x80,"stop_gate")
 
     # reward: insert E4,count1 in first free original common slot; B8 0->1.
     a.label("reward")

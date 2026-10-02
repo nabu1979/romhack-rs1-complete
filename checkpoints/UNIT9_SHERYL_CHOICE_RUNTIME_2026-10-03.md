@@ -2,6 +2,8 @@
 
 Status: **native-input accept/decline component PASS; Unit 9 in progress.**
 
+Continued by the bounded initial gate connection. Current restart: `checkpoints/UNIT9_SHERYL_GATE_CONNECTION_2026-10-02.md`, as designated by README; this choice evidence/reproduction remains valid.
+
 Start from current main, README and WORKFLOW. The confirmed result is `research/confirmed/SFC_UNIT9_SHERYL_CHOICE_RUNTIME_2026-10-03.md`; machine-readable identities/results are in `research/evidence/UNIT9_SHERYL_CHOICE_RUNTIME_2026-10-03.json`.
 
 ## Do not restart
