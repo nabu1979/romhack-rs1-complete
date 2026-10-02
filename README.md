@@ -51,7 +51,7 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 - `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/evidence/UNIT6_NMI_EXPOSURE_2026-10-02.json`
-- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows` — 現在進行中作業のtracking。2026-10-02のIssue運用変更後は作業ゲートとして扱わない。
+- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachabilityの現在作業tracking` — 現在進行中作業のtracking。2026-10-02のIssue運用変更後は作業ゲートとして扱わない。
 
 一段overlay callと既知field stateでの限定NMI exposure確認は完了した。次は、必要なentry/native経路で未通過NMI分岐やIRQ有効化がhelperと重なるかを確認する。自然なNMIは今回のtimingでは待機loopへだけ復帰し、helper内の20か所はpending NMIを明示的に挟んだ試験である。一般interrupt安全性やUnit 6全体のPASSとは扱わない。
 
@@ -182,7 +182,7 @@ Dots等へ案件運営を明示的に委任した場合も、同じrepo内の資
 
 旧Work会話の一次ログは `archive/source-logs/ChatExport_2026-09-24.zip` として識別情報を管理する。
 
-これは正規仕様でも確認済み技術事実でもない。前後関係、後の訂正、失敗理由、offset/hash/filenameなどを調べる一次ログであり、確認済み成果は `research/confirmed/`、設計・計画・checkpoint台帳へ昇格して管理する。
+これは正規仕様でも確認済み技術資料でもない。前後関係、後の訂正、失敗理由、offset/hash/filenameなどを調べる一次ログであり、確認済み成果は `research/confirmed/`、設計・計画・checkpoint台帳へ昇格して管理する。
 
 ## GitHubへ登録する基準
 
