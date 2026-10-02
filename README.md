@@ -18,47 +18,43 @@ G&S 6.5等は技術資料・比較対象として利用するが実装基盤そ�
 
 ## 現在の作業地点
 
-**現在は Unit 6「最小overlay接続仕様」の収束作業中。**
+**現在は Unit 7「RAM / flags / save impact table」に移行。**
 
-Unit 0〜5は、それぞれの承認済み研究・検証範囲でPASSしている。Unit 5の曲30は、SFC原版driverによる4声版をユーザー試聴済みで、現行4声を採用版として固定している。
+Unit 0〜6は、それぞれの承認済み研究・検証範囲でPASSしている。Unit 5の曲30はSFC原版driverによる4声版をユーザー試聴済みで、現行4声を採用版として固定している。
 
-Unit 6では、追加event provenance、原版resolverへのforwarding、call/return ABI、context lifetimeを必要経路に限定して確認している。
+Unit 6は2026-10-02、既存の確認済み証拠をminimal overlay contractへ統合し、approved planの限定exit条件を満たしたためPASSとした。新しいエミュレータ実行は追加していない。
 
-2026-10-02時点の最新確認：
+Unit 6で確定した最小契約：
 
-- 9/23の既知正常試作を基準に、追加会話終了後のnext-root生成と原版event系列のfallbackを実行比較済み。
-- 原版resolver入口 `00:A01A..A01F` のforwardingについて、原版ROMとPoCを10条件×2実行で比較。
-- 全条件でCPUとlive stackが一致。
-- 通常 `0204` と境界ID 6件は全WRAM一致。
-- 人工的にAを変更した3件は、現在SP位置の未使用stack 1 byteのみ差が残るため、全WRAM一致とは扱わない。
-- scope有効の人工状態で原版save/loadを4条件×2実行し、load成功2件・checksum失敗・終端印失敗で、PoCが文脈・scope・退避有効印の19 bytesを消し、原版の戻りCPU・live stackを保持することを確認。
-- 成功2件はその19 bytes以外のWRAM差なし。失敗2件は使用済みstackに3 bytesの差があり、全WRAM一致とは扱わない。退避payload本体は有効印を消して残す。
-- scope有効中のnative `0800` 往復を実行し、scopeとevent contextを保持したまま同一eventへ復帰し、native側のA副作用も巻き戻さないことを確認。
-- 原版の会話全体終了 `01FF → 40 4B → B861 → A0DE` では親eventは復活しない一方、9/23 PoCでは `FF10/FF11` がfield復帰後も残るstale provenanceを確認。
-- `B865` の終了tailだけをguard付きhelperへ渡す限定PoCで、active overlay時だけ `FF10/FF11/FF41` を無効化。未修正版との差は全WRAM上その3 bytesだけで、scope無効controlは131,072 bytes完全一致。
-- overlay親 `22:B900` から原版子 `002E` をopcode1Bで呼び、depth `0→1→0`、原版子slot `1A:90B8..90E1`、overlay親 `22:B903` 復帰を実行確認。scopeは子実行・親復帰中も `5A03` を保持し、親root終了時だけ消える。
-- 同じ親子fixtureのscope無効controlと終了時全WRAM 131,072 bytesが完全一致し、active scopeの存在が原版子の最終machine stateへ余分な差を残さないことを確認。
-- WSC対象経路に必要なdirect jumpを限定5ケースで確認。原版低IDは既存resolverを維持し、追加側高IDはsource位置に基づく限定分岐で同じdepthのslotを置換する。対象経路からは追加の複数段unwind試験を現時点で要求しない。
-- 修正ROMでの低ID `00FF` を、パッチ有無×scope有無の補足4ケースで確認。比較境界のCPU・slot・live stackが一致し、終了時の全WRAM 131,072 bytesは4ケース全て同一。途中の使用済みstack 2 bytes／1 byteの差は記録し、途中も全WRAM一致とは扱わない。
-- 旧direct-jump checkpointの生trace・WRAM snapshot等、記録された35ファイルのhashと保存データcheckerを照合済み。GitHubのbuilderを検証時の正確な版へ戻し、記録hashとの不一致を解消した。
-- Issue #3のhook-role監査をChatレビュー済み。その後、Issue #4の一段 `0407→041F` 相当を10ケースで自己検証しAcceptance Aを達成。原版のcall context生成後、`A01A` に自然に残る親cursor/end・target・depth・既存scopeと登録source metadataからoverlay childを認証・解決し、原版 `A154/A168` が同じoverlay parentへ一度だけ戻る。独立B385側hook・ordinary-return hookは追加していない。inactive・未登録source・original-bank controlは原版側へ委譲され、original002E controlの最終全WRAMは一致。途中の使用済みstack2 bytes差は保存し、途中も全WRAM一致とは扱わない。
-- 両helperの認証・5 byte slot更新中へNMIを挟む20条件と、自然実行・no-op controlを合わせた24ケースを確認。512回の割込み復帰でCPU・scope・depth・slotが保持され、観測したNMI経路からそれらへのアクセス・event再入はなかった。追加NMIによる終了時WRAM差1 byteは原版カウンタ12F5/12F6の1回分の減算として実測した。
-- NMI countdown満了の通常更新／桁上がりを、call・jumpのpartial slot代表点とcontrolで確認。native0800を含む追加9ケース・258組のvector/RTIが成立し、protected stateへのアクセスはなかった。
-- 実IRQを使う戦闘往復をhelperあり／なしの2ケースで比較。各422 IRQ・17有効区間でevent/helperとの重なりはなく、6系統のenable/disable対応とnative復帰前の解除を確認。終了時全WRAMは一致。戦闘初期HPを調整した限定fixtureであり、全required経路や一般IRQ安全性の証明ではない。
-- required内容と未観測IRQ callerの対応、calleeをまたぐ再入の一般性、実メニューload・必要な場合の失敗load live caller、最終RAM配置は未確定。
-- Unit 6全体はまだPASSではない。
+- 原版由来のeventは数値IDやbankだけでoverlayへ奪わず、原版resolver/semanticsを維持する。
+- overlayはapproved entryまたは登録済みoverlay sourceからだけ認証する。WSCの`04xx` IDをSFCのglobal namespaceとして予約しない。
+- requiredな一段callは、原版opcode1Bのcontext生成後に`A01A`でsourceを認証してchild slotを設定し、ordinary returnは原版`A154/A168`へ任せる。独立B385-side hookやordinary-return hookは不要。
+- overlay→原版childも同じ親contextへ復帰する。reviewed公式経路は追加の任意depth nesting／複数段unwindを要求しない。
+- direct jumpは低い原版targetを原版resolverへ通し、overlay targetだけsource metadataで同depthのlogical identityを置換する。
+- tested native excursionではprovenanceを保持し、whole-conversation abortでは破棄する。loadではtransient contextを無効化する。
+- 実際のcall/jumpの5-store windowに対するNMI、countdown expiry、限定した実戦闘IRQ ownershipから、現契約にshared token・interrupt mask・追加return hookを導入する根拠は得られなかった。
+- unobserved IRQ caller、failed-load後のlive overlay caller、generic interrupt safetyは一般的な未確認事項として残るが、現時点でrequired公式経路に結び付かないためUnit 6のblockerにはしない。
+- final RAM/flag placement、persistent official event state、production hook layoutはUnit 6では確定しない。
 
-現在の再開地点：
+Unit 6の正本：
 
-- `docs/work-briefs/UNIT6_CONTRACT_INTEGRATION_2026-10-02.md`
-- `checkpoints/UNIT6_INTERRUPT_BRANCHES_2026-10-02.md`
-- `research/confirmed/SFC_UNIT6_INTERRUPT_BRANCHES_2026-10-02.md`
-- `research/evidence/UNIT6_INTERRUPT_BRANCHES_2026-10-02.json`
-- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows` — 今回の成果反映後、ユーザー指示によりtrackingを終了。closeはUnit6 PASS・全技術課題解消を意味しない。
+- `research/confirmed/SFC_UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md`
+- `checkpoints/UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md`
 
-今回のNMI満了分岐と限定戦闘IRQ ownershipの検証は完了した。次は既存の確認済み結果をminimal overlay contractへ統合し、approved planのUnit6 exitを評価する。未観測caller一覧や旧Issue本文を網羅することは目的にしない。追加検証は、必要な内容と結び付く具体的な残差が設計判断を変える場合に限定する。
+現在の次作業はUnit 7。transient metadataと、シェリル完了／再訪・魔の島進行／完了などのpersistent official stateを分離し、SFC側のsave/reload・初期化・再訪を必要状態で確認してから最終RAM/flag配置を決める。
 
-両helperは共有request tokenを使わず、slotを5回の書込みで更新する。既存required entryとlifecycle invalidationを保ち、ordinary returnは確認済み一段経路で原版engineに任せる。最終hook/RAM配置をこの限定証拠から確定しない。
+Unit 7の入口：
+
+- `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md`
+- `checkpoints/UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md`
+- `research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md`
+- `research/confirmed/SFC_BATTLE_ORIGIN_HANDOFF_2026-09-15.md`
+- `research/confirmed/WSC_SHERYL_DIALOGUE_STATE_MAPPING_2026-09-09.md`
+- `research/confirmed/WSC_SHERYL_POSTBATTLE_REVISIT_2026-09-09.md`
+- `research/confirmed/WSC_MAGIC_ISLAND_DIALOGUE_STATE_MAPPING_2026-09-09.md`
+- `research/confirmed/WSC_MAGIC_ISLAND_COMPLETION_FLAG_2026-09-09.md`
+
+Unit 7の静的なstate mapping開始にはprivate handoff bundleやROMは不要。具体的なsave/reload、collision、runtime reachability確認が必要になった時点で、記録済みidentityに一致するprivate入力を使う。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 
@@ -127,7 +123,6 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 - 光のダイアモンドの装備定義と効果
 - 魔の島／魔のエメラルドのSFC統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
-- 最終overlay契約
 - 永続状態と最終RAM/flag配置
 - 追加データ配置、容量、再現build
 - 統合回帰・save/reload・原版保護確認
@@ -204,9 +199,8 @@ mainで確認済み成果として扱うのは原則として次。
 
 - `docs/operations/WORKFLOW.md` — GitHub中心運用
 - `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` — 現行の残作業計画
-- `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md` — 現在の再開地点
-- `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md` — 現在のUnit 6確認結果
-- Issue #5 — required-path NMI/IRQ reachabilityの現在作業tracking（作業ゲートではない）
+- `checkpoints/UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md` — Unit 6完了checkpoint／Unit 7再開境界
+- `research/confirmed/SFC_UNIT6_MINIMAL_OVERLAY_CONTRACT_2026-10-02.md` — confirmed minimal overlay contract
 - `docs/work-briefs/README.md` — Chat-first / work brief / Issue軽量化運用
 - `docs/plans/SFC_HP_POLICY_APPROVED_2026-09-12.md` — HP40000方針と判断基準
 - `docs/design/SONG30_SFC_UPCONVERSION_POLICY_APPROVED_2026-09-27.md` — 曲30のSFCアップコンバート承認方針
