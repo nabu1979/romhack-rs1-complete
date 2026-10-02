@@ -148,7 +148,7 @@ Dots等へ案件運営を明示的に委任した場合も、同じrepo内の資
 
 旧来の長いHANDOFF、旧Work会話全文、9/11時点のresumeを再開の前提にしない。既存のprivate handoff bundleは、GitHubに置かない実験資材が後続作業に必要な場合だけ補助的に使用する。
 
-**引継ぎZIP、HANDOFF.md、引継ぎ用work brief等の作成・更新は、ユーザーが明示的に指示した場合に限る。** 使用量の枯渇や環境移行に備えた自動作成は行わず、通常の成果・証拠保存とconfirmed / checkpoint / README / planの必要な更新で現在地点を記録する。詳細は [WORKFLOWの引継ぎ資料の作成方針](docs/operations/WORKFLOW.md#引継ぎ資料の作成方針)。
+**引継ぎ専用資料は、ユーザーが明示的に指示した場合のみ作成・更新する。** 通常の再開可能性はconfirmed / checkpoint / README / plan等のproject正本を必要な範囲で更新することで確保する。
 
 ## Chat / Work / Codex / GitHub / Mesen
 
