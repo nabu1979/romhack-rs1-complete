@@ -51,7 +51,7 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 - `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md`
 - `research/evidence/UNIT6_NMI_EXPOSURE_2026-10-02.json`
-- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachabilityの現在作業tracking` — 現在進行中作業のtracking。2026-10-02のIssue運用変更後は作業ゲートとして扱わない。
+- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows` — 現在進行中作業のtracking。2026-10-02のIssue運用変更後は作業ゲートとして扱わない。
 
 一段overlay callと既知field stateでの限定NMI exposure確認は完了した。次は、必要なentry/native経路で未通過NMI分岐やIRQ有効化がhelperと重なるかを確認する。自然なNMIは今回のtimingでは待機loopへだけ復帰し、helper内の20か所はpending NMIを明示的に挟んだ試験である。一般interrupt安全性やUnit 6全体のPASSとは扱わない。
 
