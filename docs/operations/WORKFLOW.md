@@ -3,17 +3,18 @@
 2026-09-26 作成  
 2026-10-01 Issueによる作業計画・引き継ぎ運用を追記  
 2026-10-01 GitHub外private handoff bundle運用を追記  
-2026-10-02 実行モデルによる自己検証・成果昇格運用を追記
+2026-10-02 実行モデルによる自己検証・成果昇格運用を追記  
+2026-10-02 Chat-first / work brief / Issue軽量化運用を追記
 
 このリポジトリは、SFC版『ロマンシング サ・ガ』完全版プロジェクトの確認済み成果を共有・継承するための基盤とする。
 
 ## 役割
 
-- **Chat**：要件整理、仕様検討、設計判断、作業分解、必要に応じたIssue作成・成果レビュー。作業全体の方向と範囲を制御する。成果レビューは必要時に行うが、確認済み成果への昇格の必須工程とはしない。
-- **Work**：Chatまたはユーザーから与えられた問い・目的を中心に、未知の技術事項を十分な深さで探索・調査する。目的達成に必要な確認方法や手順は自律的に調整してよいが、別テーマ・別Unitへ不用意に作業範囲を広げない。
-- **Codex**：製造担当。実装、ビルダー、静的検証、自動化可能な検査を主対象とする。Issueまたは明示指示で示された目的を基準に作業する。
-- **GitHub**：確認済みの仕様、調査結果、実装、検証記録を共有・継承する場所。Issueはこれらとは別に、作業の骨格・予定・再開地点を共有するためにも利用する。
-- **ユーザー + Mesen**：エミュレータ上の動的検証。
+- **Chat**：要件整理、仕様検討、設計判断、作業分解に加え、現在のChat環境で可能な静的解析・比較・既存証拠の統合・再現・検証設計を先に行う。Work / Codexへ渡す必要がある残差がある場合は、必要に応じてwork briefを作る。成果レビューは必要時に行うが、確認済み成果への昇格の必須工程とはしない。
+- **Work**：Chatで閉じられなかった未知、長時間・大量の実行、private/runtime依存、複雑な探索等を担当する。work briefまたはユーザー指示を出発点とし、中心判断に必要な証拠が得られれば、brief内の想定手順をすべて消化する必要はない。
+- **Codex**：Chatで前処理したうえで残る実装、ビルダー、反復デバッグ、静的検証、自動化可能な検査、多数ファイルの継続編集等を担当する。work briefまたはユーザー指示を基準に作業する。
+- **GitHub**：確定仕様、確認済み調査結果、実装、検証記録、checkpoint、work briefを共有・継承する場所。Issueは未解決テーマ・backlog・担当・状態・関連資料へのリンクを追跡する軽量な入口として利用する。
+- **ユーザー + Mesen**：明示的に人間確認が必要な試聴・操作感・エミュレータ最終確認。
 
 ## GitHubへ登録する基準
 
@@ -38,13 +39,13 @@ main には原則として次のいずれかに該当する内容だけを置く
 
 Work、Codex、Chatその他の実行モデルは、担当した作業について自ら検証し、次を満たす場合はその結果を確認済み成果としてGitHubへ反映してよい。
 
-- 対象Issue、plan、またはユーザー指示にAcceptance condition / PASS条件があり、それを満たしている。
+- work brief、plan、ユーザー指示、または明示された検証条件に対して、中心判断に必要なAcceptance condition / PASS条件を満たしている。
 - 実行したfixture、script、入力identity、主要hash、比較条件、結果を後続環境で追跡できる。
 - 必要なcontrol、回帰確認、境界比較等を実施し、PASS判定の根拠を機械的または再現可能な形で残している。
 - 既存の確認済み資料と矛盾しない。矛盾する場合は、どの旧結果を何の証拠で訂正するかを明示する。
-- Issue単位のPASSとUnit全体・production全体のPASSを混同しない。
+- 個別作業のPASSとUnit全体・production全体のPASSを混同しない。
 
-これらを満たす場合、**Chatレビュー、別モデルレビュー、人間による証拠監査は必須としない**。実行モデル自身が `research/confirmed/`、checkpoint、README、Issueコメント等を更新し、対象Issueの完了条件を満たしていればcloseしてよい。
+これらを満たす場合、**Chatレビュー、別モデルレビュー、人間による証拠監査は必須としない**。実行モデル自身が `research/confirmed/`、checkpoint、README、plan等を更新してよい。Issueのopen / closeは成果昇格とは別の追跡状態であり、未達項目をcheckpoint / work brief / backlogへ残したうえでユーザー指示によりcloseしてよい。
 
 Chatまたはユーザーへ判断を戻すのは、主に次の場合とする。
 
@@ -84,44 +85,105 @@ ChatExportなどの会話履歴は、確認済み成果とは別の**一次ロ�
 
 実装したことと、動作確認できたことを同一視しない。
 
-## Issueによる作業計画・引き継ぎ
+## Chat-firstとwork briefによる委譲
 
-ChatからWorkまたはCodexへまとまった作業を委譲する場合、GitHub Issueを**作業の骨格・予定・再開地点**として利用できる。
+まとまった作業をWork / Codexへ渡す前に、**現在のChatで実際に可能なところまで先に済ませる**。
 
-Issueは作業開始の必須条件ではない。ユーザーまたはChatから明示的な作業指示がある場合は、Issueがなくてもその指示に基づいて作業を開始・継続してよい。Issueがある場合でも、その後に出されたユーザーまたはChatの明示指示を優先する。
+対象とするのは、要件整理だけではない。
 
-Issueには必要に応じて次を記載する。
+- 最新main、README、WORKFLOW、plan、checkpoint、confirmed資料の確認
+- source / script / evidenceの読解
+- 静的解析、比較、検索
+- 既存証拠の統合
+- 不要な仮説・経路の除外
+- fixture / observer / checker / PASS条件の設計
+- Chat環境で実行可能な再現・検証
+- 結果がどの設計判断を変えるかの整理
 
-- 基準commit
-- 今回の目的または中心となる問い
-- 使用すべき確認済み資料
-- 現時点の設計仮説・期待する結果
-- おおまかな作業範囲
-- 完了の目安、Acceptance condition
-- 明らかな対象外
-- 必要に応じた停止・確認の目安
+**Chatで完了できる事項を、Work / Codexの未実施タスクとして残さない。**
 
-Issueは確認済み技術資料そのものではない。Issue本文には未検証の仮説、予定、期待結果を含めてよく、GitHubに存在することだけを理由に確認済み事実として扱わない。
+Work / Codexへ渡すのは、Chatでは閉じられなかった残差を原則とする。例:
 
-### Chatによる作業範囲の制御
+- private state / runtime / GUI / OS固有環境が必要
+- 長時間・大量の実行や反復が必要
+- 多数ファイルを継続編集しながらbuild/debugする必要がある
+- agenticな操作をまとめて行う方が適切
+- 静的解析だけでは最後のruntime evidenceを取得できない
 
-Issue運用の主目的は、Work/Codexの調査能力を弱めることではなく、作業が必要以上に横へ広がることを防ぎ、Chatから全体の進行を制御しやすくすることにある。
+役割名だけで機械的に振り分けず、その時点のChat能力と利用可能なtoolを基準にする。
 
-**探索の深さは必要以上に制限せず、探索の横幅をChatが制御する。**
+### Work brief
 
-Work/Codexは、現在の問いへ答えるために直接必要な調査、比較、再現、原因確認、補助的な確認を十分に行ってよい。Issueに書かれた手順が最善でないと分かった場合も、目的を変えない範囲で確認方法を調整してよい。
+委譲前の事前分析がWork / Codexの開始コストを有意に下げる場合、`docs/work-briefs/` にwork briefを作る。
 
-一方、作業中に見つかった別テーマ、別Unit、大きな別設計課題、当初目的とは独立した検証へは、自動的に作業を拡張しない。現在の問いに直接必要な範囲を超える場合は、結果と次作業候補をChatへ返す。
+詳細運用とtemplateは `docs/work-briefs/README.md` を基準とする。
 
-仮説と証拠が食い違った場合も、ただちに思考を停止する必要はない。矛盾の原因を特定し、現在の問いへ回答するために必要な範囲までは確認してよい。ただし、別の大規模設計や新しい作業単位へ移る場合はChatへ戻す。
+work briefは、Issueのような未完了チェックリストではなく、**Chatが先に行った分析を圧縮し、残った実行部分へすぐ入れるようにするhandoff資料**である。
+
+work briefには必要に応じて次を含める。
+
+- Executive summary
+- authoritative inputs
+- Chatで実施済みの分析・検証
+- confirmed facts
+- hypotheses / inference
+- 除外済みの経路
+- remaining unknown
+- high-value starting points
+- decision-changing evidence
+- freedom / non-goals
+- result promotion先
+
+work briefに書かれた調査順序や未確認項目を、すべて消化すること自体を目的にしない。より直接的な証拠で中心判断ができれば、残りは省略してよい。
+
+work briefはconfirmed資料ではない。推論・仮説はその位置付けを保ち、後続の実証結果を優先する。
+
+## Issueの運用
+
+GitHub Issueは原則として次の軽量な用途に使う。
+
+- 未解決テーマの一覧
+- backlog
+- 担当・状態の追跡
+- work brief、checkpoint、confirmed成果へのリンク
+- 人間が後から作業単位を見つけるための入口
+
+Issue本文を詳細な実行仕様、長い事前分析、または「書かれた未確認事項を全部消化するまで閉じられない契約書」として使わない。
+
+**open Issueが存在することは、作業継続、Unit完了、次工程への移行を妨げない。**
+
+IssueのAcceptance conditionは、ユーザーが明示的にそのIssue完遂を要求した場合を除き、最新の実証結果、approved plan、confirmed evidence、checkpoint、work briefより上位の拘束条件にはしない。
+
+ユーザー指示または後続証拠により、
+
+- Issueをopenのまま別作業へ進む
+- 未達項目をcheckpoint / work brief / backlogへ残してIssueをcloseする
+- Issue本文の想定手順を省略する
+
+ことができる。
+
+Issueは作業開始の必須条件ではない。ユーザーまたはChatから明示的な指示があれば、Issueなしで作業を開始・継続してよい。
+
+### 情報の優先順位
+
+矛盾する場合は原則として次を優先する。
+
+1. ユーザーの最新の明示指示
+2. 最新main上の確定仕様・approved plan・confirmed evidence
+3. 最新checkpoint
+4. 現在のwork brief
+5. Issue
+6. 過去の会話・古いhandoff
+
+work briefやIssueが古い場合は、最新mainへ追従して解釈する。
 
 ### Issueと成果の関係
 
-Issueの完了は、そのIssueで扱った問い・作業単位の完了を意味する。Unit全体、production実装、またはプロジェクト全体のPASSを自動的には意味しない。
+Issueのcloseは、そのIssueが一覧上の追跡対象ではなくなったことを意味する。未達技術課題が必ずゼロになったこと、Unit全体がPASSしたこと、production実装が承認されたことを自動的には意味しない。
 
-Work/Codexの途中結果や完了報告はIssueコメントへ残してよい。確認済み技術資料への昇格は、上記「実行モデルによる自己検証と成果昇格」と既存の「GitHubへ登録する基準」に従う。Chatレビューは必須ではない。
+Work / Codexの途中結果や完了報告はIssueコメントへ残してよいが、確認済み技術資料への昇格は「実行モデルによる自己検証と成果昇格」と「GitHubへ登録する基準」に従う。
 
-Issueの有無はmain変更の許可条件そのものではない。リポジトリ変更は、ユーザーまたはChatの最新の明示指示と、既存のGitHub登録基準に従う。
+Issueの有無やopen / closed状態はmain変更の許可条件そのものではない。
 
 ## GitHub外private handoff bundle
 
@@ -174,19 +236,21 @@ MesenCore等の実行基盤binaryもbundleへ原則として含めない。新�
 
 新しい実行環境では原則として次の順で再開する。
 
-1. GitHubの最新main、README、WORKFLOW、plan、最新checkpoint、対象Issueを確認する。
-2. 必要なprivate handoff bundleを展開し、manifest/hashを検証する。
-3. ユーザー管理の基準ROM等、bundleへ含めないbinary inputを指定hashで供給する。
-4. MesenCoreその他の実行基盤を新環境で構築する。
-5. GitHub記載の再現手順とbundle内のprivate stateを使って作業を継続する。
+1. GitHubの最新main、README、WORKFLOWを確認する。
+2. 現在のwork briefが指定されている場合はそれを入口にし、記載されたplan、latest checkpoint、confirmed資料が最新mainと整合することを確認する。work briefがない場合はREADME記載のplan / checkpoint / confirmedから再開する。
+3. Issueがリンクされている場合はtracking情報として確認するが、open状態や旧Acceptanceを作業ゲートにしない。
+4. 必要なprivate handoff bundleを展開し、manifest/hashを検証する。
+5. ユーザー管理の基準ROM等、bundleへ含めないbinary inputを指定hashで供給する。
+6. MesenCoreその他の実行基盤を新環境で構築する。
+7. GitHub記載の再現手順とbundle内のprivate stateを使って残作業を継続する。
 
 bundle内の資料やraw evidenceも、存在するだけで確認済み技術事実へ昇格しない。採否はGitHub上の確認済み資料と同じ検証基準で判断する。
 
 ## Work → Codex
 
-Workは、未知を調査して得た結果のうち、再現可能でAcceptance conditionまたは明示された検証条件を満たしたものを、自身で確認済み成果としてGitHubへ残してよい。
+Workは、work briefまたはユーザー指示に残された未知を調査し、再現可能でAcceptance conditionまたは明示された検証条件を満たしたものを、自身で確認済み成果としてGitHubへ残してよい。中心判断が成立した時点で、brief内の想定調査をすべて実行する必要はない。
 
-Codexは、GitHub上の確定仕様・確認済み技術資料を実装の入力とする。必要な前提が未確定なら、推測で仕様化せず、未解決事項として切り分ける。
+Codexは、GitHub上の確定仕様・確認済み技術資料と、Chatで前処理されたwork briefを実装の入力とする。必要な前提が未確定なら推測で仕様化せず、未解決事項として切り分ける。
 
 AI同士の長い会話履歴を、引き継ぎの必須条件にしない。
 
