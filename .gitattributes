@@ -6,3 +6,6 @@ tools/extract_mesen_windows_core.py text eol=lf
 tools/unit6_transition_windows.py text eol=lf
 tools/unit6_interrupt_probe.lua text eol=lf
 tools/unit6_interrupt_replay.py text eol=lf
+tools/unit6_interrupt_branch_replay.py text eol=lf
+tools/unit6_interrupt_branch_probe.lua text eol=lf
+tools/unit6_irq_ownership_probe.lua text eol=lf

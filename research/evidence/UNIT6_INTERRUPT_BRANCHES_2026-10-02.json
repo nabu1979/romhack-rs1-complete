@@ -1,0 +1,736 @@
+{
+  "nmi": {
+    "cases": {
+      "native_natural": {
+        "termination": "FINISH",
+        "nmi_count": 90,
+        "expiry_ids": [],
+        "expiry_entry_cpu": {},
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 184,
+        "4200_writes": 0,
+        "final_wram_diff": [],
+        "uninitialized_diagnostics": 3172,
+        "counter": 3401,
+        "timer_bytes": "0100"
+      },
+      "call_minute58_natural": {
+        "termination": "FINISH",
+        "nmi_count": 10,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0080",
+            "x": "0000",
+            "y": "0020",
+            "p": "26",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EE4"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 28,
+        "4200_writes": 0,
+        "final_wram_diff": [],
+        "uninitialized_diagnostics": 1963,
+        "counter": 3593,
+        "timer_bytes": "3b00"
+      },
+      "call_minute58_forced": {
+        "termination": "FINISH",
+        "nmi_count": 11,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0000",
+            "x": "0000",
+            "y": "0008",
+            "p": "26",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EF3"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 30,
+        "4200_writes": 0,
+        "final_wram_diff": [
+          "0012F5"
+        ],
+        "uninitialized_diagnostics": 1963,
+        "counter": 3592,
+        "timer_bytes": "3b00"
+      },
+      "call_minute59_natural": {
+        "termination": "FINISH",
+        "nmi_count": 10,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0080",
+            "x": "0000",
+            "y": "0020",
+            "p": "26",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EE4"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 28,
+        "4200_writes": 0,
+        "final_wram_diff": [],
+        "uninitialized_diagnostics": 1964,
+        "counter": 3593,
+        "timer_bytes": "0001"
+      },
+      "call_minute59_forced": {
+        "termination": "FINISH",
+        "nmi_count": 11,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0000",
+            "x": "0000",
+            "y": "0008",
+            "p": "26",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EF3"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 30,
+        "4200_writes": 0,
+        "final_wram_diff": [
+          "0012F5"
+        ],
+        "uninitialized_diagnostics": 1964,
+        "counter": 3592,
+        "timer_bytes": "0001"
+      },
+      "jump_minute58_natural": {
+        "termination": "FINISH",
+        "nmi_count": 31,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0080",
+            "x": "0000",
+            "y": "0020",
+            "p": "26",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EE4"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 64,
+        "4200_writes": 0,
+        "final_wram_diff": [],
+        "uninitialized_diagnostics": 6062,
+        "counter": 3572,
+        "timer_bytes": "3b00"
+      },
+      "jump_minute58_forced": {
+        "termination": "FINISH",
+        "nmi_count": 32,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0000",
+            "x": "0000",
+            "y": "0000",
+            "p": "27",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EF7"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 66,
+        "4200_writes": 0,
+        "final_wram_diff": [
+          "0012F5"
+        ],
+        "uninitialized_diagnostics": 6062,
+        "counter": 3571,
+        "timer_bytes": "3b00"
+      },
+      "jump_minute59_natural": {
+        "termination": "FINISH",
+        "nmi_count": 31,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0080",
+            "x": "0000",
+            "y": "0020",
+            "p": "26",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EE4"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 64,
+        "4200_writes": 0,
+        "final_wram_diff": [],
+        "uninitialized_diagnostics": 6063,
+        "counter": 3572,
+        "timer_bytes": "0001"
+      },
+      "jump_minute59_forced": {
+        "termination": "FINISH",
+        "nmi_count": 32,
+        "expiry_ids": [
+          3
+        ],
+        "expiry_entry_cpu": {
+          "3": {
+            "a": "0000",
+            "x": "0000",
+            "y": "0000",
+            "p": "27",
+            "d": "1200",
+            "db": "00",
+            "sp": "1EF7"
+          }
+        },
+        "protected_access_count": 0,
+        "cpu_and_protected_restore": true,
+        "register_bus_positive_writes": 66,
+        "4200_writes": 0,
+        "final_wram_diff": [
+          "0012F5"
+        ],
+        "uninitialized_diagnostics": 6063,
+        "counter": 3571,
+        "timer_bytes": "0001"
+      }
+    },
+    "executed_nmi_pcs": [
+      "0082AC",
+      "0082AE",
+      "0082B0",
+      "0082B2",
+      "0082B4",
+      "0082B6",
+      "0082BF",
+      "0082C1",
+      "0082C3",
+      "0082C5",
+      "0082C6",
+      "0082C8",
+      "0082CA",
+      "0082CC",
+      "0082CE",
+      "0082CF",
+      "0082D2",
+      "0082D4",
+      "0082D6",
+      "0082D9",
+      "0082DB",
+      "0082DE",
+      "0082E0",
+      "0082E2",
+      "0082E4",
+      "0082E6",
+      "0082E8",
+      "0082E9",
+      "0082EA",
+      "008488",
+      "008489",
+      "00848B",
+      "00848C",
+      "00848E",
+      "008490",
+      "008491",
+      "008492",
+      "008493",
+      "008494",
+      "008496",
+      "008497",
+      "008498",
+      "00849B",
+      "00849C",
+      "00849D",
+      "0084A0",
+      "0084A3",
+      "0084A4",
+      "0084A5",
+      "0084A6",
+      "0084A7",
+      "0084A9",
+      "0084AA",
+      "0084AB",
+      "0084AC",
+      "0084AE",
+      "0084B1",
+      "0084B4",
+      "0084B6",
+      "0084B9",
+      "0084BC",
+      "0084BF",
+      "0084C1",
+      "0084C3",
+      "0084C5",
+      "0084C7",
+      "0084C9",
+      "0084CB",
+      "0084CE",
+      "0084D0",
+      "0084D2",
+      "0084D4",
+      "0084EF",
+      "0084F1",
+      "0084F3",
+      "00850E",
+      "008510",
+      "008512",
+      "008530",
+      "008532",
+      "008534",
+      "008536",
+      "008538",
+      "00853B",
+      "00853E",
+      "008540",
+      "008542",
+      "008544",
+      "008547",
+      "00854A",
+      "00854D",
+      "008559",
+      "00855B",
+      "00855E",
+      "008560",
+      "008562",
+      "008564",
+      "008565",
+      "008567",
+      "008569",
+      "00856C",
+      "00856E",
+      "008571",
+      "008572",
+      "008574",
+      "008576",
+      "008579",
+      "00857B",
+      "00857E",
+      "008581",
+      "008583",
+      "008585",
+      "00860F",
+      "008611",
+      "008614",
+      "008616",
+      "008619",
+      "00861C",
+      "00862E",
+      "008630",
+      "008632",
+      "008634",
+      "008637",
+      "008639",
+      "00863C",
+      "00863F",
+      "008642",
+      "008644",
+      "008647",
+      "00864A",
+      "00864D",
+      "00864F",
+      "008651"
+    ],
+    "status": "PASS bounded NMI expiry and native0800 supplement"
+  },
+  "irq_ownership": {
+    "status": "PASS bounded battle ownership comparison; not all required-path IRQ reachability",
+    "cases": {
+      "battle_fixed": {
+        "termination": "FINISH",
+        "irq_count": 422,
+        "nmi_count": 968,
+        "enabled_intervals": [
+          {
+            "enable_caller": "02C08A",
+            "disable_caller": "02C0E9",
+            "start_frame": 91,
+            "end_frame": 125
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 155,
+            "end_frame": 168
+          },
+          {
+            "enable_caller": "02AB1C",
+            "disable_caller": "02AB52",
+            "start_frame": 173,
+            "end_frame": 176
+          },
+          {
+            "enable_caller": "02AC71",
+            "disable_caller": "02AC9C",
+            "start_frame": 215,
+            "end_frame": 215
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 218,
+            "end_frame": 237
+          },
+          {
+            "enable_caller": "0288E2",
+            "disable_caller": "028909",
+            "start_frame": 276,
+            "end_frame": 462
+          },
+          {
+            "enable_caller": "02C295",
+            "disable_caller": "02C2A7",
+            "start_frame": 524,
+            "end_frame": 527
+          },
+          {
+            "enable_caller": "0288E2",
+            "disable_caller": "028909",
+            "start_frame": 576,
+            "end_frame": 611
+          },
+          {
+            "enable_caller": "02C295",
+            "disable_caller": "02C2A7",
+            "start_frame": 673,
+            "end_frame": 742
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 747,
+            "end_frame": 773
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 773,
+            "end_frame": 778
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 791,
+            "end_frame": 796
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 802,
+            "end_frame": 807
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 813,
+            "end_frame": 818
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 824,
+            "end_frame": 829
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 835,
+            "end_frame": 840
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 846,
+            "end_frame": 851
+          }
+        ],
+        "enable_callers": {
+          "02C08A": 1,
+          "028934": 10,
+          "02AB1C": 1,
+          "02AC71": 1,
+          "0288E2": 2,
+          "02C295": 2
+        },
+        "disable_callers": {
+          "02C0E9": 1,
+          "02894F": 10,
+          "02AB52": 1,
+          "02AC9C": 1,
+          "028909": 2,
+          "02C2A7": 2,
+          "02C01A": 1
+        },
+        "4200_writes": 37,
+        "event_or_helper_in_enabled_interval": 0,
+        "authorized_install_count": 0,
+        "uninitialized_diagnostics": 21402
+      },
+      "battle_control": {
+        "termination": "FINISH",
+        "irq_count": 422,
+        "nmi_count": 968,
+        "enabled_intervals": [
+          {
+            "enable_caller": "02C08A",
+            "disable_caller": "02C0E9",
+            "start_frame": 91,
+            "end_frame": 125
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 155,
+            "end_frame": 168
+          },
+          {
+            "enable_caller": "02AB1C",
+            "disable_caller": "02AB52",
+            "start_frame": 173,
+            "end_frame": 176
+          },
+          {
+            "enable_caller": "02AC71",
+            "disable_caller": "02AC9C",
+            "start_frame": 215,
+            "end_frame": 215
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 218,
+            "end_frame": 237
+          },
+          {
+            "enable_caller": "0288E2",
+            "disable_caller": "028909",
+            "start_frame": 276,
+            "end_frame": 462
+          },
+          {
+            "enable_caller": "02C295",
+            "disable_caller": "02C2A7",
+            "start_frame": 524,
+            "end_frame": 527
+          },
+          {
+            "enable_caller": "0288E2",
+            "disable_caller": "028909",
+            "start_frame": 576,
+            "end_frame": 611
+          },
+          {
+            "enable_caller": "02C295",
+            "disable_caller": "02C2A7",
+            "start_frame": 673,
+            "end_frame": 742
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 747,
+            "end_frame": 773
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 773,
+            "end_frame": 778
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 791,
+            "end_frame": 796
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 802,
+            "end_frame": 807
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 813,
+            "end_frame": 818
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 824,
+            "end_frame": 829
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 835,
+            "end_frame": 840
+          },
+          {
+            "enable_caller": "028934",
+            "disable_caller": "02894F",
+            "start_frame": 846,
+            "end_frame": 851
+          }
+        ],
+        "enable_callers": {
+          "02C08A": 1,
+          "028934": 10,
+          "02AB1C": 1,
+          "02AC71": 1,
+          "0288E2": 2,
+          "02C295": 2
+        },
+        "disable_callers": {
+          "02C0E9": 1,
+          "02894F": 10,
+          "02AB52": 1,
+          "02AC9C": 1,
+          "028909": 2,
+          "02C2A7": 2,
+          "02C01A": 1
+        },
+        "4200_writes": 37,
+        "event_or_helper_in_enabled_interval": 0,
+        "authorized_install_count": 0,
+        "uninitialized_diagnostics": 21401
+      }
+    },
+    "control_full_wram_equal": true
+  },
+  "identities": {
+    "probe": {
+      "bytes": 2097152,
+      "sha256": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+      "basis": "raw"
+    },
+    "state": {
+      "bytes": 143876,
+      "sha256": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839",
+      "basis": "raw"
+    },
+    "original": {
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "basis": "raw"
+    },
+    "core": {
+      "bytes": 7143424,
+      "sha256": "65f69a7bdb25c35fdca77c9c73e71ef3e8ec233380204d94cfc0179933048c74",
+      "basis": "raw"
+    },
+    "header": {
+      "bytes": 22247,
+      "sha256": "1306e63ae83878228a05de780bda0a935c61d96e8d48023be1c558a6a9ac2c15",
+      "basis": "raw"
+    },
+    "runner": {
+      "bytes": 4996,
+      "sha256": "37b00ba4afd0f4c04d9d9e36314cf3012bc0768e7959e59cd59933b6ff750028",
+      "basis": "LF normalized"
+    },
+    "branch_observer": {
+      "bytes": 8206,
+      "sha256": "0f8c59cfd1bd4eea162d86d26f907e2c9e38ead6b57d0a511a7a6ee089c73ff0",
+      "basis": "LF normalized"
+    },
+    "ownership_observer": {
+      "bytes": 5324,
+      "sha256": "dc9ded2fbd89211414c8786d35147f888bf4efb011484817b4696c768f37d375",
+      "basis": "LF normalized"
+    },
+    "replay": {
+      "bytes": 17517,
+      "sha256": "993501b782271c7085520285b797c3b6cd3244109cfb13fc008360d73236e9fa",
+      "basis": "LF normalized"
+    },
+    "base_replay": {
+      "bytes": 15630,
+      "sha256": "893732524c5295c29c4eae77efd79944bf35e153fa16a470a17ae21eb29bc14d",
+      "basis": "LF normalized"
+    },
+    "call_builder": {
+      "bytes": 17032,
+      "sha256": "54785b2fc9651cb28adea5ebda84518c45d35e0b79ab98b5af657cfdc6ce98fe",
+      "basis": "LF normalized"
+    },
+    "jump_builder": {
+      "bytes": 9895,
+      "sha256": "f0d984c10d66bf1812bfeaa8360fd62379b9ddc2f28096f9c93f2846f88abea5",
+      "basis": "LF normalized"
+    },
+    "native_builder": {
+      "bytes": 10756,
+      "sha256": "1f7c8c3513a4570bdbbfdebb78fa34714c32e97309ddf35ed8df8bde8c32d5fc",
+      "basis": "LF normalized"
+    },
+    "static": {
+      "bytes": 62197,
+      "sha256": "ceb600e319c712553e5daa47c520cb1b3bb15420c762781cb862913b70da6fdc",
+      "basis": "LF normalized"
+    }
+  },
+  "roms": {
+    "call": "eda9ff8f05a86ffcd91a15dae660abd0956730f5b2de8255c7a4874facb5ec22",
+    "jump": "9c4bca9e47f32e217c48d27bf21377cb5d4066ced8386330a90312ee401eeb61",
+    "native": "676c40d04cfbcb6471deb20a6b689e2b90eb57c55e891e3e42d67b726580531c",
+    "battle_fixed": "04c02374243e763e18a41439b339e5c882a755899fd72c53af7d0cf9d277cbcd",
+    "battle_control": "1e689955e37b981c82180d332ee11b31e74284f2476199879444a0b0666898b9"
+  },
+  "status": "PASS bounded NMI expiry/native and selected battle ownership supplement; no Unit6-wide PASS",
+  "tracking": "Issue5 close authorized by user under lightweight-Issue policy; technical residuals are in checkpoint/brief, not closure gates",
+  "acquisition_status": "PASS completed bounded supplement; Issue5 remains open for required-path IRQ closure",
+  "checker_sha256": "6f620b8a9409adbacf68439875f531b4647da9dd121e8db2b239b34916759959",
+  "frozen_result_sha256": "6a9d0f9101a5c77e2ed42d1574681ae51368c430bceb5d43f61885565a6584cc",
+  "static_evidence": "UNIT6_INTERRUPT_BRANCH_STATIC_2026-10-02.json",
+  "private_bundle": {
+    "file": "RS1_UNIT6_INTERRUPT_BRANCHES_2026-10-02.zip",
+    "bytes": 3194243,
+    "sha256": "acb75455f5970eae23d38cc165e3ee6329363e712f5d08e355872c7d1f9fe02d",
+    "payload_files": 633
+  },
+  "delivery_validation": {
+    "bundle_manifest_files": 633,
+    "frozen_files": 625,
+    "rom_regeneration": "five exact hashes verified",
+    "frozen_verification": "PASS completed bounded supplement; tracking state is separate from technical scope",
+    "checker_sha256": "6f620b8a9409adbacf68439875f531b4647da9dd121e8db2b239b34916759959"
+  }
+}

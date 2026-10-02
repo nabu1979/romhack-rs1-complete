@@ -21,3 +21,7 @@ Do not repeat the completed24 cases as new discovery, introduce an abstract toke
 ## Private continuation input
 
 `RS1_UNIT6_NMI_EXPOSURE_CONFIRMED_2026-10-02.zip` — SHA256 `ef6a1cf560a6134ef8a1eb9cabe3e238d4944ec9c1ab58bcfe2c178634126b57`, 5888604 bytes, 1270 payload files. Includes exact probe/state and raw final evidence, excludes original ROM/runtime/generated ROMs. Follow HANDOFF.md for manifest verification, runtime provisioning, ROM regeneration and frozen checking. Source basefefb1e4; fetch latest GitHub main and use recorded source hashes. No runtime/input blocker remains in this Windows workspace.
+
+## Later bounded supplement
+
+The completed expiry/native and selected battle-owner supplement is recorded in `UNIT6_INTERRUPT_BRANCHES_2026-10-02.md`. Use that checkpoint and its contract-integration work brief as the current restart boundary. This historical24-case evidence remains unchanged; Issue5 tracking closure is independent of Unit6 technical completion.

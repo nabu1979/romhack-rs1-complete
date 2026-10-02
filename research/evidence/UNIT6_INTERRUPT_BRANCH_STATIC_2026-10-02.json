@@ -1,0 +1,2701 @@
+{
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "decode_basis": "Pinned Mesen2.1.1 opcode tables; lexical M/X tracking with entry M8/X16. No claim of complete interprocedural call graph. NMI expiry widths verified dynamically. Owner JSR callees not inlined.",
+  "blocks": {
+    "expiry": {
+      "start": "008562",
+      "end_exclusive": "00857E",
+      "instructions": [
+        {
+          "pc": "008562",
+          "bytes": "a6 f5",
+          "instruction": "LDX F5 (Dir)",
+          "next": 34148,
+          "p_after": 32
+        },
+        {
+          "pc": "008564",
+          "bytes": "ca",
+          "instruction": "DEX ",
+          "next": 34149,
+          "p_after": 32
+        },
+        {
+          "pc": "008565",
+          "bytes": "86 f5",
+          "instruction": "STX F5 (Dir)",
+          "next": 34151,
+          "p_after": 32
+        },
+        {
+          "pc": "008567",
+          "bytes": "d0 15",
+          "instruction": "BNE 00857E",
+          "next": 34153,
+          "p_after": 32
+        },
+        {
+          "pc": "008569",
+          "bytes": "a2 10 0e",
+          "instruction": "LDX #0E10",
+          "next": 34156,
+          "p_after": 32
+        },
+        {
+          "pc": "00856C",
+          "bytes": "86 f5",
+          "instruction": "STX F5 (Dir)",
+          "next": 34158,
+          "p_after": 32
+        },
+        {
+          "pc": "00856E",
+          "bytes": "ad 9e 11",
+          "instruction": "LDA 119E (Abs)",
+          "next": 34161,
+          "p_after": 32
+        },
+        {
+          "pc": "008571",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 34162,
+          "p_after": 32
+        },
+        {
+          "pc": "008572",
+          "bytes": "c9 3c",
+          "instruction": "CMP #3C",
+          "next": 34164,
+          "p_after": 32
+        },
+        {
+          "pc": "008574",
+          "bytes": "d0 05",
+          "instruction": "BNE 00857B",
+          "next": 34166,
+          "p_after": 32
+        },
+        {
+          "pc": "008576",
+          "bytes": "ee 9f 11",
+          "instruction": "INC 119F (Abs)",
+          "next": 34169,
+          "p_after": 32
+        },
+        {
+          "pc": "008579",
+          "bytes": "a9 00",
+          "instruction": "LDA #00",
+          "next": 34171,
+          "p_after": 32
+        },
+        {
+          "pc": "00857B",
+          "bytes": "8d 9e 11",
+          "instruction": "STA 119E (Abs)",
+          "next": 34174,
+          "p_after": 32
+        }
+      ]
+    },
+    "enable": {
+      "start": "02BC1C",
+      "end_exclusive": "02BC4D",
+      "instructions": [
+        {
+          "pc": "02BC1C",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 179229,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC1D",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 179230,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC1E",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 179232,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC20",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179233,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC21",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 179234,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC22",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 179235,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC23",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 179236,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC24",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 179237,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC25",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 179238,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC26",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 179240,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC28",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 179241,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC29",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179242,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC2A",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 179244,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC2C",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179245,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC2D",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 179246,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC2E",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 179247,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC2F",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 179249,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC31",
+          "bytes": "a9 b4 00",
+          "instruction": "LDA #00B4",
+          "next": 179252,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC34",
+          "bytes": "8f 09 42 00",
+          "instruction": "STA 004209 (AbsLng)",
+          "next": 179256,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC38",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 179258,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC3A",
+          "bytes": "ee 26 80",
+          "instruction": "INC 8026 (Abs)",
+          "next": 179261,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC3D",
+          "bytes": "ad 2a 80",
+          "instruction": "LDA 802A (Abs)",
+          "next": 179264,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC40",
+          "bytes": "09 20",
+          "instruction": "ORA #20",
+          "next": 179266,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC42",
+          "bytes": "8d 2a 80",
+          "instruction": "STA 802A (Abs)",
+          "next": 179269,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC45",
+          "bytes": "8f 00 42 00",
+          "instruction": "STA 004200 (AbsLng)",
+          "next": 179273,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC49",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 179274,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC4A",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 179275,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC4B",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 179276,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC4C",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 179277,
+          "p_after": 32
+        }
+      ]
+    },
+    "disable": {
+      "start": "02BC51",
+      "end_exclusive": "02BC85",
+      "instructions": [
+        {
+          "pc": "02BC51",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 179282,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC52",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 179283,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC53",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 179285,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC55",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179286,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC56",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 179287,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC57",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 179288,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC58",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 179289,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC59",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 179290,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC5A",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 179291,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC5B",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 179293,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC5D",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 179294,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC5E",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179295,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC5F",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 179297,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC61",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179298,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC62",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 179299,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC63",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 179300,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC64",
+          "bytes": "ad 26 80",
+          "instruction": "LDA 8026 (Abs)",
+          "next": 179303,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC67",
+          "bytes": "f0 05",
+          "instruction": "BEQ 02BC6E",
+          "next": 179305,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC69",
+          "bytes": "ce 26 80",
+          "instruction": "DEC 8026 (Abs)",
+          "next": 179308,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC6C",
+          "bytes": "d0 13",
+          "instruction": "BNE 02BC81",
+          "next": 179310,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC6E",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 179312,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC70",
+          "bytes": "9c 24 80",
+          "instruction": "STZ 8024 (Abs)",
+          "next": 179315,
+          "p_after": 0
+        },
+        {
+          "pc": "02BC73",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 179317,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC75",
+          "bytes": "ad 2a 80",
+          "instruction": "LDA 802A (Abs)",
+          "next": 179320,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC78",
+          "bytes": "29 df",
+          "instruction": "AND #DF",
+          "next": 179322,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC7A",
+          "bytes": "8d 2a 80",
+          "instruction": "STA 802A (Abs)",
+          "next": 179325,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC7D",
+          "bytes": "8f 00 42 00",
+          "instruction": "STA 004200 (AbsLng)",
+          "next": 179329,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC81",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 179330,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC82",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 179331,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC83",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 179332,
+          "p_after": 32
+        },
+        {
+          "pc": "02BC84",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 179333,
+          "p_after": 32
+        }
+      ]
+    },
+    "irq_entry": {
+      "start": "02800C",
+      "end_exclusive": "028010",
+      "instructions": [
+        {
+          "pc": "02800C",
+          "bytes": "20 c0 bc",
+          "instruction": "JSR BCC0 (Abs)",
+          "next": 163855,
+          "p_after": 32
+        },
+        {
+          "pc": "02800F",
+          "bytes": "40",
+          "instruction": "RTI ",
+          "next": 163856,
+          "p_after": 32
+        }
+      ]
+    },
+    "battle_init": {
+      "start": "02BD3E",
+      "end_exclusive": "02BD63",
+      "instructions": [
+        {
+          "pc": "02BD3E",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 179519,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD3F",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 179520,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD40",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 179522,
+          "p_after": 0
+        },
+        {
+          "pc": "02BD42",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179523,
+          "p_after": 0
+        },
+        {
+          "pc": "02BD43",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 179524,
+          "p_after": 0
+        },
+        {
+          "pc": "02BD44",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 179525,
+          "p_after": 0
+        },
+        {
+          "pc": "02BD45",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 179526,
+          "p_after": 0
+        },
+        {
+          "pc": "02BD46",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 179527,
+          "p_after": 0
+        },
+        {
+          "pc": "02BD47",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 179528,
+          "p_after": 0
+        },
+        {
+          "pc": "02BD48",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 179530,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD4A",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 179531,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD4B",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179532,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD4C",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 179534,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD4E",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 179535,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD4F",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 179536,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD50",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 179537,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD51",
+          "bytes": "20 e0 c1",
+          "instruction": "JSR C1E0 (Abs)",
+          "next": 179540,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD54",
+          "bytes": "a9 01",
+          "instruction": "LDA #01",
+          "next": 179542,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD56",
+          "bytes": "8d 20 80",
+          "instruction": "STA 8020 (Abs)",
+          "next": 179545,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD59",
+          "bytes": "20 d8 be",
+          "instruction": "JSR BED8 (Abs)",
+          "next": 179548,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD5C",
+          "bytes": "20 66 c0",
+          "instruction": "JSR C066 (Abs)",
+          "next": 179551,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD5F",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 179552,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD60",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 179553,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD61",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 179554,
+          "p_after": 32
+        },
+        {
+          "pc": "02BD62",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 179555,
+          "p_after": 32
+        }
+      ]
+    },
+    "cleanup": {
+      "start": "02C001",
+      "end_exclusive": "02C024",
+      "instructions": [
+        {
+          "pc": "02C001",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 180226,
+          "p_after": 32
+        },
+        {
+          "pc": "02C002",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 180227,
+          "p_after": 32
+        },
+        {
+          "pc": "02C003",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 180229,
+          "p_after": 0
+        },
+        {
+          "pc": "02C005",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 180230,
+          "p_after": 0
+        },
+        {
+          "pc": "02C006",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 180231,
+          "p_after": 0
+        },
+        {
+          "pc": "02C007",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 180232,
+          "p_after": 0
+        },
+        {
+          "pc": "02C008",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 180233,
+          "p_after": 0
+        },
+        {
+          "pc": "02C009",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 180234,
+          "p_after": 0
+        },
+        {
+          "pc": "02C00A",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 180235,
+          "p_after": 0
+        },
+        {
+          "pc": "02C00B",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 180237,
+          "p_after": 32
+        },
+        {
+          "pc": "02C00D",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 180238,
+          "p_after": 32
+        },
+        {
+          "pc": "02C00E",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 180239,
+          "p_after": 32
+        },
+        {
+          "pc": "02C00F",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 180241,
+          "p_after": 32
+        },
+        {
+          "pc": "02C011",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 180242,
+          "p_after": 32
+        },
+        {
+          "pc": "02C012",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 180243,
+          "p_after": 32
+        },
+        {
+          "pc": "02C013",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 180244,
+          "p_after": 32
+        },
+        {
+          "pc": "02C014",
+          "bytes": "a9 00",
+          "instruction": "LDA #00",
+          "next": 180246,
+          "p_after": 32
+        },
+        {
+          "pc": "02C016",
+          "bytes": "8f cd 16 00",
+          "instruction": "STA 0016CD (AbsLng)",
+          "next": 180250,
+          "p_after": 32
+        },
+        {
+          "pc": "02C01A",
+          "bytes": "20 51 bc",
+          "instruction": "JSR BC51 (Abs)",
+          "next": 180253,
+          "p_after": 32
+        },
+        {
+          "pc": "02C01D",
+          "bytes": "9c 20 80",
+          "instruction": "STZ 8020 (Abs)",
+          "next": 180256,
+          "p_after": 32
+        },
+        {
+          "pc": "02C020",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 180257,
+          "p_after": 32
+        },
+        {
+          "pc": "02C021",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 180258,
+          "p_after": 32
+        },
+        {
+          "pc": "02C022",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 180259,
+          "p_after": 32
+        },
+        {
+          "pc": "02C023",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 180260,
+          "p_after": 32
+        }
+      ]
+    },
+    "intro": {
+      "start": "02C066",
+      "end_exclusive": "02C0EF",
+      "instructions": [
+        {
+          "pc": "02C066",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 180327,
+          "p_after": 32
+        },
+        {
+          "pc": "02C067",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 180328,
+          "p_after": 32
+        },
+        {
+          "pc": "02C068",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 180330,
+          "p_after": 0
+        },
+        {
+          "pc": "02C06A",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 180331,
+          "p_after": 0
+        },
+        {
+          "pc": "02C06B",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 180332,
+          "p_after": 0
+        },
+        {
+          "pc": "02C06C",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 180333,
+          "p_after": 0
+        },
+        {
+          "pc": "02C06D",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 180334,
+          "p_after": 0
+        },
+        {
+          "pc": "02C06E",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 180335,
+          "p_after": 0
+        },
+        {
+          "pc": "02C06F",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 180336,
+          "p_after": 0
+        },
+        {
+          "pc": "02C070",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 180338,
+          "p_after": 32
+        },
+        {
+          "pc": "02C072",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 180341,
+          "p_after": 32
+        },
+        {
+          "pc": "02C075",
+          "bytes": "a9 00",
+          "instruction": "LDA #00",
+          "next": 180343,
+          "p_after": 32
+        },
+        {
+          "pc": "02C077",
+          "bytes": "8f a0 19 00",
+          "instruction": "STA 0019A0 (AbsLng)",
+          "next": 180347,
+          "p_after": 32
+        },
+        {
+          "pc": "02C07B",
+          "bytes": "a9 81",
+          "instruction": "LDA #81",
+          "next": 180349,
+          "p_after": 32
+        },
+        {
+          "pc": "02C07D",
+          "bytes": "8f 00 42 00",
+          "instruction": "STA 004200 (AbsLng)",
+          "next": 180353,
+          "p_after": 32
+        },
+        {
+          "pc": "02C081",
+          "bytes": "8d 2a 80",
+          "instruction": "STA 802A (Abs)",
+          "next": 180356,
+          "p_after": 32
+        },
+        {
+          "pc": "02C084",
+          "bytes": "a9 00",
+          "instruction": "LDA #00",
+          "next": 180358,
+          "p_after": 32
+        },
+        {
+          "pc": "02C086",
+          "bytes": "8f 00 21 00",
+          "instruction": "STA 002100 (AbsLng)",
+          "next": 180362,
+          "p_after": 32
+        },
+        {
+          "pc": "02C08A",
+          "bytes": "20 1c bc",
+          "instruction": "JSR BC1C (Abs)",
+          "next": 180365,
+          "p_after": 32
+        },
+        {
+          "pc": "02C08D",
+          "bytes": "20 95 e8",
+          "instruction": "JSR E895 (Abs)",
+          "next": 180368,
+          "p_after": 32
+        },
+        {
+          "pc": "02C090",
+          "bytes": "a9 00",
+          "instruction": "LDA #00",
+          "next": 180370,
+          "p_after": 32
+        },
+        {
+          "pc": "02C092",
+          "bytes": "8f cd 16 00",
+          "instruction": "STA 0016CD (AbsLng)",
+          "next": 180374,
+          "p_after": 32
+        },
+        {
+          "pc": "02C096",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 180376,
+          "p_after": 32
+        },
+        {
+          "pc": "02C098",
+          "bytes": "0c 20 80",
+          "instruction": "TSB 8020 (Abs)",
+          "next": 180379,
+          "p_after": 32
+        },
+        {
+          "pc": "02C09B",
+          "bytes": "a9 03",
+          "instruction": "LDA #03",
+          "next": 180381,
+          "p_after": 32
+        },
+        {
+          "pc": "02C09D",
+          "bytes": "20 e9 aa",
+          "instruction": "JSR AAE9 (Abs)",
+          "next": 180384,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0A0",
+          "bytes": "a9 01",
+          "instruction": "LDA #01",
+          "next": 180386,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0A2",
+          "bytes": "9d 00 00",
+          "instruction": "STA 0000 (AbsIdxX)",
+          "next": 180389,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0A5",
+          "bytes": "a9 14",
+          "instruction": "LDA #14",
+          "next": 180391,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0A7",
+          "bytes": "9d 04 00",
+          "instruction": "STA 0004 (AbsIdxX)",
+          "next": 180394,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0AA",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 180396,
+          "p_after": 0
+        },
+        {
+          "pc": "02C0AC",
+          "bytes": "a9 00 c0",
+          "instruction": "LDA #C000",
+          "next": 180399,
+          "p_after": 0
+        },
+        {
+          "pc": "02C0AF",
+          "bytes": "9d 02 00",
+          "instruction": "STA 0002 (AbsIdxX)",
+          "next": 180402,
+          "p_after": 0
+        },
+        {
+          "pc": "02C0B2",
+          "bytes": "a9 00 05",
+          "instruction": "LDA #0500",
+          "next": 180405,
+          "p_after": 0
+        },
+        {
+          "pc": "02C0B5",
+          "bytes": "9d 05 00",
+          "instruction": "STA 0005 (AbsIdxX)",
+          "next": 180408,
+          "p_after": 0
+        },
+        {
+          "pc": "02C0B8",
+          "bytes": "a9 00 68",
+          "instruction": "LDA #6800",
+          "next": 180411,
+          "p_after": 0
+        },
+        {
+          "pc": "02C0BB",
+          "bytes": "9d 0c 00",
+          "instruction": "STA 000C (AbsIdxX)",
+          "next": 180414,
+          "p_after": 0
+        },
+        {
+          "pc": "02C0BE",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 180416,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0C0",
+          "bytes": "20 f3 aa",
+          "instruction": "JSR AAF3 (Abs)",
+          "next": 180419,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0C3",
+          "bytes": "a2 24 c0",
+          "instruction": "LDX #C024",
+          "next": 180422,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0C6",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 180424,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0C8",
+          "bytes": "eb",
+          "instruction": "XBA ",
+          "next": 180425,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0C9",
+          "bytes": "a9 00",
+          "instruction": "LDA #00",
+          "next": 180427,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0CB",
+          "bytes": "eb",
+          "instruction": "XBA ",
+          "next": 180428,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0CC",
+          "bytes": "20 df 86",
+          "instruction": "JSR 86DF (Abs)",
+          "next": 180431,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0CF",
+          "bytes": "20 a0 88",
+          "instruction": "JSR 88A0 (Abs)",
+          "next": 180434,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0D2",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 180437,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0D5",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 180440,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0D8",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 180443,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0DB",
+          "bytes": "a9 01",
+          "instruction": "LDA #01",
+          "next": 180445,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0DD",
+          "bytes": "8f cd 16 00",
+          "instruction": "STA 0016CD (AbsLng)",
+          "next": 180449,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0E1",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 180451,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0E3",
+          "bytes": "1c 20 80",
+          "instruction": "TRB 8020 (Abs)",
+          "next": 180454,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0E6",
+          "bytes": "20 1c e9",
+          "instruction": "JSR E91C (Abs)",
+          "next": 180457,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0E9",
+          "bytes": "20 51 bc",
+          "instruction": "JSR BC51 (Abs)",
+          "next": 180460,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0EC",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 180461,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0ED",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 180462,
+          "p_after": 32
+        },
+        {
+          "pc": "02C0EE",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 180463,
+          "p_after": 32
+        }
+      ]
+    },
+    "graphics_88c4": {
+      "start": "0288C4",
+      "end_exclusive": "02891B",
+      "instructions": [
+        {
+          "pc": "0288C4",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 166085,
+          "p_after": 32
+        },
+        {
+          "pc": "0288C5",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 166086,
+          "p_after": 32
+        },
+        {
+          "pc": "0288C6",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 166088,
+          "p_after": 0
+        },
+        {
+          "pc": "0288C8",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 166089,
+          "p_after": 0
+        },
+        {
+          "pc": "0288C9",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 166090,
+          "p_after": 0
+        },
+        {
+          "pc": "0288CA",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 166091,
+          "p_after": 0
+        },
+        {
+          "pc": "0288CB",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 166092,
+          "p_after": 0
+        },
+        {
+          "pc": "0288CC",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 166093,
+          "p_after": 0
+        },
+        {
+          "pc": "0288CD",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 166094,
+          "p_after": 0
+        },
+        {
+          "pc": "0288CE",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 166096,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D0",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 166097,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D1",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 166098,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D2",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 166100,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D4",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 166101,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D5",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 166102,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D6",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 166103,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D7",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 166105,
+          "p_after": 32
+        },
+        {
+          "pc": "0288D9",
+          "bytes": "0c 20 80",
+          "instruction": "TSB 8020 (Abs)",
+          "next": 166108,
+          "p_after": 32
+        },
+        {
+          "pc": "0288DC",
+          "bytes": "a9 00",
+          "instruction": "LDA #00",
+          "next": 166110,
+          "p_after": 32
+        },
+        {
+          "pc": "0288DE",
+          "bytes": "8f cd 16 00",
+          "instruction": "STA 0016CD (AbsLng)",
+          "next": 166114,
+          "p_after": 32
+        },
+        {
+          "pc": "0288E2",
+          "bytes": "20 1c bc",
+          "instruction": "JSR BC1C (Abs)",
+          "next": 166117,
+          "p_after": 32
+        },
+        {
+          "pc": "0288E5",
+          "bytes": "20 95 e8",
+          "instruction": "JSR E895 (Abs)",
+          "next": 166120,
+          "p_after": 32
+        },
+        {
+          "pc": "0288E8",
+          "bytes": "20 76 87",
+          "instruction": "JSR 8776 (Abs)",
+          "next": 166123,
+          "p_after": 32
+        },
+        {
+          "pc": "0288EB",
+          "bytes": "20 a0 88",
+          "instruction": "JSR 88A0 (Abs)",
+          "next": 166126,
+          "p_after": 32
+        },
+        {
+          "pc": "0288EE",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166129,
+          "p_after": 32
+        },
+        {
+          "pc": "0288F1",
+          "bytes": "20 f4 87",
+          "instruction": "JSR 87F4 (Abs)",
+          "next": 166132,
+          "p_after": 32
+        },
+        {
+          "pc": "0288F4",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166135,
+          "p_after": 32
+        },
+        {
+          "pc": "0288F7",
+          "bytes": "20 f3 c3",
+          "instruction": "JSR C3F3 (Abs)",
+          "next": 166138,
+          "p_after": 32
+        },
+        {
+          "pc": "0288FA",
+          "bytes": "20 1a c5",
+          "instruction": "JSR C51A (Abs)",
+          "next": 166141,
+          "p_after": 32
+        },
+        {
+          "pc": "0288FD",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166144,
+          "p_after": 32
+        },
+        {
+          "pc": "028900",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166147,
+          "p_after": 32
+        },
+        {
+          "pc": "028903",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166150,
+          "p_after": 32
+        },
+        {
+          "pc": "028906",
+          "bytes": "20 1c e9",
+          "instruction": "JSR E91C (Abs)",
+          "next": 166153,
+          "p_after": 32
+        },
+        {
+          "pc": "028909",
+          "bytes": "20 51 bc",
+          "instruction": "JSR BC51 (Abs)",
+          "next": 166156,
+          "p_after": 32
+        },
+        {
+          "pc": "02890C",
+          "bytes": "a9 01",
+          "instruction": "LDA #01",
+          "next": 166158,
+          "p_after": 32
+        },
+        {
+          "pc": "02890E",
+          "bytes": "8f cd 16 00",
+          "instruction": "STA 0016CD (AbsLng)",
+          "next": 166162,
+          "p_after": 32
+        },
+        {
+          "pc": "028912",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 166164,
+          "p_after": 32
+        },
+        {
+          "pc": "028914",
+          "bytes": "1c 20 80",
+          "instruction": "TRB 8020 (Abs)",
+          "next": 166167,
+          "p_after": 32
+        },
+        {
+          "pc": "028917",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 166168,
+          "p_after": 32
+        },
+        {
+          "pc": "028918",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 166169,
+          "p_after": 32
+        },
+        {
+          "pc": "028919",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 166170,
+          "p_after": 32
+        },
+        {
+          "pc": "02891A",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 166171,
+          "p_after": 32
+        }
+      ]
+    },
+    "graphics_891b": {
+      "start": "02891B",
+      "end_exclusive": "02895C",
+      "instructions": [
+        {
+          "pc": "02891B",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 166172,
+          "p_after": 32
+        },
+        {
+          "pc": "02891C",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 166173,
+          "p_after": 32
+        },
+        {
+          "pc": "02891D",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 166175,
+          "p_after": 0
+        },
+        {
+          "pc": "02891F",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 166176,
+          "p_after": 0
+        },
+        {
+          "pc": "028920",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 166177,
+          "p_after": 0
+        },
+        {
+          "pc": "028921",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 166178,
+          "p_after": 0
+        },
+        {
+          "pc": "028922",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 166179,
+          "p_after": 0
+        },
+        {
+          "pc": "028923",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 166180,
+          "p_after": 0
+        },
+        {
+          "pc": "028924",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 166181,
+          "p_after": 0
+        },
+        {
+          "pc": "028925",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 166183,
+          "p_after": 32
+        },
+        {
+          "pc": "028927",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 166184,
+          "p_after": 32
+        },
+        {
+          "pc": "028928",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 166185,
+          "p_after": 32
+        },
+        {
+          "pc": "028929",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 166187,
+          "p_after": 32
+        },
+        {
+          "pc": "02892B",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 166188,
+          "p_after": 32
+        },
+        {
+          "pc": "02892C",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 166189,
+          "p_after": 32
+        },
+        {
+          "pc": "02892D",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 166190,
+          "p_after": 32
+        },
+        {
+          "pc": "02892E",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 166192,
+          "p_after": 32
+        },
+        {
+          "pc": "028930",
+          "bytes": "8f cd 16 00",
+          "instruction": "STA 0016CD (AbsLng)",
+          "next": 166196,
+          "p_after": 32
+        },
+        {
+          "pc": "028934",
+          "bytes": "20 1c bc",
+          "instruction": "JSR BC1C (Abs)",
+          "next": 166199,
+          "p_after": 32
+        },
+        {
+          "pc": "028937",
+          "bytes": "20 95 e8",
+          "instruction": "JSR E895 (Abs)",
+          "next": 166202,
+          "p_after": 32
+        },
+        {
+          "pc": "02893A",
+          "bytes": "20 76 87",
+          "instruction": "JSR 8776 (Abs)",
+          "next": 166205,
+          "p_after": 32
+        },
+        {
+          "pc": "02893D",
+          "bytes": "20 a0 88",
+          "instruction": "JSR 88A0 (Abs)",
+          "next": 166208,
+          "p_after": 32
+        },
+        {
+          "pc": "028940",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166211,
+          "p_after": 32
+        },
+        {
+          "pc": "028943",
+          "bytes": "20 f4 87",
+          "instruction": "JSR 87F4 (Abs)",
+          "next": 166214,
+          "p_after": 32
+        },
+        {
+          "pc": "028946",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166217,
+          "p_after": 32
+        },
+        {
+          "pc": "028949",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 166220,
+          "p_after": 32
+        },
+        {
+          "pc": "02894C",
+          "bytes": "20 1c e9",
+          "instruction": "JSR E91C (Abs)",
+          "next": 166223,
+          "p_after": 32
+        },
+        {
+          "pc": "02894F",
+          "bytes": "20 51 bc",
+          "instruction": "JSR BC51 (Abs)",
+          "next": 166226,
+          "p_after": 32
+        },
+        {
+          "pc": "028952",
+          "bytes": "a9 01",
+          "instruction": "LDA #01",
+          "next": 166228,
+          "p_after": 32
+        },
+        {
+          "pc": "028954",
+          "bytes": "8f cd 16 00",
+          "instruction": "STA 0016CD (AbsLng)",
+          "next": 166232,
+          "p_after": 32
+        },
+        {
+          "pc": "028958",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 166233,
+          "p_after": 32
+        },
+        {
+          "pc": "028959",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 166234,
+          "p_after": 32
+        },
+        {
+          "pc": "02895A",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 166235,
+          "p_after": 32
+        },
+        {
+          "pc": "02895B",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 166236,
+          "p_after": 32
+        }
+      ]
+    },
+    "graphics_ab07": {
+      "start": "02AB07",
+      "end_exclusive": "02AB59",
+      "instructions": [
+        {
+          "pc": "02AB07",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 174856,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB08",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 174857,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB09",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 174859,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB0B",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 174860,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB0C",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 174861,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB0D",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 174862,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB0E",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 174863,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB0F",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 174864,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB10",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 174865,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB11",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 174867,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB13",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 174868,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB14",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 174869,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB15",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 174871,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB17",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 174872,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB18",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 174873,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB19",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 174874,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB1A",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 174876,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB1C",
+          "bytes": "20 1c bc",
+          "instruction": "JSR BC1C (Abs)",
+          "next": 174879,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB1F",
+          "bytes": "af 00 13 00",
+          "instruction": "LDA 001300 (AbsLng)",
+          "next": 174883,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB23",
+          "bytes": "29 07 00",
+          "instruction": "AND #0007",
+          "next": 174886,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB26",
+          "bytes": "0a",
+          "instruction": "ASL ",
+          "next": 174887,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB27",
+          "bytes": "18",
+          "instruction": "CLC ",
+          "next": 174888,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB28",
+          "bytes": "69 d2 81",
+          "instruction": "ADC #81D2",
+          "next": 174891,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB2B",
+          "bytes": "a8",
+          "instruction": "TAY ",
+          "next": 174892,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB2C",
+          "bytes": "be 00 00",
+          "instruction": "LDX 0000 (AbsIdxY)",
+          "next": 174895,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB2F",
+          "bytes": "f0 21",
+          "instruction": "BEQ 02AB52",
+          "next": 174897,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB31",
+          "bytes": "bd 01 00",
+          "instruction": "LDA 0001 (AbsIdxX)",
+          "next": 174900,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB34",
+          "bytes": "89 08 00",
+          "instruction": "BIT #0008",
+          "next": 174903,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB37",
+          "bytes": "d0 19",
+          "instruction": "BNE 02AB52",
+          "next": 174905,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB39",
+          "bytes": "a9 00 01",
+          "instruction": "LDA #0100",
+          "next": 174908,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB3C",
+          "bytes": "20 47 c5",
+          "instruction": "JSR C547 (Abs)",
+          "next": 174911,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB3F",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 174913,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB41",
+          "bytes": "af 00 13 00",
+          "instruction": "LDA 001300 (AbsLng)",
+          "next": 174917,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB45",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 174918,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB46",
+          "bytes": "8d 2c 80",
+          "instruction": "STA 802C (Abs)",
+          "next": 174921,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB49",
+          "bytes": "3a",
+          "instruction": "DEC ",
+          "next": 174922,
+          "p_after": 32
+        },
+        {
+          "pc": "02AB4A",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 174924,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB4C",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 174927,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB4F",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 174930,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB52",
+          "bytes": "20 51 bc",
+          "instruction": "JSR BC51 (Abs)",
+          "next": 174933,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB55",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 174934,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB56",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 174935,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB57",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 174936,
+          "p_after": 0
+        },
+        {
+          "pc": "02AB58",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 174937,
+          "p_after": 0
+        }
+      ]
+    },
+    "graphics_ac5e": {
+      "start": "02AC5E",
+      "end_exclusive": "02ACA3",
+      "instructions": [
+        {
+          "pc": "02AC5E",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 175199,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC5F",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 175200,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC60",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 175202,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC62",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 175203,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC63",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 175204,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC64",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 175205,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC65",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 175206,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC66",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 175207,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC67",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 175208,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC68",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 175210,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC6A",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 175211,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC6B",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 175212,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC6C",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 175214,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC6E",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 175215,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC6F",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 175216,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC70",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 175217,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC71",
+          "bytes": "20 1c bc",
+          "instruction": "JSR BC1C (Abs)",
+          "next": 175220,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC74",
+          "bytes": "ad 2c 80",
+          "instruction": "LDA 802C (Abs)",
+          "next": 175223,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC77",
+          "bytes": "f0 23",
+          "instruction": "BEQ 02AC9C",
+          "next": 175225,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC79",
+          "bytes": "3a",
+          "instruction": "DEC ",
+          "next": 175226,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC7A",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 175228,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC7C",
+          "bytes": "29 0f 00",
+          "instruction": "AND #000F",
+          "next": 175231,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC7F",
+          "bytes": "0a",
+          "instruction": "ASL ",
+          "next": 175232,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC80",
+          "bytes": "18",
+          "instruction": "CLC ",
+          "next": 175233,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC81",
+          "bytes": "69 d2 81",
+          "instruction": "ADC #81D2",
+          "next": 175236,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC84",
+          "bytes": "a8",
+          "instruction": "TAY ",
+          "next": 175237,
+          "p_after": 0
+        },
+        {
+          "pc": "02AC85",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 175239,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC87",
+          "bytes": "be 00 00",
+          "instruction": "LDX 0000 (AbsIdxY)",
+          "next": 175242,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC8A",
+          "bytes": "bd 01 00",
+          "instruction": "LDA 0001 (AbsIdxX)",
+          "next": 175245,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC8D",
+          "bytes": "89 08",
+          "instruction": "BIT #08",
+          "next": 175247,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC8F",
+          "bytes": "d0 0b",
+          "instruction": "BNE 02AC9C",
+          "next": 175249,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC91",
+          "bytes": "a9 01",
+          "instruction": "LDA #01",
+          "next": 175251,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC93",
+          "bytes": "20 1b c4",
+          "instruction": "JSR C41B (Abs)",
+          "next": 175254,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC96",
+          "bytes": "20 4c c5",
+          "instruction": "JSR C54C (Abs)",
+          "next": 175257,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC99",
+          "bytes": "9c 2c 80",
+          "instruction": "STZ 802C (Abs)",
+          "next": 175260,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC9C",
+          "bytes": "20 51 bc",
+          "instruction": "JSR BC51 (Abs)",
+          "next": 175263,
+          "p_after": 32
+        },
+        {
+          "pc": "02AC9F",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 175264,
+          "p_after": 32
+        },
+        {
+          "pc": "02ACA0",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 175265,
+          "p_after": 32
+        },
+        {
+          "pc": "02ACA1",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 175266,
+          "p_after": 32
+        },
+        {
+          "pc": "02ACA2",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 175267,
+          "p_after": 32
+        }
+      ]
+    },
+    "graphics_c27d": {
+      "start": "02C27D",
+      "end_exclusive": "02C2B3",
+      "instructions": [
+        {
+          "pc": "02C27D",
+          "bytes": "0b",
+          "instruction": "PHD ",
+          "next": 180862,
+          "p_after": 32
+        },
+        {
+          "pc": "02C27E",
+          "bytes": "08",
+          "instruction": "PHP ",
+          "next": 180863,
+          "p_after": 32
+        },
+        {
+          "pc": "02C27F",
+          "bytes": "c2 20",
+          "instruction": "REP #20",
+          "next": 180865,
+          "p_after": 0
+        },
+        {
+          "pc": "02C281",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 180866,
+          "p_after": 0
+        },
+        {
+          "pc": "02C282",
+          "bytes": "3b",
+          "instruction": "TSC ",
+          "next": 180867,
+          "p_after": 0
+        },
+        {
+          "pc": "02C283",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 180868,
+          "p_after": 0
+        },
+        {
+          "pc": "02C284",
+          "bytes": "1a",
+          "instruction": "INC ",
+          "next": 180869,
+          "p_after": 0
+        },
+        {
+          "pc": "02C285",
+          "bytes": "5b",
+          "instruction": "TCD ",
+          "next": 180870,
+          "p_after": 0
+        },
+        {
+          "pc": "02C286",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 180871,
+          "p_after": 0
+        },
+        {
+          "pc": "02C287",
+          "bytes": "e2 20",
+          "instruction": "SEP #20",
+          "next": 180873,
+          "p_after": 32
+        },
+        {
+          "pc": "02C289",
+          "bytes": "8b",
+          "instruction": "PHB ",
+          "next": 180874,
+          "p_after": 32
+        },
+        {
+          "pc": "02C28A",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 180875,
+          "p_after": 32
+        },
+        {
+          "pc": "02C28B",
+          "bytes": "a9 7f",
+          "instruction": "LDA #7F",
+          "next": 180877,
+          "p_after": 32
+        },
+        {
+          "pc": "02C28D",
+          "bytes": "48",
+          "instruction": "PHA ",
+          "next": 180878,
+          "p_after": 32
+        },
+        {
+          "pc": "02C28E",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 180879,
+          "p_after": 32
+        },
+        {
+          "pc": "02C28F",
+          "bytes": "68",
+          "instruction": "PLA ",
+          "next": 180880,
+          "p_after": 32
+        },
+        {
+          "pc": "02C290",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 180882,
+          "p_after": 32
+        },
+        {
+          "pc": "02C292",
+          "bytes": "0c 20 80",
+          "instruction": "TSB 8020 (Abs)",
+          "next": 180885,
+          "p_after": 32
+        },
+        {
+          "pc": "02C295",
+          "bytes": "20 1c bc",
+          "instruction": "JSR BC1C (Abs)",
+          "next": 180888,
+          "p_after": 32
+        },
+        {
+          "pc": "02C298",
+          "bytes": "20 95 e8",
+          "instruction": "JSR E895 (Abs)",
+          "next": 180891,
+          "p_after": 32
+        },
+        {
+          "pc": "02C29B",
+          "bytes": "20 fa ba",
+          "instruction": "JSR BAFA (Abs)",
+          "next": 180894,
+          "p_after": 32
+        },
+        {
+          "pc": "02C29E",
+          "bytes": "20 5b b2",
+          "instruction": "JSR B25B (Abs)",
+          "next": 180897,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2A1",
+          "bytes": "20 02 bd",
+          "instruction": "JSR BD02 (Abs)",
+          "next": 180900,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2A4",
+          "bytes": "20 1c e9",
+          "instruction": "JSR E91C (Abs)",
+          "next": 180903,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2A7",
+          "bytes": "20 51 bc",
+          "instruction": "JSR BC51 (Abs)",
+          "next": 180906,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2AA",
+          "bytes": "a9 02",
+          "instruction": "LDA #02",
+          "next": 180908,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2AC",
+          "bytes": "1c 20 80",
+          "instruction": "TRB 8020 (Abs)",
+          "next": 180911,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2AF",
+          "bytes": "ab",
+          "instruction": "PLB ",
+          "next": 180912,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2B0",
+          "bytes": "28",
+          "instruction": "PLP ",
+          "next": 180913,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2B1",
+          "bytes": "2b",
+          "instruction": "PLD ",
+          "next": 180914,
+          "p_after": 32
+        },
+        {
+          "pc": "02C2B2",
+          "bytes": "60",
+          "instruction": "RTS ",
+          "next": 180915,
+          "p_after": 32
+        }
+      ]
+    }
+  },
+  "corrections_to_issue5": [
+    "IRQ 02800C is JSR BCC0 / RTI; 028010 is the separate JSR C2D2 / RTL wrapper.",
+    "Enable LDA/ORA/STA-shadow/STA-long at02BC3D/40/42/45, not02BC3B/3E/40/43."
+  ],
+  "unobserved_enable_caller_candidates": [
+    "02BE8B",
+    "02C178",
+    "02C2FD",
+    "02C331",
+    "02C35D",
+    "02C380"
+  ]
+}

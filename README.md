@@ -43,17 +43,20 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 - 旧direct-jump checkpointの生trace・WRAM snapshot等、記録された35ファイルのhashと保存データcheckerを照合済み。GitHubのbuilderを検証時の正確な版へ戻し、記録hashとの不一致を解消した。
 - Issue #3のhook-role監査をChatレビュー済み。その後、Issue #4の一段 `0407→041F` 相当を10ケースで自己検証しAcceptance Aを達成。原版のcall context生成後、`A01A` に自然に残る親cursor/end・target・depth・既存scopeと登録source metadataからoverlay childを認証・解決し、原版 `A154/A168` が同じoverlay parentへ一度だけ戻る。独立B385側hook・ordinary-return hookは追加していない。inactive・未登録source・original-bank controlは原版側へ委譲され、original002E controlの最終全WRAMは一致。途中の使用済みstack2 bytes差は保存し、途中も全WRAM一致とは扱わない。
 - 両helperの認証・5 byte slot更新中へNMIを挟む20条件と、自然実行・no-op controlを合わせた24ケースを確認。512回の割込み復帰でCPU・scope・depth・slotが保持され、観測したNMI経路からそれらへのアクセス・event再入はなかった。追加NMIによる終了時WRAM差1 byteは原版カウンタ12F5/12F6の1回分の減算として実測した。
-- IRQ有効状態、未通過NMI分岐、実メニューload、失敗load後の生きた親event復帰、一般interrupt/reentry、最終RAM配置は未確認。
+- NMI countdown満了の通常更新／桁上がりを、call・jumpのpartial slot代表点とcontrolで確認。native0800を含む追加9ケース・258組のvector/RTIが成立し、protected stateへのアクセスはなかった。
+- 実IRQを使う戦闘往復をhelperあり／なしの2ケースで比較。各422 IRQ・17有効区間でevent/helperとの重なりはなく、6系統のenable/disable対応とnative復帰前の解除を確認。終了時全WRAMは一致。戦闘初期HPを調整した限定fixtureであり、全required経路や一般IRQ安全性の証明ではない。
+- required内容と未観測IRQ callerの対応、calleeをまたぐ再入の一般性、実メニューload・必要な場合の失敗load live caller、最終RAM配置は未確定。
 - Unit 6全体はまだPASSではない。
 
 現在の再開地点：
 
-- `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md`
-- `research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md`
-- `research/evidence/UNIT6_NMI_EXPOSURE_2026-10-02.json`
-- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows` — 現在進行中作業のtracking。2026-10-02のIssue運用変更後は作業ゲートとして扱わない。
+- `docs/work-briefs/UNIT6_CONTRACT_INTEGRATION_2026-10-02.md`
+- `checkpoints/UNIT6_INTERRUPT_BRANCHES_2026-10-02.md`
+- `research/confirmed/SFC_UNIT6_INTERRUPT_BRANCHES_2026-10-02.md`
+- `research/evidence/UNIT6_INTERRUPT_BRANCHES_2026-10-02.json`
+- Issue #5 `[Unit 6] Determine required-path NMI/IRQ reachability at helper windows` — 今回の成果反映後、ユーザー指示によりtrackingを終了。closeはUnit6 PASS・全技術課題解消を意味しない。
 
-一段overlay callと既知field stateでの限定NMI exposure確認は完了した。次は、必要なentry/native経路で未通過NMI分岐やIRQ有効化がhelperと重なるかを確認する。自然なNMIは今回のtimingでは待機loopへだけ復帰し、helper内の20か所はpending NMIを明示的に挟んだ試験である。一般interrupt安全性やUnit 6全体のPASSとは扱わない。
+今回のNMI満了分岐と限定戦闘IRQ ownershipの検証は完了した。次は既存の確認済み結果をminimal overlay contractへ統合し、approved planのUnit6 exitを評価する。未観測caller一覧や旧Issue本文を網羅することは目的にしない。追加検証は、必要な内容と結び付く具体的な残差が設計判断を変える場合に限定する。
 
 両helperは共有request tokenを使わず、slotを5回の書込みで更新する。既存required entryとlifecycle invalidationを保ち、ordinary returnは確認済み一段経路で原版engineに任せる。最終hook/RAM配置をこの限定証拠から確定しない。
 
