@@ -139,7 +139,9 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 6. 基準ROM等は記録されたSHA-256に一致するユーザー管理binaryを別途供給し、MesenCore等の実行基盤は新環境で構築する。
 7. work briefまたは最新checkpointに残された実行部分を継続する。
 
-まとまった委譲では、Chatが可能な静的解析・比較・既存証拠の統合・検証設計を先に済ませ、Work / CodexにはChatで閉じられなかった残差だけを渡す。詳細は `docs/work-briefs/README.md`。
+直接実行でまとまった委譲を行う場合は、Chatが可能な静的解析・比較・既存証拠の統合・検証設計を先に済ませ、Work / CodexにはChatで閉じられなかった残差だけを渡す。詳細は `docs/work-briefs/README.md`。
+
+Dots等へ案件運営を明示的に委任した場合も、同じrepo内の資料から再開する。委任時のモデル選択と前処理担当は [WORKFLOW](docs/operations/WORKFLOW.md) に従い、通常Chatの新規起動を必須にしない。直接実行するエージェントや委譲先が、上位repoやDotsのmemoryを読める必要はない。案件の技術条件・確定仕様・人間承認は変えず、この記載だけで自律実行を開始しない。
 
 旧来の長いHANDOFF、旧Work会話全文、9/11時点のresumeを再開の前提にしない。新しいprivate handoff bundleは、GitHubに置かない実験資材が後続作業に必要な場合だけ補助的に使用する。
 
@@ -180,7 +182,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 旧Work会話の一次ログは `archive/source-logs/ChatExport_2026-09-24.zip` として識別情報を管理する。
 
-これは正規仕様でも確認済み技術資料でもない。前後関係、後の訂正、失敗理由、offset/hash/filenameなどを調べる一次ログであり、確認済み成果は `research/confirmed/`、設計・計画・checkpoint台帳へ昇格して管理する。
+これは正規仕様でも確認済み技術事実でもない。前後関係、後の訂正、失敗理由、offset/hash/filenameなどを調べる一次ログであり、確認済み成果は `research/confirmed/`、設計・計画・checkpoint台帳へ昇格して管理する。
 
 ## GitHubへ登録する基準
 
