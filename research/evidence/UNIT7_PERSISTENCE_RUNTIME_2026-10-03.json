@@ -1,0 +1,164 @@
+{
+  "status": "PASS Unit 7 bounded runtime persistence/init/consumer validation",
+  "date": "2026-10-03",
+  "inputs": {
+    "original": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "poc": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749",
+    "state": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839",
+    "core": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+    "runner": "2a73052887a03dd111a19f6561c2828ca6f4ee16c94f1e85200e0429d3d6a743"
+  },
+  "scripts": {
+    "persistence": "71dd0e2c18605ed054d93a46200edfbaa3d8b9ad3e8fedb0f24c531fc8b93e95",
+    "init": "73b80bbf047ec9d67eda981289614cb1f7abe7c7bcf98d779e0f8a7f2bbc9306",
+    "consumer": "4da83ea307d06bdfd35f4d1a2f3fcc33a207f8933daf30bdfc6117b5b87fd067",
+    "replay_checker": "e57f22bb000518e83bb0ce486745b9f160e77cd48041ec60e33884068b16daa8"
+  },
+  "persistent": {
+    "flag": "B8",
+    "wram_byte": "10F9",
+    "nibble": "high",
+    "adjacent": "B9 low nibble sentinel D",
+    "cases": {
+      "b8_0_original": {
+        "saved_and_restored_byte": "0D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": false,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      },
+      "b8_0_poc": {
+        "saved_and_restored_byte": "0D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": true,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      },
+      "b8_1_original": {
+        "saved_and_restored_byte": "1D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": false,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      },
+      "b8_1_poc": {
+        "saved_and_restored_byte": "1D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": true,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      },
+      "b8_2_original": {
+        "saved_and_restored_byte": "2D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": false,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      },
+      "b8_2_poc": {
+        "saved_and_restored_byte": "2D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": true,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      },
+      "b8_3_original": {
+        "saved_and_restored_byte": "3D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": false,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      },
+      "b8_3_poc": {
+        "saved_and_restored_byte": "3D",
+        "b9_preserved": true,
+        "checksum_valid": true,
+        "terminator_valid": true,
+        "transient_cleared": true,
+        "return_success": true,
+        "runner_mz_zip_diagnostics": 3
+      }
+    }
+  },
+  "initialization": {
+    "entry": "00:818A",
+    "injected_before": "AD",
+    "returned_after": "00",
+    "pass": true
+  },
+  "consumer_masks": {
+    "bit0": "SHERYL_DONE (stage>=1)",
+    "bit1": "MAGIC_RETURN_READY (stage==2)",
+    "bit2": "MAGIC_DONE (stage==3)",
+    "reserved": "stage4..15 fail closed as FF",
+    "cases": {
+      "0": {
+        "mask": "00",
+        "expected": "00",
+        "pass": true
+      },
+      "1": {
+        "mask": "01",
+        "expected": "01",
+        "pass": true
+      },
+      "2": {
+        "mask": "03",
+        "expected": "03",
+        "pass": true
+      },
+      "3": {
+        "mask": "05",
+        "expected": "05",
+        "pass": true
+      },
+      "4": {
+        "mask": "FF",
+        "expected": "FF",
+        "pass": true
+      },
+      "15": {
+        "mask": "FF",
+        "expected": "FF",
+        "pass": true
+      }
+    }
+  },
+  "transient": {
+    "candidate": "7F:FF00..FF11",
+    "poc_load_clears": true,
+    "original_control_retains_fixture_values": true,
+    "adjacent_FF12_preserved": true
+  },
+  "consumer_fixture": {
+    "sha256": "e46b3edf59add5e2c16629d5282a96b2879d3851f188f8ff0429a0aa86a739cf",
+    "bytes": 2097152,
+    "code": "af f9 10 7e 4a 4a 4a 4a c9 00 f0 11 c9 01 f0 12 c9 02 f0 13 c9 03 f0 14 a9 ff 4c 31 80 a9 00 4c 31 80 a9 01 4c 31 80 a9 03 4c 31 80 a9 05 4c 31 80 ea 80 fd",
+    "stop": "30:8031"
+  },
+  "private_package_provenance": {
+    "unit6_handoff_zip_sha256_observed": "acb75455f5970eae23d38cc165e3ee6329363e712f5d08e355872c7d1f9fe02d",
+    "unit6_handoff_manifest_verified": "633/633",
+    "resume_zip_sha256_observed": "05839ef79fa46b824bb6b40c6487a310ffbe0d4b35fcbee0ef3d8569cd958ea1"
+  },
+  "limitations": [
+    "Synthetic native SAVE/LOAD entries, not menu traversal",
+    "Consumer helper is a bounded classifier for the selected storage semantics; full official event integration remains Unit 9",
+    "Existing PoC load hook also clears legacy FF41, but Unit 7 final transient allocation does not require FF41",
+    "Mesen emitted mz_zip_writer_add_file diagnostics on process shutdown in this container; target runner exits were zero and no Lua error/assertion occurred"
+  ]
+}
