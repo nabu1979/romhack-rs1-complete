@@ -400,3 +400,7 @@ remain covered only by their existing bounded fixtures.
 
 Evidence: `research/confirmed/SFC_UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md`.
 Restart: `checkpoints/UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md`.
+
+## 2026 10 02 overlay call and ordinary return update
+
+New Issue4 Acceptance A evidence is confirmed in `research/confirmed/SFC_UNIT6_OVERLAY_CALL_RUNTIME_2026-10-02.md`. A registered one-level overlay parent0407-equivalent calls overlay child041F-equivalent after original context creation, using A01A-only source authorization/installation; original A154/A168 selects the preserved parent once. This extends the original-child-only result without approving arbitrary provenance classification, nesting, reentry, RAM or production layout. Source context is naturally reconstructed from the advanced parent slot and ROM registration; no B385-retained request token or independent return hook is needed in that fixture. Next, use the actual direct-jump/call five-store windows and identify reachable observers as specified by the new checkpoint. Historical unresolved statements above are scoped to their dates; current WORKFLOW removes mandatory external review as a promotion gate.

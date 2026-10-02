@@ -77,3 +77,7 @@ No additional repeated/multi-level-unwind fixture is currently required by the r
 Start from this checkpoint and the confirmed evidence referenced by Issue #3. The immediate next work unit is the single `0407 → 041F`-equivalent overlay-call fixture described above.
 
 Recommended model: **GPT-6 Astra / High**, because the result determines the minimal hook boundary across source authorization, original call-context creation and parent-return semantics.
+
+## 2026 10 02 overlay child proof completed
+
+Issue4 now satisfies Acceptance A using new10-case runtime evidence. Original call context creation followed by A01A-only registered-source authorization/overlay-child installation succeeds, and original A154/A168 resumes the same parent once. No new B385/ordinary-return hook is used. The earlier table and proof gap above remain historical as of2026-10-01; current bounded responsibility status and next work are in `UNIT6_OVERLAY_CALL_RUNTIME_2026-10-02.md`. Unit6 remains in progress. Actual write-window inventory is static only; reachable interrupt/reentry observer evidence remains pending. Current WORKFLOW permits self-validated promotion without a separate review gate.

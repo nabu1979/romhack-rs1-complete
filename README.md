@@ -24,7 +24,7 @@ Unit 0〜5は、それぞれの承認済み研究・検証範囲でPASSしてい
 
 Unit 6では、追加event provenance、原版resolverへのforwarding、call/return ABI、context lifetimeを必要経路に限定して確認している。
 
-2026-10-01時点の最新確認：
+2026-10-02時点の最新確認：
 
 - 9/23の既知正常試作を基準に、追加会話終了後のnext-root生成と原版event系列のfallbackを実行比較済み。
 - 原版resolver入口 `00:A01A..A01F` のforwardingについて、原版ROMとPoCを10条件×2実行で比較。
@@ -41,19 +41,19 @@ Unit 6では、追加event provenance、原版resolverへのforwarding、call/re
 - WSC対象経路に必要なdirect jumpを限定5ケースで確認。原版低IDは既存resolverを維持し、追加側高IDはsource位置に基づく限定分岐で同じdepthのslotを置換する。対象経路からは追加の複数段unwind試験を現時点で要求しない。
 - 修正ROMでの低ID `00FF` を、パッチ有無×scope有無の補足4ケースで確認。比較境界のCPU・slot・live stackが一致し、終了時の全WRAM 131,072 bytesは4ケース全て同一。途中の使用済みstack 2 bytes／1 byteの差は記録し、途中も全WRAM一致とは扱わない。
 - 旧direct-jump checkpointの生trace・WRAM snapshot等、記録された35ファイルのhashと保存データcheckerを照合済み。GitHubのbuilderを検証時の正確な版へ戻し、記録hashとの不一致を解消した。
-- Issue #3のhook-role監査をChatレビュー済み。現在の責務分類は、authorized overlay entry＝required、direct-jump transition＝required、call transition＝requiredだがexact boundary未確定、`A01A` resolver dispatch＝conditional、ordinary return reconciliation＝conditional（確認済みoverlay→original子では原版engine sufficient）、lifecycle invalidation＝required。
+- Issue #3のhook-role監査をChatレビュー済み。その後、Issue #4の一段 `0407→041F` 相当を10ケースで自己検証しAcceptance Aを達成。原版のcall context生成後、`A01A` に自然に残る親cursor/end・target・depth・既存scopeと登録source metadataからoverlay childを認証・解決し、原版 `A154/A168` が同じoverlay parentへ一度だけ戻る。独立B385側hook・ordinary-return hookは追加していない。inactive・未登録source・original-bank controlは原版側へ委譲され、original002E controlの最終全WRAMは一致。途中の使用済みstack2 bytes差は保存し、途中も全WRAM一致とは扱わない。
 - 実メニューload、失敗load後の生きた親event復帰、interrupt/reentry、最終RAM配置は未確認。
 - Unit 6全体はまだPASSではない。
 
 現在の再開地点：
 
-- `checkpoints/UNIT6_HOOK_ROLE_AUDIT_2026-10-01.md`
-- `checkpoints/UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md`
-- `research/confirmed/SFC_UNIT6_PATCHED_LOW_ID_RUNTIME_2026-09-29.md`
+- `checkpoints/UNIT6_OVERLAY_CALL_RUNTIME_2026-10-02.md`
+- `research/confirmed/SFC_UNIT6_OVERLAY_CALL_RUNTIME_2026-10-02.md`
+- `research/evidence/UNIT6_TRANSITION_WINDOWS_2026-10-02.json`
 
-次は、reviewed公式経路に必要な1段overlay→overlay call `0407 → 041F` 相当を限定fixtureで確認する。原版にcall depth/context生成を任せた後の `A01A` 境界だけでsource authorizationとoverlay child解決まで成立するか、さらに独立return hookなしで原版 `A154/A168` により同じoverlay parentへ戻れるかを判定する。A01Aだけで成立しない場合も、それだけでB385側hook必須とは断定しない。
+一段overlay callの機構確認は完了した。次は、実際に残るdirect-jump/helperとA01A/helperの認証・5 byte slot更新windowについて、到達可能なNMI/IRQ・event再入・lifecycle observerを特定し、そのobserverが触れる状態だけをboundedで確認する。call218 bytesとdirect-jump76 bytesの実store位置は機械的に一覧化済みだが、interrupt/reentry安全性は未確認。
 
-このcall機構を絞った後に、実際に残るtransitionのinterrupt/reentry exposureを確認する。現行direct-jump helperは共有request tokenを使わず、slotを5回の書込みで更新するため、その実際のread/write windowが後続確認対象として残る。
+両helperは共有request tokenを使わず、slotを5回の書込みで更新する。既存required entryとlifecycle invalidationを保ち、ordinary returnは確認済み一段経路で原版engineに任せる。最終hook/RAM配置をこの限定証拠から確定しない。
 
 現在の作業順・終了条件・承認境界は `docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md` を基準とする。
 

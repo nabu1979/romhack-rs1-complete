@@ -1,0 +1,1288 @@
+{
+  "status": "CONFIRMED static candidate write-window inventory; interrupt reachability untested",
+  "method": "Decode generated helper instructions and enumerate actual slot writes; no emulator execution",
+  "shared_request_token": false,
+  "candidates": {
+    "direct_jump": {
+      "helper_sha256": "57aa0be28e3fd89a535b79a27fa22c6893c828ef575cbd8710dcc0e74de05ac8",
+      "helper_bytes": 76,
+      "source_sha256": "f0d984c10d66bf1812bfeaa8360fd62379b9ddc2f28096f9c93f2846f88abea5",
+      "source_hash_basis": "UTF-8 source bytes with CRLF normalized to LF",
+      "slot_write_count": 5,
+      "writes": [
+        {
+          "pc": "21BC21",
+          "after_pc": "21BC24",
+          "opcode": "8D",
+          "bytes": "8d9c12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129C",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC26",
+          "after_pc": "21BC29",
+          "opcode": "8D",
+          "bytes": "8d9d12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129D",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC2B",
+          "after_pc": "21BC2E",
+          "opcode": "8D",
+          "bytes": "8d9e12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129E",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC30",
+          "after_pc": "21BC33",
+          "opcode": "8D",
+          "bytes": "8d9f12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129F",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC35",
+          "after_pc": "21BC38",
+          "opcode": "8D",
+          "bytes": "8da012",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "0012A0",
+            "bytes": 1
+          }
+        }
+      ],
+      "first_store": "21BC21",
+      "after_last_store": "21BC38",
+      "sei_cli_in_helper": false,
+      "instructions": [
+        {
+          "pc": "21BC00",
+          "after_pc": "21BC01",
+          "opcode": "08",
+          "bytes": "08",
+          "instruction": "PHP",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC01",
+          "after_pc": "21BC02",
+          "opcode": "48",
+          "bytes": "48",
+          "instruction": "PHA",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC02",
+          "after_pc": "21BC06",
+          "opcode": "AF",
+          "bytes": "af10ff7f",
+          "instruction": "LDA long",
+          "read": "7FFF10",
+          "write": null
+        },
+        {
+          "pc": "21BC06",
+          "after_pc": "21BC08",
+          "opcode": "C9",
+          "bytes": "c95a",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC08",
+          "after_pc": "21BC0A",
+          "opcode": "D0",
+          "bytes": "d034",
+          "instruction": "BNE",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC0A",
+          "after_pc": "21BC0D",
+          "opcode": "AD",
+          "bytes": "ad9e12",
+          "instruction": "LDA absolute",
+          "read": "129E with DB",
+          "write": null
+        },
+        {
+          "pc": "21BC0D",
+          "after_pc": "21BC0F",
+          "opcode": "C9",
+          "bytes": "c922",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC0F",
+          "after_pc": "21BC11",
+          "opcode": "D0",
+          "bytes": "d02d",
+          "instruction": "BNE",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC11",
+          "after_pc": "21BC14",
+          "opcode": "AD",
+          "bytes": "ad9c12",
+          "instruction": "LDA absolute",
+          "read": "129C with DB",
+          "write": null
+        },
+        {
+          "pc": "21BC14",
+          "after_pc": "21BC16",
+          "opcode": "C9",
+          "bytes": "c920",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC16",
+          "after_pc": "21BC18",
+          "opcode": "D0",
+          "bytes": "d026",
+          "instruction": "BNE",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC18",
+          "after_pc": "21BC1B",
+          "opcode": "AD",
+          "bytes": "ad9d12",
+          "instruction": "LDA absolute",
+          "read": "129D with DB",
+          "write": null
+        },
+        {
+          "pc": "21BC1B",
+          "after_pc": "21BC1D",
+          "opcode": "C9",
+          "bytes": "c9ba",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC1D",
+          "after_pc": "21BC1F",
+          "opcode": "D0",
+          "bytes": "d01f",
+          "instruction": "BNE",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC1F",
+          "after_pc": "21BC21",
+          "opcode": "A9",
+          "bytes": "a900",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC21",
+          "after_pc": "21BC24",
+          "opcode": "8D",
+          "bytes": "8d9c12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129C",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC24",
+          "after_pc": "21BC26",
+          "opcode": "A9",
+          "bytes": "a9bd",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC26",
+          "after_pc": "21BC29",
+          "opcode": "8D",
+          "bytes": "8d9d12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129D",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC29",
+          "after_pc": "21BC2B",
+          "opcode": "A9",
+          "bytes": "a922",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC2B",
+          "after_pc": "21BC2E",
+          "opcode": "8D",
+          "bytes": "8d9e12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129E",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC2E",
+          "after_pc": "21BC30",
+          "opcode": "A9",
+          "bytes": "a901",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC30",
+          "after_pc": "21BC33",
+          "opcode": "8D",
+          "bytes": "8d9f12",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "00129F",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC33",
+          "after_pc": "21BC35",
+          "opcode": "A9",
+          "bytes": "a9bd",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC35",
+          "after_pc": "21BC38",
+          "opcode": "8D",
+          "bytes": "8da012",
+          "instruction": "STA absolute",
+          "read": null,
+          "write": {
+            "address": "0012A0",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BC38",
+          "after_pc": "21BC39",
+          "opcode": "68",
+          "bytes": "68",
+          "instruction": "PLA",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC39",
+          "after_pc": "21BC3A",
+          "opcode": "28",
+          "bytes": "28",
+          "instruction": "PLP",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC3A",
+          "after_pc": "21BC3E",
+          "opcode": "5C",
+          "bytes": "5ca5a000",
+          "instruction": "JML",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC3E",
+          "after_pc": "21BC3F",
+          "opcode": "68",
+          "bytes": "68",
+          "instruction": "PLA",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC3F",
+          "after_pc": "21BC40",
+          "opcode": "28",
+          "bytes": "28",
+          "instruction": "PLP",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC40",
+          "after_pc": "21BC42",
+          "opcode": "C9",
+          "bytes": "c904",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC42",
+          "after_pc": "21BC44",
+          "opcode": "90",
+          "bytes": "9004",
+          "instruction": "BCC",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC44",
+          "after_pc": "21BC48",
+          "opcode": "5C",
+          "bytes": "5c76a100",
+          "instruction": "JML",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BC48",
+          "after_pc": "21BC4C",
+          "opcode": "5C",
+          "bytes": "5c90a100",
+          "instruction": "JML",
+          "read": null,
+          "write": null
+        }
+      ]
+    },
+    "overlay_call": {
+      "helper_sha256": "d96a74f85c44002cd0e2c9c259441f1e94acb5f4f49dbb016bc11c767c5c5e80",
+      "helper_bytes": 218,
+      "source_sha256": "54785b2fc9651cb28adea5ebda84518c45d35e0b79ab98b5af657cfdc6ce98fe",
+      "source_hash_basis": "UTF-8 source bytes with CRLF normalized to LF",
+      "slot_write_count": 5,
+      "writes": [
+        {
+          "pc": "21BEB6",
+          "after_pc": "21BEB9",
+          "opcode": "99",
+          "bytes": "999c12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A4",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BEBB",
+          "after_pc": "21BEBE",
+          "opcode": "99",
+          "bytes": "999d12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A5",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BEC0",
+          "after_pc": "21BEC3",
+          "opcode": "99",
+          "bytes": "999e12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A6",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BEC5",
+          "after_pc": "21BEC8",
+          "opcode": "99",
+          "bytes": "999f12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A7",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BECA",
+          "after_pc": "21BECD",
+          "opcode": "99",
+          "bytes": "99a012",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A8",
+            "bytes": 1
+          }
+        }
+      ],
+      "first_store": "21BEB6",
+      "after_last_store": "21BECD",
+      "sei_cli_in_helper": false,
+      "instructions": [
+        {
+          "pc": "21BE00",
+          "after_pc": "21BE01",
+          "opcode": "08",
+          "bytes": "08",
+          "instruction": "PHP",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE01",
+          "after_pc": "21BE03",
+          "opcode": "C2",
+          "bytes": "c230",
+          "instruction": "REP #30",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE03",
+          "after_pc": "21BE04",
+          "opcode": "48",
+          "bytes": "48",
+          "instruction": "PHA",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE04",
+          "after_pc": "21BE06",
+          "opcode": "E2",
+          "bytes": "e220",
+          "instruction": "SEP #20",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE06",
+          "after_pc": "21BE08",
+          "opcode": "A3",
+          "bytes": "a303",
+          "instruction": "LDA stack relative",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE08",
+          "after_pc": "21BE0A",
+          "opcode": "29",
+          "bytes": "2930",
+          "instruction": "AND immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE0A",
+          "after_pc": "21BE0C",
+          "opcode": "C9",
+          "bytes": "c920",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE0C",
+          "after_pc": "21BE0E",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE0E",
+          "after_pc": "21BE11",
+          "opcode": "82",
+          "bytes": "82c100",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE11",
+          "after_pc": "21BE13",
+          "opcode": "C2",
+          "bytes": "c220",
+          "instruction": "REP #20",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE13",
+          "after_pc": "21BE14",
+          "opcode": "7B",
+          "bytes": "7b",
+          "instruction": "TDC",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE14",
+          "after_pc": "21BE17",
+          "opcode": "C9",
+          "bytes": "c90012",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE17",
+          "after_pc": "21BE19",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE19",
+          "after_pc": "21BE1C",
+          "opcode": "82",
+          "bytes": "82b600",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE1C",
+          "after_pc": "21BE1E",
+          "opcode": "E2",
+          "bytes": "e220",
+          "instruction": "SEP #20",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE1E",
+          "after_pc": "21BE1F",
+          "opcode": "8B",
+          "bytes": "8b",
+          "instruction": "PHB",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE1F",
+          "after_pc": "21BE20",
+          "opcode": "68",
+          "bytes": "68",
+          "instruction": "PLA",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE20",
+          "after_pc": "21BE22",
+          "opcode": "C9",
+          "bytes": "c900",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE22",
+          "after_pc": "21BE24",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE24",
+          "after_pc": "21BE27",
+          "opcode": "82",
+          "bytes": "82ab00",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE27",
+          "after_pc": "21BE2B",
+          "opcode": "AF",
+          "bytes": "af10ff7f",
+          "instruction": "LDA long",
+          "read": "7FFF10",
+          "write": null
+        },
+        {
+          "pc": "21BE2B",
+          "after_pc": "21BE2D",
+          "opcode": "C9",
+          "bytes": "c95a",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE2D",
+          "after_pc": "21BE2F",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE2F",
+          "after_pc": "21BE32",
+          "opcode": "82",
+          "bytes": "82a000",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE32",
+          "after_pc": "21BE36",
+          "opcode": "AF",
+          "bytes": "af11ff7f",
+          "instruction": "LDA long",
+          "read": "7FFF11",
+          "write": null
+        },
+        {
+          "pc": "21BE36",
+          "after_pc": "21BE38",
+          "opcode": "C9",
+          "bytes": "c903",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE38",
+          "after_pc": "21BE3A",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE3A",
+          "after_pc": "21BE3D",
+          "opcode": "82",
+          "bytes": "829500",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE3D",
+          "after_pc": "21BE41",
+          "opcode": "AF",
+          "bytes": "af9b1200",
+          "instruction": "LDA long",
+          "read": "00129B",
+          "write": null
+        },
+        {
+          "pc": "21BE41",
+          "after_pc": "21BE43",
+          "opcode": "C9",
+          "bytes": "c901",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE43",
+          "after_pc": "21BE45",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE45",
+          "after_pc": "21BE48",
+          "opcode": "82",
+          "bytes": "828a00",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE48",
+          "after_pc": "21BE4B",
+          "opcode": "E0",
+          "bytes": "e01f04",
+          "instruction": "CPX immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE4B",
+          "after_pc": "21BE4D",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE4D",
+          "after_pc": "21BE50",
+          "opcode": "82",
+          "bytes": "828200",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE50",
+          "after_pc": "21BE53",
+          "opcode": "C0",
+          "bytes": "c00800",
+          "instruction": "CPY immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE53",
+          "after_pc": "21BE55",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE55",
+          "after_pc": "21BE58",
+          "opcode": "82",
+          "bytes": "827a00",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE58",
+          "after_pc": "21BE5C",
+          "opcode": "AF",
+          "bytes": "af9c1200",
+          "instruction": "LDA long",
+          "read": "00129C",
+          "write": null
+        },
+        {
+          "pc": "21BE5C",
+          "after_pc": "21BE5E",
+          "opcode": "C9",
+          "bytes": "c983",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE5E",
+          "after_pc": "21BE60",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE60",
+          "after_pc": "21BE63",
+          "opcode": "82",
+          "bytes": "826f00",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE63",
+          "after_pc": "21BE67",
+          "opcode": "AF",
+          "bytes": "af9d1200",
+          "instruction": "LDA long",
+          "read": "00129D",
+          "write": null
+        },
+        {
+          "pc": "21BE67",
+          "after_pc": "21BE69",
+          "opcode": "C9",
+          "bytes": "c9ba",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE69",
+          "after_pc": "21BE6B",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE6B",
+          "after_pc": "21BE6E",
+          "opcode": "82",
+          "bytes": "826400",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE6E",
+          "after_pc": "21BE72",
+          "opcode": "AF",
+          "bytes": "af9e1200",
+          "instruction": "LDA long",
+          "read": "00129E",
+          "write": null
+        },
+        {
+          "pc": "21BE72",
+          "after_pc": "21BE74",
+          "opcode": "C9",
+          "bytes": "c922",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE74",
+          "after_pc": "21BE76",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE76",
+          "after_pc": "21BE79",
+          "opcode": "82",
+          "bytes": "825900",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE79",
+          "after_pc": "21BE7D",
+          "opcode": "AF",
+          "bytes": "af9f1200",
+          "instruction": "LDA long",
+          "read": "00129F",
+          "write": null
+        },
+        {
+          "pc": "21BE7D",
+          "after_pc": "21BE7F",
+          "opcode": "C9",
+          "bytes": "c984",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE7F",
+          "after_pc": "21BE81",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE81",
+          "after_pc": "21BE84",
+          "opcode": "82",
+          "bytes": "824e00",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE84",
+          "after_pc": "21BE88",
+          "opcode": "AF",
+          "bytes": "afa01200",
+          "instruction": "LDA long",
+          "read": "0012A0",
+          "write": null
+        },
+        {
+          "pc": "21BE88",
+          "after_pc": "21BE8A",
+          "opcode": "C9",
+          "bytes": "c9ba",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE8A",
+          "after_pc": "21BE8C",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE8C",
+          "after_pc": "21BE8F",
+          "opcode": "82",
+          "bytes": "824300",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE8F",
+          "after_pc": "21BE93",
+          "opcode": "AF",
+          "bytes": "af80ba22",
+          "instruction": "LDA long",
+          "read": "22BA80",
+          "write": null
+        },
+        {
+          "pc": "21BE93",
+          "after_pc": "21BE95",
+          "opcode": "C9",
+          "bytes": "c91b",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE95",
+          "after_pc": "21BE97",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE97",
+          "after_pc": "21BE9A",
+          "opcode": "82",
+          "bytes": "823800",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BE9A",
+          "after_pc": "21BE9E",
+          "opcode": "AF",
+          "bytes": "af81ba22",
+          "instruction": "LDA long",
+          "read": "22BA81",
+          "write": null
+        },
+        {
+          "pc": "21BE9E",
+          "after_pc": "21BEA0",
+          "opcode": "C9",
+          "bytes": "c904",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEA0",
+          "after_pc": "21BEA2",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEA2",
+          "after_pc": "21BEA5",
+          "opcode": "82",
+          "bytes": "822d00",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEA5",
+          "after_pc": "21BEA9",
+          "opcode": "AF",
+          "bytes": "af82ba22",
+          "instruction": "LDA long",
+          "read": "22BA82",
+          "write": null
+        },
+        {
+          "pc": "21BEA9",
+          "after_pc": "21BEAB",
+          "opcode": "C9",
+          "bytes": "c91f",
+          "instruction": "CMP immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEAB",
+          "after_pc": "21BEAD",
+          "opcode": "F0",
+          "bytes": "f003",
+          "instruction": "BEQ",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEAD",
+          "after_pc": "21BEB0",
+          "opcode": "82",
+          "bytes": "822200",
+          "instruction": "BRL",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEB0",
+          "after_pc": "21BEB2",
+          "opcode": "C2",
+          "bytes": "c230",
+          "instruction": "REP #30",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEB2",
+          "after_pc": "21BEB3",
+          "opcode": "68",
+          "bytes": "68",
+          "instruction": "PLA",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEB3",
+          "after_pc": "21BEB4",
+          "opcode": "28",
+          "bytes": "28",
+          "instruction": "PLP",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEB4",
+          "after_pc": "21BEB6",
+          "opcode": "A9",
+          "bytes": "a980",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEB6",
+          "after_pc": "21BEB9",
+          "opcode": "99",
+          "bytes": "999c12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A4",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BEB9",
+          "after_pc": "21BEBB",
+          "opcode": "A9",
+          "bytes": "a9bb",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEBB",
+          "after_pc": "21BEBE",
+          "opcode": "99",
+          "bytes": "999d12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A5",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BEBE",
+          "after_pc": "21BEC0",
+          "opcode": "A9",
+          "bytes": "a922",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEC0",
+          "after_pc": "21BEC3",
+          "opcode": "99",
+          "bytes": "999e12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A6",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BEC3",
+          "after_pc": "21BEC5",
+          "opcode": "A9",
+          "bytes": "a981",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BEC5",
+          "after_pc": "21BEC8",
+          "opcode": "99",
+          "bytes": "999f12",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A7",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BEC8",
+          "after_pc": "21BECA",
+          "opcode": "A9",
+          "bytes": "a9bb",
+          "instruction": "LDA immediate",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BECA",
+          "after_pc": "21BECD",
+          "opcode": "99",
+          "bytes": "99a012",
+          "instruction": "STA absolute Y",
+          "read": null,
+          "write": {
+            "address": "0012A8",
+            "bytes": 1
+          }
+        },
+        {
+          "pc": "21BECD",
+          "after_pc": "21BECE",
+          "opcode": "BB",
+          "bytes": "bb",
+          "instruction": "TYX",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BECE",
+          "after_pc": "21BED2",
+          "opcode": "5C",
+          "bytes": "5c70a000",
+          "instruction": "JML",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BED2",
+          "after_pc": "21BED4",
+          "opcode": "C2",
+          "bytes": "c230",
+          "instruction": "REP #30",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BED4",
+          "after_pc": "21BED5",
+          "opcode": "68",
+          "bytes": "68",
+          "instruction": "PLA",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BED5",
+          "after_pc": "21BED6",
+          "opcode": "28",
+          "bytes": "28",
+          "instruction": "PLP",
+          "read": null,
+          "write": null
+        },
+        {
+          "pc": "21BED6",
+          "after_pc": "21BEDA",
+          "opcode": "5C",
+          "bytes": "5c00b221",
+          "instruction": "JML",
+          "read": null,
+          "write": null
+        }
+      ]
+    }
+  },
+  "not_proven": [
+    "NMI or IRQ reaches a slot/provenance observer in these windows",
+    "Reentrant event dispatch or lifecycle change is reachable in these windows",
+    "Atomicity, general interrupt safety, final RAM or production hook placement"
+  ]
+}

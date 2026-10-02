@@ -1,0 +1,109 @@
+{
+  "poc_to_baseline_differences": [
+    {
+      "start_file_offset": "007FDC",
+      "end_exclusive": "007FE0",
+      "bytes": 4,
+      "before": "a0 06 5f f9",
+      "after": "23 16 dc e9"
+    },
+    {
+      "start_file_offset": "0F292C",
+      "end_exclusive": "0F2930",
+      "bytes": 4,
+      "before": "ff ff ff ff",
+      "after": "1b 04 1f 15"
+    },
+    {
+      "start_file_offset": "113900",
+      "end_exclusive": "113904",
+      "bytes": 4,
+      "before": "ff ff ff ff",
+      "after": "1b 00 2e 15"
+    },
+    {
+      "start_file_offset": "113A80",
+      "end_exclusive": "113A84",
+      "bytes": 4,
+      "before": "ff ff ff ff",
+      "after": "1b 04 1f 15"
+    },
+    {
+      "start_file_offset": "113A90",
+      "end_exclusive": "113A94",
+      "bytes": 4,
+      "before": "ff ff ff ff",
+      "after": "1b 04 1f 15"
+    },
+    {
+      "start_file_offset": "113B80",
+      "end_exclusive": "113B81",
+      "bytes": 1,
+      "before": "ff",
+      "after": "15"
+    }
+  ],
+  "baseline_to_candidate_differences": [
+    {
+      "start_file_offset": "00201C",
+      "end_exclusive": "00201D",
+      "bytes": 1,
+      "before": "b2",
+      "after": "be"
+    },
+    {
+      "start_file_offset": "007FDC",
+      "end_exclusive": "007FE0",
+      "bytes": 4,
+      "before": "23 16 dc e9",
+      "after": "80 94 7f 6b"
+    },
+    {
+      "start_file_offset": "10BE00",
+      "end_exclusive": "10BE29",
+      "bytes": 41,
+      "before": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+      "after": "08 c2 30 48 e2 20 a3 03 29 30 c9 20 f0 03 82 c1 00 c2 20 7b c9 00 12 f0 03 82 b6 00 e2 20 8b 68 c9 00 f0 03 82 ab 00 af 10"
+    },
+    {
+      "start_file_offset": "10BE2A",
+      "end_exclusive": "10BE34",
+      "bytes": 10,
+      "before": "ff ff ff ff ff ff ff ff ff ff",
+      "after": "7f c9 5a f0 03 82 a0 00 af 11"
+    },
+    {
+      "start_file_offset": "10BE35",
+      "end_exclusive": "10BEDA",
+      "bytes": 165,
+      "before": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+      "after": "7f c9 03 f0 03 82 95 00 af 9b 12 00 c9 01 f0 03 82 8a 00 e0 1f 04 f0 03 82 82 00 c0 08 00 f0 03 82 7a 00 af 9c 12 00 c9 83 f0 03 82 6f 00 af 9d 12 00 c9 ba f0 03 82 64 00 af 9e 12 00 c9 22 f0 03 82 59 00 af 9f 12 00 c9 84 f0 03 82 4e 00 af a0 12 00 c9 ba f0 03 82 43 00 af 80 ba 22 c9 1b f0 03 82 38 00 af 81 ba 22 c9 04 f0 03 82 2d 00 af 82 ba 22 c9 1f f0 03 82 22 00 c2 30 68 28 a9 80 99 9c 12 a9 bb 99 9d 12 a9 22 99 9e 12 a9 81 99 9f 12 a9 bb 99 a0 12 bb 5c 70 a0 00 c2 30 68 28 5c 00 b2 21"
+    }
+  ],
+  "unchanged_ranges": {
+    "original_call": {
+      "start": "003385",
+      "end_exclusive": "0033A0",
+      "sha256": "74f227e10a389739e367d7e6bc4d79891346c0fe84e88af02c0113a324c69b41",
+      "bytes": "fa 20 6b a1 48 20 6b a1 48 20 d3 a3 68 85 1c 68 85 1d e6 9b a6 1c 20 f7 9f 4c a5"
+    },
+    "context_creation": {
+      "start": "001FF7",
+      "end_exclusive": "00201A",
+      "sha256": "cbf7d591ff3b589f944275a95086e0314b27c855ae81f09126f8ab53865bfba1",
+      "bytes": "5a ad 98 12 8d 96 12 9c e9 12 a5 9b 85 1c 64 1d 06 1c 06 1c 06 1c a4 1c 86 1f 06 1f 26 20 20 1a a0 7a 60"
+    },
+    "ordinary_return": {
+      "start": "002154",
+      "end_exclusive": "00216B",
+      "sha256": "0e1adfb36cdc8b565f8e4539f0b338e7427e0d209e551f78182d5236e67e9b8c",
+      "bytes": "3a 85 9b 85 1c 06 1c 06 1c 06 1c 64 1d a6 1c 20 e4 a3 f0 ea 4c a5 a0"
+    },
+    "fetch_cursor_end": {
+      "start": "0023C6",
+      "end_exclusive": "0023F6",
+      "sha256": "d89339615c13daef44e569045b8f5c3971f9b2e49c25cebf77be68bce97ca2a9",
+      "bytes": "b5 9e 48 ab a1 9c 48 a9 00 48 ab 68 60 5a b4 9c c8 94 9c 30 08 b5 9d 09 80 95 9d f6 9e 7a b5 9d d5 a0 d0 04 b5 9c d5 9f 60 b9 13 16 29 0f c9 01"
+    }
+  }
+}
