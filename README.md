@@ -69,10 +69,19 @@ Confirmed:
 - `research/confirmed/SFC_UNIT9_SHERYL_GATE_REWARD_RUNTIME_2026-10-03.md`
 - `research/evidence/UNIT9_SHERYL_GATE_REWARD_RUNTIME_2026-10-03.json`
 
+二択のnative-input接続もbounded PASS（2026-10-03）。既存map02位置から通常入力で会話・公式説明・二択へ入り、上段承諾と「下→上→承諾」は原版戦闘初期化入口 `02:8000` へ、下段中止は両窓を閉じてfieldへ戻る。無入力90 framesは待機を維持する。選択値・CPU entry・event cursorの強制は行っていない。
+
+中止時は所持品とB8/B9を保持し、古い勝利bitが残っていてもpostbattle textへ進まない。6組の対象外比較はCPU/live stack一致、その他WRAM一致。使用済みstack5 bytesの差はNMI復帰先とhelper push/popの証拠を記録した。
+
+これは会話／選択からbattle **入口まで**の確認。変更後fixtureのcombat、勝利／敗北、報酬、postbattle往復は未確認。歴史的PoCのFF20..FF41をproduction配置へ採用したものではない。
+
+- `research/confirmed/SFC_UNIT9_SHERYL_CHOICE_RUNTIME_2026-10-03.md`
+- `research/evidence/UNIT9_SHERYL_CHOICE_RUNTIME_2026-10-03.json`
+- `checkpoints/UNIT9_SHERYL_CHOICE_RUNTIME_2026-10-03.md`
+
 Unit 9で残る主対象：
 
 - 確認済み7石／空き枠gateの実Sheryl dialogue skeletonへの接続
-- 2択の承諾／中止UIとcontrol flow
 - 勝利時だけ確認済みDiamond報酬処理を実行する接続
 - 敗北／abort時に報酬・B8更新を行わないことの保証
 - B8によるofficial revisit text／再訪・再戦分岐の実event接続
@@ -147,7 +156,6 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
 - 確認済み7石／空き枠gateの既存Sheryl skeletonへの接続
-- 承諾／中止分岐
 - 勝利時限定の確認済みDiamond報酬処理の接続
 - 敗北／abort時の非付与保証
 - 完了状態とofficial revisit／再戦抑止の実event接続
