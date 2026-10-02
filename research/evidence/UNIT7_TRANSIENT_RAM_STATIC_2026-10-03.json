@@ -1,0 +1,122 @@
+{
+  "status": "PASS bounded static transient-RAM candidate audit; runtime/global-proof limits remain",
+  "date": "2026-10-03",
+  "rom": {
+    "bytes": 1048576,
+    "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+  },
+  "selected_candidate": {
+    "range": "7F:FF00..FF11",
+    "bytes": 18,
+    "battle_context": "7F:FF00..FF0F",
+    "overlay_scope": "7F:FF10..FF11",
+    "removed_legacy_backup": "7F:FF20..FF41",
+    "reason": "Unit 6 required-path contract no longer requires the 9/23 parent-backup payload/valid mark; original event slots and A154/A168 unwind preserve the required one-level parent."
+  },
+  "direct_control_flow_audit": {
+    "vectors": {
+      "reset": "00:811B",
+      "nmi": "00:8488",
+      "irq": "00:898F"
+    },
+    "method": "LoROM 65816 direct-control-flow decode from reset plus NMI/IRQ with all M/X combinations at interrupt entry; follows direct branches/calls/jumps and explores PLP M/X ambiguity; stops at indirect jumps/returns.",
+    "decoded_states": 18506,
+    "unique_instruction_starts": 12691,
+    "instruction_length_conflict_starts": 69,
+    "reachable_long_bank7f_base_at_or_above_f000": [],
+    "reachable_absolute_low16_ff00_ff41": [
+      {
+        "cpu": "01:EF40",
+        "instruction": "BD 00 FF / LDA $FF00,X",
+        "actual_bank": "7E",
+        "basis": "01:EF27..EF2B executes PHB; LDA #$7E; PHA; PLB before the access"
+      }
+    ],
+    "limit": "Direct CFG does not enumerate every possible indirect-dispatch target; dynamic required-path evidence is used as a complement, not replaced."
+  },
+  "reachable_block_moves_to_bank7f": [
+    {
+      "cpu": "00:81AD",
+      "bytes": "54 7F 7F",
+      "destination": "7F:0002..FFFF",
+      "role": "reset clear propagation from zero seed at 7F:0000",
+      "candidate_effect": "intended zero initialization"
+    },
+    {
+      "cpu": "00:8206",
+      "bytes": "54 7F 00",
+      "destination": "7F:0708..0927",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "00:8214",
+      "bytes": "54 7F 00",
+      "destination": "7F:0928..0B47",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "00:8CAB",
+      "bytes": "54 7F 7F",
+      "destination": "7F:0209..0587",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "00:9AA2",
+      "bytes": "54 7F 7F",
+      "destination": "7F:0012..01CF",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "00:9F86",
+      "bytes": "54 7F 7F",
+      "destination": "7F:0B4A..2B47",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "00:C73D",
+      "bytes": "54 7F 7F",
+      "destination": "bounded by callers to <=7F:2B47",
+      "basis": "00:C708 selects X=0B48 or1348, calls C728, then calls again after adding1000; C728 copies 07FE bytes to X+2",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "01:D1C0/01:D1DC",
+      "bytes": "54 7F 0D / 54 7F 0E",
+      "destination": "7F:AC00..DDFF",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "01:D213/01:D22D",
+      "bytes": "54 7F 0D / 54 7F 0E",
+      "destination": "7F:DE00..DFFF",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "01:D26E/01:D28A",
+      "bytes": "54 7F 0D / 54 7F 0E",
+      "destination": "7F:A000..A7FF",
+      "candidate_effect": "none"
+    },
+    {
+      "cpu": "03:8BE2",
+      "bytes": "54 7F 03",
+      "destination": "7F:2B50..2B78",
+      "candidate_effect": "none"
+    }
+  ],
+  "existing_dynamic_complements": [
+    "checkpoints/SFC_context_memory_checkpoint_2026-09-15.md: no access to 7F:F000..FFFF in the reviewed 251-frame field/contact/start window",
+    "research/confirmed/SFC_CONTEXT_MEMORY_LIFECYCLE_2026-09-15.md: reset clear sufficient; save does not persist candidate; explicit lifecycle clear tested",
+    "research/confirmed/SFC_UNIT6_SCOPE_LOAD_RUNTIME_2026-09-29.md: load clears FF00..FF11 before validity/checksum completion in the PoC while retaining unrelated payload/sentinels",
+    "research/confirmed/SFC_UNIT6_NMI_EXPOSURE_2026-10-02.md: no observed NMI access to 7F:FF00..FF41 around real helper write windows",
+    "research/confirmed/SFC_UNIT6_INTERRUPT_BRANCHES_2026-10-02.md: no observed event/lifecycle reentry or protected-range NMI access in the completed branch supplement"
+  ],
+  "promotion_boundary": {
+    "static_result": "7F:FF00..FF11 is the preferred final transient candidate for the reviewed required paths",
+    "not_claimed": [
+      "universal proof that every indirect native dispatch in the entire game can never touch the range",
+      "final production seed policy for FF08..FF09",
+      "Unit 7 PASS without persistence/runtime consumer validation"
+    ]
+  }
+}
