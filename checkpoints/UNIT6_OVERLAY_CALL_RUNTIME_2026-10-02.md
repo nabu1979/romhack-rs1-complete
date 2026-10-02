@@ -42,3 +42,7 @@ For reproduction, use the commands in the confirmed report and private source pa
 
 
 Private handoff: `RS1_UNIT6_ISSUE4_CONFIRMED_2026-10-02.zip`, SHA256 `ec232bdb763f4acc68f7e816bfa9d7c9e596864378a9f223c5cb60ca6b7f8522`, 6413601 bytes, 247 manifest payload files; CRC/hash checks PASS. Contains indispensable source probe/state and raw evidence; excludes original ROMs, generated ROMs, emulator binaries and bulk source. HANDOFF.md records restoration of generated ROMs before frozen verification.
+
+## Continuation completed later on2026-10-02
+
+The actual-window NMI continuation is now self-validated in `checkpoints/UNIT6_NMI_EXPOSURE_2026-10-02.md`:24 cases,512 returns,20 scheduled points. This supersedes the next-work paragraph above while preserving the completed Issue4 evidence and its private bundle. Unobserved handler paths/IRQ relevance remain open; Unit6 is not PASS.

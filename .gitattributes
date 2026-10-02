@@ -4,3 +4,5 @@ tools/unit6_overlay_call_probe.lua text eol=lf
 tools/mesen_windows_headless_runner.py text eol=lf
 tools/extract_mesen_windows_core.py text eol=lf
 tools/unit6_transition_windows.py text eol=lf
+tools/unit6_interrupt_probe.lua text eol=lf
+tools/unit6_interrupt_replay.py text eol=lf
