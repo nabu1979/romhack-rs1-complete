@@ -1,6 +1,7 @@
 # Work brief 運用
 
-2026-10-02 作成
+2026-10-02 作成  
+2026-10-02 委任実行時の前処理担当を補足
 
 ## 目的
 
@@ -9,6 +10,8 @@
 この層の主目的は、Work / Codex の開始時に同じ資料を読み直したり、Chatで可能だった探索を繰り返したりするコストを減らすことにある。
 
 Issueの代替となるタスク管理表ではなく、confirmed資料の代替でもない。
+
+本書の「Chat」を前処理担当とする説明は、直接実行の基準である。ユーザーが案件運営を明示的に委任した場合は、orchestrator自身または利用可能な実行主体が同じ前処理を担ってよく、通常Chatの新規起動を必須にしない。選択権限と承認境界は [WORKFLOW](../operations/WORKFLOW.md) に従う。実際の担当主体と実施済み内容を区別して記録し、briefだけで委譲先が開始できるよう、必要な案件情報をこのrepoへ残す。上位repoやorchestratorのmemoryを読むことは要求しない。
 
 ## Chat-first 原則
 
@@ -63,7 +66,8 @@ docs/work-briefs/UNIT7_PERSISTENT_FLAGS_2026-10-xx.md
    - relevant confirmed資料
    - private bundle / ROM / state identity
 
-3. **Chatで実施済み**
+3. **前処理で実施済み**
+   - 実施主体（Chat、委任されたorchestrator等）
    - 静的解析
    - 比較
    - 除外済み経路
@@ -79,7 +83,7 @@ docs/work-briefs/UNIT7_PERSISTENT_FLAGS_2026-10-xx.md
    - 有力仮説と反証条件を示す
 
 6. **Remaining unknown**
-   - Chatでは閉じられなかった未知だけを残す
+   - 前処理では閉じられなかった未知だけを残す
 
 7. **High-value starting points**
    - 最初に見るべきaddress / source / fixture / trace
