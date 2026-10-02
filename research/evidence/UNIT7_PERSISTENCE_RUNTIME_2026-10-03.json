@@ -11,8 +11,7 @@
   "scripts": {
     "persistence": "71dd0e2c18605ed054d93a46200edfbaa3d8b9ad3e8fedb0f24c531fc8b93e95",
     "init": "73b80bbf047ec9d67eda981289614cb1f7abe7c7bcf98d779e0f8a7f2bbc9306",
-    "consumer": "4da83ea307d06bdfd35f4d1a2f3fcc33a207f8933daf30bdfc6117b5b87fd067",
-    "replay_checker": "e57f22bb000518e83bb0ce486745b9f160e77cd48041ec60e33884068b16daa8"
+    "consumer": "4da83ea307d06bdfd35f4d1a2f3fcc33a207f8933daf30bdfc6117b5b87fd067"
   },
   "persistent": {
     "flag": "B8",
