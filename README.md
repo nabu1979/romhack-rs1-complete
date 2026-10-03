@@ -103,13 +103,22 @@ Confirmed:
 
 - `research/confirmed/SFC_UNIT9_SHERYL_REVISIT_2026-10-03.md`
 - `research/evidence/UNIT9_SHERYL_REVISIT_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_REVISIT_2026-10-03.md`
+- `checkpoints/UNIT9_SHERYL_REVISIT_2026-10-03.md`（満杯・再訪の履歴／再現）
+
+光のダイアモンドE4の定義・native装備・限定効果もbounded PASS（2026-10-03）。公式WSC定義との差分は先頭byteの`0D→1D`だけで、原版の耐性OR分岐を有効にする。原版装備メニューで指へ装着し、defense7と耐性`8001`を計算・native battle actorへ転送した。既存D3と所持のみの対照は不変。原版ダークウェブ`85:06`は739→0 damage、非該当光術`84:00`は359→359、original mana cost9/1も確認。14 runtime exits0、最終verify-only PASS。値は限定fixtureの測定値であり、WSC damage magnitudeや全効果の一致とは扱わない。
+
+2 MiB維持、追加配置0 bytes。revisit predecessorからの変更はE4 definition1 byteとchecksum2 bytesだけで、共通driver・他装備・既存helpers・expansion payloadは全て同一。新しい統合fixtureのSHA-256は`597817401c5f76bab4ed373c1068d7d4b4b96cf29c4c35e97120f31dfc34ec6e`。
+
+- `research/confirmed/SFC_UNIT9_DIAMOND_E4_2026-10-03.md`
+- `research/evidence/UNIT9_DIAMOND_E4_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_DIAMOND_E4_2026-10-03.md`
+
+次の限定作業は、実際のnative LOADで追加戦闘／event contextを破棄した場合の非付与・復帰寿命確認。今回のE4工程はここで停止する。
 
 Unit 9で残る主対象：
 
 - 実際のLOAD／逃走／中断時の非付与・状態寿命・保護確認
 - 通常の接近・会話導線
-- 光のダイアモンドの装備定義・効果
 - 魔の島／魔のエメラルド統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
 - gameplay/menu levelのsave behavior
@@ -180,7 +189,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 - 実際のLOAD／逃走／中断時の非付与・保護確認
 - 通常の接近・会話導線
-- 光のダイアモンドの装備定義と効果
+- 光のダイアモンドは定義・native装備・限定効果対照がbounded PASS。未実行の状態効果／他術の網羅確認やWSC実測比較は未確認事項として保持する。
 - 魔の島／魔のエメラルドのSFC統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
 - 統合回帰・save/reload・原版保護確認
