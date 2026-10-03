@@ -1,0 +1,1757 @@
+{
+  "status": "PASS bounded actual native reset-to-LOAD abandonment",
+  "base_commit": "cd13bc82d01778a4798d49b728c57018c0e1cb2e",
+  "inputs": {
+    "poc": {
+      "bytes": 2097152,
+      "sha256": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749"
+    },
+    "sfc": {
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "wsc": {
+      "bytes": 4194304,
+      "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+    },
+    "field": {
+      "bytes": 143051,
+      "sha256": "7da74716332503e8b1829dcd06ef853edbccb91a130c4b78526f54065bb2bc37"
+    },
+    "choice": {
+      "bytes": 142916,
+      "sha256": "19c978212600e54e4c42990cd392385a17fd9733f753a0bab659b02e7ab18373"
+    },
+    "battle": {
+      "bytes": 140333,
+      "sha256": "be90b8227582318da075596e15c616469d9050c02f30484be484a5b6a070756d"
+    },
+    "core": {
+      "bytes": 146887344,
+      "sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57"
+    },
+    "runner": {
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    }
+  },
+  "build": {
+    "parent_sha256": "2e73210d552270dbcb8600ab983dd4dd4ddd65905b62f3806cc61436b662f117",
+    "output_sha256": "597817401c5f76bab4ed373c1068d7d4b4b96cf29c4c35e97120f31dfc34ec6e",
+    "definition_offset": 975092,
+    "wsc_definition_offset": 1921156,
+    "before": "0D 01 80 01 00",
+    "after": "1D 01 80 01 00",
+    "changed_offsets": [
+      "007FDC",
+      "007FDE",
+      "0EE0F4"
+    ],
+    "extra_allocated_bytes": 0,
+    "common_driver_and_expansion_unchanged": true,
+    "parent": {
+      "base_reward_sha256": "bc35a2a7a31c22d2a131069c5f8c498e126ff725972caff65cf6d2e451261c15",
+      "output_sha256": "2e73210d552270dbcb8600ab983dd4dd4ddd65905b62f3806cc61436b662f117",
+      "official_sources": {
+        "0401": {
+          "descriptor": 315400,
+          "descriptor_sha256": "0b2dfc1c79d73fa16218982e7b037ee250f03229328124e1c8bb838a2c55857e",
+          "offset": 759568,
+          "bytes": 31,
+          "sha256": "dc3cc098da516e55649dfb3d5fc08a28a20c04b8d82af37d12655dac7c9437eb"
+        },
+        "0415": {
+          "descriptor": 315560,
+          "descriptor_sha256": "286175b1efa82b1e2555ec3d2af87a8e704571aa2b901380c9b8df90e3eea4df",
+          "offset": 696662,
+          "bytes": 24,
+          "sha256": "fb26a2e76ff334bc14701a931bea787babbf2fa3e15e28e7f0652bd76291da55"
+        },
+        "0416": {
+          "descriptor": 315568,
+          "descriptor_sha256": "1945bff279f77ce6c9dd44ac3cb7d898c933a97c05a7847335aacfcfcecca9bd",
+          "offset": 697658,
+          "bytes": 18,
+          "sha256": "2b1c1533cbbb9de71aad7fb8c577518139560523aef37cf71959898488246632"
+        },
+        "0417": {
+          "descriptor": 315576,
+          "descriptor_sha256": "d3b028682d8786d6834a1b352b4cd5c3305694fc39ae1169948dea5623c2cc23",
+          "offset": 761824,
+          "bytes": 18,
+          "sha256": "ed50dbda179e124c18181a3e237cab97813e867749ae6f6c800cde915d886897"
+        },
+        "041D": {
+          "descriptor": 315624,
+          "descriptor_sha256": "82ad4b58c9c821895dac06bfe58f4252b9ee3ad014617fcf81b06e1c30e6f7ec",
+          "offset": 756680,
+          "bytes": 46,
+          "sha256": "123a0dcfec12905d35795b19d40ba36929fe955709e0ef24b2e892bfb7100056"
+        },
+        "045A": {
+          "descriptor": 316112,
+          "descriptor_sha256": "5db879545d0aed08b76cc9dcddc8b25c60d9dff997a5013f63fd90839107091d",
+          "offset": 763564,
+          "bytes": 5,
+          "sha256": "3598a5076b2b872e78668c692323b2b373558e1d48cc9b3b49cec08678f1926b"
+        },
+        "revisit_text": {
+          "bytes": 8,
+          "sha256": "3d3bc630dd7c75ae8ca5ef42b44a9472373f629c2730bdd8182fb746847f7f9b",
+          "unchanged_across": [
+            "0415",
+            "0416",
+            "0417",
+            "041D"
+          ]
+        }
+      },
+      "classifier_cpu": "21:C400",
+      "classifier_bytes": 119,
+      "wrapper_cpu": "21:C500",
+      "wrapper_bytes": 170,
+      "wrapper_labels": {
+        "map_ok": 50468,
+        "classified": 50507,
+        "silent": 50571,
+        "accepted": 50578,
+        "native": 50592
+      },
+      "resolver_cpu": "21:C800",
+      "resolver_bytes": 96,
+      "script_cpu": "22:BC00..BC0F",
+      "script_bytes": 15,
+      "script_sha256": "88cd67e92761eab6e1f20edd1df5186cf7c4ad55f7cc738b55952ab96e604077",
+      "extra_allocated_bytes": 400,
+      "edits": [
+        {
+          "offset": 1098752,
+          "bytes": 119,
+          "before_sha256": "b863f94597d433ef2280e3b4656f13ea265a79bb8047287321c218905b03c99b",
+          "after_sha256": "ebd606728c11d485b3756c3e37d5cfa83649e412370c4dbb82e9ebe056bd0135"
+        },
+        {
+          "offset": 1099008,
+          "bytes": 170,
+          "before_sha256": "3c2d464937988fbb0554d466f78a58e54f01c704de97479593ab87fff24eadb1",
+          "after_sha256": "9d96268f81bb081474a72015e4aa7927d156370f2cc81088b4721f682b950ef7"
+        },
+        {
+          "offset": 1099776,
+          "bytes": 96,
+          "before_sha256": "ce65609cc564ce3d8cb72d46bc44cd5495afbad7bc61b5edfa0799baa5063191",
+          "after_sha256": "07789d224d68912075fca19dec890a3a5e39afe8f5139c3c3db524791022af6e"
+        },
+        {
+          "offset": 1129472,
+          "bytes": 15,
+          "before_sha256": "b31089763d9003ea03c8955b45acbf4d41d7316c1c0cfdd6847e05b5901cad73",
+          "after_sha256": "88cd67e92761eab6e1f20edd1df5186cf7c4ad55f7cc738b55952ab96e604077"
+        },
+        {
+          "offset": 1093632,
+          "bytes": 4,
+          "before_sha256": "0e5474d891611071ffce04b61da93bc72860f119a553304befef51943bb6a8ce",
+          "after_sha256": "d2bd4c1f006e03e4c60ee5c69ff5b4675f14373fdae47f20fdc3c4bc103101aa"
+        },
+        {
+          "offset": 1094144,
+          "bytes": 4,
+          "before_sha256": "93893c21966a2e02280637d82ff5391a1237b87708878f203c0c0867ac5801a5",
+          "after_sha256": "5e500e16c7568a5c64cff5461fd836a702e16a56789ce5eacc3a2166c6c7265d"
+        }
+      ],
+      "changed_original_offsets": [
+        "007FDC",
+        "007FDD",
+        "007FDE",
+        "007FDF"
+      ],
+      "classifier_results": {
+        "0": "original fallback (missing stones, reserved B8 or target mismatch)",
+        "1": "unchanged native choice/reward predecessor",
+        "2": "B8=1..3 and seven stones; revisit regardless of bag capacity",
+        "3": "B8=0 and seven stones but no free original record; official silent rejection"
+      },
+      "transient_phases": {
+        "09": "revisit root pending",
+        "0A": "revisit root registered"
+      },
+      "boundary": "One recorded map02 position; SFC dialogue presentation, not complete WSC positional choreography or production architecture."
+    }
+  },
+  "reproducible_builds": 2,
+  "common_environment_pass": true,
+  "cases": {
+    "choice0_target": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 13,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "0D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 140,
+      "legacy_write_pcs": [
+        "00:81B0",
+        "21:B818"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 4
+    },
+    "choice0_original": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 13,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "0D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 136,
+      "legacy_write_pcs": [
+        "00:81B0"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 0
+    },
+    "battle0_target": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 13,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "0D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 140,
+      "legacy_write_pcs": [
+        "00:81B0",
+        "21:B818"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 4
+    },
+    "battle0_original": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 13,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "0D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 136,
+      "legacy_write_pcs": [
+        "00:81B0"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 0
+    },
+    "battle1_target": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 29,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "1D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 140,
+      "legacy_write_pcs": [
+        "00:81B0",
+        "21:B818"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 4
+    },
+    "battle1_original": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 29,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "1D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 136,
+      "legacy_write_pcs": [
+        "00:81B0"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 0
+    },
+    "battle2_target": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 45,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "2D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 140,
+      "legacy_write_pcs": [
+        "00:81B0",
+        "21:B818"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 4
+    },
+    "battle2_original": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 45,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "2D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 136,
+      "legacy_write_pcs": [
+        "00:81B0"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 0
+    },
+    "battle3_target": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 61,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "3D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 140,
+      "legacy_write_pcs": [
+        "00:81B0",
+        "21:B818"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 4
+    },
+    "battle3_original": {
+      "runtime": {
+        "result": "NATIVE_LOAD_FIELD_RETURN",
+        "frames": 523,
+        "loads": 4,
+        "inputs": 523,
+        "reset_clear_entries": 2,
+        "awards": 0,
+        "stores": 0,
+        "newroots": 0,
+        "scope": "0000",
+        "flagbyte": 61,
+        "depth": 0,
+        "mode": 0
+      },
+      "actual_load_return": {
+        "frame": 428,
+        "tag": "LOAD_4_RETURN",
+        "pc": "00:C8B4",
+        "vm": "00:0000",
+        "a": "FFFF",
+        "x": "0000",
+        "y": "11FC",
+        "p": "A0",
+        "d": "1200",
+        "db": "00",
+        "sp": "1F17",
+        "scope": "0000",
+        "context": "00000000000000000000000000000000",
+        "legacy": "00",
+        "B8B9": "3D",
+        "depth": "02",
+        "mode": "01",
+        "pos": "4354",
+        "map": "0000"
+      },
+      "inventory_and_progress_restored": true,
+      "sram_unchanged": true,
+      "legacy_nonreset_reads": 0,
+      "native_reset_zero_reads": 68,
+      "legacy_accesses": 136,
+      "legacy_write_pcs": [
+        "00:81B0"
+      ],
+      "uninitialized_diagnostics": 16,
+      "native_patch_clear_calls": 0
+    }
+  },
+  "original_comparisons": {
+    "choice0": {
+      "1": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF5",
+            "target": 27,
+            "original": 0
+          },
+          {
+            "address": "7E:1EF6",
+            "target": 134,
+            "original": 127
+          },
+          {
+            "address": "7E:1EF7",
+            "target": 162,
+            "original": 255
+          },
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 115
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 44,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 8,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 135,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 4,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 162
+          },
+          {
+            "address": "7E:1F00",
+            "target": 0,
+            "original": 132
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 80
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 8
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 159
+          },
+          {
+            "address": "7E:1F04",
+            "target": 95,
+            "original": 4
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 0
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 18
+          }
+        ]
+      },
+      "4": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 27
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 39,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 2,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 76,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 1,
+            "original": 48
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 2
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 81
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 1
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 18
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 0
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 0
+          },
+          {
+            "address": "7E:1F04",
+            "target": 125,
+            "original": 255
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 7
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 3
+          }
+        ]
+      }
+    },
+    "battle0": {
+      "1": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF5",
+            "target": 27,
+            "original": 0
+          },
+          {
+            "address": "7E:1EF6",
+            "target": 134,
+            "original": 127
+          },
+          {
+            "address": "7E:1EF7",
+            "target": 162,
+            "original": 255
+          },
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 115
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 44,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 8,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 135,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 4,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 162
+          },
+          {
+            "address": "7E:1F00",
+            "target": 0,
+            "original": 132
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 80
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 8
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 159
+          },
+          {
+            "address": "7E:1F04",
+            "target": 95,
+            "original": 4
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 0
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 18
+          }
+        ]
+      },
+      "4": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 27
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 39,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 2,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 76,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 1,
+            "original": 48
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 2
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 81
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 1
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 18
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 0
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 0
+          },
+          {
+            "address": "7E:1F04",
+            "target": 125,
+            "original": 255
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 7
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 3
+          }
+        ]
+      }
+    },
+    "battle1": {
+      "1": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF5",
+            "target": 27,
+            "original": 0
+          },
+          {
+            "address": "7E:1EF6",
+            "target": 134,
+            "original": 127
+          },
+          {
+            "address": "7E:1EF7",
+            "target": 162,
+            "original": 255
+          },
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 115
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 44,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 8,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 135,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 4,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 162
+          },
+          {
+            "address": "7E:1F00",
+            "target": 0,
+            "original": 132
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 80
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 8
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 159
+          },
+          {
+            "address": "7E:1F04",
+            "target": 95,
+            "original": 4
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 0
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 18
+          }
+        ]
+      },
+      "4": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 27
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 39,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 2,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 76,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 1,
+            "original": 48
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 2
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 81
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 1
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 18
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 0
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 0
+          },
+          {
+            "address": "7E:1F04",
+            "target": 125,
+            "original": 255
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 7
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 3
+          }
+        ]
+      }
+    },
+    "battle2": {
+      "1": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF5",
+            "target": 27,
+            "original": 0
+          },
+          {
+            "address": "7E:1EF6",
+            "target": 134,
+            "original": 127
+          },
+          {
+            "address": "7E:1EF7",
+            "target": 162,
+            "original": 255
+          },
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 115
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 44,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 8,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 135,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 4,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 162
+          },
+          {
+            "address": "7E:1F00",
+            "target": 0,
+            "original": 132
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 80
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 8
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 159
+          },
+          {
+            "address": "7E:1F04",
+            "target": 95,
+            "original": 4
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 0
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 18
+          }
+        ]
+      },
+      "4": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 27
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 39,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 2,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 76,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 1,
+            "original": 48
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 2
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 81
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 1
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 18
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 0
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 0
+          },
+          {
+            "address": "7E:1F04",
+            "target": 125,
+            "original": 255
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 7
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 3
+          }
+        ]
+      }
+    },
+    "battle3": {
+      "1": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF5",
+            "target": 27,
+            "original": 0
+          },
+          {
+            "address": "7E:1EF6",
+            "target": 134,
+            "original": 127
+          },
+          {
+            "address": "7E:1EF7",
+            "target": 162,
+            "original": 255
+          },
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 115
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 44,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 8,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 135,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 4,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 27
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 162
+          },
+          {
+            "address": "7E:1F00",
+            "target": 0,
+            "original": 132
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 80
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 8
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 159
+          },
+          {
+            "address": "7E:1F04",
+            "target": 95,
+            "original": 4
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 0
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 18
+          }
+        ]
+      },
+      "4": {
+        "cpu_equal": true,
+        "live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_differences": [
+          {
+            "address": "7E:1EF8",
+            "target": 132,
+            "original": 27
+          },
+          {
+            "address": "7E:1EF9",
+            "target": 39,
+            "original": 134
+          },
+          {
+            "address": "7E:1EFA",
+            "target": 2,
+            "original": 162
+          },
+          {
+            "address": "7E:1EFB",
+            "target": 76,
+            "original": 132
+          },
+          {
+            "address": "7E:1EFC",
+            "target": 1,
+            "original": 48
+          },
+          {
+            "address": "7E:1EFD",
+            "target": 0,
+            "original": 2
+          },
+          {
+            "address": "7E:1EFE",
+            "target": 18,
+            "original": 81
+          },
+          {
+            "address": "7E:1EFF",
+            "target": 0,
+            "original": 1
+          },
+          {
+            "address": "7E:1F01",
+            "target": 255,
+            "original": 18
+          },
+          {
+            "address": "7E:1F02",
+            "target": 39,
+            "original": 0
+          },
+          {
+            "address": "7E:1F03",
+            "target": 35,
+            "original": 0
+          },
+          {
+            "address": "7E:1F04",
+            "target": 125,
+            "original": 255
+          },
+          {
+            "address": "7E:1F05",
+            "target": 135,
+            "original": 7
+          },
+          {
+            "address": "7E:1F06",
+            "target": 0,
+            "original": 3
+          }
+        ]
+      }
+    }
+  },
+  "fresh_reentries": {
+    "0": {
+      "runtime": {
+        "result": "FRESH_CONVERSATION_END",
+        "frames": 192,
+        "wrappers": 1,
+        "awards": 1,
+        "stores": 0,
+        "battles": 0,
+        "branches": 1,
+        "flagbyte": 13,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "fresh_wrapper": true,
+      "loaded_progress_used": true,
+      "no_duplicate_reward": true,
+      "root": "22:BA"
+    },
+    "1": {
+      "runtime": {
+        "result": "FRESH_CONVERSATION_END",
+        "frames": 124,
+        "wrappers": 1,
+        "awards": 0,
+        "stores": 0,
+        "battles": 0,
+        "branches": 0,
+        "flagbyte": 29,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "fresh_wrapper": true,
+      "loaded_progress_used": true,
+      "no_duplicate_reward": true,
+      "root": "22:BC"
+    },
+    "2": {
+      "runtime": {
+        "result": "FRESH_CONVERSATION_END",
+        "frames": 124,
+        "wrappers": 1,
+        "awards": 0,
+        "stores": 0,
+        "battles": 0,
+        "branches": 0,
+        "flagbyte": 45,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "fresh_wrapper": true,
+      "loaded_progress_used": true,
+      "no_duplicate_reward": true,
+      "root": "22:BC"
+    },
+    "3": {
+      "runtime": {
+        "result": "FRESH_CONVERSATION_END",
+        "frames": 124,
+        "wrappers": 1,
+        "awards": 0,
+        "stores": 0,
+        "battles": 0,
+        "branches": 0,
+        "flagbyte": 61,
+        "scope": "0000",
+        "depth": 0,
+        "mode": 0
+      },
+      "fresh_wrapper": true,
+      "loaded_progress_used": true,
+      "no_duplicate_reward": true,
+      "root": "22:BC"
+    }
+  },
+  "tools": {
+    "unit9_native_load_environment_probe.lua": "9779fa96eace361ccde86d90870043aa0049724fdbeba7c0e54e80f39f155d33",
+    "unit9_native_load_probe.lua": "87a48e0b9bb9c2455597669c94c878a99835af8fefa8d7c158631b7348885523",
+    "unit9_native_load_reentry_probe.lua": "8cf37da3f2aa9f4f8bfd56cc58af39d2567e41b12c6ae19731eb1bed2390db8a",
+    "unit9_native_load_replay.py": "0af150af34381461b9e8b50cf9f76b5672d9212b29a6515e35ed774daa8dd413",
+    "unit9_native_load_seed_probe.lua": "2fd88bc5920aaf65e5aebe9609f512165e59884be315b433bf2a271982d24dd1"
+  },
+  "limitations": [
+    "Console reset uses emu.reset, not a demonstrated in-game soft-reset shortcut. Both reset clear and native title/file/Yes LOAD execute original CPU code.",
+    "Original reset clears the abandoned context before LOAD; this does not isolate LOAD-only clearing while an overlay caller survives.",
+    "SRAM input is generated by an isolated native SAVE routine fixture, not gameplay-menu SAVE. B8 and inventory setup are synthetic.",
+    "Source battle is native initialized, max/current enemy HP40000; no win, defeat or escape is forced or tested.",
+    "No production conversion, other interruptions, Magic Island or Song30 routing; Unit9 remains in progress."
+  ],
+  "private_payload_manifest_entries": 541,
+  "private_evidence": {
+    "file_name": "RS1_UNIT9_NATIVE_LOAD_EVIDENCE_2026-10-03.zip",
+    "bytes": 20004593,
+    "sha256": "00ba0fe41e2df81f47e4340c99f7015855bf16b96027791994a5cc5d04295b87",
+    "payload_files": 584,
+    "manifest_sha256": "b5bca4adfad5cb29176d996c3e3ea18e95ab010774e0c10c145cac22ae95cc49",
+    "crc_size_sha_verified": true,
+    "library_file_id": "libfile_4d2d90bd1c44819199f903b8a1d5a292",
+    "file_id": "file_00000000273c820b961cc1cb21da25b0"
+  },
+  "runner_build_provenance": {
+    "source_commit": "137ae7ce3bf3f539d007e2c4ef3cb3b6c97672a1",
+    "compile_command": "g++ -std=c++17 -O2 -Iruntime_include repo/tools/mesen_sfc_input_runner.cpp -Linputs/RS1_PRIVATE_HANDOFF_UNIT9_2026-10-03/runtime -l:MesenCore.so -Wl,-rpath,'$ORIGIN/../inputs/RS1_PRIVATE_HANDOFF_UNIT9_2026-10-03/runtime' -o runtime/mesen_sfc_input_runner",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+    "files": {
+      "runtime/mesen_sfc_input_runner": {
+        "bytes": 23544,
+        "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "repo/tools/mesen_sfc_input_runner.cpp": {
+        "bytes": 2585,
+        "sha256": "3420835e38227a2895327f0ae29e75e0cf7ea7c44b5fc675abea1be5f87dcaf3"
+      },
+      "runtime_include/Shared/SettingTypes.h": {
+        "bytes": 21147,
+        "sha256": "0396504d406ce23e30761a3875c35392a941f94cb3164910747951bca179f14c"
+      },
+      "runtime_include/pch.h": {
+        "bytes": 1744,
+        "sha256": "0ea377caa5e32b7fd4290fddd445d837735970f7a081ae1f866fa55797f65166"
+      },
+      "runtime_include/Utilities/UTF8Util.h": {
+        "bytes": 1190,
+        "sha256": "09803663c243737a635781aeaf6fff36f4f2703ee6dced04de6d46fd78e2b1cb"
+      }
+    }
+  },
+  "source_lineage": {
+    "choice_prepare": {
+      "execution": {
+        "exit_code": 0,
+        "rom_sha256": "2477d50c5239764ac211514beb05c1ce26d6896ad30c773f78bcdf13399d588c",
+        "observer_sha256": "59177b0470e9215f561dc8ad500adf9b731610558d8487f9564a86ba7f3cba47",
+        "runner_sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+        "job_sha256": "5daf037b88bcd0b761b172a95cc85ecb77229fd7ef751f8144e3f25af896eb8e",
+        "state_sha256": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839"
+      },
+      "observer": "unit9_sheryl_choice_probe.lua",
+      "result": {
+        "result": "FIELD_READY",
+        "frames": 154,
+        "choice_count": 0,
+        "battles": 0,
+        "input_count": 153,
+        "scope": "0000",
+        "depth": 0,
+        "flagbyte": 0,
+        "mode": 0
+      },
+      "trace_sha256": "4f28d2cd64ec9a3e35c1d6dfd7381805c420a44312aff6f56fb02b226323721b"
+    },
+    "native_accept": {
+      "execution": {
+        "exit_code": 0,
+        "rom_sha256": "597817401c5f76bab4ed373c1068d7d4b4b96cf29c4c35e97120f31dfc34ec6e",
+        "observer_sha256": "937ff8e41962b16a44383ad2263e0ede48369fa462f353b1528e970b227c7727",
+        "runner_sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+        "job_sha256": "7bf2ec7d06f559bb71e3dc0a1190856deed2aa07beef6b8553143552aaeeba76",
+        "state_sha256": "7da74716332503e8b1829dcd06ef853edbccb91a130c4b78526f54065bb2bc37"
+      },
+      "observer": "unit9_sheryl_gate_connection_probe.lua",
+      "result": {
+        "result": "ACCEPT_BATTLE_START",
+        "frames": 256,
+        "gates": 1,
+        "battles": 1,
+        "choices": 1,
+        "inputs": 256,
+        "scope": "5A04",
+        "depth": 0,
+        "mode": 0
+      },
+      "trace_sha256": "f400891dbe59eebfd20e80499aefde825e9982716713dcefdb8e9ee5ed53fdb1"
+    },
+    "battle_prepare": {
+      "execution": {
+        "exit_code": 0,
+        "rom_sha256": "597817401c5f76bab4ed373c1068d7d4b4b96cf29c4c35e97120f31dfc34ec6e",
+        "observer_sha256": "7234be41449a81d64b35498408317a85604c8cc06542443f659d72dae25ef7f5",
+        "runner_sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+        "job_sha256": "c154b4cc35d9ca2bd8e54026b2228bc6d24551e8402b8130faeddcea07cc1787",
+        "state_sha256": "f48ed798e7813502dd0d690865695612fd1c5b305c0c07e71a33eb720688ebf7"
+      },
+      "observer": "unit9_sheryl_reward_connection_probe.lua",
+      "result": {
+        "result": "PREPARED_BATTLE",
+        "frames": 180,
+        "awards": 0,
+        "setup_count": 0,
+        "scope": "5A05",
+        "flagbyte": 13
+      },
+      "trace_sha256": "4767421023f0fd49ad999675e4a49bd5997a605be3a99abd3473dd7f7c68a373"
+    },
+    "source_field_hash": "7da74716332503e8b1829dcd06ef853edbccb91a130c4b78526f54065bb2bc37",
+    "note": "Original absolute paths are retained as recorded execution identities. ROMs are reproducible from public builders and separately supplied inputs."
+  },
+  "verification": {
+    "all_runtime_exits_zero": true,
+    "runtime_processes": 20,
+    "verify_only_pass": true,
+    "python_syntax_pass": true,
+    "native_reset_mvn_cpu": "00:81AD",
+    "legacy_memory_callback_reported_pc": "00:81B0",
+    "rom_changed_bytes": 0,
+    "additional_allocation_bytes": 0
+  }
+}

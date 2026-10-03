@@ -89,7 +89,7 @@ Confirmed:
 - `research/evidence/UNIT9_SHERYL_GATE_CONNECTION_2026-10-02.json`
 - `checkpoints/UNIT9_SHERYL_GATE_CONNECTION_2026-10-02.md`（gate単独の履歴・再現）
 
-勝利時限定のDiamond接続もbounded PASS（2026-10-03）。記録済みの通常承諾入口から原版初期化・native combat・勝利cleanup・field redrawを経て、E4/count01を1個付与、B8を0→1へ更新しB9を保持、既存戦闘後会話からfieldへ戻った。敗北は原版00:818Aの初期化／タイトル経路で報酬呼出なし、中止も非付与。満杯・取得済み・資格なし・cleanup前・消費済み・勝利bitなし等8条件のhelper対照でも非付与。実際のLOAD／逃走／中断は未検証。勝利例は最大HP40000を保ち残HP50からnative戦闘した限定fixtureである。
+勝利時限定のDiamond接続もbounded PASS（2026-10-03）。記録済みの通常承諾入口から原版初期化・native combat・勝利cleanup・field redrawを経て、E4/count01を1個付与、B8を0→1へ更新しB9を保持、既存戦闘後会話からfieldへ戻った。敗北は原版00:818Aの初期化／タイトル経路で報酬呼出なし、中止も非付与。満杯・取得済み・資格なし・cleanup前・消費済み・勝利bitなし等8条件のhelper対照でも非付与。この報酬接続工程では実際のLOAD／逃走／中断を検証していない（後続のLOAD結果は下記）。勝利例は最大HP40000を保ち残HP50からnative戦闘した限定fixtureである。
 
 追加配置291 bytes、2 MiBを維持。gate predecessorに対する原版領域の追加変更はchecksum4 bytesのみ。Unit 9全体の完了・production RAM配置への採用とは扱わない。
 
@@ -111,13 +111,21 @@ Confirmed:
 
 - `research/confirmed/SFC_UNIT9_DIAMOND_E4_2026-10-03.md`
 - `research/evidence/UNIT9_DIAMOND_E4_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_DIAMOND_E4_2026-10-03.md`
+- `checkpoints/UNIT9_DIAMOND_E4_2026-10-03.md`（E4工程の履歴・再現）
 
-次の限定作業は、実際のnative LOADで追加戦闘／event contextを破棄した場合の非付与・復帰寿命確認。今回のE4工程はここで停止する。
+実際のリセット→タイトルLOADによる放棄・復帰もbounded PASS（2026-10-03）。追加二択待ちと初期化済みシェラハ戦からconsole resetし、通常入力でLOAD・セーブ1・「はい」を選び、フィールドへ復帰した。保存一覧の3枠読込みと確認後の実際のLOADを区別し、B8=0..3／B9=D、所持品・装備・SRAMの保持、放棄した旧contextからの報酬・storage呼出なしを原版対照付きで確認した。LOAD後の新しい初回会話の中止／公式再訪も、読み込んだ進行状態を使い重複付与なしで終了した。
+
+この経路では原版resetがLOADより前に追加contextを消す。リセットなしのLOAD-only消去や、存続するoverlay callerへの失敗LOAD復帰を証明したものではない。既存FF41消去hookの書込みは記録したが、旧親退避payloadを読む継続経路は今回通らない。ROM変更・追加配置は0、E4統合fixtureのhashと2 MiBを維持する。gameplay/menu SAVE、逃走・その他中断、production変換は未検証。
+
+- `research/confirmed/SFC_UNIT9_NATIVE_LOAD_2026-10-03.md`
+- `research/evidence/UNIT9_NATIVE_LOAD_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_NATIVE_LOAD_2026-10-03.md`
+
+次の限定作業はnative戦闘メニューによる逃走の到達可否と、到達する場合の非付与・context寿命・原版保護確認。今回のLOAD工程はここで停止する。
 
 Unit 9で残る主対象：
 
-- 実際のLOAD／逃走／中断時の非付与・状態寿命・保護確認
+- 実際の逃走／その他中断時の非付与・状態寿命・保護確認
 - 通常の接近・会話導線
 - 魔の島／魔のエメラルド統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
@@ -187,7 +195,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
-- 実際のLOAD／逃走／中断時の非付与・保護確認
+- 実際の逃走／その他中断時の非付与・保護確認
 - 通常の接近・会話導線
 - 光のダイアモンドは定義・native装備・限定効果対照がbounded PASS。未実行の状態効果／他術の網羅確認やWSC実測比較は未確認事項として保持する。
 - 魔の島／魔のエメラルドのSFC統合
