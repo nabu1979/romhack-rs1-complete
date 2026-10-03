@@ -1,0 +1,641 @@
+{
+  "status": "PASS bounded actual native escape non-award/lifetime; official normal-escape suppression NOT implemented",
+  "base_commit": "5ea14e0230ca677856e946a3948e9f0091f3bd1c",
+  "inputs": {
+    "poc": {
+      "bytes": 2097152,
+      "sha256": "b2f9c35cdc5dc450c81a39d114d2b946554183dd52771eaca86d0315aff1f749"
+    },
+    "sfc": {
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "wsc": {
+      "bytes": 4194304,
+      "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+    },
+    "battle": {
+      "bytes": 140333,
+      "sha256": "be90b8227582318da075596e15c616469d9050c02f30484be484a5b6a070756d"
+    },
+    "core": {
+      "bytes": 146887344,
+      "sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57"
+    },
+    "runner": {
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    }
+  },
+  "rom": {
+    "sha256": "597817401c5f76bab4ed373c1068d7d4b4b96cf29c4c35e97120f31dfc34ec6e",
+    "bytes": 2097152,
+    "changes_for_this_task": 0,
+    "additional_allocation": 0,
+    "reproducible_builds": 2
+  },
+  "unchanged_native_blocks": {
+    "028004": {
+      "bytes": 4,
+      "sha256": "105fb0fad0f4469f313ec40d80f0eb352cd5358bdffe2f4d0e78d187b9f362b6",
+      "hex": "2001c06b",
+      "unchanged": true
+    },
+    "1D8300": {
+      "bytes": 186,
+      "sha256": "26d1d33052ec01b2fc4244453ced3df7e9bb96e8cb123b304f5ef26eeb24d989",
+      "hex": "0520d7c10013be161f0224830100cc001f02ba82080005d1c9c1002d0ee532ff1f020c832096ec73601f0507cd6a96cc001f20960c00e300801f6a96cccc1f03348002c09019ec1f011f0520d7c1001315161f02598302f9822096ec73601f0507cd007574961f0175ccff1f02248305e0c9207394961f0535d020960c00e300801f6a96cccf1f0173d0801f6a96ccce1f0173cf7a1f6a96cccd1f033480020539cd0529d62096ec73601f0507cd6a960c751f070001000d011f",
+      "unchanged": true
+    },
+    "1DAEF6": {
+      "bytes": 24,
+      "sha256": "9f784fe436addcc16bef04c74d2b34f864b82677d3ab402c39fbb78e77d6ced5",
+      "hex": "0d601f0507cd6a967496c6081f2096ec6c601f0507cd6a96",
+      "unchanged": true
+    }
+  },
+  "full_escape": {
+    "runtime": {
+      "frames": 794,
+      "award": 1,
+      "cleanup": 1,
+      "field": 1,
+      "npc": 1,
+      "qualification": 1,
+      "reset": 0,
+      "store": 0
+    },
+    "native_action_selection": {
+      "frame": 154,
+      "tag": "WRITE_01373_7D",
+      "pc": "00:E0E4",
+      "a": "607D",
+      "x": "164F",
+      "y": "1398",
+      "p": "20",
+      "d": "1200",
+      "db": "00",
+      "sp": "1EE8",
+      "vm": "1D:8377",
+      "scope": "5A05",
+      "context": "01080009A50109006600000000000000",
+      "legacy": "5A",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0000",
+      "action": "FF00",
+      "cursor": "0043",
+      "hero": "472",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "native_escape_state_write": {
+      "frame": 484,
+      "tag": "WRITE_1600D_08",
+      "pc": "00:E0E4",
+      "a": "0008",
+      "x": "164F",
+      "y": "1398",
+      "p": "21",
+      "d": "1200",
+      "db": "00",
+      "sp": "1EE8",
+      "vm": "1D:AF03",
+      "scope": "5A05",
+      "context": "01080009A5010900C703050000E080FF",
+      "legacy": "5A",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0000",
+      "action": "7D00",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "native_cleanup": {
+      "frame": 684,
+      "tag": "CLEANUP",
+      "pc": "02:C001",
+      "a": "8060",
+      "x": "0006",
+      "y": "1881",
+      "p": "20",
+      "d": "1200",
+      "db": "00",
+      "sp": "1ED8",
+      "vm": "1D:95BE",
+      "scope": "5A05",
+      "context": "01080009A5010900C703050000E080FF",
+      "legacy": "5A",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0800",
+      "action": "0000",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "native_cleanup_return": {
+      "frame": 684,
+      "tag": "CLEANUP_RETURN",
+      "pc": "02:8007",
+      "a": "8081",
+      "x": "0006",
+      "y": "1881",
+      "p": "20",
+      "d": "1200",
+      "db": "00",
+      "sp": "1EDA",
+      "vm": "1D:95BE",
+      "scope": "5A07",
+      "context": "00000000000000000000000000000000",
+      "legacy": "5A",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0800",
+      "action": "0000",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "award_authorization": {
+      "frame": 764,
+      "tag": "AWARD",
+      "pc": "21:C200",
+      "a": "FFFF",
+      "x": "01CE",
+      "y": "0020",
+      "p": "21",
+      "d": "1200",
+      "db": "00",
+      "sp": "1F0A",
+      "vm": "1D:807B",
+      "scope": "5A07",
+      "context": "00000000000000000000000000000000",
+      "legacy": "00",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0800",
+      "action": "0000",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "award_return": {
+      "frame": 764,
+      "tag": "AWARD_RETURN",
+      "pc": "21:BD04",
+      "a": "FF00",
+      "x": "01CE",
+      "y": "0020",
+      "p": "23",
+      "d": "1200",
+      "db": "00",
+      "sp": "1F0D",
+      "vm": "1D:807B",
+      "scope": "5A07",
+      "context": "00000000000000000000000000000000",
+      "legacy": "00",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0800",
+      "action": "0000",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "field": {
+      "frame": 726,
+      "tag": "FIELD",
+      "pc": "01:C139",
+      "a": "801F",
+      "x": "001C",
+      "y": "0020",
+      "p": "21",
+      "d": "1800",
+      "db": "01",
+      "sp": "1EF4",
+      "vm": "1D:807B",
+      "scope": "5A07",
+      "context": "00000000000000000000000000000000",
+      "legacy": "5A",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0800",
+      "action": "0000",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "npc": {
+      "frame": 764,
+      "tag": "NPC",
+      "pc": "01:C0DA",
+      "a": "FF00",
+      "x": "01CE",
+      "y": "0020",
+      "p": "21",
+      "d": "1200",
+      "db": "00",
+      "sp": "1F14",
+      "vm": "1D:807B",
+      "scope": "0000",
+      "context": "00000000000000000000000000000000",
+      "legacy": "00",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0800",
+      "action": "0000",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "final": {
+      "frame": 794,
+      "tag": "STOP",
+      "pc": "00:8488",
+      "a": "0001",
+      "x": "0068",
+      "y": "0020",
+      "p": "24",
+      "d": "1200",
+      "db": "00",
+      "sp": "1F0E",
+      "vm": "1D:807B",
+      "scope": "0000",
+      "context": "00000000000000000000000000000000",
+      "legacy": "00",
+      "B8B9": "0D",
+      "result": "0100",
+      "herostate": "0800",
+      "action": "0000",
+      "cursor": "0043",
+      "hero": "83",
+      "enemy": "40000",
+      "maxenemy": "40000",
+      "depth": "00",
+      "mode": "00"
+    },
+    "inventory_equipment_progress_preserved": true,
+    "no_e4": true
+  },
+  "original_comparisons": {
+    "menu": {
+      "cpu_equal": true,
+      "live_stack_equal": true,
+      "other_wram_equal_except_explicit_context": true,
+      "differences": []
+    },
+    "cleanup": {
+      "cpu_equal": true,
+      "live_stack_equal": true,
+      "other_wram_equal_except_explicit_context": true,
+      "differences": [
+        {
+          "address": "7F:FF00",
+          "target": 0,
+          "original": 1,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF01",
+          "target": 0,
+          "original": 8,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF03",
+          "target": 0,
+          "original": 9,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF04",
+          "target": 0,
+          "original": 165,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF05",
+          "target": 0,
+          "original": 1,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF06",
+          "target": 0,
+          "original": 9,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF08",
+          "target": 0,
+          "original": 199,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF09",
+          "target": 0,
+          "original": 3,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF0A",
+          "target": 0,
+          "original": 5,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF0D",
+          "target": 0,
+          "original": 224,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF0E",
+          "target": 0,
+          "original": 128,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF0F",
+          "target": 0,
+          "original": 255,
+          "kind": "transient_context"
+        },
+        {
+          "address": "7F:FF11",
+          "target": 7,
+          "original": 5,
+          "kind": "transient_context"
+        }
+      ]
+    }
+  },
+  "controls": {
+    "target": {
+      "frames": 178,
+      "award": 0,
+      "cleanup": 0,
+      "field": 0,
+      "npc": 0,
+      "qualification": 0,
+      "reset": 0,
+      "store": 0
+    },
+    "original": {
+      "frames": 178,
+      "award": 0,
+      "cleanup": 0,
+      "field": 0,
+      "npc": 0,
+      "qualification": 0,
+      "reset": 0,
+      "store": 0
+    },
+    "cleanup_target": {
+      "frames": 0,
+      "award": 0,
+      "cleanup": 1,
+      "field": 0,
+      "npc": 0,
+      "qualification": 1,
+      "reset": 0,
+      "store": 0
+    },
+    "cleanup_original": {
+      "frames": 0,
+      "award": 0,
+      "cleanup": 1,
+      "field": 0,
+      "npc": 0,
+      "qualification": 0,
+      "reset": 0,
+      "store": 0
+    }
+  },
+  "menu_cancel": {
+    "frames": 240,
+    "award": 0,
+    "cleanup": 0,
+    "field": 0,
+    "npc": 0,
+    "qualification": 0,
+    "reset": 0,
+    "store": 0
+  },
+  "fresh_cancel": {
+    "result": "FRESH_CONVERSATION_END",
+    "frames": 312,
+    "wrappers": 1,
+    "awards": 1,
+    "stores": 0,
+    "battles": 0,
+    "branches": 1,
+    "flagbyte": 13,
+    "scope": "0000",
+    "depth": 0,
+    "mode": 0
+  },
+  "legacy": {
+    "accesses": 37,
+    "reads": 36,
+    "writes": 1,
+    "read_pcs": [
+      "21:B47D",
+      "21:B488",
+      "21:B492",
+      "21:B711",
+      "21:C122"
+    ],
+    "write_pcs": [
+      "21:B49E"
+    ],
+    "parent_payload_retained": true,
+    "final_ff41": 0
+  },
+  "verification": {
+    "runtime_processes": 7,
+    "all_exits_zero": true,
+    "verify_only_pass": true,
+    "python_syntax_pass": true,
+    "private_crc_size_sha_pass": true
+  },
+  "tools": {
+    "unit9_native_escape_probe.lua": "a91a15d4a81f04cefcf75030026a2f6ed383b46b64747e0c4f58fcb491f13742",
+    "unit9_native_escape_replay.py": "7eb0bd7f47856f209d6d898e2e0327978a0f4367cf7176332ae66a072fe0d66e"
+  },
+  "compatibility_gap": "The current SFC historical fixture allows ordinary ID7D escape; confirmed WSC F7 normal-state path suppresses it. Non-award here does not establish official behavior parity.",
+  "limitations": [
+    "One recorded map02/one-member battle source; no HP/stats/RNG/result/action/progress/context write after restore. Native combat changes HP.",
+    "Original menu control stops before the deliberately patched enemy selector; this is not a full original-ROM Sheraha battle comparison.",
+    "Cleanup control restores unchanged 02:8004 JSR C001 call entry and stops at 02:8007 before overlay caller continuation. Context/used-stack differences are explicitly recorded.",
+    "Historical FF20..FF41 parent restoration remains used in this PoC; not approved Unit7 production RAM.",
+    "No WSC dynamic battle, special-state/bug/item escape exceptions, other interruptions, production conversion or Unit9 closure."
+  ],
+  "private_payload_files": 155,
+  "private_evidence": {
+    "file_name": "RS1_UNIT9_NATIVE_ESCAPE_EVIDENCE_2026-10-03.zip",
+    "bytes": 8000020,
+    "sha256": "1a7f6173e5def1711b725d7b19688ce2366d109d5421c4acba02b99291dab209",
+    "payload_files": 198,
+    "manifest_sha256": "095f70bedfaf33f25fae4089aed8a496f23e10f4e1381f06dddbd6b7590fcd4b",
+    "crc_size_sha_verified": true,
+    "library_file_id": "libfile_4fb99ec4e9fc8191bb5f4002bf38d23a",
+    "file_id": "file_000000008aac820b89bf651cb1dab5c3"
+  },
+  "runner_build_provenance": {
+    "source_commit": "137ae7ce3bf3f539d007e2c4ef3cb3b6c97672a1",
+    "compile_command": "g++ -std=c++17 -O2 -Iruntime_include repo/tools/mesen_sfc_input_runner.cpp -Linputs/RS1_PRIVATE_HANDOFF_UNIT9_2026-10-03/runtime -l:MesenCore.so -Wl,-rpath,'$ORIGIN/../inputs/RS1_PRIVATE_HANDOFF_UNIT9_2026-10-03/runtime' -o runtime/mesen_sfc_input_runner",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+    "files": {
+      "runtime/mesen_sfc_input_runner": {
+        "bytes": 23544,
+        "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "repo/tools/mesen_sfc_input_runner.cpp": {
+        "bytes": 2585,
+        "sha256": "3420835e38227a2895327f0ae29e75e0cf7ea7c44b5fc675abea1be5f87dcaf3"
+      },
+      "runtime_include/Shared/SettingTypes.h": {
+        "bytes": 21147,
+        "sha256": "0396504d406ce23e30761a3875c35392a941f94cb3164910747951bca179f14c"
+      },
+      "runtime_include/pch.h": {
+        "bytes": 1744,
+        "sha256": "0ea377caa5e32b7fd4290fddd445d837735970f7a081ae1f866fa55797f65166"
+      },
+      "runtime_include/Utilities/UTF8Util.h": {
+        "bytes": 1190,
+        "sha256": "09803663c243737a635781aeaf6fff36f4f2703ee6dced04de6d46fd78e2b1cb"
+      }
+    }
+  },
+  "source_lineage": {
+    "choice_prepare": {
+      "execution": {
+        "exit_code": 0,
+        "rom_sha256": "2477d50c5239764ac211514beb05c1ce26d6896ad30c773f78bcdf13399d588c",
+        "observer_sha256": "59177b0470e9215f561dc8ad500adf9b731610558d8487f9564a86ba7f3cba47",
+        "runner_sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+        "job_sha256": "5daf037b88bcd0b761b172a95cc85ecb77229fd7ef751f8144e3f25af896eb8e",
+        "state_sha256": "d49fd9394cb9b095ab6447ed70b6f6cbcb5695814107e89446759692a2664839"
+      },
+      "observer": "unit9_sheryl_choice_probe.lua",
+      "result": {
+        "result": "FIELD_READY",
+        "frames": 154,
+        "choice_count": 0,
+        "battles": 0,
+        "input_count": 153,
+        "scope": "0000",
+        "depth": 0,
+        "flagbyte": 0,
+        "mode": 0
+      },
+      "trace_sha256": "4f28d2cd64ec9a3e35c1d6dfd7381805c420a44312aff6f56fb02b226323721b"
+    },
+    "native_accept": {
+      "execution": {
+        "exit_code": 0,
+        "rom_sha256": "597817401c5f76bab4ed373c1068d7d4b4b96cf29c4c35e97120f31dfc34ec6e",
+        "observer_sha256": "937ff8e41962b16a44383ad2263e0ede48369fa462f353b1528e970b227c7727",
+        "runner_sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+        "job_sha256": "7bf2ec7d06f559bb71e3dc0a1190856deed2aa07beef6b8553143552aaeeba76",
+        "state_sha256": "7da74716332503e8b1829dcd06ef853edbccb91a130c4b78526f54065bb2bc37"
+      },
+      "observer": "unit9_sheryl_gate_connection_probe.lua",
+      "result": {
+        "result": "ACCEPT_BATTLE_START",
+        "frames": 256,
+        "gates": 1,
+        "battles": 1,
+        "choices": 1,
+        "inputs": 256,
+        "scope": "5A04",
+        "depth": 0,
+        "mode": 0
+      },
+      "trace_sha256": "f400891dbe59eebfd20e80499aefde825e9982716713dcefdb8e9ee5ed53fdb1"
+    },
+    "battle_prepare": {
+      "execution": {
+        "exit_code": 0,
+        "rom_sha256": "597817401c5f76bab4ed373c1068d7d4b4b96cf29c4c35e97120f31dfc34ec6e",
+        "observer_sha256": "7234be41449a81d64b35498408317a85604c8cc06542443f659d72dae25ef7f5",
+        "runner_sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "core_sha256": "15df6e4492d2a3de7ca8966ef8129bf45b854a6813e0ad7154fb247f3eccaf57",
+        "job_sha256": "c154b4cc35d9ca2bd8e54026b2228bc6d24551e8402b8130faeddcea07cc1787",
+        "state_sha256": "f48ed798e7813502dd0d690865695612fd1c5b305c0c07e71a33eb720688ebf7"
+      },
+      "observer": "unit9_sheryl_reward_connection_probe.lua",
+      "result": {
+        "result": "PREPARED_BATTLE",
+        "frames": 180,
+        "awards": 0,
+        "setup_count": 0,
+        "scope": "5A05",
+        "flagbyte": 13
+      },
+      "trace_sha256": "4767421023f0fd49ad999675e4a49bd5997a605be3a99abd3473dd7f7c68a373"
+    },
+    "source_field_hash": "7da74716332503e8b1829dcd06ef853edbccb91a130c4b78526f54065bb2bc37",
+    "note": "Original absolute paths are retained as recorded execution identities. ROMs are reproducible from public builders and separately supplied inputs."
+  },
+  "diagnostics": {
+    "cleanup_original": {
+      "uninitialized_memory_read": 36,
+      "exit_code": 0
+    },
+    "cleanup_target": {
+      "uninitialized_memory_read": 0,
+      "exit_code": 0
+    },
+    "escape": {
+      "uninitialized_memory_read": 0,
+      "exit_code": 0
+    },
+    "fresh_cancel": {
+      "uninitialized_memory_read": 0,
+      "exit_code": 0
+    },
+    "menu_cancel": {
+      "uninitialized_memory_read": 0,
+      "exit_code": 0
+    },
+    "menu_original": {
+      "uninitialized_memory_read": 0,
+      "exit_code": 0
+    },
+    "menu_target": {
+      "uninitialized_memory_read": 0,
+      "exit_code": 0
+    }
+  },
+  "fresh_reentry_observer_sha256": "8cf37da3f2aa9f4f8bfd56cc58af39d2567e41b12c6ae19731eb1bed2390db8a"
+}

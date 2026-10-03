@@ -119,13 +119,21 @@ Confirmed:
 
 - `research/confirmed/SFC_UNIT9_NATIVE_LOAD_2026-10-03.md`
 - `research/evidence/UNIT9_NATIVE_LOAD_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_NATIVE_LOAD_2026-10-03.md`
+- `checkpoints/UNIT9_NATIVE_LOAD_2026-10-03.md`（LOAD工程の履歴・再現）
 
-次の限定作業はnative戦闘メニューによる逃走の到達可否と、到達する場合の非付与・context寿命・原版保護確認。今回のLOAD工程はここで停止する。
+通常メニューからの実際の逃走・非付与・context寿命はbounded PASS（2026-10-03）。現在のSFC fixtureでは「にげる」ID7Dが実行され、味方state0800、敵HP40000のままnative cleanup・fieldへ復帰する。報酬判定helperは非勝利phase07で0を返し、格納0回、E4なし、B8/B9・所持品・装備を保持。最終contextとscopeは消去され、LOADを介さない新しい初回会話の中止も正常終了した。7実行すべてexit0、保存証拠のverify-onlyもPASS。原版のmenu対照は全WRAM一致、cleanup対照は指定したtransient13 byteだけの差でCPU/live stack一致。ROM変更・追加配置0。
+
+ただし、WSC F7の確認済み仕様では通常stateの「にげる」が抑止される。現在のSFC fixtureはこの制約を未接続であり、今回の非付与PASSを公式逃走可否の一致とは扱わない。歴史的FF20..FF41の親context復元も今回使っており、Unit7 production配置の検証ではない。
+
+- `research/confirmed/SFC_UNIT9_NATIVE_ESCAPE_2026-10-03.md`
+- `research/evidence/UNIT9_NATIVE_ESCAPE_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_NATIVE_ESCAPE_2026-10-03.md`
+
+次の限定作業は、原版SFCの通常逃走抑止機構を特定し、WSC F7の通常state制約をシェラハfixtureへ接続すること。今回の逃走・非付与工程はここで停止する。
 
 Unit 9で残る主対象：
 
-- 実際の逃走／その他中断時の非付与・状態寿命・保護確認
+- WSC F7に合わせた通常逃走抑止の接続／その他中断時の非付与・状態寿命・保護確認
 - 通常の接近・会話導線
 - 魔の島／魔のエメラルド統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
@@ -195,7 +203,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
-- 実際の逃走／その他中断時の非付与・保護確認
+- WSC F7に合わせた通常逃走抑止の接続／その他中断時の非付与・保護確認
 - 通常の接近・会話導線
 - 光のダイアモンドは定義・native装備・限定効果対照がbounded PASS。未実行の状態効果／他術の網羅確認やWSC実測比較は未確認事項として保持する。
 - 魔の島／魔のエメラルドのSFC統合
