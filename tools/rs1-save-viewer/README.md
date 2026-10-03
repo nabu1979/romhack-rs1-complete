@@ -40,7 +40,7 @@
 
 ## 音楽
 
-- SFC: 42曲のSPCを `@smwcentral/spc-player 2.0.2` で再生します。
+- SFC: 原版42曲に加え、採用済みのシェラハ戦（曲30）SPCを `@smwcentral/spc-player 2.0.2` で再生します。
 - WSC: WSRをブラウザ内のWonderSwanエミュレーションで直接再生します。
 - SPC再生エンジンはunpkgから読み込むため、SPC再生時はインターネット接続が必要です。
 - セーブ解析は端末内だけで動き、SRMへの書き込みは行いません。
@@ -49,7 +49,8 @@
 
 - `index.html`: UI、SPC/WSR操作、セーブ解析結果表示。
 - `assets/save-parser.js`: SRMパーサー。
-- `assets/audio/spc-data.js`: SFC 42曲のSPCデータ。
+- `assets/audio/spc-data.js`: 原版SFC 42曲のSPCデータ。
+- `assets/audio/song30-spc.js`: 採用済み曲30のSPCデータ。アプリ内部ID 100はビューア専用で、最終ROMの曲ID割当を意味しません。
 - `assets/audio/wsr/`: WSR直接再生関連。
 - `assets/characters/*.png`: 8主人公の足踏み画像。
 - `research/format.md`: セーブ形式の解析根拠。

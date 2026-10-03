@@ -1,6 +1,6 @@
 # SPC音楽対応
 
-提供された `Romancing SaGa (EMU).zophar.zip` の42曲を使用。MP3へのレンダリングは行わず、ブラウザ内でSPCを直接エミュレーション再生する。
+提供された `Romancing SaGa (EMU).zophar.zip` の原版42曲と、2026-09-28に試聴採用された4声の曲30を使用。MP3へのレンダリングは行わず、ブラウザ内でSPCを直接エミュレーション再生する。
 
 ローカルHTML (`file://`) から個別SPCを `fetch()` する制約を避けるため、SPC本体は `assets/audio/spc-data.js` にBase64で内包する。再生エンジンは `@smwcentral/spc-player 2.0.2` をunpkgから読み込む。
 
@@ -56,3 +56,15 @@
 - `34a/34b/34c` はエンディング前半部／後半部／スタッフロールへ対応付け。
 - `99 Good Night!` は宿屋へ対応付け。
 - 曲の長さ・フェードはSPC内ID666タグをプレイヤー側が解釈する。
+
+
+## 追加：曲30（シェラハ戦）
+
+- セーブビューア内部ID: `100`（原版Rev 1の曲IDや最終ROMの割当を意味しない）
+- 入力SPC: `song30-accepted-4voice.spc`
+- SHA-256: `be18648fbae8f42367a75cd58e8be69cc3941f792775d257a0695b745b252eff`
+- サイズ: 66,048 bytes
+- SPCタグ長: 128秒
+- WSCプレイリスト上の対応: selector `0x30` / `Battle with Sherah`
+- `assets/audio/song30-spc.js` はSPCの非ゼロ領域を疎Base64チャンクで保持し、再生時に66,048 bytesへ復元する。ローカルHTML (`file://`) でも外部fetchを必要としない。
+- 表示順ではWSCプレイリスト末尾の曲30を置いた後、原版SFC専用の3曲（ID 10 / 34 / 40）を続ける。

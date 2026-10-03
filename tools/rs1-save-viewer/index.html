@@ -125,7 +125,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    </div>
   </div>
  </div>
- <p class="music-note">提供された42曲のSPCをSPC700/S-DSPエミュレーションで再生します。<span class="engine-note">再生エンジンのみ初回にインターネットから読み込みます。</span></p>
+ <p class="music-note">原版42曲と、今回生成・採用したシェラハ戦（曲30）のSPCをSPC700/S-DSPエミュレーションで再生します。<span class="engine-note">再生エンジンのみ初回にインターネットから読み込みます。</span></p>
 </section>
 
 <section class="paper music wsr-music" aria-label="WonderSwanゲーム音楽">
@@ -138,6 +138,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
 <noscript><p class="notice error">JavaScriptが無効です。HTMLをJavaScriptが動作するブラウザで開いてください。</p></noscript>
 </main>
 <script src="assets/audio/spc-data.js"></script>
+<script src="assets/audio/song30-spc.js"></script>
 <script src="assets/save-parser.js"></script>
 <script src="https://unpkg.com/@smwcentral/spc-player@2.0.2/dist/spc.js"></script>
 <script>
@@ -146,10 +147,13 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
  'use strict';
  const $ = id => document.getElementById(id);
  // MUSIC_TITLES stays indexed by the original Rev 1 music ID.
- // Playback/display order follows the WSR 40-track playlist for the 39 shared songs,
- // then appends the three SFC-only SPC tracks: 10, 34, 40.
+ // Song30 uses an app-only ID so this viewer does not imply a final ROM music-ID assignment.
+ // Playback/display order follows the WSR playlist: 39 shared songs + accepted Song30,
+ // then appends the three original SFC-only SPC tracks: 10, 34, 40.
+ const SONG30_PREVIEW_ID = 100;
  const MUSIC_TITLES = ['試練','アイシャ','バトル1','騎士の誇り','傷心のアイシャ','下水道','迷いの森','クローディア','孤独のテーマ','キャプテンホーク','冒険者のテーマ','バーバラ','宮殿のテーマ','宿屋','ダンジョン1','ダンジョン2','グレイ','クリスタルシティ','レクイエム','脱出！','シフ','バトル2','四天王のダンジョン','ジャミル','オープニングタイトル','称号獲得','南エスタミル','魔の島','船旅','勝利！','ラストダンジョン','アルベルト','エンディング後半部','オーバーチュア','エスタミル（未使用曲）','涙を拭いて',null,'決戦！サルーイン',"Barbara's Tango",'スタッフロール','孤独のテーマ2（未使用曲）','邪神復活','エンディング前半部'];
- const MUSIC_IDS = [33,24,31,20,7,16,23,1,11,9,14,2,29,3,25,28,12,17,6,15,19,26,5,27,22,21,18,4,8,0,35,30,41,37,42,32,39,38,13,10,34,40];
+ MUSIC_TITLES[SONG30_PREVIEW_ID] = 'シェラハ戦（曲30）';
+ const MUSIC_IDS = [33,24,31,20,7,16,23,1,11,9,14,2,29,3,25,28,12,17,6,15,19,26,5,27,22,21,18,4,8,0,35,30,41,37,42,32,39,38,13,100,10,34,40];
  const musicSelect = $('musicSelect');
  let loadedMusicId = null;
  let musicIsPlaying = false;
@@ -217,13 +221,30 @@ header{display:flex;justify-content:space-between;align-items:baseline;color:#ff
    return delta > 0 && musicShuffleEnabled ? randomMusicId() : sequentialMusicId(delta);
  }
  function getSpcPlayer() { return globalThis.SMWCentral && globalThis.SMWCentral.SPCPlayer; }
+ function decodeBase64Bytes(data) {
+   const binary = atob(data);
+   const bytes = new Uint8Array(binary.length);
+   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+   return bytes;
+ }
  function decodeSpc(id) {
    if (spcCache.has(id)) return spcCache.get(id);
    const track = globalThis.RS1_SPC_TRACKS && globalThis.RS1_SPC_TRACKS[String(id)];
    if (!track) throw new Error('SPCデータがありません。');
-   const binary = atob(track.data);
-   const bytes = new Uint8Array(binary.length);
-   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+   let bytes;
+   if (Array.isArray(track.chunks) && Number.isInteger(track.size)) {
+     bytes = new Uint8Array(track.size);
+     for (const [rawOffset, data] of track.chunks) {
+       const offset = Number(rawOffset);
+       const chunk = decodeBase64Bytes(data);
+       if (!Number.isInteger(offset) || offset < 0 || offset + chunk.length > bytes.length) {
+         throw new Error('SPCデータが壊れています。');
+       }
+       bytes.set(chunk, offset);
+     }
+   } else {
+     bytes = decodeBase64Bytes(track.data);
+   }
    spcCache.set(id, bytes.buffer);
    return bytes.buffer;
  }

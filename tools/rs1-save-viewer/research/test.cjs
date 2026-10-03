@@ -46,8 +46,8 @@ const walk = element => [element, ...element.children.flatMap(walk)];
 const sprites = element => walk(element).filter(child => child.className === 'sprite-strip');
 assert.equal(sprites(elements.characterGallery).length, 8);
 assert(sprites(elements.characterGallery).every(sprite => sprite.height === 25));
-assert.equal(elements.musicSelect.children.length, 42);
-assert.deepEqual(Array.from(elements.musicSelect.children, option => Number(option.value)), [33,24,31,20,7,16,23,1,11,9,14,2,29,3,25,28,12,17,6,15,19,26,5,27,22,21,18,4,8,0,35,30,41,37,42,32,39,38,13,10,34,40]);
+assert.equal(elements.musicSelect.children.length, 43);
+assert.deepEqual(Array.from(elements.musicSelect.children, option => Number(option.value)), [33,24,31,20,7,16,23,1,11,9,14,2,29,3,25,28,12,17,6,15,19,26,5,27,22,21,18,4,8,0,35,30,41,37,42,32,39,38,13,100,10,34,40]);
 assert.equal(elements.musicSelect.value, '31');
 assert(elements.musicPrev && elements.musicPlay && elements.musicNext && elements.musicRandom && elements.musicRepeat);
 assert(elements.wsrPrev && elements.wsrPlay && elements.wsrNext && elements.wsrRandom && elements.wsrRepeat);
@@ -73,11 +73,21 @@ assert.equal(elements.musicRepeat.attributes['aria-label'], '繰り返しオフ'
 elements.musicSelect.value = '2'; elements.musicSelect.listeners.change();
 elements.musicPlay.listeners.click();
 const spcDataSource = fs.readFileSync(path.join(root, 'assets/audio/spc-data.js'), 'utf8');
+const song30DataSource = fs.readFileSync(path.join(root, 'assets/audio/song30-spc.js'), 'utf8');
 const spcContext = { window: {} };
 vm.runInNewContext(spcDataSource, spcContext);
-assert.equal(Object.keys(spcContext.window.RS1_SPC_TRACKS).length, 42);
+vm.runInNewContext(song30DataSource, spcContext);
+assert.equal(Object.keys(spcContext.window.RS1_SPC_TRACKS).length, 43);
 assert.equal(spcContext.window.RS1_SPC_TRACKS['31'].filename, '02 Theme of Albert.spc');
 assert(Buffer.from(spcContext.window.RS1_SPC_TRACKS['31'].data, 'base64').subarray(0, 27).toString().startsWith('SNES-SPC700 Sound File Data'));
+const song30 = spcContext.window.RS1_SPC_TRACKS['100'];
+assert.equal(song30.filename, 'song30-accepted-4voice.spc');
+assert.equal(song30.length, 128);
+assert.equal(song30.size, 66048);
+const song30Bytes = Buffer.alloc(song30.size);
+for (const [offset, data] of song30.chunks) Buffer.from(data, 'base64').copy(song30Bytes, offset);
+assert.equal(crypto.createHash('sha256').update(song30Bytes).digest('hex'), 'be18648fbae8f42367a75cd58e8be69cc3941f792775d257a0695b745b252eff');
+assert(song30Bytes.subarray(0, 27).toString().startsWith('SNES-SPC700 Sound File Data'));
 assert(elements.slotList.children.every(slot => slot.disabled));
 
 function checksum(bytes, base) {
