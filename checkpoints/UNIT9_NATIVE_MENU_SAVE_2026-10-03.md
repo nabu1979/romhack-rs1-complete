@@ -41,3 +41,7 @@ The menu-SAVE task stops here. Next bounded work: verify the normal field approa
 Recommended model: **GPT-6.1 Sol**, reasoning **High**. Native input/source fixtures and comparison methods are established, but movement/contact/event entry and their state transitions need runtime tracing. The user chooses the model on the direct path; no model setting is claimed here.
 
 Other interruption/protection, broader world/party coverage, native Magic-event persistence, Magic Island/Emerald integration, Song30 in-game routing, production RAM/hook conversion and final regression remain open. Unit10's separate explicit approval boundary is unchanged.
+
+## Later successor (2026-10-03)
+
+The map02 counter-A approach task above has since completed its bounded PASS. The old43:54 placement was inside the counter; user-fixed operation is outside next to Hawk/up-facing/A when moving Sheryl is ahead across the counter. New one-time saved-position fixture/native LOAD and native approach/victory return/walking are confirmed, with a map02-only counter NPC lookup hook. Current checkpoint is `checkpoints/UNIT9_SHERYL_COUNTER_A_2026-10-03.md`; next bounded work is mapAA placement/counter/A/return. This SAVE report remains the historical SAVE/LOAD result, not a normal-walking claim for its original43:54 position.

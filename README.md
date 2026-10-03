@@ -137,14 +137,24 @@ Confirmed:
 
 - `research/confirmed/SFC_UNIT9_NATIVE_MENU_SAVE_2026-10-03.md`
 - `research/evidence/UNIT9_NATIVE_MENU_SAVE_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_NATIVE_MENU_SAVE_2026-10-03.md`
+- `checkpoints/UNIT9_NATIVE_MENU_SAVE_2026-10-03.md`（SAVE/LOAD工程の履歴・再現）
 
-次の限定作業は、map02の通常の移動・接触／A入力からSheryl会話へ入る導線と、分岐・中止・原版復帰の確認。逃走抑止の調査・接続は再開しない。
+map02のカウンター越しA会話・勝利後の同じ位置への復帰・歩行もbounded PASS（2026-10-03）。ユーザー確定の操作は、左右に動くシェリルに対し、カウンター外のホークの隣で上を向き、1マスのカウンターを挟んで正面に来た時にA。旧fixtureの主人公43:54はカウンター内で歩行成功を確認していなかったため、今回の開始位置は実SAVEの位置/checksumだけを一度補正し、通常のリセット→タイトルLOADで42:56へ復帰させた。以後は位置・CPU entry・cursor・choice・結果・B8/E4を強制せず、42:57へ歩いて離れ、42:56へ戻って会話・二択へ入った。
+
+直前fixtureはこの正面Aから会話を始められず、原版NPC照合が1マス先のカウンターまでしか調べなかった。map02の上向きA・主人公row56・現在の同じcolumnのactive画像48/event00FFに限り、既存の1マス先照合を優先したうえでカウンター越しのシェリルを選ぶ249-byte helperを接続。人物の位置やquery座標を変えず、新規RAM0。追加original変更はhook4 bytes＋checksum4 bytes、2MiB維持。現在のfixture SHA-256は`66aa8c57cec8dff7dd8662fa7a09db442d43a5f4aa95df4667ce9683622b76d9`。
+
+18 native実行exit0、complete report/payload verify-only PASS。承諾／中止／待機、正面不一致A／方向だけの非起動、7石欠落とホークの原版会話委譲対照を確認。勝利後は42:56へ戻り、E4/count1を1個・B8=1/B9=D・context終了、そこから42:57へ歩けた。正面Aによる再訪も再戦・重複報酬なし。原版会話対照は同じcounter helperを載せたcontrolとCPU/live stack/その他WRAMが一致し、使用済みstack差15/6 bytesを記録。純粋な原版とは実LOAD後の歩行・画面を別途比較した。診断はLOAD各16、原版walk2769、target accept2805で原因未解決、他14実行0。機能上の限定PASSであり全体回帰PASSではない。
+
+- `research/confirmed/SFC_UNIT9_SHERYL_COUNTER_A_2026-10-03.md`
+- `research/evidence/UNIT9_SHERYL_COUNTER_A_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_COUNTER_A_2026-10-03.md`
+
+次の限定作業はmapAAのシェリル配置・カウンター距離・A会話・復帰の確認。今回のmap02/row56限定hookがmapAAへ接続済みとは扱わない。逃走抑止の調査・接続は再開しない。
 
 Unit 9で残る主対象：
 
 - その他中断時の非付与・状態寿命・保護確認（通常逃走は上記の採用仕様で完了）
-- 通常の接近・会話導線
+- 通常の接近・会話導線のmapAA／他pub／party範囲（map02の上記経路は限定PASS）
 - 魔の島／魔のエメラルド統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
 - 他のsave interruption/protection（通常メニューSAVEとタイトルLOADは上記範囲でPASS）
@@ -214,7 +224,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
 - その他中断時の非付与・保護確認（通常逃走はユーザー採用仕様で完了）
-- 通常の接近・会話導線
+- 通常の接近・会話導線のmapAA／他pub／party範囲（map02の上記経路は限定PASS）
 - 光のダイアモンドは定義・native装備・限定効果対照がbounded PASS。未実行の状態効果／他術の網羅確認やWSC実測比較は未確認事項として保持する。
 - 魔の島／魔のエメラルドのSFC統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
