@@ -81,7 +81,7 @@ Confirmed:
 
 初回gateの実会話への接続もbounded PASS（実行UTC日2026-10-02）。7石＋原版common inventoryの空き1枠＋B8=0のときだけ既存二択へ進む。装備／共通所持品／混在、7石の各欠落、原版62枠満杯、count0の空き、B8=1/2/3/15を含む17ケースと3組の原版会話対照を確認した。所持品・装備・B8/B9は保持し、caller DP scratchを復元。原版会話入口のCPU/stack位置も対照一致。
 
-条件不成立／取得済み時は現在、原版SFC会話へ戻す。official045Aの空き枠不足台詞と、7石を再検査するofficial再訪台詞は未接続。return02は完了状態の分類であり、無条件の再訪台詞表示許可ではない。このgate単独では戦闘結果／報酬まで確認せず、後続connectionで限定確認した。
+このgate単独の段階では条件不成立／取得済み時を原版SFC会話へ戻していた。公式の満杯時終了・7石条件付き再訪は後述の追加connectionで確認した。return02は完了状態の分類であり、無条件の再訪台詞表示許可ではない。このgate単独では戦闘結果／報酬まで確認せず、後続connectionで限定確認した。
 
 追加配置270 bytes、2 MiBを維持。直前choice fixtureに対する原版領域の追加変更はchecksum4 bytesのみ。
 
@@ -95,13 +95,19 @@ Confirmed:
 
 - `research/confirmed/SFC_UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.md`
 - `research/evidence/UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.md`
+- `checkpoints/UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.md`（勝利報酬接続の履歴・再現）
+
+満杯時の公式終了と7石条件付き再訪もbounded PASS（2026-10-03）。**訂正：WSC045Aは台詞を持たず、3F=1を設定して終了する5-byte event。** 初回7石＋B8=0＋原版62枠満杯では、台詞を追加せず無言でfieldへ戻す。B8=1..3＋7石なら公式「おきをつけて‥‥」を表示し、native入力で終了する。再訪に空き枠は不要。石欠落／B8予約値は原版会話へ戻し、再戦・重複報酬・所持品／B8/B9変更なし。
+
+22条件＋3原版会話対照、待機・close・従来の承諾／中止を確認。追加配置400 bytes、2 MiB維持、原版領域の追加変更はchecksum4 bytesのみ。勝利helpers・storage・choice等を維持しており、今回新しいcombat結果を確認したとは扱わない。
+
+- `research/confirmed/SFC_UNIT9_SHERYL_REVISIT_2026-10-03.md`
+- `research/evidence/UNIT9_SHERYL_REVISIT_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_REVISIT_2026-10-03.md`
 
 Unit 9で残る主対象：
 
-- 初回空き枠不足時のofficial045A台詞接続
 - 実際のLOAD／逃走／中断時の非付与・状態寿命・保護確認
-- B8によるofficial revisit text／再訪・再戦分岐の実event接続
 - 通常の接近・会話導線
 - 光のダイアモンドの装備定義・効果
 - 魔の島／魔のエメラルド統合
@@ -172,9 +178,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
-- 初回空き枠不足時のofficial045A台詞接続
 - 実際のLOAD／逃走／中断時の非付与・保護確認
-- 7石条件つきofficial revisit台詞の実event接続（初回再戦抑止は確認済み）
 - 通常の接近・会話導線
 - 光のダイアモンドの装備定義と効果
 - 魔の島／魔のエメラルドのSFC統合

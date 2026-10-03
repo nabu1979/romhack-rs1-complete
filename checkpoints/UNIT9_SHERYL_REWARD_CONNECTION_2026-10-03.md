@@ -2,7 +2,7 @@
 
 Execution UTC date:2026-10-03. Baseline main: `908378943ec7143cb61b0263082a425093a0ae45`.
 
-**Current restart: bounded native victory-only Diamond connection PASS; Unit9 remains in progress.** Preserve Unit0–8, accepted four-voice Song30, native choice/gate/storage results and this new connection. Do not replay earlier analysis without a concrete contradiction.
+**Historical reward connection checkpoint: bounded native victory-only Diamond connection PASS.** Current restart advances to `checkpoints/UNIT9_SHERYL_REVISIT_2026-10-03.md`; the evidence/reproduction below remains valid. The next-task proposal below is superseded. Its045A “failure text” wording was incorrect: primary-ROM confirmation shows silent cancellation, now connected without an invented sentence. Preserve Unit0–8, accepted four-voice Song30, native choice/gate/storage results and this new connection. Do not replay earlier analysis without a concrete contradiction.
 
 Confirmed: `research/confirmed/SFC_UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.md`.
 Machine-readable evidence: `research/evidence/UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.json`.
