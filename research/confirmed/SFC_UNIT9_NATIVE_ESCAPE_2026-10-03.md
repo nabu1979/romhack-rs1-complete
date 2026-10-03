@@ -41,13 +41,13 @@ Actual escape uses the inherited parent-restoration mechanism:36 reads and1 writ
 
 This confirms the current PoC lifetime, not independence from the legacy allocation. The approved Unit7 production allocation remains FF00..FF11; FF20..FF41 is not reinstated.
 
-## Compatibility gap with WSC F7
+## Adopted SFC behavior / intentional WSC difference
 
-[Confirmed WSC analysis](WSC_ESCAPE_EFFECT_F7_CONSTRAINT_2026-09-09.md) connects acceptance event0403's `3D=2` to the suppression of ordinary normal-state ID7D escape. [Exception analysis](WSC_ESCAPE_EXCEPTION_CANDIDATES_2026-09-09.md) does not establish a normal-play bypass through Magical Shelter or state0008.
+2026-10-03 user decision supersedes the earlier compatibility-gap interpretation and next-task proposal. Keep the verified SFC fixture behavior: Sheraha battle permits ordinary ID7D escape; escape ends as nonvictory, awards nothing, closes context and returns to field. This is an intentional SFC-style choice.
 
-The current SFC historical fixture demonstrably allows the ordinary ID7D path. It therefore does **not** yet preserve this confirmed WSC restriction. The observed SFC non-award result is a bounded protection result for that fixture; it is not official escape eligibility or WSC post-result/reward parity. No new official escape behavior is adopted, and no WSC live battle was run here.
+[Confirmed WSC analysis](WSC_ESCAPE_EFFECT_F7_CONSTRAINT_2026-09-09.md) still establishes normal-state suppression on WSC F7. Its static facts are unchanged, but that suppression is **not transferred to SFC**. No further escape research, SFC suppression-mechanism identification or F7 restriction connection is required. WSC result02 is not inferred from this SFC result word; no WSC live battle was performed.
 
-The next bounded task is to identify the original SFC normal-escape suppression mechanism and connect the confirmed F7 normal-state restriction in the Sheryl fixture. Special states, other selection paths, items and bugs are separate reachability questions. A WSC result02 must not be invented from this SFC result word.
+The existing runtime report and private ZIP retain their original historical labels/bytes. This user decision changes the adopted specification and task list, not the measured evidence. Next bounded task is ordinary gameplay-menu SAVE and native title LOAD.
 
 ## Validation and limits
 
@@ -57,4 +57,4 @@ The ROM is unchanged:2 MiB, SHA-256 `597817401c5f76bab4ed373c1068d7d4b4b96cf29c4
 
 Private evidence: `RS1_UNIT9_NATIVE_ESCAPE_EVIDENCE_2026-10-03.zip`,8,000,020 bytes, SHA-256 `1a7f6173e5def1711b725d7b19688ce2366d109d5421c4acba02b99291dab209`. Its198 payload files and manifest passed CRC/size/SHA checks. Only completed formal v2 executions are promoted. Earlier exploratory timeouts, an unsuitable cleanup control anchor and interrupted consecutive-state-save runs are excluded.
 
-Coverage remains one recorded map02 position and one-member ordinary-state party. Gameplay-menu SAVE, other interruptions, broader map/party coverage, WSC live escape comparison, Magic Island, Song30 routing, final RAM/hook conversion and full regression remain open. Unit9 is not complete; Unit10 still requires separate approval.
+Coverage remains one recorded map02 position and one-member ordinary-state party. Gameplay-menu SAVE, other interruptions, broader map/party coverage, Magic Island, Song30 routing, final RAM/hook conversion and full regression remain open. Unit9 is not complete; Unit10 still requires separate approval.

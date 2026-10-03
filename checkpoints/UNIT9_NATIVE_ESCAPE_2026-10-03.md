@@ -12,7 +12,7 @@ The unchanged E4 fixture (2 MiB, SHA-256 `597817401c5f76bab4ed373c1068d7d4b4b96c
 
 Seven formal runtime exits0 and final saved-evidence verification passed. Original menu control matches all WRAM; original cleanup control differs only in13 designated transient bytes, with matching CPU/live stack and no used-stack differences. Original cleanup has36 retained uninitialized-read diagnostics, the other six runs0; no Lua exception. This is a historical PoC with legacy parent restoration, not final Unit7 RAM placement.
 
-The ordinary flee path is a **known compatibility gap**: confirmed WSC F7 suppresses it in normal state. This task validates the current SFC fixture's abandonment behavior, not official escape compatibility.
+The ordinary flee path is the **user-adopted SFC specification** (2026-10-03): ID7D remains available, followed by nonvictory/no reward/context end/field return. WSC F7 normal-escape suppression is intentionally not connected to SFC.
 
 ## Inputs and source
 
@@ -48,8 +48,12 @@ Snapshots are taken at CPU execution boundaries. Stop controls save one state pe
 
 ## Stop and next bounded work
 
-The escape non-award/lifetime task stops here. Next: identify the original SFC normal-escape suppression mechanism and connect the WSC F7 normal-state restriction in the bounded Sheryl fixture. Verify with ordinary input and relevant original/allowed-escape controls; retain special-state/item/bug questions as separate boundaries.
+The escape behavior is accepted by the user as the SFC specification. **Do not investigate or connect normal-escape suppression.** The former next-task instruction is superseded. Next bounded work: ordinary field-menu SAVE -> console reset -> native title/file/Yes LOAD, checking persistent B8/B9, inventory/equipment, non-award and closed context.
 
-Recommended model: **GPT-6.1 Sol**, reasoning **High**. Existing native fixtures and original-control methods bound the work, but the SFC battle eligibility flag and action-suppression path need reverse engineering. On the direct path the user makes the final model choice before execution.
+Recommended model: **GPT-6.1 Sol**, reasoning **High**. Existing input fixtures and original controls bound the work, but the menu SAVE/LOAD state transitions require native runtime tracing. On the direct path the user makes the final model choice before execution.
 
 Unit9 remains in progress. Other interruptions, gameplay SAVE, broader party/map coverage, Magic Island, Song30 routing, production conversion and final regression remain open. Unit10's separate approval boundary is unchanged.
+
+## Successor result
+
+The menu-SAVE/title-LOAD task is bounded PASS; current continuation is `checkpoints/UNIT9_NATIVE_MENU_SAVE_2026-10-03.md`. Do not resume the cancelled suppression step.

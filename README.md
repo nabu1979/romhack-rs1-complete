@@ -115,7 +115,7 @@ Confirmed:
 
 実際のリセット→タイトルLOADによる放棄・復帰もbounded PASS（2026-10-03）。追加二択待ちと初期化済みシェラハ戦からconsole resetし、通常入力でLOAD・セーブ1・「はい」を選び、フィールドへ復帰した。保存一覧の3枠読込みと確認後の実際のLOADを区別し、B8=0..3／B9=D、所持品・装備・SRAMの保持、放棄した旧contextからの報酬・storage呼出なしを原版対照付きで確認した。LOAD後の新しい初回会話の中止／公式再訪も、読み込んだ進行状態を使い重複付与なしで終了した。
 
-この経路では原版resetがLOADより前に追加contextを消す。リセットなしのLOAD-only消去や、存続するoverlay callerへの失敗LOAD復帰を証明したものではない。既存FF41消去hookの書込みは記録したが、旧親退避payloadを読む継続経路は今回通らない。ROM変更・追加配置は0、E4統合fixtureのhashと2 MiBを維持する。gameplay/menu SAVE、逃走・その他中断、production変換は未検証。
+この経路では原版resetがLOADより前に追加contextを消す。リセットなしのLOAD-only消去や、存続するoverlay callerへの失敗LOAD復帰を証明したものではない。既存FF41消去hookの書込みは記録したが、旧親退避payloadを読む継続経路は今回通らない。ROM変更・追加配置は0、E4統合fixtureのhashと2 MiBを維持する。このLOAD工程時点ではgameplay/menu SAVE・逃走は未検証だった（後続結果は下記）。その他中断とproduction変換は残る。
 
 - `research/confirmed/SFC_UNIT9_NATIVE_LOAD_2026-10-03.md`
 - `research/evidence/UNIT9_NATIVE_LOAD_2026-10-03.json`
@@ -123,21 +123,31 @@ Confirmed:
 
 通常メニューからの実際の逃走・非付与・context寿命はbounded PASS（2026-10-03）。現在のSFC fixtureでは「にげる」ID7Dが実行され、味方state0800、敵HP40000のままnative cleanup・fieldへ復帰する。報酬判定helperは非勝利phase07で0を返し、格納0回、E4なし、B8/B9・所持品・装備を保持。最終contextとscopeは消去され、LOADを介さない新しい初回会話の中止も正常終了した。7実行すべてexit0、保存証拠のverify-onlyもPASS。原版のmenu対照は全WRAM一致、cleanup対照は指定したtransient13 byteだけの差でCPU/live stack一致。ROM変更・追加配置0。
 
-ただし、WSC F7の確認済み仕様では通常stateの「にげる」が抑止される。現在のSFC fixtureはこの制約を未接続であり、今回の非付与PASSを公式逃走可否の一致とは扱わない。歴史的FF20..FF41の親context復元も今回使っており、Unit7 production配置の検証ではない。
+2026-10-03のユーザー確定仕様として、このSFC fixtureの通常「にげる」ID7Dを採用する。シェラハ戦でも逃走でき、逃走後は非勝利として報酬非付与・context終了・field復帰する。WSC F7の通常逃走抑止はSFCへ接続せず、SFC版らしい挙動として意図的に残す。WSC側の静的解析事実は維持するが、この差異を未解決の修正課題とは扱わない。歴史的FF20..FF41の親context復元も今回使っており、Unit7 production配置の検証ではない。
 
 - `research/confirmed/SFC_UNIT9_NATIVE_ESCAPE_2026-10-03.md`
 - `research/evidence/UNIT9_NATIVE_ESCAPE_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_NATIVE_ESCAPE_2026-10-03.md`
+- `checkpoints/UNIT9_NATIVE_ESCAPE_2026-10-03.md`（逃走工程・採用仕様）
 
-次の限定作業は、原版SFCの通常逃走抑止機構を特定し、WSC F7の通常state制約をシェラハfixtureへ接続すること。今回の逃走・非付与工程はここで停止する。
+旧checkpointの逃走抑止機構の追加調査・WSC F7接続工程は、ユーザー指示により実施しない。続く通常メニューSAVEの結果は下記。
+
+通常のY→セーブ→保存枠→「はい」からのSAVEと、リセット→タイトルLOADもbounded PASS（2026-10-03）。実際の逃走後B8=0は保存1/2/3、native勝利・E4付与後B8=1は保存1を確認し、各ケースを原版SFCと対照した。保存枠のchecksum/CDCD、B8/B9、所持品・装備・field位置・保存SRAMの保持、追加報酬/storage0、field/context終了を確認。4組44 return境界はCPU/live stack・その他WRAM一致で、差は記録済みの使用済みstackだけ。保存枠でのB中止・確認「いいえ」もSAVE/SRAM書込み0。LOAD後の新しい初回中止／公式再訪は重複付与なし。
+
+14実行exit0、最終complete report/payload verify-onlyと構文・証拠ZIP検査PASS。保存画面の前後6プレビューとタイトル側3プレビュー＋実LOADを区別している。タイトルLOADは各入力状態で唯一有効な保存枠を初期選択する。勝利元は既存の残HP50／最大HP40000の限定fixtureからnative処理で用意し、B8・E4・勝利結果の直接注入はしていない。ROM変更・追加配置0、2 MiB/E4 fixture hashを維持。通常の接近導線・他中断・production変換・全体回帰は残る。
+
+- `research/confirmed/SFC_UNIT9_NATIVE_MENU_SAVE_2026-10-03.md`
+- `research/evidence/UNIT9_NATIVE_MENU_SAVE_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_NATIVE_MENU_SAVE_2026-10-03.md`
+
+次の限定作業は、map02の通常の移動・接触／A入力からSheryl会話へ入る導線と、分岐・中止・原版復帰の確認。逃走抑止の調査・接続は再開しない。
 
 Unit 9で残る主対象：
 
-- WSC F7に合わせた通常逃走抑止の接続／その他中断時の非付与・状態寿命・保護確認
+- その他中断時の非付与・状態寿命・保護確認（通常逃走は上記の採用仕様で完了）
 - 通常の接近・会話導線
 - 魔の島／魔のエメラルド統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
-- gameplay/menu levelのsave behavior
+- 他のsave interruption/protection（通常メニューSAVEとタイトルLOADは上記範囲でPASS）
 - required interruption/protection
 - 原版回帰・保護確認
 
@@ -203,7 +213,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
-- WSC F7に合わせた通常逃走抑止の接続／その他中断時の非付与・保護確認
+- その他中断時の非付与・保護確認（通常逃走はユーザー採用仕様で完了）
 - 通常の接近・会話導線
 - 光のダイアモンドは定義・native装備・限定効果対照がbounded PASS。未実行の状態効果／他術の網羅確認やWSC実測比較は未確認事項として保持する。
 - 魔の島／魔のエメラルドのSFC統合

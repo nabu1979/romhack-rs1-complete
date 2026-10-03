@@ -637,5 +637,15 @@
       "exit_code": 0
     }
   },
-  "fresh_reentry_observer_sha256": "8cf37da3f2aa9f4f8bfd56cc58af39d2567e41b12c6ae19731eb1bed2390db8a"
+  "fresh_reentry_observer_sha256": "8cf37da3f2aa9f4f8bfd56cc58af39d2567e41b12c6ae19731eb1bed2390db8a",
+  "adopted_sfc_specification": {
+    "date": "2026-10-03",
+    "authority": "Latest explicit user instruction",
+    "ordinary_ID7D_escape_permitted": true,
+    "escape_nonvictory_no_reward_context_end_field_return": true,
+    "WSC_F7_normal_escape_suppression_not_connected": true,
+    "additional_escape_research_not_required": true,
+    "previous_gap_interpretation_superseded": true,
+    "historical_runtime_report_unchanged": true
+  }
 }
