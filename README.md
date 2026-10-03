@@ -73,7 +73,7 @@ Confirmed:
 
 中止時は所持品とB8/B9を保持し、古い勝利bitが残っていてもpostbattle textへ進まない。6組の対象外比較はCPU/live stack一致、その他WRAM一致。使用済みstack5 bytesの差はNMI復帰先とhelper push/popの証拠を記録した。
 
-これは会話／選択からbattle **入口まで**の確認。変更後fixtureのcombat、勝利／敗北、報酬、postbattle往復は未確認。歴史的PoCのFF20..FF41をproduction配置へ採用したものではない。
+このchoice単独の確認範囲は会話／選択からbattle **入口まで**。続く戦闘・報酬・postbattle往復は後述のreward connectionで限定確認した。歴史的PoCのFF20..FF41をproduction配置へ採用したものではない。
 
 - `research/confirmed/SFC_UNIT9_SHERYL_CHOICE_RUNTIME_2026-10-03.md`
 - `research/evidence/UNIT9_SHERYL_CHOICE_RUNTIME_2026-10-03.json`
@@ -81,19 +81,26 @@ Confirmed:
 
 初回gateの実会話への接続もbounded PASS（実行UTC日2026-10-02）。7石＋原版common inventoryの空き1枠＋B8=0のときだけ既存二択へ進む。装備／共通所持品／混在、7石の各欠落、原版62枠満杯、count0の空き、B8=1/2/3/15を含む17ケースと3組の原版会話対照を確認した。所持品・装備・B8/B9は保持し、caller DP scratchを復元。原版会話入口のCPU/stack位置も対照一致。
 
-条件不成立／取得済み時は現在、原版SFC会話へ戻す。official045Aの空き枠不足台詞と、7石を再検査するofficial再訪台詞は未接続。return02は完了状態の分類であり、無条件の再訪台詞表示許可ではない。戦闘結果／報酬の接続は未確認。
+条件不成立／取得済み時は現在、原版SFC会話へ戻す。official045Aの空き枠不足台詞と、7石を再検査するofficial再訪台詞は未接続。return02は完了状態の分類であり、無条件の再訪台詞表示許可ではない。このgate単独では戦闘結果／報酬まで確認せず、後続connectionで限定確認した。
 
 追加配置270 bytes、2 MiBを維持。直前choice fixtureに対する原版領域の追加変更はchecksum4 bytesのみ。
 
 - `research/confirmed/SFC_UNIT9_SHERYL_GATE_CONNECTION_2026-10-02.md`
 - `research/evidence/UNIT9_SHERYL_GATE_CONNECTION_2026-10-02.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_GATE_CONNECTION_2026-10-02.md`（README指定を優先し、filenameの日付だけで再開地点を選ばない）
+- `checkpoints/UNIT9_SHERYL_GATE_CONNECTION_2026-10-02.md`（gate単独の履歴・再現）
+
+勝利時限定のDiamond接続もbounded PASS（2026-10-03）。記録済みの通常承諾入口から原版初期化・native combat・勝利cleanup・field redrawを経て、E4/count01を1個付与、B8を0→1へ更新しB9を保持、既存戦闘後会話からfieldへ戻った。敗北は原版00:818Aの初期化／タイトル経路で報酬呼出なし、中止も非付与。満杯・取得済み・資格なし・cleanup前・消費済み・勝利bitなし等8条件のhelper対照でも非付与。実際のLOAD／逃走／中断は未検証。勝利例は最大HP40000を保ち残HP50からnative戦闘した限定fixtureである。
+
+追加配置291 bytes、2 MiBを維持。gate predecessorに対する原版領域の追加変更はchecksum4 bytesのみ。Unit 9全体の完了・production RAM配置への採用とは扱わない。
+
+- `research/confirmed/SFC_UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.md`
+- `research/evidence/UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.md`
 
 Unit 9で残る主対象：
 
 - 初回空き枠不足時のofficial045A台詞接続
-- 勝利時だけ確認済みDiamond報酬処理を実行する接続
-- 敗北／abort時に報酬・B8更新を行わないことの保証
+- 実際のLOAD／逃走／中断時の非付与・状態寿命・保護確認
 - B8によるofficial revisit text／再訪・再戦分岐の実event接続
 - 通常の接近・会話導線
 - 光のダイアモンドの装備定義・効果
@@ -166,8 +173,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
 - 初回空き枠不足時のofficial045A台詞接続
-- 勝利時限定の確認済みDiamond報酬処理の接続
-- 敗北／abort時の非付与保証
+- 実際のLOAD／逃走／中断時の非付与・保護確認
 - 7石条件つきofficial revisit台詞の実event接続（初回再戦抑止は確認済み）
 - 通常の接近・会話導線
 - 光のダイアモンドの装備定義と効果

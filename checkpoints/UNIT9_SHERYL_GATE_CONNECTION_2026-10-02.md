@@ -2,7 +2,7 @@
 
 Execution UTC date: 2026-10-02. Baseline main: `b121dca1d7ac0f5e8bb673ff304c4e7201e25c01`.
 
-**Current restart checkpoint: bounded initial gate connection PASS; Unit9 in progress.** README references this checkpoint explicitly; do not choose an older restart solely by filename date.
+**Historical gate-only checkpoint: bounded initial gate connection PASS.** The subsequent reward connection is recorded in `checkpoints/UNIT9_SHERYL_REWARD_CONNECTION_2026-10-03.md`, now README-designated current restart. The gate evidence and reproduction below remain valid; the next-task proposal below is historical and superseded.
 
 ## Preserve the current result
 
