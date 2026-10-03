@@ -48,3 +48,7 @@ This map02 counter-A task stops here. Next: verify the existing mapAA Sheryl pub
 Recommended: **GPT-6.1 Sol / High**. Existing NPC lookup, counter-entry helper and comparison methods are established; another map's placement/native input path still requires tracing. Direct-path model selection remains the user's choice; no model setting is claimed.
 
 Other interruption/protection, Magic Island/Emerald integration, Song30 in-game routing, production RAM/hook conversion and final regression remain open. Unit10 still needs separate explicit approval.
+
+## Successor — 2026-10-03
+
+The next mapAA placement/counter/A/return task above has completed bounded PASS. Original warp06CD builds5E:08; native walking reaches62:05/down, then A when Sheryl62:07 is ahead across counter62:06. Existing helper adds only that mapAA condition, preserving map02. Twenty-one exits0 and complete verify-only PASS include native victory return62:05, walking62:04 and nonduplicating revisit. Current checkpoint is `checkpoints/UNIT9_SHERYL_MAPAA_2026-10-03.md`; next is the reviewed Magic Island/Emerald required-path SFC connection. Original-side diagnostic root causes and other-pub/party breadth remain open. This map02 report remains the historical result.

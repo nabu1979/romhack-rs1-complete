@@ -147,14 +147,22 @@ map02のカウンター越しA会話・勝利後の同じ位置への復帰・�
 
 - `research/confirmed/SFC_UNIT9_SHERYL_COUNTER_A_2026-10-03.md`
 - `research/evidence/UNIT9_SHERYL_COUNTER_A_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_COUNTER_A_2026-10-03.md`
+- `checkpoints/UNIT9_SHERYL_COUNTER_A_2026-10-03.md`
 
-次の限定作業はmapAAのシェリル配置・カウンター距離・A会話・復帰の確認。今回のmap02/row56限定hookがmapAAへ接続済みとは扱わない。逃走抑止の調査・接続は再開しない。
+**mapAAの通常接近・カウンターA・勝利復帰・歩行も限定PASS（2026-10-03）。** 原版warp06CDで5E:08を構築後、通常歩行で62:05へ進み、下を向いてシェリル62:07の正面到来時にAを押す。間はカウンター62:06。原版/map02-only predecessorのAは届かず、既存helperへmapAA/down/row05→07条件だけを追加した。helper249→311 bytes、追加62 bytes、新RAM0、2MiB保持、原版領域追加変更はchecksum4のみ。map02の上向き条件は保持。現在のfixture SHA-256は893aedc65da13209fe42df3b2289333d32dc5034245fa043b1e6a16f6b5c1608。
+
+21 native実行exit0とcomplete report/payload verify-only PASS。原版/targetのwarp・歩行PNG一致、承諾388、中止347、待機/不一致A/方向-only/原版A/predecessor A対照、原版会話のCPU/live stack/他WRAM一致（使用済みstack差15/6）、map02回帰を確認。承認済み残HP50/max40000の勝利1294で62:05へ戻り、E4を1個/B8=1/B9=D/context0、上入力で62:04へ歩行、158-frame再訪で再戦・重複報酬なし。純粋な原版warp3800/A2440の診断は原因未解決、他19実行0。全体回帰PASSではない。
+
+- `research/confirmed/SFC_UNIT9_SHERYL_MAPAA_2026-10-03.md`
+- `research/evidence/UNIT9_SHERYL_MAPAA_2026-10-03.json`
+- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_MAPAA_2026-10-03.md`
+
+次は既存の魔の島／魔のエメラルド一次根拠・B8状態対応をSFC入口へ接続し、Unit9の限定fixtureを検証する。逃走抑止の調査・接続は再開しない。操作や配置の不明点で停滞する場合は、画像・確認状況を添えて早めに相談する（WORKFLOWへユーザー指示を記録）。
 
 Unit 9で残る主対象：
 
 - その他中断時の非付与・状態寿命・保護確認（通常逃走は上記の採用仕様で完了）
-- 通常の接近・会話導線のmapAA／他pub／party範囲（map02の上記経路は限定PASS）
+- 通常の接近・会話導線の他pub／party範囲（map02/mapAAの上記経路は限定PASS）
 - 魔の島／魔のエメラルド統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
 - 他のsave interruption/protection（通常メニューSAVEとタイトルLOADは上記範囲でPASS）
@@ -224,7 +232,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 シェラハ戦の骨格は接続したが、公式イベント全体と最終統合は未完成。
 
 - その他中断時の非付与・保護確認（通常逃走はユーザー採用仕様で完了）
-- 通常の接近・会話導線のmapAA／他pub／party範囲（map02の上記経路は限定PASS）
+- 通常の接近・会話導線の他pub／party範囲（map02/mapAAの上記経路は限定PASS）
 - 光のダイアモンドは定義・native装備・限定効果対照がbounded PASS。未実行の状態効果／他術の網羅確認やWSC実測比較は未確認事項として保持する。
 - 魔の島／魔のエメラルドのSFC統合
 - 曲30のゲーム内転送・選曲・シェラハ戦接続
