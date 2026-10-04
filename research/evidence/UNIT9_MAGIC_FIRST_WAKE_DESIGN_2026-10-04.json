@@ -1,0 +1,297 @@
+{
+  "status": "STATIC_SOURCE_DESIGN_FOR_ONE_WAKE_56_UPDATE_PROOF_NOT_RUNTIME_PASS",
+  "repository_head_reported_by_parent": "d524a946faafdd2e44c0e1f48870f364d82a8c94",
+  "input_identities": {
+    "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "original_wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "references": [
+    {
+      "role": "verified_E4_prefix_evidence",
+      "sha256": "360ad7d03f52784d1bb0dbfcd544fb25be7fb506e9287cc7037759bef5d4d1ec"
+    },
+    {
+      "role": "verified_E4_prefix_source_contract",
+      "sha256": "9a0f1d010e1266bae147a5247d65a5aa881f8a5985740215f52bff4ad331430c"
+    },
+    {
+      "role": "E4_native_source_gate",
+      "sha256": "308bde60ed4a3e51736746d08d0e5d1c921445c2e96119bb5df42da62a4b5707"
+    },
+    {
+      "role": "standing_material_evidence",
+      "sha256": "532445621486469d0e282f4a8508cd170488675f49fa459caa83277e856481db"
+    },
+    {
+      "role": "shared_adapter_source_contract",
+      "sha256": "d9c034ff36ed1de8898d06feee3c7ba4c354ad41a5ed30c59ab84812ed4279fb"
+    },
+    {
+      "role": "WSC_scene_clock_contract",
+      "sha256": "15bc8cb2f79f7381125f9ecb3c671fa666bbebd603cf048c3e4409e4ae674694"
+    }
+  ],
+  "established_inputs": [
+    "Parent accepted and froze the E4 pair: four processes exit0, diagnostics0; evidence and optimized evidence have identical hash360ad7d03f52784d1bb0dbfcd544fb25be7fb506e9287cc7037759bef5d4d1ec.",
+    "That pair establishes its own00/E4/34 prefix boundary, shared pump and selected-sweep restoration. It does not test E6, a sleeping-to-standing publication, two sentinel entries, empty-queue completion, or a56-update exposure.",
+    "Standing material proof supplies descriptor06B5 and native Y/B reload plus zero-transient native4A/47 conversion. Its simultaneous six-actor conversion does not prove staged timing."
+  ],
+  "scope": "One official first replacement oldWSC0A to awakeWSC10 represented in place by SFC0A. Five other sleepers and original SFC0D..12 remain original. Stop after the first wait return, before another publication sentinel,041F,wake text,route,exit or completion flag.",
+  "wsc_first_pair": {
+    "file_start": "0A25EE",
+    "file_end_exclusive": "0A25FE",
+    "bytes": "4A0A04027F7FE64A100402714AE60F01",
+    "logical_commands": [
+      "4A 0A 04 02 7F 7F E6",
+      "4A 10 04 02 71 4A E6",
+      "0F 01"
+    ],
+    "standing_definition": "Existing WSC actor10 at7F:7F, settings08/kind0A/event00FF; no definition creation during replacement.",
+    "queue_precondition": "Prior completed0F01 cleanup clears event counts/current commands.4A appends the four specified bytes; map-record native00 is not a leading event-queue00."
+  },
+  "wsc_tick_contract": {
+    "unit": "Eligible all-actor game-update opportunity, not measured rendered frames or seconds. Counts below require cleared current commands/timers and no actor motion suppression; foreign busy work may postpone wait completion.",
+    "1": "02 publishes old0A->7F:7F and standing10->71:4A in the same ascending-ID sweep.02 consumes this opportunity; E6 is not fetched.",
+    "2": "E6 is popped; event queue count becomes0, current commandE5/timer8.Equivalent R=53 after consuming the first of54 opportunities.",
+    "2_through_55": "Exactly54 eligible E6 opportunities. Last timer decrement reachesE0/timer0 at55 but still marks sweep busy.",
+    "56": "Separate empty-queue recognition can return carry clear. State04 enters05, cleanup executes,0F01 advances by2 and interpreter returns. Queue count0 alone was already true at2 and is not completion.",
+    "next_pair": "Earliest next interpreter invocation/update57. No next publication in completion update56.",
+    "later_text": "After all six replacement barriers,1B041F at0A264E precedes wake text at0A2651. Neither is executed by this proof."
+  },
+  "wsc_source_spans": [
+    {
+      "name": "first_replacement_pair",
+      "file_start": "0A25EE",
+      "file_end_exclusive": "0A25FE",
+      "sha256": "8e0b7dd607e6849f200da89a7ed028bfb209c7a12a155ec80cc3b2c9f9f35a56"
+    },
+    {
+      "name": "queue_append_4A",
+      "file_start": "384797",
+      "file_end_exclusive": "3847FD",
+      "sha256": "77652964237e5557a2684d51ef97955b027673a17341728bec0e3da5ecef607d"
+    },
+    {
+      "name": "actor_eligibility_and_timer",
+      "file_start": "382F87",
+      "file_end_exclusive": "38309F",
+      "sha256": "e90b1b8368f727244e1f1e90402095ad6753119fae56145ae624562eb35e1a49"
+    },
+    {
+      "name": "coordinate02_publication",
+      "file_start": "38309F",
+      "file_end_exclusive": "3830E0",
+      "sha256": "4d9111bb5f1badfea3b0760a0766afe11a03e6beb108bb775253722a8a2cfdd5"
+    },
+    {
+      "name": "queue_compaction_and_empty_recognition",
+      "file_start": "3832C9",
+      "file_end_exclusive": "383329",
+      "sha256": "f64f55c4b82b8c99954fca300cbea6340d35956037dcce1d9e7d74b9006f777f"
+    },
+    {
+      "name": "En_unit_and_timer",
+      "file_start": "38333A",
+      "file_end_exclusive": "3833BE",
+      "sha256": "053069523474c4b9430f9bf3d03aa16342bd0c9d4380e328c47a68075734e738"
+    },
+    {
+      "name": "sweep_carry_result",
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1"
+    },
+    {
+      "name": "wait_completion_and_return",
+      "file_start": "3838F3",
+      "file_end_exclusive": "383961",
+      "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1"
+    },
+    {
+      "name": "wait_cleanup",
+      "file_start": "382776",
+      "file_end_exclusive": "382797",
+      "sha256": "5b82bc7604ae0b8708201354d07a6158652e7cd6184668a4302bf2b41a83c6e2"
+    },
+    {
+      "name": "0F01_state04",
+      "file_start": "383A3D",
+      "file_end_exclusive": "383A45",
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b"
+    }
+  ],
+  "proposed_sfc_sequence": [
+    "Private publication sentinel: exactly one complete original pump plus the established selected07..0C sweep; return through normal VM continuation.",
+    "At that post-update1 boundary, execute only native0A definition fragment. No shared pump occurs within its4A/47 instructions.",
+    "Private E6/empty sentinel: preserve continuity of ordinary actor cursor and effect index. InitializeR54 and consume first unit at logical update2; decrement through55 without completion in the R->0 pass.",
+    "At logical update56 require positive virtual empty phase, native held00 predicate and zero owned motion; return before the next publication sentinel. Do not allow direct next-definition fallthrough at56."
+  ],
+  "native_publication": {
+    "event_bytes": "4A0A010047116F00471490FF471491004714670A47144808",
+    "writers": "Original00:B2BA..B2F8 and00:AF68..AF78 only; definition publication is part of the ROM port, never observer setup.",
+    "preconditions": "0A full cursor116F=00; settings1448=00,kind1467=68,event1490..1491=A802; coordinate113B..113C=714A;140A=00;14CE..14CF and150C..150D=0000. Assert before conversion; do not clear unexpected state.",
+    "effect": "Replace native default01/F1 queue with01/00 before enabling08; reset already-zero cursor, then event00FF,kind0A,settings08 last. Coordinates stay71:4A; in-place conversion represents the same-update WSC hide/show.",
+    "other_sleepers": "07,08,09,0B,0C keep settings00/kind68/event02A8 and original inactive01/F1 queues; do not initialize all six.",
+    "visibility": "Definition changes after logical update1. First subsequent normal D836 is in update2; OAM reaches its subsequent native transfer. Verify actual boundaries; no WSC/SFC rendered-frame equivalence claim.",
+    "native_terminal": "Candidate held00 is count1/cursor1/payload00 after native service. This is a private virtual-empty predicate, not a claim that the SFC queue count becomes0.",
+    "control": "Same24-byte fragment shape but retain old event02A8/kind68/settings00. Equal56-update exposure; inactive control cursor may remain0 while candidate reaches1."
+  },
+  "finite_native_gate": {
+    "max_total_updates": 56,
+    "ordinary_calls_per_update": 4,
+    "ordinary_calls": 224,
+    "ordinary_initial_cursor": "02",
+    "ordinary_final_cursor": "09",
+    "ordinary_visits_each_0D_to_12": 7,
+    "service_updates": {
+      "0D": [
+        3,
+        11,
+        19,
+        27,
+        34,
+        42,
+        50
+      ],
+      "0E": [
+        4,
+        11,
+        19,
+        27,
+        35,
+        42,
+        50
+      ],
+      "0F": [
+        4,
+        12,
+        19,
+        27,
+        35,
+        43,
+        50
+      ],
+      "10": [
+        4,
+        12,
+        20,
+        27,
+        35,
+        43,
+        51
+      ],
+      "11": [
+        4,
+        12,
+        20,
+        28,
+        35,
+        43,
+        51
+      ],
+      "12": [
+        5,
+        12,
+        20,
+        28,
+        36,
+        43,
+        51
+      ]
+    },
+    "entry_geometry": "Hero75:4A; initial absolute x-distances for0D..12 are26,19,16,19,20,21, all west of hero. Reassert exact reached coordinates; retain originalF4 behavior and no double-advanceF2 path.",
+    "geometry_proof": "Seven visits alone give16-7=9, insufficient to exclude the visible band. F4 accepts at most one step per visit: its second attempt happens only after a failed first attempt. Accepted right step adds16 to14F9+2i. While offscreen,DA0F..DA3B drains at most one motion byte/update. Consecutive visits are7/8 updates apart, so right interpolation remains>=8 and CADC..CAF6 rejects another right step. No two consecutive visits reduce x-distance; at mostceil(7/2)=4 right steps. Minimum x-distance16-4=12>9 preserves offscreen behavior inductively and excludes hero-contact equality. Left movement cannot reduce this distance. Preserve actual native writes; do not freeze or restore backgrounds.",
+    "effect61_updates": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "effects": "Assert initial effect index02, descriptor slot0=61/others00, FF40=B580,FF80=02C0 and existing quiet guards. Preserve F425 and DMA4/5 activity. Affected following NMIs include64 bytes each on4/5 plus544 OAM bytes on6; measure actual ledger, not an OAM-only assumption.",
+    "abi_stack": "Preserve40-byte frame, full10-byte CPU plus11-byte scratch selected-sweep snapshot, restored before normal pump/render. No extra held stack across native calls. Existing conditional54-byte below-idle composition is an input; compose final two-sentinel/controller code and native VM fragment transitions separately. Actual IRQ disable, no enabling4200 mirrors, one nonnested NMI, pending-request stability and quiet guards must hold anew.",
+    "cap": "56 is a finite exposure cap, never timeout success. Busy/failed guard/unexpected branch is failure; do not extend, force, freeze or run another frame for presentation.",
+    "not_extended": "A second full wake around112 updates is not covered; its larger service count reopens offscreen-render geometry."
+  },
+  "sfc_source_spans": [
+    {
+      "name": "native_VM_fragment_loop",
+      "file_start": "0020A5",
+      "file_end_exclusive": "0020D7",
+      "sha256": "ad82d50047acceade000b8036b0c3232a74d21120d9c45372e91536ec53d078e"
+    },
+    {
+      "name": "native47",
+      "file_start": "002F68",
+      "file_end_exclusive": "002F7B",
+      "sha256": "892f71cea48534ca66b1895553953b62865048ad80fd08f19f3eedac771afe82"
+    },
+    {
+      "name": "native4A",
+      "file_start": "0032BA",
+      "file_end_exclusive": "0032FA",
+      "sha256": "b77561727da3ec478753aad05e38641a49021992d66ab5a91122d5db8bd4a4e5"
+    },
+    {
+      "name": "scheduler_mod31_and_selected_entry",
+      "file_start": "00C38D",
+      "file_end_exclusive": "00C404",
+      "sha256": "f5775cdd78afd027b37ec7ec207ab328b5bed12cf101d0e301a46ccd9b1f2de8"
+    },
+    {
+      "name": "F4_one_success_and_retry",
+      "file_start": "00C81D",
+      "file_end_exclusive": "00C850",
+      "sha256": "8a972c34fdf94e822ec1b1506c0eb3e7f55e6950dc6cc97255dd6bff252864f8"
+    },
+    {
+      "name": "right_interpolation_gate",
+      "file_start": "00CADC",
+      "file_end_exclusive": "00CAF7",
+      "sha256": "3df568d0a330eecc3b154a48bb67af772a017cb7037e9fbd3fcfd37a8cfd968a"
+    },
+    {
+      "name": "F4_geometry_and_right_step",
+      "file_start": "00CAF7",
+      "file_end_exclusive": "00CBAF",
+      "sha256": "9a82b22ea64212dab9070b9691e6a9391b3c9d8d23d693625d96d013ec67b619"
+    },
+    {
+      "name": "visible_x_band",
+      "file_start": "00D850",
+      "file_end_exclusive": "00D87C",
+      "sha256": "016f66bb205bef270205674e96b9eb63af957c614a46dd86cc6e067a184b0de9"
+    },
+    {
+      "name": "offscreen_motion_drain",
+      "file_start": "00DA0F",
+      "file_end_exclusive": "00DA41",
+      "sha256": "70a2bc436abe4a293201550f315ff7c9360aeeed543b8cb8d6aad0b9abf5be3e"
+    },
+    {
+      "name": "effect61",
+      "file_start": "00F425",
+      "file_end_exclusive": "00F5F6",
+      "sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399"
+    },
+    {
+      "name": "effect_dma_setup",
+      "file_start": "00F9DE",
+      "file_end_exclusive": "00FA4C",
+      "sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07"
+    }
+  ],
+  "implementation_must_prove": [
+    "Concrete two-sentinel ROM layout and private scoped bridge: exact entry/end/map/scope predicates, no accidental registration, unchanged common hook/FF contract and disjoint private ranges.",
+    "Natural independent candidate/control lineage through native graphics reload, first sentinel, native fragment and second sentinel. No cross-ROM saved-state substitution or observer mutation.",
+    "No uncounted pump or extra event interpretation between the defined boundaries; original actor/effect cursor continuity survives both helper frames.",
+    "Exactly one0A publication after update1, R54 first consumption at2, R0 only at55, empty completion only at56; all other owned motion and source guards positive.",
+    "Restore each caller and live stack, each selected-sweep CPU/scratch snapshot, and preserve pending fields. Account for full WRAM differences and original background/effect work.",
+    "Final actual image shows one standing and five sleeping figures. Stop before the next publication sentinel,041F,text,exits,B8 completion,Unit10 or stable adoption."
+  ],
+  "architecture": "No new common hook, persistent RAM, actor slot, FF semantics, observer publication, graphics redesign, warp or background freezing requested. Reuse only existing private sentinel carrier with exact scoped registrations and transient locals.",
+  "verification_limit": "Created by serializing already-read source design and hashing its cited inputs/spans. No new research, ROM build, emulator run or proof trial performed."
+}

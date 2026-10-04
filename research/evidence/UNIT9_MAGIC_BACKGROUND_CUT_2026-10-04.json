@@ -1,0 +1,214 @@
+{
+  "status": "READ_ONLY_STATIC_BACKGROUND_GEOMETRY_CONTRACT_NOT_ALL_SIX_SCENE_PROOF",
+  "scope": "Original unrelated actors0D..12 under native F4 with fixed hero75:4A; sufficient separation invariant for a later bounded336-update wake window. No runtime, BFS, ROM change or new common hook.",
+  "input_identities": {
+    "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "entry_wram_sha256": "f78aabe26fd6e3eced0df218386a6a51f9173817492338c5f2450a8860b3d38c"
+  },
+  "source_spans": [
+    {
+      "name": "F4_dispatch",
+      "file_start": "00C81D",
+      "file_end_exclusive": "00C850",
+      "cpu_start": "01:C81D",
+      "cpu_end_exclusive": "01:C850",
+      "sha256": "8a972c34fdf94e822ec1b1506c0eb3e7f55e6950dc6cc97255dd6bff252864f8",
+      "stable_equals_original": true
+    },
+    {
+      "name": "F4_directional_steps",
+      "file_start": "00CAF7",
+      "file_end_exclusive": "00CC35",
+      "cpu_start": "01:CAF7",
+      "cpu_end_exclusive": "01:CC35",
+      "sha256": "30989627066a31e29ea463a3b9f6a3072ceeb64cb6ab28e518d386d2d78dc6e3",
+      "stable_equals_original": true
+    },
+    {
+      "name": "native_terrain_collision",
+      "file_start": "009661",
+      "file_end_exclusive": "00980D",
+      "cpu_start": "01:9661",
+      "cpu_end_exclusive": "01:980D",
+      "sha256": "017e4a52442759d9fdb8addc4bd9c7e9933758ab6b8365a5eedae8b2a214c45f",
+      "stable_equals_original": true
+    },
+    {
+      "name": "native_extra_terrain_gate",
+      "file_start": "00980D",
+      "file_end_exclusive": "009824",
+      "cpu_start": "01:980D",
+      "cpu_end_exclusive": "01:9824",
+      "sha256": "34c8d7d216ea10ddc07d59efd658d735bec984562f6e841fb78fccf5d6b07ca1",
+      "stable_equals_original": true
+    },
+    {
+      "name": "native_map_lookup",
+      "file_start": "00A20E",
+      "file_end_exclusive": "00A21F",
+      "cpu_start": "01:A20E",
+      "cpu_end_exclusive": "01:A21F",
+      "sha256": "153b44c2686a901f8e875e0c4980ee13650d6f950a75c890b1562f2008298e0d",
+      "stable_equals_original": true
+    },
+    {
+      "name": "native_hero_contact_gate",
+      "file_start": "009531",
+      "file_end_exclusive": "009561",
+      "cpu_start": "01:9531",
+      "cpu_end_exclusive": "01:9561",
+      "sha256": "9275c71e5741be15eae524232afbc8d66269039760363da088c467e38894a7ac",
+      "stable_equals_original": true
+    },
+    {
+      "name": "horizontal_visibility_gate",
+      "file_start": "00D850",
+      "file_end_exclusive": "00D87C",
+      "cpu_start": "01:D850",
+      "cpu_end_exclusive": "01:D87C",
+      "sha256": "016f66bb205bef270205674e96b9eb63af957c614a46dd86cc6e067a184b0de9",
+      "stable_equals_original": true
+    }
+  ],
+  "source_anchors": [
+    {
+      "name": "collision_installs_DB7E",
+      "file_offset": "009661",
+      "cpu_address": "01:9661",
+      "bytes": "DA8BA97E48AB"
+    },
+    {
+      "name": "map_lookup_reads_via_DB",
+      "file_offset": "00A20E",
+      "cpu_address": "01:A20E",
+      "bytes": "C22098EB4A1865AE658185A0E220B2A060"
+    },
+    {
+      "name": "cursor80_clear_targetC000_reject",
+      "file_offset": "0096FD",
+      "cpu_address": "01:96FD",
+      "bytes": "890080D0028068890040D05A"
+    },
+    {
+      "name": "cursor80_set_targetC000_reject",
+      "file_offset": "009733",
+      "cpu_address": "01:9733",
+      "bytes": "890040D0028032890080D024"
+    },
+    {
+      "name": "rejection_returns_carry_set",
+      "file_offset": "009763",
+      "cpu_address": "01:9763",
+      "bytes": "20EE97E220ABFA3860"
+    }
+  ],
+  "entry_fields": [
+    {
+      "name": "hero_xy",
+      "raw_wram_offset": "0100B",
+      "canonical_wram_cpu_address": "7E:100B",
+      "bytes": "754A",
+      "sha256": "0c981b010774d75c78c5dbf62b8e90c91309d7c430a8babd72e36d0e15b23dd6"
+    },
+    {
+      "name": "background_xy_0D_through_12",
+      "raw_wram_offset": "01141",
+      "canonical_wram_cpu_address": "7E:1141",
+      "bytes": "5B61626765646248614E6049",
+      "sha256": "e819a27c5ded5cbfd11ba63deab35a1d2192e9c821fa8baeecdee939319d265e"
+    },
+    {
+      "name": "DP_table_offset_E4",
+      "raw_wram_offset": "018E4",
+      "canonical_wram_cpu_address": "7E:18E4",
+      "bytes": "000F",
+      "sha256": "3b2b7c6ee25e2f28a6235e273eaf13f504bd445024147ebacb878262aae90509"
+    },
+    {
+      "name": "DP_mask_0D",
+      "raw_wram_offset": "0180D",
+      "canonical_wram_cpu_address": "7E:180D",
+      "bytes": "FF00",
+      "sha256": "ea5dbf9596d187e9500f23e9a680109475341cf4e81f7e043f7d97152c10772f"
+    }
+  ],
+  "lookup": {
+    "DP": "1800",
+    "DB_before_LDA_indirect": "7E",
+    "DB_evidence": "01:9661 PHX; PHB; LDA #7E; PHA; PLB. Native01:A20E LDA (DP A0) therefore accesses bank7E.",
+    "coordinates": "16-bit x/y with zero high bytes; y in48..67, x=67.",
+    "pointer_formula": "DP A0 = ((y << 8) >> 1) + x + DP81 = 128*y + x +6000, with no16-bit wrap in this range.",
+    "tile_cpu_address_formula": "7E:(6000 +128*y +67)",
+    "tile_raw_wram_offset_formula": "6000 +128*y +67; dump byte0 is7E:0000, not CPU00:0000.",
+    "property_formula": "C0 = little_endian_word(ROM CPU19:(C800 + DP E4 +2*(tile&7F))) = ROM file(0CC800 +0F00 +2*(tile&7F)). Bottom tile00 is looked up normally; only the other/top-plane lookup has a zero special case.",
+    "DP_E4_execution_address": "00:18E4..00:18E5 via direct page, mirrored at canonical7E:18E4..7E:18E5",
+    "property_table": {
+      "cpu_start": "19:D700",
+      "file_start": "0CD700",
+      "bytes": 256,
+      "sha256": "6b0f7dc86a5c2264bd29816932af5c4d33edc35f038eb5071a0b4f2c740d7631",
+      "stable_equals_original": true,
+      "used_entries": [
+        {
+          "tile_id": "00",
+          "cpu_address": "19:D700",
+          "file_offset": "0CD700",
+          "little_endian_bytes": "00E0",
+          "property_word": "E000"
+        },
+        {
+          "tile_id": "01",
+          "cpu_address": "19:D702",
+          "file_offset": "0CD702",
+          "little_endian_bytes": "00E0",
+          "property_word": "E000"
+        },
+        {
+          "tile_id": "03",
+          "cpu_address": "19:D706",
+          "file_offset": "0CD706",
+          "little_endian_bytes": "00E0",
+          "property_word": "E000"
+        }
+      ]
+    }
+  },
+  "cut": {
+    "x": "67",
+    "y_inclusive": [
+      "48",
+      "67"
+    ],
+    "byte_count": 32,
+    "raw_wram_offsets": {
+      "first": "08467",
+      "last": "093E7",
+      "stride": "00080"
+    },
+    "actual_lookup_cpu_addresses": {
+      "first": "7E:8467",
+      "last": "7E:93E7",
+      "stride": "0080"
+    },
+    "bytes_ascending_y": "0303030303010100000000000000000000000000000000000000000003030303",
+    "sha256": "2462e814b379e9f514fbe4872e3c732fb78ab8acd10e2ae626c24ac830b88144",
+    "target_C0": "E000",
+    "reject": "BE OR C0 retainsC000 regardless of top plane. Cursor80 clear:01:9707 BNE01:9763. Cursor80 set:01:973D BNE01:9763. Rejection returns SEC before01:976C JSR9531. No settings40 assumption needed."
+  },
+  "minimal_immutability_guards": [
+    "Verify and monitor only the32 bottom-plane bytes listed in cut, hero rawWRAM100B..100C=754A and DP table offset rawWRAM18E4..18E5=000F. Any write changing them invalidates this contract; entry/end equality alone cannot exclude transient changes.",
+    "Retain native F4-only unit-step behavior for0D..12 and the listed entry coordinates. No external coordinate, queue or map replacement during the bounded wake window. Original scheduler and native background writes continue.",
+    "Retain DP1800, DP0D word00FF, and zero coordinate high bytes rawWRAM1891/1893/18AB/18AD at reached movement/lookups.",
+    "Assert unchanged source spans and used ROM property entries. Whole-map freezing, restoration or scanning is unnecessary.",
+    "Native cursor80 changes are allowed. Neither top-plane contents nor settings40 is an invariant needed for this cut."
+  ],
+  "proof": {
+    "y_range": "F4 down only while y<heroY; up only while y>=heroY and y!=0. With heroY4A and given starts, all reachable y stay48..67. Equality permits one upward step to49, already inside this range.",
+    "x_cut": "All starts have x<=65. Crossing x67 requires an accepted unit target on the blocked cut; impossible. Hence all x<=66.",
+    "visibility": "Hero x75 minus maximum NPC x66 =0F(15)>09. D850 x-band rejects toDA0F/E3E4; D87C and DA41 are not newly opened.",
+    "contact": "All attempted x<=67, different from hero x75 by at least0E(14). Thus9531 target equality and its C1AD setter remain unreachable.",
+    "duration": "Independent of service count while these guards hold;336 does not require a larger map computation."
+  },
+  "limits": "Geometry only. Existing quiet-service/effect/pending-field/IRQ/NMI and stack composition must be revalidated for the later bounded exposure. If these guards fail, this contract does not exclude visible D87C/DA41 rendering or9531-to-C1AD contact. No all-six execution or proof is claimed."
+}

@@ -1,0 +1,1125 @@
+{
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "wsc_input": {
+    "role": "original_wsc",
+    "bytes": 4194304,
+    "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "anchors": [
+    {
+      "file_offset": "008015",
+      "bytes": "6B",
+      "meaning": "Existing bank01 RTL target for PEA8014 adapter"
+    },
+    {
+      "file_offset": "00C397",
+      "bytes": "C220250D85CEAAE220",
+      "meaning": "Selected actor ID supplied in A; mask word DP0D; store DPCE; TAX; return M8"
+    },
+    {
+      "file_offset": "00C3A0",
+      "bytes": "BD65118940",
+      "meaning": "Selected actor cursor bit40 gate"
+    },
+    {
+      "file_offset": "00C3EB",
+      "bytes": "F015",
+      "meaning": "Fetched native00 branches to C402; does not dispatch handler"
+    },
+    {
+      "file_offset": "00C3FC",
+      "bytes": "FC04C4",
+      "meaning": "Native indirect JSR through command-family table"
+    },
+    {
+      "file_offset": "00C3FF",
+      "bytes": "E67E60",
+      "meaning": "Shared epilogue increments rotating cursor DP7E then RTS"
+    },
+    {
+      "file_offset": "00C402",
+      "bytes": "80FB",
+      "meaning": "Native00 and exhausted-count exit branches to C3FF"
+    },
+    {
+      "file_offset": "00C54D",
+      "bytes": "A5CA290FF04B",
+      "meaning": "3n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C5BD",
+      "bytes": "A5CA290FF04B",
+      "meaning": "4n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C57A",
+      "bytes": "9D2711",
+      "meaning": "Original left coordinate STA; callback next PC C57D"
+    },
+    {
+      "file_offset": "00C5EC",
+      "bytes": "9D2711",
+      "meaning": "Original right coordinate STA; callback next PC C5EF"
+    },
+    {
+      "file_offset": "00C58D",
+      "bytes": "9F00A47E",
+      "meaning": "Original left queue nibble STA"
+    },
+    {
+      "file_offset": "00C5FF",
+      "bytes": "9F00A47E",
+      "meaning": "Original right queue nibble STA"
+    },
+    {
+      "file_offset": "00CAC1",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Left-motion gate checks vertical and horizontal interpolation"
+    },
+    {
+      "file_offset": "00CADC",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Right-motion gate checks vertical and horizontal interpolation"
+    },
+    {
+      "file_offset": "00C3D0",
+      "bytes": "9D6511",
+      "meaning": "Original cursor00→01 STA; callback nextPC C3D3. ThefailedobserverusedC3D2,andwasnot a ROM defect."
+    }
+  ],
+  "source_spans": [
+    {
+      "name": "native_frame_service",
+      "file_start": "0008F3",
+      "file_end_exclusive": "000963",
+      "stable_sha256": "5807e8888ebbbcd93ce1058f31cca7c184608cb88490912053228147d393a8e5",
+      "original_equal": true
+    },
+    {
+      "name": "native_nmi",
+      "file_start": "000488",
+      "file_end_exclusive": "000652",
+      "stable_sha256": "daecff25bf3de4633f5dc7589fea3f4c14091a17148b6dae646c5af721de7f5e",
+      "original_equal": true
+    },
+    {
+      "name": "phase",
+      "file_start": "00815D",
+      "file_end_exclusive": "008180",
+      "stable_sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b",
+      "original_equal": true
+    },
+    {
+      "name": "effects_dispatch",
+      "file_start": "00EF27",
+      "file_end_exclusive": "00EF58",
+      "stable_sha256": "6e962446f0bd8ef981b351de8d6a7f1b6f45a1217d26cf250be944c2e4f1865c",
+      "original_equal": true
+    },
+    {
+      "name": "actor_dispatch",
+      "file_start": "00C38D",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "f5775cdd78afd027b37ec7ec207ab328b5bed12cf101d0e301a46ccd9b1f2de8",
+      "original_equal": true
+    },
+    {
+      "name": "left_right_commands",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C62B",
+      "stable_sha256": "f56310520cd89366f3d08ef0bab932da56433efcdb986ef8d208bfe696cee5b1",
+      "original_equal": true
+    },
+    {
+      "name": "motion_tests",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CAF7",
+      "stable_sha256": "cf33d21927fba5dbc9f83bd91fca7d772550789c539b155de60fd03c159cfe23",
+      "original_equal": true
+    },
+    {
+      "name": "actor_render_scan",
+      "file_start": "00D836",
+      "file_end_exclusive": "00DB2E",
+      "stable_sha256": "fed912cb4c5449db09ec1736704c94a0257327f9ae2ce4b8b3c77898c072dd8f",
+      "original_equal": true
+    },
+    {
+      "name": "render_motion_tests",
+      "file_start": "00DB2E",
+      "file_end_exclusive": "00DC3C",
+      "stable_sha256": "22aa78646bcf03b452a657d61561b553b224ed869c41b0702dc328b8e1a1925a",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_0",
+      "file_start": "00DC3C",
+      "file_end_exclusive": "00DD96",
+      "stable_sha256": "dc78bb975b7323c603eb2e5903ba8b2307729fc878286a2a6e65b4a31889412b",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_2",
+      "file_start": "00DD96",
+      "file_end_exclusive": "00DEF0",
+      "stable_sha256": "cbc579002a62e391dd60995ed5853d966165dae3961aca40eeecc11a484cb765",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_3",
+      "file_start": "00DF18",
+      "file_end_exclusive": "00DF40",
+      "stable_sha256": "22c0ffabf46a766b544960179cf990ee6d253dfd89c27795e07f2cae44071ac2",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_0_2",
+      "file_start": "00DF40",
+      "file_end_exclusive": "00E0C8",
+      "stable_sha256": "636d2975727887beccfd3d158e2399ce742fc6fd6d39d923242e1e8e22a7418d",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_3",
+      "file_start": "00E24A",
+      "file_end_exclusive": "00E3E4",
+      "stable_sha256": "dc75bd19a0bd18204f919cd7476cd06e441eef5531976750b1aeef0b377c260c",
+      "original_equal": true
+    },
+    {
+      "name": "offscreen_actor_render",
+      "file_start": "00E3E4",
+      "file_end_exclusive": "00E414",
+      "stable_sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc",
+      "original_equal": true
+    },
+    {
+      "name": "player_render",
+      "file_start": "00D2DC",
+      "file_end_exclusive": "00D836",
+      "stable_sha256": "543c357ccf635ceb4f276953e0a3ec2ced38b970f9606009549566ff2b46da63",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_wrapper",
+      "file_start": "010044",
+      "file_end_exclusive": "010047",
+      "stable_sha256": "88723750b226dd69f56f87defcbd6318068a011d822353c9bcf1a055a3fa0a13",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_frame_service",
+      "file_start": "0142B3",
+      "file_end_exclusive": "0142D2",
+      "stable_sha256": "20f0acd8af2ae49b6f9ae0885ed0891ce1538d3eb1c542a6f123768d796a6d82",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_optional_action",
+      "file_start": "012C04",
+      "file_end_exclusive": "012C5E",
+      "stable_sha256": "28acf5dc6660afd188979dd6e1f41168784cc1f44dfed71f41a7c27a1dda7c1f",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_counter_service",
+      "file_start": "014B90",
+      "file_end_exclusive": "014BDE",
+      "stable_sha256": "0200ff9a1cfd0d5912c06e06658de333e983d9bacf3ef82d4f60c16f2bb7d829",
+      "original_equal": true
+    },
+    {
+      "name": "selected_actor_interior_entry_and_shared_epilogue",
+      "file_start": "00C397",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26",
+      "original_equal": true
+    },
+    {
+      "name": "selected_native_entry",
+      "file_start": "00C397",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26",
+      "original_equal": true
+    },
+    {
+      "name": "native_left_command",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C5BD",
+      "stable_sha256": "d29a66ae81ea80de91f2d852f9641c4f14f3567a4611b09b8a94396b440e68f4",
+      "original_equal": true
+    },
+    {
+      "name": "native_left_motion_gate",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CADC",
+      "stable_sha256": "378cc933e7f759fed2ba0541de173a079f722368d04b19007c3e66b05af97ab0",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect61",
+      "file_start": "00F425",
+      "file_end_exclusive": "00F5F6",
+      "stable_sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect_dma_setup",
+      "file_start": "00F9DE",
+      "file_end_exclusive": "00FA4C",
+      "stable_sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect_offsets",
+      "file_start": "00FEF8",
+      "file_end_exclusive": "00FF00",
+      "stable_sha256": "3526aa20e2f20055f959e5eee6de68ffe2ee4c779dbbb47516ade0f6308e3d02",
+      "original_equal": true
+    },
+    {
+      "name": "native_right_command",
+      "file_start": "00C5BD",
+      "file_end_exclusive": "00C62B",
+      "stable_sha256": "aaa793ffb25a8c203b14a121be69a8a2c399cb0ce013e2afa68e293bcac32eca",
+      "original_equal": true
+    },
+    {
+      "name": "native_right_motion_gate",
+      "file_start": "00CADC",
+      "file_end_exclusive": "00CAF7",
+      "stable_sha256": "3df568d0a330eecc3b154a48bb67af772a017cb7037e9fbd3fcfd37a8cfd968a",
+      "original_equal": true
+    },
+    {
+      "name": "native_horizontal_drain",
+      "file_start": "00D8B0",
+      "file_end_exclusive": "00D916",
+      "stable_sha256": "c636b3cfd7bcd7da7c27ccefed7d2534f46832d7a01990c0e63ff945b2a0c9f6",
+      "original_equal": true
+    },
+    {
+      "name": "native_VM_fragment_loop",
+      "file_start": "0020A5",
+      "file_end_exclusive": "0020D7",
+      "stable_sha256": "ad82d50047acceade000b8036b0c3232a74d21120d9c45372e91536ec53d078e",
+      "original_equal": true
+    },
+    {
+      "name": "native47",
+      "file_start": "002F68",
+      "file_end_exclusive": "002F7B",
+      "stable_sha256": "892f71cea48534ca66b1895553953b62865048ad80fd08f19f3eedac771afe82",
+      "original_equal": true
+    },
+    {
+      "name": "native4A",
+      "file_start": "0032BA",
+      "file_end_exclusive": "0032FA",
+      "stable_sha256": "b77561727da3ec478753aad05e38641a49021992d66ab5a91122d5db8bd4a4e5",
+      "original_equal": true
+    },
+    {
+      "name": "F4_one_success_and_retry",
+      "file_start": "00C81D",
+      "file_end_exclusive": "00C850",
+      "stable_sha256": "8a972c34fdf94e822ec1b1506c0eb3e7f55e6950dc6cc97255dd6bff252864f8",
+      "original_equal": true
+    },
+    {
+      "name": "F4_geometry_and_right_step",
+      "file_start": "00CAF7",
+      "file_end_exclusive": "00CBAF",
+      "stable_sha256": "9a82b22ea64212dab9070b9691e6a9391b3c9d8d23d693625d96d013ec67b619",
+      "original_equal": true
+    },
+    {
+      "name": "visible_x_band",
+      "file_start": "00D850",
+      "file_end_exclusive": "00D87C",
+      "stable_sha256": "016f66bb205bef270205674e96b9eb63af957c614a46dd86cc6e067a184b0de9",
+      "original_equal": true
+    },
+    {
+      "name": "offscreen_motion_drain",
+      "file_start": "00DA0F",
+      "file_end_exclusive": "00DA41",
+      "stable_sha256": "70a2bc436abe4a293201550f315ff7c9360aeeed543b8cb8d6aad0b9abf5be3e",
+      "original_equal": true
+    },
+    {
+      "name": "native_get_increment_then_read",
+      "file_start": "00216B",
+      "file_end_exclusive": "002172",
+      "stable_sha256": "a786313528767e2de05d81a19ab83a080ac9cbff8d0de0451f4b19cb6b3937d2",
+      "original_equal": true
+    },
+    {
+      "name": "native_VM_read_and_increment",
+      "file_start": "0023C6",
+      "file_end_exclusive": "0023F3",
+      "stable_sha256": "656e658a7bac6d5719de431e4e1fd1b67e6f8a101eca012a1ea6509633db7884",
+      "original_equal": true
+    },
+    {
+      "name": "native_VM_fragment_end_dispatch",
+      "file_start": "002443",
+      "file_end_exclusive": "002459",
+      "stable_sha256": "d8ca1cf017788f07de9db8342ed520b0fe6140d63541ca42ff1666a5bdb73790",
+      "original_equal": true
+    }
+  ],
+  "wsc_anchors": [
+    {
+      "file_offset": "3F1BF3",
+      "bytes": "B800C0BBA7009AD23F00F0",
+      "sha256": "9a2326f4387b24ca062d0e539804b1c2c64dfb02ed52e232b75d6a352ee6d533",
+      "interpretation": "Install C000:00A7 main callback"
+    },
+    {
+      "file_offset": "3F3FC0",
+      "bytes": "36FF1E1B05E81E00",
+      "sha256": "a23d74654e3ff609f9df23672dfddfb9ae6b52968bed8250e0840d141e06977b",
+      "interpretation": "Call installed callback, then display finalizer"
+    },
+    {
+      "file_offset": "3C00AE",
+      "bytes": "9A704000F0",
+      "sha256": "7d683d5f136c6ee7b2083e36c11f98305b00f6bd5cc0eac94d8d3f1da4bf2f7c",
+      "interpretation": "Callback waits for next VBlank-counter change"
+    },
+    {
+      "file_offset": "3F4070",
+      "bytes": "A10205F43B06020574F9CB",
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "interpretation": "Snapshot word0502; HLT until changed; return"
+    },
+    {
+      "file_offset": "3F1B92",
+      "bytes": "BB9800C707401CC7470200F0",
+      "sha256": "2f266b2dd7014e140c4eff8404d8fc690db81349c1f5879bc2fabb091c2fa2f4",
+      "interpretation": "Install vector26 at F000:1C40"
+    },
+    {
+      "file_offset": "3F1C5E",
+      "bytes": "B040E6B6",
+      "sha256": "42f1f728fb8cb5a4d848ee735bf8cfd6aad6bcc6e88a83de9f2ce0aef2e8a479",
+      "interpretation": "Acknowledge interrupt40"
+    },
+    {
+      "file_offset": "3F1CBC",
+      "bytes": "36FF060205",
+      "sha256": "c8ee6d8f4a71197cf4a8cb2c9559ad90f4d38ae17ad92e19f526407041c15967",
+      "interpretation": "Increment word0502 in IRQ handler"
+    },
+    {
+      "file_offset": "3C0144",
+      "bytes": "E8760E",
+      "sha256": "4025735edc822a1a03dcf5e1df0f3f0c68adb19188988da1dccb3daacf9bb9de",
+      "interpretation": "Call mode dispatcher"
+    },
+    {
+      "file_offset": "3C0FE4",
+      "bytes": "9A122C00E0",
+      "sha256": "aff1b2cd3cb0ba0f69b21030e1e79b546cc5fd65db3e057e3a9620cf86ae7ac4",
+      "interpretation": "Mode02 field update call"
+    },
+    {
+      "file_offset": "3E3408",
+      "bytes": "9ABB350080",
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "interpretation": "Field update calls event interpreter"
+    },
+    {
+      "file_offset": "38392C",
+      "bytes": "E858F67303E97111",
+      "sha256": "7d3dede78dff0bc8af19958d01162eaeabc5065be3b3cde31305cd2c57d42fd0",
+      "interpretation": "One actor-work call; busy carry exits"
+    },
+    {
+      "file_offset": "383A3D",
+      "bytes": "C60667F204E94202",
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "interpretation": "0F01 sets state04 and returns to interpreter dispatch"
+    },
+    {
+      "file_offset": "384964",
+      "bytes": "E996EC",
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "interpretation": "Interpreter loop targets3835FD"
+    },
+    {
+      "file_offset": "382FF6",
+      "bytes": "807C5B007403E90604",
+      "sha256": "d019901c15744b28ace46d335695d5824f92245618ce94dc925a9170ca91ff76",
+      "interpretation": "Actor busy gate skips delay/command progress"
+    },
+    {
+      "file_offset": "0A25EE",
+      "bytes": "4A0A04027F7FE64A100402714AE60F01",
+      "interpretation": "Firstofficialreplacementpair;02publication followedbyE6and0F01,withnoleading00"
+    }
+  ],
+  "wsc_source_spans": [
+    {
+      "file_start": "3F1BEE",
+      "file_end_exclusive": "3F1BFF",
+      "byte_length": 17,
+      "sha256": "4c0fe77590b53056d0634f43fa43f614482c4def17951846d9f4c49472715885",
+      "interpretation": "Main callback installation"
+    },
+    {
+      "file_start": "3F3FC0",
+      "file_end_exclusive": "3F4039",
+      "byte_length": 121,
+      "sha256": "95902b93f73ce1aa95a47ce18e637f86f85ba0171f584f3641e97404ecf6d321",
+      "interpretation": "Main callback loop and display-finalization conditional wait"
+    },
+    {
+      "file_start": "3F4070",
+      "file_end_exclusive": "3F407B",
+      "byte_length": 11,
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "interpretation": "Next-VBlank-counter-change wait"
+    },
+    {
+      "file_start": "3F1B8D",
+      "file_end_exclusive": "3F1B9E",
+      "byte_length": 17,
+      "sha256": "54bd93b27bb5c92e8ca26a6282263fe98392d24a436d57a94d71bbf12c6f9f41",
+      "interpretation": "VBlank vector installation"
+    },
+    {
+      "file_start": "3F1C40",
+      "file_end_exclusive": "3F1CE0",
+      "byte_length": 160,
+      "sha256": "5f4d91514b9f3ad9c5a935a6e607fb716545ab22211581a52b1386882676e397",
+      "interpretation": "VBlank handler and counter increment"
+    },
+    {
+      "file_start": "3C00A7",
+      "file_end_exclusive": "3C0151",
+      "byte_length": 170,
+      "sha256": "3d80df25a904414660edf3657c145c0db50ae0f7d97114d3c08c771413a5621b",
+      "interpretation": "Main callback, skip gates and mode-dispatch call"
+    },
+    {
+      "file_start": "3C0FC4",
+      "file_end_exclusive": "3C104D",
+      "byte_length": 137,
+      "sha256": "f7886b9c3dcefb0ad0fc0e16a207b965eb02bd7a2c79256f39e8098a77202b79",
+      "interpretation": "Stable-mode test and mode02 field dispatch"
+    },
+    {
+      "file_start": "3E3408",
+      "file_end_exclusive": "3E340D",
+      "byte_length": 5,
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "interpretation": "Field event-interpreter call"
+    },
+    {
+      "file_start": "3835BB",
+      "file_end_exclusive": "38361F",
+      "byte_length": 100,
+      "sha256": "2b05a32a5a26d49c66bff848d714f05f7a020b10c810f0cc1736c1bdab0a1bef",
+      "interpretation": "Interpreter entry gates and loop entry"
+    },
+    {
+      "file_start": "3838F3",
+      "file_end_exclusive": "383961",
+      "byte_length": 110,
+      "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1",
+      "interpretation": "State05 finish, state04 service, busy and completion branches"
+    },
+    {
+      "file_start": "383A3D",
+      "file_end_exclusive": "383A45",
+      "byte_length": 8,
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "interpretation": "0F01 state04 assignment"
+    },
+    {
+      "file_start": "383C06",
+      "file_end_exclusive": "383C0D",
+      "byte_length": 7,
+      "sha256": "3519144401ca29c0c2159199d90c2b9c3097840ef5b62701893696c696576138",
+      "interpretation": "0F operand01 dispatch"
+    },
+    {
+      "file_start": "383C87",
+      "file_end_exclusive": "383C8A",
+      "byte_length": 3,
+      "sha256": "c324d20a6a73d577deb0b53f7b7d82a4f60f6c4b2ba1d389755287f3c747f810",
+      "interpretation": "0F handler returns to dispatch loop"
+    },
+    {
+      "file_start": "384964",
+      "file_end_exclusive": "384967",
+      "byte_length": 3,
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "interpretation": "Dispatch loop backedge"
+    },
+    {
+      "file_start": "384AA5",
+      "file_end_exclusive": "384AE3",
+      "byte_length": 62,
+      "sha256": "116bcfc0c7709994f3d652941faa607e5cfa49d3b0905c5278f3bba75fb15465",
+      "interpretation": "Interpreter return with state04 exit path"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "383009",
+      "byte_length": 130,
+      "sha256": "2fc11667c814f276f8015066454cac29267aaefe9072fbd3299bb04218f29887",
+      "interpretation": "All-actor sweep entry, selection and motion-busy gate"
+    },
+    {
+      "file_start": "383056",
+      "file_end_exclusive": "38309F",
+      "byte_length": 73,
+      "sha256": "046c80780cdec92ba676d9e693553de0ebe1584e4b8e7697bc3af684e64d881f",
+      "interpretation": "NPC delay decrement versus zero-timer dispatch"
+    },
+    {
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "byte_length": 29,
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1",
+      "interpretation": "Sweep next-actor loop and carry result"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "383420",
+      "byte_length": 1177,
+      "sha256": "4df2a9c5ee24d125ab22ab2b40c9585068ae5a9e0d43497b172db3778418ae1c",
+      "interpretation": "Complete actor sweep through ordinary delay and En command handlers, including nine-opportunity unit cadence."
+    },
+    {
+      "name": "first_replacement_pair",
+      "file_start": "0A25EE",
+      "file_end_exclusive": "0A25FE",
+      "sha256": "8e0b7dd607e6849f200da89a7ed028bfb209c7a12a155ec80cc3b2c9f9f35a56"
+    },
+    {
+      "name": "queue_append_4A",
+      "file_start": "384797",
+      "file_end_exclusive": "3847FD",
+      "sha256": "77652964237e5557a2684d51ef97955b027673a17341728bec0e3da5ecef607d"
+    },
+    {
+      "name": "actor_eligibility_and_timer",
+      "file_start": "382F87",
+      "file_end_exclusive": "38309F",
+      "sha256": "e90b1b8368f727244e1f1e90402095ad6753119fae56145ae624562eb35e1a49"
+    },
+    {
+      "name": "coordinate02_publication",
+      "file_start": "38309F",
+      "file_end_exclusive": "3830E0",
+      "sha256": "4d9111bb5f1badfea3b0760a0766afe11a03e6beb108bb775253722a8a2cfdd5"
+    },
+    {
+      "name": "queue_compaction_and_empty_recognition",
+      "file_start": "3832C9",
+      "file_end_exclusive": "383329",
+      "sha256": "f64f55c4b82b8c99954fca300cbea6340d35956037dcce1d9e7d74b9006f777f"
+    },
+    {
+      "name": "En_unit_and_timer",
+      "file_start": "38333A",
+      "file_end_exclusive": "3833BE",
+      "sha256": "053069523474c4b9430f9bf3d03aa16342bd0c9d4380e328c47a68075734e738"
+    },
+    {
+      "name": "sweep_carry_result",
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1"
+    },
+    {
+      "name": "wait_completion_and_return",
+      "file_start": "3838F3",
+      "file_end_exclusive": "383961",
+      "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1"
+    },
+    {
+      "name": "wait_cleanup",
+      "file_start": "382776",
+      "file_end_exclusive": "382797",
+      "sha256": "5b82bc7604ae0b8708201354d07a6158652e7cd6184668a4302bf2b41a83c6e2"
+    },
+    {
+      "name": "0F01_state04",
+      "file_start": "383A3D",
+      "file_end_exclusive": "383A45",
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b"
+    }
+  ],
+  "status": "FIRST_WAKE_TWO_SENTINEL_SOURCE_CONTRACT_RUNTIME_REQUIRED",
+  "design_contract_sha256": "c39760a50e9a0d962ae0f60e91e9ce2d413c35903f97bcc2c3751d2884f5fa97",
+  "design": {
+    "status": "STATIC_SOURCE_DESIGN_FOR_ONE_WAKE_56_UPDATE_PROOF_NOT_RUNTIME_PASS",
+    "repository_head_reported_by_parent": "d524a946faafdd2e44c0e1f48870f364d82a8c94",
+    "input_identities": {
+      "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+      "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "original_wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+    },
+    "references": [
+      {
+        "role": "verified_E4_prefix_evidence",
+        "sha256": "360ad7d03f52784d1bb0dbfcd544fb25be7fb506e9287cc7037759bef5d4d1ec"
+      },
+      {
+        "role": "verified_E4_prefix_source_contract",
+        "sha256": "9a0f1d010e1266bae147a5247d65a5aa881f8a5985740215f52bff4ad331430c"
+      },
+      {
+        "role": "E4_native_source_gate",
+        "sha256": "308bde60ed4a3e51736746d08d0e5d1c921445c2e96119bb5df42da62a4b5707"
+      },
+      {
+        "role": "standing_material_evidence",
+        "sha256": "532445621486469d0e282f4a8508cd170488675f49fa459caa83277e856481db"
+      },
+      {
+        "role": "shared_adapter_source_contract",
+        "sha256": "d9c034ff36ed1de8898d06feee3c7ba4c354ad41a5ed30c59ab84812ed4279fb"
+      },
+      {
+        "role": "WSC_scene_clock_contract",
+        "sha256": "15bc8cb2f79f7381125f9ecb3c671fa666bbebd603cf048c3e4409e4ae674694"
+      }
+    ],
+    "established_inputs": [
+      "Parent accepted and froze the E4 pair: four processes exit0, diagnostics0; evidence and optimized evidence have identical hash360ad7d03f52784d1bb0dbfcd544fb25be7fb506e9287cc7037759bef5d4d1ec.",
+      "That pair establishes its own00/E4/34 prefix boundary, shared pump and selected-sweep restoration. It does not test E6, a sleeping-to-standing publication, two sentinel entries, empty-queue completion, or a56-update exposure.",
+      "Standing material proof supplies descriptor06B5 and native Y/B reload plus zero-transient native4A/47 conversion. Its simultaneous six-actor conversion does not prove staged timing."
+    ],
+    "scope": "One official first replacement oldWSC0A to awakeWSC10 represented in place by SFC0A. Five other sleepers and original SFC0D..12 remain original. Stop after the first wait return, before another publication sentinel,041F,wake text,route,exit or completion flag.",
+    "wsc_first_pair": {
+      "file_start": "0A25EE",
+      "file_end_exclusive": "0A25FE",
+      "bytes": "4A0A04027F7FE64A100402714AE60F01",
+      "logical_commands": [
+        "4A 0A 04 02 7F 7F E6",
+        "4A 10 04 02 71 4A E6",
+        "0F 01"
+      ],
+      "standing_definition": "Existing WSC actor10 at7F:7F, settings08/kind0A/event00FF; no definition creation during replacement.",
+      "queue_precondition": "Prior completed0F01 cleanup clears event counts/current commands.4A appends the four specified bytes; map-record native00 is not a leading event-queue00."
+    },
+    "wsc_tick_contract": {
+      "unit": "Eligible all-actor game-update opportunity, not measured rendered frames or seconds. Counts below require cleared current commands/timers and no actor motion suppression; foreign busy work may postpone wait completion.",
+      "1": "02 publishes old0A->7F:7F and standing10->71:4A in the same ascending-ID sweep.02 consumes this opportunity; E6 is not fetched.",
+      "2": "E6 is popped; event queue count becomes0, current commandE5/timer8.Equivalent R=53 after consuming the first of54 opportunities.",
+      "2_through_55": "Exactly54 eligible E6 opportunities. Last timer decrement reachesE0/timer0 at55 but still marks sweep busy.",
+      "56": "Separate empty-queue recognition can return carry clear. State04 enters05, cleanup executes,0F01 advances by2 and interpreter returns. Queue count0 alone was already true at2 and is not completion.",
+      "next_pair": "Earliest next interpreter invocation/update57. No next publication in completion update56.",
+      "later_text": "After all six replacement barriers,1B041F at0A264E precedes wake text at0A2651. Neither is executed by this proof."
+    },
+    "wsc_source_spans": [
+      {
+        "name": "first_replacement_pair",
+        "file_start": "0A25EE",
+        "file_end_exclusive": "0A25FE",
+        "sha256": "8e0b7dd607e6849f200da89a7ed028bfb209c7a12a155ec80cc3b2c9f9f35a56"
+      },
+      {
+        "name": "queue_append_4A",
+        "file_start": "384797",
+        "file_end_exclusive": "3847FD",
+        "sha256": "77652964237e5557a2684d51ef97955b027673a17341728bec0e3da5ecef607d"
+      },
+      {
+        "name": "actor_eligibility_and_timer",
+        "file_start": "382F87",
+        "file_end_exclusive": "38309F",
+        "sha256": "e90b1b8368f727244e1f1e90402095ad6753119fae56145ae624562eb35e1a49"
+      },
+      {
+        "name": "coordinate02_publication",
+        "file_start": "38309F",
+        "file_end_exclusive": "3830E0",
+        "sha256": "4d9111bb5f1badfea3b0760a0766afe11a03e6beb108bb775253722a8a2cfdd5"
+      },
+      {
+        "name": "queue_compaction_and_empty_recognition",
+        "file_start": "3832C9",
+        "file_end_exclusive": "383329",
+        "sha256": "f64f55c4b82b8c99954fca300cbea6340d35956037dcce1d9e7d74b9006f777f"
+      },
+      {
+        "name": "En_unit_and_timer",
+        "file_start": "38333A",
+        "file_end_exclusive": "3833BE",
+        "sha256": "053069523474c4b9430f9bf3d03aa16342bd0c9d4380e328c47a68075734e738"
+      },
+      {
+        "name": "sweep_carry_result",
+        "file_start": "383403",
+        "file_end_exclusive": "383420",
+        "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1"
+      },
+      {
+        "name": "wait_completion_and_return",
+        "file_start": "3838F3",
+        "file_end_exclusive": "383961",
+        "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1"
+      },
+      {
+        "name": "wait_cleanup",
+        "file_start": "382776",
+        "file_end_exclusive": "382797",
+        "sha256": "5b82bc7604ae0b8708201354d07a6158652e7cd6184668a4302bf2b41a83c6e2"
+      },
+      {
+        "name": "0F01_state04",
+        "file_start": "383A3D",
+        "file_end_exclusive": "383A45",
+        "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b"
+      }
+    ],
+    "proposed_sfc_sequence": [
+      "Private publication sentinel: exactly one complete original pump plus the established selected07..0C sweep; return through normal VM continuation.",
+      "At that post-update1 boundary, execute only native0A definition fragment. No shared pump occurs within its4A/47 instructions.",
+      "Private E6/empty sentinel: preserve continuity of ordinary actor cursor and effect index. InitializeR54 and consume first unit at logical update2; decrement through55 without completion in the R->0 pass.",
+      "At logical update56 require positive virtual empty phase, native held00 predicate and zero owned motion; return before the next publication sentinel. Do not allow direct next-definition fallthrough at56."
+    ],
+    "native_publication": {
+      "event_bytes": "4A0A010047116F00471490FF471491004714670A47144808",
+      "writers": "Original00:B2BA..B2F8 and00:AF68..AF78 only; definition publication is part of the ROM port, never observer setup.",
+      "preconditions": "0A full cursor116F=00; settings1448=00,kind1467=68,event1490..1491=A802; coordinate113B..113C=714A;140A=00;14CE..14CF and150C..150D=0000. Assert before conversion; do not clear unexpected state.",
+      "effect": "Replace native default01/F1 queue with01/00 before enabling08; reset already-zero cursor, then event00FF,kind0A,settings08 last. Coordinates stay71:4A; in-place conversion represents the same-update WSC hide/show.",
+      "other_sleepers": "07,08,09,0B,0C keep settings00/kind68/event02A8 and original inactive01/F1 queues; do not initialize all six.",
+      "visibility": "Definition changes after logical update1. First subsequent normal D836 is in update2; OAM reaches its subsequent native transfer. Verify actual boundaries; no WSC/SFC rendered-frame equivalence claim.",
+      "native_terminal": "Candidate held00 is count1/cursor1/payload00 after native service. This is a private virtual-empty predicate, not a claim that the SFC queue count becomes0.",
+      "control": "Same24-byte fragment shape but retain old event02A8/kind68/settings00. Equal56-update exposure; inactive control cursor may remain0 while candidate reaches1."
+    },
+    "finite_native_gate": {
+      "max_total_updates": 56,
+      "ordinary_calls_per_update": 4,
+      "ordinary_calls": 224,
+      "ordinary_initial_cursor": "02",
+      "ordinary_final_cursor": "09",
+      "ordinary_visits_each_0D_to_12": 7,
+      "service_updates": {
+        "0D": [
+          3,
+          11,
+          19,
+          27,
+          34,
+          42,
+          50
+        ],
+        "0E": [
+          4,
+          11,
+          19,
+          27,
+          35,
+          42,
+          50
+        ],
+        "0F": [
+          4,
+          12,
+          19,
+          27,
+          35,
+          43,
+          50
+        ],
+        "10": [
+          4,
+          12,
+          20,
+          27,
+          35,
+          43,
+          51
+        ],
+        "11": [
+          4,
+          12,
+          20,
+          28,
+          35,
+          43,
+          51
+        ],
+        "12": [
+          5,
+          12,
+          20,
+          28,
+          36,
+          43,
+          51
+        ]
+      },
+      "entry_geometry": "Hero75:4A; initial absolute x-distances for0D..12 are26,19,16,19,20,21, all west of hero. Reassert exact reached coordinates; retain originalF4 behavior and no double-advanceF2 path.",
+      "geometry_proof": "Seven visits alone give16-7=9, insufficient to exclude the visible band. F4 accepts at most one step per visit: its second attempt happens only after a failed first attempt. Accepted right step adds16 to14F9+2i. While offscreen,DA0F..DA3B drains at most one motion byte/update. Consecutive visits are7/8 updates apart, so right interpolation remains>=8 and CADC..CAF6 rejects another right step. No two consecutive visits reduce x-distance; at mostceil(7/2)=4 right steps. Minimum x-distance16-4=12>9 preserves offscreen behavior inductively and excludes hero-contact equality. Left movement cannot reduce this distance. Preserve actual native writes; do not freeze or restore backgrounds.",
+      "effect61_updates": [
+        7,
+        15,
+        23,
+        31,
+        39,
+        47,
+        55
+      ],
+      "effects": "Assert initial effect index02, descriptor slot0=61/others00, FF40=B580,FF80=02C0 and existing quiet guards. Preserve F425 and DMA4/5 activity. Affected following NMIs include64 bytes each on4/5 plus544 OAM bytes on6; measure actual ledger, not an OAM-only assumption.",
+      "abi_stack": "Preserve40-byte frame, full10-byte CPU plus11-byte scratch selected-sweep snapshot, restored before normal pump/render. No extra held stack across native calls. Existing conditional54-byte below-idle composition is an input; compose final two-sentinel/controller code and native VM fragment transitions separately. Actual IRQ disable, no enabling4200 mirrors, one nonnested NMI, pending-request stability and quiet guards must hold anew.",
+      "cap": "56 is a finite exposure cap, never timeout success. Busy/failed guard/unexpected branch is failure; do not extend, force, freeze or run another frame for presentation.",
+      "not_extended": "A second full wake around112 updates is not covered; its larger service count reopens offscreen-render geometry."
+    },
+    "sfc_source_spans": [
+      {
+        "name": "native_VM_fragment_loop",
+        "file_start": "0020A5",
+        "file_end_exclusive": "0020D7",
+        "sha256": "ad82d50047acceade000b8036b0c3232a74d21120d9c45372e91536ec53d078e"
+      },
+      {
+        "name": "native47",
+        "file_start": "002F68",
+        "file_end_exclusive": "002F7B",
+        "sha256": "892f71cea48534ca66b1895553953b62865048ad80fd08f19f3eedac771afe82"
+      },
+      {
+        "name": "native4A",
+        "file_start": "0032BA",
+        "file_end_exclusive": "0032FA",
+        "sha256": "b77561727da3ec478753aad05e38641a49021992d66ab5a91122d5db8bd4a4e5"
+      },
+      {
+        "name": "scheduler_mod31_and_selected_entry",
+        "file_start": "00C38D",
+        "file_end_exclusive": "00C404",
+        "sha256": "f5775cdd78afd027b37ec7ec207ab328b5bed12cf101d0e301a46ccd9b1f2de8"
+      },
+      {
+        "name": "F4_one_success_and_retry",
+        "file_start": "00C81D",
+        "file_end_exclusive": "00C850",
+        "sha256": "8a972c34fdf94e822ec1b1506c0eb3e7f55e6950dc6cc97255dd6bff252864f8"
+      },
+      {
+        "name": "right_interpolation_gate",
+        "file_start": "00CADC",
+        "file_end_exclusive": "00CAF7",
+        "sha256": "3df568d0a330eecc3b154a48bb67af772a017cb7037e9fbd3fcfd37a8cfd968a"
+      },
+      {
+        "name": "F4_geometry_and_right_step",
+        "file_start": "00CAF7",
+        "file_end_exclusive": "00CBAF",
+        "sha256": "9a82b22ea64212dab9070b9691e6a9391b3c9d8d23d693625d96d013ec67b619"
+      },
+      {
+        "name": "visible_x_band",
+        "file_start": "00D850",
+        "file_end_exclusive": "00D87C",
+        "sha256": "016f66bb205bef270205674e96b9eb63af957c614a46dd86cc6e067a184b0de9"
+      },
+      {
+        "name": "offscreen_motion_drain",
+        "file_start": "00DA0F",
+        "file_end_exclusive": "00DA41",
+        "sha256": "70a2bc436abe4a293201550f315ff7c9360aeeed543b8cb8d6aad0b9abf5be3e"
+      },
+      {
+        "name": "effect61",
+        "file_start": "00F425",
+        "file_end_exclusive": "00F5F6",
+        "sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399"
+      },
+      {
+        "name": "effect_dma_setup",
+        "file_start": "00F9DE",
+        "file_end_exclusive": "00FA4C",
+        "sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07"
+      }
+    ],
+    "implementation_must_prove": [
+      "Concrete two-sentinel ROM layout and private scoped bridge: exact entry/end/map/scope predicates, no accidental registration, unchanged common hook/FF contract and disjoint private ranges.",
+      "Natural independent candidate/control lineage through native graphics reload, first sentinel, native fragment and second sentinel. No cross-ROM saved-state substitution or observer mutation.",
+      "No uncounted pump or extra event interpretation between the defined boundaries; original actor/effect cursor continuity survives both helper frames.",
+      "Exactly one0A publication after update1, R54 first consumption at2, R0 only at55, empty completion only at56; all other owned motion and source guards positive.",
+      "Restore each caller and live stack, each selected-sweep CPU/scratch snapshot, and preserve pending fields. Account for full WRAM differences and original background/effect work.",
+      "Final actual image shows one standing and five sleeping figures. Stop before the next publication sentinel,041F,text,exits,B8 completion,Unit10 or stable adoption."
+    ],
+    "architecture": "No new common hook, persistent RAM, actor slot, FF semantics, observer publication, graphics redesign, warp or background freezing requested. Reuse only existing private sentinel carrier with exact scoped registrations and transient locals.",
+    "verification_limit": "Created by serializing already-read source design and hashing its cited inputs/spans. No new research, ROM build, emulator run or proof trial performed."
+  },
+  "native_gate": {
+    "max_total_updates": 56,
+    "ordinary_calls_per_update": 4,
+    "ordinary_calls": 224,
+    "ordinary_initial_cursor": "02",
+    "ordinary_final_cursor": "09",
+    "ordinary_visits_each_0D_to_12": 7,
+    "service_updates": {
+      "0D": [
+        3,
+        11,
+        19,
+        27,
+        34,
+        42,
+        50
+      ],
+      "0E": [
+        4,
+        11,
+        19,
+        27,
+        35,
+        42,
+        50
+      ],
+      "0F": [
+        4,
+        12,
+        19,
+        27,
+        35,
+        43,
+        50
+      ],
+      "10": [
+        4,
+        12,
+        20,
+        27,
+        35,
+        43,
+        51
+      ],
+      "11": [
+        4,
+        12,
+        20,
+        28,
+        35,
+        43,
+        51
+      ],
+      "12": [
+        5,
+        12,
+        20,
+        28,
+        36,
+        43,
+        51
+      ]
+    },
+    "entry_geometry": "Hero75:4A; initial absolute x-distances for0D..12 are26,19,16,19,20,21, all west of hero. Reassert exact reached coordinates; retain originalF4 behavior and no double-advanceF2 path.",
+    "geometry_proof": "Seven visits alone give16-7=9, insufficient to exclude the visible band. F4 accepts at most one step per visit: its second attempt happens only after a failed first attempt. Accepted right step adds16 to14F9+2i. While offscreen,DA0F..DA3B drains at most one motion byte/update. Consecutive visits are7/8 updates apart, so right interpolation remains>=8 and CADC..CAF6 rejects another right step. No two consecutive visits reduce x-distance; at mostceil(7/2)=4 right steps. Minimum x-distance16-4=12>9 preserves offscreen behavior inductively and excludes hero-contact equality. Left movement cannot reduce this distance. Preserve actual native writes; do not freeze or restore backgrounds.",
+    "effect61_updates": [
+      7,
+      15,
+      23,
+      31,
+      39,
+      47,
+      55
+    ],
+    "effects": "Assert initial effect index02, descriptor slot0=61/others00, FF40=B580,FF80=02C0 and existing quiet guards. Preserve F425 and DMA4/5 activity. Affected following NMIs include64 bytes each on4/5 plus544 OAM bytes on6; measure actual ledger, not an OAM-only assumption.",
+    "abi_stack": "Preserve40-byte frame, full10-byte CPU plus11-byte scratch selected-sweep snapshot, restored before normal pump/render. No extra held stack across native calls. Existing conditional54-byte below-idle composition is an input; compose final two-sentinel/controller code and native VM fragment transitions separately. Actual IRQ disable, no enabling4200 mirrors, one nonnested NMI, pending-request stability and quiet guards must hold anew.",
+    "cap": "56 is a finite exposure cap, never timeout success. Busy/failed guard/unexpected branch is failure; do not extend, force, freeze or run another frame for presentation.",
+    "not_extended": "A second full wake around112 updates is not covered; its larger service count reopens offscreen-render geometry."
+  },
+  "private_controller": {
+    "file_role": "tools/fixture.py",
+    "sha256": "21d5aa7eaba25bb47276e3284de3cd424a36a8bd747faa33b7b5c5cf6fa2d524",
+    "held_stack_bytes": 0,
+    "writes": {
+      "local_header_counter": "base+2..3",
+      "native0A_R16": "base+16..17",
+      "native0A_phase": "base+18",
+      "game_RAM": "No private controller stores. Sole definition publication uses original native4A/47."
+    },
+    "phases": {
+      "129": "first-publication single pump",
+      "1": "candidate E6 delay,includingR0 at55",
+      "2": "candidate virtualempty recognized at56",
+      "65": "inactivecontrol exposure delay,notE6eligibility",
+      "66": "inactivecontrol exposure finished",
+      "128": "otherfive sleepers unchanged"
+    },
+    "semantics": [
+      "Firstframe exactlyonepump,positive sleeping/zero-motion predicate,normalVMreturn.",
+      "Original native24bytefragment changesonly0A; no helperframe survives.",
+      "Secondframe initializesR54/count1 and consumes atupdates2..55.",
+      "R0 alone cannotfinish; separateupdate56 changesphase andpositivepredicate returns.",
+      "Busy withholdsR/phase; exact56cap alone isnot success.",
+      "No nextpublication/text/041F/B8completion executes."
+    ]
+  },
+  "layout": {
+    "original_bytes": 207,
+    "insert_bytes": 30,
+    "first_sentinel": "C2AC",
+    "first_continuation": "C2AE",
+    "native_fragment_bytes": 24,
+    "second_sentinel": "C2C6",
+    "second_continuation": "C2C8",
+    "unregistered_next_sentinel": "C2C8",
+    "next_sentinel_bytes": 2,
+    "script_end": "C2ED",
+    "inherited_final_exit": "C2EB",
+    "registration_count": 2
+  },
+  "existing_stack_composition": {
+    "idle_SP": "1ED8",
+    "local_frame_bytes": 40,
+    "sweep_snapshot_bytes": 21,
+    "selected_native_path_bytes": 5,
+    "selected_native_ledger": [
+      3,
+      2
+    ],
+    "selected_native_meaning": "PrivateJSL plusPEA thunk; inactiveearlyreturn andheld00 use noindirectJSR.",
+    "single_non_nested_NMI_bytes": 18,
+    "selected_path_total_below_idle": 44,
+    "quiet_008003_bytes": 36,
+    "quiet_008003_ledger": [
+      3,
+      10,
+      4,
+      3,
+      2,
+      4,
+      2,
+      8
+    ],
+    "standing_renderer_bytes": 19,
+    "overall_conditional_below_idle": 54,
+    "conditional_SP_floor": "1EA2",
+    "new_controller_pushes_or_calls": 0,
+    "separate_frame_lifetimes": true,
+    "native_VM_baseline_SP": "1F0D",
+    "native_VM_fragment_peak_without_NMI": 7,
+    "native_VM_fragment_peak_with_NMI": 25,
+    "native_VM_conditional_floor": "1EF4",
+    "native_VM_composition": "4A loopPHA1 + A16B JSR2 + A3C6 JSR2 + A3C6 max2 ephemeral bytes =7; A3D3 PH Y2 islower.47/noheldPHA peak6. Native fragment runsafterfirstframeclosure,notbelow1ED8.",
+    "global_stack_reservation_claim": false,
+    "condition": "Quietpaths, originalF4offscreen gate, actualdisabledIRQ,allmirror4200ledger,one nonnestedNMI andnoextraheldframe. Runtime samplesdo notclaim instruction-complete measureddepth."
+  },
+  "repository_read_ref": "8509facb8384d322aaa8016c74a6b1262e02a04d",
+  "repository_read_files": [
+    "README.md",
+    "docs/operations/WORKFLOW.md",
+    "docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md"
+  ],
+  "source_references": {
+    "E4_evidence": "360ad7d03f52784d1bb0dbfcd544fb25be7fb506e9287cc7037759bef5d4d1ec",
+    "E4_source_contract": "9a0f1d010e1266bae147a5247d65a5aa881f8a5985740215f52bff4ad331430c",
+    "first_wake_design": "c39760a50e9a0d962ae0f60e91e9ce2d413c35903f97bcc2c3751d2884f5fa97"
+  }
+}

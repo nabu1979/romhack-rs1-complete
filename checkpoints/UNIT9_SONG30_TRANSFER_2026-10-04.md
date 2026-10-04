@@ -191,3 +191,11 @@ CPU10＋scratch11の自sweep前後復元、40locals全不変、背景02..05→06
 各152通常/228追加service、38NMI、全RAM差10は対象4/dead stack5/local1のみ。新4process診断0だが旧21341は未解決。owned queue1byteのCPU公開→native初歩行、37/38境界と68offline semantic casesを確認。normal/-O/親checker一致、stable不変。sourcegate・再現手順は六NPC confirmed末尾。
 
 次はfirst wakeのみ、publication1＋E6 54＋empty1=56update。原版4A/47を挟む2sentinelと対象一人/五人sleepers保持を検証。E4結果をE6/全scene/Unit10へ外挿しない。
+
+## 最新：最初の一人の起床
+
+最初の0Aだけの順次起床を56updateで限定確認。update1後に原版4A/47で立姿を公開し、E6のR0到達55では終わらず、56の別phase後に復帰。5人は寝たまま、次の人/台詞は未実行。
+
+Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragment/55→56 phaseを確認。native queueは01/00を保持しlogical empty認識を別phaseで対応。observer PC typoによる旧timeoutをFAIL保持、ROM不変の1回訂正再試験で閉じた。normal/-O/親checker一致、738offline cases。正本とJSON5079a5ae…に再現情報。
+
+次は公式6人順へ拡張して台詞直前まで。background x67の32tile cutがgeometryを条件付きで保護できるsource結果を追加。後続runtimeで32bytes/hero/table不変を観測し、短い歩数boundを無断継承しない。全6/退出/mapreload/Unit10は未完。

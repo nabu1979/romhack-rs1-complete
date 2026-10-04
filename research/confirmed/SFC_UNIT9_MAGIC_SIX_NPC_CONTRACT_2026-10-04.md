@@ -248,3 +248,28 @@ temporary candidate `fe789b692aa8c8ffd0081a4ce73c2bc006d5aff9f801f574274660232c2
 tools6本 `tools/unit9_magic_e4_clock/`、replayはsideごとguard→同ROM active。checker引数stable/original/wsc/work/source/output、normal/-O完全一致と親側再検査一致。source/runtime/hashは機能限定の証拠で、stable採用・実秒/Hz/pixel同値・E6/full leg/後続route/hide/全6終了/Unit9全体を主張しない。
 
 次は最初のwake一人だけ。WSC02公開が1機会、E6が54、空queue認識が1で56。native4A/47の前にpublication用1update sentinel、後にE6＋empty用sentinelを置き、次の人/041F/台詞へ入る前で止める設計。実layout/両return/native順序を新たに検証し、38のgeometryを56へ無条件継承しない。全6 wake/exitは未完、Unit10別承認は不変。
+
+## 2026-10-04：first wake・E6・empty barrier
+
+最初の0Aだけの順次起床を56updateで限定確認。update1後に原版4A/47で立姿を公開し、E6のR0到達55では終わらず、56の別phase後に復帰。5人は寝たまま、次の人/台詞は未実行。
+
+各自ROMのnative endpoint/Y-B経路を使用し、stable4f091f…は不変。source/dataの原版2NPC hide/showをSFC0Aのin-place変換に対応し、原版0D..12を借用しない。
+first sentinelC2AC→C2AE、24-byte native fragment、secondC2C6→C2C8。C2C8の未登録00FF marker2bytesを含む挿入30でendC2ED/final-exitC2EB。最終stopはrestored bridge21:E197のJMLA0A5直前で、markerも本文も未fetch。両helperの40-byte frameは独立して閉じ、間の4A1回/47 5回は実際のnative VMで実行した。
+
+WSC sourceは02公開1機会、E6 54機会（2..55）、empty recognition1機会（56）。Rは54で1、55で0だがphase1/busy、56でphase2/復帰。SFC queueは最終count1/cursor1/payload00を保持し、物理的に空にしたのではなくWSCのempty認識に相当する別private phaseで完了を判定する。controlは同形native fragmentでsleeping定義を保持し、同56updateの対照とする。
+
+Canonical4processはexit0/診断0。全WRAM差16bytes＝0A definition/cursor/queue6＋OAM8＋終了済stack/phase2。他5人、背景、pending、B8=1を保持。各56NMI/RTI、OAM544×56＋DMA4/5各64×7、effects/普通serviceも継続。実画像は左列先頭1人だけが立ち、controlとの差169pixelsはその16×16領域のみ。画像を親も確認。全6完成画像とはしない。
+
+初回active observerはcursor write後PCをC3D2と誤判定し、保存途中でtimeout124/最終reportなし。部分結果をFAIL保持し、原版STA後のC3D3へ観測器だけを訂正、同ROMの検証済みfirst-entry stateからcanonical pairを1回実行。ROM変更で失敗を隠していない。追加同条件runなし。既存21,341診断も解決扱いしない。
+
+証拠 `UNIT9_MAGIC_FIRST_WAKE_2026-10-04.json` SHA `5079a5ae296b82c4920aa80c5181793d13d348d8459eb106f2ff84cd39a57702`。tools6本 `tools/unit9_magic_first_wake/`、SOURCE/DESIGN JSONを併記。checkerはstable/original/wsc/work/source/design/outputを明示（--designは公開DESIGN JSONへ）。normal/-O/親側出力一致、738有限offline casesは追加runtime/一般busy安全性の証明ではない。native intermediate VM/frameとhelper側stack条件を分け、source条件付き上限を全ゲーム所有権としない。
+
+次はこの単位を公式順0A,09,0C,08,0B,07へ展開し、最後のwait後も次interpreter機会を確保して台詞直前で止める設計。全6/後続route/退場/mapreload/Unit9全体/Unit10は未完。
+
+### 長いwakeに向けた背景geometryの独立source結果
+
+`UNIT9_MAGIC_BACKGROUND_CUT_2026-10-04.json`（SHA `f87af1ef5f1bb8c2dfc06f8ebef7a1031c2740176d34291a7c2ad78f1e438441`）はgeometryだけを閉じる条件付き根拠。F4は固定wander boxではなくhero方向を選ぶため、短時間の歩数限界を336へ外挿しない。
+
+Native A20EはDB7Eでbottom plane6000+128*y+xを参照。x67/y48..67の32bytes（raw WRAM08467..093E7、CPU7E:8467..93E7、stride80）は、DPE4=0F00と原版table0CD700で全てpropertyE000。上planeに関係なくC000を保ち、cursor80の両modeが9707/973D→9763で接触処理前に拒否する。F4のy範囲とunit-stepを保てば0D..12はx≤66、hero75:4Aから最低15tiles離れ、±9水平描画帯/接触に入れない。
+
+後続runでは32bytes/hero/DPE4/座標high bytes等を実入力で再確認し、書込みがないことを監視する。これはまだ全6 runtimeではなく、effect/IRQ/NMI/stackの別条件を免除しない。切断列や固定heroが変われば、visible renderer D87C/DA41と9531→C1ADを再調査する。背景を凍結する変更は行わない。
