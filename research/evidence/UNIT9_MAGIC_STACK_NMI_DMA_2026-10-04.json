@@ -1,0 +1,108 @@
+{
+  "status": "ACTUAL_INACTIVE_FOUR_PUMP_NMI_NONOVERLAP",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "probe_sha256": "ea179ddfe44f1f0279f89426530138831c8ac9b31681f18a83612ae13c9d44b9",
+  "runtime": {
+    "result": "NMI_DMA_NONOVERLAP_OBSERVED_NORMAL_RETURN",
+    "frames": 4,
+    "observed_min_sp": 7861,
+    "stack_write_min": 7861,
+    "stack_write_max": 7949,
+    "stack_writes": 1972,
+    "nmi": 4,
+    "irq": 0,
+    "pumps": 4,
+    "calls": 32,
+    "thunk_returns": 32,
+    "services": 16
+  },
+  "nmi": {
+    "pairs": 4,
+    "maximum_observed_nesting": 1,
+    "clock": "memoryManager.masterClock,includes DMA",
+    "entry_to_actual_post_RTI_master_cycles": [
+      7440,
+      7448,
+      7440,
+      7440
+    ],
+    "successive_entry_master_cycles": [
+      357356,
+      357364,
+      357386
+    ],
+    "maximum_duration": 7448,
+    "minimum_entry_period": 357356,
+    "minimum_comparison_margin": 349908,
+    "RTI_instruction_master_cycles": [
+      52,
+      52,
+      52,
+      52
+    ],
+    "pending_NMI_before_after_RTI": false,
+    "hardware_frame_bytes": 4
+  },
+  "dma": {
+    "selected_channel": 6,
+    "bytes_each": 544,
+    "total_selected_bytes": 2176,
+    "source": "00:1A00",
+    "destination": "OAMDATA2104",
+    "MDMA_mask": "40",
+    "HDMA_control_each_NMI": [
+      "00",
+      "03"
+    ],
+    "unselected_initial_zero_counts": "Recorded as raw0000;no65536-byte transfer occurred because these channels were not selected."
+  },
+  "source_crosscheck": {
+    "vector": "00:FFEA\u21928488",
+    "software_frame": "PHP+A16+DB+DP+X16+Y16=10 bytes",
+    "nested_calls": "JSR84AC plus one further JSR=4 bytes under reviewedfield branch",
+    "one_nonoverlapping_NMI_extra_stack_bytes": 18,
+    "field_branch": "1980=08;fixed862E OAMsetup;no active dynamic descriptor path",
+    "distinction": "18-byte source depth and actual no-overlap/timing are separate findings;this checker does not derive a universal cycle bound."
+  },
+  "limits": [
+    "8488 measurement begins after hardware entry frame push;reported duration includes RTI but is not the entireinterrupt latency.",
+    "Observed next-entry intervals can include delivery latency;complete depth1 entry\u2192postRTI pairs andno pendingNMI establish non-overlap only in thisactualwindow.",
+    "IRQdisabled does not mask NMI.",
+    "Inactive graphicsindices2..5 andNPC cursorbit40 remain required;active six-NPC/fullscene requires newconditions.",
+    "MinimumSP1EB5 is bounded observation, not universal stack ownership or maximum depth."
+  ],
+  "artifacts": {
+    "abi.tsv": {
+      "bytes": 16332,
+      "sha256": "177ff5769fcb228acfa963403ce0c8c55bf52051832e2a316716614c72365b8b"
+    },
+    "build.json": {
+      "bytes": 10388,
+      "sha256": "4703bb65c3f62fbfcd107e86b7fcfa280cf6a2ed0fc56ecd0c97315325872106"
+    },
+    "identity.json": {
+      "bytes": 2909,
+      "sha256": "72f06ccbd94ea7bf8c5238113dd4b0b82efda09a762636b4329e6fff98115873"
+    },
+    "job.lua": {
+      "bytes": 363,
+      "sha256": "3c1e169c5269ea9399dbc6c4dc7781cac0d0ed373a279bd55645c6087e69c3b6"
+    },
+    "observer.lua": {
+      "bytes": 17578,
+      "sha256": "95f9d4fd535569840b3736d92d64eca9ed55f91a16c9fb7a18b2018cd66fa2f0"
+    },
+    "result.json": {
+      "bytes": 225,
+      "sha256": "48aaca2c9cc0ecd7f857299ae11340705b25971ec093d3daf33da27f705781cc"
+    },
+    "runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stack_writes.tsv": {
+      "bytes": 41412,
+      "sha256": "1c013110d42592c4d42d6f2a701a3f49349817ba4c304a3ae84d2e91a7988cc7"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "status": "BOUNDED_ABI_RESET_AND_GUARD_PROBE_WITH_LIMITS",
+  "status": "BOUNDED_INACTIVE_ABI_IRQ_NMI_LIFETIME_WITH_LIMITS",
   "edge_results": {
     "reset": {
       "result": {
@@ -270,7 +270,8 @@
     "NMI4 observed; IRQ0 observed is not IRQ safety coverage.",
     "Reset diagnostics at001760/001761 remain unexplained; this is not an all-clean claim.",
     "Stack lower-bound ownership and all transitive/nonlocal lifetimes remain unclosed.",
-    "No fullscene/stagger/route implementation, B8 completion policy, stable adoption, or Unit9 completion."
+    "No fullscene/stagger/route implementation, B8 completion policy, stable adoption, or Unit9 completion.",
+    "TheIRQ-only window did not prove NMI non-overlap. The final entry/RTI ledger establishes non-overlap for itsactualinactive4-pump conditions only;IRQdisabled does not mask NMI."
   ],
   "artifacts": {
     "guard": {
@@ -785,6 +786,329 @@
       "runner.log": {
         "bytes": 0,
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "irq_pending_followup": {
+    "status": "BOUNDED_FOUR_PUMP_IRQ_DISABLED_PENDING_UNCHANGED",
+    "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "probe_sha256": "ea179ddfe44f1f0279f89426530138831c8ac9b31681f18a83612ae13c9d44b9",
+    "runtime": {
+      "result": "IRQ_DISABLED_PENDING_OBSERVED_NORMAL_RETURN",
+      "frames": 4,
+      "observed_min_sp": 7861,
+      "stack_write_min": 7861,
+      "stack_write_max": 7949,
+      "stack_writes": 1972,
+      "nmi": 4,
+      "irq": 0,
+      "pumps": 4,
+      "calls": 32,
+      "thunk_returns": 32,
+      "services": 16
+    },
+    "hardware_irq": {
+      "horizontal_enable": false,
+      "vertical_enable": false,
+      "state_samples": 13,
+      "watched_NMITIMEN_mirrors": 128,
+      "writes": 0,
+      "pending_cpu_irq_source": 0,
+      "observed_irq_entries": 0
+    },
+    "conditions": {
+      "optional_7F8020": "00 throughout;0 writes",
+      "graphics_headers": "61,00,00,00,00,00,00,00 throughout;0 writes",
+      "EF27_indices": [
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "selected_descriptors": [
+        "00",
+        "00",
+        "00",
+        "00"
+      ],
+      "C38D_pre_normalization": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "1F",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "C38D_normalized": [
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "1A",
+        "1B",
+        "1C",
+        "1D",
+        "1E",
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "cursor_flags": [
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "40",
+        "C0",
+        "C0",
+        "C0",
+        "C0",
+        "C0",
+        "C0"
+      ]
+    },
+    "pending": {
+      "bytes": "18F0:D0,18F1:02,18F6:00,18F7:00,180A:00,180B:00,15F9:06,15FD:12,11AD:00",
+      "writes": 0,
+      "entry_live_return_identical": true,
+      "original_request_preserved": "02D0",
+      "contact_entries": 0,
+      "excluded_consumer_entries": 0,
+      "inherited_21D000_entries": 0
+    },
+    "source_spans": [
+      {
+        "file_start": 0,
+        "file_end_exclusive": 32,
+        "cpu_start": "00:8000",
+        "sha256": "9c5b0690553bc58eec24806272bc6ac95d6cfe73a75ed126ab598db02bbc56c1",
+        "matches_original": true
+      },
+      {
+        "file_start": 1156,
+        "file_end_exclusive": 1280,
+        "cpu_start": "00:8484",
+        "sha256": "3680fcf8c9a78d943d848056398cfb7421ebeb5a869f4db1019b2c6a175fdf9b",
+        "matches_original": true
+      },
+      {
+        "file_start": 2188,
+        "file_end_exclusive": 2416,
+        "cpu_start": "00:888C",
+        "sha256": "84ff7cc42367086784f53d156b1ae03d6883d27fbb219689b26b03480a27bdac",
+        "matches_original": true
+      },
+      {
+        "file_start": 33117,
+        "file_end_exclusive": 33152,
+        "cpu_start": "01:815D",
+        "sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b",
+        "matches_original": true
+      },
+      {
+        "file_start": 38092,
+        "file_end_exclusive": 38349,
+        "cpu_start": "01:94CC",
+        "sha256": "1017207f2d8becf54fca1b4939a5c7191f0ada9839cd1c2b62f0ddb1206ff57b",
+        "matches_original": false
+      },
+      {
+        "file_start": 50061,
+        "file_end_exclusive": 51245,
+        "cpu_start": "01:C38D",
+        "sha256": "b1be49b2844dbd946f882b081720df3b670c5d41ade3d8ac048ce6a175da0510",
+        "matches_original": true
+      },
+      {
+        "file_start": 61223,
+        "file_end_exclusive": 61328,
+        "cpu_start": "01:EF27",
+        "sha256": "2541c73a073d73bf73aceb73496a222365407c55d7e533559ca8cb44f3141ff2",
+        "matches_original": true
+      },
+      {
+        "file_start": 1101824,
+        "file_end_exclusive": 1102135,
+        "cpu_start": "21:D000",
+        "sha256": "297af0955929e820cf081025958ec184e396ca34fee4d41c90452a85daaf7e0f",
+        "matches_original": false
+      }
+    ],
+    "measured_vs_static": {
+      "measured": "Actual emulator H/V IRQ enables false at entry and13 boundaries;all1284200 mirrors monitored with0 writes;bounded normal return and specified guards/pending fields held.",
+      "conditional_bound": "Initial H/V IRQ disabled plus no4200 enable writes and no reset/state mutation bounds hardware IRQ exclusion to this exact4-pump window. Cursorbit40 and inactive descriptor selections support the separate source audit only for this entry state."
+    },
+    "limits": [
+      "No active NPC opcode or target07..0C service executed;1F in the earlier trace was pre-normalization cursor, actualindex00.",
+      "Potential contact setters can overwrite the single pending slot on other eligible movement states; this case exercised none.",
+      "21:D000 bytes are included in unchanged active-source checks but this window did not execute that helper.",
+      "Observed minimumSP1EB5 remains bounded callback evidence, not worst-case depth or stack ownership.",
+      "IRQdisabled does not mask NMI;non-overlap of successive NMI frames is not established by these4 observations.",
+      "No second-sentinel/fullscene/route/timing proof;no stable adoption."
+    ],
+    "artifacts": {
+      "abi.tsv": {
+        "bytes": 6311,
+        "sha256": "fcc9e19a681d8d46117ffc0c4638bf4532d9d90aa62b56ab111474af6d48003d"
+      },
+      "build.json": {
+        "bytes": 10388,
+        "sha256": "4703bb65c3f62fbfcd107e86b7fcfa280cf6a2ed0fc56ecd0c97315325872106"
+      },
+      "identity.json": {
+        "bytes": 2911,
+        "sha256": "af8ccc344ee556d00784d896591ead34b272f49d0ed5223b8c773a017c2d9f01"
+      },
+      "job.lua": {
+        "bytes": 367,
+        "sha256": "8b50626a207708b6c87abfd00add9291d3be720a2083eec85e7fc12e54eaba9e"
+      },
+      "observer.lua": {
+        "bytes": 12638,
+        "sha256": "c8507dfd9ac2c541d9b65180e3d8952fdc1991f5f5c0819f8c1dabfe6c06983d"
+      },
+      "replay_used.py": {
+        "bytes": 3456,
+        "sha256": "8c74b7e0617c1e1e3ad81878898f02595a2dc23db4f41c5da7d7661040cab234"
+      },
+      "result.json": {
+        "bytes": 227,
+        "sha256": "a36c2a9b7ee93c3d40b4ee4158af06c99b51e5f6600a63594a28b070856fd77d"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stack_writes.tsv": {
+        "bytes": 41412,
+        "sha256": "1c013110d42592c4d42d6f2a701a3f49349817ba4c304a3ae84d2e91a7988cc7"
+      }
+    }
+  },
+  "nmi_dma_followup": {
+    "status": "ACTUAL_INACTIVE_FOUR_PUMP_NMI_NONOVERLAP",
+    "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "probe_sha256": "ea179ddfe44f1f0279f89426530138831c8ac9b31681f18a83612ae13c9d44b9",
+    "runtime": {
+      "result": "NMI_DMA_NONOVERLAP_OBSERVED_NORMAL_RETURN",
+      "frames": 4,
+      "observed_min_sp": 7861,
+      "stack_write_min": 7861,
+      "stack_write_max": 7949,
+      "stack_writes": 1972,
+      "nmi": 4,
+      "irq": 0,
+      "pumps": 4,
+      "calls": 32,
+      "thunk_returns": 32,
+      "services": 16
+    },
+    "nmi": {
+      "pairs": 4,
+      "maximum_observed_nesting": 1,
+      "clock": "memoryManager.masterClock,includes DMA",
+      "entry_to_actual_post_RTI_master_cycles": [
+        7440,
+        7448,
+        7440,
+        7440
+      ],
+      "successive_entry_master_cycles": [
+        357356,
+        357364,
+        357386
+      ],
+      "maximum_duration": 7448,
+      "minimum_entry_period": 357356,
+      "minimum_comparison_margin": 349908,
+      "RTI_instruction_master_cycles": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "pending_NMI_before_after_RTI": false,
+      "hardware_frame_bytes": 4
+    },
+    "dma": {
+      "selected_channel": 6,
+      "bytes_each": 544,
+      "total_selected_bytes": 2176,
+      "source": "00:1A00",
+      "destination": "OAMDATA2104",
+      "MDMA_mask": "40",
+      "HDMA_control_each_NMI": [
+        "00",
+        "03"
+      ],
+      "unselected_initial_zero_counts": "Recorded as raw0000;no65536-byte transfer occurred because these channels were not selected."
+    },
+    "source_crosscheck": {
+      "vector": "00:FFEA\u21928488",
+      "software_frame": "PHP+A16+DB+DP+X16+Y16=10 bytes",
+      "nested_calls": "JSR84AC plus one further JSR=4 bytes under reviewedfield branch",
+      "one_nonoverlapping_NMI_extra_stack_bytes": 18,
+      "field_branch": "1980=08;fixed862E OAMsetup;no active dynamic descriptor path",
+      "distinction": "18-byte source depth and actual no-overlap/timing are separate findings;this checker does not derive a universal cycle bound."
+    },
+    "limits": [
+      "8488 measurement begins after hardware entry frame push;reported duration includes RTI but is not the entireinterrupt latency.",
+      "Observed next-entry intervals can include delivery latency;complete depth1 entry\u2192postRTI pairs andno pendingNMI establish non-overlap only in thisactualwindow.",
+      "IRQdisabled does not mask NMI.",
+      "Inactive graphicsindices2..5 andNPC cursorbit40 remain required;active six-NPC/fullscene requires newconditions.",
+      "MinimumSP1EB5 is bounded observation, not universal stack ownership or maximum depth."
+    ],
+    "artifacts": {
+      "abi.tsv": {
+        "bytes": 16332,
+        "sha256": "177ff5769fcb228acfa963403ce0c8c55bf52051832e2a316716614c72365b8b"
+      },
+      "build.json": {
+        "bytes": 10388,
+        "sha256": "4703bb65c3f62fbfcd107e86b7fcfa280cf6a2ed0fc56ecd0c97315325872106"
+      },
+      "identity.json": {
+        "bytes": 2909,
+        "sha256": "72f06ccbd94ea7bf8c5238113dd4b0b82efda09a762636b4329e6fff98115873"
+      },
+      "job.lua": {
+        "bytes": 363,
+        "sha256": "3c1e169c5269ea9399dbc6c4dc7781cac0d0ed373a279bd55645c6087e69c3b6"
+      },
+      "observer.lua": {
+        "bytes": 17578,
+        "sha256": "95f9d4fd535569840b3736d92d64eca9ed55f91a16c9fb7a18b2018cd66fa2f0"
+      },
+      "result.json": {
+        "bytes": 225,
+        "sha256": "48aaca2c9cc0ecd7f857299ae11340705b25971ec093d3daf33da27f705781cc"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stack_writes.tsv": {
+        "bytes": 41412,
+        "sha256": "1c013110d42592c4d42d6f2a701a3f49349817ba4c304a3ae84d2e91a7988cc7"
       }
     }
   }

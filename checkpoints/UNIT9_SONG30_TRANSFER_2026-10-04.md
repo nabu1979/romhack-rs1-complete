@@ -149,3 +149,11 @@ Magic専用stack-local候補Aの第1入口だけで、4 pumpからの正常復�
 4frameの互換入口state再開で正常復帰。locals38固定bytes＋counter4→0、idleSP1ED8、観測下限1EB5（push後1EB4の可能性）。全stack安全性とはしない。Resetは原版TXS→1F1F、180frame後旧runner/SAVE0、scope/B8B9=0だが001760/001761診断2件。8人工helper guard対照はCPU/live stack/他WRAM一致、解放済stack3byte差のみ。v1 M幅bugとv2全接近90秒timeoutはFAILとして保持。短縮runのみ正常結果、対象NPC動作の証拠にはしない。
 
 証拠 `UNIT9_MAGIC_STACK_ABI_2026-10-04.json`、tools `tools/unit9_magic_stack_abi/`、既存六NPC confirmed追記に入力hash/互換性/再現手順あり。normal/-O/親側checker一致。Aを正式sceneへ採用せず、stack所有/IRQ最大・非reset離脱の安全契約が閉じない理由を次の判断事項として停止。Bへ自動移行しない。立姿probeと今回ABIを合成した全sceneは未実装、stable4f091f…不変、Unit10別承認を保持。
+
+## 最新：inactive入口の限定寿命確認、active経路へ
+
+追加のsource条件付き短測定で、第1入口のinactive4-pumpについて実H/V IRQ無効・4200全mirror書込0・NMI非重複・既存接触予約不変を確認。これで前段のIRQ/NMI不明をこの条件内だけで閉じる。active6人/standing/movement/後半入口は未確認、stable4f091f…不変。
+
+IRQ実13境界/全128mirror ledger、NMI4回entry→RTI→実復帰/重複0、DMA544bytesのみ・最大7448master clocks vs最短次entry357356。source合成native36＋単一NMI18=54/SP≥1EA2は現在のinactive/描画条件内だけ。pending9bytes writer0。一般のF-family contactは単一予約slotを上書きするため、active sceneの不変性/消費時点は未確認。
+
+集約証拠22615b…、IRQ_PENDING/NMI_DMA個別JSON、六NPCconfirmed追記・portable2observer/checkerを保存。normal/-Oと親側一致。次はnative立姿と公式route最小動作のactive probe設計。自然なscheduler位相を再確認し、旧pump数/stack上限を持ち越さない。正式sceneは未採用、新hook/RAM/Unit10承認なし。

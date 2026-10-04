@@ -110,3 +110,29 @@ Magic専用stack-local候補Aの第1入口だけで、4 pumpからの正常復�
 3. `edges.py --state <guard/final.mss>` でresetと8拒否。全CLIのstable/original/core/runner/workは明示引数、hash固定。check.pyはstable/original/work/outputを受け、保存済み全runを照合する。raw ROM/state/RAM/logはprivate保持。
 
 ここでAの採用を止める。必要な次の判断はstack下限所有権/割込を含む最大深度、およびreset以外の非局所離脱でextra CPU frameを安全に解放できるか。後半入口・対象NPC・stagger/routes/hide・全6完了・map reloadも未証明。石rollback/B8強制完了を実装せず、B（共通NPC hook/new storage）へ自動移行しない。新RAM/既存FF契約/共通code変更が必要なら具体的変更範囲を承認へ戻す。scene/Unit9全体PASS、Unit10開始承認ではない。
+
+## 2026-10-04：inactive入口のIRQ/NMI・予約寿命を限定閉鎖
+
+追加のsource条件付き短測定で、第1入口のinactive4-pumpについて実H/V IRQ無効・4200全mirror書込0・NMI非重複・既存接触予約不変を確認。これで前段のIRQ/NMI不明をこの条件内だけで閉じる。active6人/standing/movement/後半入口は未確認、stable4f091f…不変。
+
+- 追加2本は各4frames/exit0/診断0。新ROM変更なし（既存probe ea179d…）、同じ互換入口stateを使用。実internalRegisters.enableHorizontalIrq/enableVerticalIrqは13境界ともfalse、cpu.irqSource=0、全128 bank mirrorの4200書込み0。7F:8020=00を保持しoptional02:AC04はAC1C→AC5Aへ抜ける。
+- EF27はindex2..5/descriptor00で処理を飛ばす。C38Dは15..1Eのcursor40、正規化後00..05のcursorC0でbit40早期return。以前の「1F」は正規化前の走査cursorで実actorは00。全てC0とはしない。対象07..0C、collision21:D000、contact writer、event consumerには到達しない。
+- pending9bytesは入口/途中/復帰同一・writer0：18F0=02D0、18F6/F7=00、180A=0000、15F9=06、15FD=12、11AD=00。これは一般にpending不変という契約ではない。active F-family contactは9531→9569..95CCで単一slotを上書きできる。consumerはpump外80FE→8121→8144/8149、BEF2による18F6消去もあるため、全sceneで「後回しされるだけ」と断定しない。
+- 実stable94CC→21:D000を含め、指定pumpに同期的nonreset CPU-frame放棄経路は確認されない。F9ではD10Dが保存値を復元しD111→94ED RTS。ただし今回inactive経路からは未到達。今後VM/playerqueue/fieldmain/menu/map/battle/title dispatcherをlocals生存中に追加すると再分析が必要。通常cancelも同じepilogue経由が必要で、native cleanupへ直接jumpしない。
+
+### stack合成とNMI測定の分離
+
+source読解によるnative最大36bytesは00:8003→02:8044→C2B3→CB90：
+JSL3＋88F3保存10＋bank02前保存4＋JSL3＋JSR2＋C2B3保存4＋JSR2＋CB90内部8。
+idle1ED8→1EB4、CB9F PHAが1EB5へ書いてSP1EB4となる。観測値から逆算した上限ではない。
+815D5、EF27 inactive7、C38D早期return5、現在sleeping描画17以下、player描画9以下。成立前提は上記inactive条件に加え1600/1620/16BD/19A0/1686=00、既存座標/settings/kind/zero-motion。通常データ書込みはDP/scratch・actor・OAM1A00..1BFF/属性1C00..1C1E・bank7F等、候補1E00..1FFFと非重複。CB90のstack-relative書込みは自frame内。これは当該呼出し集合の条件付き非重複で、1E00以降を全ゲーム専用stack予約領域と認定するものではない。
+
+単一NMIはhardware4＋software10＋JSR二段4=18bytes。IRQ無効からNMI非重複は導けないため別に測定：
+- 8488入口4回→84AB RTI→実postRTI00:893Eが全件対応、nesting depth1、RTI前後pendingNMI=false。
+- DMA込みmemoryManager.masterClockの入口→実復帰は7440/7448/7440/7440。次entry間隔357356/357364/357386。8488はhardware push後、entry間隔にはdelivery latencyも含むので普遍的cycle上限とはしない。
+- 各回DMA channel6/mask40、source00:1A00→OAMDATA、0220=544bytesのみ。HDMA420Cは00→03。未選択channelのlength0000を65536-byte転送とは扱わない。
+- この実windowの非重複とsource合成を合わせ、native36＋単一NMI18=54bytes/SP≥1EA2を当該条件内で使える。NMI source-cycle全般保証やactive scene上限には外挿しない。
+
+現集約証拠SHA-256 `22615b3454cc2469a4b434acdc26984f5c9fb9d466194750964136bf798e9f3f`。旧70e39d…は前段時点の履歴。個別証拠 `UNIT9_MAGIC_STACK_IRQ_PENDING_2026-10-04.json` / `UNIT9_MAGIC_STACK_NMI_DMA_2026-10-04.json`。toolsのirq_pending.pyとnmi_dma.pyはstable/original/state/guard_rom/core/runner/work引数、同一pinned入力を使用。個別・集約checker normal/-O一致、親側再検査一致。source36byte合成は上記明示したbranch読解で、機械的な全CFG証明とはしない。
+
+次はinactive入口の反復を止め、既存native立姿初期化と公式routeの最小動作でactive07..0Cを扱う限定設計へ移る。movement/queue、standing描画、自然に走査される他NPC/contact、既存21:D000の到達前提を再合成する。gfxreload/追加scriptでscheduler位相が変わるため、旧187E=15や固定pump数をそのまま継承せず実入口から判断し、cursorを試験側で強制しない。新commonhook/RAMが必要とはまだ判明していない。Aの正式scene採用/全退出/Unit9全体PASS/Unit10承認にはしない。
