@@ -1,0 +1,770 @@
+{
+  "status": "BOUNDED_PREPARED_ENDPOINT_ACCEPTANCE_AND_COMPONENT_CONTRACT_PASS",
+  "base_commit": "a1a34692c104a25ec0db17c0df3aef2548209e5d",
+  "recorded_endpoint_native_runs": 1,
+  "invocation_native_runs": 0,
+  "old_return_or_save_runs": 0,
+  "portable_tool": {
+    "prepared_after_recorded_execution": true,
+    "mode": "verify-only",
+    "sha256": "23ff5dfccda0d7d8a64032d3caa20deaba14356186d66b577d858f691e86f0a2",
+    "recorded_run_used_original_wrapper": true,
+    "original_execution_wrapper_sha256": "de3e1fbb402bcc08b5403e1e876858b40dc0aeb985787916903f7be401eb665f",
+    "original_read_only_checker_sha256": "86af4e2a3795b5483f4f3592e8d09ecc0bee608d9ec4d7de1a19d5fb1d446989",
+    "observer_bytes_match_executed": true,
+    "generated_job_bytes_match_executed_for_recorded_paths": true,
+    "generated_job_bytes_match_executed_for_current_paths": true,
+    "recorded_job_sha256": "1251c08ebc349dcc75c1922b597a23d50ce5eedab9d86bab6eae7be91e11b88b",
+    "relocated_paths_only": false
+  },
+  "identities": {
+    "rom": {
+      "logical_file": "target.sfc",
+      "bytes": 2097152,
+      "sha256": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7"
+    },
+    "mage_state": {
+      "logical_file": "mage_approach.mss",
+      "bytes": 111694,
+      "sha256": "8978ef78cfb5e8ce45f61bee1df92795e93aa4dc147041e0458fdb8715686fa4"
+    },
+    "mage_ram": {
+      "logical_file": "mage_approach.ram",
+      "bytes": 131072,
+      "sha256": "63aa91337cedd90e794ccc09ca72d2c4dc7fb3edb527a65fa8400b1db6a28cf9"
+    },
+    "parked_ram": {
+      "logical_file": "clear_green_land/final.ram",
+      "bytes": 131072,
+      "sha256": "9676ed3afd85eb67e7897e5c6b9ae3889d44f6d9e87a1c43653d1c74e9cdb9ba"
+    },
+    "return_input_ram": {
+      "logical_file": "return_held_a/setup.ram",
+      "bytes": 131072,
+      "sha256": "60140b46a3cc79f1dd5b4c4becbd14e5853776d01583d3a51aac229df6ed253d"
+    },
+    "return_final_ram": {
+      "logical_file": "return_held_a/final.ram",
+      "bytes": 131072,
+      "sha256": "8c935ca5f867c0b755d2e89c45088f742321b4de44850fcbfb970cc281a9d2f7"
+    },
+    "return_trace": {
+      "logical_file": "return_held_a/trace.tsv",
+      "bytes": 20999,
+      "sha256": "8380b458ec6da8c31e2c52974beb349a504c780ab6e25295bba6dec47b1d6f2f"
+    },
+    "save_evidence": {
+      "logical_file": "MAGIC_MENU_SAVE/report.json",
+      "bytes": 271152,
+      "sha256": "ed757d5cb383dae7e9481b08df0a8a9bb2a97daa93e552773c73970a1007375f"
+    },
+    "core": {
+      "logical_file": "MesenCore.so",
+      "bytes": 61865984,
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+    },
+    "runner": {
+      "logical_file": "mesen_sfc_input_runner",
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    },
+    "observer": {
+      "logical_file": "unit9_magic_endpoint_probe.lua",
+      "bytes": 6638,
+      "sha256": "a39620baa1bd92936b62c54db18c835b15612b8907afdec30d8a34224a80f641"
+    }
+  },
+  "rom_changes": 0,
+  "setup": {
+    "description": "Artificial prepared existing mapF9/75:55 endpoint; declared initialization only; no coordinate/CPU/event/result changes",
+    "source_ram_restored_exactly": true,
+    "explicit_setup_writes": 130,
+    "changed_bytes": 9,
+    "changes": [
+      {
+        "address": "01015",
+        "before": "F4",
+        "after": "E5"
+      },
+      {
+        "address": "01016",
+        "before": "00",
+        "after": "06"
+      },
+      {
+        "address": "01017",
+        "before": "30",
+        "after": "1D"
+      },
+      {
+        "address": "01018",
+        "before": "56",
+        "after": "30"
+      },
+      {
+        "address": "01027",
+        "before": "E6",
+        "after": "E4"
+      },
+      {
+        "address": "01029",
+        "before": "E9",
+        "after": "E6"
+      },
+      {
+        "address": "0102B",
+        "before": "FF",
+        "after": "E9"
+      },
+      {
+        "address": "0102C",
+        "before": "FF",
+        "after": "01"
+      },
+      {
+        "address": "010F2",
+        "before": "8D",
+        "after": "0D"
+      }
+    ],
+    "all_setup_writes_recorded": true,
+    "post_initialization_observer_writes_prohibited": true
+  },
+  "initial": {
+    "bag62": "2601e001e101e201e301e401e601e901ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "B8": 1,
+    "B9": 13,
+    "AA": 0,
+    "AB": 13,
+    "AD": 0,
+    "BF": 0,
+    "BEBF": "00",
+    "scope": "0000",
+    "context": "00000000000000000000000000000000000000000000000000000000000000000000",
+    "boat_record": "e5061d30",
+    "reserved4": "ffffffff",
+    "party_count": 1,
+    "equipment": [
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    ],
+    "map_raw": "f910",
+    "map": 249,
+    "position": "7555",
+    "depth": 0,
+    "mode": 0,
+    "request_mode": "0000",
+    "request_id": "f606",
+    "request_flags": "0000"
+  },
+  "final": {
+    "bag62": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "B8": 2,
+    "B9": 13,
+    "AA": 2,
+    "AB": 13,
+    "AD": 0,
+    "BF": 0,
+    "BEBF": "00",
+    "scope": "0000",
+    "context": "00000000000000000000000000000000000000000000000000000000000000000000",
+    "boat_record": "e5061d30",
+    "reserved4": "ffffffff",
+    "party_count": 1,
+    "equipment": [
+      "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    ],
+    "map_raw": "f910",
+    "map": 249,
+    "position": "754a",
+    "depth": 0,
+    "mode": 0,
+    "request_mode": "0000",
+    "request_id": "d002",
+    "request_flags": "0000"
+  },
+  "native_trace": {
+    "npc_call_frame": 223,
+    "original_choice_frame": 625,
+    "original_second_choice_gate_frame": 653,
+    "added_choice_frame": 715,
+    "accept_input_frame": 743,
+    "eight_removal_frame": 795,
+    "stage_write_frame": 855,
+    "npc_return_frame": 867,
+    "final_frame": 927,
+    "post_return_idle_frames": 60,
+    "positions": [
+      "7555",
+      "7554",
+      "7553",
+      "7552",
+      "7551",
+      "7550",
+      "754F",
+      "754E",
+      "754D",
+      "754C",
+      "754B",
+      "754A"
+    ],
+    "input_transitions": [
+      {
+        "frame": 1,
+        "input": "none"
+      },
+      {
+        "frame": 30,
+        "input": "up"
+      },
+      {
+        "frame": 208,
+        "input": "none"
+      },
+      {
+        "frame": 253,
+        "input": "a"
+      },
+      {
+        "frame": 255,
+        "input": "none"
+      },
+      {
+        "frame": 283,
+        "input": "a"
+      },
+      {
+        "frame": 285,
+        "input": "none"
+      },
+      {
+        "frame": 313,
+        "input": "a"
+      },
+      {
+        "frame": 315,
+        "input": "none"
+      },
+      {
+        "frame": 343,
+        "input": "a"
+      },
+      {
+        "frame": 345,
+        "input": "none"
+      },
+      {
+        "frame": 373,
+        "input": "a"
+      },
+      {
+        "frame": 375,
+        "input": "none"
+      },
+      {
+        "frame": 403,
+        "input": "a"
+      },
+      {
+        "frame": 405,
+        "input": "none"
+      },
+      {
+        "frame": 433,
+        "input": "a"
+      },
+      {
+        "frame": 435,
+        "input": "none"
+      },
+      {
+        "frame": 463,
+        "input": "a"
+      },
+      {
+        "frame": 465,
+        "input": "none"
+      },
+      {
+        "frame": 493,
+        "input": "a"
+      },
+      {
+        "frame": 495,
+        "input": "none"
+      },
+      {
+        "frame": 523,
+        "input": "a"
+      },
+      {
+        "frame": 525,
+        "input": "none"
+      },
+      {
+        "frame": 553,
+        "input": "a"
+      },
+      {
+        "frame": 555,
+        "input": "none"
+      },
+      {
+        "frame": 583,
+        "input": "a"
+      },
+      {
+        "frame": 585,
+        "input": "none"
+      },
+      {
+        "frame": 613,
+        "input": "a"
+      },
+      {
+        "frame": 615,
+        "input": "none"
+      },
+      {
+        "frame": 633,
+        "input": "down"
+      },
+      {
+        "frame": 635,
+        "input": "none"
+      },
+      {
+        "frame": 653,
+        "input": "a"
+      },
+      {
+        "frame": 655,
+        "input": "none"
+      },
+      {
+        "frame": 673,
+        "input": "a"
+      },
+      {
+        "frame": 675,
+        "input": "none"
+      },
+      {
+        "frame": 703,
+        "input": "a"
+      },
+      {
+        "frame": 705,
+        "input": "none"
+      },
+      {
+        "frame": 743,
+        "input": "a"
+      },
+      {
+        "frame": 745,
+        "input": "none"
+      },
+      {
+        "frame": 763,
+        "input": "a"
+      },
+      {
+        "frame": 765,
+        "input": "none"
+      },
+      {
+        "frame": 793,
+        "input": "a"
+      },
+      {
+        "frame": 795,
+        "input": "none"
+      },
+      {
+        "frame": 823,
+        "input": "a"
+      },
+      {
+        "frame": 825,
+        "input": "none"
+      },
+      {
+        "frame": 853,
+        "input": "a"
+      },
+      {
+        "frame": 855,
+        "input": "none"
+      }
+    ],
+    "removal_pointers": [
+      "101D",
+      "101F",
+      "1021",
+      "1023",
+      "1025",
+      "1027",
+      "1029",
+      "102B"
+    ]
+  },
+  "quiescence": {
+    "active_request_mode_zero": true,
+    "request_flags_zero": true,
+    "depth_mode_scope_context_zero": true,
+    "stale_request_id": "02D0",
+    "no_second_npc_call_during_60_idle_frames": true
+  },
+  "component_contract": {
+    "bag62": {
+      "acceptance_output": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "native_return_input": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "equal": true
+    },
+    "B8": {
+      "acceptance_output": 2,
+      "native_return_input": 2,
+      "equal": true
+    },
+    "B9": {
+      "acceptance_output": 13,
+      "native_return_input": 13,
+      "equal": true
+    },
+    "BF": {
+      "acceptance_output": 0,
+      "native_return_input": 0,
+      "equal": true
+    },
+    "BEBF": {
+      "acceptance_output": "00",
+      "native_return_input": "00",
+      "equal": true
+    },
+    "scope": {
+      "acceptance_output": "0000",
+      "native_return_input": "0000",
+      "equal": true
+    },
+    "context": {
+      "acceptance_output": "00000000000000000000000000000000000000000000000000000000000000000000",
+      "native_return_input": "00000000000000000000000000000000000000000000000000000000000000000000",
+      "equal": true
+    },
+    "boat_record": {
+      "acceptance_output": "e5061d30",
+      "native_return_input": "e5061d30",
+      "equal": true
+    },
+    "reserved4": {
+      "acceptance_output": "ffffffff",
+      "native_return_input": "ffffffff",
+      "equal": true
+    },
+    "party_count": {
+      "acceptance_output": 1,
+      "native_return_input": 1,
+      "equal": true
+    },
+    "equipment": {
+      "acceptance_output": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ],
+      "native_return_input": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ],
+      "equal": true
+    },
+    "AD": {
+      "acceptance_output": 0,
+      "native_return_input": 0,
+      "equal": true
+    },
+    "depth": {
+      "acceptance_output": 0,
+      "native_return_input": 0,
+      "equal": true
+    },
+    "mode": {
+      "acceptance_output": 0,
+      "native_return_input": 0,
+      "equal": true
+    },
+    "request_mode": {
+      "acceptance_output": "0000",
+      "native_return_input": "0000",
+      "equal": true
+    },
+    "request_flags": {
+      "acceptance_output": "0000",
+      "native_return_input": "0000",
+      "equal": true
+    }
+  },
+  "nonmatching_state_fields": {
+    "AA": {
+      "acceptance_output": 2,
+      "native_return_input": 0
+    },
+    "map": {
+      "acceptance_output": 249,
+      "native_return_input": 244
+    },
+    "map_raw": {
+      "acceptance_output": "f910",
+      "native_return_input": "f490"
+    },
+    "position": {
+      "acceptance_output": "754a",
+      "native_return_input": "1f30"
+    },
+    "request_id": {
+      "acceptance_output": "d002",
+      "native_return_input": "f703"
+    }
+  },
+  "existing_native_return": {
+    "input": {
+      "bag62": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "B8": 2,
+      "B9": 13,
+      "AA": 0,
+      "AB": 13,
+      "AD": 0,
+      "BF": 0,
+      "BEBF": "00",
+      "scope": "0000",
+      "context": "00000000000000000000000000000000000000000000000000000000000000000000",
+      "boat_record": "e5061d30",
+      "reserved4": "ffffffff",
+      "party_count": 1,
+      "equipment": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ],
+      "map_raw": "f490",
+      "map": 244,
+      "position": "1f30",
+      "depth": 0,
+      "mode": 0,
+      "request_mode": "0000",
+      "request_id": "f703",
+      "request_flags": "0000"
+    },
+    "input_pinned": true,
+    "new_execution": false,
+    "output": {
+      "bag62": "2601e001e101e201e301e401e601e801e901ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "B8": 3,
+      "B9": 13,
+      "AA": 0,
+      "AB": 13,
+      "AD": 8,
+      "BF": 0,
+      "BEBF": "00",
+      "scope": "0000",
+      "context": "00000000000000000000000000000000000000000000000000000000000000000000",
+      "boat_record": "e5061d30",
+      "reserved4": "ffffffff",
+      "party_count": 1,
+      "equipment": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ],
+      "map_raw": "1500",
+      "map": 21,
+      "position": "424e",
+      "depth": 0,
+      "mode": 0,
+      "request_mode": "0400",
+      "request_id": "5e03",
+      "request_flags": "c100"
+    },
+    "recorded_output_trace_checked": true
+  },
+  "existing_persistence": {
+    "stage2": {
+      "case": "stage2_slot1_target",
+      "B8": 2,
+      "B9": 13,
+      "BF": 0,
+      "bag62": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "boat_record": "f4003056",
+      "source_is_new_endpoint": false,
+      "complete_persistent_block_serialized": true,
+      "new_execution": false
+    },
+    "stage3": {
+      "case": "stage3_slot1_target",
+      "B8": 3,
+      "B9": 13,
+      "BF": 0,
+      "bag62": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101012601e001e101e201e301e401e601e801e901",
+      "boat_record": "e5061d30",
+      "source_is_new_endpoint": false,
+      "complete_persistent_block_serialized": true,
+      "new_execution": false
+    }
+  },
+  "static_payload_hash_checks": [
+    {
+      "name": "acceptance_gate",
+      "file_offset": "10E000",
+      "bytes": 148,
+      "sha256": "77f5d55551ffee14572751d7f7fd2c528cc291edf9af09a5e06119d8323ce184",
+      "matches_previously_source_verified_payload": true
+    },
+    {
+      "name": "native_boat_gate",
+      "file_offset": "10E700",
+      "bytes": 201,
+      "sha256": "be7b4c04a28333070f3031383c6dcffbb7eddf52f01512f6aa615ea2952ee816",
+      "matches_previously_source_verified_payload": true
+    },
+    {
+      "name": "return_resolver",
+      "file_offset": "10E400",
+      "bytes": 344,
+      "sha256": "76c8384bf22ed59e776881dab6dd572a34346eb8621446864c1cab030550d65b",
+      "matches_previously_source_verified_payload": true
+    }
+  ],
+  "diagnostics": {
+    "endpoint_uninitialized_reads": 0,
+    "endpoint_exit_code": 0
+  },
+  "files": {
+    "acceptance/choice_1.mss": {
+      "bytes": 114623,
+      "sha256": "eb36b5197d2b4cf97c4e56f0eb99ab98bed0ae33688ea057e867e45e0bdc17e4"
+    },
+    "acceptance/choice_1.png": {
+      "bytes": 5125,
+      "sha256": "a921521212dce43b500d46258f6f4b9b43e129d1629ce10ca6fa8922532c9e7d"
+    },
+    "acceptance/choice_1.ram": {
+      "bytes": 131072,
+      "sha256": "d5844ac8c49cc05d2b64d2503ef3adc0b149a59b2f870c506bc76ce27efe7a88"
+    },
+    "acceptance/choice_2.mss": {
+      "bytes": 114530,
+      "sha256": "74013215cc8eef11a701e2bf8750bd92fb0b85c8c2c78af0a85dcc9779d13c9d"
+    },
+    "acceptance/choice_2.png": {
+      "bytes": 5128,
+      "sha256": "6dce7f1cdf5f540ad4c5ac3f61e08e1f899d8486bb57800b4cd7002618365678"
+    },
+    "acceptance/choice_2.ram": {
+      "bytes": 131072,
+      "sha256": "d7120454f9ba1aebc7cedd9888a03c6938026c6dbdc444ccde7bf05ec28ff95c"
+    },
+    "acceptance/event_02D0.mss": {
+      "bytes": 113707,
+      "sha256": "091ba807f59f11507710dbceac781051254eeabe54dfc2ece251aaed2d505ef1"
+    },
+    "acceptance/event_02D0.png": {
+      "bytes": 5248,
+      "sha256": "954a74a24d530bfcc6834470687deebe46eee91873eb5b8584e9fbcdee68c57a"
+    },
+    "acceptance/event_02D0.ram": {
+      "bytes": 131072,
+      "sha256": "b8fc9b2269b51f43d89b006c33bd98d2a3dcbd8f5a67d6907e17147c8b97fde1"
+    },
+    "acceptance/final.mss": {
+      "bytes": 113526,
+      "sha256": "2c5d7a1c638786836556b25a6a46a77c9526d28fdd0817e77315fd595909b7ac"
+    },
+    "acceptance/final.png": {
+      "bytes": 5243,
+      "sha256": "81c50053506eb7c645929d773dd1dedf5cbb8ee46afdbf8188cf637d5ee65484"
+    },
+    "acceptance/final.ram": {
+      "bytes": 131072,
+      "sha256": "06047e60b16c56e81fff6f56853d0aba79eac3c43f3d42632b7ba7efb5900dec"
+    },
+    "acceptance/identity.json": {
+      "bytes": 1591,
+      "sha256": "c079641d3172495b330b78656f451435c2c2e6e26a2c465b34e93b441ed525b7"
+    },
+    "acceptance/job.lua": {
+      "bytes": 1695,
+      "sha256": "1251c08ebc349dcc75c1922b597a23d50ce5eedab9d86bab6eae7be91e11b88b"
+    },
+    "acceptance/npc_call.mss": {
+      "bytes": 113736,
+      "sha256": "b0d13263f4ca2ad366cb17e59e93165641ade649f0a4b4b86143b0d11ba6e155"
+    },
+    "acceptance/npc_call.png": {
+      "bytes": 5248,
+      "sha256": "954a74a24d530bfcc6834470687deebe46eee91873eb5b8584e9fbcdee68c57a"
+    },
+    "acceptance/npc_call.ram": {
+      "bytes": 131072,
+      "sha256": "a6cbf2f7e11b98d8c48594654ff60b7f2c5c4e85341a48126c8517c0fedb6a2d"
+    },
+    "acceptance/npc_return.mss": {
+      "bytes": 113602,
+      "sha256": "0c1b8fb2e2a2c3d7d72a39faee2e340cf7ae4237c9b3a0b03646e2fcea560d12"
+    },
+    "acceptance/npc_return.png": {
+      "bytes": 5244,
+      "sha256": "cb94678bc23db1d7e213e47cda0ea037aa5bb6cf45940590404c076561073d47"
+    },
+    "acceptance/npc_return.ram": {
+      "bytes": 131072,
+      "sha256": "c4b3a93483f0ebce3dc81bc006bec7054a452c8be5140e57e390c9955b6143f9"
+    },
+    "acceptance/observer.lua": {
+      "bytes": 6638,
+      "sha256": "a39620baa1bd92936b62c54db18c835b15612b8907afdec30d8a34224a80f641"
+    },
+    "acceptance/restored.mss": {
+      "bytes": 109693,
+      "sha256": "852a29dd6b41a4cdc081ad39525109f641fef256bc67bd09e121423ef140278b"
+    },
+    "acceptance/restored.png": {
+      "bytes": 258,
+      "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+    },
+    "acceptance/restored.ram": {
+      "bytes": 131072,
+      "sha256": "63aa91337cedd90e794ccc09ca72d2c4dc7fb3edb527a65fa8400b1db6a28cf9"
+    },
+    "acceptance/result.json": {
+      "bytes": 108,
+      "sha256": "0bb85f3117858318cea4784514891ca89d9d877a8f24272e901b9699691c371f"
+    },
+    "acceptance/runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "acceptance/setup.mss": {
+      "bytes": 109696,
+      "sha256": "37abe874f13cfd60b6abf4ed5e7852f62a632fc9d28314c78a8d12da05b8fe54"
+    },
+    "acceptance/setup.png": {
+      "bytes": 258,
+      "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+    },
+    "acceptance/setup.ram": {
+      "bytes": 131072,
+      "sha256": "ce07593e7113608d21fa8470df396c7c7d7ce8deef58a6f246e1ea8a0ca4e8c5"
+    },
+    "acceptance/setup_writes.tsv": {
+      "bytes": 1581,
+      "sha256": "15dd95e245997b91c41c0dc41bb5c1c46054f066478f321251d2723949cba4d6"
+    },
+    "acceptance/trace.tsv": {
+      "bytes": 220882,
+      "sha256": "e412c52a8ac679e8cab66b77c8f59370c522b855ff075339b95be5489ddb4129"
+    }
+  },
+  "limits": [
+    "One artificial prepared endpoint; not normal dungeon traversal or a continuous story.",
+    "Authentic parked record E5061D30 was copied during initialization, not propagated here by normal travel.",
+    "Only the17 listed component fields match; AA2 versus0 and different map/position/request IDs remain.",
+    "The three added payloads have no AA predicate in the original source audit; global original AA use and dungeon reachability are unproved.",
+    "Normal F9-to-F4 propagation and vehicle actor reconstruction remain untested.",
+    "Existing stage2 SAVE uses historical F4003056; stage3 uses E5061D30 with53filler+9stones. This new endpoint itself was neither saved nor returned.",
+    "No new return/SAVE runs; old SAVE diagnostic limits remain in its original report.",
+    "No full choreography, other entrances/parties/interruptions, production conversion, Unit10 or overall regression claim."
+  ]
+}

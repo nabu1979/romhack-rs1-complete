@@ -43,8 +43,24 @@ python R/tools/unit9_magic_menu_save_replay.py \
 
 保存済み証拠の再検査は同じ引数＋`--verify-only`。`--resume`は全source/observer/job/runtime identityを照合する。
 
-## 次の候補
+## 方法変更と追加endpoint確認（2026-10-04）
 
-accepted_fieldから船帰還までの連続story導線。pending original requestを無視せず、native操作でのquiescenceを確認する。全actor演出・他入口/party/中断・曲30ゲーム内接続・production変換・全体回帰も残る。Unit10は別途明示承認。font拡張・採用済み逃走方針再調査・曲30音調整は再開しない。
+当初は承諾前からの連続徒歩導線を試したが、魔術師までの通常経路は長く、この進め方では到達できないとのユーザー指摘を受け、長いdungeonの逐次探索を停止した。西岸から24:30までの観測と敵遭遇直前/current stateは保存し、route PASSにはしていない。新warpによる短縮実験も行っていない。
 
-推奨：GPT-6.1 Sol / High。既知fixtureの通常操作と状態遷移の限定検証。操作不明点が実際に出た場合だけ画像・状況・目的を示して早期相談する。
+既存証拠で追加処理の入口/出口契約を整理し、未確認だったAA8非依存と実駐船recordの保持だけを1endpointで確認した。魔術師近傍の既存saved stateへ、初期化時だけAA0・B8=1/B9=D・8石・実上陸由来E5 06 1D 30を明示設定（変化9bytes）。通常Up→原版第2選択→追加承諾でAA0→2、8石消去、B8=2、B9/船record/reserved4/装備保持を確認。NPC_RETURN後60framesは自動入力を止め、scope/context/depth/modeとrequest有効値0、会話窓なし。新規runtime1本exit0、診断0、ROM変更0。
+
+既存空bag native帰路入力との17項目契約は一致するが、AA2対0、F9対F4など全stateは異なる。船record移植は人工setupであり、通常map間伝播・連続play・この新endpoint自身のSAVE/帰還を証明しない。既存SAVE証拠もstage2は歴史的F4003056、stage3は53filler+9stones/E5061D30という別component。既にPASSの帰路/SAVEを再実行すること自体を目的にしない。
+
+- `research/confirmed/SFC_UNIT9_MAGIC_ENDPOINT_CONTRACT_2026-10-04.md`
+- `research/evidence/UNIT9_MAGIC_ENDPOINT_CONTRACT_2026-10-04.json`
+- `tools/unit9_magic_endpoint_contract_replay.py` / `tools/unit9_magic_endpoint_probe.lua`
+
+portable wrapperは元native実行の後に整備し、生成observer/jobのbyte一致と保存payloadのverify-onlyを確認した。portable化で新たにnative実行したとは扱わない。初期条件、全hash、再現引数、照合範囲はconfirmed/JSONへ記録。
+
+## 次の限定作業
+
+採用済み4声曲30の原版65816によるpayload転送とゲーム内選曲を、Unit9のbounded integration PoCとして進める。まず原版loader/未使用曲slot/accepted SPCの静的照合、次にnative転送・論理sample/tuning/ADSRの一致、既存driver/既存曲と対象外選曲の保護を確認する。音そのものの追加調整、8声化、既存曲置換はしない。シェラハ戦への選曲接続はtransfer/selectionの限定結果の後に扱う。
+
+通常map間伝播・長い連続story・全actor演出・他入口/party/中断・production変換・全体回帰は未検証残件として維持し、完了基準を緩めたりUnit9全体PASSとしない。Unit10の最終実装は別途明示承認。font拡張・採用済み逃走方針再調査・曲30音調整は再開しない。
+
+推奨：GPT-6.1 Sol / High。既存loaderと固定payloadの限定接続・保護比較。最終production配置の選択が必要になった場合は境界を示して停止する。

@@ -26,7 +26,7 @@ Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 
 - 技術的な最新checkpointは [UNIT9_MAGIC_MENU_SAVE_2026-10-04](checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
 - 最新の限定fixtureは2 MiB、SHA-256 `2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7`。native船接触21ケース＋guard6対照組と既存26ケース回帰がbounded PASS。開始stateは旧人工boat setup由来で、承諾後からの通し導線／全actor演出は未確認。B8=2/3の通常slot1 SAVE/reset/title LOADは、その後の原版対照付き限定検証でPASS。診断残件は最新checkpointに明記。
-- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。次は承諾後から船帰還までの連続導線を限定検証する。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
+- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。ユーザーの指摘により長いdungeonの逐次徒歩探索は停止し、追加処理の入口/出口契約へ検証対象を絞った。通常map間伝播・連続storyは未検証のまま保持する。次は採用済み曲30の原版65816転送/ゲーム内選曲をbounded PoCとして扱う。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
 - Unit 7のB8と`7F:FF00..FF11`は配置契約として確定済み。ただし現行Unit 9 fixtureは歴史的PoCを継承しており、FF20..FF41を使う旧機構の除去・契約への変換まで検証済みという意味ではない。Unit 10の最終実装開始は別途明示承認が必要。
 - 状態復元・整合性整理だけのsandbox委任は報告・停止済みの履歴。2026-10-04のユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、`rs1-complete` の案件運営・継続実行を再委任された。現行Unit 9の承認済み範囲で進める。南岸画像に対し、ユーザーから「前方の茶色は岸壁であり、海を迂回して側面の緑が露出した場所から上陸する」と操作回答を得た。その回答に沿った上陸・native帰路接続の限定検証まで完了。Unit 10の別途明示承認と既存確定仕様は変更しない。
 
@@ -188,6 +188,12 @@ accepted_fieldは見た目のfield／scope0でも原版02D0 requestが保留中�
 - **現在のcheckpoint:** `checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
 - `research/confirmed/SFC_UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
 - `research/evidence/UNIT9_MAGIC_MENU_SAVE_2026-10-04.json`
+
+長距離踏破に代えて、既存の魔術師近傍stateからAA0・B8=1/8石・実測船recordを明示初期設定した1endpointを確認（2026-10-04）。通常接近・第2選択・追加承諾からAA0→2、8石消去、B8=2/B9保持、船record E5:06/1D:30保持。NPC_RETURN後60framesの無入力で実行requestも閉じた。runtime1本exit0/診断0、ROM変更0。既存の空bag native帰路入力と17項目のcomponent契約は一致するが、AA・map/位置は異なり、初期船recordは人工移植。通常map間伝播／連続play、この新endpoint自身のSAVE/帰還を証明しない。
+
+- `research/confirmed/SFC_UNIT9_MAGIC_ENDPOINT_CONTRACT_2026-10-04.md`
+- `research/evidence/UNIT9_MAGIC_ENDPOINT_CONTRACT_2026-10-04.json`
+- 現行checkpointの方法変更・次工程：`checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
 
 Unit 9で残る主対象：
 
