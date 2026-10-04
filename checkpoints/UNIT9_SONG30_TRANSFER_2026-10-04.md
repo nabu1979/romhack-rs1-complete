@@ -64,4 +64,10 @@ original VM call1D:D39Cのtarget04:8004→24:8004。nativepending-origin/所有e
 
 単一scope不一致guardの診断追跡は3組/6fresh実行で区切り、全て0件。候補34/前段29個の比較可能な過去境界artifactがbyte一致。過去1377件の全address/orderはoriginal VM読取り3、wrapper6、保存境界/非同期stop後1368へ対応。診断access metadataはLua state復元を跨いでも0のまま、debugger初期化clock依存のenable条件をsource/局所binaryで確認した。ただし過去runの初期clock/enable flagは未観測で原因未確定、wrapper欠陥/修正/診断解消は主張しない。ROM変更0、元1377例外を保持。 300artifact hashes/8negative controls、normal/-O検査済み。正本追記と`research/evidence/UNIT9_SHERAHA_GUARD_DIAGNOSTIC_2026-10-04.json`を参照。
 
-次は曲30が自然開始したSheraha戦中のconsole reset→既存保存のtitle/file/Yes LOADを候補/前段一組で検証する。保存field BGM復帰、旧context非復活、報酬なしをACとし、保存dataの新規改変・全slot/B8全段の繰返しはしない。初期state/既存SRAM lineageとactual LOADを明示する。自然fullstory、他party/入口、Magic連続map/全演出、production/最終回帰の未確認範囲は変えない。
+その後、曲30が自然開始したSheraha戦中のconsole reset→既存保存のtitle/file/Yes LOADを下記の限定範囲で確認した。保存field BGM復帰、旧context非復活、報酬なしをACとし、保存dataの新規改変・全slot/B8全段の繰返しはしない。初期state/既存SRAM lineageとactual LOADを明示する。自然fullstory、他party/入口、Magic連続map/全演出、production/最終回帰の未確認範囲は変えない。
+
+## 最新：曲30中reset→既存保存LOAD
+
+曲30実戦中のreset→既存slot1のnative title/file/Yes LOADを候補/前段一組で限定PASS。各638frames/exit0、3preview＋actualLOAD1回、曲30/02→boot21→title18→保存field10、map02/42:56・B8/B9=0/D・所持品装備を復元。旧contextはLOAD前に消去し、その後180frames非復活。SAVE/SRAMwrite/報酬/storage/新戦闘0。 ROM/savedata変更0。原版入力と既存SRAM130f5942…をそのまま使用し、以前の位置/checksum修正とmapAA warp初期lineageは維持。378artifact hashes/26paired boundaries/14semantic negatives/全14audio return ABI、normal/-O検査済み。LOAD4回の差はusedstackだけ、最終差usedstack50bytes＋nativecall bank16B5。両実行16診断を保持し全体cleanとしない。正本追記と`UNIT9_SONG30_RESET_LOAD_2026-10-04.json`参照。
+
+次は既存Unit9の未確認入口/中断/保護条件をsourceと現在証拠で照合し、自然に必要な未検証経路を一つ選ぶ。failed LOADからlive overlayへ戻る条件はrequired-path到達性が前提であり、到達性未確認の人工経路を無条件に新ACへしない。既存SAVE全slot/B8全段や曲2loopを反復せず、Unit9完了基準は変えない。Unit10別途承認は維持。
