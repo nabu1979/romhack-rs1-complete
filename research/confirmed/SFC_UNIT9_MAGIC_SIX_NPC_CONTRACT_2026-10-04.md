@@ -210,3 +210,22 @@ WSC Enの残作業はR=9×remaining units＋timer。En fetchと最初のunit消�
 証拠 `UNIT9_WSC_MAGIC_SCENE_CLOCK_2026-10-04.json` SHA `15bc8cb2f79f7381125f9ecb3c671fa666bbebd603cf048c3e4409e4ae674694`、WSCidentity/14anchors/18spansを検証。semantic cadenceは手読解、sourcehash一致だけの自動的意味証明とはしない。
 
 従ってSFCの4actor巡回で各actorが選ばれる回数を36/54数える案は、公式のscene-update時計と同一扱いできない。SFCでの共通scene-update機会と各actor eligibilityの対応を明示してから実装する。WSC/SFC display時計、実sceneのoverrun/skip、実秒・rendered-frame spacingは未測定で換算率未採用。新timer16bitは40-byte既存recordに収まる候補だが、algorithm/hook/storage採用や実時間同値を意味しない。これを曖昧な承認で済ませず、SFC原版service・背景NPC保護と整合するscene-local接続を具体化する。
+
+## 2026-10-04：2 shared updatesの機能確認（診断例外あり）
+
+scene共通updateの接続候補を固定2updateで機能確認。原版の背景4体巡回を維持した後、6人を各1回追加serviceし、2回目の重複でも二重stepなし。候補の自然接近に診断21,341件を保持し、工程全体cleanとはしない。
+
+stable4f091f…不変。各自ROM/endpoint setup→native Y/B reload・4A6/47 30回→frame985/cursor02の自stateで再開。temporaryのsource/候補ROM hashはJSONに固定。追加のcommonhook/newpersistent RAM/FF配置変更はない。原版の公開APIではない01:C397をsource根拠付きのselected entryとして呼ぶ。
+
+- 各updateは既存008003/815D/EF27/D836/D2DC/C38D×4を保ち、その後07..0Cを一巡。通常02..05→06..09、追加07..0C×2。各2updates、通常8＋追加12＝actor20、thunk28/return28、先頭008003含むnative call30。
+- native C3FFが進める巡回cursorと限定scratch11bytes（187E/1890/1892/1898/189C-D/18AA/18AC/18CA/18CE-F）、CPU10bytesを追加sweep前後で退避/復元。保存21bytesを008003/renderへ跨がせない。自sideの直前/直後CPU・scratchが一致、cursorは06/0Aへ復元。40-byte localsは全不変（6R16=0/phaseMOVE=1）、code上2updateをunrollしただけでtimer loopではない。
+- 公式firstleg42/34/44/34/44/32＋00を保つcandidate対、全00のcontrol。1回目は候補6coordinate native stores、非stack差30、対照cursor差6。2回目は補間0Fの原版busy guardが再stepを拒否し、追加sweepの非stack差は両方0。native00終端/phase移行はこの新adapterで未検証。
+- 最終全WRAM差117bytes＝対象座標6/向き6/補間6/queue6/OAM84、通常serviceの18CA1（候補native09の33対controlの保持F4）、最終writer特定済みdead stack8。他全一致。各sweep自体のcontext復元とsourceの限定write-setで背景継続を確認し、candidate/controlのscratchを無条件同値とはしない。
+- 各2NMI/RTI、IRQ無効/4200全mirror書込0、OAM DMA544。候補7440/7448、対照7440/7440master clocks、実RTI target893B/893Eの相違を保持。pending work/request02D0/B8=1は不変。
+- selected追加pathはCPU10+scratch11+native9+singleNMI18=48、quiet最大54/SP≥1EA2が条件付き上限。観測minSP/write1EB5は全命令最大や全ゲームstack予約の根拠ではない。source契約は15anchors/21spansを固定、意味は手読解。
+- 4processはexit0。guard_candidateだけ未初期化read21,341件、他3本0。全て別addressに各1回、bank00:687/01:223/7E:17702/7F:2729。原因未確定、抑止/再試験/設定変更なし。active機能結果と診断cleanを分離する。
+- 実PNGは同じ6人立姿で、新しい可視歩行の証拠にしない。装飾frameなし。
+
+証拠 `UNIT9_MAGIC_SHARED_UPDATE_2026-10-04.json` SHA `dcf5341830684a1b8c685aca162e6f24d4675b840e5e0c6d0992aa97741b4504`、source `UNIT9_MAGIC_SHARED_SOURCE_CONTRACT_2026-10-04.json` SHA `d9c034ff36ed1de8898d06feee3c7ba4c354ad41a5ed30c59ab84812ed4279fb`。tools5本 `tools/unit9_magic_shared_update/`。replay.pyは各sideのguard→同ROM active、check.pyはstable/original/work/source/output引数。normal/-O一致、78artifact hashes、親側再検査一致。元診断logはprivate保持。固定2updateの結果を任意loop/scene完成へ昇格しない。
+
+設計上はWSCの共通game-update機会をSFC原版frame service1回へ対応させるscene-local候補とし、各actorのbusy条件を保つ。表示Hz/実秒/pixel完全同値を主張しない。次は公式08 prefix00,E4,34だけの38共有update：1で00、2..37で36delay、38だけでrelease/初step。35→38の既存callee source条件は別に確認し、新R/phase codeのstack/owned-write guardは再検証する。timer0の37で成功扱いせず、他5人保持、全6退出・後続route・hide・Unit10は進めない。

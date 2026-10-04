@@ -1,0 +1,3679 @@
+{
+  "status": "BOUNDED_TWO_SHARED_UPDATE_FUNCTIONAL_PAIR_WITH_GUARD_DIAGNOSTIC_EXCEPTION",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "probe_sha256": {
+    "candidate": "4294e0885cb7f73a9fb03662d8f21dcac23be2867b001aa9cad6dd9701f28366",
+    "control": "645d634a0bd112ffb147375ddf9e96d51ea73053b9e91d8115a8ce6192293258"
+  },
+  "runtime": {
+    "candidate": {
+      "result": "SHARED_UPDATE_NORMAL_RETURN",
+      "frames": 2,
+      "observed_min_sp": 7861,
+      "stack_write_min": 7861,
+      "stack_write_max": 7949,
+      "stack_writes": 1196,
+      "nmi": 2,
+      "irq": 0,
+      "pumps": 2,
+      "calls": 16,
+      "thunk_returns": 28,
+      "services": 8,
+      "nmi_durations": [
+        7440,
+        7448
+      ],
+      "nmi_period": 357364,
+      "nmi_return_pcs": [
+        "00:893E",
+        "00:893B"
+      ],
+      "ordinary_calls": 8,
+      "owned_calls": 12,
+      "selected_total": 20
+    },
+    "control": {
+      "result": "SHARED_UPDATE_NORMAL_RETURN",
+      "frames": 2,
+      "observed_min_sp": 7861,
+      "stack_write_min": 7861,
+      "stack_write_max": 7949,
+      "stack_writes": 1136,
+      "nmi": 2,
+      "irq": 0,
+      "pumps": 2,
+      "calls": 16,
+      "thunk_returns": 28,
+      "services": 8,
+      "nmi_durations": [
+        7440,
+        7440
+      ],
+      "nmi_period": 357368,
+      "nmi_return_pcs": [
+        "00:893E",
+        "00:893E"
+      ],
+      "ordinary_calls": 8,
+      "owned_calls": 12,
+      "selected_total": 20
+    }
+  },
+  "diagnostics": {
+    "guard_candidate": 21341,
+    "guard_control": 0,
+    "pair_candidate": 0,
+    "pair_control": 0,
+    "cause": "unresolved",
+    "clean_global_claim": false
+  },
+  "sweeps": {
+    "candidate": [
+      {
+        "update": 1,
+        "nonstack_changed_bytes": 30,
+        "scratch_restored": true,
+        "all40_local_bytes_unchanged": true
+      },
+      {
+        "update": 2,
+        "nonstack_changed_bytes": 0,
+        "scratch_restored": true,
+        "all40_local_bytes_unchanged": true
+      }
+    ],
+    "control": [
+      {
+        "update": 1,
+        "nonstack_changed_bytes": 6,
+        "scratch_restored": true,
+        "all40_local_bytes_unchanged": true
+      },
+      {
+        "update": 2,
+        "nonstack_changed_bytes": 0,
+        "scratch_restored": true,
+        "all40_local_bytes_unchanged": true
+      }
+    ]
+  },
+  "private_frame": {
+    "bytes": 40,
+    "all_bytes_unchanged": true,
+    "R16": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "phase_MOVE": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "updates_unrolled": 2,
+    "delay_or_phase_transition_implemented": false
+  },
+  "pair_WRAM_difference": {
+    "bytes": 117,
+    "categories": {
+      "coordinates": 6,
+      "settings": 6,
+      "interpolation": 6,
+      "queue": 6,
+      "OAM": 84,
+      "ordinary_scratch": 1,
+      "used_stack": 8
+    },
+    "attribution": [
+      {
+        "category": "coordinates",
+        "address": "01135",
+        "control": {
+          "value": "79",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "78",
+          "last_writer": {
+            "before": "79",
+            "value": "78",
+            "next_pc": "01:C57D",
+            "context": [
+              "actor=07",
+              "x=000E"
+            ]
+          }
+        }
+      },
+      {
+        "category": "coordinates",
+        "address": "01137",
+        "control": {
+          "value": "79",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "78",
+          "last_writer": {
+            "before": "79",
+            "value": "78",
+            "next_pc": "01:C57D",
+            "context": [
+              "actor=08",
+              "x=0010"
+            ]
+          }
+        }
+      },
+      {
+        "category": "coordinates",
+        "address": "01139",
+        "control": {
+          "value": "79",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "78",
+          "last_writer": {
+            "before": "79",
+            "value": "78",
+            "next_pc": "01:C57D",
+            "context": [
+              "actor=09",
+              "x=0012"
+            ]
+          }
+        }
+      },
+      {
+        "category": "coordinates",
+        "address": "0113B",
+        "control": {
+          "value": "71",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "72",
+          "last_writer": {
+            "before": "71",
+            "value": "72",
+            "next_pc": "01:C5EF",
+            "context": [
+              "actor=0A",
+              "x=0014"
+            ]
+          }
+        }
+      },
+      {
+        "category": "coordinates",
+        "address": "0113D",
+        "control": {
+          "value": "71",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "72",
+          "last_writer": {
+            "before": "71",
+            "value": "72",
+            "next_pc": "01:C5EF",
+            "context": [
+              "actor=0B",
+              "x=0016"
+            ]
+          }
+        }
+      },
+      {
+        "category": "coordinates",
+        "address": "0113F",
+        "control": {
+          "value": "71",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "72",
+          "last_writer": {
+            "before": "71",
+            "value": "72",
+            "next_pc": "01:C5EF",
+            "context": [
+              "actor=0C",
+              "x=0018"
+            ]
+          }
+        }
+      },
+      {
+        "category": "settings",
+        "address": "01445",
+        "control": {
+          "value": "08",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "0A",
+            "value": "0A",
+            "next_pc": "01:C59D",
+            "context": [
+              "actor=07",
+              "x=0007"
+            ]
+          }
+        }
+      },
+      {
+        "category": "settings",
+        "address": "01446",
+        "control": {
+          "value": "08",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "0A",
+            "value": "0A",
+            "next_pc": "01:C59D",
+            "context": [
+              "actor=08",
+              "x=0008"
+            ]
+          }
+        }
+      },
+      {
+        "category": "settings",
+        "address": "01447",
+        "control": {
+          "value": "08",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "0A",
+            "value": "0A",
+            "next_pc": "01:C59D",
+            "context": [
+              "actor=09",
+              "x=0009"
+            ]
+          }
+        }
+      },
+      {
+        "category": "settings",
+        "address": "01448",
+        "control": {
+          "value": "08",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "0B",
+            "value": "0B",
+            "next_pc": "01:C60D",
+            "context": [
+              "actor=0A",
+              "x=000A"
+            ]
+          }
+        }
+      },
+      {
+        "category": "settings",
+        "address": "01449",
+        "control": {
+          "value": "08",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "0B",
+            "value": "0B",
+            "next_pc": "01:C60D",
+            "context": [
+              "actor=0B",
+              "x=000B"
+            ]
+          }
+        }
+      },
+      {
+        "category": "settings",
+        "address": "0144A",
+        "control": {
+          "value": "08",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "0B",
+            "value": "0B",
+            "next_pc": "01:C60D",
+            "context": [
+              "actor=0C",
+              "x=000C"
+            ]
+          }
+        }
+      },
+      {
+        "category": "interpolation",
+        "address": "01506",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0F",
+          "last_writer": {
+            "before": "10",
+            "value": "0F",
+            "next_pc": "01:D8C5",
+            "context": [
+              "actor=06",
+              "x=000E"
+            ]
+          }
+        }
+      },
+      {
+        "category": "interpolation",
+        "address": "01508",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0F",
+          "last_writer": {
+            "before": "10",
+            "value": "0F",
+            "next_pc": "01:D8C5",
+            "context": [
+              "actor=06",
+              "x=0010"
+            ]
+          }
+        }
+      },
+      {
+        "category": "interpolation",
+        "address": "0150A",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0F",
+          "last_writer": {
+            "before": "10",
+            "value": "0F",
+            "next_pc": "01:D8C5",
+            "context": [
+              "actor=06",
+              "x=0012"
+            ]
+          }
+        }
+      },
+      {
+        "category": "interpolation",
+        "address": "0150D",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0F",
+          "last_writer": {
+            "before": "10",
+            "value": "0F",
+            "next_pc": "01:D8CE",
+            "context": [
+              "actor=06",
+              "x=0014"
+            ]
+          }
+        }
+      },
+      {
+        "category": "interpolation",
+        "address": "0150F",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0F",
+          "last_writer": {
+            "before": "10",
+            "value": "0F",
+            "next_pc": "01:D8CE",
+            "context": [
+              "actor=06",
+              "x=0016"
+            ]
+          }
+        }
+      },
+      {
+        "category": "interpolation",
+        "address": "01511",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "0F",
+          "last_writer": {
+            "before": "10",
+            "value": "0F",
+            "next_pc": "01:D8CE",
+            "context": [
+              "actor=06",
+              "x=0018"
+            ]
+          }
+        }
+      },
+      {
+        "category": "queue",
+        "address": "0A471",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "31",
+          "last_writer": {
+            "before": "32",
+            "value": "31",
+            "next_pc": "01:C591",
+            "context": [
+              "tick=1",
+              "owner=owned",
+              "actor=07"
+            ]
+          }
+        }
+      },
+      {
+        "category": "queue",
+        "address": "0A481",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "33",
+          "last_writer": {
+            "before": "34",
+            "value": "33",
+            "next_pc": "01:C591",
+            "context": [
+              "tick=1",
+              "owner=owned",
+              "actor=08"
+            ]
+          }
+        }
+      },
+      {
+        "category": "queue",
+        "address": "0A491",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "33",
+          "last_writer": {
+            "before": "34",
+            "value": "33",
+            "next_pc": "01:C591",
+            "context": [
+              "tick=1",
+              "owner=owned",
+              "actor=09"
+            ]
+          }
+        }
+      },
+      {
+        "category": "queue",
+        "address": "0A4A1",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "41",
+          "last_writer": {
+            "before": "42",
+            "value": "41",
+            "next_pc": "01:C603",
+            "context": [
+              "tick=1",
+              "owner=owned",
+              "actor=0A"
+            ]
+          }
+        }
+      },
+      {
+        "category": "queue",
+        "address": "0A4B1",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "43",
+          "last_writer": {
+            "before": "44",
+            "value": "43",
+            "next_pc": "01:C603",
+            "context": [
+              "tick=1",
+              "owner=owned",
+              "actor=0B"
+            ]
+          }
+        }
+      },
+      {
+        "category": "queue",
+        "address": "0A4C1",
+        "control": {
+          "value": "00",
+          "last_writer": "unchanged entry value"
+        },
+        "candidate": {
+          "value": "43",
+          "last_writer": {
+            "before": "44",
+            "value": "43",
+            "next_pc": "01:C603",
+            "context": [
+              "tick=1",
+              "owner=owned",
+              "actor=0C"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A70",
+        "control": {
+          "value": "B8",
+          "last_writer": {
+            "before": "B8",
+            "value": "B8",
+            "next_pc": "01:DF5E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "B7",
+          "last_writer": {
+            "before": "B8",
+            "value": "B7",
+            "next_pc": "01:E0E6",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A71",
+        "control": {
+          "value": "6F",
+          "last_writer": {
+            "before": "6F",
+            "value": "6F",
+            "next_pc": "01:DF63",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6E",
+          "last_writer": {
+            "before": "6F",
+            "value": "6E",
+            "next_pc": "01:E0EC",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A72",
+        "control": {
+          "value": "00",
+          "last_writer": {
+            "before": "00",
+            "value": "00",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "08",
+          "last_writer": {
+            "before": "00",
+            "value": "08",
+            "next_pc": "01:E0FB",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A74",
+        "control": {
+          "value": "C0",
+          "last_writer": {
+            "before": "C0",
+            "value": "C0",
+            "next_pc": "01:DF81",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "BF",
+          "last_writer": {
+            "before": "C0",
+            "value": "BF",
+            "next_pc": "01:E109",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A75",
+        "control": {
+          "value": "6F",
+          "last_writer": {
+            "before": "6F",
+            "value": "6F",
+            "next_pc": "01:DF99",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6E",
+          "last_writer": {
+            "before": "6F",
+            "value": "6E",
+            "next_pc": "01:E122",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A76",
+        "control": {
+          "value": "01",
+          "last_writer": {
+            "before": "01",
+            "value": "01",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "09",
+          "last_writer": {
+            "before": "01",
+            "value": "09",
+            "next_pc": "01:E131",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A78",
+        "control": {
+          "value": "B8",
+          "last_writer": {
+            "before": "B8",
+            "value": "B8",
+            "next_pc": "01:DFB3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "B7",
+          "last_writer": {
+            "before": "B8",
+            "value": "B7",
+            "next_pc": "01:E13B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A79",
+        "control": {
+          "value": "77",
+          "last_writer": {
+            "before": "77",
+            "value": "77",
+            "next_pc": "01:DFC0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "76",
+          "last_writer": {
+            "before": "77",
+            "value": "76",
+            "next_pc": "01:E149",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A7A",
+        "control": {
+          "value": "02",
+          "last_writer": {
+            "before": "02",
+            "value": "02",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "02",
+            "value": "0A",
+            "next_pc": "01:E158",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A7C",
+        "control": {
+          "value": "C0",
+          "last_writer": {
+            "before": "C0",
+            "value": "C0",
+            "next_pc": "01:DFDD",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "BF",
+          "last_writer": {
+            "before": "C0",
+            "value": "BF",
+            "next_pc": "01:E165",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A7D",
+        "control": {
+          "value": "77",
+          "last_writer": {
+            "before": "77",
+            "value": "77",
+            "next_pc": "01:DFE5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "76",
+          "last_writer": {
+            "before": "77",
+            "value": "76",
+            "next_pc": "01:E16E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A7E",
+        "control": {
+          "value": "03",
+          "last_writer": {
+            "before": "03",
+            "value": "03",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "03",
+            "value": "0B",
+            "next_pc": "01:E17D",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A80",
+        "control": {
+          "value": "B8",
+          "last_writer": {
+            "before": "B8",
+            "value": "B8",
+            "next_pc": "01:DF5E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "B7",
+          "last_writer": {
+            "before": "B8",
+            "value": "B7",
+            "next_pc": "01:E0E6",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A81",
+        "control": {
+          "value": "7F",
+          "last_writer": {
+            "before": "7F",
+            "value": "7F",
+            "next_pc": "01:DF63",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "7E",
+          "last_writer": {
+            "before": "7F",
+            "value": "7E",
+            "next_pc": "01:E0EC",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A82",
+        "control": {
+          "value": "00",
+          "last_writer": {
+            "before": "00",
+            "value": "00",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "08",
+          "last_writer": {
+            "before": "00",
+            "value": "08",
+            "next_pc": "01:E0FB",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A84",
+        "control": {
+          "value": "C0",
+          "last_writer": {
+            "before": "C0",
+            "value": "C0",
+            "next_pc": "01:DF81",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "BF",
+          "last_writer": {
+            "before": "C0",
+            "value": "BF",
+            "next_pc": "01:E109",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A85",
+        "control": {
+          "value": "7F",
+          "last_writer": {
+            "before": "7F",
+            "value": "7F",
+            "next_pc": "01:DF99",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "7E",
+          "last_writer": {
+            "before": "7F",
+            "value": "7E",
+            "next_pc": "01:E122",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A86",
+        "control": {
+          "value": "01",
+          "last_writer": {
+            "before": "01",
+            "value": "01",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "09",
+          "last_writer": {
+            "before": "01",
+            "value": "09",
+            "next_pc": "01:E131",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A88",
+        "control": {
+          "value": "B8",
+          "last_writer": {
+            "before": "B8",
+            "value": "B8",
+            "next_pc": "01:DFB3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "B7",
+          "last_writer": {
+            "before": "B8",
+            "value": "B7",
+            "next_pc": "01:E13B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A89",
+        "control": {
+          "value": "87",
+          "last_writer": {
+            "before": "87",
+            "value": "87",
+            "next_pc": "01:DFC0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "86",
+          "last_writer": {
+            "before": "87",
+            "value": "86",
+            "next_pc": "01:E149",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A8A",
+        "control": {
+          "value": "02",
+          "last_writer": {
+            "before": "02",
+            "value": "02",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "02",
+            "value": "0A",
+            "next_pc": "01:E158",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A8C",
+        "control": {
+          "value": "C0",
+          "last_writer": {
+            "before": "C0",
+            "value": "C0",
+            "next_pc": "01:DFDD",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "BF",
+          "last_writer": {
+            "before": "C0",
+            "value": "BF",
+            "next_pc": "01:E165",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A8D",
+        "control": {
+          "value": "87",
+          "last_writer": {
+            "before": "87",
+            "value": "87",
+            "next_pc": "01:DFE5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "86",
+          "last_writer": {
+            "before": "87",
+            "value": "86",
+            "next_pc": "01:E16E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A8E",
+        "control": {
+          "value": "03",
+          "last_writer": {
+            "before": "03",
+            "value": "03",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "03",
+            "value": "0B",
+            "next_pc": "01:E17D",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A90",
+        "control": {
+          "value": "B8",
+          "last_writer": {
+            "before": "B8",
+            "value": "B8",
+            "next_pc": "01:DF5E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "B7",
+          "last_writer": {
+            "before": "B8",
+            "value": "B7",
+            "next_pc": "01:E0E6",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A91",
+        "control": {
+          "value": "8F",
+          "last_writer": {
+            "before": "8F",
+            "value": "8F",
+            "next_pc": "01:DF63",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "8E",
+          "last_writer": {
+            "before": "8F",
+            "value": "8E",
+            "next_pc": "01:E0EC",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A92",
+        "control": {
+          "value": "00",
+          "last_writer": {
+            "before": "00",
+            "value": "00",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "08",
+          "last_writer": {
+            "before": "00",
+            "value": "08",
+            "next_pc": "01:E0FB",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A94",
+        "control": {
+          "value": "C0",
+          "last_writer": {
+            "before": "C0",
+            "value": "C0",
+            "next_pc": "01:DF81",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "BF",
+          "last_writer": {
+            "before": "C0",
+            "value": "BF",
+            "next_pc": "01:E109",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A95",
+        "control": {
+          "value": "8F",
+          "last_writer": {
+            "before": "8F",
+            "value": "8F",
+            "next_pc": "01:DF99",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "8E",
+          "last_writer": {
+            "before": "8F",
+            "value": "8E",
+            "next_pc": "01:E122",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A96",
+        "control": {
+          "value": "01",
+          "last_writer": {
+            "before": "01",
+            "value": "01",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "09",
+          "last_writer": {
+            "before": "01",
+            "value": "09",
+            "next_pc": "01:E131",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A98",
+        "control": {
+          "value": "B8",
+          "last_writer": {
+            "before": "B8",
+            "value": "B8",
+            "next_pc": "01:DFB3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "B7",
+          "last_writer": {
+            "before": "B8",
+            "value": "B7",
+            "next_pc": "01:E13B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A99",
+        "control": {
+          "value": "97",
+          "last_writer": {
+            "before": "97",
+            "value": "97",
+            "next_pc": "01:DFC0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "96",
+          "last_writer": {
+            "before": "97",
+            "value": "96",
+            "next_pc": "01:E149",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A9A",
+        "control": {
+          "value": "02",
+          "last_writer": {
+            "before": "02",
+            "value": "02",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "02",
+            "value": "0A",
+            "next_pc": "01:E158",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A9C",
+        "control": {
+          "value": "C0",
+          "last_writer": {
+            "before": "C0",
+            "value": "C0",
+            "next_pc": "01:DFDD",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "BF",
+          "last_writer": {
+            "before": "C0",
+            "value": "BF",
+            "next_pc": "01:E165",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A9D",
+        "control": {
+          "value": "97",
+          "last_writer": {
+            "before": "97",
+            "value": "97",
+            "next_pc": "01:DFE5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "96",
+          "last_writer": {
+            "before": "97",
+            "value": "96",
+            "next_pc": "01:E16E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01A9E",
+        "control": {
+          "value": "03",
+          "last_writer": {
+            "before": "03",
+            "value": "03",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "03",
+            "value": "0B",
+            "next_pc": "01:E17D",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA0",
+        "control": {
+          "value": "38",
+          "last_writer": {
+            "before": "38",
+            "value": "38",
+            "next_pc": "01:DF5E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "39",
+          "last_writer": {
+            "before": "38",
+            "value": "39",
+            "next_pc": "01:E268",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA1",
+        "control": {
+          "value": "6F",
+          "last_writer": {
+            "before": "6F",
+            "value": "6F",
+            "next_pc": "01:DF63",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6E",
+          "last_writer": {
+            "before": "6F",
+            "value": "6E",
+            "next_pc": "01:E26E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA2",
+        "control": {
+          "value": "00",
+          "last_writer": {
+            "before": "00",
+            "value": "00",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "09",
+          "last_writer": {
+            "before": "00",
+            "value": "09",
+            "next_pc": "01:E280",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA3",
+        "control": {
+          "value": "23",
+          "last_writer": {
+            "before": "23",
+            "value": "23",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "63",
+          "last_writer": {
+            "before": "23",
+            "value": "63",
+            "next_pc": "01:E280",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA4",
+        "control": {
+          "value": "40",
+          "last_writer": {
+            "before": "40",
+            "value": "40",
+            "next_pc": "01:DF81",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "41",
+          "last_writer": {
+            "before": "40",
+            "value": "41",
+            "next_pc": "01:E28E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA5",
+        "control": {
+          "value": "6F",
+          "last_writer": {
+            "before": "6F",
+            "value": "6F",
+            "next_pc": "01:DF99",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6E",
+          "last_writer": {
+            "before": "6F",
+            "value": "6E",
+            "next_pc": "01:E2A7",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA6",
+        "control": {
+          "value": "01",
+          "last_writer": {
+            "before": "01",
+            "value": "01",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "08",
+          "last_writer": {
+            "before": "01",
+            "value": "08",
+            "next_pc": "01:E2B9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA7",
+        "control": {
+          "value": "23",
+          "last_writer": {
+            "before": "23",
+            "value": "23",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "63",
+          "last_writer": {
+            "before": "23",
+            "value": "63",
+            "next_pc": "01:E2B9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA8",
+        "control": {
+          "value": "38",
+          "last_writer": {
+            "before": "38",
+            "value": "38",
+            "next_pc": "01:DFB3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "39",
+          "last_writer": {
+            "before": "38",
+            "value": "39",
+            "next_pc": "01:E2C3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AA9",
+        "control": {
+          "value": "77",
+          "last_writer": {
+            "before": "77",
+            "value": "77",
+            "next_pc": "01:DFC0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "76",
+          "last_writer": {
+            "before": "77",
+            "value": "76",
+            "next_pc": "01:E2D1",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AAA",
+        "control": {
+          "value": "02",
+          "last_writer": {
+            "before": "02",
+            "value": "02",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "02",
+            "value": "0B",
+            "next_pc": "01:E2E3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AAB",
+        "control": {
+          "value": "2B",
+          "last_writer": {
+            "before": "2B",
+            "value": "2B",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6B",
+          "last_writer": {
+            "before": "2B",
+            "value": "6B",
+            "next_pc": "01:E2E3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AAC",
+        "control": {
+          "value": "40",
+          "last_writer": {
+            "before": "40",
+            "value": "40",
+            "next_pc": "01:DFDD",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "41",
+          "last_writer": {
+            "before": "40",
+            "value": "41",
+            "next_pc": "01:E2F0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AAD",
+        "control": {
+          "value": "77",
+          "last_writer": {
+            "before": "77",
+            "value": "77",
+            "next_pc": "01:DFE5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "76",
+          "last_writer": {
+            "before": "77",
+            "value": "76",
+            "next_pc": "01:E2F9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AAE",
+        "control": {
+          "value": "03",
+          "last_writer": {
+            "before": "03",
+            "value": "03",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "03",
+            "value": "0A",
+            "next_pc": "01:E30B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AAF",
+        "control": {
+          "value": "2B",
+          "last_writer": {
+            "before": "2B",
+            "value": "2B",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6B",
+          "last_writer": {
+            "before": "2B",
+            "value": "6B",
+            "next_pc": "01:E30B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB0",
+        "control": {
+          "value": "38",
+          "last_writer": {
+            "before": "38",
+            "value": "38",
+            "next_pc": "01:DF5E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "39",
+          "last_writer": {
+            "before": "38",
+            "value": "39",
+            "next_pc": "01:E268",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB1",
+        "control": {
+          "value": "7F",
+          "last_writer": {
+            "before": "7F",
+            "value": "7F",
+            "next_pc": "01:DF63",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "7E",
+          "last_writer": {
+            "before": "7F",
+            "value": "7E",
+            "next_pc": "01:E26E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB2",
+        "control": {
+          "value": "00",
+          "last_writer": {
+            "before": "00",
+            "value": "00",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "09",
+          "last_writer": {
+            "before": "00",
+            "value": "09",
+            "next_pc": "01:E280",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB3",
+        "control": {
+          "value": "23",
+          "last_writer": {
+            "before": "23",
+            "value": "23",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "63",
+          "last_writer": {
+            "before": "23",
+            "value": "63",
+            "next_pc": "01:E280",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB4",
+        "control": {
+          "value": "40",
+          "last_writer": {
+            "before": "40",
+            "value": "40",
+            "next_pc": "01:DF81",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "41",
+          "last_writer": {
+            "before": "40",
+            "value": "41",
+            "next_pc": "01:E28E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB5",
+        "control": {
+          "value": "7F",
+          "last_writer": {
+            "before": "7F",
+            "value": "7F",
+            "next_pc": "01:DF99",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "7E",
+          "last_writer": {
+            "before": "7F",
+            "value": "7E",
+            "next_pc": "01:E2A7",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB6",
+        "control": {
+          "value": "01",
+          "last_writer": {
+            "before": "01",
+            "value": "01",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "08",
+          "last_writer": {
+            "before": "01",
+            "value": "08",
+            "next_pc": "01:E2B9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB7",
+        "control": {
+          "value": "23",
+          "last_writer": {
+            "before": "23",
+            "value": "23",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "63",
+          "last_writer": {
+            "before": "23",
+            "value": "63",
+            "next_pc": "01:E2B9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB8",
+        "control": {
+          "value": "38",
+          "last_writer": {
+            "before": "38",
+            "value": "38",
+            "next_pc": "01:DFB3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "39",
+          "last_writer": {
+            "before": "38",
+            "value": "39",
+            "next_pc": "01:E2C3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AB9",
+        "control": {
+          "value": "87",
+          "last_writer": {
+            "before": "87",
+            "value": "87",
+            "next_pc": "01:DFC0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "86",
+          "last_writer": {
+            "before": "87",
+            "value": "86",
+            "next_pc": "01:E2D1",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ABA",
+        "control": {
+          "value": "02",
+          "last_writer": {
+            "before": "02",
+            "value": "02",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "02",
+            "value": "0B",
+            "next_pc": "01:E2E3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ABB",
+        "control": {
+          "value": "2B",
+          "last_writer": {
+            "before": "2B",
+            "value": "2B",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6B",
+          "last_writer": {
+            "before": "2B",
+            "value": "6B",
+            "next_pc": "01:E2E3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ABC",
+        "control": {
+          "value": "40",
+          "last_writer": {
+            "before": "40",
+            "value": "40",
+            "next_pc": "01:DFDD",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "41",
+          "last_writer": {
+            "before": "40",
+            "value": "41",
+            "next_pc": "01:E2F0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ABD",
+        "control": {
+          "value": "87",
+          "last_writer": {
+            "before": "87",
+            "value": "87",
+            "next_pc": "01:DFE5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "86",
+          "last_writer": {
+            "before": "87",
+            "value": "86",
+            "next_pc": "01:E2F9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ABE",
+        "control": {
+          "value": "03",
+          "last_writer": {
+            "before": "03",
+            "value": "03",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "03",
+            "value": "0A",
+            "next_pc": "01:E30B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ABF",
+        "control": {
+          "value": "2B",
+          "last_writer": {
+            "before": "2B",
+            "value": "2B",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6B",
+          "last_writer": {
+            "before": "2B",
+            "value": "6B",
+            "next_pc": "01:E30B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC0",
+        "control": {
+          "value": "38",
+          "last_writer": {
+            "before": "38",
+            "value": "38",
+            "next_pc": "01:DF5E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "39",
+          "last_writer": {
+            "before": "38",
+            "value": "39",
+            "next_pc": "01:E268",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC1",
+        "control": {
+          "value": "8F",
+          "last_writer": {
+            "before": "8F",
+            "value": "8F",
+            "next_pc": "01:DF63",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "8E",
+          "last_writer": {
+            "before": "8F",
+            "value": "8E",
+            "next_pc": "01:E26E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC2",
+        "control": {
+          "value": "00",
+          "last_writer": {
+            "before": "00",
+            "value": "00",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "09",
+          "last_writer": {
+            "before": "00",
+            "value": "09",
+            "next_pc": "01:E280",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC3",
+        "control": {
+          "value": "23",
+          "last_writer": {
+            "before": "23",
+            "value": "23",
+            "next_pc": "01:DF73",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "63",
+          "last_writer": {
+            "before": "23",
+            "value": "63",
+            "next_pc": "01:E280",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC4",
+        "control": {
+          "value": "40",
+          "last_writer": {
+            "before": "40",
+            "value": "40",
+            "next_pc": "01:DF81",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "41",
+          "last_writer": {
+            "before": "40",
+            "value": "41",
+            "next_pc": "01:E28E",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC5",
+        "control": {
+          "value": "8F",
+          "last_writer": {
+            "before": "8F",
+            "value": "8F",
+            "next_pc": "01:DF99",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "8E",
+          "last_writer": {
+            "before": "8F",
+            "value": "8E",
+            "next_pc": "01:E2A7",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC6",
+        "control": {
+          "value": "01",
+          "last_writer": {
+            "before": "01",
+            "value": "01",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "08",
+          "last_writer": {
+            "before": "01",
+            "value": "08",
+            "next_pc": "01:E2B9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC7",
+        "control": {
+          "value": "23",
+          "last_writer": {
+            "before": "23",
+            "value": "23",
+            "next_pc": "01:DFA9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "63",
+          "last_writer": {
+            "before": "23",
+            "value": "63",
+            "next_pc": "01:E2B9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC8",
+        "control": {
+          "value": "38",
+          "last_writer": {
+            "before": "38",
+            "value": "38",
+            "next_pc": "01:DFB3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "39",
+          "last_writer": {
+            "before": "38",
+            "value": "39",
+            "next_pc": "01:E2C3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01AC9",
+        "control": {
+          "value": "97",
+          "last_writer": {
+            "before": "97",
+            "value": "97",
+            "next_pc": "01:DFC0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "96",
+          "last_writer": {
+            "before": "97",
+            "value": "96",
+            "next_pc": "01:E2D1",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ACA",
+        "control": {
+          "value": "02",
+          "last_writer": {
+            "before": "02",
+            "value": "02",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0B",
+          "last_writer": {
+            "before": "02",
+            "value": "0B",
+            "next_pc": "01:E2E3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ACB",
+        "control": {
+          "value": "2B",
+          "last_writer": {
+            "before": "2B",
+            "value": "2B",
+            "next_pc": "01:DFD0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6B",
+          "last_writer": {
+            "before": "2B",
+            "value": "6B",
+            "next_pc": "01:E2E3",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ACC",
+        "control": {
+          "value": "40",
+          "last_writer": {
+            "before": "40",
+            "value": "40",
+            "next_pc": "01:DFDD",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "41",
+          "last_writer": {
+            "before": "40",
+            "value": "41",
+            "next_pc": "01:E2F0",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ACD",
+        "control": {
+          "value": "97",
+          "last_writer": {
+            "before": "97",
+            "value": "97",
+            "next_pc": "01:DFE5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "96",
+          "last_writer": {
+            "before": "97",
+            "value": "96",
+            "next_pc": "01:E2F9",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ACE",
+        "control": {
+          "value": "03",
+          "last_writer": {
+            "before": "03",
+            "value": "03",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "before": "03",
+            "value": "0A",
+            "next_pc": "01:E30B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "OAM",
+        "address": "01ACF",
+        "control": {
+          "value": "2B",
+          "last_writer": {
+            "before": "2B",
+            "value": "2B",
+            "next_pc": "01:DFF5",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "6B",
+          "last_writer": {
+            "before": "2B",
+            "value": "6B",
+            "next_pc": "01:E30B",
+            "context": [
+              "tick=2",
+              "owner=ordinary",
+              "actor=06"
+            ]
+          }
+        }
+      },
+      {
+        "category": "ordinary_scratch",
+        "address": "018CA",
+        "control": {
+          "value": "F4",
+          "last_writer": {
+            "before": "F4",
+            "value": "F4",
+            "next_pc": "21:EB61",
+            "context": [
+              "tick=2",
+              "owner=owned",
+              "actor=10"
+            ]
+          }
+        },
+        "candidate": {
+          "value": "33",
+          "last_writer": {
+            "before": "43",
+            "value": "33",
+            "next_pc": "21:EB61",
+            "context": [
+              "tick=2",
+              "owner=owned",
+              "actor=10"
+            ]
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01EBB",
+        "control": {
+          "value": "86",
+          "last_writer": {
+            "value": "86",
+            "next_pc": "00:861C",
+            "sp": "1EBB"
+          }
+        },
+        "candidate": {
+          "value": "D6",
+          "last_writer": {
+            "value": "D6",
+            "next_pc": "01:C5D7",
+            "sp": "1EBB"
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01EBC",
+        "control": {
+          "value": "A2",
+          "last_writer": {
+            "value": "A2",
+            "next_pc": "00:84A3",
+            "sp": "1EBC"
+          }
+        },
+        "candidate": {
+          "value": "C5",
+          "last_writer": {
+            "value": "C5",
+            "next_pc": "01:C5D7",
+            "sp": "1EBC"
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01EBD",
+        "control": {
+          "value": "84",
+          "last_writer": {
+            "value": "84",
+            "next_pc": "00:84A3",
+            "sp": "1EBD"
+          }
+        },
+        "candidate": {
+          "value": "FE",
+          "last_writer": {
+            "value": "FE",
+            "next_pc": "01:C3FE",
+            "sp": "1EBD"
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01EBE",
+        "control": {
+          "value": "20",
+          "last_writer": {
+            "value": "20",
+            "next_pc": "00:8494",
+            "sp": "1EBE"
+          }
+        },
+        "candidate": {
+          "value": "C3",
+          "last_writer": {
+            "value": "C3",
+            "next_pc": "01:C3FE",
+            "sp": "1EBE"
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01EC6",
+        "control": {
+          "value": "F4",
+          "last_writer": {
+            "value": "F4",
+            "next_pc": "21:EB2E",
+            "sp": "1EC6"
+          }
+        },
+        "candidate": {
+          "value": "33",
+          "last_writer": {
+            "value": "33",
+            "next_pc": "21:EB2E",
+            "sp": "1EC6"
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01ED4",
+        "control": {
+          "value": "91",
+          "last_writer": {
+            "value": "91",
+            "next_pc": "21:EB0E",
+            "sp": "1ED4"
+          }
+        },
+        "candidate": {
+          "value": "09",
+          "last_writer": {
+            "value": "09",
+            "next_pc": "21:EB0E",
+            "sp": "1ED4"
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01ED6",
+        "control": {
+          "value": "00",
+          "last_writer": {
+            "value": "00",
+            "next_pc": "21:EB0D",
+            "sp": "1ED6"
+          }
+        },
+        "candidate": {
+          "value": "0A",
+          "last_writer": {
+            "value": "0A",
+            "next_pc": "21:EB0D",
+            "sp": "1ED6"
+          }
+        }
+      },
+      {
+        "category": "used_stack",
+        "address": "01ED8",
+        "control": {
+          "value": "20",
+          "last_writer": {
+            "value": "20",
+            "next_pc": "21:EB0A",
+            "sp": "1ED8"
+          }
+        },
+        "candidate": {
+          "value": "21",
+          "last_writer": {
+            "value": "21",
+            "next_pc": "21:EB0A",
+            "sp": "1ED8"
+          }
+        }
+      }
+    ]
+  },
+  "stack": {
+    "sweep_snapshot_bytes": 21,
+    "conditional_selected_path_with_one_NMI": 48,
+    "conditional_overall_bound_below_idle": 54,
+    "idle_SP": "1ED8",
+    "conditional_SP_floor": "1EA2",
+    "observed_min_SP": "1EB5",
+    "lowest_write_may_imply_following_SP": "1EB4",
+    "global_stack_reservation_claim": false
+  },
+  "source_contract_sha256": "d9c034ff36ed1de8898d06feee3c7ba4c354ad41a5ed30c59ab84812ed4279fb",
+  "pixels": {
+    "final_sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8",
+    "visually_inspected_candidate": true,
+    "pair_identical": true,
+    "new_displayed_walking_claim": false
+  },
+  "limits": [
+    "Temporary probe; stable unchanged.",
+    "Each ROM has its own natural frame985 entry after declared mage_approach endpoint setup.",
+    "No E4/E6 delay countdown, timer loop, terminal00 transition, full route, hide, completion or stable adoption verified.",
+    "Fixed2 unrolled updates; does not prove arbitrary loop scheduling or general IRQ/NMI safety.",
+    "B8 remains1 and pending original request02D0 remains untouched.",
+    "Candidate natural-approach guard has21341 uninitialized-memory diagnostics; other3 processes have0. Cause unresolved; not diagnostic-clean."
+  ],
+  "artifacts": {
+    "guard_candidate": {
+      "build.json": {
+        "bytes": 15377,
+        "sha256": "57c5a69311adc83fbf76f4b269597a4c9901c5cac88491583980a6806731ff35"
+      },
+      "entry.mss": {
+        "bytes": 114266,
+        "sha256": "1b42b22da609184fdb42e47b90d3951632fee78c938c718d37c29ed57c458883"
+      },
+      "entry.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "8544da2585b9de140093731b7548afd7c7a25c8a806a6fb42d2d379680202b83"
+      },
+      "entry_cpu.json": {
+        "bytes": 289,
+        "sha256": "e76aba430539ce4eb648540907e551be5067393d3f1e61edc22766c3d852a33a"
+      },
+      "guard.tsv": {
+        "bytes": 8597,
+        "sha256": "95ac826d5c7472afdc3a9097eb1229b1e2e1a86ab3be6354c0bf9876deb74f28"
+      },
+      "identity.json": {
+        "bytes": 1184,
+        "sha256": "098d70953e6fb82e55206550cd0f9851bcd245032ad6b3fc692d2df6571b4840"
+      },
+      "job.lua": {
+        "bytes": 2433,
+        "sha256": "34c0e70d46fa5f3f9f0502e1f3653ad019c38fd28289211dc0463a03bd19f622"
+      },
+      "observer.lua": {
+        "bytes": 6382,
+        "sha256": "5383bc374d0ee9ede3d3f760d50255e46ea6c7c1077b012536bdab546e0bdbd0"
+      },
+      "pre_transform.mss": {
+        "bytes": 114138,
+        "sha256": "aebe27cf363b0b289499a463e5893e2563be5932774641f43dc20f66c66d6c47"
+      },
+      "pre_transform.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "pre_transform.ram": {
+        "bytes": 131072,
+        "sha256": "a55c36200865c6da441f92eff0491e308cf4ead54476f9bea67a3d11b911a33d"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "4294e0885cb7f73a9fb03662d8f21dcac23be2867b001aa9cad6dd9701f28366"
+      },
+      "result.json": {
+        "bytes": 119,
+        "sha256": "0b5b4791658202ff58cbafe93d70b6fdaa734a24661c3765c289d1c2193b59f4"
+      },
+      "runner.log": {
+        "bytes": 874981,
+        "sha256": "933b9e92dd9851283c4b66c900087761c9515936af101d7bba9d95823f4fc387"
+      },
+      "setup_writes.tsv": {
+        "bytes": 1581,
+        "sha256": "15dd95e245997b91c41c0dc41bb5c1c46054f066478f321251d2723949cba4d6"
+      }
+    },
+    "pair_candidate": {
+      "abi.tsv": {
+        "bytes": 38170,
+        "sha256": "608611ca7a6b69d5e5a235cff593b44afb9845429a716ab9b079adfe1b3a8a7d"
+      },
+      "actor_writes.tsv": {
+        "bytes": 1404,
+        "sha256": "ee019217c8d752f1d482c332e75812e9a19df222eded3f1e84d1b463498fa434"
+      },
+      "build.json": {
+        "bytes": 15377,
+        "sha256": "57c5a69311adc83fbf76f4b269597a4c9901c5cac88491583980a6806731ff35"
+      },
+      "entry.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "8544da2585b9de140093731b7548afd7c7a25c8a806a6fb42d2d379680202b83"
+      },
+      "final.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "ca77b9435a272afb972dfedf52cd32f3d16709b19ca8e5021a30ba97d4e0c755"
+      },
+      "identity.json": {
+        "bytes": 1231,
+        "sha256": "a8426ea7b18ddc6ba7ab3880de8afbf071fea1f4ea747be479cdf35f2c81e037"
+      },
+      "job.lua": {
+        "bytes": 909,
+        "sha256": "694661d62502ec2d20142e64426e32632f2812cbb93813bf7a474cd7d3a3d7b8"
+      },
+      "native_writes.tsv": {
+        "bytes": 76071,
+        "sha256": "daff695b909ce1930c9acdc5d337eef9d509efa1ec86b5300c7ea7a1c762bbca"
+      },
+      "observer.lua": {
+        "bytes": 25446,
+        "sha256": "02f497b0afd9f9839b2a037fd6b7678583ac6007e669a068d167ce105c2733f5"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "4294e0885cb7f73a9fb03662d8f21dcac23be2867b001aa9cad6dd9701f28366"
+      },
+      "result.json": {
+        "bytes": 210,
+        "sha256": "2e7d39503f1d8f2baf7ba1edf1f31d06636ece72b775f51f14880080ae0b508f"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stack_writes.tsv": {
+        "bytes": 25116,
+        "sha256": "58fdf3b4fa3b7585b58a195d357de8e5c7f825a0cac02862feb687ccfea73822"
+      },
+      "sweep_after_1.png": {
+        "bytes": 3908,
+        "sha256": "75c3d53730f9b94c2ca0ace842b4ccc911ad4fc4c11db971537b6af33bf77e73"
+      },
+      "sweep_after_1.ram": {
+        "bytes": 131072,
+        "sha256": "f4e61dcbbdd93917852feac4036bb2f3595977d503882dbd2951c8c0ccb84d11"
+      },
+      "sweep_after_2.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "sweep_after_2.ram": {
+        "bytes": 131072,
+        "sha256": "756061a0983c5e13047f111658538614ccef880440c897e1663097f1211bcf24"
+      },
+      "sweep_before_1.png": {
+        "bytes": 3908,
+        "sha256": "75c3d53730f9b94c2ca0ace842b4ccc911ad4fc4c11db971537b6af33bf77e73"
+      },
+      "sweep_before_1.ram": {
+        "bytes": 131072,
+        "sha256": "5790bc8709889f0264fe1cc70a18af46221bb1c068c4e83646cdc34f716cbac2"
+      },
+      "sweep_before_2.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "sweep_before_2.ram": {
+        "bytes": 131072,
+        "sha256": "028308707e8b1016efd54905c221058d260dea4071b5c2d5771dfd0a94988546"
+      }
+    },
+    "guard_control": {
+      "build.json": {
+        "bytes": 15375,
+        "sha256": "2cc8461089aaa2e42af1009baa30b95d1505fc5c70bbd8613e372e41deda3ef3"
+      },
+      "entry.mss": {
+        "bytes": 114257,
+        "sha256": "31640e3bececf8f86e2edbb275a9924ba7f56bc5783515facc2491dc7c54de5a"
+      },
+      "entry.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "f78aabe26fd6e3eced0df218386a6a51f9173817492338c5f2450a8860b3d38c"
+      },
+      "entry_cpu.json": {
+        "bytes": 289,
+        "sha256": "2b6a5567ac352a2246a0f65444934b9e293de4ac93a1708f90fda7e7b15d177e"
+      },
+      "guard.tsv": {
+        "bytes": 8597,
+        "sha256": "85925648929cabead21bef50905236d765867bea431dd72be7bcb484b98d046b"
+      },
+      "identity.json": {
+        "bytes": 1180,
+        "sha256": "ac901995abba20af1b06089fa680c4f96865df97101bf40b9ef39a32b8ce1d33"
+      },
+      "job.lua": {
+        "bytes": 2429,
+        "sha256": "796356b7c2341d4e93c12633b7535040430f0e2d4a7937e2d72e75c8f3b36ec0"
+      },
+      "observer.lua": {
+        "bytes": 6382,
+        "sha256": "5383bc374d0ee9ede3d3f760d50255e46ea6c7c1077b012536bdab546e0bdbd0"
+      },
+      "pre_transform.mss": {
+        "bytes": 114138,
+        "sha256": "aebe27cf363b0b289499a463e5893e2563be5932774641f43dc20f66c66d6c47"
+      },
+      "pre_transform.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "pre_transform.ram": {
+        "bytes": 131072,
+        "sha256": "a55c36200865c6da441f92eff0491e308cf4ead54476f9bea67a3d11b911a33d"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "645d634a0bd112ffb147375ddf9e96d51ea73053b9e91d8115a8ce6192293258"
+      },
+      "result.json": {
+        "bytes": 119,
+        "sha256": "0b5b4791658202ff58cbafe93d70b6fdaa734a24661c3765c289d1c2193b59f4"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "setup_writes.tsv": {
+        "bytes": 1581,
+        "sha256": "15dd95e245997b91c41c0dc41bb5c1c46054f066478f321251d2723949cba4d6"
+      }
+    },
+    "pair_control": {
+      "abi.tsv": {
+        "bytes": 34408,
+        "sha256": "49cb584b8a338a9881b98ebf05f06d94d6bb4fdb789a50841bfdca35b4acd6ce"
+      },
+      "actor_writes.tsv": {
+        "bytes": 216,
+        "sha256": "0ac61e2fec60238ed705937035d68368bcd03797f794548ded2849b682eb897e"
+      },
+      "build.json": {
+        "bytes": 15375,
+        "sha256": "2cc8461089aaa2e42af1009baa30b95d1505fc5c70bbd8613e372e41deda3ef3"
+      },
+      "entry.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "f78aabe26fd6e3eced0df218386a6a51f9173817492338c5f2450a8860b3d38c"
+      },
+      "final.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "4fd128652e1173825ffcba2d0a8260475389bbb3dd74b3ae31e2dc4eada623e7"
+      },
+      "identity.json": {
+        "bytes": 1229,
+        "sha256": "15e64296971bca2ed5b043ec7f02d36478b9bb1eb6f89c5c9e1350776346bafe"
+      },
+      "job.lua": {
+        "bytes": 903,
+        "sha256": "23936f0697a112e388d87b53ec44c8df46f25c223633974a64d038abaacccfa1"
+      },
+      "native_writes.tsv": {
+        "bytes": 78798,
+        "sha256": "b9ac3ea90676e77be39b42d99a14dc87e9e0d6d877893a33b0c798190762d1e0"
+      },
+      "observer.lua": {
+        "bytes": 25446,
+        "sha256": "02f497b0afd9f9839b2a037fd6b7678583ac6007e669a068d167ce105c2733f5"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "645d634a0bd112ffb147375ddf9e96d51ea73053b9e91d8115a8ce6192293258"
+      },
+      "result.json": {
+        "bytes": 210,
+        "sha256": "04ea56c49164d34d6346af372451773769e81710bbeb47e6f8e2202ae8f817e6"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stack_writes.tsv": {
+        "bytes": 23856,
+        "sha256": "973b0659d869aa53a40a8061e117b08a7a6f23e767d6af8d96696dd9ba22a678"
+      },
+      "sweep_after_1.png": {
+        "bytes": 3908,
+        "sha256": "75c3d53730f9b94c2ca0ace842b4ccc911ad4fc4c11db971537b6af33bf77e73"
+      },
+      "sweep_after_1.ram": {
+        "bytes": 131072,
+        "sha256": "e7ceb6f93b683fac29803185024c7a8d7c4192d124f25b1943ca321730d7ee60"
+      },
+      "sweep_after_2.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "sweep_after_2.ram": {
+        "bytes": 131072,
+        "sha256": "fc00281d7e46567c78e1e0b3e981fc6d56921ca940ca01faf36bc947818283d3"
+      },
+      "sweep_before_1.png": {
+        "bytes": 3908,
+        "sha256": "75c3d53730f9b94c2ca0ace842b4ccc911ad4fc4c11db971537b6af33bf77e73"
+      },
+      "sweep_before_1.ram": {
+        "bytes": 131072,
+        "sha256": "2ad6575685565f55a46e8b6e9413d643bfcd11eda712dbb934000bbc3a43ab0a"
+      },
+      "sweep_before_2.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "sweep_before_2.ram": {
+        "bytes": 131072,
+        "sha256": "0b7d40b7907fcc787d02969f88f511a7eee64b1403bf1bfc7479d72722c92415"
+      }
+    }
+  }
+}

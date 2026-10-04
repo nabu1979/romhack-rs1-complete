@@ -1,0 +1,344 @@
+{
+  "status": "READ_ONLY_SOURCE_CONTRACT_FOR_BOUNDED_TWO_SHARED_UPDATE_PROBE",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "semantic_basis": "Human static reading of pinned original code and explicit preconditions. Hash and byte checks prove source identity, not semantic correctness or runtime execution.",
+  "scope": "Exactly two unrolled original pumps, each followed by one selected07..0C sweep. Official first-leg nibbles unchanged. All40 local bytes immutable, R16 zero, phase MOVE1. No delay countdown, terminal transition, route continuation or full-scene proof.",
+  "anchors": [
+    {
+      "file_offset": "008015",
+      "bytes": "6B",
+      "meaning": "Existing bank01 RTL target for PEA8014 adapter"
+    },
+    {
+      "file_offset": "00C397",
+      "bytes": "C220250D85CEAAE220",
+      "meaning": "Selected actor ID supplied in A; mask word DP0D; store DPCE; TAX; return M8"
+    },
+    {
+      "file_offset": "00C3A0",
+      "bytes": "BD65118940",
+      "meaning": "Selected actor cursor bit40 gate"
+    },
+    {
+      "file_offset": "00C3EB",
+      "bytes": "F015",
+      "meaning": "Fetched native00 branches to C402; does not dispatch handler"
+    },
+    {
+      "file_offset": "00C3FC",
+      "bytes": "FC04C4",
+      "meaning": "Native indirect JSR through command-family table"
+    },
+    {
+      "file_offset": "00C3FF",
+      "bytes": "E67E60",
+      "meaning": "Shared epilogue increments rotating cursor DP7E then RTS"
+    },
+    {
+      "file_offset": "00C402",
+      "bytes": "80FB",
+      "meaning": "Native00 and exhausted-count exit branches to C3FF"
+    },
+    {
+      "file_offset": "00C54D",
+      "bytes": "A5CA290FF04B",
+      "meaning": "3n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C5BD",
+      "bytes": "A5CA290FF04B",
+      "meaning": "4n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C57A",
+      "bytes": "9D2711",
+      "meaning": "Original left coordinate STA; callback next PC C57D"
+    },
+    {
+      "file_offset": "00C5EC",
+      "bytes": "9D2711",
+      "meaning": "Original right coordinate STA; callback next PC C5EF"
+    },
+    {
+      "file_offset": "00C58D",
+      "bytes": "9F00A47E",
+      "meaning": "Original left queue nibble STA"
+    },
+    {
+      "file_offset": "00C5FF",
+      "bytes": "9F00A47E",
+      "meaning": "Original right queue nibble STA"
+    },
+    {
+      "file_offset": "00CAC1",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Left-motion gate checks vertical and horizontal interpolation"
+    },
+    {
+      "file_offset": "00CADC",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Right-motion gate checks vertical and horizontal interpolation"
+    }
+  ],
+  "source_spans": [
+    {
+      "name": "native_frame_service",
+      "file_start": "0008F3",
+      "file_end_exclusive": "000963",
+      "stable_sha256": "5807e8888ebbbcd93ce1058f31cca7c184608cb88490912053228147d393a8e5",
+      "original_equal": true
+    },
+    {
+      "name": "native_nmi",
+      "file_start": "000488",
+      "file_end_exclusive": "000652",
+      "stable_sha256": "daecff25bf3de4633f5dc7589fea3f4c14091a17148b6dae646c5af721de7f5e",
+      "original_equal": true
+    },
+    {
+      "name": "phase",
+      "file_start": "00815D",
+      "file_end_exclusive": "008180",
+      "stable_sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b",
+      "original_equal": true
+    },
+    {
+      "name": "effects_dispatch",
+      "file_start": "00EF27",
+      "file_end_exclusive": "00EF58",
+      "stable_sha256": "6e962446f0bd8ef981b351de8d6a7f1b6f45a1217d26cf250be944c2e4f1865c",
+      "original_equal": true
+    },
+    {
+      "name": "actor_dispatch",
+      "file_start": "00C38D",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "f5775cdd78afd027b37ec7ec207ab328b5bed12cf101d0e301a46ccd9b1f2de8",
+      "original_equal": true
+    },
+    {
+      "name": "left_right_commands",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C62B",
+      "stable_sha256": "f56310520cd89366f3d08ef0bab932da56433efcdb986ef8d208bfe696cee5b1",
+      "original_equal": true
+    },
+    {
+      "name": "motion_tests",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CAF7",
+      "stable_sha256": "cf33d21927fba5dbc9f83bd91fca7d772550789c539b155de60fd03c159cfe23",
+      "original_equal": true
+    },
+    {
+      "name": "actor_render_scan",
+      "file_start": "00D836",
+      "file_end_exclusive": "00DB2E",
+      "stable_sha256": "fed912cb4c5449db09ec1736704c94a0257327f9ae2ce4b8b3c77898c072dd8f",
+      "original_equal": true
+    },
+    {
+      "name": "render_motion_tests",
+      "file_start": "00DB2E",
+      "file_end_exclusive": "00DC3C",
+      "stable_sha256": "22aa78646bcf03b452a657d61561b553b224ed869c41b0702dc328b8e1a1925a",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_0",
+      "file_start": "00DC3C",
+      "file_end_exclusive": "00DD96",
+      "stable_sha256": "dc78bb975b7323c603eb2e5903ba8b2307729fc878286a2a6e65b4a31889412b",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_2",
+      "file_start": "00DD96",
+      "file_end_exclusive": "00DEF0",
+      "stable_sha256": "cbc579002a62e391dd60995ed5853d966165dae3961aca40eeecc11a484cb765",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_3",
+      "file_start": "00DF18",
+      "file_end_exclusive": "00DF40",
+      "stable_sha256": "22c0ffabf46a766b544960179cf990ee6d253dfd89c27795e07f2cae44071ac2",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_0_2",
+      "file_start": "00DF40",
+      "file_end_exclusive": "00E0C8",
+      "stable_sha256": "636d2975727887beccfd3d158e2399ce742fc6fd6d39d923242e1e8e22a7418d",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_3",
+      "file_start": "00E24A",
+      "file_end_exclusive": "00E3E4",
+      "stable_sha256": "dc75bd19a0bd18204f919cd7476cd06e441eef5531976750b1aeef0b377c260c",
+      "original_equal": true
+    },
+    {
+      "name": "offscreen_actor_render",
+      "file_start": "00E3E4",
+      "file_end_exclusive": "00E414",
+      "stable_sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc",
+      "original_equal": true
+    },
+    {
+      "name": "player_render",
+      "file_start": "00D2DC",
+      "file_end_exclusive": "00D836",
+      "stable_sha256": "543c357ccf635ceb4f276953e0a3ec2ced38b970f9606009549566ff2b46da63",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_wrapper",
+      "file_start": "010044",
+      "file_end_exclusive": "010047",
+      "stable_sha256": "88723750b226dd69f56f87defcbd6318068a011d822353c9bcf1a055a3fa0a13",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_frame_service",
+      "file_start": "0142B3",
+      "file_end_exclusive": "0142D2",
+      "stable_sha256": "20f0acd8af2ae49b6f9ae0885ed0891ce1538d3eb1c542a6f123768d796a6d82",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_optional_action",
+      "file_start": "012C04",
+      "file_end_exclusive": "012C5E",
+      "stable_sha256": "28acf5dc6660afd188979dd6e1f41168784cc1f44dfed71f41a7c27a1dda7c1f",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_counter_service",
+      "file_start": "014B90",
+      "file_end_exclusive": "014BDE",
+      "stable_sha256": "0200ff9a1cfd0d5912c06e06658de333e983d9bacf3ef82d4f60c16f2bb7d829",
+      "original_equal": true
+    },
+    {
+      "name": "selected_actor_interior_entry_and_shared_epilogue",
+      "file_start": "00C397",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26",
+      "original_equal": true
+    }
+  ],
+  "selected_entry_abi": {
+    "entry": "01:C397",
+    "actor_input": "A low byte07..0C",
+    "processor": "Native mode, M8/X16; full A including hidden B is saved by caller",
+    "DB": "01",
+    "DP": "1800",
+    "DP0D_word": "00FF",
+    "return_adapter": "Private JSL thunk uses PEA8014/JML01C397; native RTS reaches original01:8015 RTL",
+    "not_public_api": true,
+    "epilogue": "01:C3FF INC DP7E;01:C401 RTS",
+    "CPU_snapshot": [
+      "P",
+      "A16",
+      "X16",
+      "Y16",
+      "DB",
+      "DP"
+    ],
+    "CPU_snapshot_bytes": 10,
+    "scratch_snapshot_addresses": [
+      "187E",
+      "1890",
+      "1892",
+      "1898",
+      "189C",
+      "189D",
+      "18AA",
+      "18AC",
+      "18CA",
+      "18CE",
+      "18CF"
+    ],
+    "scratch_snapshot_bytes": 11,
+    "restore_rule": "Restore full21-byte snapshot inline after supplementary sweep. Keep it out of008003, renderer and ordinary C38D calls. Compare each side with its own immediate pre-save snapshot."
+  },
+  "supplementary_native_write_footprint": {
+    "scratch": "Exactly the11 listed scratch bytes under restricted00/3n/4n paths",
+    "actor_fields": [
+      "1165+i command cursor",
+      "1127+2*i x coordinate",
+      "143E+i direction bits",
+      "14F8+2*i left interpolation or14F9+2*i right interpolation",
+      "7E:A400+16*i+cursor command nibble"
+    ],
+    "actor_ids": "07..0C only",
+    "other_writes": "Ordinary subroutine/interrupt stack writes; interrupt writes remain separately guarded native behavior",
+    "not_called_by_restricted_handlers": [
+      "RNG",
+      "terrain or actor collision",
+      "pending-event reservation",
+      "event dispatcher"
+    ],
+    "basis": "C397..C404 selects owned slot; C54D..C62B handlers call only CAC1/CADC motion tests and RTS."
+  },
+  "required_preconditions": [
+    "Preserve original common hook, FF contract and40-byte local-frame lifetime; no new persistent RAM.",
+    "Every pump keeps008003 once,01815D,01EF27,01D836,01D2DC and four01C38D calls in original order.",
+    "Natural rotating cursor begins02; ordinary normalized service ledger is02..09; do not set cursor to select an actor. Supplementary epilogue cursor changes are restored with the saved snapshot.",
+    "Owned07..0C start native cursor00/count02, queues32/34/34/42/44/44 followed by00 in ascending actor order; kind0A/settings08 and all motion zero. Control queues00/00.",
+    "MapF9 and original native endpoint guards hold; hero stays75:4A; owned starting coordinates remain source-backed.",
+    "DP0D=00FF,DP0E=0000; DB01/DP1800/M8/X16 at native service entries.",
+    "Quiet008003 guards8020,1600,1620,16BD,19A0,1686 arezero at each relevant boundary; writes or changed guards reopen the source composition.",
+    "EF27 selected descriptors are00 in this two-update window, with original indices02 and03; no suppression.",
+    "Actual H/V IRQ enables false, no4200 mirror enabling writes, one non-nested NMI maximum and no pending interrupt overlap. Measure actual entry/RTI/return and DMA ledger.",
+    "Native pending-request fields18F0/18F1/18F6/18F7/180A/180B/15F9/15FD/11AD/1832 and player queue1883..1887/A300..A30F remain unchanged; never clear or restore a new request as a bypass."
+  ],
+  "duplicate_service_source_reasoning": [
+    "Update1 ordinary02..05 then supplementary07..0C causes exactly one coordinate/nibble update per owned actor and sets same-direction interpolation10.",
+    "Original renderer runs once before update2 ordinary services and reduces relevant interpolation10 to0F.",
+    "Update2 ordinary06..09 duplicates owned07..09, then supplementary07..0C; CAC1/CADC reject same-direction interpolation>=08, so no further coordinate or nibble step.",
+    "Native00 stalls at C3EB/C402; zero-count30/40 can advance cursor before interpolation drains. A future private phase gate must require terminal plus all four motion bytes zero. This transition is not exercised by this exact-nibble pair."
+  ],
+  "conditional_stack": {
+    "idle_SP": "1ED8",
+    "local_frame_bytes": 40,
+    "sweep_snapshot_bytes": 21,
+    "selected_native_path_bytes": 9,
+    "selected_native_ledger": [
+      5,
+      2,
+      2
+    ],
+    "selected_native_meaning": "Private JSL plus PEA thunk5; native indirectJSR2; motion-testJSR2. No extra outer wrapper call.",
+    "single_non_nested_NMI_bytes": 18,
+    "selected_path_total_below_idle": 48,
+    "quiet_008003_bytes": 36,
+    "quiet_008003_ledger": [
+      3,
+      10,
+      4,
+      3,
+      2,
+      4,
+      2,
+      8
+    ],
+    "quiet_008003_meaning": "JSL;88F3 save;caller DP/DB/P;JSL028044;JSRC2B3;C2B3 live save;JSRCB90;CB90 peak.",
+    "standing_renderer_bytes": 19,
+    "overall_conditional_below_idle": 54,
+    "conditional_SP_floor": "1EA2",
+    "global_stack_reservation_claim": false,
+    "condition": "Explicit quiet/branch/IRQ/NMI guards must hold; transient21-byte snapshot is not live across original pump. The bound is source composition, not all-instruction measured depth."
+  },
+  "clock_boundary": {
+    "selected_candidate": "One scene-local logical actor sweep after each complete original SFC pump",
+    "official_reference": "WSC all-actor eligible game update with no elapsed-counter catch-up",
+    "delay_contract_retained": "En R=9*remaining units+timer; E4 consumes36 eligible opportunities/successor37; E6 consumes54/successor55; leading00 consumes own opportunity; motion-busy skips progress; terminal recognition later pass.",
+    "implemented_in_this_probe": false,
+    "no_claim": "No absolute video/seconds conversion, arbitrary-loop scheduling, measured WSC/SFC visual spacing, full scene or stable adoption."
+  },
+  "runtime_separation": "This file pins the already selected source design only. Runtime results belong to the separate probe evidence and are not asserted here."
+}

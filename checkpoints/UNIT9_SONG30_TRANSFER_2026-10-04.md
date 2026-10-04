@@ -175,3 +175,11 @@ IRQ実13境界/全128mirror ledger、NMI4回entry→RTI→実復帰/重複0、DM
 candidate35pumpでpositive predicate、control同35。26でcursor02/補間150D09、35で4byte0。全WRAM差23＝対象状態4＋OAM16＋閉じたlocal3、他全一致。各35NMI/RTI、原版EF61を抑止せずDMA672の新条件も確認、最長9128master clocks、予約writer0。実PNGは0A一人の2tile移動を示す。normal/-O、62hash、20offline negatives＋2実negative、親側一致。stable4f091f不変。source公開copyはpath-redacted metadata export、元rawhashと区別。再現詳細は既存六NPC confirmed末尾。
 
 待機はR=9×unit＋timer、E4=36/次37、E6=54/次55をsource確認。ただしWSCはVBlank-paced game updateごとに全actor sweep、SFCの4actor巡回数とは違う。scene共通update機会＋各actor eligibilityの接続を次に設計し、巡回回数をそのままdelayへ採用しない。表示frame/実秒換算、正式clock algorithm未採用。全6退出/後続route/hide/mapreload/Unit9全体/Unit10は未完。
+
+## 最新：2 shared updates（機能確認・guard診断例外）
+
+scene共通updateの接続候補を固定2updateで機能確認。原版の背景4体巡回を維持した後、6人を各1回追加serviceし、2回目の重複でも二重stepなし。候補の自然接近に診断21,341件を保持し、工程全体cleanとはしない。
+
+CPU10＋scratch11の自sweep前後復元、40locals全不変、背景02..05→06..09を維持、owned07..0C各1/update。第2sweep非stack差0、最終117byteは対象/OAM・通常DP18CA・dead stackへ全帰属。normal/-O/78hash/親checker一致。active2本は診断0、自然接近candidate21341/control0は未解決として保持。source15anchors/21spans、conditional48/54byteを記録。stable4f091f不変。
+
+次はofficial08 prefix00,E4,34の38共有update、37のR0では動かさず38で初step。commonhook/newRAMなしの候補、任意loop/待機/terminal/全sceneは本結果で証明しない。正本/再現手順は六NPCconfirmed末尾。
