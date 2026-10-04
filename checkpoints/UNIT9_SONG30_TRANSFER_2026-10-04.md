@@ -111,3 +111,11 @@ Magic追加承諾内のactor06最終退場を限定PASS。石8種消去後・喪
 loss/wake/NPC_RETURN時はmage3bytes以外のactor領域を保持、拒否pairは全WRAM一致。idle後actor12wander差114C/1450は原版writerと時点を2本のread-only再開で確認し、原因を推測せず残す。主要4＋idle2本exit0/診断0、156hash/14negatives、normal/-O PASS。全138accept最終WRAM差を列挙。初期setup130writes/9changed、別02D0会話/actor試験書込み/新warpなし。
 
 正本 `research/confirmed/SFC_UNIT9_MAGIC_MAGE_HIDE_2026-10-04.md`、evidence `UNIT9_MAGIC_MAGE_HIDE_2026-10-04.json`、tools `tools/unit9_magic_mage_hide/`。これでfinalhideだけを閉じる。初期animation/party/帰路actor/CE表示・通常map連続性は残す。次はCE接触方向（WSC left3/right1/up0/down2、SFC15FA→128A）の寿命と表示offset対応をsourceで絞る。46 13逐語copyやCEをSFC永続flagへ書くことはしない。Unit9全体/Unit10承認境界は不変。
+
+## 実表示観測での訂正・次の6 map NPC工程
+
+起床本文の実表示を方向0で180frames無入力観測し、exit0/診断0、ROM/試験RAM書込み0。本文10が原版00:BED7で128Eを消去するため、実際は128Aを読む自動00:98BCで描画される。以前の『13/30が現在wakeの方向を迂回する』静的結論は、介在10を見落としたため撤回。 実geometry1280..128E=200001004C00880058000000000000、anchor136/88、shape32。128Aは0を保持。normal/-O保存検証でrestore/source/pixels/hashes確認、現在ROM4f091f…不変。固定13/30だけの仮定計算は実scene結果ではない。表示本文のF6はdecoder表と実glyphが不一致、実表示は長音でありsharedcharset未変更。正本追記と`UNIT9_MAGIC_WAKE_DISPLAY_2026-10-04.json`参照。
+
+WSC mapF9定義で07..0C→0D..12は左右各3体のmap NPC置換と確認。player partyとは呼ばない。入替後に起床台詞、続いて10/0E/12/0F/11/0Dが動く。未移植NPC列を無視して本文のtailだけを主人公へ向ける根拠はない。ユーザーが6人起床/列退出の相違を指摘したので、次はその記憶も仮説としてWSC実event/dataと照合し、SFC人物record/原版commandへの最小対応を確定してから補完する。起床/本文/退出の実可視timingはscript順だけで断定しない。
+
+WSC固有eventは公式WSCへ整合させ、ユーザーの攻略記憶/説明も一次根拠で検証するという2026-10-04指示を適用する。既に明示採用されたSFC逃走差や承認境界をこの原則で無断上書きしない。新UI機構/全pixel一致/長距離歩行/Unit10はこの工程の対象外。

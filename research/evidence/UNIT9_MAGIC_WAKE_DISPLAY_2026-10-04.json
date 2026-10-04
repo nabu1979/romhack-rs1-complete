@@ -1,0 +1,252 @@
+{
+  "scope": "One current-ROM direction0 held wake display; no ROM patch or additional direction fixture",
+  "rom_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "inputs": {
+    "rom": {
+      "bytes": 2097152,
+      "sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0"
+    },
+    "state": {
+      "bytes": 113340,
+      "sha256": "0739da015a827eece9ed6e726d2cc6a6154d08727bc6094bc00e17bf77caf5bd"
+    },
+    "core": {
+      "bytes": 61865984,
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+    },
+    "runner": {
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    },
+    "observer": {
+      "bytes": 3052,
+      "sha256": "324127eaffc436532d97d6317ddfb7b71308fb85e88cd1559289a2d7e97da053"
+    },
+    "job": {
+      "bytes": 133,
+      "sha256": "360fe55e81c7f79fe9e6f54892c8173166ff5cf178a018d552e8323e7798c0b2"
+    }
+  },
+  "source_seams": {
+    "00:BEA3": "FAA58CD0052044C78006A900851A851B2034A3648CA00000801A",
+    "00:BED7": "648E4CD2A0",
+    "00:C666": "FA2044C72034A3A901858E206BA18582A58CDA206D98FA4CD2A0",
+    "00:A498": "A58EF00520AA9A800320BC98",
+    "00:98DE": "A58A0A18658C0A0A0A851F6420A61FBD4A9E8582",
+    "00:9E4A": "01104C0402190800",
+    "00:9F0A": "88582000",
+    "00:994F": "A58A8901F016C901D009BD0A9F186DD516800CBD0A9F38EDD5168003BD0A9F8586990D16BD0B9F8588990E16BD0C9F85806481990C16"
+  },
+  "restore_ram_exact": true,
+  "frames": 180,
+  "exit_code": 0,
+  "diagnostics": 0,
+  "main_cpu_restore_and_snapshots": true,
+  "observer_writes": 0,
+  "dialogue_input": "none",
+  "actual_route": "13/0C explicit setup is cleared by subsequent10 at00:BED7;00:A498 selects automatic00:98BC",
+  "geometry1280_128E": "200001004c00880058000000000000",
+  "window1600_161F": {
+    "30": "ff0c5c040219080a03e0f0c120885803ffffff00000003000000000000000000",
+    "90": "ff0c5c040219080a03e0f0fd20885803ffffff00000003000000000000000000",
+    "180": "ff0c5c040219080a03e0f05720885803ffffff00000003000000000000000000"
+  },
+  "tail_source": {
+    "direction": 0,
+    "window_select": 0,
+    "table": "00:9E4A",
+    "template": 1,
+    "anchor_table": "00:9F0A",
+    "anchor_x": 136,
+    "anchor_y": 88,
+    "shape": 32,
+    "actor_id_read": false
+  },
+  "display_size": [
+    256,
+    239
+  ],
+  "tail_pixel_spans": [
+    [
+      95,
+      138,
+      151
+    ],
+    [
+      96,
+      140,
+      150
+    ],
+    [
+      97,
+      141,
+      150
+    ],
+    [
+      98,
+      141,
+      149
+    ],
+    [
+      99,
+      142,
+      149
+    ],
+    [
+      100,
+      142,
+      148
+    ],
+    [
+      101,
+      142,
+      148
+    ],
+    [
+      102,
+      141,
+      147
+    ],
+    [
+      103,
+      141,
+      146
+    ],
+    [
+      104,
+      140,
+      145
+    ],
+    [
+      105,
+      139,
+      143
+    ],
+    [
+      106,
+      136,
+      140
+    ]
+  ],
+  "text_bytes": "108cf6b7ffaf91a19910949cff8b8d9f8f8db28f",
+  "text": "うーん よくねた\nさて いえにかえるか",
+  "charset_discrepancy": {
+    "code": "F6",
+    "existing_charset_label": "‥",
+    "actual_glyph": "ー",
+    "glyph_pixels_40_30_8_8": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "01111100",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "shared_charset_modified": false
+  },
+  "charset_sha256": "6ae3691931474f84fc94a196660d85c94e50aa2611831e46d17bf0a4cf96e85a",
+  "hero_world": "75:4A",
+  "mage_world": "7F:7F",
+  "speaker_target": "Unresolved. Original automatic geometry depends on direction/window selector, not an actor-ID lookup. Official0407 replaces six actors07..0C with0D..12 before041F/wake and starts their exit choreography afterward; first-person text does not establish protagonist as speaker.",
+  "limits": [
+    "Only direction0 was observed.",
+    "No claim of complete WSC equivalence, correct speaker targeting, or all choreography.",
+    "Hero/speaker screen-coordinate source fields were not established; world coordinates and rendered bubble pixels are separate evidence.",
+    "OP13 callback count0 is not a handler-entry proof; observed RAM transition and original source establish its setup and clearing.",
+    "Source/runtime provenance and asynchronous stop/access-metadata caveats remain."
+  ],
+  "artifacts": [
+    {
+      "name": "display_180.mss",
+      "bytes": 113584,
+      "sha256": "e1297f32d705248ee708231010833f5709f0947c7d076be91480b1cee55f5e6b"
+    },
+    {
+      "name": "display_180.png",
+      "bytes": 4947,
+      "sha256": "422e926dcadbb02d7ff0b45146c7d6d150ad70f03fc9129211dd834cd5854eb6"
+    },
+    {
+      "name": "display_180.ram",
+      "bytes": 131072,
+      "sha256": "a20e23707f1498564c82b1841ebc3c0bada5e02facb3d096251abc5ba3f8251e"
+    },
+    {
+      "name": "display_30.mss",
+      "bytes": 113486,
+      "sha256": "eda9e08aa8c30f22cf1aa230110ad79b6d6c2b3ca420689a7867806978ac38b1"
+    },
+    {
+      "name": "display_30.png",
+      "bytes": 4909,
+      "sha256": "a1c4845c7edbf71b032b667afb14f0c8c3f7d6e4ca72960578daa390ac5f76b0"
+    },
+    {
+      "name": "display_30.ram",
+      "bytes": 131072,
+      "sha256": "a1155ffd8ccbeffd175794e6e792e29c744b03a2cd0221ecfce01cfde864027b"
+    },
+    {
+      "name": "display_90.mss",
+      "bytes": 113587,
+      "sha256": "18c6843bae9124c6a0f64877d91986e3e8f5c2b098b8dae400ac39962b866adf"
+    },
+    {
+      "name": "display_90.png",
+      "bytes": 4954,
+      "sha256": "7ad8a41d0e06796e57a51e8e35c6233477b7e129ec21f1a5419ec8ed441f06ee"
+    },
+    {
+      "name": "display_90.ram",
+      "bytes": 131072,
+      "sha256": "f0923f30603ac80e448cb27e1e2ced311074ff4df19f49454b143208f660b801"
+    },
+    {
+      "name": "job.lua",
+      "bytes": 133,
+      "sha256": "360fe55e81c7f79fe9e6f54892c8173166ff5cf178a018d552e8323e7798c0b2"
+    },
+    {
+      "name": "restored.mss",
+      "bytes": 109658,
+      "sha256": "0a9850eeffb142dc029c5e34e4873e4d239242c906494cb3b7e1b449c7e3baf0"
+    },
+    {
+      "name": "restored.png",
+      "bytes": 258,
+      "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+    },
+    {
+      "name": "restored.ram",
+      "bytes": 131072,
+      "sha256": "fcf9423533f05e4e827fa522117db0d10c7e5985aad3afbbe6eb1dae3e2c18f4"
+    },
+    {
+      "name": "runner.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "trace.tsv",
+      "bytes": 20160,
+      "sha256": "ec6acfe92fa8bec3df72e39670d632faa6de1ac8c93671a8d7f118e4f52e11a4"
+    },
+    {
+      "name": "check_wake_display.py",
+      "bytes": 7076,
+      "sha256": "6ea6d3e354fe488447fb822c89f69aa1d9bdc80f66dfdc312c4c28c7bd5137ed"
+    },
+    {
+      "name": "wake_display_probe.lua",
+      "bytes": 3052,
+      "sha256": "324127eaffc436532d97d6317ddfb7b71308fb85e88cd1559289a2d7e97da053"
+    },
+    {
+      "name": "rs1_charset.py",
+      "bytes": 3519,
+      "sha256": "6ae3691931474f84fc94a196660d85c94e50aa2611831e46d17bf0a4cf96e85a"
+    }
+  ]
+}
