@@ -1,0 +1,6441 @@
+{
+  "schema": "rs1-sheraha-music-runtime-evidence-v1",
+  "status": "BOUNDED_NATURAL_SHERAHA_ROUTING_VERIFIED_WITH_DIAGNOSTIC_EXCEPTION",
+  "inputs": {
+    "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "spc": "be18648fbae8f42367a75cd58e8be69cc3941f792775d257a0695b745b252eff",
+    "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+    "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+  },
+  "candidate_sha256": "737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248",
+  "predecessor_sha256": "8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77",
+  "checker_sha256": "925e5f748c355988ae91c44b2bf6ec31ceacef8e13c4c9fa78a6ad28e69ac3c0",
+  "transfer_checker_sha256": "107312c89dd27eaf6b0ec4eba85898f9c968acc6e1e231ff522ef3bc83bf0d00",
+  "manifest_sha256": "ac631debee92db3e1593103701c47ea12f507a4c38b8263ccae7e2872aa36f88",
+  "summary": {
+    "cases": 59,
+    "artifact_count": 2835,
+    "all_case_artifacts_sha256": "04d5efc72a00a5ecc71f1acc0f3d8ad27b2803141e8c1b71ecdcb8994e028500",
+    "completed_native_services": 57,
+    "wrapper_calls": 29,
+    "song30_rewrites": 2,
+    "semantic_mutations_rejected": 18,
+    "diagnostics_total": 1377,
+    "diagnostic_exception_cases": [
+      "guard_v2_accepted_target"
+    ]
+  },
+  "runs": {
+    "predecessor_approach": {
+      "result": {
+        "result": "PREPARED_BATTLE",
+        "frames": 568,
+        "requests": 3,
+        "active": false,
+        "award": 0,
+        "battle": 1,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "approach",
+        "dialogue": "accept",
+        "frames": 1000
+      },
+      "source_state": {
+        "reference": "mapAA_approach_prepared_state",
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "8C",
+          "packets": 6,
+          "caller_return": "00:16B6",
+          "ABI": true
+        },
+        {
+          "song": "02",
+          "same_song_no_restart": false,
+          "sequence_bytes": 1725,
+          "sequence_sha256": "034efe4c3afd905f554c6228e180c33cefe20c5cbdf44d05964448e9a629118f",
+          "sequence_packets": 863,
+          "port_write_callbacks": 20983,
+          "port_read_callbacks": 250382,
+          "changed_ack_values": 5491,
+          "spc_handlers": {
+            "COPY2": 975,
+            "COPY3": 4506,
+            "DISPATCH": 6,
+            "MOVE": 1,
+            "MUSIC": 1,
+            "read_callbacks": 250382
+          },
+          "new_sample_ids": [
+            15,
+            13,
+            24,
+            25
+          ],
+          "native_compactions": [
+            {
+              "source": "76B0",
+              "destination": "6DDD",
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691"
+            }
+          ],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "6DDD",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "23",
+              "sample_id": 15,
+              "start": "7AFA",
+              "loop_offset": 0,
+              "bytes": 1692,
+              "sha256": "949eb6eb841a8c2805eeefc8733219ac2ad1f77a603951c47a922c43192c2848",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 13,
+              "start": "8196",
+              "loop_offset": 0,
+              "bytes": 3384,
+              "sha256": "10182c26d7eda092fa2802fc60e386a8878c3525c82e5c0aa801d779641ff03f",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "25",
+              "sample_id": 24,
+              "start": "8ECE",
+              "loop_offset": 0,
+              "bytes": 3096,
+              "sha256": "55dab5f9e38433f4f0d4efa3b2d0974c20f5d4dcd64fd8c067dcc767638bbf51",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "26",
+              "sample_id": 25,
+              "start": "9AE6",
+              "loop_offset": 0,
+              "bytes": 5346,
+              "sha256": "d55d4eaf5b03c177dda41ce7090efd5008ac8cd845af211ba272afc6cf763acd",
+              "tuning": 0,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 49,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 3,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 80,
+        "artifact_bytes": 4114579,
+        "directory_sha256": "88b1a17fadb71651774cdb2820d4989b359467e8d1a1b8601db31038fa1f5b9d",
+        "identity_sha256": "ae15364d24fe5fe4421d29c6330c511e1777530a35b4d7205fcc6bb5df088668",
+        "source_state_sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a",
+        "config_sha256": "16d30fba123df3c9fbf723d1c9c4b497805fac5a0bb0f557d9d865173109adc5",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      },
+      "natural_approach": {
+        "natural_requests": [
+          "83",
+          "8C",
+          "02"
+        ],
+        "native_vm": "1D:D3A0",
+        "start_vm_return": "80BC",
+        "fade_vm_return": "8085",
+        "scope": "5A04",
+        "pending_context": "0108C709000000010000000000000000"
+      }
+    },
+    "target_approach": {
+      "result": {
+        "result": "PREPARED_BATTLE",
+        "frames": 538,
+        "requests": 3,
+        "active": false,
+        "award": 0,
+        "battle": 1,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 2
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "approach",
+        "dialogue": "accept",
+        "frames": 1000,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "mapAA_approach_prepared_state",
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "8C",
+          "packets": 6,
+          "caller_return": "00:16B6",
+          "ABI": true
+        },
+        {
+          "song": "30",
+          "same_song_no_restart": false,
+          "sequence_bytes": 3564,
+          "sequence_sha256": "ca6dc9015cdeb2b1a45e3d0a1aa275e0d59c3da68d17ef44bea167d128bc25fe",
+          "sequence_packets": 1782,
+          "port_write_callbacks": 5702,
+          "port_read_callbacks": 104626,
+          "changed_ack_values": 1900,
+          "spc_handlers": {
+            "COPY2": 1894,
+            "DISPATCH": 5,
+            "MUSIC": 1,
+            "read_callbacks": 104626
+          },
+          "new_sample_ids": [],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "76B0",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 19,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 3,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 2,
+          "request_before": "8C",
+          "request_after": "8C",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        },
+        {
+          "wrapper": 2,
+          "request": 3,
+          "request_before": "02",
+          "request_after": "30",
+          "rewritten": true,
+          "ABI": true,
+          "exact_writes": 8,
+          "changed_bytes": 8,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 90,
+        "artifact_bytes": 4739894,
+        "directory_sha256": "f58efe229475a0dc4663aff23f38ffc4f148422552c55de3ef0497da2382ac7d",
+        "identity_sha256": "2e1373c5e6d968b54f6fab6a7242e30f7a85aef57950052e331fccd3e14cc8f4",
+        "source_state_sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a",
+        "config_sha256": "66e1ab66cab300c4b62ba064d7e6b2760e443b047e83a1d7e13406920deb464d",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      },
+      "natural_approach": {
+        "natural_requests": [
+          "83",
+          "8C",
+          "30"
+        ],
+        "native_vm": "1D:D3A0",
+        "start_vm_return": "80BC",
+        "fade_vm_return": "8085",
+        "scope": "5A04",
+        "pending_context": "0108C709000000010000000000000000"
+      }
+    },
+    "guard_v2_accepted_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130833,
+            5
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679550,
+        "directory_sha256": "b3afdc410266b1d5ba0eaf7f849510de2e3133bb06fa43f88f487f60d161ebed",
+        "identity_sha256": "74fd125d9e2918584c1b6f04df0d25eecd3999832fd25c78b8ff757747b04644",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "f877c038877c3f864120ee3404d8e34d0531bdee0bc58576ef48f8aefe6e6f20",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_accepted_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130833,
+            5
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 1377,
+        "exception": "Unresolved uninitialized-read diagnostics in isolated accepted-phase=05 synthetic guard case. Trace stops at original native entry; CPU, live stack and WRAM delegation are independently checked. Log has read addresses but no PCs/timestamps, so diagnostic timing cannot be established.",
+        "first_read_addresses": [
+          "00126F",
+          "001270",
+          "001271",
+          "7FFF00",
+          "7FFF02",
+          "7FFF03",
+          "7FFF07",
+          "7FFF10",
+          "7FFF11",
+          "7F0000",
+          "7F0001",
+          "7F0002"
+        ]
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2069935,
+        "directory_sha256": "523b1871a8bbad9f9cc0bc44aa285822f828aba8d657a673dc249046385162c9",
+        "identity_sha256": "b07302979196cdf9577180a9d6df327c67bc405531ac2e1b4f69894eca76e699",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "71dc8c492438bbdebc7afddd9082721797ed0802a1f45d1a0509047fb3db1216",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_armed_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130823,
+            0
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679535,
+        "directory_sha256": "1c397d4abb9e07020b23bc91be363baeb73d492f58aa542b1fced442b21868e0",
+        "identity_sha256": "a31e079f8d7d629be6a4a5a9768aef2b1926679d663b974def465400bd754a5e",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "8363915e915fb0c12c5cac2df9ca166815634a0dc4c09bc81c8c283b2fcb5be6",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_armed_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130823,
+            0
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013724,
+        "directory_sha256": "d5bdb6ea01f2c70f1b5b9929880d07dcd52a57caf8eb65b181576636265921f0",
+        "identity_sha256": "1bac99a1de302a6cce1bb4cc6a3eebc252e37d4a425d919ba6cf77f44da50769",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "5f9a7ea329188d2b0dae2801017e010e934f11982c400aa9d0aebae2383644a5",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_bank_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4774,
+            33
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679545,
+        "directory_sha256": "f59031e9d20cc48cc8f9f8946a34df99a82992f027318782071a166f1977893d",
+        "identity_sha256": "956446039645ba03dd0fc79521006505bc3254d7fc7e9057c4e624350d6bca4c",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "ec148f088919f17ec1b13ad70a800004d2d1a7300a47ec61d11e0aef6ffda6eb",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_bank_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4774,
+            33
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013743,
+        "directory_sha256": "e323c91a7a6ff175cda358c125a7796570452f1320910f3a3b5a1f7b29dfb88c",
+        "identity_sha256": "8aeea30f4d18af3fd6f9ff110eea3b4bedc0c442fd99caa53d8660f316bc23a7",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "a113248bd563f0862bedacf57a97fa5f6ec893fc1c6ad6f04ce62d7802f20add",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_command_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5616,
+            8
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679548,
+        "directory_sha256": "6c435303c61213928ea74593e50703a3e8e4a123bef44b0b4c703b4384115762",
+        "identity_sha256": "0793991cd66829316c418f3f0a215a1608cf534d0079ac0ad0d8e12913940468",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "eddcea45ffb84f957388e172b8c93d130585e21b8733d1b2cca56d9544e8a775",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_command_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5616,
+            8
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013762,
+        "directory_sha256": "dfb2f89789f6ed4caf741cb3b0e84360e224af9a339ca8802ed10082d006714b",
+        "identity_sha256": "2e43436c5190dc614c640c2129498d53618428a3bd127b539ac848870d50820f",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "3bcd1ceeb22c26cb09e4e75636144d6b2c9e72cc7f5d09701fbe9c299b8723d7",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_cursor_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4772,
+            2
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679546,
+        "directory_sha256": "84f2f46fd163a9b35dd8abd5bd2db22abfadccc5acabb456a49c98bfbde6e280",
+        "identity_sha256": "1ab12b8726e7e7c0a92b8a1a42d805f0532e30f7f002c36b3fd40d92b89bd3d9",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "a068da75e90c57bca7546108870f4f9f48caa4a7aec48f5f4415d4f185e7e371",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_cursor_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4772,
+            2
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013754,
+        "directory_sha256": "5bdaf3061f4a127e139bb3d1340febf886316fbbc65bce85bb0791db462852b7",
+        "identity_sha256": "7cc382d638e4c177529d602c1f22247203f01d7d935481ccbf6b41f9811fe7ce",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "2dd28425acdcf3448ef6a295daf5b32d59de1f94ecead3417736b446da4d8fa3",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_depth_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4763,
+            2
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679545,
+        "directory_sha256": "55c189aa9c1b51edea7c987e23d9d2a675ebd8d6950df82a80fc33740bd14264",
+        "identity_sha256": "7fd48c21a8fdefda75d688ad201bf8371e5e36eb71bd4c0d3c33ec8dccfaf49b",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "82b65bac5b4c43a484d05f0b96c38949a47e0d9d62af31a225cc7b7c46873038",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_depth_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4763,
+            2
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013713,
+        "directory_sha256": "f25c3895169e0d99409dbf77ed0c369a01a1951f766b428163cfb68860a450c5",
+        "identity_sha256": "b593850149146b572091967d24205914495a675f6934f294b98154d8cb3d62cc",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "7ee270459f760d34a75bf1b0d25f0b8d3355cee315b069e239c5ba821109764b",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_end_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4775,
+            3
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679541,
+        "directory_sha256": "175ae5c6705dcc5dd6fe12acbe283d1c7ea7e139bfb4d171cceb1560c3c54861",
+        "identity_sha256": "1036f42945874598784a3d688a20589509a9c1002f8b48c4bfd2940e10d7f7d2",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "a75c51345bef620048f92742733a7478843dd2fa757b613503ed5fcd23505c41",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_end_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4775,
+            3
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013777,
+        "directory_sha256": "7dc496b6918b23ce0efc60d133400c0cac70b88b558a7bd055dbaadbce22469d",
+        "identity_sha256": "9a2087bbd3ea7a174f6972a2ca94cb0f538ca0e12b0621d89c07dd3d416a2f14",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "a3707ee72a59ff4e06add8b8f5fbe92626481a6d642b82c8212d061135b0c181",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_event_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130819,
+            8
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679545,
+        "directory_sha256": "c7828c1888c0adc969414e2accd48836a56e4b57884a3944efc035fb1139d801",
+        "identity_sha256": "07c3b1dcfe7ec9e0ba4989d13a939a44f319bd1481efd5fe5382e7a7ff3a56f2",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "3979cdaa1f10f8936784798f3ab6ca353a071c9838f7c95f41e0b5933ec91775",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_event_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130819,
+            8
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013748,
+        "directory_sha256": "3c2f48b18b8cf314959a9cd4b951c741e9939bdb04691ca86515cef188a574be",
+        "identity_sha256": "f1624cced5e28e94fb90c51b3830e95b80013bd3b8a1c2644406526dfd3340af",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "6f51b89a9429221bd41421a9740f311ac1f8cf97992762490b87d0cd2b16188d",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_kind_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5888,
+            0
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": false
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679542,
+        "directory_sha256": "de306bab8d1429f51ac3b3c6c56eeb165ed7ab720daf0ca04cee9fef424bdd17",
+        "identity_sha256": "24912afb2942cf38d42269039a480cf8c303cff05301d98b995ff701b65fb7aa",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "2c80f7dd8cc1853bc2952d0ce0654ee966d786d3b5cc24784040467859cf8795",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_kind_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5888,
+            0
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": false
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013760,
+        "directory_sha256": "7b4ed82c033c5d489fd15add3ba3099e1d805cdf16d584e5a68d2952ae0584de",
+        "identity_sha256": "46ac7df99b4c0a058b01f62e10e4316caba422a36fd7e98b4093c78c3cf74dc6",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "8e930846887ba3b1fef452eb7a26a454aaa1c8bb55c58e4e379f3a2cfd83b0ca",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_local_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5110,
+            3
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679543,
+        "directory_sha256": "0554b305026beb8513b4f8fb6db6d16dfa46c3a0b655839d9d2f956c73f71146",
+        "identity_sha256": "900411428ac6a4d7b5ad417a7c3fd45b22a8f59ee39208204ae769f3ceb10aa6",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "efb85fead23bc235d01668d308451ccfc624840435ed3ce6d04aae64a93a28bb",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_local_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5110,
+            3
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013759,
+        "directory_sha256": "baaf846c618c4798321d52b8ca785a8e1886a8ab9cdd1609a37123fa318468a7",
+        "identity_sha256": "0f3d0a4ec75587cf92190de1cd07262d770784536c359c92d6d7e92ac7f43566",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "584bcb1b66fbc7eec207524e44feec19ce51bb60e0775f0237cf764d6b504854",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_ordinary_context_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130816,
+            0
+          ],
+          [
+            130817,
+            0
+          ],
+          [
+            130818,
+            0
+          ],
+          [
+            130819,
+            0
+          ],
+          [
+            130820,
+            0
+          ],
+          [
+            130821,
+            0
+          ],
+          [
+            130822,
+            0
+          ],
+          [
+            130823,
+            0
+          ],
+          [
+            130824,
+            0
+          ],
+          [
+            130825,
+            0
+          ],
+          [
+            130826,
+            0
+          ],
+          [
+            130827,
+            0
+          ],
+          [
+            130828,
+            0
+          ],
+          [
+            130829,
+            0
+          ],
+          [
+            130830,
+            0
+          ],
+          [
+            130831,
+            0
+          ],
+          [
+            130832,
+            0
+          ],
+          [
+            130833,
+            0
+          ],
+          [
+            130881,
+            0
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 19,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1680502,
+        "directory_sha256": "a085a777aecae58628191847a33c48d4b6fdb86f0c54168ebf187362c748aa9c",
+        "identity_sha256": "fe07c5252285646d95c7340de35d2c82de0b8ab86235a12dbac99923fb910228",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "83bb47df401ae0e99a5a1911ef589e7f65c14a48a9af9d26f4b50ac5d07a3319",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_ordinary_context_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130816,
+            0
+          ],
+          [
+            130817,
+            0
+          ],
+          [
+            130818,
+            0
+          ],
+          [
+            130819,
+            0
+          ],
+          [
+            130820,
+            0
+          ],
+          [
+            130821,
+            0
+          ],
+          [
+            130822,
+            0
+          ],
+          [
+            130823,
+            0
+          ],
+          [
+            130824,
+            0
+          ],
+          [
+            130825,
+            0
+          ],
+          [
+            130826,
+            0
+          ],
+          [
+            130827,
+            0
+          ],
+          [
+            130828,
+            0
+          ],
+          [
+            130829,
+            0
+          ],
+          [
+            130830,
+            0
+          ],
+          [
+            130831,
+            0
+          ],
+          [
+            130832,
+            0
+          ],
+          [
+            130833,
+            0
+          ],
+          [
+            130881,
+            0
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 19,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2014665,
+        "directory_sha256": "5f1b61a2bb012606ce88765ea89ee6aee6521004da55f7be52e6452da9bf6610",
+        "identity_sha256": "eff9a4503a2a7236329ff60d7f43e28be357fa87526bbc6542b96546dea3490f",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "1a561a63f14ee137ab7a74239764954bf06e88de1fcf40c9cee245ffba05778a",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_owner_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130817,
+            0
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679545,
+        "directory_sha256": "0bef7ce1a761e4a3bf45afb4cee8ba729b7c4d430f476684a0c05b89edd00b62",
+        "identity_sha256": "67ed4ac5ef6a09fe81f4ba3bd2efefb0668f90a523acc82e800fa32940395437",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "7fe22c82d8fadca568a0632b871e46dc5ea70d8ef549a31cd099b4dcdcb89100",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_owner_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130817,
+            0
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013712,
+        "directory_sha256": "d39ef48c649839a15d27e1ded8020717fc3618abda81ae4b238fdfa643c409dc",
+        "identity_sha256": "efaa4449118ef61b2e712abaaf38abd216d3ad2f538f99909d23b31dd567c338",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "d5171be6134255e2ffb59d569a78fb8e2fff1d204a25e09334a65e9cd5e92e52",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_parameter_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5890,
+            14
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": false
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679553,
+        "directory_sha256": "b7d9bef9666f023caefdf3ac152dc8625f76488ff8fb66308c55c7dd106b896a",
+        "identity_sha256": "3d84b22cca606c776906ae39df92a6a758ec1240f42683af9c7dccf72afb1ec2",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "ab0dd69cf19b55cac49998d8bf173a46df3e3ae7612757de2978c5d12e571a2d",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_parameter_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5890,
+            14
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": false
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013784,
+        "directory_sha256": "06d4b67008702a6cfb08289a693c7de9cc629c65378189f006f8d25592471bf6",
+        "identity_sha256": "2f3b92d01018db788eae8a320f44abcb41d8de8b3b4d94ed95b6d3268febb4e5",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "f0f3fd2a791c03e82144360265cb1d8fb26389d459dad89b011781269860b8b3",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_parent_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130881,
+            0
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679542,
+        "directory_sha256": "63fb14a22f3e273d9a37835378d69aaa3379bf5a4f6b6e5b7f72582a1e7ecc03",
+        "identity_sha256": "284cc1a6f7af339aef23788334b2ac4a8f838b6b8b4cb425674da755ed4f5f3e",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "c50dff91873d4eedf8ebe9d891145bdd16f51250ffd2fd7587bc44276cdb4798",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_parent_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130881,
+            0
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013748,
+        "directory_sha256": "173f3f7c4cc18ddb65c88eea6f2b56454012380d499b30a137ef5cd93ebf2e9d",
+        "identity_sha256": "304d6a632bbbe12e5c5bdae42aca9fb4d842af8586406b3277708248e27b2b48",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "d1527d6d5600d9e2569b61ae1d5f3cd0a98654fb486a4952c0ada1bcb83a1d12",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_pending_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130818,
+            0
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679546,
+        "directory_sha256": "dc78ae3351ee7186dfcd7206f81b41290ad4b7bbe6bda33dc69dd39602723d65",
+        "identity_sha256": "6fd2728eb9758bd626910deaba29280e9fb1c8174da85f9094f6f155871808f0",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "73f0fe867f6161ff5b405e7472c9c7b04f24e4907855e0a84621f7e4d969a644",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_pending_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130818,
+            0
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013731,
+        "directory_sha256": "ee7cf13451dc92c340962fb1edf9468ac008934a1d233797f60a145c4c4b30cf",
+        "identity_sha256": "6fdca714a2216825e3b9895374818057cd0bfa459b53e73b1ef4dbc8d7182073",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "e81239635a4545015569c12ae5ad49afd35f1ef826151c69247d2dd20b870731",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_return_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5724,
+            189
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679548,
+        "directory_sha256": "ca79a0df936d4a20a89acdb5d06eb77e2d306938b80853397ef03fa6ea382075",
+        "identity_sha256": "68389c1fc23c4580d9a0be1ebff2a1f97a7348f0e7472b2c7115b36905ed72f4",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "1d4eb470812c297d4602a8f5328598e7dd457afe1da92d203a954f82e2cd5997",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_return_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5724,
+            189
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013720,
+        "directory_sha256": "7be4175a64aaf37a41a4efe6da80d4c7ab096ae0dd4356d696660e9f9f219f70",
+        "identity_sha256": "ac76012d9ad60f8bc86026b3d59ff59b8166c486f88d148c1f4a475b911732c0",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "37acf78e0147e61abd35477abd5e90a2c2cb6add843bb35551d7a776ddea5d19",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_scope_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130832,
+            0
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679542,
+        "directory_sha256": "e7338537bcf470210c9962687f5f366ea4d1f66707f5617aadecc589485dc27d",
+        "identity_sha256": "81312bbc99293df0787a8747182b14e30390b2e4a8499493c86afddd7b4f278e",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "da3a6d5ea815fccfc12aab243f98cbb3bb3bace8a6860b45c38f2f96b5f512f0",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_scope_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            130832,
+            0
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013714,
+        "directory_sha256": "a1b06deb8134d1e68e039a0b249a8b1a9daece84ae13385cc5f3d4dace12d074",
+        "identity_sha256": "d44d531fea1c4fe29adca26291bae16aa450630308dbe5cdcb07713bab08e822",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "74030c7ac66a48d8f2c9e35c9b477f5b137b5a47d06886efededa0a95287ca93",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_song_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5889,
+            3
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": false
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679542,
+        "directory_sha256": "f5b8578da4e49510e29efc7196c06eb77fa5a6bf4b50ab0c56c3f131ca76fbb2",
+        "identity_sha256": "d4125a921b58bdf043ea71d7d9e4fa8d83775c4370af806c5c3f849fefe8dbb6",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "82dcca213ecbe12f75852141a25987ffe5127e367cd9faf31db40caf4ac01f56",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_song_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5889,
+            3
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": false
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "03",
+          "request_after": "03",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013756,
+        "directory_sha256": "a76a8ddb138ddd0ea07f94e135cc4256ebec18f509d673e4de44a93fed022703",
+        "identity_sha256": "d3acdf84d603b6b3b76882271ab5d72f0b2d92437e45a34e4b66e05e47fd80ff",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "c362dcca2023381266ce1dde4138144e15b46920c5457a1e1f3c7db7f09ff14d",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_stack_odd_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5720,
+            95
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679550,
+        "directory_sha256": "f51a0eb039c90c44e166206692916d08a61e4277014da955a1f95bb5f9e7f7e3",
+        "identity_sha256": "994f36815813b4e340a11d1b18306b775b6733bc61832da0d9b0d63f0d793651",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "164ae054833be53cf925d5669b65afcd362799ca5f9dd919ebd7676ac1476b2c",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_stack_odd_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            5720,
+            95
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013720,
+        "directory_sha256": "6a6eae448a98ee90211e64c14bf24f237fb7017f53e8ff1c982db25bf54d9488",
+        "identity_sha256": "dc23ffd8bb1018b9c263d63ff5c44d09c1faedc972a9cd906ce9acc3b6685c79",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "6ad7ac398021f762224bce24a9fcebb594e2e3020bfb0942d0b1dac2626fd041",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_vm_bank_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4721,
+            28
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679543,
+        "directory_sha256": "a75364e1845de365d737bba1ded287fbb92b764accc2d0cccd8f7b30b36c1931",
+        "identity_sha256": "2bd9e302da9ac29f97c3e0e66589e423cd0fea65e91b6d77169906985ba5d44c",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "b43fff490822e94d1cd997fa5734157f70b71be0c19dc27d57c0824d69f90c56",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_vm_bank_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4721,
+            28
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013755,
+        "directory_sha256": "dcd2e9e40b8220744252c6ed9b4de4816b80af34ba9f07dab80223c016a53d1f",
+        "identity_sha256": "9b68ba52f62cb10d9a0bb2c153ed4e2f4b7cc55685044db82aa984dafa6165dd",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "996f15a869b489fac85d59915cd242d1dddee69374373cc6bfe0d8b5201c224b",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_vm_cursor_predecessor": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4719,
+            159
+          ]
+        ],
+        "stop_native": true
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 33,
+        "artifact_bytes": 1679551,
+        "directory_sha256": "6bc66879a09968bf4c7e31ca3de53f138807ae8c75336646ddd878721a29a946",
+        "identity_sha256": "305ae0c1fa44bb023aa5e0befb459b07c7917ba3b9e1cebf4fd5f70a61a0e656",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "e6733f7eb236371fc8dbbe6ac021d79eb7ac2d53a2c57b70771120beaf406c70",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "guard_v2_vm_cursor_target": {
+      "result": {
+        "result": "NATIVE_SERVICE_ENTRY",
+        "frames": 0,
+        "requests": 1,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "guard",
+        "frames": 4,
+        "guard_at_stub": [
+          [
+            4719,
+            159
+          ]
+        ],
+        "stop_native": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "predecessor_approach/native_dispatch.mss",
+        "sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 1,
+        "labels": [
+          "isolated_guard_after_dispatch"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 1,
+          "request_before": "02",
+          "request_after": "02",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 38,
+        "artifact_bytes": 2013741,
+        "directory_sha256": "489980e2758c49a522336c7958739c258931e009abb6dcb431c46b91ee96424d",
+        "identity_sha256": "dc69f4a2ab5e4e908343079acfbe086418f16d58cdd6b9a86f60d45271838168",
+        "source_state_sha256": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+        "config_sha256": "6c3fbb7c4437ee7197dfacb45b6e2119d11bf3fc70bc8a95fc3518dd788d67d3",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "predecessor_decline": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 377,
+        "requests": 2,
+        "active": false,
+        "award": 1,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 1,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "010F9": "0D"
+        }
+      },
+      "config": {
+        "mode": "approach",
+        "dialogue": "decline",
+        "frames": 1200
+      },
+      "source_state": {
+        "reference": "mapAA_approach_prepared_state",
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        }
+      ],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 61,
+        "artifact_bytes": 3048731,
+        "directory_sha256": "990aa4b1ce957e44f317a4c21ad410359c979048e0d18b46a615ee47ff486414",
+        "identity_sha256": "c24c19298e1b6d8e7ced9e65cc971c42b9bf8d943463c071db782859fc54181f",
+        "source_state_sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a",
+        "config_sha256": "f8a3014eadd3aa9e1e88c1657580181a7d1242d75026ac96f8fb5c930c3bfbca",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "target_decline": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 377,
+        "requests": 2,
+        "active": false,
+        "award": 1,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 1,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "010F9": "0D"
+        }
+      },
+      "config": {
+        "mode": "approach",
+        "dialogue": "decline",
+        "frames": 1200,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "mapAA_approach_prepared_state",
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        }
+      ],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 61,
+        "artifact_bytes": 3048742,
+        "directory_sha256": "60b7043d7829992ad99053a87ff33bcfeef6bad326c79e439a160e16aee02796",
+        "identity_sha256": "06bfa00ecce3015e8699ca1c29e019f735ae2075ff1be89b2ca9d75d2bee1b46",
+        "source_state_sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a",
+        "config_sha256": "5619661b37a6c7597664b721c3907a2d254e024036b83605ed964db860ff4260",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "predecessor_idle": {
+      "result": {
+        "result": "CHOICE_IDLE",
+        "frames": 375,
+        "requests": 0,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "00000000000000000000000000000000",
+          "1FF10": "5A01",
+          "1FF41": "00"
+        }
+      },
+      "config": {
+        "mode": "approach",
+        "dialogue": "idle",
+        "frames": 1200
+      },
+      "source_state": {
+        "reference": "mapAA_approach_prepared_state",
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 28,
+        "artifact_bytes": 1357922,
+        "directory_sha256": "6d358a08605214055a8c953609934df597a4e34f599b515a0b454f3ee3294b63",
+        "identity_sha256": "8a92680ac4265c67529af23b590941a06a3542f152f25d6c77265620b11c069e",
+        "source_state_sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a",
+        "config_sha256": "0d9c81ce29b0fdf1eff2078031981a11d831a005d2edd62a9f87746e899c3331",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "target_idle": {
+      "result": {
+        "result": "CHOICE_IDLE",
+        "frames": 375,
+        "requests": 0,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "00000000000000000000000000000000",
+          "1FF10": "5A01",
+          "1FF41": "00"
+        }
+      },
+      "config": {
+        "mode": "approach",
+        "dialogue": "idle",
+        "frames": 1200,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "mapAA_approach_prepared_state",
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 28,
+        "artifact_bytes": 1357933,
+        "directory_sha256": "3643603dbf28c79859c32c525a2b98eec893e20a1b8500e1c84d7f108dc5bf62",
+        "identity_sha256": "a93ddc738d5e6a1a0afdb1aa95046e9079b4694417019b62567e2983644215af",
+        "source_state_sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a",
+        "config_sha256": "d9855309549104c4191958269dea9d68313319da635009d947022a1a65d39fbb",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "predecessor_prepare": {
+      "result": {
+        "result": "FRAME_BOUNDARY",
+        "frames": 180,
+        "requests": 0,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "prepare",
+        "frames": 180,
+        "equipment": [
+          255,
+          255,
+          129,
+          1,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          4,
+          15,
+          8,
+          0,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "source_state": {
+        "reference": "predecessor_approach/battle_entry.mss",
+        "sha256": "b7a65660da654fe4021854ce600871fcc6ee8bbea42acfae0291a0fae2684d04"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 30,
+        "labels": [
+          "initial_equipment"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 23,
+        "artifact_bytes": 1034258,
+        "directory_sha256": "0df19cf7df75437ddf96a88cbd374ab21daccd1b7795d0a037d3d925ad62364f",
+        "identity_sha256": "b23e47bc76ccfbb524b0ae8ce575d02f515add31b89d25a23f26add98d23c306",
+        "source_state_sha256": "b7a65660da654fe4021854ce600871fcc6ee8bbea42acfae0291a0fae2684d04",
+        "config_sha256": "c15a77f4063c4a5f75ca367560aa6975bddb9d9723215658369e7e10e89eb716",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "target_prepare": {
+      "result": {
+        "result": "FRAME_BOUNDARY",
+        "frames": 180,
+        "requests": 0,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "prepare",
+        "frames": 180,
+        "equipment": [
+          255,
+          255,
+          129,
+          1,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          4,
+          15,
+          8,
+          0,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "target_approach/battle_entry.mss",
+        "sha256": "2a9498eb10248f8494c007e4da9136ba8acc75a916cb369567d5369de37546a8"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 30,
+        "labels": [
+          "initial_equipment"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 23,
+        "artifact_bytes": 1021088,
+        "directory_sha256": "91b5b1eaadece7e0a8d278c2ba17caccfd98130483bdd5eaa14a58213ad800fc",
+        "identity_sha256": "115f043bcb126e42b50262afc9ce3abd352f29ded1f1fcec431c653c52db3cde",
+        "source_state_sha256": "2a9498eb10248f8494c007e4da9136ba8acc75a916cb369567d5369de37546a8",
+        "config_sha256": "e4be1178717823a22d7cf6c80e7b278a7db984096704a728f550baf90b86e7df",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "predecessor_escape": {
+      "result": {
+        "result": "DEFEAT_INIT_TITLE",
+        "frames": 690,
+        "requests": 6,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 1,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "18"
+        }
+      },
+      "config": {
+        "mode": "escape",
+        "frames": 1400
+      },
+      "source_state": {
+        "reference": "predecessor_approach/final.mss",
+        "sha256": "a75f3faaffeb76e5103e7a89e5b99d3482cf9a158dd0abb6c4950f33df23b95b"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 3,
+          "kind": "native_sfx_or_fade",
+          "command": "AD",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "song": "12",
+          "same_song_no_restart": false,
+          "sequence_bytes": 326,
+          "sequence_sha256": "d034809a7c96d5680ab897d6629e78a931bf0b39c0d116a51f818da0f10cd806",
+          "sequence_packets": 163,
+          "port_write_callbacks": 3609,
+          "port_read_callbacks": 23868,
+          "changed_ack_values": 972,
+          "spc_handlers": {
+            "COPY2": 275,
+            "COPY3": 690,
+            "DISPATCH": 6,
+            "MUSIC": 3,
+            "read_callbacks": 23868
+          },
+          "new_sample_ids": [
+            26,
+            5
+          ],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 26,
+              "start": "587D",
+              "loop_offset": 1260,
+              "bytes": 1296,
+              "sha256": "15f81c22c51e57ed6fbe44c5eb3b70fbc80c730ad2a183aacd6dceb74f5eb728",
+              "tuning": 227,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 5,
+              "start": "5D8D",
+              "loop_offset": 756,
+              "bytes": 774,
+              "sha256": "6d55f62036fb3bcff6a972f8031aec255058f1fea00649caa112ec776b8a3f1f",
+              "tuning": 227,
+              "adsr": "fff4"
+            },
+            {
+              "program": "22",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 6,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 4,
+          "kind": "native_music"
+        },
+        {
+          "request": 5,
+          "kind": "native_original_control",
+          "command": "F2",
+          "caller_return": "03:8226",
+          "ABI": true
+        },
+        {
+          "song": "18",
+          "same_song_no_restart": false,
+          "sequence_bytes": 1620,
+          "sequence_sha256": "e38539e554c3a1be151b4cb3bb790b2184af5e7ef5e0510f7768159d403312b3",
+          "sequence_packets": 810,
+          "port_write_callbacks": 27270,
+          "port_read_callbacks": 179875,
+          "changed_ack_values": 7049,
+          "spc_handlers": {
+            "COPY2": 922,
+            "COPY3": 6120,
+            "DISPATCH": 5,
+            "MUSIC": 1,
+            "read_callbacks": 179875
+          },
+          "new_sample_ids": [
+            1,
+            16,
+            5,
+            12,
+            23
+          ],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 5,
+              "start": "6DDD",
+              "loop_offset": 756,
+              "bytes": 774,
+              "sha256": "6d55f62036fb3bcff6a972f8031aec255058f1fea00649caa112ec776b8a3f1f",
+              "tuning": 227,
+              "adsr": "fff4"
+            },
+            {
+              "program": "23",
+              "sample_id": 12,
+              "start": "70E3",
+              "loop_offset": 0,
+              "bytes": 2259,
+              "sha256": "9c270373ad2bec7c6f3106f9c329229add4e76092a544a20d0930c10e21d323c",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 23,
+              "start": "79B6",
+              "loop_offset": 0,
+              "bytes": 5634,
+              "sha256": "985e8002fc24be790db2efede6d47cf6cb76aa55a4fda0d35ce615c8c99ed0cc",
+              "tuning": 249,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "03:850E",
+          "native_service_frames": 42,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 6,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 107,
+        "artifact_bytes": 5134862,
+        "directory_sha256": "6dc1894edffc819489d81f06e6a461c9b5f24bacf4a5c34e3c3d06de674c4f12",
+        "identity_sha256": "0d91d7ea105580347c084c5b88e4edce9a042b8d81d0522c4152d5920c65bc94",
+        "source_state_sha256": "a75f3faaffeb76e5103e7a89e5b99d3482cf9a158dd0abb6c4950f33df23b95b",
+        "config_sha256": "88ad5ff7c64816fcd936683a8b5cebfac601bbc89186197635d45a00fbaa09b9",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "target_escape": {
+      "result": {
+        "result": "DEFEAT_INIT_TITLE",
+        "frames": 690,
+        "requests": 6,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 1,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "18"
+        }
+      },
+      "config": {
+        "mode": "escape",
+        "frames": 1400,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "target_approach/final.mss",
+        "sha256": "45a6bc6664ce674cdb42789b1ee4808cc1465a011ae95aed642b0160340224b0"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 3,
+          "kind": "native_sfx_or_fade",
+          "command": "AD",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "song": "12",
+          "same_song_no_restart": false,
+          "sequence_bytes": 326,
+          "sequence_sha256": "d034809a7c96d5680ab897d6629e78a931bf0b39c0d116a51f818da0f10cd806",
+          "sequence_packets": 163,
+          "port_write_callbacks": 3609,
+          "port_read_callbacks": 23973,
+          "changed_ack_values": 972,
+          "spc_handlers": {
+            "COPY2": 275,
+            "COPY3": 690,
+            "DISPATCH": 5,
+            "MUSIC": 3,
+            "read_callbacks": 23973
+          },
+          "new_sample_ids": [
+            26,
+            5
+          ],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 26,
+              "start": "587D",
+              "loop_offset": 1260,
+              "bytes": 1296,
+              "sha256": "15f81c22c51e57ed6fbe44c5eb3b70fbc80c730ad2a183aacd6dceb74f5eb728",
+              "tuning": 227,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 5,
+              "start": "5D8D",
+              "loop_offset": 756,
+              "bytes": 774,
+              "sha256": "6d55f62036fb3bcff6a972f8031aec255058f1fea00649caa112ec776b8a3f1f",
+              "tuning": 227,
+              "adsr": "fff4"
+            },
+            {
+              "program": "22",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 6,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 4,
+          "kind": "native_music"
+        },
+        {
+          "request": 5,
+          "kind": "native_original_control",
+          "command": "F2",
+          "caller_return": "03:8226",
+          "ABI": true
+        },
+        {
+          "song": "18",
+          "same_song_no_restart": false,
+          "sequence_bytes": 1620,
+          "sequence_sha256": "e38539e554c3a1be151b4cb3bb790b2184af5e7ef5e0510f7768159d403312b3",
+          "sequence_packets": 810,
+          "port_write_callbacks": 27270,
+          "port_read_callbacks": 179847,
+          "changed_ack_values": 7049,
+          "spc_handlers": {
+            "COPY2": 922,
+            "COPY3": 6120,
+            "DISPATCH": 6,
+            "MUSIC": 1,
+            "read_callbacks": 179847
+          },
+          "new_sample_ids": [
+            1,
+            16,
+            5,
+            12,
+            23
+          ],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 5,
+              "start": "6DDD",
+              "loop_offset": 756,
+              "bytes": 774,
+              "sha256": "6d55f62036fb3bcff6a972f8031aec255058f1fea00649caa112ec776b8a3f1f",
+              "tuning": 227,
+              "adsr": "fff4"
+            },
+            {
+              "program": "23",
+              "sample_id": 12,
+              "start": "70E3",
+              "loop_offset": 0,
+              "bytes": 2259,
+              "sha256": "9c270373ad2bec7c6f3106f9c329229add4e76092a544a20d0930c10e21d323c",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 23,
+              "start": "79B6",
+              "loop_offset": 0,
+              "bytes": 5634,
+              "sha256": "985e8002fc24be790db2efede6d47cf6cb76aa55a4fda0d35ce615c8c99ed0cc",
+              "tuning": 249,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "03:850E",
+          "native_service_frames": 42,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 6,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 4,
+          "request_before": "12",
+          "request_after": "12",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 112,
+        "artifact_bytes": 5347510,
+        "directory_sha256": "24ec23238cc430ba4591d3d194ae4f0601e7e29cdd504f116159be4455713db0",
+        "identity_sha256": "4d0521aaab24431b7dc70e1d58644fb177a23f6aaf57a90f7b16d0cc49bb5c7d",
+        "source_state_sha256": "45a6bc6664ce674cdb42789b1ee4808cc1465a011ae95aed642b0160340224b0",
+        "config_sha256": "ca922eef40ffd45a9a546b42881aaba82746f3aea0b8ce41898c5ad9856f2b5a",
+        "observer_sha256": "9000a870d702c5d2d1b6166947c1b3741c07d61da64d3fa23558d05128f262d0"
+      }
+    },
+    "predecessor_escape_fast": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 900,
+        "requests": 6,
+        "active": false,
+        "award": 1,
+        "battle": 0,
+        "cleanup": 1,
+        "npc": 1,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "10",
+          "010F9": "0D"
+        }
+      },
+      "config": {
+        "mode": "escape",
+        "frames": 2000,
+        "combat_setup": true
+      },
+      "source_state": {
+        "reference": "predecessor_prepare/final.mss",
+        "sha256": "b77c5e0cf0cd6cd0d9c94d288159762070ca08f9e053027c028af017ab9d3523"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 25,
+        "labels": [
+          "combat_fixture",
+          "combat_rng"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 3,
+          "kind": "native_sfx_or_fade",
+          "command": "96",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 4,
+          "kind": "native_sfx_or_fade",
+          "command": "B2",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 5,
+          "kind": "native_sfx_or_fade",
+          "command": "95",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "song": "10",
+          "same_song_no_restart": false,
+          "sequence_bytes": 911,
+          "sequence_sha256": "54ca17f786c467984f5fdb84c7c4fd80ae1958d09b3e2008e2ce7c6d1480854b",
+          "sequence_packets": 456,
+          "port_write_callbacks": 6624,
+          "port_read_callbacks": 44591,
+          "changed_ack_values": 1799,
+          "spc_handlers": {
+            "COPY2": 568,
+            "COPY3": 1224,
+            "DISPATCH": 6,
+            "MUSIC": 2,
+            "read_callbacks": 44591
+          },
+          "new_sample_ids": [
+            12,
+            11
+          ],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "6DDD",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "23",
+              "sample_id": 12,
+              "start": "7AFA",
+              "loop_offset": 0,
+              "bytes": 2259,
+              "sha256": "9c270373ad2bec7c6f3106f9c329229add4e76092a544a20d0930c10e21d323c",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 11,
+              "start": "83CD",
+              "loop_offset": 0,
+              "bytes": 1413,
+              "sha256": "9b2c1ba4e0bd93606449ab96aac14e79d4cb37925ffabc770b3b284b4d1775da",
+              "tuning": 0,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 10,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 6,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 117,
+        "artifact_bytes": 5846986,
+        "directory_sha256": "8871e490fce48e25d745f3667d790bed781ddd744be05a018019748d3432da56",
+        "identity_sha256": "b5eeb732f2f59a52e4949b5bbc6a26b29dbbde6ac6f7ddb1751d70ac1dff8314",
+        "source_state_sha256": "b77c5e0cf0cd6cd0d9c94d288159762070ca08f9e053027c028af017ab9d3523",
+        "config_sha256": "d16a4b8bd135b4716718c591e037e10b2f57dd405939d7cc0fdd59c8d1295b86",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "target_escape_fast": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 892,
+        "requests": 6,
+        "active": false,
+        "award": 1,
+        "battle": 0,
+        "cleanup": 1,
+        "npc": 1,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 1
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "10",
+          "010F9": "0D"
+        }
+      },
+      "config": {
+        "mode": "escape",
+        "frames": 2000,
+        "combat_setup": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "target_prepare/final.mss",
+        "sha256": "f6a95dcadfd5ed0ab38ee3f3f2321e3ebfe0568d30b8c98c709c9ccd346aed05"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 25,
+        "labels": [
+          "combat_fixture",
+          "combat_rng"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 3,
+          "kind": "native_sfx_or_fade",
+          "command": "96",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 4,
+          "kind": "native_sfx_or_fade",
+          "command": "B2",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 5,
+          "kind": "native_sfx_or_fade",
+          "command": "95",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "song": "10",
+          "same_song_no_restart": false,
+          "sequence_bytes": 911,
+          "sequence_sha256": "54ca17f786c467984f5fdb84c7c4fd80ae1958d09b3e2008e2ce7c6d1480854b",
+          "sequence_packets": 456,
+          "port_write_callbacks": 1724,
+          "port_read_callbacks": 11740,
+          "changed_ack_values": 574,
+          "spc_handlers": {
+            "COPY2": 568,
+            "DISPATCH": 4,
+            "MUSIC": 1,
+            "read_callbacks": 11740
+          },
+          "new_sample_ids": [],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "76B0",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "23",
+              "sample_id": 12,
+              "start": "6DDD",
+              "loop_offset": 0,
+              "bytes": 2259,
+              "sha256": "9c270373ad2bec7c6f3106f9c329229add4e76092a544a20d0930c10e21d323c",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 11,
+              "start": "83CD",
+              "loop_offset": 0,
+              "bytes": 1413,
+              "sha256": "9b2c1ba4e0bd93606449ab96aac14e79d4cb37925ffabc770b3b284b4d1775da",
+              "tuning": 0,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 2,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 6,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 6,
+          "request_before": "10",
+          "request_after": "10",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 122,
+        "artifact_bytes": 6014069,
+        "directory_sha256": "17a5f8dc199184c12cf71e7e4a44173728fac84c2b1ade5baaef1a798a8402cc",
+        "identity_sha256": "068be22879eeef15e63686b1ceec555d17a0d14c4a8dfb3047924f34db7845c0",
+        "source_state_sha256": "f6a95dcadfd5ed0ab38ee3f3f2321e3ebfe0568d30b8c98c709c9ccd346aed05",
+        "config_sha256": "c453a94ebb4d1a88a529522343c5fa8b6b6ea800996898745c78eb328f6bb1e6",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "predecessor_victory": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 1324,
+        "requests": 10,
+        "active": false,
+        "award": 1,
+        "battle": 0,
+        "cleanup": 1,
+        "npc": 1,
+        "reset": 0,
+        "store": 1,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "10",
+          "010F9": "1D"
+        }
+      },
+      "config": {
+        "mode": "victory",
+        "frames": 2000,
+        "combat_setup": true
+      },
+      "source_state": {
+        "reference": "predecessor_prepare/final.mss",
+        "sha256": "b77c5e0cf0cd6cd0d9c94d288159762070ca08f9e053027c028af017ab9d3523"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 25,
+        "labels": [
+          "combat_fixture",
+          "combat_rng"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 3,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 4,
+          "kind": "native_sfx_or_fade",
+          "command": "96",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 5,
+          "kind": "native_sfx_or_fade",
+          "command": "B2",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 6,
+          "kind": "native_sfx_or_fade",
+          "command": "DB",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 7,
+          "kind": "native_sfx_or_fade",
+          "command": "FA",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 8,
+          "kind": "native_original_control",
+          "command": "F0",
+          "caller_return": "00:16B6",
+          "ABI": true
+        },
+        {
+          "song": "1D",
+          "same_song_no_restart": false,
+          "sequence_bytes": 807,
+          "sequence_sha256": "078a4280c66455d94b93589b129c215857609fd1ce10bca9ca2b633d03dff5e0",
+          "sequence_packets": 404,
+          "port_write_callbacks": 1568,
+          "port_read_callbacks": 10437,
+          "changed_ack_values": 522,
+          "spc_handlers": {
+            "COPY2": 516,
+            "DISPATCH": 5,
+            "MUSIC": 3,
+            "read_callbacks": 10437
+          },
+          "new_sample_ids": [],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "6DDD",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "23",
+              "sample_id": 25,
+              "start": "9AE6",
+              "loop_offset": 0,
+              "bytes": 5346,
+              "sha256": "d55d4eaf5b03c177dda41ce7090efd5008ac8cd845af211ba272afc6cf763acd",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 24,
+              "start": "8ECE",
+              "loop_offset": 0,
+              "bytes": 3096,
+              "sha256": "55dab5f9e38433f4f0d4efa3b2d0974c20f5d4dcd64fd8c067dcc767638bbf51",
+              "tuning": 0,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 3,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 9,
+          "kind": "native_music"
+        },
+        {
+          "song": "10",
+          "same_song_no_restart": false,
+          "sequence_bytes": 911,
+          "sequence_sha256": "54ca17f786c467984f5fdb84c7c4fd80ae1958d09b3e2008e2ce7c6d1480854b",
+          "sequence_packets": 456,
+          "port_write_callbacks": 6624,
+          "port_read_callbacks": 44691,
+          "changed_ack_values": 1799,
+          "spc_handlers": {
+            "COPY2": 568,
+            "COPY3": 1224,
+            "DISPATCH": 6,
+            "MUSIC": 1,
+            "read_callbacks": 44691
+          },
+          "new_sample_ids": [
+            12,
+            11
+          ],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "6DDD",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "23",
+              "sample_id": 12,
+              "start": "7AFA",
+              "loop_offset": 0,
+              "bytes": 2259,
+              "sha256": "9c270373ad2bec7c6f3106f9c329229add4e76092a544a20d0930c10e21d323c",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 11,
+              "start": "83CD",
+              "loop_offset": 0,
+              "bytes": 1413,
+              "sha256": "9b2c1ba4e0bd93606449ab96aac14e79d4cb37925ffabc770b3b284b4d1775da",
+              "tuning": 0,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 10,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 10,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 173,
+        "artifact_bytes": 8568076,
+        "directory_sha256": "1cadb8df17c7676d8e5456ff4ac3c122851b69abe8de94f0aa394233abb46c78",
+        "identity_sha256": "8b82a76757c373347a5717c7984c9e3723035b2ab98e7e5e55eac7d98e5d11a0",
+        "source_state_sha256": "b77c5e0cf0cd6cd0d9c94d288159762070ca08f9e053027c028af017ab9d3523",
+        "config_sha256": "5ae187704d9ddb47996ce51bb19fa87a544c63142bdec661b84e244d3dba0604",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "target_victory": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 1369,
+        "requests": 10,
+        "active": false,
+        "award": 1,
+        "battle": 0,
+        "cleanup": 1,
+        "npc": 1,
+        "reset": 0,
+        "store": 1,
+        "wrapper": 2
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "10",
+          "010F9": "1D"
+        }
+      },
+      "config": {
+        "mode": "victory",
+        "frames": 2000,
+        "combat_setup": true,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "target_prepare/final.mss",
+        "sha256": "f6a95dcadfd5ed0ab38ee3f3f2321e3ebfe0568d30b8c98c709c9ccd346aed05"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 25,
+        "labels": [
+          "combat_fixture",
+          "combat_rng"
+        ],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "81",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 3,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 4,
+          "kind": "native_sfx_or_fade",
+          "command": "96",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 5,
+          "kind": "native_sfx_or_fade",
+          "command": "B2",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 6,
+          "kind": "native_sfx_or_fade",
+          "command": "DB",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 7,
+          "kind": "native_sfx_or_fade",
+          "command": "FA",
+          "packets": 6,
+          "caller_return": "02:9422",
+          "ABI": true
+        },
+        {
+          "request": 8,
+          "kind": "native_original_control",
+          "command": "F0",
+          "caller_return": "00:16B6",
+          "ABI": true
+        },
+        {
+          "song": "1D",
+          "same_song_no_restart": false,
+          "sequence_bytes": 807,
+          "sequence_sha256": "078a4280c66455d94b93589b129c215857609fd1ce10bca9ca2b633d03dff5e0",
+          "sequence_packets": 404,
+          "port_write_callbacks": 12838,
+          "port_read_callbacks": 130119,
+          "changed_ack_values": 3340,
+          "spc_handlers": {
+            "COPY2": 516,
+            "COPY3": 2814,
+            "DISPATCH": 6,
+            "MOVE": 1,
+            "MUSIC": 17,
+            "read_callbacks": 130119
+          },
+          "new_sample_ids": [
+            25,
+            24
+          ],
+          "native_compactions": [
+            {
+              "source": "76B0",
+              "destination": "6DDD",
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691"
+            }
+          ],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "6DDD",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "23",
+              "sample_id": 25,
+              "start": "7AFA",
+              "loop_offset": 0,
+              "bytes": 5346,
+              "sha256": "d55d4eaf5b03c177dda41ce7090efd5008ac8cd845af211ba272afc6cf763acd",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 24,
+              "start": "8FDC",
+              "loop_offset": 0,
+              "bytes": 3096,
+              "sha256": "55dab5f9e38433f4f0d4efa3b2d0974c20f5d4dcd64fd8c067dcc767638bbf51",
+              "tuning": 0,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 27,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 9,
+          "kind": "native_music"
+        },
+        {
+          "song": "10",
+          "same_song_no_restart": false,
+          "sequence_bytes": 911,
+          "sequence_sha256": "54ca17f786c467984f5fdb84c7c4fd80ae1958d09b3e2008e2ce7c6d1480854b",
+          "sequence_packets": 456,
+          "port_write_callbacks": 6624,
+          "port_read_callbacks": 43618,
+          "changed_ack_values": 1799,
+          "spc_handlers": {
+            "COPY2": 568,
+            "COPY3": 1224,
+            "DISPATCH": 6,
+            "MUSIC": 3,
+            "read_callbacks": 43618
+          },
+          "new_sample_ids": [
+            12,
+            11
+          ],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "6DDD",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            },
+            {
+              "program": "22",
+              "sample_id": 16,
+              "start": "587D",
+              "loop_offset": 3519,
+              "bytes": 5472,
+              "sha256": "204a82f8e91bd9b29253f6fdcc30a5c7f8ad41b28c831e57619bb922f68e41fb",
+              "tuning": 0,
+              "adsr": "ffef"
+            },
+            {
+              "program": "23",
+              "sample_id": 12,
+              "start": "7AFA",
+              "loop_offset": 0,
+              "bytes": 2259,
+              "sha256": "9c270373ad2bec7c6f3106f9c329229add4e76092a544a20d0930c10e21d323c",
+              "tuning": 0,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "24",
+              "sample_id": 11,
+              "start": "83CD",
+              "loop_offset": 0,
+              "bytes": 1413,
+              "sha256": "9b2c1ba4e0bd93606449ab96aac14e79d4cb37925ffabc770b3b284b4d1775da",
+              "tuning": 0,
+              "adsr": "ffe0"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 10,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 10,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 9,
+          "request_before": "1D",
+          "request_after": "1D",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        },
+        {
+          "wrapper": 2,
+          "request": 10,
+          "request_before": "10",
+          "request_after": "10",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 183,
+        "artifact_bytes": 9053589,
+        "directory_sha256": "75e99e644dae23bcdb700da08ba4bcdf73c896692c227bc61c966073788d6e44",
+        "identity_sha256": "71ecc297d5fb9f7be2682cfa30cf195bc36fe061d90cd79122ab3c1440cc229e",
+        "source_state_sha256": "f6a95dcadfd5ed0ab38ee3f3f2321e3ebfe0568d30b8c98c709c9ccd346aed05",
+        "config_sha256": "60ce115817f757a24c5f152c45e194be129fa6d2590cc93ce2f2ef83110fdeac",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "target_reentry": {
+      "result": {
+        "result": "PREPARED_BATTLE",
+        "frames": 443,
+        "requests": 3,
+        "active": false,
+        "award": 0,
+        "battle": 1,
+        "cleanup": 0,
+        "npc": 0,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 2
+      },
+      "checked_snapshot_bytes": {},
+      "config": {
+        "mode": "approach",
+        "dialogue": "accept",
+        "frames": 1200,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "target_escape_fast/final.mss",
+        "sha256": "c395075beba82a4947ff6e605b3c2ac4539224356d51c62ef0db59180ac0b284"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [
+        {
+          "request": 1,
+          "kind": "native_sfx_or_fade",
+          "command": "83",
+          "packets": 6,
+          "caller_return": "00:DD5A",
+          "ABI": true
+        },
+        {
+          "request": 2,
+          "kind": "native_sfx_or_fade",
+          "command": "8C",
+          "packets": 6,
+          "caller_return": "00:16B6",
+          "ABI": true
+        },
+        {
+          "song": "30",
+          "same_song_no_restart": false,
+          "sequence_bytes": 3564,
+          "sequence_sha256": "ca6dc9015cdeb2b1a45e3d0a1aa275e0d59c3da68d17ef44bea167d128bc25fe",
+          "sequence_packets": 1782,
+          "port_write_callbacks": 5702,
+          "port_read_callbacks": 105863,
+          "changed_ack_values": 1900,
+          "spc_handlers": {
+            "COPY2": 1894,
+            "DISPATCH": 4,
+            "MUSIC": 1,
+            "read_callbacks": 105863
+          },
+          "new_sample_ids": [],
+          "native_compactions": [],
+          "logical_samples": [
+            {
+              "program": "20",
+              "sample_id": 1,
+              "start": "4800",
+              "loop_offset": 27,
+              "bytes": 4221,
+              "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3",
+              "tuning": 23,
+              "adsr": "ffe0"
+            },
+            {
+              "program": "21",
+              "sample_id": 8,
+              "start": "76B0",
+              "loop_offset": 3033,
+              "bytes": 3357,
+              "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691",
+              "tuning": 255,
+              "adsr": "ffef"
+            }
+          ],
+          "echo": {
+            "start": "C000",
+            "bytes": 10240,
+            "no_sample_overlap": true
+          },
+          "caller_return": "00:16B6",
+          "native_service_frames": 19,
+          "all_nine_bootstrap_blocks_preserved": true,
+          "flags_restoration": "Original PLB restores N/Z from DB after PLP; other P bits preserved",
+          "protected_gameplay_and_live_stack": true,
+          "request": 3,
+          "kind": "native_music"
+        }
+      ],
+      "wrappers": [
+        {
+          "wrapper": 1,
+          "request": 2,
+          "request_before": "8C",
+          "request_after": "8C",
+          "rewritten": false,
+          "ABI": true,
+          "exact_writes": 7,
+          "changed_bytes": 7,
+          "used_stack_bytes": 7
+        },
+        {
+          "wrapper": 2,
+          "request": 3,
+          "request_before": "02",
+          "request_after": "30",
+          "rewritten": true,
+          "ABI": true,
+          "exact_writes": 8,
+          "changed_bytes": 8,
+          "used_stack_bytes": 7
+        }
+      ],
+      "evidence": {
+        "artifact_count": 90,
+        "artifact_bytes": 4735230,
+        "directory_sha256": "6912885ad8f6a21ea3427141a0b35c50044affc2226382926327c0dd2e9e7dac",
+        "identity_sha256": "c4b6daf59339fca08ca6071d0e0207a6943a232b8b422bb57be92e6a7eb96a5b",
+        "source_state_sha256": "c395075beba82a4947ff6e605b3c2ac4539224356d51c62ef0db59180ac0b284",
+        "config_sha256": "f7835aa818d1d986711b02f3d3591eb7df911687d0337dbe33d920b9f5dd90ed",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      },
+      "natural_approach": {
+        "natural_requests": [
+          "83",
+          "8C",
+          "30"
+        ],
+        "native_vm": "1D:D3A0",
+        "start_vm_return": "80BC",
+        "fade_vm_return": "8085",
+        "scope": "5A04",
+        "pending_context": "0108C709000000010000000000000000"
+      }
+    },
+    "predecessor_revisit": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 268,
+        "requests": 0,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 1,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "10",
+          "010F9": "1D"
+        }
+      },
+      "config": {
+        "mode": "approach",
+        "dialogue": "accept",
+        "frames": 1200
+      },
+      "source_state": {
+        "reference": "predecessor_victory/final.mss",
+        "sha256": "6aa79f3058697496cc0676e60a834b2cfe927403774f202c1d224164f67ede95"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 23,
+        "artifact_bytes": 1043866,
+        "directory_sha256": "f9c0183fff7d39963ee06db243efba21e65dec71a97995c51db4e8d53eb6aadc",
+        "identity_sha256": "114b531da62b289556ed875eb08f5d513a41b894a512966aba3a48785125a97d",
+        "source_state_sha256": "6aa79f3058697496cc0676e60a834b2cfe927403774f202c1d224164f67ede95",
+        "config_sha256": "a4ed7be791dddde63e8b5bc0935e9a6d8b84cfde7094ebf8ed6f36897948e1e1",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    },
+    "target_revisit": {
+      "result": {
+        "result": "FIELD_RETURN",
+        "frames": 268,
+        "requests": 0,
+        "active": false,
+        "award": 0,
+        "battle": 0,
+        "cleanup": 0,
+        "npc": 1,
+        "reset": 0,
+        "store": 0,
+        "wrapper": 0
+      },
+      "checked_snapshot_bytes": {
+        "final": {
+          "1FF00": "000000000000000000000000000000000000",
+          "1FF41": "00",
+          "01705": "10",
+          "010F9": "1D"
+        }
+      },
+      "config": {
+        "mode": "approach",
+        "dialogue": "accept",
+        "frames": 1200,
+        "wrapper": 2392068
+      },
+      "source_state": {
+        "reference": "target_victory/final.mss",
+        "sha256": "7b6bc2eb020d55b4ef8a9833dedd1b37abe1fc3c8974f9e6c5caca18bb2736da"
+      },
+      "diagnostics": {
+        "count": 0,
+        "exception": null,
+        "first_read_addresses": []
+      },
+      "setup": {
+        "writes": 0,
+        "labels": [],
+        "no_music_or_port_injection": true
+      },
+      "requests": [],
+      "wrappers": [],
+      "evidence": {
+        "artifact_count": 23,
+        "artifact_bytes": 1030415,
+        "directory_sha256": "e1cec692348dd8c8908720c7f1d92ee8bdef8647016b19b13b659dce1a4b617a",
+        "identity_sha256": "f3ac7694cc1a5e40bb3185e192d61fb51aaf6b924c8bc175f032eb97aac16780",
+        "source_state_sha256": "7b6bc2eb020d55b4ef8a9833dedd1b37abe1fc3c8974f9e6c5caca18bb2736da",
+        "config_sha256": "f7835aa818d1d986711b02f3d3591eb7df911687d0337dbe33d920b9f5dd90ed",
+        "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+      }
+    }
+  },
+  "paired_checks": [
+    {
+      "left": "predecessor_approach",
+      "right": "target_approach",
+      "snapshot": "request02_before",
+      "right_snapshot": "request02_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "predecessor_approach",
+      "right": "target_approach",
+      "snapshot": "request03_before",
+      "right_snapshot": "request03_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 9,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes",
+        "request1701_02_to30"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_accepted_predecessor",
+      "right": "guard_v2_accepted_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_armed_predecessor",
+      "right": "guard_v2_armed_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_bank_predecessor",
+      "right": "guard_v2_bank_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_command_predecessor",
+      "right": "guard_v2_command_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_cursor_predecessor",
+      "right": "guard_v2_cursor_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_depth_predecessor",
+      "right": "guard_v2_depth_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_end_predecessor",
+      "right": "guard_v2_end_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_event_predecessor",
+      "right": "guard_v2_event_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_kind_predecessor",
+      "right": "guard_v2_kind_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_local_predecessor",
+      "right": "guard_v2_local_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_ordinary_context_predecessor",
+      "right": "guard_v2_ordinary_context_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_owner_predecessor",
+      "right": "guard_v2_owner_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_parameter_predecessor",
+      "right": "guard_v2_parameter_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_parent_predecessor",
+      "right": "guard_v2_parent_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_pending_predecessor",
+      "right": "guard_v2_pending_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_return_predecessor",
+      "right": "guard_v2_return_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_scope_predecessor",
+      "right": "guard_v2_scope_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_song_predecessor",
+      "right": "guard_v2_song_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_stack_odd_predecessor",
+      "right": "guard_v2_stack_odd_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_vm_bank_predecessor",
+      "right": "guard_v2_vm_bank_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "guard_v2_vm_cursor_predecessor",
+      "right": "guard_v2_vm_cursor_target",
+      "snapshot": "request01_before",
+      "right_snapshot": "request01_before",
+      "CPU_ABI": true,
+      "changed_wram_bytes": 8,
+      "allowed_regions": [
+        "native_VM_JSL_bank_16B5_04_to24",
+        "seven_used_wrapper_stack_bytes"
+      ],
+      "SPC_DSP": "independently verified; cycle-dependent state not pair-masked"
+    },
+    {
+      "left": "predecessor_decline",
+      "right": "target_decline",
+      "exact_artifacts": 46,
+      "names": [
+        "award_return.dsp",
+        "award_return.ram",
+        "award_return.spcram",
+        "award_return.state",
+        "choice_wait.dsp",
+        "choice_wait.ram",
+        "choice_wait.spcram",
+        "choice_wait.state",
+        "final.dsp",
+        "final.png",
+        "final.ram",
+        "final.spcram",
+        "final.state",
+        "request01_before.dsp",
+        "request01_before.ram",
+        "request01_before.spcram",
+        "request01_before.state",
+        "request01_markers.tsv",
+        "request01_reads.bin",
+        "request01_return.dsp",
+        "request01_return.ram",
+        "request01_return.spcram",
+        "request01_return.state",
+        "request01_writes.bin",
+        "request02_before.dsp",
+        "request02_before.ram",
+        "request02_before.spcram",
+        "request02_before.state",
+        "request02_markers.tsv",
+        "request02_reads.bin",
+        "request02_return.dsp",
+        "request02_return.ram",
+        "request02_return.spcram",
+        "request02_return.state",
+        "request02_writes.bin",
+        "restored.dsp",
+        "restored.ram",
+        "restored.spcram",
+        "restored.state",
+        "setup.dsp",
+        "setup.ram",
+        "setup.spcram",
+        "setup.state",
+        "setup.tsv",
+        "trace.tsv",
+        "wrapper_writes.tsv"
+      ],
+      "masked_bytes": 0
+    },
+    {
+      "left": "predecessor_idle",
+      "right": "target_idle",
+      "exact_artifacts": 20,
+      "names": [
+        "choice_wait.dsp",
+        "choice_wait.ram",
+        "choice_wait.spcram",
+        "choice_wait.state",
+        "final.dsp",
+        "final.png",
+        "final.ram",
+        "final.spcram",
+        "final.state",
+        "restored.dsp",
+        "restored.ram",
+        "restored.spcram",
+        "restored.state",
+        "setup.dsp",
+        "setup.ram",
+        "setup.spcram",
+        "setup.state",
+        "setup.tsv",
+        "trace.tsv",
+        "wrapper_writes.tsv"
+      ],
+      "masked_bytes": 0
+    },
+    {
+      "left": "predecessor_escape",
+      "right": "target_escape",
+      "comparison": "explicit_semantic_regions_not_whole_machine_equality",
+      "exact_regions": [
+        {
+          "start": "00000",
+          "end_exclusive": "01200",
+          "purpose": "persistent_gameplay_inventory_field"
+        },
+        {
+          "start": "015F0",
+          "end_exclusive": "015F4",
+          "purpose": "battle_command_result"
+        },
+        {
+          "start": "16000",
+          "end_exclusive": "18000",
+          "purpose": "battle_actor_state"
+        },
+        {
+          "start": "1FF00",
+          "end_exclusive": "20000",
+          "purpose": "private_context_scope"
+        }
+      ],
+      "commands": [
+        "01810F4F",
+        "01830F4F",
+        "01AD0F6F",
+        "01120F6F",
+        "F2000000",
+        "01180F4F"
+      ],
+      "exact_lifecycle_events": 1,
+      "final_music": "18",
+      "private_context_cleared": true,
+      "full_wram_changed_bytes": 65,
+      "exact_changed_ranges": [
+        {
+          "start": "01210",
+          "end_exclusive": "01211",
+          "bytes": 1,
+          "predecessor": "29",
+          "target": "25",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01E1C",
+          "end_exclusive": "01E1E",
+          "bytes": 2,
+          "predecessor": "B51B",
+          "target": "7F00",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01E1F",
+          "end_exclusive": "01E4A",
+          "bytes": 43,
+          "predecessor": "007FFFFA1B7F007FFFAD1B86A284207F007FFF7B7F007FFF081B86A2842000F900001200010024243E897F",
+          "target": "FFA91B86A2842000F900001200010024243E897F007F1007057F000008244C1E53D300AB02F0BC00000083",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01E4B",
+          "end_exclusive": "01E58",
+          "bytes": 13,
+          "predecessor": "7F1007057F00000825631E53D3",
+          "target": "837F844F1E0E80809EDD092060",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EAC",
+          "end_exclusive": "01EAD",
+          "bytes": 1,
+          "predecessor": "2A",
+          "target": "64",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EB3",
+          "end_exclusive": "01EB4",
+          "bytes": 1,
+          "predecessor": "F8",
+          "target": "F9",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F0D",
+          "end_exclusive": "01F11",
+          "bytes": 4,
+          "predecessor": "203E8900",
+          "target": "22000012",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        }
+      ],
+      "noncompared_state": "Other WRAM is not declared equal. Only 1700..179F is classified as native sound workspace and 16B5 as the ROM-decoded native target bank; all other differing addresses remain causally unresolved. SPC/DSP independently verified through native transfer checks."
+    },
+    {
+      "left": "predecessor_escape_fast",
+      "right": "target_escape_fast",
+      "comparison": "explicit_semantic_regions_not_whole_machine_equality",
+      "exact_regions": [
+        {
+          "start": "00000",
+          "end_exclusive": "01200",
+          "purpose": "persistent_gameplay_inventory_field"
+        },
+        {
+          "start": "015F0",
+          "end_exclusive": "015F4",
+          "purpose": "battle_command_result"
+        },
+        {
+          "start": "16000",
+          "end_exclusive": "18000",
+          "purpose": "battle_actor_state"
+        },
+        {
+          "start": "1FF00",
+          "end_exclusive": "20000",
+          "purpose": "private_context_scope"
+        }
+      ],
+      "commands": [
+        "01810F4F",
+        "01830F4F",
+        "01960F2F",
+        "01B20F6F",
+        "01950F6F",
+        "01100F6F"
+      ],
+      "exact_lifecycle_events": 5,
+      "final_music": "10",
+      "private_context_cleared": true,
+      "full_wram_changed_bytes": 67,
+      "exact_changed_ranges": [
+        {
+          "start": "012F5",
+          "end_exclusive": "012F6",
+          "bytes": 1,
+          "predecessor": "20",
+          "target": "46",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "016B5",
+          "end_exclusive": "016B6",
+          "bytes": 1,
+          "predecessor": "04",
+          "target": "24",
+          "classification": "verified_ROM_decoded_native_JSL_bank"
+        },
+        {
+          "start": "01709",
+          "end_exclusive": "0170A",
+          "bytes": 1,
+          "predecessor": "02",
+          "target": "30",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "0170C",
+          "end_exclusive": "0170D",
+          "bytes": 1,
+          "predecessor": "CD",
+          "target": "CC",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01710",
+          "end_exclusive": "01714",
+          "bytes": 4,
+          "predecessor": "619B0700",
+          "target": "E017E017",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01720",
+          "end_exclusive": "01723",
+          "bytes": 3,
+          "predecessor": "DA1506",
+          "target": "011205",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01744",
+          "end_exclusive": "01745",
+          "bytes": 1,
+          "predecessor": "08",
+          "target": "0C",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01746",
+          "end_exclusive": "01747",
+          "bytes": 1,
+          "predecessor": "0C",
+          "target": "08",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01766",
+          "end_exclusive": "01768",
+          "bytes": 2,
+          "predecessor": "FA7A",
+          "target": "B076",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "0176C",
+          "end_exclusive": "01770",
+          "bytes": 4,
+          "predecessor": "E69AC8AF",
+          "target": "00000000",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01784",
+          "end_exclusive": "01788",
+          "bytes": 4,
+          "predecessor": "1D0DD308",
+          "target": "D3081D0D",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "0178A",
+          "end_exclusive": "0178E",
+          "bytes": 4,
+          "predecessor": "180CE214",
+          "target": "00000000",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "017A4",
+          "end_exclusive": "017A5",
+          "bytes": 1,
+          "predecessor": "08",
+          "target": "0C",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "017A6",
+          "end_exclusive": "017A7",
+          "bytes": 1,
+          "predecessor": "00",
+          "target": "08",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "017A8",
+          "end_exclusive": "017A9",
+          "bytes": 1,
+          "predecessor": "00",
+          "target": "0B",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "017E0",
+          "end_exclusive": "017E1",
+          "bytes": 1,
+          "predecessor": "0C",
+          "target": "00",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "017E2",
+          "end_exclusive": "017E3",
+          "bytes": 1,
+          "predecessor": "0B",
+          "target": "00",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01E3E",
+          "end_exclusive": "01E3F",
+          "bytes": 1,
+          "predecessor": "3B",
+          "target": "3E",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EBB",
+          "end_exclusive": "01EBD",
+          "bytes": 2,
+          "predecessor": "1B86",
+          "target": "1200",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EC1",
+          "end_exclusive": "01EC4",
+          "bytes": 3,
+          "predecessor": "000018",
+          "target": "27956D",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EC6",
+          "end_exclusive": "01EC7",
+          "bytes": 1,
+          "predecessor": "1F",
+          "target": "17",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EC8",
+          "end_exclusive": "01ECF",
+          "bytes": 7,
+          "predecessor": "0D002622E18404",
+          "target": "9503252148001F",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F44",
+          "end_exclusive": "01F48",
+          "bytes": 4,
+          "predecessor": "DD6DB679",
+          "target": "B0768982",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F4C",
+          "end_exclusive": "01F50",
+          "bytes": 4,
+          "predecessor": "FA7AFA7A",
+          "target": "DD6DDD6D",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F54",
+          "end_exclusive": "01F5C",
+          "bytes": 8,
+          "predecessor": "CE8ECE8EE69AE69A",
+          "target": "0000000000000000",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01FCA",
+          "end_exclusive": "01FCE",
+          "bytes": 4,
+          "predecessor": "FFE0FFE0",
+          "target": "00000000",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "181E2",
+          "end_exclusive": "181E3",
+          "bytes": 1,
+          "predecessor": "0F",
+          "target": "10",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        }
+      ],
+      "noncompared_state": "Other WRAM is not declared equal. Only 1700..179F is classified as native sound workspace and 16B5 as the ROM-decoded native target bank; all other differing addresses remain causally unresolved. SPC/DSP independently verified through native transfer checks."
+    },
+    {
+      "left": "predecessor_victory",
+      "right": "target_victory",
+      "comparison": "explicit_semantic_regions_not_whole_machine_equality",
+      "exact_regions": [
+        {
+          "start": "00000",
+          "end_exclusive": "01200",
+          "purpose": "persistent_gameplay_inventory_field"
+        },
+        {
+          "start": "015F0",
+          "end_exclusive": "015F4",
+          "purpose": "battle_command_result"
+        },
+        {
+          "start": "16000",
+          "end_exclusive": "18000",
+          "purpose": "battle_actor_state"
+        },
+        {
+          "start": "1FF00",
+          "end_exclusive": "20000",
+          "purpose": "private_context_scope"
+        }
+      ],
+      "commands": [
+        "01810F4F",
+        "01830F4F",
+        "01830F4F",
+        "01960F2F",
+        "01B20F6F",
+        "01DB0F2F",
+        "01FA0F6F",
+        "F0FA0F6F",
+        "011D0F6F",
+        "01100F6F"
+      ],
+      "exact_lifecycle_events": 6,
+      "final_music": "10",
+      "private_context_cleared": true,
+      "full_wram_changed_bytes": 39,
+      "exact_changed_ranges": [
+        {
+          "start": "012F5",
+          "end_exclusive": "012F6",
+          "bytes": 1,
+          "predecessor": "78",
+          "target": "69",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "016B5",
+          "end_exclusive": "016B6",
+          "bytes": 1,
+          "predecessor": "04",
+          "target": "24",
+          "classification": "verified_ROM_decoded_native_JSL_bank"
+        },
+        {
+          "start": "016CE",
+          "end_exclusive": "016CF",
+          "bytes": 1,
+          "predecessor": "40",
+          "target": "56",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "0176C",
+          "end_exclusive": "01770",
+          "bytes": 4,
+          "predecessor": "E69AC8AF",
+          "target": "00000000",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "0178A",
+          "end_exclusive": "0178E",
+          "bytes": 4,
+          "predecessor": "180CE214",
+          "target": "00000000",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01E33",
+          "end_exclusive": "01E34",
+          "bytes": 1,
+          "predecessor": "92",
+          "target": "65",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01E43",
+          "end_exclusive": "01E44",
+          "bytes": 1,
+          "predecessor": "3B",
+          "target": "3E",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EB1",
+          "end_exclusive": "01EB2",
+          "bytes": 1,
+          "predecessor": "55",
+          "target": "BF",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EC3",
+          "end_exclusive": "01EC4",
+          "bytes": 1,
+          "predecessor": "0E",
+          "target": "48",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EC8",
+          "end_exclusive": "01EC9",
+          "bytes": 1,
+          "predecessor": "08",
+          "target": "25",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01ECC",
+          "end_exclusive": "01ECE",
+          "bytes": 2,
+          "predecessor": "E784",
+          "target": "0C85",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EE2",
+          "end_exclusive": "01EE3",
+          "bytes": 1,
+          "predecessor": "FA",
+          "target": "91",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EF2",
+          "end_exclusive": "01EF3",
+          "bytes": 1,
+          "predecessor": "3E",
+          "target": "3B",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F00",
+          "end_exclusive": "01F01",
+          "bytes": 1,
+          "predecessor": "5D",
+          "target": "63",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F0F",
+          "end_exclusive": "01F13",
+          "bytes": 4,
+          "predecessor": "22000012",
+          "target": "203E8900",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F54",
+          "end_exclusive": "01F5C",
+          "bytes": 8,
+          "predecessor": "CE8ECE8EE69AE69A",
+          "target": "0000000000000000",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01FCA",
+          "end_exclusive": "01FCE",
+          "bytes": 4,
+          "predecessor": "FFE0FFE0",
+          "target": "00000000",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "18022",
+          "end_exclusive": "18023",
+          "bytes": 1,
+          "predecessor": "E9",
+          "target": "FE",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "181E2",
+          "end_exclusive": "181E3",
+          "bytes": 1,
+          "predecessor": "A7",
+          "target": "BC",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        }
+      ],
+      "noncompared_state": "Other WRAM is not declared equal. Only 1700..179F is classified as native sound workspace and 16B5 as the ROM-decoded native target bank; all other differing addresses remain causally unresolved. SPC/DSP independently verified through native transfer checks."
+    },
+    {
+      "left": "predecessor_revisit",
+      "right": "target_revisit",
+      "comparison": "explicit_semantic_regions_not_whole_machine_equality",
+      "exact_regions": [
+        {
+          "start": "00000",
+          "end_exclusive": "01200",
+          "purpose": "persistent_gameplay_inventory_field"
+        },
+        {
+          "start": "015F0",
+          "end_exclusive": "015F4",
+          "purpose": "battle_command_result"
+        },
+        {
+          "start": "16000",
+          "end_exclusive": "18000",
+          "purpose": "battle_actor_state"
+        },
+        {
+          "start": "1FF00",
+          "end_exclusive": "20000",
+          "purpose": "private_context_scope"
+        }
+      ],
+      "commands": [],
+      "exact_lifecycle_events": 1,
+      "final_music": "10",
+      "private_context_cleared": true,
+      "full_wram_changed_bytes": 41,
+      "exact_changed_ranges": [
+        {
+          "start": "012F5",
+          "end_exclusive": "012F6",
+          "bytes": 1,
+          "predecessor": "6C",
+          "target": "5D",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "016B5",
+          "end_exclusive": "016B6",
+          "bytes": 1,
+          "predecessor": "04",
+          "target": "24",
+          "classification": "verified_ROM_decoded_native_JSL_bank"
+        },
+        {
+          "start": "016CE",
+          "end_exclusive": "016CF",
+          "bytes": 1,
+          "predecessor": "40",
+          "target": "56",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "0176C",
+          "end_exclusive": "01770",
+          "bytes": 4,
+          "predecessor": "E69AC8AF",
+          "target": "00000000",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "0178A",
+          "end_exclusive": "0178E",
+          "bytes": 4,
+          "predecessor": "180CE214",
+          "target": "00000000",
+          "classification": "native_sound_workspace"
+        },
+        {
+          "start": "01E33",
+          "end_exclusive": "01E34",
+          "bytes": 1,
+          "predecessor": "92",
+          "target": "65",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01E43",
+          "end_exclusive": "01E44",
+          "bytes": 1,
+          "predecessor": "3B",
+          "target": "3E",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EB1",
+          "end_exclusive": "01EB2",
+          "bytes": 1,
+          "predecessor": "55",
+          "target": "BF",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EC3",
+          "end_exclusive": "01EC4",
+          "bytes": 1,
+          "predecessor": "0E",
+          "target": "48",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EC8",
+          "end_exclusive": "01EC9",
+          "bytes": 1,
+          "predecessor": "08",
+          "target": "25",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01ECC",
+          "end_exclusive": "01ECE",
+          "bytes": 2,
+          "predecessor": "E784",
+          "target": "0C85",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01ED8",
+          "end_exclusive": "01ED9",
+          "bytes": 1,
+          "predecessor": "14",
+          "target": "44",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EE3",
+          "end_exclusive": "01EE4",
+          "bytes": 1,
+          "predecessor": "41",
+          "target": "9A",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01EF3",
+          "end_exclusive": "01EF4",
+          "bytes": 1,
+          "predecessor": "3E",
+          "target": "3B",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F00",
+          "end_exclusive": "01F01",
+          "bytes": 1,
+          "predecessor": "10",
+          "target": "2C",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F0F",
+          "end_exclusive": "01F13",
+          "bytes": 4,
+          "predecessor": "22000012",
+          "target": "203E8900",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01F54",
+          "end_exclusive": "01F5C",
+          "bytes": 8,
+          "predecessor": "CE8ECE8EE69AE69A",
+          "target": "0000000000000000",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "01FCA",
+          "end_exclusive": "01FCE",
+          "bytes": 4,
+          "predecessor": "FFE0FFE0",
+          "target": "00000000",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "18022",
+          "end_exclusive": "18024",
+          "bytes": 2,
+          "predecessor": "F473",
+          "target": "0972",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        },
+        {
+          "start": "181E2",
+          "end_exclusive": "181E3",
+          "bytes": 1,
+          "predecessor": "A7",
+          "target": "BC",
+          "classification": "unresolved_native_or_timing_residual_no_cause_claim"
+        }
+      ],
+      "noncompared_state": "Other WRAM is not declared equal. Only 1700..179F is classified as native sound workspace and 16B5 as the ROM-decoded native target bank; all other differing addresses remain causally unresolved. SPC/DSP independently verified through native transfer checks."
+    }
+  ],
+  "semantic_negative_guards": [
+    {
+      "case": "sequence",
+      "status": "REJECTED",
+      "reason": "request03 exact native sequence"
+    },
+    {
+      "case": "driver",
+      "status": "REJECTED",
+      "reason": "request03 driver"
+    },
+    {
+      "case": "fixed_sample",
+      "status": "REJECTED",
+      "reason": "request03 fixed_samples"
+    },
+    {
+      "case": "sample",
+      "status": "REJECTED",
+      "reason": "request03 resolved sample content"
+    },
+    {
+      "case": "loop",
+      "status": "REJECTED",
+      "reason": "request03 metadata content"
+    },
+    {
+      "case": "tuning",
+      "status": "REJECTED",
+      "reason": "request03 metadata content"
+    },
+    {
+      "case": "ADSR",
+      "status": "REJECTED",
+      "reason": "request03 metadata content"
+    },
+    {
+      "case": "port_payload",
+      "status": "REJECTED",
+      "reason": "request03 exact native sequence"
+    },
+    {
+      "case": "port_ack",
+      "status": "REJECTED",
+      "reason": "request03 handshake/terminator"
+    },
+    {
+      "case": "caller_live_stack",
+      "status": "REJECTED",
+      "reason": "request03 live stack"
+    },
+    {
+      "case": "wrapper_A",
+      "status": "REJECTED",
+      "reason": "wrapper2_entry ABI a"
+    },
+    {
+      "case": "wrapper_P",
+      "status": "REJECTED",
+      "reason": "wrapper2_entry ABI ps"
+    },
+    {
+      "case": "wrapper_live_stack",
+      "status": "REJECTED",
+      "reason": "wrapper2_entry unexpected bytes 01F1E"
+    },
+    {
+      "case": "wrapper_context_write",
+      "status": "REJECTED",
+      "reason": "wrapper2_entry unexpected bytes 1FF04"
+    },
+    {
+      "case": "wrapper_wrong_song",
+      "status": "REJECTED",
+      "reason": "wrapper2_entry only Song02 to30 rewrite"
+    },
+    {
+      "case": "wrapper_extra_write",
+      "status": "REJECTED",
+      "reason": "wrapper2_entry exact wrapper writes"
+    },
+    {
+      "case": "paired_A",
+      "status": "REJECTED",
+      "reason": "paired native boundary ABI a"
+    },
+    {
+      "case": "paired_gameplay_byte",
+      "status": "REJECTED",
+      "reason": "paired WRAM request03_before unexpected bytes 00045"
+    }
+  ],
+  "limits": [
+    "Bounded prepared-state/input replays; no full-story traversal or Unit10 production approval.",
+    "Native sequence/sample transfer and routing checked; no new human listening or musical approval.",
+    "Supplied core and runner hashes verified; exact source-to-binary runtime-core provenance remains unproved.",
+    "Diagnostic guard mutations and combat/equipment fixtures are declared separately from natural approach input.",
+    "SPC/DSP execution and native sound workspace may differ after different songs or elapsed CPU cycles; no whole-machine equality claim.",
+    "Synthetic accepted-phase=05 guard target emitted 1377 unresolved uninitialized-read diagnostics; all other selected cases emitted zero. Its captured CPU/live-stack/delegation boundary passed; diagnostic-free execution is not claimed.",
+    "Whole-lifecycle WRAM differs by 65/67/39/41 bytes for defeat/escape/victory/revisit pairs. Exact ranges and values are reported. Unknown residuals are not attributed to sound or timing without proof."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "rs1-unit9-sheraha-music-build-evidence-v1",
+  "builder_sha256": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b",
+  "test_source_sha256": "44feb1b8cbe1aa02aa119b89d92a37091407f08d353f217b9b1ca612cd601c97",
+  "output_sha256": "737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248",
+  "fresh_builds": [
+    {
+      "mode": "normal",
+      "build": {
+        "status": "built",
+        "output_sha256": "737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248",
+        "wrapper_bytes": 296,
+        "changed_bytes": 292
+      },
+      "verify": {
+        "status": "verified",
+        "output_sha256": "737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248",
+        "wrapper_bytes": 296,
+        "changed_bytes": 292
+      },
+      "manifest_sha256": "ae6fc1c2c7628a63fedf19e3feb6d20c254908d8d2fa825e00c8e03f47d957ad"
+    },
+    {
+      "mode": "optimized",
+      "build": {
+        "status": "built",
+        "output_sha256": "737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248",
+        "wrapper_bytes": 296,
+        "changed_bytes": 292
+      },
+      "verify": {
+        "status": "verified",
+        "output_sha256": "737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248",
+        "wrapper_bytes": 296,
+        "changed_bytes": 292
+      },
+      "manifest_sha256": "ae6fc1c2c7628a63fedf19e3feb6d20c254908d8d2fa825e00c8e03f47d957ad"
+    }
+  ],
+  "tests": {
+    "test_methods": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cpu_model_cases": {
+      "accepted": 530,
+      "rejected": 115
+    },
+    "builder_sha256": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b",
+    "test_source_sha256": "44feb1b8cbe1aa02aa119b89d92a37091407f08d353f217b9b1ca612cd601c97",
+    "boundary": "Instruction-semantic native E=0 model; not hardware cycle/interrupt or live event proof"
+  },
+  "wrapper_bytes": 296,
+  "changed_bytes": 292,
+  "changed_original_offsets": [
+    "007FDC",
+    "007FDD",
+    "007FDE",
+    "007FDF",
+    "0ED39F"
+  ],
+  "new_ram_bytes": 0,
+  "capacity": {
+    "temporary_ff_pocket_start": 1179652,
+    "temporary_ff_pocket_bytes": 512,
+    "consumed_bytes": 296,
+    "remaining_reserved_ff_bytes": 216,
+    "predecessor_512_bytes_verified_all_ff": true,
+    "scope": "Temporary Unit9 proof pocket only; no final Unit8/Unit10 production layout claim"
+  },
+  "preservation": {
+    "accepted_song30": true,
+    "sound_region": true,
+    "native_escape": true,
+    "only_hook_bank_and_checksum_original_changes": true
+  },
+  "boundary": "Static/opcode-model checks; live provenance, native transfer and outcome routing checked separately."
+}

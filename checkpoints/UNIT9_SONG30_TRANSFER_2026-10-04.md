@@ -1,8 +1,8 @@
 # Unit9 checkpoint — Song0x30 native transfer/selection — 2026-10-04
 
-**採用済み4声payloadの原版65816転送・明示request seam選曲がbounded PASS。後続の固定payload4声/2loop再生も限定PASS。自然なシェラハ戦選曲は未確認。Unit9継続、Unit10別途明示承認。**
+**採用済み4声payloadの原版65816転送・明示request seam選曲がbounded PASS。後続の固定payload4声/2loop再生も限定PASS。後続の自然開始/lifecycleも限定確認（診断例外1件）。Unit9継続、Unit10別途明示承認。**
 
-- 新fixtureは2MiB、SHA-256 `8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77`。
+- transfer段階fixtureは2MiB、SHA-256 `8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77`。
 - predecessorは`2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7`。前段Magic/通常SAVEの既存結果はそのfixtureの履歴として維持し、新fixtureの全ゲーム回帰とはしない。
 - hex0x30（decimal48）の未使用slotへdata-only登録。実登録3bytes＋checksum4bytes、追加sequence/length3566bytes。hook0/newRAM0/BRR複製0、既存曲置換0、音の調整0。
 - 2回build byte一致、72 builder negatives、4主要native process/17requests/全exit0/診断0、10 runtime semantic negatives、normal/optimized Python verify-only PASS。
@@ -30,9 +30,9 @@ metadata開始は04:84C6（静的候補84C5を訂正）。portはDB04の04:2140.
 
 各portable command、input/source/runtime hashes、cold/warm条件、packet/metadata/ABI検査とnegative controlsはconfirmed/JSONに記録。toolsは標準Pythonと既存runtimeで動く。ROM/SPC/MSS/raw RAM/packet/PNG/runtimeをrepoへ置かない。所定の新規workへ生成し、保存証拠はfixture/checkerの`--verify-only`で確認する。
 
-## 次の限定作業と承認境界
+## 転送時点の次候補と承認境界（後続結果は下記）
 
-固定payloadのnative SPC側4声/control/pitch/KON/KOFF/2回loop復帰は下記の限定範囲で確認済み。次に、自然なシェラハ戦開始・終了/逃走/再入での選曲とfield音楽復帰を限定接続する。音色・tempo・balanceの追加調整、推定8声化、既存曲置換はしない。差異があれば原因と採用済み音への影響を報告し、勝手に音を変えて合わせない。
+固定payloadのnative SPC側4声/control/pitch/KON/KOFF/2回loop復帰は下記の限定範囲で確認済み。当時の次候補だった自然なシェラハ戦開始・終了/逃走/再入での選曲とfield音楽復帰は下記の後続結果へ進んだ。音色・tempo・balanceの追加調整、推定8声化、既存曲置換はしない。差異があれば原因と採用済み音への影響を報告し、勝手に音を変えて合わせない。
 
 長いdungeonの逐次歩行はユーザー指摘で停止済み。Magicの正常map間伝播・連続story・全actor演出、他party/入口/中断、production legacy RAM変換、全体回帰は未確認のまま保持する。今回の転送PASSで完了基準を緩めず、Unit9全体PASSとしない。Unit10最終実装・最終配置・BPS releaseは別途明示承認。
 
@@ -46,4 +46,16 @@ metadata開始は04:84C6（静的候補84C5を訂正）。portはDB04の04:2140.
 
 cold titleでは約93秒/frame5603で原版次曲へ移るため2loop不足。そこまでの1loop prefixは一致し、原版上位voice SFXはmusic4声を奪っていない。約62msのtiming差はscene動作として区別。coldと途中field試行は手動停止で完走PASSに含めない。初期180frame API探索はexit0/診断3060、主要fieldは0であり原因修正を主張しない。
 
-正本：既存confirmedのplayback追記、`research/evidence/UNIT9_SONG30_PLAYBACK_2026-10-04.json`、`tools/run_song30_playback.py`、`tools/unit9_song30_playback.lua`、`tools/check_song30_playback.py`。新たな聴感承認/PCM一致、自然battle routing、全ゲーム回帰の主張はない。次は既存pending-originと正しいVM開始callを条件とする最小選曲接続を検証し、原版field曲復帰を保持する。Unit10境界は不変。
+正本：既存confirmedのplayback追記、`research/evidence/UNIT9_SONG30_PLAYBACK_2026-10-04.json`、`tools/run_song30_playback.py`、`tools/unit9_song30_playback.lua`、`tools/check_song30_playback.py`。新たな聴感承認/PCM一致、自然battle routing、全ゲーム回帰の主張はない。この後の最小選曲接続は下記の範囲で確認済み。Unit10境界は不変。
+
+## 最新：自然なシェラハ開始/lifecycle（2026-10-04）
+
+自然なシェラハ開始選曲/lifecycleを限定確認（診断例外1件あり）。通常A→承諾で曲30、勝利1D→field10とE4一個、通常ID7D逃走→field10/非報酬、敗北12→init/title18、逃走後再承諾で30再始動。新296-byte wrapper/newRAM0、original追加差分call先bank1byte＋checksum4。2MiB候補SHA-256 `737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248`。
+
+original VM call1D:D39Cのtarget04:8004→24:8004。nativepending-origin/所有event/scope5A04/VM top80BC/start request一致時だけ1701の02→30を行い原版serviceへ委譲。前置8C/top8085とfield復帰/top807Bは不変。元1703の4F/6Fを保持。原版VMがA上位にtarget address上位を残すため80xx配置を使いfull-width ABIを保つ。24:8004は検証済み空きpocketの一時PoC配置で最終配置採用ではない。
+
+59完了実行、57native services、21候補/前段guard対照、decline/idle66artifact完全一致。7 modeltest methods/645cases、18 evidence negatives、normal/-O saved検査。主要17実行は診断0。scope不一致guard（FF11=05）の候補1本だけ1377診断、前段0。初発00126F等でPC/timestampは現logにない。機能境界のCPU/live stack/保護WRAM一致と区別し、未解決として残す。victory/escape/defeat/revisit最終WRAM残値差は全件列挙、転送時間による可能性と因果確定は区別する。
+
+初期mapAA stateは既存native06CD warp＋approachのlineage。新warp/長い歩行なし。勝利は非zeroHP50/max40000、逃走は初期耐久/stats/RNGの明示fixture。主経路music request/PC/結果/B8/E4は強制しない。通常曲02対照は同dispatchからcontextを除いた限定比較で、自然な通常敵接触ではない。歴史的parent backup/全story/他party入口/中断/全体回帰/production未確認は維持。
+
+正本 `research/confirmed/SFC_UNIT9_SHERAHA_MUSIC_ROUTING_2026-10-04.md` と3 evidence JSON（BUILD/CASES/RUNTIME）。新source4＋独立test1。次はこのscope不一致guardの同保存状態・同FF11変更を保持し、初発PCとsetup/source履歴だけを小さく比較して診断原因を特定する。広い診断掃討やUnit10には進まない。
