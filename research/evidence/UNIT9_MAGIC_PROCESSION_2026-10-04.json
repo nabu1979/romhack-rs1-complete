@@ -1,0 +1,3814 @@
+{
+  "status": "SIX_OFFICIAL_STAGGERED_DEPARTURES_AND_HELD_CONTROL_VERIFIED",
+  "source_manifest_sha256": "403c65662951caf0b037236a254d6c93b81632baedd91af82ab139fa6c49dc4c",
+  "offline": {
+    "status": "OFFLINE_SIX_CONTROLLER_AND_GATEWAY_VERIFIED",
+    "builds": {
+      "candidate": {
+        "sha256": "726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb",
+        "controller_bytes": 3050,
+        "scene_bytes": 329,
+        "gateway_bytes": 1019,
+        "script_end": 50123,
+        "sentinel": 50086
+      },
+      "control": {
+        "sha256": "f2030e08135462e10540ce1666e0e2a2d71262c8d18d41d326f4d5fbaa3d942d",
+        "controller_bytes": 1252,
+        "scene_bytes": 329,
+        "gateway_bytes": 1019,
+        "script_end": 50123,
+        "sentinel": 50086
+      }
+    },
+    "negative_cases": 258,
+    "actor_local_busy_proven": true,
+    "native_runtime_not_simulated": true
+  },
+  "fresh_own_ROM_prefix": {
+    "candidate": {
+      "result": "FRESH_OWN_ROM_ROUTE_ENTRY_BEFORE_FIRST_PUMP",
+      "frame": 1321,
+      "scheduler": 13,
+      "gfx_reload": 1,
+      "native47": 36,
+      "native4a": 12,
+      "rom_sha256": "726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb",
+      "entry_sha256": "517935f6d21acf0cfb083e489c967e91ff724b0250ea282a42091e0f1883e351",
+      "entry_ram_sha256": "d0e7f285901b15e40daaa446d147cdccbf58d5119402ddd20a362ab9b72b2337",
+      "own_prefix_updates": 336
+    },
+    "control": {
+      "result": "FRESH_OWN_ROM_ROUTE_ENTRY_BEFORE_FIRST_PUMP",
+      "frame": 1321,
+      "scheduler": 13,
+      "gfx_reload": 1,
+      "native47": 36,
+      "native4a": 12,
+      "rom_sha256": "f2030e08135462e10540ce1666e0e2a2d71262c8d18d41d326f4d5fbaa3d942d",
+      "entry_sha256": "517935f6d21acf0cfb083e489c967e91ff724b0250ea282a42091e0f1883e351",
+      "entry_ram_sha256": "d0e7f285901b15e40daaa446d147cdccbf58d5119402ddd20a362ab9b72b2337",
+      "own_prefix_updates": 336
+    }
+  },
+  "runtime": {
+    "candidate": {
+      "result": "SIX_OFFICIAL_ROUTES_NATIVE_HIDE_POSITIVE_RETURN",
+      "pumps": 344,
+      "frames": 344,
+      "writes": 465034,
+      "publications": 22,
+      "increments": 60,
+      "hide_writes": 12,
+      "oam_f0_writes": 4416,
+      "hide_dma": 546,
+      "nmi": 344,
+      "rti": 344,
+      "after_rti": 344,
+      "irq": 0,
+      "min_sp": 7861,
+      "calls": 2752,
+      "returns": 4816,
+      "owned_calls": 2064,
+      "actors": {
+        "07": {
+          "publications": [
+            {
+              "actor": 7,
+              "slot": 1,
+              "update": 182,
+              "xy": "794A",
+              "command": "32",
+              "cursor": 1
+            },
+            {
+              "actor": 7,
+              "slot": 2,
+              "update": 214,
+              "xy": "774A",
+              "command": "12",
+              "cursor": 2
+            },
+            {
+              "actor": 7,
+              "slot": 3,
+              "update": 246,
+              "xy": "774C",
+              "command": "32",
+              "cursor": 3
+            },
+            {
+              "actor": 7,
+              "slot": 4,
+              "update": 278,
+              "xy": "754C",
+              "command": "14",
+              "cursor": 4
+            },
+            {
+              "actor": 7,
+              "slot": 5,
+              "update": 342,
+              "xy": "7550",
+              "command": "02",
+              "cursor": 5
+            }
+          ],
+          "unit_steps": [
+            {
+              "actor": 7,
+              "n": 1,
+              "update": 182,
+              "address": 4405,
+              "before": 121,
+              "value": 120,
+              "pc": 116093
+            },
+            {
+              "actor": 7,
+              "n": 2,
+              "update": 191,
+              "address": 4405,
+              "before": 120,
+              "value": 119,
+              "pc": 116093
+            },
+            {
+              "actor": 7,
+              "n": 3,
+              "update": 214,
+              "address": 4406,
+              "before": 74,
+              "value": 75,
+              "pc": 115873
+            },
+            {
+              "actor": 7,
+              "n": 4,
+              "update": 223,
+              "address": 4406,
+              "before": 75,
+              "value": 76,
+              "pc": 115873
+            },
+            {
+              "actor": 7,
+              "n": 5,
+              "update": 246,
+              "address": 4405,
+              "before": 119,
+              "value": 118,
+              "pc": 116093
+            },
+            {
+              "actor": 7,
+              "n": 6,
+              "update": 255,
+              "address": 4405,
+              "before": 118,
+              "value": 117,
+              "pc": 116093
+            },
+            {
+              "actor": 7,
+              "n": 7,
+              "update": 278,
+              "address": 4406,
+              "before": 76,
+              "value": 77,
+              "pc": 115873
+            },
+            {
+              "actor": 7,
+              "n": 8,
+              "update": 287,
+              "address": 4406,
+              "before": 77,
+              "value": 78,
+              "pc": 115873
+            },
+            {
+              "actor": 7,
+              "n": 9,
+              "update": 303,
+              "address": 4406,
+              "before": 78,
+              "value": 79,
+              "pc": 115873
+            },
+            {
+              "actor": 7,
+              "n": 10,
+              "update": 319,
+              "address": 4406,
+              "before": 79,
+              "value": 80,
+              "pc": 115873
+            }
+          ],
+          "hide_updates": [
+            342,
+            342
+          ],
+          "first_oam_update": 343,
+          "first_dma_update": 344
+        },
+        "08": {
+          "publications": [
+            {
+              "actor": 8,
+              "slot": 1,
+              "update": 38,
+              "xy": "794B",
+              "command": "34",
+              "cursor": 1
+            },
+            {
+              "actor": 8,
+              "slot": 2,
+              "update": 102,
+              "xy": "754B",
+              "command": "16",
+              "cursor": 2
+            },
+            {
+              "actor": 8,
+              "slot": 3,
+              "update": 198,
+              "xy": "7551",
+              "command": "02",
+              "cursor": 3
+            }
+          ],
+          "unit_steps": [
+            {
+              "actor": 8,
+              "n": 1,
+              "update": 38,
+              "address": 4407,
+              "before": 121,
+              "value": 120,
+              "pc": 116093
+            },
+            {
+              "actor": 8,
+              "n": 2,
+              "update": 47,
+              "address": 4407,
+              "before": 120,
+              "value": 119,
+              "pc": 116093
+            },
+            {
+              "actor": 8,
+              "n": 3,
+              "update": 63,
+              "address": 4407,
+              "before": 119,
+              "value": 118,
+              "pc": 116093
+            },
+            {
+              "actor": 8,
+              "n": 4,
+              "update": 79,
+              "address": 4407,
+              "before": 118,
+              "value": 117,
+              "pc": 116093
+            },
+            {
+              "actor": 8,
+              "n": 5,
+              "update": 102,
+              "address": 4408,
+              "before": 75,
+              "value": 76,
+              "pc": 115873
+            },
+            {
+              "actor": 8,
+              "n": 6,
+              "update": 111,
+              "address": 4408,
+              "before": 76,
+              "value": 77,
+              "pc": 115873
+            },
+            {
+              "actor": 8,
+              "n": 7,
+              "update": 127,
+              "address": 4408,
+              "before": 77,
+              "value": 78,
+              "pc": 115873
+            },
+            {
+              "actor": 8,
+              "n": 8,
+              "update": 143,
+              "address": 4408,
+              "before": 78,
+              "value": 79,
+              "pc": 115873
+            },
+            {
+              "actor": 8,
+              "n": 9,
+              "update": 159,
+              "address": 4408,
+              "before": 79,
+              "value": 80,
+              "pc": 115873
+            },
+            {
+              "actor": 8,
+              "n": 10,
+              "update": 175,
+              "address": 4408,
+              "before": 80,
+              "value": 81,
+              "pc": 115873
+            }
+          ],
+          "hide_updates": [
+            198,
+            198
+          ],
+          "first_oam_update": 199,
+          "first_dma_update": 200
+        },
+        "09": {
+          "publications": [
+            {
+              "actor": 9,
+              "slot": 1,
+              "update": 110,
+              "xy": "794C",
+              "command": "34",
+              "cursor": 1
+            },
+            {
+              "actor": 9,
+              "slot": 2,
+              "update": 174,
+              "xy": "754C",
+              "command": "16",
+              "cursor": 2
+            },
+            {
+              "actor": 9,
+              "slot": 3,
+              "update": 270,
+              "xy": "7552",
+              "command": "02",
+              "cursor": 3
+            }
+          ],
+          "unit_steps": [
+            {
+              "actor": 9,
+              "n": 1,
+              "update": 110,
+              "address": 4409,
+              "before": 121,
+              "value": 120,
+              "pc": 116093
+            },
+            {
+              "actor": 9,
+              "n": 2,
+              "update": 119,
+              "address": 4409,
+              "before": 120,
+              "value": 119,
+              "pc": 116093
+            },
+            {
+              "actor": 9,
+              "n": 3,
+              "update": 135,
+              "address": 4409,
+              "before": 119,
+              "value": 118,
+              "pc": 116093
+            },
+            {
+              "actor": 9,
+              "n": 4,
+              "update": 151,
+              "address": 4409,
+              "before": 118,
+              "value": 117,
+              "pc": 116093
+            },
+            {
+              "actor": 9,
+              "n": 5,
+              "update": 174,
+              "address": 4410,
+              "before": 76,
+              "value": 77,
+              "pc": 115873
+            },
+            {
+              "actor": 9,
+              "n": 6,
+              "update": 183,
+              "address": 4410,
+              "before": 77,
+              "value": 78,
+              "pc": 115873
+            },
+            {
+              "actor": 9,
+              "n": 7,
+              "update": 199,
+              "address": 4410,
+              "before": 78,
+              "value": 79,
+              "pc": 115873
+            },
+            {
+              "actor": 9,
+              "n": 8,
+              "update": 215,
+              "address": 4410,
+              "before": 79,
+              "value": 80,
+              "pc": 115873
+            },
+            {
+              "actor": 9,
+              "n": 9,
+              "update": 231,
+              "address": 4410,
+              "before": 80,
+              "value": 81,
+              "pc": 115873
+            },
+            {
+              "actor": 9,
+              "n": 10,
+              "update": 247,
+              "address": 4410,
+              "before": 81,
+              "value": 82,
+              "pc": 115873
+            }
+          ],
+          "hide_updates": [
+            270,
+            270
+          ],
+          "first_oam_update": 271,
+          "first_dma_update": 272
+        },
+        "0A": {
+          "publications": [
+            {
+              "actor": 10,
+              "slot": 1,
+              "update": 2,
+              "xy": "714A",
+              "command": "42",
+              "cursor": 1
+            },
+            {
+              "actor": 10,
+              "slot": 2,
+              "update": 34,
+              "xy": "734A",
+              "command": "12",
+              "cursor": 2
+            },
+            {
+              "actor": 10,
+              "slot": 3,
+              "update": 66,
+              "xy": "734C",
+              "command": "42",
+              "cursor": 3
+            },
+            {
+              "actor": 10,
+              "slot": 4,
+              "update": 98,
+              "xy": "754C",
+              "command": "14",
+              "cursor": 4
+            },
+            {
+              "actor": 10,
+              "slot": 5,
+              "update": 162,
+              "xy": "7550",
+              "command": "02",
+              "cursor": 5
+            }
+          ],
+          "unit_steps": [
+            {
+              "actor": 10,
+              "n": 1,
+              "update": 2,
+              "address": 4411,
+              "before": 113,
+              "value": 114,
+              "pc": 116207
+            },
+            {
+              "actor": 10,
+              "n": 2,
+              "update": 11,
+              "address": 4411,
+              "before": 114,
+              "value": 115,
+              "pc": 116207
+            },
+            {
+              "actor": 10,
+              "n": 3,
+              "update": 34,
+              "address": 4412,
+              "before": 74,
+              "value": 75,
+              "pc": 115873
+            },
+            {
+              "actor": 10,
+              "n": 4,
+              "update": 43,
+              "address": 4412,
+              "before": 75,
+              "value": 76,
+              "pc": 115873
+            },
+            {
+              "actor": 10,
+              "n": 5,
+              "update": 66,
+              "address": 4411,
+              "before": 115,
+              "value": 116,
+              "pc": 116207
+            },
+            {
+              "actor": 10,
+              "n": 6,
+              "update": 75,
+              "address": 4411,
+              "before": 116,
+              "value": 117,
+              "pc": 116207
+            },
+            {
+              "actor": 10,
+              "n": 7,
+              "update": 98,
+              "address": 4412,
+              "before": 76,
+              "value": 77,
+              "pc": 115873
+            },
+            {
+              "actor": 10,
+              "n": 8,
+              "update": 107,
+              "address": 4412,
+              "before": 77,
+              "value": 78,
+              "pc": 115873
+            },
+            {
+              "actor": 10,
+              "n": 9,
+              "update": 123,
+              "address": 4412,
+              "before": 78,
+              "value": 79,
+              "pc": 115873
+            },
+            {
+              "actor": 10,
+              "n": 10,
+              "update": 139,
+              "address": 4412,
+              "before": 79,
+              "value": 80,
+              "pc": 115873
+            }
+          ],
+          "hide_updates": [
+            162,
+            162
+          ],
+          "first_oam_update": 163,
+          "first_dma_update": 164
+        },
+        "0B": {
+          "publications": [
+            {
+              "actor": 11,
+              "slot": 1,
+              "update": 146,
+              "xy": "714B",
+              "command": "44",
+              "cursor": 1
+            },
+            {
+              "actor": 11,
+              "slot": 2,
+              "update": 210,
+              "xy": "754B",
+              "command": "16",
+              "cursor": 2
+            },
+            {
+              "actor": 11,
+              "slot": 3,
+              "update": 306,
+              "xy": "7551",
+              "command": "02",
+              "cursor": 3
+            }
+          ],
+          "unit_steps": [
+            {
+              "actor": 11,
+              "n": 1,
+              "update": 146,
+              "address": 4413,
+              "before": 113,
+              "value": 114,
+              "pc": 116207
+            },
+            {
+              "actor": 11,
+              "n": 2,
+              "update": 155,
+              "address": 4413,
+              "before": 114,
+              "value": 115,
+              "pc": 116207
+            },
+            {
+              "actor": 11,
+              "n": 3,
+              "update": 171,
+              "address": 4413,
+              "before": 115,
+              "value": 116,
+              "pc": 116207
+            },
+            {
+              "actor": 11,
+              "n": 4,
+              "update": 187,
+              "address": 4413,
+              "before": 116,
+              "value": 117,
+              "pc": 116207
+            },
+            {
+              "actor": 11,
+              "n": 5,
+              "update": 210,
+              "address": 4414,
+              "before": 75,
+              "value": 76,
+              "pc": 115873
+            },
+            {
+              "actor": 11,
+              "n": 6,
+              "update": 219,
+              "address": 4414,
+              "before": 76,
+              "value": 77,
+              "pc": 115873
+            },
+            {
+              "actor": 11,
+              "n": 7,
+              "update": 235,
+              "address": 4414,
+              "before": 77,
+              "value": 78,
+              "pc": 115873
+            },
+            {
+              "actor": 11,
+              "n": 8,
+              "update": 251,
+              "address": 4414,
+              "before": 78,
+              "value": 79,
+              "pc": 115873
+            },
+            {
+              "actor": 11,
+              "n": 9,
+              "update": 267,
+              "address": 4414,
+              "before": 79,
+              "value": 80,
+              "pc": 115873
+            },
+            {
+              "actor": 11,
+              "n": 10,
+              "update": 283,
+              "address": 4414,
+              "before": 80,
+              "value": 81,
+              "pc": 115873
+            }
+          ],
+          "hide_updates": [
+            306,
+            306
+          ],
+          "first_oam_update": 307,
+          "first_dma_update": 308
+        },
+        "0C": {
+          "publications": [
+            {
+              "actor": 12,
+              "slot": 1,
+              "update": 74,
+              "xy": "714C",
+              "command": "44",
+              "cursor": 1
+            },
+            {
+              "actor": 12,
+              "slot": 2,
+              "update": 138,
+              "xy": "754C",
+              "command": "16",
+              "cursor": 2
+            },
+            {
+              "actor": 12,
+              "slot": 3,
+              "update": 234,
+              "xy": "7552",
+              "command": "02",
+              "cursor": 3
+            }
+          ],
+          "unit_steps": [
+            {
+              "actor": 12,
+              "n": 1,
+              "update": 74,
+              "address": 4415,
+              "before": 113,
+              "value": 114,
+              "pc": 116207
+            },
+            {
+              "actor": 12,
+              "n": 2,
+              "update": 83,
+              "address": 4415,
+              "before": 114,
+              "value": 115,
+              "pc": 116207
+            },
+            {
+              "actor": 12,
+              "n": 3,
+              "update": 99,
+              "address": 4415,
+              "before": 115,
+              "value": 116,
+              "pc": 116207
+            },
+            {
+              "actor": 12,
+              "n": 4,
+              "update": 115,
+              "address": 4415,
+              "before": 116,
+              "value": 117,
+              "pc": 116207
+            },
+            {
+              "actor": 12,
+              "n": 5,
+              "update": 138,
+              "address": 4416,
+              "before": 76,
+              "value": 77,
+              "pc": 115873
+            },
+            {
+              "actor": 12,
+              "n": 6,
+              "update": 147,
+              "address": 4416,
+              "before": 77,
+              "value": 78,
+              "pc": 115873
+            },
+            {
+              "actor": 12,
+              "n": 7,
+              "update": 163,
+              "address": 4416,
+              "before": 78,
+              "value": 79,
+              "pc": 115873
+            },
+            {
+              "actor": 12,
+              "n": 8,
+              "update": 179,
+              "address": 4416,
+              "before": 79,
+              "value": 80,
+              "pc": 115873
+            },
+            {
+              "actor": 12,
+              "n": 9,
+              "update": 195,
+              "address": 4416,
+              "before": 80,
+              "value": 81,
+              "pc": 115873
+            },
+            {
+              "actor": 12,
+              "n": 10,
+              "update": 211,
+              "address": 4416,
+              "before": 81,
+              "value": 82,
+              "pc": 115873
+            }
+          ],
+          "hide_updates": [
+            234,
+            234
+          ],
+          "first_oam_update": 235,
+          "first_dma_update": 236
+        }
+      },
+      "snapshots": [
+        {
+          "name": "entry",
+          "update": 0,
+          "writes": 0
+        },
+        {
+          "name": "actor_0A_boundary_1",
+          "update": 2,
+          "writes": 3454
+        },
+        {
+          "name": "actor_0A_boundary_2",
+          "update": 34,
+          "writes": 50452
+        },
+        {
+          "name": "actor_08_boundary_1",
+          "update": 38,
+          "writes": 55884
+        },
+        {
+          "name": "actor_0A_boundary_3",
+          "update": 66,
+          "writes": 97561
+        },
+        {
+          "name": "actor_0C_boundary_1",
+          "update": 74,
+          "writes": 109309
+        },
+        {
+          "name": "actor_0A_boundary_4",
+          "update": 98,
+          "writes": 144163
+        },
+        {
+          "name": "actor_08_boundary_2",
+          "update": 102,
+          "writes": 150234
+        },
+        {
+          "name": "actor_09_boundary_1",
+          "update": 110,
+          "writes": 161984
+        },
+        {
+          "name": "actor_0C_boundary_2",
+          "update": 138,
+          "writes": 202594
+        },
+        {
+          "name": "actor_0B_boundary_1",
+          "update": 146,
+          "writes": 214539
+        },
+        {
+          "name": "actor_0A_boundary_5",
+          "update": 162,
+          "writes": 238079
+        },
+        {
+          "name": "actor_09_boundary_2",
+          "update": 174,
+          "writes": 255045
+        },
+        {
+          "name": "actor_07_boundary_1",
+          "update": 182,
+          "writes": 266262
+        },
+        {
+          "name": "middle_formation",
+          "update": 182,
+          "writes": 266405
+        },
+        {
+          "name": "actor_08_boundary_3",
+          "update": 198,
+          "writes": 288335
+        },
+        {
+          "name": "actor_0B_boundary_2",
+          "update": 210,
+          "writes": 304085
+        },
+        {
+          "name": "actor_07_boundary_2",
+          "update": 214,
+          "writes": 309253
+        },
+        {
+          "name": "actor_0C_boundary_3",
+          "update": 234,
+          "writes": 336767
+        },
+        {
+          "name": "actor_07_boundary_3",
+          "update": 246,
+          "writes": 351291
+        },
+        {
+          "name": "actor_09_boundary_3",
+          "update": 270,
+          "writes": 380822
+        },
+        {
+          "name": "actor_07_boundary_4",
+          "update": 278,
+          "writes": 389922
+        },
+        {
+          "name": "actor_0B_boundary_3",
+          "update": 306,
+          "writes": 423413
+        },
+        {
+          "name": "actor_07_boundary_5",
+          "update": 342,
+          "writes": 462687
+        },
+        {
+          "name": "final",
+          "update": 344,
+          "writes": 465034
+        }
+      ],
+      "raw_before_errors": 0,
+      "all_WRAM_replayed": true,
+      "NMI_duration_max": 9136
+    },
+    "control": {
+      "result": "EQUAL_WINDOW_HELD_CONTROL_RETURN",
+      "pumps": 344,
+      "frames": 344,
+      "writes": 508118,
+      "publications": 0,
+      "increments": 0,
+      "hide_writes": 0,
+      "oam_f0_writes": 0,
+      "hide_dma": 0,
+      "nmi": 344,
+      "rti": 344,
+      "after_rti": 344,
+      "irq": 0,
+      "min_sp": 7861,
+      "calls": 2752,
+      "returns": 4816,
+      "owned_calls": 2064,
+      "actors": {
+        "07": {
+          "publications": [],
+          "unit_steps": [],
+          "hide_updates": [],
+          "first_oam_update": null,
+          "first_dma_update": null
+        },
+        "08": {
+          "publications": [],
+          "unit_steps": [],
+          "hide_updates": [],
+          "first_oam_update": null,
+          "first_dma_update": null
+        },
+        "09": {
+          "publications": [],
+          "unit_steps": [],
+          "hide_updates": [],
+          "first_oam_update": null,
+          "first_dma_update": null
+        },
+        "0A": {
+          "publications": [],
+          "unit_steps": [],
+          "hide_updates": [],
+          "first_oam_update": null,
+          "first_dma_update": null
+        },
+        "0B": {
+          "publications": [],
+          "unit_steps": [],
+          "hide_updates": [],
+          "first_oam_update": null,
+          "first_dma_update": null
+        },
+        "0C": {
+          "publications": [],
+          "unit_steps": [],
+          "hide_updates": [],
+          "first_oam_update": null,
+          "first_dma_update": null
+        }
+      },
+      "snapshots": [
+        {
+          "name": "entry",
+          "update": 0,
+          "writes": 0
+        },
+        {
+          "name": "middle_formation",
+          "update": 182,
+          "writes": 269305
+        },
+        {
+          "name": "final",
+          "update": 344,
+          "writes": 508118
+        }
+      ],
+      "raw_before_errors": 0,
+      "all_WRAM_replayed": true,
+      "NMI_duration_max": 9136
+    }
+  },
+  "epilogue_closures": {
+    "candidate": {
+      "result": "NATIVE_CALLER_EPILOGUE_CLOSED_ZERO_PUMPS",
+      "frames": 0,
+      "writes": 0,
+      "sp": 7949,
+      "a": 41984,
+      "x": 0,
+      "y": 0,
+      "p": 160
+    },
+    "control": {
+      "result": "NATIVE_CALLER_EPILOGUE_CLOSED_ZERO_PUMPS",
+      "frames": 0,
+      "writes": 0,
+      "sp": 7949,
+      "a": 41984,
+      "x": 0,
+      "y": 0,
+      "p": 160
+    }
+  },
+  "renderer_retention_source_sha256": "b05b8aed52261364ce6b9e55eaa86255abead9fd1b5b85d8f123967c81d6af74",
+  "renderer_retention_context": {
+    "candidate": {
+      "018B0": {
+        "rendered_actor": 7,
+        "actor_y": 80,
+        "hero_y": 74,
+        "pc": "01DA06",
+        "update": 342,
+        "owner": "ordinary",
+        "before": 208,
+        "value": 207,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 7,
+          "actor_y": 80,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 342,
+          "owner": "ordinary",
+          "before": 206,
+          "value": 208,
+          "computed_word": 208
+        }
+      },
+      "01A9A": {
+        "rendered_actor": 9,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 269,
+        "owner": "ordinary",
+        "before": 3,
+        "value": 3,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 269,
+          "owner": "ordinary",
+          "before": 143,
+          "value": 240,
+          "computed_word": 240
+        }
+      },
+      "01A9B": {
+        "rendered_actor": 9,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 269,
+        "owner": "ordinary",
+        "before": 107,
+        "value": 107,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 269,
+          "owner": "ordinary",
+          "before": 143,
+          "value": 240,
+          "computed_word": 240
+        }
+      },
+      "01A9E": {
+        "rendered_actor": 9,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 269,
+        "owner": "ordinary",
+        "before": 2,
+        "value": 2,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 269,
+          "owner": "ordinary",
+          "before": 143,
+          "value": 240,
+          "computed_word": 240
+        }
+      },
+      "01A9F": {
+        "rendered_actor": 9,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 269,
+        "owner": "ordinary",
+        "before": 107,
+        "value": 107,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 269,
+          "owner": "ordinary",
+          "before": 143,
+          "value": 240,
+          "computed_word": 240
+        }
+      },
+      "01ACA": {
+        "rendered_actor": 12,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 233,
+        "owner": "ordinary",
+        "before": 3,
+        "value": 3,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 233,
+          "owner": "ordinary",
+          "before": 150,
+          "value": 240,
+          "computed_word": 240
+        }
+      },
+      "01ACB": {
+        "rendered_actor": 12,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 233,
+        "owner": "ordinary",
+        "before": 107,
+        "value": 107,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 233,
+          "owner": "ordinary",
+          "before": 150,
+          "value": 240,
+          "computed_word": 240
+        }
+      },
+      "01ACE": {
+        "rendered_actor": 12,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 233,
+        "owner": "ordinary",
+        "before": 2,
+        "value": 2,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 233,
+          "owner": "ordinary",
+          "before": 150,
+          "value": 240,
+          "computed_word": 240
+        }
+      },
+      "01ACF": {
+        "rendered_actor": 12,
+        "actor_y": 82,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 233,
+        "owner": "ordinary",
+        "before": 107,
+        "value": 107,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 82,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 233,
+          "owner": "ordinary",
+          "before": 150,
+          "value": 240,
+          "computed_word": 240
+        }
+      }
+    },
+    "control": {
+      "018B0": {
+        "rendered_actor": 12,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DA06",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 144,
+        "value": 143,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01A9A": {
+        "rendered_actor": 9,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 2,
+        "value": 2,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01A9B": {
+        "rendered_actor": 9,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 43,
+        "value": 43,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01A9E": {
+        "rendered_actor": 9,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 3,
+        "value": 3,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01A9F": {
+        "rendered_actor": 9,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 43,
+        "value": 43,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 9,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01ACA": {
+        "rendered_actor": 12,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 2,
+        "value": 2,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01ACB": {
+        "rendered_actor": 12,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFD0",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 43,
+        "value": 43,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01ACE": {
+        "rendered_actor": 12,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 3,
+        "value": 3,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      },
+      "01ACF": {
+        "rendered_actor": 12,
+        "actor_y": 76,
+        "hero_y": 74,
+        "pc": "01DFF5",
+        "update": 344,
+        "owner": "ordinary",
+        "before": 43,
+        "value": 43,
+        "most_recent_Y_initialization": {
+          "rendered_actor": 12,
+          "actor_y": 76,
+          "hero_y": 74,
+          "pc": "01D958",
+          "update": 344,
+          "owner": "ordinary",
+          "before": 127,
+          "value": 144,
+          "computed_word": 144
+        }
+      }
+    }
+  },
+  "ledger_actor_note": "Ordinary actor column is scheduler context; renderer actor is reconstructed from DP00 and OAM destination, not that column.",
+  "retained_observer_failures": [
+    {
+      "directory": "prefix_candidate",
+      "accepted": false,
+      "mode": "prefix",
+      "ROM_sha256": "726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb",
+      "runner_exit_code": 124,
+      "diagnostic_count": 0,
+      "result": null,
+      "actual_setup_writes": 0,
+      "departure_updates": 0,
+      "reason": "Lua tuple serialization parse error before any emulation callback"
+    },
+    {
+      "directory": "prefix_candidate_fixed",
+      "accepted": false,
+      "mode": "prefix",
+      "ROM_sha256": "726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb",
+      "runner_exit_code": 0,
+      "diagnostic_count": 0,
+      "result": {
+        "result": "FAIL_FRAME_TIMEOUT",
+        "frame": 1200,
+        "scheduler": 21,
+        "gfx_reload": 1,
+        "native47": 20,
+        "native4a": 4
+      },
+      "actual_setup_writes": 130,
+      "departure_updates": 0,
+      "reason": "Combined prefix observer inherited approach-only1200frame ceiling; firstwake at985 plus336 requires separate phase bound"
+    },
+    {
+      "directory": "prefix_control",
+      "accepted": false,
+      "mode": "prefix",
+      "ROM_sha256": "f2030e08135462e10540ce1666e0e2a2d71262c8d18d41d326f4d5fbaa3d942d",
+      "runner_exit_code": 0,
+      "diagnostic_count": 0,
+      "result": {
+        "result": "FAIL_FRAME_TIMEOUT",
+        "frame": 1200,
+        "scheduler": 21,
+        "gfx_reload": 1,
+        "native47": 20,
+        "native4a": 4
+      },
+      "actual_setup_writes": 130,
+      "departure_updates": 0,
+      "reason": "Combined prefix observer inherited approach-only1200frame ceiling; firstwake at985 plus336 requires separate phase bound"
+    }
+  ],
+  "paired_differences": 99,
+  "actual_writer_attribution": [
+    {
+      "address": "01135",
+      "candidate": "80",
+      "control": "79",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "462728",
+        "address": "01135",
+        "before": "75",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "342",
+        "owner": "owned",
+        "actor": "07"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "01136",
+      "candidate": "80",
+      "control": "4A",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "462729",
+        "address": "01136",
+        "before": "50",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "342",
+        "owner": "owned",
+        "actor": "07"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "01137",
+      "candidate": "80",
+      "control": "79",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "288389",
+        "address": "01137",
+        "before": "75",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "198",
+        "owner": "owned",
+        "actor": "08"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "01138",
+      "candidate": "80",
+      "control": "4B",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "288390",
+        "address": "01138",
+        "before": "51",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "198",
+        "owner": "owned",
+        "actor": "08"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "01139",
+      "candidate": "80",
+      "control": "79",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "380889",
+        "address": "01139",
+        "before": "75",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "270",
+        "owner": "owned",
+        "actor": "09"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0113A",
+      "candidate": "80",
+      "control": "4C",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "380890",
+        "address": "0113A",
+        "before": "52",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "270",
+        "owner": "owned",
+        "actor": "09"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0113B",
+      "candidate": "80",
+      "control": "71",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "238165",
+        "address": "0113B",
+        "before": "75",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "162",
+        "owner": "owned",
+        "actor": "0A"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0113C",
+      "candidate": "80",
+      "control": "4A",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "238166",
+        "address": "0113C",
+        "before": "50",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "162",
+        "owner": "owned",
+        "actor": "0A"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0113D",
+      "candidate": "80",
+      "control": "71",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "423512",
+        "address": "0113D",
+        "before": "75",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "306",
+        "owner": "owned",
+        "actor": "0B"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0113E",
+      "candidate": "80",
+      "control": "4B",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "423513",
+        "address": "0113E",
+        "before": "51",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "306",
+        "owner": "owned",
+        "actor": "0B"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0113F",
+      "candidate": "80",
+      "control": "71",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "336885",
+        "address": "0113F",
+        "before": "75",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "234",
+        "owner": "owned",
+        "actor": "0C"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "01140",
+      "candidate": "80",
+      "control": "4C",
+      "category": "actor coordinates",
+      "candidate_writer": {
+        "seq": "336886",
+        "address": "01140",
+        "before": "52",
+        "value": "80",
+        "nextpc": "01:C43D",
+        "tick": "234",
+        "owner": "owned",
+        "actor": "0C"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0116C",
+      "candidate": "08",
+      "control": "01",
+      "category": "native cursor",
+      "candidate_writer": {
+        "seq": "462731",
+        "address": "0116C",
+        "before": "05",
+        "value": "08",
+        "nextpc": "01:C455",
+        "tick": "342",
+        "owner": "owned",
+        "actor": "07"
+      },
+      "control_writer": {
+        "seq": "1875",
+        "address": "0116C",
+        "before": "00",
+        "value": "01",
+        "nextpc": "01:C3D3",
+        "tick": "1",
+        "owner": "owned",
+        "actor": "07"
+      }
+    },
+    {
+      "address": "0116D",
+      "candidate": "06",
+      "control": "01",
+      "category": "native cursor",
+      "candidate_writer": {
+        "seq": "288392",
+        "address": "0116D",
+        "before": "03",
+        "value": "06",
+        "nextpc": "01:C455",
+        "tick": "198",
+        "owner": "owned",
+        "actor": "08"
+      },
+      "control_writer": {
+        "seq": "1889",
+        "address": "0116D",
+        "before": "00",
+        "value": "01",
+        "nextpc": "01:C3D3",
+        "tick": "1",
+        "owner": "owned",
+        "actor": "08"
+      }
+    },
+    {
+      "address": "0116E",
+      "candidate": "06",
+      "control": "01",
+      "category": "native cursor",
+      "candidate_writer": {
+        "seq": "380892",
+        "address": "0116E",
+        "before": "03",
+        "value": "06",
+        "nextpc": "01:C455",
+        "tick": "270",
+        "owner": "owned",
+        "actor": "09"
+      },
+      "control_writer": {
+        "seq": "1903",
+        "address": "0116E",
+        "before": "00",
+        "value": "01",
+        "nextpc": "01:C3D3",
+        "tick": "1",
+        "owner": "owned",
+        "actor": "09"
+      }
+    },
+    {
+      "address": "0116F",
+      "candidate": "08",
+      "control": "01",
+      "category": "native cursor",
+      "candidate_writer": {
+        "seq": "238168",
+        "address": "0116F",
+        "before": "05",
+        "value": "08",
+        "nextpc": "01:C455",
+        "tick": "162",
+        "owner": "owned",
+        "actor": "0A"
+      },
+      "control_writer": {
+        "seq": "1917",
+        "address": "0116F",
+        "before": "00",
+        "value": "01",
+        "nextpc": "01:C3D3",
+        "tick": "1",
+        "owner": "owned",
+        "actor": "0A"
+      }
+    },
+    {
+      "address": "01170",
+      "candidate": "06",
+      "control": "01",
+      "category": "native cursor",
+      "candidate_writer": {
+        "seq": "423515",
+        "address": "01170",
+        "before": "03",
+        "value": "06",
+        "nextpc": "01:C455",
+        "tick": "306",
+        "owner": "owned",
+        "actor": "0B"
+      },
+      "control_writer": {
+        "seq": "1931",
+        "address": "01170",
+        "before": "00",
+        "value": "01",
+        "nextpc": "01:C3D3",
+        "tick": "1",
+        "owner": "owned",
+        "actor": "0B"
+      }
+    },
+    {
+      "address": "01171",
+      "candidate": "06",
+      "control": "01",
+      "category": "native cursor",
+      "candidate_writer": {
+        "seq": "336888",
+        "address": "01171",
+        "before": "03",
+        "value": "06",
+        "nextpc": "01:C455",
+        "tick": "234",
+        "owner": "owned",
+        "actor": "0C"
+      },
+      "control_writer": {
+        "seq": "1945",
+        "address": "01171",
+        "before": "00",
+        "value": "01",
+        "nextpc": "01:C3D3",
+        "tick": "1",
+        "owner": "owned",
+        "actor": "0C"
+      }
+    },
+    {
+      "address": "018B0",
+      "candidate": "CF",
+      "control": "8F",
+      "category": "retained ordinary renderer screen-Y workspace",
+      "candidate_writer": {
+        "seq": "461522",
+        "address": "018B0",
+        "before": "D0",
+        "value": "CF",
+        "nextpc": "01:DA06",
+        "tick": "342",
+        "owner": "ordinary",
+        "actor": "0D"
+      },
+      "control_writer": {
+        "seq": "507545",
+        "address": "018B0",
+        "before": "90",
+        "value": "8F",
+        "nextpc": "01:DA06",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A70",
+      "candidate": "F0",
+      "control": "B8",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464438",
+        "address": "01A70",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3F7",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507120",
+        "address": "01A70",
+        "before": "B8",
+        "value": "B8",
+        "nextpc": "01:DF5E",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A71",
+      "candidate": "F0",
+      "control": "6F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464439",
+        "address": "01A71",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FA",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507121",
+        "address": "01A71",
+        "before": "6F",
+        "value": "6F",
+        "nextpc": "01:DF63",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A74",
+      "candidate": "F0",
+      "control": "C0",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464440",
+        "address": "01A74",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FF",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507124",
+        "address": "01A74",
+        "before": "C0",
+        "value": "C0",
+        "nextpc": "01:DF81",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A75",
+      "candidate": "F0",
+      "control": "6F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464441",
+        "address": "01A75",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E402",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507128",
+        "address": "01A75",
+        "before": "6F",
+        "value": "6F",
+        "nextpc": "01:DF99",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A78",
+      "candidate": "F0",
+      "control": "B8",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464442",
+        "address": "01A78",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E407",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507131",
+        "address": "01A78",
+        "before": "B8",
+        "value": "B8",
+        "nextpc": "01:DFB3",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A79",
+      "candidate": "F0",
+      "control": "77",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464443",
+        "address": "01A79",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40A",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507132",
+        "address": "01A79",
+        "before": "77",
+        "value": "77",
+        "nextpc": "01:DFC0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A7C",
+      "candidate": "F0",
+      "control": "C0",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464444",
+        "address": "01A7C",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40F",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507135",
+        "address": "01A7C",
+        "before": "C0",
+        "value": "C0",
+        "nextpc": "01:DFDD",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A7D",
+      "candidate": "F0",
+      "control": "77",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464445",
+        "address": "01A7D",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E412",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507136",
+        "address": "01A7D",
+        "before": "77",
+        "value": "77",
+        "nextpc": "01:DFE5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A80",
+      "candidate": "F0",
+      "control": "B8",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464455",
+        "address": "01A80",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3F7",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507214",
+        "address": "01A80",
+        "before": "B8",
+        "value": "B8",
+        "nextpc": "01:DF5E",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A81",
+      "candidate": "F0",
+      "control": "7F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464456",
+        "address": "01A81",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FA",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507215",
+        "address": "01A81",
+        "before": "7F",
+        "value": "7F",
+        "nextpc": "01:DF63",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A84",
+      "candidate": "F0",
+      "control": "C0",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464457",
+        "address": "01A84",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FF",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507218",
+        "address": "01A84",
+        "before": "C0",
+        "value": "C0",
+        "nextpc": "01:DF81",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A85",
+      "candidate": "F0",
+      "control": "7F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464458",
+        "address": "01A85",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E402",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507222",
+        "address": "01A85",
+        "before": "7F",
+        "value": "7F",
+        "nextpc": "01:DF99",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A88",
+      "candidate": "F0",
+      "control": "B8",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464459",
+        "address": "01A88",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E407",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507225",
+        "address": "01A88",
+        "before": "B8",
+        "value": "B8",
+        "nextpc": "01:DFB3",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A89",
+      "candidate": "F0",
+      "control": "87",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464460",
+        "address": "01A89",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40A",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507226",
+        "address": "01A89",
+        "before": "87",
+        "value": "87",
+        "nextpc": "01:DFC0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A8C",
+      "candidate": "F0",
+      "control": "C0",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464461",
+        "address": "01A8C",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40F",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507229",
+        "address": "01A8C",
+        "before": "C0",
+        "value": "C0",
+        "nextpc": "01:DFDD",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A8D",
+      "candidate": "F0",
+      "control": "87",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464462",
+        "address": "01A8D",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E412",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507230",
+        "address": "01A8D",
+        "before": "87",
+        "value": "87",
+        "nextpc": "01:DFE5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A90",
+      "candidate": "F0",
+      "control": "B8",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464472",
+        "address": "01A90",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3F7",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507308",
+        "address": "01A90",
+        "before": "B8",
+        "value": "B8",
+        "nextpc": "01:DF5E",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A91",
+      "candidate": "F0",
+      "control": "8F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464473",
+        "address": "01A91",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FA",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507309",
+        "address": "01A91",
+        "before": "8F",
+        "value": "8F",
+        "nextpc": "01:DF63",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A94",
+      "candidate": "F0",
+      "control": "C0",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464474",
+        "address": "01A94",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FF",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507312",
+        "address": "01A94",
+        "before": "C0",
+        "value": "C0",
+        "nextpc": "01:DF81",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A95",
+      "candidate": "F0",
+      "control": "8F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464475",
+        "address": "01A95",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E402",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507316",
+        "address": "01A95",
+        "before": "8F",
+        "value": "8F",
+        "nextpc": "01:DF99",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A98",
+      "candidate": "F0",
+      "control": "B8",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464476",
+        "address": "01A98",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E407",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507319",
+        "address": "01A98",
+        "before": "B8",
+        "value": "B8",
+        "nextpc": "01:DFB3",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A99",
+      "candidate": "F0",
+      "control": "97",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464477",
+        "address": "01A99",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40A",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507320",
+        "address": "01A99",
+        "before": "97",
+        "value": "97",
+        "nextpc": "01:DFC0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A9A",
+      "candidate": "03",
+      "control": "02",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "379243",
+        "address": "01A9A",
+        "before": "03",
+        "value": "03",
+        "nextpc": "01:DFD0",
+        "tick": "269",
+        "owner": "ordinary",
+        "actor": "1F"
+      },
+      "control_writer": {
+        "seq": "507321",
+        "address": "01A9A",
+        "before": "02",
+        "value": "02",
+        "nextpc": "01:DFD0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A9B",
+      "candidate": "6B",
+      "control": "2B",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "379244",
+        "address": "01A9B",
+        "before": "6B",
+        "value": "6B",
+        "nextpc": "01:DFD0",
+        "tick": "269",
+        "owner": "ordinary",
+        "actor": "1F"
+      },
+      "control_writer": {
+        "seq": "507322",
+        "address": "01A9B",
+        "before": "2B",
+        "value": "2B",
+        "nextpc": "01:DFD0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A9C",
+      "candidate": "F0",
+      "control": "C0",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464478",
+        "address": "01A9C",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40F",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507323",
+        "address": "01A9C",
+        "before": "C0",
+        "value": "C0",
+        "nextpc": "01:DFDD",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A9D",
+      "candidate": "F0",
+      "control": "97",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464479",
+        "address": "01A9D",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E412",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507324",
+        "address": "01A9D",
+        "before": "97",
+        "value": "97",
+        "nextpc": "01:DFE5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A9E",
+      "candidate": "02",
+      "control": "03",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "379247",
+        "address": "01A9E",
+        "before": "02",
+        "value": "02",
+        "nextpc": "01:DFF5",
+        "tick": "269",
+        "owner": "ordinary",
+        "actor": "1F"
+      },
+      "control_writer": {
+        "seq": "507325",
+        "address": "01A9E",
+        "before": "03",
+        "value": "03",
+        "nextpc": "01:DFF5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01A9F",
+      "candidate": "6B",
+      "control": "2B",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "379248",
+        "address": "01A9F",
+        "before": "6B",
+        "value": "6B",
+        "nextpc": "01:DFF5",
+        "tick": "269",
+        "owner": "ordinary",
+        "actor": "1F"
+      },
+      "control_writer": {
+        "seq": "507326",
+        "address": "01A9F",
+        "before": "2B",
+        "value": "2B",
+        "nextpc": "01:DFF5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AA0",
+      "candidate": "F0",
+      "control": "38",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464489",
+        "address": "01AA0",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3F7",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507402",
+        "address": "01AA0",
+        "before": "38",
+        "value": "38",
+        "nextpc": "01:DF5E",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AA1",
+      "candidate": "F0",
+      "control": "6F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464490",
+        "address": "01AA1",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FA",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507403",
+        "address": "01AA1",
+        "before": "6F",
+        "value": "6F",
+        "nextpc": "01:DF63",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AA4",
+      "candidate": "F0",
+      "control": "40",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464491",
+        "address": "01AA4",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FF",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507406",
+        "address": "01AA4",
+        "before": "40",
+        "value": "40",
+        "nextpc": "01:DF81",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AA5",
+      "candidate": "F0",
+      "control": "6F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464492",
+        "address": "01AA5",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E402",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507410",
+        "address": "01AA5",
+        "before": "6F",
+        "value": "6F",
+        "nextpc": "01:DF99",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AA8",
+      "candidate": "F0",
+      "control": "38",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464493",
+        "address": "01AA8",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E407",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507413",
+        "address": "01AA8",
+        "before": "38",
+        "value": "38",
+        "nextpc": "01:DFB3",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AA9",
+      "candidate": "F0",
+      "control": "77",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464494",
+        "address": "01AA9",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40A",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507414",
+        "address": "01AA9",
+        "before": "77",
+        "value": "77",
+        "nextpc": "01:DFC0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AAC",
+      "candidate": "F0",
+      "control": "40",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464495",
+        "address": "01AAC",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40F",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507417",
+        "address": "01AAC",
+        "before": "40",
+        "value": "40",
+        "nextpc": "01:DFDD",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AAD",
+      "candidate": "F0",
+      "control": "77",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464496",
+        "address": "01AAD",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E412",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507418",
+        "address": "01AAD",
+        "before": "77",
+        "value": "77",
+        "nextpc": "01:DFE5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AB0",
+      "candidate": "F0",
+      "control": "38",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464506",
+        "address": "01AB0",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3F7",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507496",
+        "address": "01AB0",
+        "before": "38",
+        "value": "38",
+        "nextpc": "01:DF5E",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AB1",
+      "candidate": "F0",
+      "control": "7F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464507",
+        "address": "01AB1",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FA",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507497",
+        "address": "01AB1",
+        "before": "7F",
+        "value": "7F",
+        "nextpc": "01:DF63",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AB4",
+      "candidate": "F0",
+      "control": "40",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464508",
+        "address": "01AB4",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FF",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507500",
+        "address": "01AB4",
+        "before": "40",
+        "value": "40",
+        "nextpc": "01:DF81",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AB5",
+      "candidate": "F0",
+      "control": "7F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464509",
+        "address": "01AB5",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E402",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507504",
+        "address": "01AB5",
+        "before": "7F",
+        "value": "7F",
+        "nextpc": "01:DF99",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AB8",
+      "candidate": "F0",
+      "control": "38",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464510",
+        "address": "01AB8",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E407",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507507",
+        "address": "01AB8",
+        "before": "38",
+        "value": "38",
+        "nextpc": "01:DFB3",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AB9",
+      "candidate": "F0",
+      "control": "87",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464511",
+        "address": "01AB9",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40A",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507508",
+        "address": "01AB9",
+        "before": "87",
+        "value": "87",
+        "nextpc": "01:DFC0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ABC",
+      "candidate": "F0",
+      "control": "40",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464512",
+        "address": "01ABC",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40F",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507511",
+        "address": "01ABC",
+        "before": "40",
+        "value": "40",
+        "nextpc": "01:DFDD",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ABD",
+      "candidate": "F0",
+      "control": "87",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464513",
+        "address": "01ABD",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E412",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507512",
+        "address": "01ABD",
+        "before": "87",
+        "value": "87",
+        "nextpc": "01:DFE5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AC0",
+      "candidate": "F0",
+      "control": "38",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464523",
+        "address": "01AC0",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3F7",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507590",
+        "address": "01AC0",
+        "before": "38",
+        "value": "38",
+        "nextpc": "01:DF5E",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AC1",
+      "candidate": "F0",
+      "control": "8F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464524",
+        "address": "01AC1",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FA",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507591",
+        "address": "01AC1",
+        "before": "8F",
+        "value": "8F",
+        "nextpc": "01:DF63",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AC4",
+      "candidate": "F0",
+      "control": "40",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464525",
+        "address": "01AC4",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E3FF",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507594",
+        "address": "01AC4",
+        "before": "40",
+        "value": "40",
+        "nextpc": "01:DF81",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AC5",
+      "candidate": "F0",
+      "control": "8F",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464526",
+        "address": "01AC5",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E402",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507598",
+        "address": "01AC5",
+        "before": "8F",
+        "value": "8F",
+        "nextpc": "01:DF99",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AC8",
+      "candidate": "F0",
+      "control": "38",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464527",
+        "address": "01AC8",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E407",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507601",
+        "address": "01AC8",
+        "before": "38",
+        "value": "38",
+        "nextpc": "01:DFB3",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01AC9",
+      "candidate": "F0",
+      "control": "97",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464528",
+        "address": "01AC9",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40A",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507602",
+        "address": "01AC9",
+        "before": "97",
+        "value": "97",
+        "nextpc": "01:DFC0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ACA",
+      "candidate": "03",
+      "control": "02",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "334241",
+        "address": "01ACA",
+        "before": "03",
+        "value": "03",
+        "nextpc": "01:DFD0",
+        "tick": "233",
+        "owner": "ordinary",
+        "actor": "0B"
+      },
+      "control_writer": {
+        "seq": "507603",
+        "address": "01ACA",
+        "before": "02",
+        "value": "02",
+        "nextpc": "01:DFD0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ACB",
+      "candidate": "6B",
+      "control": "2B",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "334242",
+        "address": "01ACB",
+        "before": "6B",
+        "value": "6B",
+        "nextpc": "01:DFD0",
+        "tick": "233",
+        "owner": "ordinary",
+        "actor": "0B"
+      },
+      "control_writer": {
+        "seq": "507604",
+        "address": "01ACB",
+        "before": "2B",
+        "value": "2B",
+        "nextpc": "01:DFD0",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ACC",
+      "candidate": "F0",
+      "control": "40",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464529",
+        "address": "01ACC",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E40F",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507605",
+        "address": "01ACC",
+        "before": "40",
+        "value": "40",
+        "nextpc": "01:DFDD",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ACD",
+      "candidate": "F0",
+      "control": "97",
+      "category": "native OAM coordinates",
+      "candidate_writer": {
+        "seq": "464530",
+        "address": "01ACD",
+        "before": "F0",
+        "value": "F0",
+        "nextpc": "01:E412",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      },
+      "control_writer": {
+        "seq": "507606",
+        "address": "01ACD",
+        "before": "97",
+        "value": "97",
+        "nextpc": "01:DFE5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ACE",
+      "candidate": "02",
+      "control": "03",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "334245",
+        "address": "01ACE",
+        "before": "02",
+        "value": "02",
+        "nextpc": "01:DFF5",
+        "tick": "233",
+        "owner": "ordinary",
+        "actor": "0B"
+      },
+      "control_writer": {
+        "seq": "507607",
+        "address": "01ACE",
+        "before": "03",
+        "value": "03",
+        "nextpc": "01:DFF5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ACF",
+      "candidate": "6B",
+      "control": "2B",
+      "category": "retained hidden native OAM tile/attribute",
+      "candidate_writer": {
+        "seq": "334246",
+        "address": "01ACF",
+        "before": "6B",
+        "value": "6B",
+        "nextpc": "01:DFF5",
+        "tick": "233",
+        "owner": "ordinary",
+        "actor": "0B"
+      },
+      "control_writer": {
+        "seq": "507608",
+        "address": "01ACF",
+        "before": "2B",
+        "value": "2B",
+        "nextpc": "01:DFF5",
+        "tick": "344",
+        "owner": "ordinary",
+        "actor": "15"
+      }
+    },
+    {
+      "address": "01ED7",
+      "candidate": "80",
+      "control": "01",
+      "category": "dead transient stack",
+      "candidate_writer": {
+        "seq": "464926",
+        "address": "01ED7",
+        "before": "FC",
+        "value": "80",
+        "nextpc": "21:FC7F",
+        "tick": "344",
+        "owner": "owned",
+        "actor": "19"
+      },
+      "control_writer": {
+        "seq": "508010",
+        "address": "01ED7",
+        "before": "FC",
+        "value": "01",
+        "nextpc": "21:FC7F",
+        "tick": "344",
+        "owner": "owned",
+        "actor": "19"
+      }
+    },
+    {
+      "address": "01ED8",
+      "candidate": "23",
+      "control": "21",
+      "category": "dead transient stack",
+      "candidate_writer": {
+        "seq": "464925",
+        "address": "01ED8",
+        "before": "21",
+        "value": "23",
+        "nextpc": "21:FC7C",
+        "tick": "344",
+        "owner": "owned",
+        "actor": "19"
+      },
+      "control_writer": {
+        "seq": "508009",
+        "address": "01ED8",
+        "before": "21",
+        "value": "21",
+        "nextpc": "21:FC7C",
+        "tick": "344",
+        "owner": "owned",
+        "actor": "19"
+      }
+    },
+    {
+      "address": "0A471",
+      "candidate": "30",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "278796",
+        "address": "0A471",
+        "before": "31",
+        "value": "30",
+        "nextpc": "01:C591",
+        "tick": "191",
+        "owner": "owned",
+        "actor": "07"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A472",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "321457",
+        "address": "0A472",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "223",
+        "owner": "owned",
+        "actor": "07"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A473",
+      "candidate": "30",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "362317",
+        "address": "0A473",
+        "before": "31",
+        "value": "30",
+        "nextpc": "01:C591",
+        "tick": "255",
+        "owner": "ordinary",
+        "actor": "07"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A474",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "438117",
+        "address": "0A474",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "319",
+        "owner": "owned",
+        "actor": "07"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A475",
+      "candidate": "02",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "462688",
+        "address": "0A475",
+        "before": "00",
+        "value": "02",
+        "nextpc": "21:D5C8",
+        "tick": "342",
+        "owner": "ordinary",
+        "actor": "11"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A481",
+      "candidate": "30",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "117151",
+        "address": "0A481",
+        "before": "31",
+        "value": "30",
+        "nextpc": "01:C591",
+        "tick": "79",
+        "owner": "owned",
+        "actor": "08"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A482",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "256554",
+        "address": "0A482",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "175",
+        "owner": "owned",
+        "actor": "08"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A483",
+      "candidate": "02",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "288336",
+        "address": "0A483",
+        "before": "00",
+        "value": "02",
+        "nextpc": "21:D739",
+        "tick": "198",
+        "owner": "ordinary",
+        "actor": "1E"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A491",
+      "candidate": "30",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "222403",
+        "address": "0A491",
+        "before": "31",
+        "value": "30",
+        "nextpc": "01:C591",
+        "tick": "151",
+        "owner": "owned",
+        "actor": "09"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A492",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "352675",
+        "address": "0A492",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "247",
+        "owner": "owned",
+        "actor": "09"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A493",
+      "candidate": "02",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "380823",
+        "address": "0A493",
+        "before": "00",
+        "value": "02",
+        "nextpc": "21:D8AA",
+        "tick": "270",
+        "owner": "ordinary",
+        "actor": "08"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4A1",
+      "candidate": "40",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "16550",
+        "address": "0A4A1",
+        "before": "41",
+        "value": "40",
+        "nextpc": "01:C603",
+        "tick": "11",
+        "owner": "owned",
+        "actor": "0A"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4A2",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "63862",
+        "address": "0A4A2",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "43",
+        "owner": "owned",
+        "actor": "0A"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4A3",
+      "candidate": "40",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "110722",
+        "address": "0A4A3",
+        "before": "41",
+        "value": "40",
+        "nextpc": "01:C603",
+        "tick": "75",
+        "owner": "owned",
+        "actor": "0A"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4A4",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "203992",
+        "address": "0A4A4",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "139",
+        "owner": "ordinary",
+        "actor": "0A"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4A5",
+      "candidate": "02",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "238080",
+        "address": "0A4A5",
+        "before": "00",
+        "value": "02",
+        "nextpc": "21:DAA1",
+        "tick": "162",
+        "owner": "ordinary",
+        "actor": "0A"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4B1",
+      "candidate": "40",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "273450",
+        "address": "0A4B1",
+        "before": "41",
+        "value": "40",
+        "nextpc": "01:C603",
+        "tick": "187",
+        "owner": "owned",
+        "actor": "0B"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4B2",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "396379",
+        "address": "0A4B2",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "283",
+        "owner": "owned",
+        "actor": "0B"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4B3",
+      "candidate": "02",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "423414",
+        "address": "0A4B3",
+        "before": "00",
+        "value": "02",
+        "nextpc": "21:DC12",
+        "tick": "306",
+        "owner": "ordinary",
+        "actor": "1C"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4C1",
+      "candidate": "40",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "168984",
+        "address": "0A4C1",
+        "before": "41",
+        "value": "40",
+        "nextpc": "01:C603",
+        "tick": "115",
+        "owner": "owned",
+        "actor": "0C"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4C2",
+      "candidate": "10",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "305815",
+        "address": "0A4C2",
+        "before": "11",
+        "value": "10",
+        "nextpc": "01:C4B5",
+        "tick": "211",
+        "owner": "owned",
+        "actor": "0C"
+      },
+      "control_writer": null
+    },
+    {
+      "address": "0A4C3",
+      "candidate": "02",
+      "control": "00",
+      "category": "route payload",
+      "candidate_writer": {
+        "seq": "336768",
+        "address": "0A4C3",
+        "before": "00",
+        "value": "02",
+        "nextpc": "21:DD83",
+        "tick": "234",
+        "owner": "ordinary",
+        "actor": "13"
+      },
+      "control_writer": null
+    }
+  ],
+  "limits": [
+    "Bounded artificial Unit9 endpoint probe only.",
+    "No041F/text,B8stage2,mapreload,fullstory,Unit9wholePASS,stableadoption,Unit10,commonhook,newpersistentRAM,orFFcontractchange.",
+    "Update344 is a failure ceiling and conditional prediction, not a success-only elapsed-time gate."
+  ]
+}

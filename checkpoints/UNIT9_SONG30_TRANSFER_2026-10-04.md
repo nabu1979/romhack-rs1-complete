@@ -211,3 +211,9 @@ Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragmen
 0Aの公式42,12,42,14,02 80 80,00を164updateの候補/holding対照で限定確認。全区間drain、native10歩、80:80とOAM/NMI配送、18byte差全帰属、両本体exit0/診断0。未実行tail/miss枝に限定したcross-ROM互換seamと、各自ROM finalからの0frame caller復帰を別々に検査。seam各8 before誤読はraw保持/derived再生、初回補助closure exit124はFAIL保持。normal/-O/親側出力一致、stable不変。
 
 詳細と再現は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節と `UNIT9_MAGIC_ONE_DEPARTURE_2026-10-04.json`。次は6人公式E4時間差/全routeの共有update設計。041F/台詞・全6並列退出・stage2/mapreload・自然storyは未完、Unit10別承認不変。
+
+## 2026-10-04：6人の公式時間差退出・344 update限定pair
+
+各自ROMの起床336更新から入った6人時間差退出pairを限定確認。344/344update、公式順のdelay・計60歩・全区間drain・6人の80:80/OAM/NMI、両本体/0frame epilogueはexit0/診断0。全WRAM write再生と99byte差のsource/writer帰属、normal/-O/親側検査一致。18B0と非表示OAM attribute残値は原版renderer寿命で閉じ、scratch/RAM契約は不変。初期observer準備FAIL3件を保持、native pairは一組。
+
+正本と再現は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節、`UNIT9_MAGIC_PROCESSION_2026-10-04.json`。次は既存13/30による台詞配置を最初10後・一度だけwindow生成・2行目維持で限定検証。337/041F/text→退出接続、B8=2/mapreload、自然story/full sceneは未完。stable4f091f…不変、Unit10別承認。

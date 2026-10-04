@@ -309,3 +309,26 @@ Temporary candidate `49a32d1dd24387c55b5e4deea6cc3d50c9381ea7d0662f11ea62d1a4c08
 証拠 `UNIT9_MAGIC_ONE_DEPARTURE_2026-10-04.json` SHA `3b206fe5e1b414afb1b8e92ae94d018c40e33199672a8c82877bd85959ff8046`、SOURCE SHA `76331cc76994e297018fa4e525582c8e6fe7533ed5e4544639106e949b42af2a`。tools8本 `tools/unit9_magic_one_departure/`、normal/-O/親側保存検査一致、69 offline negativesと原版11source spansを確認。checkerの --base/--legacy-state/--legacy-ram/--baseline/--candidate-seam/--control-seam/--candidate/--control/--candidate-close/--control-close/--failed-close/--source-contract/--original/--wsc/--output は全て明示指定。baseline、seam各側、route各側、closure各側と失敗補助のprivate保存directoryを渡す。source-contractは公開SOURCE JSON、base/stateは上記all-wake入力。replay.pyの各mode/CLIを使い、binary/raw ledger/画像/runtimeはrepoへ置かない。
 
 次は公式6人分のE4時間差/全routeを同じ共有updateで扱うための設計・新controller検査。既存40byte枠・scene-local接続で閉じる条件を確かめ、共通hook/新RAMが必要なら実装前に戻す。337/041F/text接続、6人並列退出、stage2/mapreload、自然story、全scene採用は未完。Unit9全体PASSやUnit10開始ではない。
+
+## 2026-10-04：6人の公式時間差退出・344 update限定pair
+
+公式queueをWSC原版から照合し、6人の時間差退出を候補/holding対照で限定確認。departure順は0A,08,0C,09,0B,07、leading00とE4×0..5に対応する初回releaseは2/38/74/110/146/182。各actorがbusyのときは自身のR/phaseだけを止め、他の人物のdelayを続ける。全6人各10tile、合計60 native steps、22 command publications、12 coordinate hide writesを確認した。各区間の補間完了後だけ次command/02を公開し、literal80:80・native OAM非表示・実NMI配送・尾部00・別empty認識が6人すべて成立して344で復帰。344到達のみでは成功にしない。
+
+Native holding payloadは07/0Aが8bytes、他4人が6bytes。6組の4A/47が82bytes＋sentinel2で、旧C354..C379の余白には収まらない。そのため旧終了stateを移植せず、各新ROMで真正な起床prefix336updateを通した。新sentinelC3A6/endC3CB、各frame1321で自ROM入口を取得。既存明示endpoint setup130writesの由来は継承し、長い自然storyを踏破したとはしない。両側entry state SHA `517935f6d21acf0cfb083e489c967e91ff724b0250ea282a42091e0f1883e351` と全RAMが一致。
+
+Candidate `726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb`、control `f2030e08135462e10540ce1666e0e2a2d71262c8d18d41d326f4d5fbaa3d942d`。候補controller3050/scene329/gateway1019bytesを実baseの未使用FF領域へ配置。40byteは4-byte header＋6×4-byte R/phase/C7＋12-byte tailを保ち、pushを増やさない。原版3n full-legのscratch/stackも照合した。新persistent RAM/common hook/FF契約変更0、stable4f091f…は不変。
+
+両本体344update/exit0/診断0。候補465,034・対照508,118 WRAM writeから全128KiBと全宣言snapshotを再構成し、before誤読0。各2064 owned calls、4816 thunk returns、344 complete NMI/RTI、IRQ0、最大NMI9136 master clocks、観測minSP1EB5。source/quiet/IRQ/NMI条件付き54byte上限と観測minを分離する。背景cut、通常巡回/effect、pending/player/inventory条件を保持。各本体finalから同ROMのnative caller epilogueだけを0frame/0writeで継続し、両側exit0/診断0でA/X/Y/P/SPを実復元した。
+
+最終差99bytesは全件実writerへ帰属：actor座標12＋cursor6＋route payload22＋OAM座標48＋終了済A/P保存stack2＋renderer-Y残値1＋非表示OAM tile/attribute残値8。
+- 18B0は原版rendererのscreen-Y workspace。D936..D958で可視actorごとに初期化し、DA04/次PCDA06で減算する。候補の最後の可視07/Y50はD0→CF、対照の最後の0C/Y4Cは90→8F。次の可視D850経路は読出し前に初期化し、cullのDA0F→E3E4は参照しない。D2DC/C38Dは消費せず、008003/NMIはDP1200を使う。selected scratch11の拡張ではない。
+- actor09/0CのOAM tile/attribute8bytesは原版DFD0/DFF5 writer。E3E4はF0座標だけを書き、tile/flipは残す。ordinary logのactor欄はscheduler contextなので、renderer actorはledgerのDP00とOAM destinationから復元して照合した。
+未知領域を先に許可せず、このsource寿命と正確なwriter/contextで限定的に帰属した。全WRAM同一や一般の全renderer安全性を主張しない。
+
+準備失敗3件を保持：tupleのLua出力parse errorはcallback前/ゲーム書込0、exit124。従来approach用1200frame capを流用した両prefixはFAIL_FRAME_TIMEOUT（process exit0でもFAIL）。ROMは変えずjob構文preflightとapproach≤1200/prefix≤336updates・337framesを分離し、予測1321/総上限1537を起動前照合。0frame終端smoke後、native departure pairは一組だけ。構文/停止callback/stack/新end/capを一括preflightし、単回captureと再入防止を共用した。
+
+証拠 `UNIT9_MAGIC_PROCESSION_2026-10-04.json` SHA `ff2bcccb7217922e150dd4e1a3541c5574f19683bd52299f3269bb08989e8307`。SOURCE `403c65662951caf0b037236a254d6c93b81632baedd91af82ab139fa6c49dc4c`、RENDER_RETENTION `b05b8aed52261364ce6b9e55eaa86255abead9fd1b5b85d8f123967c81d6af74`、FAILURES JSONを併記。tools13本 `tools/unit9_magic_procession/`。normal/-O/親側保存検査が一致、emitted controller258negativesとledger checker6negative casesを検査。offline actor-busy caseは追加native busy割込み実験ではない。
+
+再現：fixture/replay/preflight/checkerは同tool directoryで使用。check.pyへ --stable/--original/--wsc/--reference-ram（既存all-wake final RAM）と、--candidate-prefix/--control-prefix/--candidate/--control/--candidate-close/--control-close/--terminal のprivate保存directory、--outputを指定する。--source-manifest/--render-manifest/--failuresはそれぞれ公開SOURCE/RENDER_RETENTION/FAILURES JSONへ明示指定。Python source checkerは兄弟tool importで、JSON名やprivate配置に依存しない。raw ROM/state/RAM/画像/runtime/ledgerはrepoへ置かない。実画像で途中の隊列と全6人退出、対照の立姿を確認した。
+
+次は041Fに相当する台詞配置の限定native検証。source上041Fは接近方向CEに応じたbox/tail配置であり人物waitではない。既存SFC13/30を最初10の後へ置く案の窓生成と2行目維持を確認する。337 interpreter機会・041F/textから退出への接続、B8=2・再mapload、自然storyとfull scene採用は未完。Unit9全体PASS/Unit10開始へ昇格しない。

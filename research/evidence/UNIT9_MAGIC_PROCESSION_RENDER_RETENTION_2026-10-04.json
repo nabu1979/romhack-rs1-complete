@@ -1,0 +1,333 @@
+{
+  "B0_lifetime": {
+    "adjustment_readers": [
+      "01:D969 ADC B0",
+      "01:D977 ADC B0",
+      "01:D9E3 ADC B0",
+      "01:D9EE LDA B0",
+      "01:D9F7 LDA B0",
+      "01:DA04 DEC B0"
+    ],
+    "candidate_expected": {
+      "actor_y": 80,
+      "final_word": 207,
+      "hero_y": 74,
+      "initialized_word": 208,
+      "last_update": 342,
+      "rendered_actor": 7
+    },
+    "control_expected": {
+      "actor_y": 76,
+      "final_word": 143,
+      "hero_y": 74,
+      "initialized_word": 144,
+      "last_update": 344,
+      "rendered_actor": 12
+    },
+    "dominance": "Each D850 invocation reaching the visible renderer overwrites B0 atD956 before these reads. Horizontal/cursor culls and vertical gate culls branchDA0F before initializer and readers.",
+    "down_common_render_readers": [
+      "01:DF5E LDA B0",
+      "01:DF94 LDA B0",
+      "01:DFB5 LDA B0",
+      "01:DFDD LDA B0"
+    ],
+    "formula_without_camera_or_interpolation_offset": "((actorY-heroY+8)&255)*16-16, followed by DEC before drawing",
+    "initializer": "01:D956 STA B0 M16; nextPCD958",
+    "next_overwriter": "The next actor accepted by X and Y bounds executesD956. If none qualifies, offscreenDA0F/E3E4 paths neither read nor writeB0. The present candidate has no later overwrite before the stopped return.",
+    "observed_last_writer": "01:DA04 DEC B0 M16; nextPCDA06",
+    "post_render_services": {
+      "008003_and_NMI": "Save caller DP, install1200 and restoreDP; their direct-page scratch is not physical18B0",
+      "815D": "Touches phase1B/1C andDD only; noB0 access",
+      "C38D_and_selected_C397": "Bounded native movements/F4 paths do not accessB0; selected scratch remains the original11-byte set",
+      "D2DC": "Player-renderer path does not accessB0",
+      "D836_return": "Restores AE and returns without consumingB0",
+      "EF27": "Zero effect descriptors return; the sole permitted nonzero descriptor61 dispatchesF425, detailed below",
+      "private_controller_and_epilogue": "Existing emitted controller accesses declared locals/actor fields only; pull-only stopped epilogue has noB0 use"
+    },
+    "word": "18B0:18B1"
+  },
+  "OAM_retention": {
+    "actor_binding": "D836 tracks rendered actor inDP00;DA41 copies it intoDPCE/X;DF40 scalesX by16. Destinations1A9x identifyactor09 and1ACx identifyactor0C. The ordinary ledger actor column is the scheduler, not this renderer identity.",
+    "animation": "DC69..DC92 supplies lower tiles2/3 and flip0000;DC96..DCBF supplies3/2 and flip4000. Candidate retains the latter, while control redraws the former.",
+    "candidate_exact_values": [
+      "03",
+      "6B",
+      "02",
+      "6B",
+      "03",
+      "6B",
+      "02",
+      "6B"
+    ],
+    "candidate_last_visible_updates": {
+      "09": 269,
+      "0C": 233
+    },
+    "control_exact_values": [
+      "02",
+      "2B",
+      "03",
+      "2B",
+      "02",
+      "2B",
+      "03",
+      "2B"
+    ],
+    "control_last_visible_update": 344,
+    "extra_exact_addresses": [
+      "01A9A",
+      "01A9B",
+      "01A9E",
+      "01A9F",
+      "01ACA",
+      "01ACB",
+      "01ACE",
+      "01ACF"
+    ],
+    "fourth_word": {
+      "bytes": "9D0E1A",
+      "formula": "(DP70+DPFA)|DP68|DP74|DP78",
+      "next_pc": "01:DFF5",
+      "store": "01:DFF2",
+      "width": 2
+    },
+    "hide_coordinate_offsets": [
+      0,
+      1,
+      4,
+      5,
+      8,
+      9,
+      12,
+      13
+    ],
+    "reason": "E3E4..E414 only overwrites the eight coordinate bytes withF0. It deliberately retains tile/attribute words from the last visible render.",
+    "third_word": {
+      "bytes": "9D0A1A",
+      "formula": "(DP6E+DPFA)|DP66|DP74|DP78",
+      "next_pc": "01:DFD0",
+      "store": "01:DFCD",
+      "width": 2
+    },
+    "untouched_tile_attribute_offsets": [
+      2,
+      3,
+      6,
+      7,
+      10,
+      11,
+      14,
+      15
+    ]
+  },
+  "ROM_modified": false,
+  "acceptance_conditions": [
+    "Allow exactly18B0 plus the eight listed OAM bytes only after exact last-writer, DP00-derived actor, source-span and full-ledger validation.",
+    "18B1 must remain00 on both sides; do not widen the direct-page exception.",
+    "Require all hidden coordinatesF0, actual native OAM DMA, route completion and existing protected-state checks independently.",
+    "Do not normalize residual values, add B0 to selected-sweep saves, or modify RAM/frame/controller/ROM contracts.",
+    "This covers the guarded344-update pair and stopped caller return. Future unexecuted scene behavior and other effect configurations remain outside scope."
+  ],
+  "anchors": [
+    {
+      "file_offset": "00D936",
+      "meaning": "Y gate followed by fresh B0 word initializer",
+      "raw": "E220BD281138ED0C10186908C220250DC91100900382C1000A0A0A0A38E9100085B0"
+    },
+    {
+      "file_offset": "00DA04",
+      "meaning": "DEC B0 word then call visible renderer DA41",
+      "raw": "C6B02041DA"
+    },
+    {
+      "file_offset": "00DA41",
+      "meaning": "Bind rendered DP00 actor into DPCE and X",
+      "raw": "DAA500C220250D85CEAA"
+    },
+    {
+      "file_offset": "00DF40",
+      "meaning": "X becomes sixteen times rendered actor",
+      "raw": "8A0A0A0A0AAAE220"
+    },
+    {
+      "file_offset": "00DFC0",
+      "meaning": "Third sprite16-bit tile/attribute store, nextPCDFD0",
+      "raw": "C220A56E1865FA0566057405789D0A1A"
+    },
+    {
+      "file_offset": "00DFE5",
+      "meaning": "Fourth sprite16-bit tile/attribute store, nextPCDFF5",
+      "raw": "C220A5701865FA0568057405789D0E1A"
+    },
+    {
+      "file_offset": "00E3E4",
+      "meaning": "Cull modifies only eight OAM coordinate bytes",
+      "raw": "DAA500C220250D0A0A0A0AAAE220A9F09D001A9D011AA9F09D041A9D051AA9F09D081A9D091AA9F09D0C1A9D0D1AFA60"
+    },
+    {
+      "file_offset": "0008F3",
+      "meaning": "Frame service saves context and installsDP1200",
+      "raw": "088B0BC210C22048E220DA5AA90048ABA20012DA2B"
+    },
+    {
+      "file_offset": "000488",
+      "meaning": "NMI saves context and installsDP1200",
+      "raw": "08C22048E220C2108B0BDA5AA90048ABA20012DA2B"
+    },
+    {
+      "file_offset": "00815D",
+      "meaning": "Phase/DD service, no B0 access",
+      "raw": "ADAD118980F00EA51C8904D006A90285DD800264DDE61BA51CC9109003641C60E61C60"
+    },
+    {
+      "file_offset": "00EF64",
+      "meaning": "EF27 type6 table entry selectsF425",
+      "raw": "25F4"
+    },
+    {
+      "file_offset": "00F425",
+      "meaning": "F425 runs F428 twice through existing return path",
+      "raw": "2028F4"
+    },
+    {
+      "file_offset": "00FEF8",
+      "meaning": "Animation lookup yields offsets0..14 in steps2",
+      "raw": "0E0C0A0806040200"
+    },
+    {
+      "file_offset": "00F505",
+      "meaning": "First effect source usesFF40 and DMA helperF9DE",
+      "raw": "C220A696BD80FF85D0BD40FF85D2E22020DEF9"
+    },
+    {
+      "file_offset": "00F5DB",
+      "meaning": "Second effect source adds0200 then branchesFA14",
+      "raw": "C220A696BD80FF1869000185D0BD40FF1869000285D2E220821F04"
+    }
+  ],
+  "effect61_nonconsumption": {
+    "CPU_ROM_reads": [
+      "01:FEF8..FEFF phase lookup",
+      "01:FF00..FFFF byte-transform lookup"
+    ],
+    "CPU_WRAM_reads": [
+      "7E:B580..B5BF",
+      "7E:B780..B7BF",
+      "7E:FE00..FE03",
+      "guarded effect descriptor/pointer bytes"
+    ],
+    "DMA_helpers": "F9DE/FA14 consumeDPD0/D2, use sources7E:B580/7E:B780 and length64, and program channels4/5. Neither reads18B0.",
+    "condition": "These bounds require the exact descriptor/pointer guards; arbitrary effects or changed pointers are not covered.",
+    "dispatch": "EF27 masks high nibble6; indexed tableEF64 selectsF425",
+    "phase": "FF01 increments modulo8; ROM01:FEF8 table returns00,02,...,0E",
+    "required_live_guards": {
+      "FF00": "61",
+      "FF40_word": "B580",
+      "FF80_word": "02C0",
+      "configuration_other_than_FF01": "unchanged",
+      "other_even_descriptor_bytes_FF02_through_FF0E": "00"
+    }
+  },
+  "new_scratch_or_frame": false,
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "runtime_executed": false,
+  "source_spans": [
+    {
+      "file_end_exclusive": "00D958",
+      "file_start": "00D836",
+      "name": "actor_scan_and_visibility",
+      "sha256": "b99c6d05e8ccafcebae8c2b79d24f93cf27d98d2ce92ce40d94c2f00fb2c5522"
+    },
+    {
+      "file_end_exclusive": "00DA41",
+      "file_start": "00D958",
+      "name": "vertical_workspace_and_cull",
+      "sha256": "6d2ed38459c12edc888e9181648d28360e0cf6d3c47743a6659ac1bbffd9a8c4"
+    },
+    {
+      "file_end_exclusive": "00DB2E",
+      "file_start": "00DA41",
+      "name": "renderer_actor_binding",
+      "sha256": "eaf6cf6ce5085cc0cce146e488543805d0f955b092cff13cb830f57f2ff6b9de"
+    },
+    {
+      "file_end_exclusive": "00DB78",
+      "file_start": "00DB2E",
+      "name": "walk_animation_test",
+      "sha256": "a697ac9659632364646994da217938ec0b1fbb479155b525cea3808843ab74d5"
+    },
+    {
+      "file_end_exclusive": "00DCBF",
+      "file_start": "00DC3C",
+      "name": "normal_and_alternate_down_tiles",
+      "sha256": "a5e58c36f2ddd49ccbf062eb8f5c0758599e2c89579d1697ae1ceda046028bb1"
+    },
+    {
+      "file_end_exclusive": "00E005",
+      "file_start": "00DF40",
+      "name": "common_four_sprite_output",
+      "sha256": "413dc71b490ec1e3cec1fe2c15b38486be8ab812a2aba3eb9bac03105368550d"
+    },
+    {
+      "file_end_exclusive": "00E414",
+      "file_start": "00E3E4",
+      "name": "offscreen_coordinate_only_output",
+      "sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc"
+    },
+    {
+      "file_end_exclusive": "00D836",
+      "file_start": "00D2DC",
+      "name": "player_renderer",
+      "sha256": "543c357ccf635ceb4f276953e0a3ec2ced38b970f9606009549566ff2b46da63"
+    },
+    {
+      "file_end_exclusive": "00CC35",
+      "file_start": "00C38D",
+      "name": "native_movement_and_F4",
+      "sha256": "6774ce2928de7f5330e5f35c8f1c755ddea9276071255cd60a064c3f731fff9e"
+    },
+    {
+      "file_end_exclusive": "008180",
+      "file_start": "00815D",
+      "name": "phase_service",
+      "sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b"
+    },
+    {
+      "file_end_exclusive": "00EF79",
+      "file_start": "00EF27",
+      "name": "effect_dispatch",
+      "sha256": "4ef6039bf6a20811109972580ca4eb40a0dce676bf599549c3858c6e7a0c4c14"
+    },
+    {
+      "file_end_exclusive": "00F5F6",
+      "file_start": "00F425",
+      "name": "effect61",
+      "sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399"
+    },
+    {
+      "file_end_exclusive": "00FA4C",
+      "file_start": "00F9DE",
+      "name": "effect61_DMA_helpers",
+      "sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07"
+    },
+    {
+      "file_end_exclusive": "00FF00",
+      "file_start": "00FEF8",
+      "name": "effect61_phase_offsets",
+      "sha256": "3526aa20e2f20055f959e5eee6de68ffe2ee4c779dbbb47516ade0f6308e3d02"
+    },
+    {
+      "file_end_exclusive": "000963",
+      "file_start": "0008F3",
+      "name": "field_frame_service_DP",
+      "sha256": "5807e8888ebbbcd93ce1058f31cca7c184608cb88490912053228147d393a8e5"
+    },
+    {
+      "file_end_exclusive": "0004AC",
+      "file_start": "000488",
+      "name": "NMI_DP",
+      "sha256": "321c2666e0c8b71521166a008dfe010d265318dad3115582344c68cc445c3d41"
+    }
+  ],
+  "status": "BOUNDED_ORIGINAL_RENDER_RETENTION_SOURCE_GATE"
+}

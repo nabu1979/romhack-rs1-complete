@@ -1,0 +1,52 @@
+[
+  {
+    "directory": "prefix_candidate",
+    "accepted": false,
+    "mode": "prefix",
+    "ROM_sha256": "726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb",
+    "runner_exit_code": 124,
+    "diagnostic_count": 0,
+    "result": null,
+    "actual_setup_writes": 0,
+    "departure_updates": 0,
+    "reason": "Lua tuple serialization parse error before any emulation callback"
+  },
+  {
+    "directory": "prefix_candidate_fixed",
+    "accepted": false,
+    "mode": "prefix",
+    "ROM_sha256": "726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb",
+    "runner_exit_code": 0,
+    "diagnostic_count": 0,
+    "result": {
+      "result": "FAIL_FRAME_TIMEOUT",
+      "frame": 1200,
+      "scheduler": 21,
+      "gfx_reload": 1,
+      "native47": 20,
+      "native4a": 4
+    },
+    "actual_setup_writes": 130,
+    "departure_updates": 0,
+    "reason": "Combined prefix observer inherited approach-only1200frame ceiling; firstwake at985 plus336 requires separate phase bound"
+  },
+  {
+    "directory": "prefix_control",
+    "accepted": false,
+    "mode": "prefix",
+    "ROM_sha256": "f2030e08135462e10540ce1666e0e2a2d71262c8d18d41d326f4d5fbaa3d942d",
+    "runner_exit_code": 0,
+    "diagnostic_count": 0,
+    "result": {
+      "result": "FAIL_FRAME_TIMEOUT",
+      "frame": 1200,
+      "scheduler": 21,
+      "gfx_reload": 1,
+      "native47": 20,
+      "native4a": 4
+    },
+    "actual_setup_writes": 130,
+    "departure_updates": 0,
+    "reason": "Combined prefix observer inherited approach-only1200frame ceiling; firstwake at985 plus336 requires separate phase bound"
+  }
+]

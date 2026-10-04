@@ -1,0 +1,1703 @@
+{
+  "E4_arithmetic": {
+    "combined_R_equivalence_conditions": [
+      "Consecutive E4 commands only",
+      "No motion busy opportunity decrements R",
+      "Leading00 is a separate opportunity",
+      "R initialized then first unit consumed in that opportunity",
+      "R1 to0 consumes an opportunity without fetching a successor",
+      "Uninitialized0 and exhausted0 are distinct phases"
+    ],
+    "dispatch_opportunity": 1,
+    "following_delay_opportunities": 8,
+    "nibble": 4,
+    "per_E4_eligible_opportunities": 36,
+    "reason": "Each of four low-nibble decrements installs delay08; the decrement opportunity plus eight following delay opportunities consumes nine. A zero timer permits later command work only on a subsequent eligible opportunity."
+  },
+  "actors": [
+    {
+      "R": 180,
+      "concatenated_wsc_count": 14,
+      "concatenated_wsc_payload": "00E4E4E4E4E43212321402808000",
+      "corners": [
+        [
+          121,
+          74
+        ],
+        [
+          119,
+          74
+        ],
+        [
+          119,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          80
+        ]
+      ],
+      "eligible_update_predictions": {
+        "empty_acknowledgment": 344,
+        "first_movement": 182,
+        "leading00": 1,
+        "route_drained_and_hide": 342,
+        "trailing00": 343
+      },
+      "initial_source": {
+        "count": 4,
+        "file_end_exclusive": "0A264C",
+        "file_offset": "0A2645",
+        "payload": "02794AE6",
+        "raw": "4A0D0402794AE6"
+      },
+      "legs": [
+        {
+          "drained_endpoint_update_prediction": 214,
+          "endpoint": [
+            119,
+            74
+          ],
+          "native_slot": 1,
+          "opcode": "32",
+          "start": [
+            121,
+            74
+          ],
+          "unit_tiles": 2
+        },
+        {
+          "drained_endpoint_update_prediction": 246,
+          "endpoint": [
+            119,
+            76
+          ],
+          "native_slot": 2,
+          "opcode": "12",
+          "start": [
+            119,
+            74
+          ],
+          "unit_tiles": 2
+        },
+        {
+          "drained_endpoint_update_prediction": 278,
+          "endpoint": [
+            117,
+            76
+          ],
+          "native_slot": 3,
+          "opcode": "32",
+          "start": [
+            119,
+            76
+          ],
+          "unit_tiles": 2
+        },
+        {
+          "drained_endpoint_update_prediction": 342,
+          "endpoint": [
+            117,
+            80
+          ],
+          "native_slot": 4,
+          "opcode": "14",
+          "start": [
+            117,
+            76
+          ],
+          "unit_tiles": 4
+        }
+      ],
+      "native_hide_operands_slots": [
+        6,
+        7
+      ],
+      "native_initial_count_plus_parked_payload": "080000000000808000",
+      "native_publication_slots": {
+        "1": "32",
+        "2": "12",
+        "3": "32",
+        "4": "14",
+        "5": "02"
+      },
+      "native_queue_count": 8,
+      "native_terminal_cursor": 8,
+      "prefix_source": {
+        "E4_count": 5,
+        "count": 6,
+        "file_end_exclusive": "0A268E",
+        "file_offset": "0A2685",
+        "payload": "00E4E4E4E4E4",
+        "raw": "4A0D0600E4E4E4E4E4"
+      },
+      "route_source": {
+        "count": 8,
+        "file_end_exclusive": "0A2699",
+        "file_offset": "0A268E",
+        "payload": "3212321402808000",
+        "raw": "4A0D083212321402808000"
+      },
+      "sfc_actor": 7,
+      "unit_tile_count": 10,
+      "unit_tile_endpoints": [
+        [
+          120,
+          74
+        ],
+        [
+          119,
+          74
+        ],
+        [
+          119,
+          75
+        ],
+        [
+          119,
+          76
+        ],
+        [
+          118,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          77
+        ],
+        [
+          117,
+          78
+        ],
+        [
+          117,
+          79
+        ],
+        [
+          117,
+          80
+        ]
+      ],
+      "wsc_actor": 13
+    },
+    {
+      "R": 36,
+      "concatenated_wsc_count": 8,
+      "concatenated_wsc_payload": "00E4341602808000",
+      "corners": [
+        [
+          121,
+          75
+        ],
+        [
+          117,
+          75
+        ],
+        [
+          117,
+          81
+        ]
+      ],
+      "eligible_update_predictions": {
+        "empty_acknowledgment": 200,
+        "first_movement": 38,
+        "leading00": 1,
+        "route_drained_and_hide": 198,
+        "trailing00": 199
+      },
+      "initial_source": {
+        "count": 4,
+        "file_end_exclusive": "0A262C",
+        "file_offset": "0A2625",
+        "payload": "02794BE6",
+        "raw": "4A0E0402794BE6"
+      },
+      "legs": [
+        {
+          "drained_endpoint_update_prediction": 102,
+          "endpoint": [
+            117,
+            75
+          ],
+          "native_slot": 1,
+          "opcode": "34",
+          "start": [
+            121,
+            75
+          ],
+          "unit_tiles": 4
+        },
+        {
+          "drained_endpoint_update_prediction": 198,
+          "endpoint": [
+            117,
+            81
+          ],
+          "native_slot": 2,
+          "opcode": "16",
+          "start": [
+            117,
+            75
+          ],
+          "unit_tiles": 6
+        }
+      ],
+      "native_hide_operands_slots": [
+        4,
+        5
+      ],
+      "native_initial_count_plus_parked_payload": "06000000808000",
+      "native_publication_slots": {
+        "1": "34",
+        "2": "16",
+        "3": "02"
+      },
+      "native_queue_count": 6,
+      "native_terminal_cursor": 6,
+      "prefix_source": {
+        "E4_count": 1,
+        "count": 2,
+        "file_end_exclusive": "0A2670",
+        "file_offset": "0A266B",
+        "payload": "00E4",
+        "raw": "4A0E0200E4"
+      },
+      "route_source": {
+        "count": 6,
+        "file_end_exclusive": "0A26A2",
+        "file_offset": "0A2699",
+        "payload": "341602808000",
+        "raw": "4A0E06341602808000"
+      },
+      "sfc_actor": 8,
+      "unit_tile_count": 10,
+      "unit_tile_endpoints": [
+        [
+          120,
+          75
+        ],
+        [
+          119,
+          75
+        ],
+        [
+          118,
+          75
+        ],
+        [
+          117,
+          75
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          77
+        ],
+        [
+          117,
+          78
+        ],
+        [
+          117,
+          79
+        ],
+        [
+          117,
+          80
+        ],
+        [
+          117,
+          81
+        ]
+      ],
+      "wsc_actor": 14
+    },
+    {
+      "R": 108,
+      "concatenated_wsc_count": 10,
+      "concatenated_wsc_payload": "00E4E4E4341602808000",
+      "corners": [
+        [
+          121,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          82
+        ]
+      ],
+      "eligible_update_predictions": {
+        "empty_acknowledgment": 272,
+        "first_movement": 110,
+        "leading00": 1,
+        "route_drained_and_hide": 270,
+        "trailing00": 271
+      },
+      "initial_source": {
+        "count": 4,
+        "file_end_exclusive": "0A260C",
+        "file_offset": "0A2605",
+        "payload": "02794CE6",
+        "raw": "4A0F0402794CE6"
+      },
+      "legs": [
+        {
+          "drained_endpoint_update_prediction": 174,
+          "endpoint": [
+            117,
+            76
+          ],
+          "native_slot": 1,
+          "opcode": "34",
+          "start": [
+            121,
+            76
+          ],
+          "unit_tiles": 4
+        },
+        {
+          "drained_endpoint_update_prediction": 270,
+          "endpoint": [
+            117,
+            82
+          ],
+          "native_slot": 2,
+          "opcode": "16",
+          "start": [
+            117,
+            76
+          ],
+          "unit_tiles": 6
+        }
+      ],
+      "native_hide_operands_slots": [
+        4,
+        5
+      ],
+      "native_initial_count_plus_parked_payload": "06000000808000",
+      "native_publication_slots": {
+        "1": "34",
+        "2": "16",
+        "3": "02"
+      },
+      "native_queue_count": 6,
+      "native_terminal_cursor": 6,
+      "prefix_source": {
+        "E4_count": 3,
+        "count": 4,
+        "file_end_exclusive": "0A267D",
+        "file_offset": "0A2676",
+        "payload": "00E4E4E4",
+        "raw": "4A0F0400E4E4E4"
+      },
+      "route_source": {
+        "count": 6,
+        "file_end_exclusive": "0A26AB",
+        "file_offset": "0A26A2",
+        "payload": "341602808000",
+        "raw": "4A0F06341602808000"
+      },
+      "sfc_actor": 9,
+      "unit_tile_count": 10,
+      "unit_tile_endpoints": [
+        [
+          120,
+          76
+        ],
+        [
+          119,
+          76
+        ],
+        [
+          118,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          77
+        ],
+        [
+          117,
+          78
+        ],
+        [
+          117,
+          79
+        ],
+        [
+          117,
+          80
+        ],
+        [
+          117,
+          81
+        ],
+        [
+          117,
+          82
+        ]
+      ],
+      "wsc_actor": 15
+    },
+    {
+      "R": 0,
+      "concatenated_wsc_count": 9,
+      "concatenated_wsc_payload": "004212421402808000",
+      "corners": [
+        [
+          113,
+          74
+        ],
+        [
+          115,
+          74
+        ],
+        [
+          115,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          80
+        ]
+      ],
+      "eligible_update_predictions": {
+        "empty_acknowledgment": 164,
+        "first_movement": 2,
+        "leading00": 1,
+        "route_drained_and_hide": 162,
+        "trailing00": 163
+      },
+      "initial_source": {
+        "count": 4,
+        "file_end_exclusive": "0A25FC",
+        "file_offset": "0A25F5",
+        "payload": "02714AE6",
+        "raw": "4A100402714AE6"
+      },
+      "legs": [
+        {
+          "drained_endpoint_update_prediction": 34,
+          "endpoint": [
+            115,
+            74
+          ],
+          "native_slot": 1,
+          "opcode": "42",
+          "start": [
+            113,
+            74
+          ],
+          "unit_tiles": 2
+        },
+        {
+          "drained_endpoint_update_prediction": 66,
+          "endpoint": [
+            115,
+            76
+          ],
+          "native_slot": 2,
+          "opcode": "12",
+          "start": [
+            115,
+            74
+          ],
+          "unit_tiles": 2
+        },
+        {
+          "drained_endpoint_update_prediction": 98,
+          "endpoint": [
+            117,
+            76
+          ],
+          "native_slot": 3,
+          "opcode": "42",
+          "start": [
+            115,
+            76
+          ],
+          "unit_tiles": 2
+        },
+        {
+          "drained_endpoint_update_prediction": 162,
+          "endpoint": [
+            117,
+            80
+          ],
+          "native_slot": 4,
+          "opcode": "14",
+          "start": [
+            117,
+            76
+          ],
+          "unit_tiles": 4
+        }
+      ],
+      "native_hide_operands_slots": [
+        6,
+        7
+      ],
+      "native_initial_count_plus_parked_payload": "080000000000808000",
+      "native_publication_slots": {
+        "1": "42",
+        "2": "12",
+        "3": "42",
+        "4": "14",
+        "5": "02"
+      },
+      "native_queue_count": 8,
+      "native_terminal_cursor": 8,
+      "prefix_source": {
+        "E4_count": 0,
+        "count": 1,
+        "file_end_exclusive": "0A266B",
+        "file_offset": "0A2667",
+        "payload": "00",
+        "raw": "4A100100"
+      },
+      "route_source": {
+        "count": 8,
+        "file_end_exclusive": "0A26B6",
+        "file_offset": "0A26AB",
+        "payload": "4212421402808000",
+        "raw": "4A10084212421402808000"
+      },
+      "sfc_actor": 10,
+      "unit_tile_count": 10,
+      "unit_tile_endpoints": [
+        [
+          114,
+          74
+        ],
+        [
+          115,
+          74
+        ],
+        [
+          115,
+          75
+        ],
+        [
+          115,
+          76
+        ],
+        [
+          116,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          77
+        ],
+        [
+          117,
+          78
+        ],
+        [
+          117,
+          79
+        ],
+        [
+          117,
+          80
+        ]
+      ],
+      "wsc_actor": 16
+    },
+    {
+      "R": 144,
+      "concatenated_wsc_count": 11,
+      "concatenated_wsc_payload": "00E4E4E4E4441602808000",
+      "corners": [
+        [
+          113,
+          75
+        ],
+        [
+          117,
+          75
+        ],
+        [
+          117,
+          81
+        ]
+      ],
+      "eligible_update_predictions": {
+        "empty_acknowledgment": 308,
+        "first_movement": 146,
+        "leading00": 1,
+        "route_drained_and_hide": 306,
+        "trailing00": 307
+      },
+      "initial_source": {
+        "count": 4,
+        "file_end_exclusive": "0A263C",
+        "file_offset": "0A2635",
+        "payload": "02714BE6",
+        "raw": "4A110402714BE6"
+      },
+      "legs": [
+        {
+          "drained_endpoint_update_prediction": 210,
+          "endpoint": [
+            117,
+            75
+          ],
+          "native_slot": 1,
+          "opcode": "44",
+          "start": [
+            113,
+            75
+          ],
+          "unit_tiles": 4
+        },
+        {
+          "drained_endpoint_update_prediction": 306,
+          "endpoint": [
+            117,
+            81
+          ],
+          "native_slot": 2,
+          "opcode": "16",
+          "start": [
+            117,
+            75
+          ],
+          "unit_tiles": 6
+        }
+      ],
+      "native_hide_operands_slots": [
+        4,
+        5
+      ],
+      "native_initial_count_plus_parked_payload": "06000000808000",
+      "native_publication_slots": {
+        "1": "44",
+        "2": "16",
+        "3": "02"
+      },
+      "native_queue_count": 6,
+      "native_terminal_cursor": 6,
+      "prefix_source": {
+        "E4_count": 4,
+        "count": 5,
+        "file_end_exclusive": "0A2685",
+        "file_offset": "0A267D",
+        "payload": "00E4E4E4E4",
+        "raw": "4A110500E4E4E4E4"
+      },
+      "route_source": {
+        "count": 6,
+        "file_end_exclusive": "0A26BF",
+        "file_offset": "0A26B6",
+        "payload": "441602808000",
+        "raw": "4A1106441602808000"
+      },
+      "sfc_actor": 11,
+      "unit_tile_count": 10,
+      "unit_tile_endpoints": [
+        [
+          114,
+          75
+        ],
+        [
+          115,
+          75
+        ],
+        [
+          116,
+          75
+        ],
+        [
+          117,
+          75
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          77
+        ],
+        [
+          117,
+          78
+        ],
+        [
+          117,
+          79
+        ],
+        [
+          117,
+          80
+        ],
+        [
+          117,
+          81
+        ]
+      ],
+      "wsc_actor": 17
+    },
+    {
+      "R": 72,
+      "concatenated_wsc_count": 9,
+      "concatenated_wsc_payload": "00E4E4441602808000",
+      "corners": [
+        [
+          113,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          82
+        ]
+      ],
+      "eligible_update_predictions": {
+        "empty_acknowledgment": 236,
+        "first_movement": 74,
+        "leading00": 1,
+        "route_drained_and_hide": 234,
+        "trailing00": 235
+      },
+      "initial_source": {
+        "count": 4,
+        "file_end_exclusive": "0A261C",
+        "file_offset": "0A2615",
+        "payload": "02714CE6",
+        "raw": "4A120402714CE6"
+      },
+      "legs": [
+        {
+          "drained_endpoint_update_prediction": 138,
+          "endpoint": [
+            117,
+            76
+          ],
+          "native_slot": 1,
+          "opcode": "44",
+          "start": [
+            113,
+            76
+          ],
+          "unit_tiles": 4
+        },
+        {
+          "drained_endpoint_update_prediction": 234,
+          "endpoint": [
+            117,
+            82
+          ],
+          "native_slot": 2,
+          "opcode": "16",
+          "start": [
+            117,
+            76
+          ],
+          "unit_tiles": 6
+        }
+      ],
+      "native_hide_operands_slots": [
+        4,
+        5
+      ],
+      "native_initial_count_plus_parked_payload": "06000000808000",
+      "native_publication_slots": {
+        "1": "44",
+        "2": "16",
+        "3": "02"
+      },
+      "native_queue_count": 6,
+      "native_terminal_cursor": 6,
+      "prefix_source": {
+        "E4_count": 2,
+        "count": 3,
+        "file_end_exclusive": "0A2676",
+        "file_offset": "0A2670",
+        "payload": "00E4E4",
+        "raw": "4A120300E4E4"
+      },
+      "route_source": {
+        "count": 6,
+        "file_end_exclusive": "0A26C8",
+        "file_offset": "0A26BF",
+        "payload": "441602808000",
+        "raw": "4A1206441602808000"
+      },
+      "sfc_actor": 12,
+      "unit_tile_count": 10,
+      "unit_tile_endpoints": [
+        [
+          114,
+          76
+        ],
+        [
+          115,
+          76
+        ],
+        [
+          116,
+          76
+        ],
+        [
+          117,
+          76
+        ],
+        [
+          117,
+          77
+        ],
+        [
+          117,
+          78
+        ],
+        [
+          117,
+          79
+        ],
+        [
+          117,
+          80
+        ],
+        [
+          117,
+          81
+        ],
+        [
+          117,
+          82
+        ]
+      ],
+      "wsc_actor": 18
+    }
+  ],
+  "anchors": [
+    {
+      "bytes": "C220250D85CEAAE220",
+      "file_offset": "00C397",
+      "meaning": "Actor A masked with DP0D and bound in DPCE word",
+      "role": "sfc"
+    },
+    {
+      "bytes": "FC04C4E67E60",
+      "file_offset": "00C3FC",
+      "meaning": "Only dispatch JSR followed by shared cursor increment and RTS",
+      "role": "sfc"
+    },
+    {
+      "bytes": "4DC5",
+      "file_offset": "00C40A",
+      "meaning": "3n dispatch table target C54D",
+      "role": "sfc"
+    },
+    {
+      "bytes": "A5CA290FF04B",
+      "file_offset": "00C54D",
+      "meaning": "3n zero nibble branches to cursor advance",
+      "role": "sfc"
+    },
+    {
+      "bytes": "20C1CA",
+      "file_offset": "00C562",
+      "meaning": "3n only direct JSR is motion gate CAC1",
+      "role": "sfc"
+    },
+    {
+      "bytes": "BDBA14C904B013BDBB14C904B00CBDF814C908B005BDF914C90260",
+      "file_offset": "00CAC1",
+      "meaning": "Four native motion thresholds",
+      "role": "sfc"
+    },
+    {
+      "bytes": "FE8F8CF2",
+      "file_offset": "38305E",
+      "meaning": "Eligible NPC delay counter decremented once",
+      "role": "wsc"
+    },
+    {
+      "bytes": "FE8F6BF2",
+      "file_offset": "38333D",
+      "meaning": "Command low nibble decremented once on dispatch",
+      "role": "wsc"
+    },
+    {
+      "bytes": "C6878CF208",
+      "file_offset": "3833B7",
+      "meaning": "E command initializes delay counter to eight",
+      "role": "wsc"
+    },
+    {
+      "bytes": "80FCE074B6",
+      "file_offset": "3833F6",
+      "meaning": "E high nibble branches to eight-counter initializer",
+      "role": "wsc"
+    },
+    {
+      "bytes": "0F0129C002",
+      "file_offset": "0A26C8",
+      "meaning": "One wait, then bit C0 commit value02",
+      "role": "wsc"
+    }
+  ],
+  "append_publication_order_sfc": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "conditional_max_update_prediction": 344,
+  "input_identities": {
+    "sfc": {
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "wsc": {
+      "bytes": 4194304,
+      "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+    }
+  },
+  "limits": [
+    "No emulator/runtime execution",
+    "No ROM write or patch",
+    "No stable adoption",
+    "No global stack or long-window contact proof",
+    "No Unit9 or whole-scene completion claim",
+    "Byte identity, tiny instruction decoder and arithmetic checks support human static interpretations; they do not emulate source semantics"
+  ],
+  "mapping": {
+    "sfc_equals_wsc_minus": 6,
+    "sfc_range": [
+      7,
+      12
+    ],
+    "wsc_range": [
+      13,
+      18
+    ]
+  },
+  "prediction_conditions": [
+    "One complete ordinary pump before each controller/supplementary sweep",
+    "All source-prefix opportunities eligible",
+    "Direction bits may change but settings08 motion-drain class remains",
+    "Every unit needs sixteen total motion drains",
+    "No additional busy or lost opportunities",
+    "Previous leg fully drained before next opcode publication",
+    "No visual/seconds equivalence claim"
+  ],
+  "prefix_publication_order_sfc": [
+    10,
+    8,
+    12,
+    9,
+    11,
+    7
+  ],
+  "selected3n_abi": {
+    "CPU_and_scratch_save_bytes": 21,
+    "DB": "01",
+    "DP": "1800",
+    "M": 8,
+    "X": 16,
+    "actor_identity": "DPCE word is set from masked entry A; never infer identity from rotating DP7E",
+    "contact_footprint": {
+      "actor_contact_calls": [],
+      "event_reservation_calls": [],
+      "reason": "3n body contains exactly one direct JSR, to motion-only CAC1; no9661,9531,C1AD or event-service call. This says nothing about ordinary pump/background actors.",
+      "terrain_calls": []
+    },
+    "controller_boundary_requirement": "Publish next leg or02 only after all four motion bytes are zero, exact previous endpoint and terminal opcode/cursor/count predicates hold.",
+    "entry": "01:C397",
+    "extra_scratch_bytes": 0,
+    "mask_DP0D": "00FF",
+    "movement_writes": {
+      "direction": "143E+i low2 becomes2",
+      "left_interpolation": "14F8+2i increases10hex",
+      "queue": "7E:A400+16i+cursor decrements opcode low nibble",
+      "x": "1127+2i decreases one"
+    },
+    "native_handler": "01:C54D",
+    "native_motion_gate_thresholds": {
+      "14BA+2i": 4,
+      "14BB+2i": 4,
+      "14F8+2i": 8,
+      "14F9+2i": 2
+    },
+    "native_peak_bytes": 9,
+    "native_stack_ledger": [
+      {
+        "bytes": 5,
+        "part": "Existing RTS/RTL native adapter"
+      },
+      {
+        "bytes": 2,
+        "part": "C397 indexed indirect JSR through C404"
+      },
+      {
+        "bytes": 2,
+        "part": "3n JSR CAC1 motion test"
+      }
+    ],
+    "one_nonnested_NMI_bytes": 18,
+    "prior_quiet_plus_NMI_conditional_bytes": 54,
+    "scratch_addresses": [
+      "187E",
+      "1890",
+      "1892",
+      "1898",
+      "189C",
+      "189D",
+      "18AA",
+      "18AC",
+      "18CA",
+      "18CE",
+      "18CF"
+    ],
+    "scratch_bytes": 11,
+    "selected_peak_bytes": 30,
+    "selected_plus_NMI_conditional_bytes": 48,
+    "source_decoder": {
+      "entry": {
+        "calls": [
+          {
+            "file_offset": "00C3FC",
+            "indirect_indexed": true,
+            "stack_bytes": 2,
+            "target_or_table": "C404"
+          }
+        ],
+        "direct_page_write_bytes": [
+          6270,
+          6296,
+          6300,
+          6301,
+          6346,
+          6350,
+          6351
+        ],
+        "indexed_writes": [
+          {
+            "base": "001165",
+            "file_offset": "00C3D0",
+            "width": 1
+          }
+        ],
+        "instructions": [
+          {
+            "bytes": "C220",
+            "file_offset": "00C397"
+          },
+          {
+            "bytes": "250D",
+            "file_offset": "00C399"
+          },
+          {
+            "bytes": "85CE",
+            "file_offset": "00C39B"
+          },
+          {
+            "bytes": "AA",
+            "file_offset": "00C39D"
+          },
+          {
+            "bytes": "E220",
+            "file_offset": "00C39E"
+          },
+          {
+            "bytes": "BD6511",
+            "file_offset": "00C3A0"
+          },
+          {
+            "bytes": "8940",
+            "file_offset": "00C3A3"
+          },
+          {
+            "bytes": "D058",
+            "file_offset": "00C3A5"
+          },
+          {
+            "bytes": "BD3E14",
+            "file_offset": "00C3A7"
+          },
+          {
+            "bytes": "290C",
+            "file_offset": "00C3AA"
+          },
+          {
+            "bytes": "F051",
+            "file_offset": "00C3AC"
+          },
+          {
+            "bytes": "C220",
+            "file_offset": "00C3AE"
+          },
+          {
+            "bytes": "8A",
+            "file_offset": "00C3B0"
+          },
+          {
+            "bytes": "0A",
+            "file_offset": "00C3B1"
+          },
+          {
+            "bytes": "0A",
+            "file_offset": "00C3B2"
+          },
+          {
+            "bytes": "0A",
+            "file_offset": "00C3B3"
+          },
+          {
+            "bytes": "0A",
+            "file_offset": "00C3B4"
+          },
+          {
+            "bytes": "AA",
+            "file_offset": "00C3B5"
+          },
+          {
+            "bytes": "E220",
+            "file_offset": "00C3B6"
+          },
+          {
+            "bytes": "BF00A47E",
+            "file_offset": "00C3B8"
+          },
+          {
+            "bytes": "F041",
+            "file_offset": "00C3BC"
+          },
+          {
+            "bytes": "8598",
+            "file_offset": "00C3BE"
+          },
+          {
+            "bytes": "869C",
+            "file_offset": "00C3C0"
+          },
+          {
+            "bytes": "A6CE",
+            "file_offset": "00C3C2"
+          },
+          {
+            "bytes": "BD6511",
+            "file_offset": "00C3C4"
+          },
+          {
+            "bytes": "290F",
+            "file_offset": "00C3C7"
+          },
+          {
+            "bytes": "D00A",
+            "file_offset": "00C3C9"
+          },
+          {
+            "bytes": "A901",
+            "file_offset": "00C3CB"
+          },
+          {
+            "bytes": "1D6511",
+            "file_offset": "00C3CD"
+          },
+          {
+            "bytes": "9D6511",
+            "file_offset": "00C3D0"
+          },
+          {
+            "bytes": "290F",
+            "file_offset": "00C3D3"
+          },
+          {
+            "bytes": "C598",
+            "file_offset": "00C3D5"
+          },
+          {
+            "bytes": "F002",
+            "file_offset": "00C3D7"
+          },
+          {
+            "bytes": "B027",
+            "file_offset": "00C3D9"
+          },
+          {
+            "bytes": "C220",
+            "file_offset": "00C3DB"
+          },
+          {
+            "bytes": "250D",
+            "file_offset": "00C3DD"
+          },
+          {
+            "bytes": "18",
+            "file_offset": "00C3DF"
+          },
+          {
+            "bytes": "659C",
+            "file_offset": "00C3E0"
+          },
+          {
+            "bytes": "859C",
+            "file_offset": "00C3E2"
+          },
+          {
+            "bytes": "AA",
+            "file_offset": "00C3E4"
+          },
+          {
+            "bytes": "E220",
+            "file_offset": "00C3E5"
+          },
+          {
+            "bytes": "BF00A47E",
+            "file_offset": "00C3E7"
+          },
+          {
+            "bytes": "F015",
+            "file_offset": "00C3EB"
+          },
+          {
+            "bytes": "85CA",
+            "file_offset": "00C3ED"
+          },
+          {
+            "bytes": "C220",
+            "file_offset": "00C3EF"
+          },
+          {
+            "bytes": "29F000",
+            "file_offset": "00C3F1"
+          },
+          {
+            "bytes": "4A",
+            "file_offset": "00C3F4"
+          },
+          {
+            "bytes": "4A",
+            "file_offset": "00C3F5"
+          },
+          {
+            "bytes": "4A",
+            "file_offset": "00C3F6"
+          },
+          {
+            "bytes": "4A",
+            "file_offset": "00C3F7"
+          },
+          {
+            "bytes": "0A",
+            "file_offset": "00C3F8"
+          },
+          {
+            "bytes": "AA",
+            "file_offset": "00C3F9"
+          },
+          {
+            "bytes": "E220",
+            "file_offset": "00C3FA"
+          },
+          {
+            "bytes": "FC04C4",
+            "file_offset": "00C3FC"
+          },
+          {
+            "bytes": "E67E",
+            "file_offset": "00C3FF"
+          },
+          {
+            "bytes": "60",
+            "file_offset": "00C401"
+          },
+          {
+            "bytes": "80FB",
+            "file_offset": "00C402"
+          }
+        ]
+      },
+      "left": {
+        "calls": [
+          {
+            "file_offset": "00C562",
+            "indirect_indexed": false,
+            "stack_bytes": 2,
+            "target_or_table": "CAC1"
+          }
+        ],
+        "direct_page_write_bytes": [
+          6288,
+          6290,
+          6296,
+          6314,
+          6316
+        ],
+        "indexed_writes": [
+          {
+            "base": "001127",
+            "file_offset": "00C57A",
+            "width": 1
+          },
+          {
+            "base": "0014F8",
+            "file_offset": "00C583",
+            "width": 1
+          },
+          {
+            "base": "7EA400",
+            "file_offset": "00C58D",
+            "width": 1
+          },
+          {
+            "base": "00143E",
+            "file_offset": "00C59A",
+            "width": 1
+          },
+          {
+            "base": "00143E",
+            "file_offset": "00C5A7",
+            "width": 1
+          },
+          {
+            "base": "001165",
+            "file_offset": "00C5B9",
+            "width": 1
+          }
+        ],
+        "instructions": [
+          {
+            "bytes": "A5CA",
+            "file_offset": "00C54D"
+          },
+          {
+            "bytes": "290F",
+            "file_offset": "00C54F"
+          },
+          {
+            "bytes": "F04B",
+            "file_offset": "00C551"
+          },
+          {
+            "bytes": "A5CE",
+            "file_offset": "00C553"
+          },
+          {
+            "bytes": "C220",
+            "file_offset": "00C555"
+          },
+          {
+            "bytes": "250D",
+            "file_offset": "00C557"
+          },
+          {
+            "bytes": "0A",
+            "file_offset": "00C559"
+          },
+          {
+            "bytes": "AA",
+            "file_offset": "00C55A"
+          },
+          {
+            "bytes": "E220",
+            "file_offset": "00C55B"
+          },
+          {
+            "bytes": "BD2711",
+            "file_offset": "00C55D"
+          },
+          {
+            "bytes": "F03C",
+            "file_offset": "00C560"
+          },
+          {
+            "bytes": "20C1CA",
+            "file_offset": "00C562"
+          },
+          {
+            "bytes": "B02A",
+            "file_offset": "00C565"
+          },
+          {
+            "bytes": "BD2711",
+            "file_offset": "00C567"
+          },
+          {
+            "bytes": "8590",
+            "file_offset": "00C56A"
+          },
+          {
+            "bytes": "3A",
+            "file_offset": "00C56C"
+          },
+          {
+            "bytes": "85AA",
+            "file_offset": "00C56D"
+          },
+          {
+            "bytes": "BD2811",
+            "file_offset": "00C56F"
+          },
+          {
+            "bytes": "8592",
+            "file_offset": "00C572"
+          },
+          {
+            "bytes": "85AC",
+            "file_offset": "00C574"
+          },
+          {
+            "bytes": "BD2711",
+            "file_offset": "00C576"
+          },
+          {
+            "bytes": "3A",
+            "file_offset": "00C579"
+          },
+          {
+            "bytes": "9D2711",
+            "file_offset": "00C57A"
+          },
+          {
+            "bytes": "BDF814",
+            "file_offset": "00C57D"
+          },
+          {
+            "bytes": "18",
+            "file_offset": "00C580"
+          },
+          {
+            "bytes": "6910",
+            "file_offset": "00C581"
+          },
+          {
+            "bytes": "9DF814",
+            "file_offset": "00C583"
+          },
+          {
+            "bytes": "A69C",
+            "file_offset": "00C586"
+          },
+          {
+            "bytes": "BF00A47E",
+            "file_offset": "00C588"
+          },
+          {
+            "bytes": "3A",
+            "file_offset": "00C58C"
+          },
+          {
+            "bytes": "9F00A47E",
+            "file_offset": "00C58D"
+          },
+          {
+            "bytes": "A6CE",
+            "file_offset": "00C591"
+          },
+          {
+            "bytes": "BD3E14",
+            "file_offset": "00C593"
+          },
+          {
+            "bytes": "29FC",
+            "file_offset": "00C596"
+          },
+          {
+            "bytes": "0902",
+            "file_offset": "00C598"
+          },
+          {
+            "bytes": "9D3E14",
+            "file_offset": "00C59A"
+          },
+          {
+            "bytes": "60",
+            "file_offset": "00C59D"
+          },
+          {
+            "bytes": "A6CE",
+            "file_offset": "00C59E"
+          },
+          {
+            "bytes": "BD3E14",
+            "file_offset": "00C5A0"
+          },
+          {
+            "bytes": "29FC",
+            "file_offset": "00C5A3"
+          },
+          {
+            "bytes": "0902",
+            "file_offset": "00C5A5"
+          },
+          {
+            "bytes": "9D3E14",
+            "file_offset": "00C5A7"
+          },
+          {
+            "bytes": "BD6511",
+            "file_offset": "00C5AA"
+          },
+          {
+            "bytes": "290F",
+            "file_offset": "00C5AD"
+          },
+          {
+            "bytes": "1A",
+            "file_offset": "00C5AF"
+          },
+          {
+            "bytes": "8598",
+            "file_offset": "00C5B0"
+          },
+          {
+            "bytes": "BD6511",
+            "file_offset": "00C5B2"
+          },
+          {
+            "bytes": "29F0",
+            "file_offset": "00C5B5"
+          },
+          {
+            "bytes": "0598",
+            "file_offset": "00C5B7"
+          },
+          {
+            "bytes": "9D6511",
+            "file_offset": "00C5B9"
+          },
+          {
+            "bytes": "60",
+            "file_offset": "00C5BC"
+          }
+        ]
+      }
+    },
+    "stack_conditions": [
+      "Existing adapter/frame unchanged",
+      "No new controller-held stack at native calls",
+      "Fresh guards for entire long window",
+      "IRQ disabled and one nonnested NMI assumption freshly validated",
+      "No inference from prior38-update run to full344-update run"
+    ]
+  },
+  "source_spans": [
+    {
+      "file_end_exclusive": "0A264C",
+      "file_start": "0A25F5",
+      "name": "initial_coordinate_commands",
+      "role": "wsc",
+      "sha256": "fd80db911c85473070fdb474d1db959b0d37eb40478c61518847ff581006a42f"
+    },
+    {
+      "file_end_exclusive": "0A26CD",
+      "file_start": "0A2667",
+      "name": "six_prefixes_routes_wait_and_commit",
+      "role": "wsc",
+      "sha256": "ad301010453f71695f7d7b721611d4c8f36bf39103126a5f030e274f28ed1574"
+    },
+    {
+      "file_end_exclusive": "38309F",
+      "file_start": "382FD2",
+      "name": "actor_busy_delay_fetch",
+      "role": "wsc",
+      "sha256": "bc7b5f88e0f3d8176a6ad1dbf40f538c092c5f36ae47cb1878f09741b384c318"
+    },
+    {
+      "file_end_exclusive": "383420",
+      "file_start": "383273",
+      "name": "tail_and_movement_delay_dispatch",
+      "role": "wsc",
+      "sha256": "fee82072b8ff68127df67c96fea74db7acaae19a23add4cef85805cd6d81e0fe"
+    },
+    {
+      "file_end_exclusive": "00C404",
+      "file_start": "00C397",
+      "name": "selected_entry",
+      "role": "sfc",
+      "sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26"
+    },
+    {
+      "file_end_exclusive": "00C425",
+      "file_start": "00C404",
+      "name": "dispatch_table_and_return",
+      "role": "sfc",
+      "sha256": "26b92e21386977123787bc29faff15892fd7b1078f0a07e0be86ef32d3ec2903"
+    },
+    {
+      "file_end_exclusive": "00C456",
+      "file_start": "00C425",
+      "name": "native02",
+      "role": "sfc",
+      "sha256": "0cbf80008f067328681560d5e4ab623e3f58f47fb1e9bd2343db8ca2cb39088a"
+    },
+    {
+      "file_end_exclusive": "00C4DD",
+      "file_start": "00C46F",
+      "name": "native1n",
+      "role": "sfc",
+      "sha256": "c6315e6b7d93fe79120c35b597a5805a83836e78b8f856aae8d509a3d4732642"
+    },
+    {
+      "file_end_exclusive": "00C5BD",
+      "file_start": "00C54D",
+      "name": "native3n",
+      "role": "sfc",
+      "sha256": "d29a66ae81ea80de91f2d852f9641c4f14f3567a4611b09b8a94396b440e68f4"
+    },
+    {
+      "file_end_exclusive": "00C62B",
+      "file_start": "00C5BD",
+      "name": "native4n",
+      "role": "sfc",
+      "sha256": "aaa793ffb25a8c203b14a121be69a8a2c399cb0ce013e2afa68e293bcac32eca"
+    },
+    {
+      "file_end_exclusive": "00CADC",
+      "file_start": "00CAC1",
+      "name": "native3n_motion_gate",
+      "role": "sfc",
+      "sha256": "378cc933e7f759fed2ba0541de173a079f722368d04b19007c3e66b05af97ab0"
+    }
+  ],
+  "status": "ORIGINAL_SOURCE_CHECKED_RUNTIME_NOT_EXECUTED",
+  "total_unit_tiles": 60,
+  "wait_and_commit": {
+    "commit_bytes": "29C002",
+    "commit_file_offset": "0A26CA",
+    "commit_target": "C0",
+    "commit_value": 2,
+    "completion_requirement": "All six trailing00 and subsequent empty acknowledgments; cap alone is not completion",
+    "wait_bytes": "0F01",
+    "wait_count_in_departure_span": 1,
+    "wait_file_offset": "0A26C8"
+  }
+}
