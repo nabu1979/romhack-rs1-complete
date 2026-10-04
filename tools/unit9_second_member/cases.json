@@ -1,0 +1,7 @@
+{
+  "eligible_cancel.json": "{\"party\": 2, \"frames\": 700, \"inputs\": [[30, 32, \"up\"]], \"front_a\": true, \"dialogue\": true, \"choose_lower\": true, \"advance_after_choice\": true, \"classifier\": 2212864, \"classifier_return\": 2213195, \"scan_found\": 2211547, \"fixture\": [[4127, 255], [4128, 0], [207, 224], [208, 1]]}\n",
+  "hawk_choice.json": "{\"party\":1,\"frames\":700,\"inputs\":[[30,32,\"right\"],[70,72,\"a\"]],\"dialogue\":true,\"stop_choice\":true,\"observe_join\":true}\n",
+  "hawk_join.json": "{\"party\":1,\"frames\":700,\"resume_choice\":true,\"dialogue\":true,\"choose_lower\":true,\"advance_after_choice\":true,\"observe_join\":true}\n",
+  "missing_original.json": "{\"party\": 2, \"frames\": 700, \"inputs\": [[30, 32, \"up\"]], \"front_a\": true, \"dialogue\": true, \"choose_lower\": true, \"advance_after_choice\": true, \"classifier\": 2212864, \"classifier_return\": 2213195, \"scan_found\": 2211547, \"fixture\": [[4127, 255], [4128, 0], [207, 255], [208, 0]]}\n",
+  "missing_target.json": "{\"party\": 2, \"frames\": 700, \"inputs\": [[30, 32, \"up\"]], \"front_a\": true, \"dialogue\": true, \"choose_lower\": true, \"advance_after_choice\": true, \"classifier\": 2212864, \"classifier_return\": 2213195, \"scan_found\": 2211547, \"fixture\": [[4127, 255], [4128, 0], [207, 255], [208, 0]]}\n"
+}

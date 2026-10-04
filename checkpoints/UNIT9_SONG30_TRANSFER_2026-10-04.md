@@ -71,3 +71,11 @@ original VM call1D:D39Cのtarget04:8004→24:8004。nativepending-origin/所有e
 曲30実戦中のreset→既存slot1のnative title/file/Yes LOADを候補/前段一組で限定PASS。各638frames/exit0、3preview＋actualLOAD1回、曲30/02→boot21→title18→保存field10、map02/42:56・B8/B9=0/D・所持品装備を復元。旧contextはLOAD前に消去し、その後180frames非復活。SAVE/SRAMwrite/報酬/storage/新戦闘0。 ROM/savedata変更0。原版入力と既存SRAM130f5942…をそのまま使用し、以前の位置/checksum修正とmapAA warp初期lineageは維持。378artifact hashes/26paired boundaries/14semantic negatives/全14audio return ABI、normal/-O検査済み。LOAD4回の差はusedstackだけ、最終差usedstack50bytes＋nativecall bank16B5。両実行16診断を保持し全体cleanとしない。正本追記と`UNIT9_SONG30_RESET_LOAD_2026-10-04.json`参照。
 
 次は既存Unit9の未確認入口/中断/保護条件をsourceと現在証拠で照合し、自然に必要な未検証経路を一つ選ぶ。failed LOADからlive overlayへ戻る条件はrequired-path到達性が前提であり、到達性未確認の人工経路を無条件に新ACへしない。既存SAVE全slot/B8全段や曲2loopを反復せず、Unit9完了基準は変えない。Unit10別途承認は維持。
+
+## 最新：真正な2人partyの第2member石gate
+
+2人partyの第2member装備石による通常入口を限定PASS。原版ホーク加入が全128-byte member2 recordと人数1→2を初期化。その後の明示fixtureでE0だけをbagから合法な第2member指slot00CFへ移し、通常シェリルA→classifier1→二択→中止を確認。E0だけ欠く対照はclassifier0→原版会話。 scan X008Aで00CFのE0を発見。候補/原版＋counter-helper対照はnative00:980C CPU/live stack/保護WRAM一致、usedstack15bytes差のみ。主要3実行exit0/診断0、both128-byte members/bag128/人数2/B8B9/42:56保持、battle/storage0、context/scope/FF41閉鎖。cancelのqualification helper entry1は報酬付与ではなく、bag不変/storage0で非付与を確認。normal/-O/8semantic negatives、172artifact hashes確認。ROM不変737e6f…。
+
+初期LOAD位置fixtureのlineageとbag7石は継承。加入は原版0204→0232→0230、00:C3A7 record初期化/00:C3E4人数更新。準備の拒否development runを成功加入に数えない。E0の装備移動は明示初期setupで、native装備menu/recalculationやitem取得の証明ではない。E9は指class不適合で実試験には使っていない。加入と3主要casesを合わせ6 retained runs、全exit0/診断0だが過去例外は不変。
+
+正本 `research/confirmed/SFC_UNIT9_SECOND_MEMBER_GATE_2026-10-04.md`、evidence `UNIT9_SECOND_MEMBER_GATE_2026-10-04.json`、toolsは既存run_probeを上書きしない`tools/unit9_second_member/`。このcaseは閉じ、全party/全map/戦闘/SAVEへ拡張せず、次は残る実required-pathと証拠を小さく照合する。Unit9全体PASS/Unit10承認はしていない。
