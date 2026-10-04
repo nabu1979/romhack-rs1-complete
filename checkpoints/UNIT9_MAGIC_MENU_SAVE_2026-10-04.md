@@ -64,3 +64,7 @@ portable wrapperは元native実行の後に整備し、生成observer/jobのbyte
 通常map間伝播・長い連続story・全actor演出・他入口/party/中断・production変換・全体回帰は未検証残件として維持し、完了基準を緩めたりUnit9全体PASSとしない。Unit10の最終実装は別途明示承認。font拡張・採用済み逃走方針再調査・曲30音調整は再開しない。
 
 推奨：GPT-6.1 Sol / High。既存loaderと固定payloadの限定接続・保護比較。最終production配置の選択が必要になった場合は境界を示して停止する。
+
+## 後続の曲30転送確認（2026-10-04）
+
+上記の曲30原版65816転送/request seam選曲は、後続の `checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md` でbounded PASS。現在地点はそちら。Magicの契約・人工endpoint・通常map伝播の未確認、長い逐次徒歩探索の停止は本書の通り維持する。新しい8d2bb…fixtureでMagic全体の再回帰を行った意味ではない。

@@ -24,9 +24,9 @@ Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 
 ### 再開時に最初に確認する状態（2026-10-04）
 
-- 技術的な最新checkpointは [UNIT9_MAGIC_MENU_SAVE_2026-10-04](checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
-- 最新の限定fixtureは2 MiB、SHA-256 `2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7`。native船接触21ケース＋guard6対照組と既存26ケース回帰がbounded PASS。開始stateは旧人工boat setup由来で、承諾後からの通し導線／全actor演出は未確認。B8=2/3の通常slot1 SAVE/reset/title LOADは、その後の原版対照付き限定検証でPASS。診断残件は最新checkpointに明記。
-- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。ユーザーの指摘により長いdungeonの逐次徒歩探索は停止し、追加処理の入口/出口契約へ検証対象を絞った。通常map間伝播・連続storyは未検証のまま保持する。次は採用済み曲30の原版65816転送/ゲーム内選曲をbounded PoCとして扱う。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
+- 技術的な最新checkpointは [UNIT9_SONG30_TRANSFER_2026-10-04](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
+- 最新の限定fixtureは2 MiB、SHA-256 `8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77`。曲0x30のdata-only登録と原版65816による明示request seam転送/選曲がbounded PASS。前段Magic/通常SAVEの結果は2cc40a…fixtureの履歴であり、新fixtureの全ゲーム回帰ではない。自然なシェラハ戦選曲・全再生検証は未確認。
+- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。ユーザーの指摘により長いdungeonの逐次徒歩探索は停止し、追加処理の入口/出口契約へ検証対象を絞った。通常map間伝播・連続storyは未検証のまま保持する。曲30の原版65816転送/request seam選曲は限定PASSとなり、次は固定payloadのnative再生観測、その後に自然なシェラハ戦選曲を扱う。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
 - Unit 7のB8と`7F:FF00..FF11`は配置契約として確定済み。ただし現行Unit 9 fixtureは歴史的PoCを継承しており、FF20..FF41を使う旧機構の除去・契約への変換まで検証済みという意味ではない。Unit 10の最終実装開始は別途明示承認が必要。
 - 状態復元・整合性整理だけのsandbox委任は報告・停止済みの履歴。2026-10-04のユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、`rs1-complete` の案件運営・継続実行を再委任された。現行Unit 9の承認済み範囲で進める。南岸画像に対し、ユーザーから「前方の茶色は岸壁であり、海を迂回して側面の緑が露出した場所から上陸する」と操作回答を得た。その回答に沿った上陸・native帰路接続の限定検証まで完了。Unit 10の別途明示承認と既存確定仕様は変更しない。
 
@@ -185,7 +185,7 @@ B8=2/3の通常menu SAVE→reset→title LOADも原版対照付きbounded PASS�
 
 accepted_fieldは見た目のfield／scope0でも原版02D0 requestが保留中だったため、通常会話・確認済み第2選択で閉じてから検証。actor/tableとelapsed-timeの4bytes変化は原版対照でも一致。source2の承諾系とsource3の人工boat条件由来native帰還系は別で、連続storyではない。診断残件、slot1／1名party／既存PoC構造という範囲は最新checkpointに保持する。
 
-- **現在のcheckpoint:** `checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
+- **Magic SAVE工程checkpoint:** `checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
 - `research/confirmed/SFC_UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
 - `research/evidence/UNIT9_MAGIC_MENU_SAVE_2026-10-04.json`
 
@@ -193,14 +193,20 @@ accepted_fieldは見た目のfield／scope0でも原版02D0 requestが保留中�
 
 - `research/confirmed/SFC_UNIT9_MAGIC_ENDPOINT_CONTRACT_2026-10-04.md`
 - `research/evidence/UNIT9_MAGIC_ENDPOINT_CONTRACT_2026-10-04.json`
-- 現行checkpointの方法変更・次工程：`checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
+- Magicの方法変更：`checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
+
+採用済み4声曲0x30の原版65816転送・request seam選曲もbounded PASS（2026-10-04）。未使用slotのdata-only登録で、既存loader/driverの変更0。追加3566bytes、original登録3bytes＋checksum4bytes、2MiB保持。主要4process/17requestsはexit0・診断0、cold/warm/same-song/他曲復帰とBRR/loop/tuning/ADSRを確認。既存00/15/23/0Dの72 complete artifactsはmask0でbyte一致。音の追加調整や既存曲の置換はしていない。自然なシェラハ戦選曲と4声/pitch/KON/KOFF/2-loop全再生観測は今回PASSの外。
+
+- **現在のcheckpoint:** `checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md`
+- `research/confirmed/SFC_UNIT9_SONG30_TRANSFER_2026-10-04.md`
+- `research/evidence/UNIT9_SONG30_TRANSFER_RUNTIME_2026-10-04.json`
 
 Unit 9で残る主対象：
 
 - その他中断時の非付与・状態寿命・保護確認（通常逃走は上記の採用仕様で完了）
 - 通常の接近・会話導線の他pub／party範囲（map02/mapAAの上記経路は限定PASS）
 - 魔の島／魔のエメラルド統合
-- 曲30のゲーム内転送・選曲・シェラハ戦接続
+- 曲30のnative再生観測と自然なシェラハ戦選曲・lifecycle接続（転送/request seam選曲は限定PASS）
 - 他のsave interruption/protection（通常メニューSAVEとタイトルLOADは上記範囲でPASS）
 - required interruption/protection
 - 原版回帰・保護確認
@@ -261,7 +267,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 
 旧SFC構造試作のrest/tie符号は逆だったため訂正済み。正しくは rest=`B4..C2`、tie=`C3..D1`。
 
-未確認なのは曲そのものではなく、原版65816によるpayload転送、ゲーム内曲選択、シェラハ戦への接続、他曲との共存、最終ROM回帰。
+採用音の追加調整は行わない。原版65816転送/request seam選曲と代表既存曲との共存は後続の限定PASS。native全再生観測、自然なシェラハ戦への接続とlifecycle、広い共存/最終ROM回帰は未確認。
 
 ## 現在の主な残作業
 
@@ -271,7 +277,7 @@ SFC原版SPC700 driver・BRR・DSP経路で128秒、2回のloop復帰を検証�
 - 通常の接近・会話導線の他pub／party範囲（map02/mapAAの上記経路は限定PASS）
 - 光のダイアモンドは定義・native装備・限定効果対照がbounded PASS。未実行の状態効果／他術の網羅確認やWSC実測比較は未確認事項として保持する。
 - 魔の島／魔のエメラルドのSFC統合
-- 曲30のゲーム内転送・選曲・シェラハ戦接続
+- 曲30のnative再生観測と自然なシェラハ戦選曲・lifecycle接続（転送/request seam選曲は限定PASS）
 - 統合回帰・save/reload・原版保護確認
 
 ## 新しいChat / Work / Codexから再開する方法
