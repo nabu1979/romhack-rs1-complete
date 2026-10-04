@@ -79,3 +79,13 @@ original VM call1D:D39Cのtarget04:8004→24:8004。nativepending-origin/所有e
 初期LOAD位置fixtureのlineageとbag7石は継承。加入は原版0204→0232→0230、00:C3A7 record初期化/00:C3E4人数更新。準備の拒否development runを成功加入に数えない。E0の装備移動は明示初期setupで、native装備menu/recalculationやitem取得の証明ではない。E9は指class不適合で実試験には使っていない。加入と3主要casesを合わせ6 retained runs、全exit0/診断0だが過去例外は不変。
 
 正本 `research/confirmed/SFC_UNIT9_SECOND_MEMBER_GATE_2026-10-04.md`、evidence `UNIT9_SECOND_MEMBER_GATE_2026-10-04.json`、toolsは既存run_probeを上書きしない`tools/unit9_second_member/`。このcaseは閉じ、全party/全map/戦闘/SAVEへ拡張せず、次は残る実required-pathと証拠を小さく照合する。Unit9全体PASS/Unit10承認はしていない。
+
+## 最新：Emerald E8の公式装備定義・native転送
+
+Emerald E8の公式定義08→18を補完し、通常head装備→原版再計算8000→native battle actor転送を限定確認。前段737e6f…からE8/file0EE108とchecksum007FDC/007FDEの3bytesだけ変更、2MiB/追加allocation0。新SHA-256 `2f6ae88efc1bdc399c0520022aeb2f69e1e210b47aca4466c0a8fa4bde1f631f`。 WSC0x1D5098の1800800000と一致し、原版BE定義とも一致。class08は原版00:A837のBIT08/AND07/selected armor indexでheadと確認、fingerではない。初期bag128bytesだけを明示設定し、装備/耐性/進行は注入しない。実menuが0045へE8を移し、原版1D:D60F→00:E0F3が0069=80を書込み、通常A/承諾のbattle入口が16069へ転送。
+
+6menu＋4battleの10実行exit0、独立build一致、normal/-O/180artifact hashes/8semantic＋3builder negatives。E8 menu全WRAM差は0069と13C9、battle差は0069と16069のみ。BE menu/battleとbag-onlyは全WRAM一致。BE修正側battle1本に24,152未初期化診断、他9本0。診断原因不明を保持し追加掃討run/全体clean主張なし。
+
+正本 `research/confirmed/SFC_UNIT9_EMERALD_E8_2026-10-04.md`、JSON `UNIT9_EMERALD_E8_2026-10-04.json`、tools `tools/unit9_emerald_e8/`。初期所持fixture/1member/mapAA歴史的warpを維持し、native取得/効果名/damage同等/全効果は未証明。音楽/helper/他装備byteは全て前段不変。
+
+残るE0/E2/E3/E5/E6/E7も公式WSCに対する0x10差分を確認したが、technical factsと変更採用を区別し未変更。READMEの対象カテゴリだけから6件一括の細部採用は推定しない。次は既存Unit9のrequired-path結果と残リスクを整理し、この6件の採用判断を確認する材料を示す。Magic通常map連続性/actor演出、その他入口/中断、診断、production変換/最終回帰は未確認のまま。Unit9全体PASS、Unit10開始承認はしていない。

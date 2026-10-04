@@ -25,8 +25,8 @@ Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 ### 再開時に最初に確認する状態（2026-10-04）
 
 - 技術的な最新checkpointは [UNIT9_SONG30_TRANSFER_2026-10-04](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
-- 最新の限定fixtureは2 MiB、SHA-256 `737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248`。前段8d2bb18c…では曲0x30のdata-only登録と原版65816による明示request seam転送/選曲がbounded PASS。前段Magic/通常SAVEの結果は2cc40a…fixtureの履歴であり、新fixtureの全ゲーム回帰ではない。固定payloadの4声・pitch/control・KON/KOFF・2loop再生も限定PASS。後続の自然なシェラハ選曲と勝利/逃走/敗北/再入lifecycleも限定確認。scope guard一件の診断1377は未解決。
-- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。ユーザーの指摘により長いdungeonの逐次徒歩探索は停止し、追加処理の入口/出口契約へ検証対象を絞った。通常map間伝播・連続storyは未検証のまま保持する。曲30の原版65816転送/request seam選曲は限定PASSとなり、固定payloadのnative再生観測も完了し、自然なシェラハ戦開始と終了時の選曲も限定確認。単一guard診断差分は3組freshで未再現、過去enable状態不明として区切った。曲30実行中reset→既存保存title LOADも候補/前段一組で確認済み。後続で真正な原版加入2人partyの第2member装備石gateも限定確認。残る入口/中断/保護は実required-pathと既存証拠を照合して選ぶ。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
+- 最新の限定fixtureは2 MiB、SHA-256 `2f6ae88efc1bdc399c0520022aeb2f69e1e210b47aca4466c0a8fa4bde1f631f`。直前737e6f…からE8公式定義1byte＋checksum2bytesを補完し、通常装備/actor転送を限定確認。以降のmusic/party結果は各旧fixtureの履歴であり、新fixture全体回帰ではない。前段8d2bb18c…では曲0x30のdata-only登録と原版65816による明示request seam転送/選曲がbounded PASS。前段Magic/通常SAVEの結果は2cc40a…fixtureの履歴であり、新fixtureの全ゲーム回帰ではない。固定payloadの4声・pitch/control・KON/KOFF・2loop再生も限定PASS。後続の自然なシェラハ選曲と勝利/逃走/敗北/再入lifecycleも限定確認。scope guard一件の診断1377は未解決。
+- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。ユーザーの指摘により長いdungeonの逐次徒歩探索は停止し、追加処理の入口/出口契約へ検証対象を絞った。通常map間伝播・連続storyは未検証のまま保持する。曲30の原版65816転送/request seam選曲は限定PASSとなり、固定payloadのnative再生観測も完了し、自然なシェラハ戦開始と終了時の選曲も限定確認。単一guard診断差分は3組freshで未再現、過去enable状態不明として区切った。曲30実行中reset→既存保存title LOADも候補/前段一組で確認済み。後続で真正な原版加入2人partyの第2member装備石gateも限定確認。E8通常装備/戦闘転送も限定確認。残6石の公式定義差分は事実と採用未確認を分けて未変更。次はUnit9既存結果と残リスクを整理し、採用判断が要る箇所を明示する。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
 - Unit 7のB8と`7F:FF00..FF11`は配置契約として確定済み。ただし現行Unit 9 fixtureは歴史的PoCを継承しており、FF20..FF41を使う旧機構の除去・契約への変換まで検証済みという意味ではない。Unit 10の最終実装開始は別途明示承認が必要。
 - 状態復元・整合性整理だけのsandbox委任は報告・停止済みの履歴。2026-10-04のユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、`rs1-complete` の案件運営・継続実行を再委任された。現行Unit 9の承認済み範囲で進める。南岸画像に対し、ユーザーから「前方の茶色は岸壁であり、海を迂回して側面の緑が露出した場所から上陸する」と操作回答を得た。その回答に沿った上陸・native帰路接続の限定検証まで完了。Unit 10の別途明示承認と既存確定仕様は変更しない。
 
@@ -37,6 +37,8 @@ Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 曲30実戦中のreset→既存slot1のnative title/file/Yes LOADを候補/前段一組で限定PASS。各638frames/exit0、3preview＋actualLOAD1回、曲30/02→boot21→title18→保存field10、map02/42:56・B8/B9=0/D・所持品装備を復元。旧contextはLOAD前に消去し、その後180frames非復活。SAVE/SRAMwrite/報酬/storage/新戦闘0。 両実行16診断は保持。新たな保存data変更や全slot反復なし。
 
 2人partyの第2member装備石による通常入口を限定PASS。原版ホーク加入が全128-byte member2 recordと人数1→2を初期化。その後の明示fixtureでE0だけをbagから合法な第2member指slot00CFへ移し、通常シェリルA→classifier1→二択→中止を確認。E0だけ欠く対照はclassifier0→原版会話。 3主要実行exit0/診断0、両128-byte character records/所持品/進行/位置を保持。正本：[第2member gate](research/confirmed/SFC_UNIT9_SECOND_MEMBER_GATE_2026-10-04.md)。
+
+Emerald E8の公式定義08→18を補完し、通常head装備→原版再計算8000→native battle actor転送を限定確認。前段737e6f…からE8/file0EE108とchecksum007FDC/007FDEの3bytesだけ変更、2MiB/追加allocation0。新SHA-256 `2f6ae88efc1bdc399c0520022aeb2f69e1e210b47aca4466c0a8fa4bde1f631f`。 独立build一致、10実行exit0、normal/-O/180artifact hashes/11negative controls。BE/bag-only全WRAM一致。BE固定側battleの24,152診断を保持し全体cleanとはしない。正本：[E8装備/転送](research/confirmed/SFC_UNIT9_EMERALD_E8_2026-10-04.md)。
 
 ### Unit 8完了結果
 
