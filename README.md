@@ -26,7 +26,7 @@ Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 
 - 技術的な最新checkpointは [UNIT9_SONG30_TRANSFER_2026-10-04](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
 - 最新の限定fixtureは2 MiB、SHA-256 `737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248`。前段8d2bb18c…では曲0x30のdata-only登録と原版65816による明示request seam転送/選曲がbounded PASS。前段Magic/通常SAVEの結果は2cc40a…fixtureの履歴であり、新fixtureの全ゲーム回帰ではない。固定payloadの4声・pitch/control・KON/KOFF・2loop再生も限定PASS。後続の自然なシェラハ選曲と勝利/逃走/敗北/再入lifecycleも限定確認。scope guard一件の診断1377は未解決。
-- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。ユーザーの指摘により長いdungeonの逐次徒歩探索は停止し、追加処理の入口/出口契約へ検証対象を絞った。通常map間伝播・連続storyは未検証のまま保持する。曲30の原版65816転送/request seam選曲は限定PASSとなり、固定payloadのnative再生観測も完了し、自然なシェラハ戦開始と終了時の選曲も限定確認。次は新wrapperのscope不一致guardに限った診断差分を切り分ける。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
+- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。ユーザーの指摘により長いdungeonの逐次徒歩探索は停止し、追加処理の入口/出口契約へ検証対象を絞った。通常map間伝播・連続storyは未検証のまま保持する。曲30の原版65816転送/request seam選曲は限定PASSとなり、固定payloadのnative再生観測も完了し、自然なシェラハ戦開始と終了時の選曲も限定確認。単一guard診断差分は3組freshで未再現、過去enable状態不明として区切った。次は曲30実行中reset→既存保存title LOADの限定中断伝播を確認する。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
 - Unit 7のB8と`7F:FF00..FF11`は配置契約として確定済み。ただし現行Unit 9 fixtureは歴史的PoCを継承しており、FF20..FF41を使う旧機構の除去・契約への変換まで検証済みという意味ではない。Unit 10の最終実装開始は別途明示承認が必要。
 - 状態復元・整合性整理だけのsandbox委任は報告・停止済みの履歴。2026-10-04のユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、`rs1-complete` の案件運営・継続実行を再委任された。現行Unit 9の承認済み範囲で進める。南岸画像に対し、ユーザーから「前方の茶色は岸壁であり、海を迂回して側面の緑が露出した場所から上陸する」と操作回答を得た。その回答に沿った上陸・native帰路接続の限定検証まで完了。Unit 10の別途明示承認と既存確定仕様は変更しない。
 

@@ -1,0 +1,335 @@
+{
+  "status": "BOUNDED_DIAGNOSTIC_ATTRIBUTION_WITH_HISTORICAL_CAUSE_UNPROVED",
+  "scope": "one existing FF11=05 synthetic mismatch; same saved source and ROMs; no 59-case rerun",
+  "input_pins": {
+    "target": "737e6f5bbc0cae39ee79c86090573c4dff51576e12440e580b6df45cae319248",
+    "predecessor": "8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77",
+    "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+    "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+    "state": "37ce7f939c0bd27bdeb0b23bcf233728a83e424528e33fe43aab3de00ba3040f",
+    "base_observer": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+  },
+  "source_hashes": {
+    "check_guard_diagnostic.py": "71d30efd48fae437ea9cff17d4fd84c2f487d21cb87c368ac22d66afd9a0bd0c",
+    "run_guard_diagnostic.py": "2b4ab193b8285b3f03600f9358eed585cfaebe423584de681790573a91d1d023",
+    "unit9_guard_diagnostic_probe.lua": "9b88e13cc0d0cb5e92e439aaf40aad419aa9be6323fd2375ccc6b0672ab1bc90"
+  },
+  "new_completed_runs": 6,
+  "cases": [
+    {
+      "case": "original_target_1",
+      "variant": "target",
+      "exit_code": 0,
+      "diagnostics": 0,
+      "historical_boundary_artifacts_equal": true,
+      "equal_artifacts": 34,
+      "artifact_directory_digest": "3043aebf358fb209e602e547c63b301beb870e93b0d8d2ae900fa402c9890ac1",
+      "artifact_count": 38,
+      "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503",
+      "runner_source_sha256": "76e5b14a16b6569be34802a06c5506905b2358a53f452d287ae2e014d0100d38"
+    },
+    {
+      "case": "original_predecessor_1",
+      "variant": "predecessor",
+      "exit_code": 0,
+      "diagnostics": 0,
+      "historical_boundary_artifacts_equal": true,
+      "equal_artifacts": 29,
+      "artifact_directory_digest": "4fb180ba517ccaf4543a588535fd95f0043147cce320604be512be17ecd63a84",
+      "artifact_count": 33,
+      "observer_sha256": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503",
+      "runner_source_sha256": "76e5b14a16b6569be34802a06c5506905b2358a53f452d287ae2e014d0100d38"
+    },
+    {
+      "case": "traced_target_1",
+      "variant": "target",
+      "exit_code": 0,
+      "diagnostics": 0,
+      "historical_boundary_artifacts_equal": true,
+      "equal_artifacts": 34,
+      "artifact_directory_digest": "31e85fde6bdce52ac02cac2af90686ced366247604c9e6b7a9048436fc06e013",
+      "artifact_count": 40,
+      "observer_sha256": "566498fb4df935f6901fe5e3a11fbc7f2334bb8d9fb8cba55d0422c0b683e814",
+      "runner_source_sha256": "2b4ab193b8285b3f03600f9358eed585cfaebe423584de681790573a91d1d023"
+    },
+    {
+      "case": "traced_predecessor_1",
+      "variant": "predecessor",
+      "exit_code": 0,
+      "diagnostics": 0,
+      "historical_boundary_artifacts_equal": true,
+      "equal_artifacts": 29,
+      "artifact_directory_digest": "409c06852b74c31198e2fe120ae017238bff3ed3932a8f536edcae4ab19aca9c",
+      "artifact_count": 35,
+      "observer_sha256": "566498fb4df935f6901fe5e3a11fbc7f2334bb8d9fb8cba55d0422c0b683e814",
+      "runner_source_sha256": "2b4ab193b8285b3f03600f9358eed585cfaebe423584de681790573a91d1d023"
+    },
+    {
+      "case": "traced_target_2",
+      "variant": "target",
+      "exit_code": 0,
+      "diagnostics": 0,
+      "historical_boundary_artifacts_equal": true,
+      "equal_artifacts": 34,
+      "artifact_directory_digest": "cb8f8d94748bbd6df9a9c5743c01fa674fd826a38224c79fc8ebbcb94092712e",
+      "artifact_count": 44,
+      "observer_sha256": "9b88e13cc0d0cb5e92e439aaf40aad419aa9be6323fd2375ccc6b0672ab1bc90",
+      "runner_source_sha256": "2b4ab193b8285b3f03600f9358eed585cfaebe423584de681790573a91d1d023"
+    },
+    {
+      "case": "traced_predecessor_2",
+      "variant": "predecessor",
+      "exit_code": 0,
+      "diagnostics": 0,
+      "historical_boundary_artifacts_equal": true,
+      "equal_artifacts": 29,
+      "artifact_directory_digest": "479bee0d9f92fcf7a9b7a841e5cfa5b82cfba2150d2f4d41af9af8be574437bf",
+      "artifact_count": 39,
+      "observer_sha256": "9b88e13cc0d0cb5e92e439aaf40aad419aa9be6323fd2375ccc6b0672ab1bc90",
+      "runner_source_sha256": "2b4ab193b8285b3f03600f9358eed585cfaebe423584de681790573a91d1d023"
+    }
+  ],
+  "historical_address_attribution": {
+    "historical_unique_diagnostics": 1377,
+    "matched_first_read_addresses": 1377,
+    "ordered_match": true,
+    "before_wrapper": 3,
+    "wrapper": 6,
+    "after_stop_callback": 1368,
+    "initial_reads": [
+      {
+        "address": "00126F",
+        "value": "9C",
+        "last_exec_pc": "00E4D0",
+        "read_callback_cpu_pc": "00E4D2",
+        "cpu_cycle": 61383134,
+        "after_stop": false
+      },
+      {
+        "address": "001270",
+        "value": "D3",
+        "last_exec_pc": "00E4D0",
+        "read_callback_cpu_pc": "00E4D2",
+        "cpu_cycle": 61383135,
+        "after_stop": false
+      },
+      {
+        "address": "001271",
+        "value": "1D",
+        "last_exec_pc": "00DFD9",
+        "read_callback_cpu_pc": "00DFDB",
+        "cpu_cycle": 61383155,
+        "after_stop": false
+      },
+      {
+        "address": "7FFF00",
+        "value": "01",
+        "last_exec_pc": "24800C",
+        "read_callback_cpu_pc": "248010",
+        "cpu_cycle": 61383305,
+        "after_stop": false
+      },
+      {
+        "address": "7FFF02",
+        "value": "C7",
+        "last_exec_pc": "248017",
+        "read_callback_cpu_pc": "24801B",
+        "cpu_cycle": 61383315,
+        "after_stop": false
+      },
+      {
+        "address": "7FFF03",
+        "value": "09",
+        "last_exec_pc": "248022",
+        "read_callback_cpu_pc": "248026",
+        "cpu_cycle": 61383325,
+        "after_stop": false
+      },
+      {
+        "address": "7FFF07",
+        "value": "01",
+        "last_exec_pc": "24802D",
+        "read_callback_cpu_pc": "248031",
+        "cpu_cycle": 61383335,
+        "after_stop": false
+      },
+      {
+        "address": "7FFF10",
+        "value": "5A",
+        "last_exec_pc": "248038",
+        "read_callback_cpu_pc": "24803C",
+        "cpu_cycle": 61383345,
+        "after_stop": false
+      },
+      {
+        "address": "7FFF11",
+        "value": "05",
+        "last_exec_pc": "248043",
+        "read_callback_cpu_pc": "248047",
+        "cpu_cycle": 61383355,
+        "after_stop": false
+      },
+      {
+        "address": "7F0000",
+        "value": "E4",
+        "last_exec_pc": "048004",
+        "read_callback_cpu_pc": "048007",
+        "cpu_cycle": 61383393,
+        "after_stop": true
+      },
+      {
+        "address": "7F0001",
+        "value": "10",
+        "last_exec_pc": "048004",
+        "read_callback_cpu_pc": "048007",
+        "cpu_cycle": 61383393,
+        "after_stop": true
+      },
+      {
+        "address": "7F0002",
+        "value": "00",
+        "last_exec_pc": "048004",
+        "read_callback_cpu_pc": "048007",
+        "cpu_cycle": 61383393,
+        "after_stop": true
+      },
+      {
+        "address": "7F0200",
+        "value": "E4",
+        "last_exec_pc": "048004",
+        "read_callback_cpu_pc": "048007",
+        "cpu_cycle": 61383393,
+        "after_stop": true
+      },
+      {
+        "address": "7F0201",
+        "value": "08",
+        "last_exec_pc": "048004",
+        "read_callback_cpu_pc": "048007",
+        "cpu_cycle": 61383393,
+        "after_stop": true
+      },
+      {
+        "address": "7F0202",
+        "value": "02",
+        "last_exec_pc": "048004",
+        "read_callback_cpu_pc": "048007",
+        "cpu_cycle": 61383393,
+        "after_stop": true
+      }
+    ],
+    "address_sequence_sha256": "00fd39cc55b994100549c709e46207c0deb19855a15b1f5ffbc0975d6db7c258",
+    "post_stop_exec_callbacks": 10762,
+    "post_stop_read_callbacks": 7171,
+    "read_pc_warning": "last_exec_pc is CPU context; read callbacks include DMA/HDMA and are not necessarily data reads by that opcode"
+  },
+  "metadata": [
+    {
+      "case": "traced_target_2",
+      "boot_master_clock": 306910,
+      "boot_pc": "00819D",
+      "loaded_master_clock": 511746086,
+      "sampled_counter_entries": 48,
+      "boot_loaded_counter_equality": true,
+      "all_sampled_counters_zero_after_load": true,
+      "service_guard_read_counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "service_guard_last_write_clocks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "traced_predecessor_2",
+      "boot_master_clock": 306910,
+      "boot_pc": "00819D",
+      "loaded_master_clock": 511746086,
+      "sampled_counter_entries": 48,
+      "boot_loaded_counter_equality": true,
+      "all_sampled_counters_zero_after_load": true,
+      "service_guard_read_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "service_guard_last_write_clocks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "loaded_hdma_channels": [
+    {
+      "srcBank": "127",
+      "srcAddress": "0",
+      "hdmaBank": "127",
+      "hdmaIndirectAddressing": "true",
+      "transferMode": "1"
+    },
+    {
+      "srcBank": "127",
+      "srcAddress": "512",
+      "hdmaBank": "127",
+      "hdmaIndirectAddressing": "true",
+      "transferMode": "3"
+    }
+  ],
+  "verified_artifact_hashes": 300,
+  "rom_modified": false,
+  "historical_cause_proved": false,
+  "unit9_wide_pass": false,
+  "residual": "Historical debugger-construction clock and private detector flag were not captured. Startup-dependent metadata is a supported explanation, not established cause. No wrapper fix or diagnostic suppression is justified.",
+  "diagnostic_implementation": {
+    "evidence_level": "Official source plus targeted local-binary corroboration; complete source-to-binary provenance unproved",
+    "detector_condition": "Enabled only if debugger counter construction/reset sees masterClock <1000; volatile RAM with no recorded WriteStamp; log emitted on first uninitialized read",
+    "lua_load_behavior": "Lua stream state load restores console state without carrying access-counter history; distinct from filepath StateLoaded debugger reset",
+    "lua_read_behavior": "Physical WRAM inspection reads buffer directly; bus Read callbacks combine CPU, DMA/HDMA and dummy reads without an operation discriminator",
+    "historical_cause_limit": "Historical boot clock and private enable flag were not captured; fresh boot snapshot is later than counter construction",
+    "core_static_offsets": {
+      "constructor": "0xDB1F1E",
+      "constructor_compare_999": "0xDB1FB2",
+      "private_flag_offset": "0x890",
+      "reset_counts": "0xDB2100",
+      "reset_compare_999": "0xDB21E5",
+      "read_flag_test": "0xDB2593",
+      "lua_stream_load_call": "0xDB9A00",
+      "filepath_process_event_call": "0x10A40A8",
+      "get_access_counters": "0xDB8802"
+    },
+    "static_reproduction": "readelf --use-dynamic -sW CORE; readelf --use-dynamic -rW CORE; objdump -D -b binary -m i386:x86-64 --start-address=0xdb1f1e --stop-address=0xdb2252 CORE; executable segment file offsets equal virtual addresses",
+    "official_source_urls": [
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/MemoryAccessCounter.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/SNES/Debugger/SnesDebugger.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/LuaApi.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Shared/SaveStateManager.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/Debugger.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Shared/Emulator.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/MemoryDumper.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/SNES/SnesMemoryManager.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/ScriptManager.h",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/ScriptingContext.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/SNES/SnesCpu.cpp",
+      "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/SNES/SnesDmaController.cpp"
+    ],
+    "source_retrieval_date": "2026-10-04",
+    "source_reference_limit": "URLs are upstream master source references at retrieval, not a claimed runtime build identity"
+  },
+  "rejected_semantic_negatives": 8
+}

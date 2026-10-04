@@ -58,4 +58,10 @@ original VM call1D:D39Cのtarget04:8004→24:8004。nativepending-origin/所有e
 
 初期mapAA stateは既存native06CD warp＋approachのlineage。新warp/長い歩行なし。勝利は非zeroHP50/max40000、逃走は初期耐久/stats/RNGの明示fixture。主経路music request/PC/結果/B8/E4は強制しない。通常曲02対照は同dispatchからcontextを除いた限定比較で、自然な通常敵接触ではない。歴史的parent backup/全story/他party入口/中断/全体回帰/production未確認は維持。
 
-正本 `research/confirmed/SFC_UNIT9_SHERAHA_MUSIC_ROUTING_2026-10-04.md` と3 evidence JSON（BUILD/CASES/RUNTIME）。新source4＋独立test1。次はこのscope不一致guardの同保存状態・同FF11変更を保持し、初発PCとsetup/source履歴だけを小さく比較して診断原因を特定する。広い診断掃討やUnit10には進まない。
+正本 `research/confirmed/SFC_UNIT9_SHERAHA_MUSIC_ROUTING_2026-10-04.md` と3 evidence JSON（BUILD/CASES/RUNTIME）。新source4＋独立test1。その後の単一guard診断追跡は下記で区切った。広い診断掃討やUnit10には進まない。
+
+## 診断追跡の区切りと次工程
+
+単一scope不一致guardの診断追跡は3組/6fresh実行で区切り、全て0件。候補34/前段29個の比較可能な過去境界artifactがbyte一致。過去1377件の全address/orderはoriginal VM読取り3、wrapper6、保存境界/非同期stop後1368へ対応。診断access metadataはLua state復元を跨いでも0のまま、debugger初期化clock依存のenable条件をsource/局所binaryで確認した。ただし過去runの初期clock/enable flagは未観測で原因未確定、wrapper欠陥/修正/診断解消は主張しない。ROM変更0、元1377例外を保持。 300artifact hashes/8negative controls、normal/-O検査済み。正本追記と`research/evidence/UNIT9_SHERAHA_GUARD_DIAGNOSTIC_2026-10-04.json`を参照。
+
+次は曲30が自然開始したSheraha戦中のconsole reset→既存保存のtitle/file/Yes LOADを候補/前段一組で検証する。保存field BGM復帰、旧context非復活、報酬なしをACとし、保存dataの新規改変・全slot/B8全段の繰返しはしない。初期state/既存SRAM lineageとactual LOADを明示する。自然fullstory、他party/入口、Magic連続map/全演出、production/最終回帰の未確認範囲は変えない。
