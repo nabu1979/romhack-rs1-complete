@@ -183,3 +183,11 @@ scene共通updateの接続候補を固定2updateで機能確認。原版の背�
 CPU10＋scratch11の自sweep前後復元、40locals全不変、背景02..05→06..09を維持、owned07..0C各1/update。第2sweep非stack差0、最終117byteは対象/OAM・通常DP18CA・dead stackへ全帰属。normal/-O/78hash/親checker一致。active2本は診断0、自然接近candidate21341/control0は未解決として保持。source15anchors/21spans、conditional48/54byteを記録。stable4f091f不変。
 
 次はofficial08 prefix00,E4,34の38共有update、37のR0では動かさず38で初step。commonhook/newRAMなしの候補、任意loop/待機/terminal/全sceneは本結果で証明しない。正本/再現手順は六NPCconfirmed末尾。
+
+## 最新：official E4 prefix
+
+公式08 prefix00,E4,34を38共有updateで限定確認。1で00、2〜37で36待機、37のR0では動かず、38だけでnative初step79:4B→78:4B。全6退出やE6の証明ではない。
+
+各152通常/228追加service、38NMI、全RAM差10は対象4/dead stack5/local1のみ。新4process診断0だが旧21341は未解決。owned queue1byteのCPU公開→native初歩行、37/38境界と68offline semantic casesを確認。normal/-O/親checker一致、stable不変。sourcegate・再現手順は六NPC confirmed末尾。
+
+次はfirst wakeのみ、publication1＋E6 54＋empty1=56update。原版4A/47を挟む2sentinelと対象一人/五人sleepers保持を検証。E4結果をE6/全scene/Unit10へ外挿しない。

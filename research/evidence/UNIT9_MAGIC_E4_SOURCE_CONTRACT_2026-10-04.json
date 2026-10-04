@@ -1,0 +1,686 @@
+{
+  "status": "SOURCE_CONTRACT_FOR_OFFICIAL_E4_PREFIX_38_UPDATE_PAIR",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "wsc_input": {
+    "role": "original_wsc",
+    "bytes": 4194304,
+    "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "anchors": [
+    {
+      "file_offset": "008015",
+      "bytes": "6B",
+      "meaning": "Existing bank01 RTL target for PEA8014 adapter"
+    },
+    {
+      "file_offset": "00C397",
+      "bytes": "C220250D85CEAAE220",
+      "meaning": "Selected actor ID supplied in A; mask word DP0D; store DPCE; TAX; return M8"
+    },
+    {
+      "file_offset": "00C3A0",
+      "bytes": "BD65118940",
+      "meaning": "Selected actor cursor bit40 gate"
+    },
+    {
+      "file_offset": "00C3EB",
+      "bytes": "F015",
+      "meaning": "Fetched native00 branches to C402; does not dispatch handler"
+    },
+    {
+      "file_offset": "00C3FC",
+      "bytes": "FC04C4",
+      "meaning": "Native indirect JSR through command-family table"
+    },
+    {
+      "file_offset": "00C3FF",
+      "bytes": "E67E60",
+      "meaning": "Shared epilogue increments rotating cursor DP7E then RTS"
+    },
+    {
+      "file_offset": "00C402",
+      "bytes": "80FB",
+      "meaning": "Native00 and exhausted-count exit branches to C3FF"
+    },
+    {
+      "file_offset": "00C54D",
+      "bytes": "A5CA290FF04B",
+      "meaning": "3n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C5BD",
+      "bytes": "A5CA290FF04B",
+      "meaning": "4n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C57A",
+      "bytes": "9D2711",
+      "meaning": "Original left coordinate STA; callback next PC C57D"
+    },
+    {
+      "file_offset": "00C5EC",
+      "bytes": "9D2711",
+      "meaning": "Original right coordinate STA; callback next PC C5EF"
+    },
+    {
+      "file_offset": "00C58D",
+      "bytes": "9F00A47E",
+      "meaning": "Original left queue nibble STA"
+    },
+    {
+      "file_offset": "00C5FF",
+      "bytes": "9F00A47E",
+      "meaning": "Original right queue nibble STA"
+    },
+    {
+      "file_offset": "00CAC1",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Left-motion gate checks vertical and horizontal interpolation"
+    },
+    {
+      "file_offset": "00CADC",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Right-motion gate checks vertical and horizontal interpolation"
+    }
+  ],
+  "source_spans": [
+    {
+      "name": "native_frame_service",
+      "file_start": "0008F3",
+      "file_end_exclusive": "000963",
+      "stable_sha256": "5807e8888ebbbcd93ce1058f31cca7c184608cb88490912053228147d393a8e5",
+      "original_equal": true
+    },
+    {
+      "name": "native_nmi",
+      "file_start": "000488",
+      "file_end_exclusive": "000652",
+      "stable_sha256": "daecff25bf3de4633f5dc7589fea3f4c14091a17148b6dae646c5af721de7f5e",
+      "original_equal": true
+    },
+    {
+      "name": "phase",
+      "file_start": "00815D",
+      "file_end_exclusive": "008180",
+      "stable_sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b",
+      "original_equal": true
+    },
+    {
+      "name": "effects_dispatch",
+      "file_start": "00EF27",
+      "file_end_exclusive": "00EF58",
+      "stable_sha256": "6e962446f0bd8ef981b351de8d6a7f1b6f45a1217d26cf250be944c2e4f1865c",
+      "original_equal": true
+    },
+    {
+      "name": "actor_dispatch",
+      "file_start": "00C38D",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "f5775cdd78afd027b37ec7ec207ab328b5bed12cf101d0e301a46ccd9b1f2de8",
+      "original_equal": true
+    },
+    {
+      "name": "left_right_commands",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C62B",
+      "stable_sha256": "f56310520cd89366f3d08ef0bab932da56433efcdb986ef8d208bfe696cee5b1",
+      "original_equal": true
+    },
+    {
+      "name": "motion_tests",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CAF7",
+      "stable_sha256": "cf33d21927fba5dbc9f83bd91fca7d772550789c539b155de60fd03c159cfe23",
+      "original_equal": true
+    },
+    {
+      "name": "actor_render_scan",
+      "file_start": "00D836",
+      "file_end_exclusive": "00DB2E",
+      "stable_sha256": "fed912cb4c5449db09ec1736704c94a0257327f9ae2ce4b8b3c77898c072dd8f",
+      "original_equal": true
+    },
+    {
+      "name": "render_motion_tests",
+      "file_start": "00DB2E",
+      "file_end_exclusive": "00DC3C",
+      "stable_sha256": "22aa78646bcf03b452a657d61561b553b224ed869c41b0702dc328b8e1a1925a",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_0",
+      "file_start": "00DC3C",
+      "file_end_exclusive": "00DD96",
+      "stable_sha256": "dc78bb975b7323c603eb2e5903ba8b2307729fc878286a2a6e65b4a31889412b",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_2",
+      "file_start": "00DD96",
+      "file_end_exclusive": "00DEF0",
+      "stable_sha256": "cbc579002a62e391dd60995ed5853d966165dae3961aca40eeecc11a484cb765",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_3",
+      "file_start": "00DF18",
+      "file_end_exclusive": "00DF40",
+      "stable_sha256": "22c0ffabf46a766b544960179cf990ee6d253dfd89c27795e07f2cae44071ac2",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_0_2",
+      "file_start": "00DF40",
+      "file_end_exclusive": "00E0C8",
+      "stable_sha256": "636d2975727887beccfd3d158e2399ce742fc6fd6d39d923242e1e8e22a7418d",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_3",
+      "file_start": "00E24A",
+      "file_end_exclusive": "00E3E4",
+      "stable_sha256": "dc75bd19a0bd18204f919cd7476cd06e441eef5531976750b1aeef0b377c260c",
+      "original_equal": true
+    },
+    {
+      "name": "offscreen_actor_render",
+      "file_start": "00E3E4",
+      "file_end_exclusive": "00E414",
+      "stable_sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc",
+      "original_equal": true
+    },
+    {
+      "name": "player_render",
+      "file_start": "00D2DC",
+      "file_end_exclusive": "00D836",
+      "stable_sha256": "543c357ccf635ceb4f276953e0a3ec2ced38b970f9606009549566ff2b46da63",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_wrapper",
+      "file_start": "010044",
+      "file_end_exclusive": "010047",
+      "stable_sha256": "88723750b226dd69f56f87defcbd6318068a011d822353c9bcf1a055a3fa0a13",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_frame_service",
+      "file_start": "0142B3",
+      "file_end_exclusive": "0142D2",
+      "stable_sha256": "20f0acd8af2ae49b6f9ae0885ed0891ce1538d3eb1c542a6f123768d796a6d82",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_optional_action",
+      "file_start": "012C04",
+      "file_end_exclusive": "012C5E",
+      "stable_sha256": "28acf5dc6660afd188979dd6e1f41168784cc1f44dfed71f41a7c27a1dda7c1f",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_counter_service",
+      "file_start": "014B90",
+      "file_end_exclusive": "014BDE",
+      "stable_sha256": "0200ff9a1cfd0d5912c06e06658de333e983d9bacf3ef82d4f60c16f2bb7d829",
+      "original_equal": true
+    },
+    {
+      "name": "selected_actor_interior_entry_and_shared_epilogue",
+      "file_start": "00C397",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26",
+      "original_equal": true
+    },
+    {
+      "name": "selected_native_entry",
+      "file_start": "00C397",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26",
+      "original_equal": true
+    },
+    {
+      "name": "native_left_command",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C5BD",
+      "stable_sha256": "d29a66ae81ea80de91f2d852f9641c4f14f3567a4611b09b8a94396b440e68f4",
+      "original_equal": true
+    },
+    {
+      "name": "native_left_motion_gate",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CADC",
+      "stable_sha256": "378cc933e7f759fed2ba0541de173a079f722368d04b19007c3e66b05af97ab0",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect61",
+      "file_start": "00F425",
+      "file_end_exclusive": "00F5F6",
+      "stable_sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect_dma_setup",
+      "file_start": "00F9DE",
+      "file_end_exclusive": "00FA4C",
+      "stable_sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect_offsets",
+      "file_start": "00FEF8",
+      "file_end_exclusive": "00FF00",
+      "stable_sha256": "3526aa20e2f20055f959e5eee6de68ffe2ee4c779dbbb47516ade0f6308e3d02",
+      "original_equal": true
+    },
+    {
+      "name": "native_right_command",
+      "file_start": "00C5BD",
+      "file_end_exclusive": "00C62B",
+      "stable_sha256": "aaa793ffb25a8c203b14a121be69a8a2c399cb0ce013e2afa68e293bcac32eca",
+      "original_equal": true
+    },
+    {
+      "name": "native_right_motion_gate",
+      "file_start": "00CADC",
+      "file_end_exclusive": "00CAF7",
+      "stable_sha256": "3df568d0a330eecc3b154a48bb67af772a017cb7037e9fbd3fcfd37a8cfd968a",
+      "original_equal": true
+    },
+    {
+      "name": "native_horizontal_drain",
+      "file_start": "00D8B0",
+      "file_end_exclusive": "00D916",
+      "stable_sha256": "c636b3cfd7bcd7da7c27ccefed7d2534f46832d7a01990c0e63ff945b2a0c9f6",
+      "original_equal": true
+    }
+  ],
+  "native_gate": {
+    "status": "NARROW_38_SHARED_UPDATE_SOURCE_GATE_RUNTIME_REQUIRED",
+    "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "prior_drain_gate_sha256": "4e6bd167f5aa6ea9eec0dc5d9ccafa20c55c9a69643dc175d1f1a927f7fbb246",
+    "prior_active_bound_sha256": "e509ff8b220bcc1042e781f14e4f04ff97359f15977c41b767242ef045485bc9",
+    "verified_adapter_reference": {
+      "sha256": "94618e64c6ca07ebc04338feace37f7375ac86bdfc6fc9aec06e28692245bab0",
+      "note": "Reference only. Future prefix builder must preserve its proved40-byte frame and21-byte temporary-save ABI; no extra held stack across native calls is assumed.",
+      "artifact_role": "Previously verified two-shared-update fixture source; content identified by SHA-256."
+    },
+    "source_spans": [
+      {
+        "name": "selected_native_entry",
+        "file_start": "00C397",
+        "file_end_exclusive": "00C404",
+        "sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26"
+      },
+      {
+        "name": "native_left_command",
+        "file_start": "00C54D",
+        "file_end_exclusive": "00C5BD",
+        "sha256": "d29a66ae81ea80de91f2d852f9641c4f14f3567a4611b09b8a94396b440e68f4"
+      },
+      {
+        "name": "native_left_motion_gate",
+        "file_start": "00CAC1",
+        "file_end_exclusive": "00CADC",
+        "sha256": "378cc933e7f759fed2ba0541de173a079f722368d04b19007c3e66b05af97ab0"
+      }
+    ],
+    "scope": "One bounded38-update candidate/control prefix test: logical08 source00,E4,34; otherfiveownedactors remain native00. No fullroute,hide,B8commit,Hz conversion,effect suppression or cursor forcing.",
+    "schedule_gates": [
+      "One ordinary pump retains four C38D calls, then one selected07..0C sweep via unchangedC397.",
+      "Restore ordinary7E and all11 saved scratch bytes plus full10-byteCPU image after everyselectedsweep.",
+      "Ordinary entrycursor02; no newlyreached F2/otherdouble-advance command. Original0D..12 retainF4; hiddenothers retaincursorbit40.",
+      "R/phase remain within existing40-byte locals. No extraheld stack beyond the21-byte selected-sweep save when nativecalls execute.",
+      "Native08 current00 remains parked throughupdate37; update38 alone releases34 and calls it once. No subsequentordinarypump inthisprefix test.",
+      "Allquiet-service,effect61 pointers,actor bounds andIRQ/NMI prerequisites frompriorgate remain asserted,withoutforcingthem."
+    ],
+    "source_schedule_arithmetic": {
+      "ordinary_calls": 152,
+      "ordinary_calls_per_actor_0D_through_12": 5,
+      "ordinary_final_cursor": "1E",
+      "effect61_updates": [
+        7,
+        15,
+        23,
+        31
+      ],
+      "effect61_count": 4,
+      "geometry": "EachunrelatedF4 actor canaccept atmostone tile percall. Withfivecalls max, originalx-distances26/19/16/19/20/21 leave at least11: stilloffscreen and neverequalhero75:4A.9531 mayenter but C1AD target-equalitybranch remains excluded."
+    },
+    "new_native_path": {
+      "entry": "01:C397 withA=ownedactorid,DP1800,DB01,M8/X16,maskDP0D=00FF",
+      "held00": "C397 mayinitialize nativecursor00→01 once,then current00 stalls. Its scratch and7E updates are restored; queuepayload/coordinates/motion unchanged.",
+      "release34": "Actor08 C54D left-step writes x1137:79→78, left interpolation1508:00→10, nativepayloadA481:34→33, settings1446:08→0A. Highword1508 is0010; vertical14CA/14CB andright1509 remainzero. No9661/collision/event call in3n handler.",
+      "future_draw": "Stopafterupdate38 selectedsweep. The newleftstepneednotyetappear inOAM before anothernormalD836; do notclaimdrain orvisualroutecompletion."
+    },
+    "stack_composition": {
+      "temporary_cpu_and_scratch": 21,
+      "selected00_native_peak": 5,
+      "selected3n_native_peak": 9,
+      "selected3n_total": 30,
+      "selected3n_plus_one_nmi": 48,
+      "quiet008003_total": 36,
+      "quiet_plus_one_nmi": 54,
+      "conditional_lowest_sp": "1EA2",
+      "conditions": "Freshruntimeguard/IRQ/NMI/DMA validation and unchangedprivateframe/noextraheldstack required."
+    },
+    "write_and_dma_consequence": "No new non-stack write-range class beyond previouslyreviewed standing/native00/3n andF4/F425 paths. FourF425 exposures andDMA4/5 64byteseachremainidentical; affectedNMI transfersmaytotal672bytes,otherones544. KeepactualDMA/NMIledger; noOAM-only assumption.",
+    "implementation_boundary": "This gate bounds nativecalls only. Correct virtual00 consumption,36eligibleR ticks onupdates2..37,releaseexactlyat38,eligibility checks and R/phasebookkeeping remain the test assertions. No source timingclaim outside thisshared-update contract.",
+    "scope_of_stack_numbers": "Existing native callee collection plus the previously verified adapter saves only. New timer/controller instructions and any new held stack are not included; the execution worker must separately compose the final controller before asserting a full bound.",
+    "queue_release_contract": {
+      "candidate_only_destination": "7E:A481 actor08 current nativepayload byte",
+      "expected_before": "00",
+      "released_value": "34",
+      "preconditions": [
+        "Private eligible-clock release is authorized onlyatupdate38.",
+        "A480=count02;A482=terminal00;116D cursor01;08bothmotionwordszero.",
+        "Actor08 remainsactiveownedstanding at79:4B withmapF9/scope5A20/rootentryunchanged."
+      ],
+      "native_followup": "Immediately use the verified selectedC397 adapter withA08; C54D changespayload34→33 andstartsoneleftstep.",
+      "restrictions": "No observerwrite. No forcedcursor/count reset or queue-tail borrowing. This bounds a proposed one-byte CPU writer; it does not independently approve a different writer implementation. The finalprivatecontroller/writeguard/code must be checked by the execution worker."
+    }
+  },
+  "private_controller": {
+    "file_role": "tools/fixture.py",
+    "sha256": "52e4a28fee9c5ce301291547460f7a8b9c20af99438781892b5866eadf97d009",
+    "held_stack_bytes": 0,
+    "writes": {
+      "local_header_counter": "base+2..3",
+      "native08_R16": "base+8..9",
+      "native08_phase": "base+10",
+      "candidate_queue": "7E:A481 only00→34"
+    },
+    "phases": {
+      "0": "leading00 pending",
+      "1": "delay initialization pending",
+      "2": "delay active,including exhaustedR0",
+      "3": "movement released",
+      "4": "control held",
+      "128": "other owned actors held"
+    },
+    "semantics": [
+      "Leading00 consumesupdate1 separately.",
+      "Update2 initializesR36 andconsumesfirstunitto35.",
+      "Updates3..37 decrementtoR0withoutsuccessorfetch.",
+      "Update38 alone maypublish34 afterphase2R0 andallowned/source/queue/motionguards.",
+      "Busy leavesR andphaseunchanged.",
+      "Only once aftereachcompleteoriginalpump;nativeactorvisitsnever tickR.",
+      "Exactly38 updates maximum;positivefinalpredicate requiredfornormalreturn.",
+      "No commonhook,newpersistentRAM,FFcontractchange,fullrouteorstableadoption."
+    ]
+  },
+  "source_gate_sha256": "308bde60ed4a3e51736746d08d0e5d1c921445c2e96119bb5df42da62a4b5707",
+  "source_references": {
+    "shared_adapter": "d9c034ff36ed1de8898d06feee3c7ba4c354ad41a5ed30c59ab84812ed4279fb",
+    "wsc_clock_contract": "15bc8cb2f79f7381125f9ecb3c671fa666bbebd603cf048c3e4409e4ae674694"
+  },
+  "wsc_anchors": [
+    {
+      "file_offset": "3F1BF3",
+      "bytes": "B800C0BBA7009AD23F00F0",
+      "sha256": "9a2326f4387b24ca062d0e539804b1c2c64dfb02ed52e232b75d6a352ee6d533",
+      "interpretation": "Install C000:00A7 main callback"
+    },
+    {
+      "file_offset": "3F3FC0",
+      "bytes": "36FF1E1B05E81E00",
+      "sha256": "a23d74654e3ff609f9df23672dfddfb9ae6b52968bed8250e0840d141e06977b",
+      "interpretation": "Call installed callback, then display finalizer"
+    },
+    {
+      "file_offset": "3C00AE",
+      "bytes": "9A704000F0",
+      "sha256": "7d683d5f136c6ee7b2083e36c11f98305b00f6bd5cc0eac94d8d3f1da4bf2f7c",
+      "interpretation": "Callback waits for next VBlank-counter change"
+    },
+    {
+      "file_offset": "3F4070",
+      "bytes": "A10205F43B06020574F9CB",
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "interpretation": "Snapshot word0502; HLT until changed; return"
+    },
+    {
+      "file_offset": "3F1B92",
+      "bytes": "BB9800C707401CC7470200F0",
+      "sha256": "2f266b2dd7014e140c4eff8404d8fc690db81349c1f5879bc2fabb091c2fa2f4",
+      "interpretation": "Install vector26 at F000:1C40"
+    },
+    {
+      "file_offset": "3F1C5E",
+      "bytes": "B040E6B6",
+      "sha256": "42f1f728fb8cb5a4d848ee735bf8cfd6aad6bcc6e88a83de9f2ce0aef2e8a479",
+      "interpretation": "Acknowledge interrupt40"
+    },
+    {
+      "file_offset": "3F1CBC",
+      "bytes": "36FF060205",
+      "sha256": "c8ee6d8f4a71197cf4a8cb2c9559ad90f4d38ae17ad92e19f526407041c15967",
+      "interpretation": "Increment word0502 in IRQ handler"
+    },
+    {
+      "file_offset": "3C0144",
+      "bytes": "E8760E",
+      "sha256": "4025735edc822a1a03dcf5e1df0f3f0c68adb19188988da1dccb3daacf9bb9de",
+      "interpretation": "Call mode dispatcher"
+    },
+    {
+      "file_offset": "3C0FE4",
+      "bytes": "9A122C00E0",
+      "sha256": "aff1b2cd3cb0ba0f69b21030e1e79b546cc5fd65db3e057e3a9620cf86ae7ac4",
+      "interpretation": "Mode02 field update call"
+    },
+    {
+      "file_offset": "3E3408",
+      "bytes": "9ABB350080",
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "interpretation": "Field update calls event interpreter"
+    },
+    {
+      "file_offset": "38392C",
+      "bytes": "E858F67303E97111",
+      "sha256": "7d3dede78dff0bc8af19958d01162eaeabc5065be3b3cde31305cd2c57d42fd0",
+      "interpretation": "One actor-work call; busy carry exits"
+    },
+    {
+      "file_offset": "383A3D",
+      "bytes": "C60667F204E94202",
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "interpretation": "0F01 sets state04 and returns to interpreter dispatch"
+    },
+    {
+      "file_offset": "384964",
+      "bytes": "E996EC",
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "interpretation": "Interpreter loop targets3835FD"
+    },
+    {
+      "file_offset": "382FF6",
+      "bytes": "807C5B007403E90604",
+      "sha256": "d019901c15744b28ace46d335695d5824f92245618ce94dc925a9170ca91ff76",
+      "interpretation": "Actor busy gate skips delay/command progress"
+    },
+    {
+      "file_offset": "0A266B",
+      "bytes": "4A0E0200E4",
+      "interpretation": "Official logical0E initial queue append:00,E4. Corresponds to native08."
+    },
+    {
+      "file_offset": "0A2699",
+      "bytes": "4A0E06341602808000",
+      "interpretation": "Official logical0E following queue append starts34; paired with earlier00,E4."
+    }
+  ],
+  "wsc_source_spans": [
+    {
+      "file_start": "3F1BEE",
+      "file_end_exclusive": "3F1BFF",
+      "byte_length": 17,
+      "sha256": "4c0fe77590b53056d0634f43fa43f614482c4def17951846d9f4c49472715885",
+      "interpretation": "Main callback installation"
+    },
+    {
+      "file_start": "3F3FC0",
+      "file_end_exclusive": "3F4039",
+      "byte_length": 121,
+      "sha256": "95902b93f73ce1aa95a47ce18e637f86f85ba0171f584f3641e97404ecf6d321",
+      "interpretation": "Main callback loop and display-finalization conditional wait"
+    },
+    {
+      "file_start": "3F4070",
+      "file_end_exclusive": "3F407B",
+      "byte_length": 11,
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "interpretation": "Next-VBlank-counter-change wait"
+    },
+    {
+      "file_start": "3F1B8D",
+      "file_end_exclusive": "3F1B9E",
+      "byte_length": 17,
+      "sha256": "54bd93b27bb5c92e8ca26a6282263fe98392d24a436d57a94d71bbf12c6f9f41",
+      "interpretation": "VBlank vector installation"
+    },
+    {
+      "file_start": "3F1C40",
+      "file_end_exclusive": "3F1CE0",
+      "byte_length": 160,
+      "sha256": "5f4d91514b9f3ad9c5a935a6e607fb716545ab22211581a52b1386882676e397",
+      "interpretation": "VBlank handler and counter increment"
+    },
+    {
+      "file_start": "3C00A7",
+      "file_end_exclusive": "3C0151",
+      "byte_length": 170,
+      "sha256": "3d80df25a904414660edf3657c145c0db50ae0f7d97114d3c08c771413a5621b",
+      "interpretation": "Main callback, skip gates and mode-dispatch call"
+    },
+    {
+      "file_start": "3C0FC4",
+      "file_end_exclusive": "3C104D",
+      "byte_length": 137,
+      "sha256": "f7886b9c3dcefb0ad0fc0e16a207b965eb02bd7a2c79256f39e8098a77202b79",
+      "interpretation": "Stable-mode test and mode02 field dispatch"
+    },
+    {
+      "file_start": "3E3408",
+      "file_end_exclusive": "3E340D",
+      "byte_length": 5,
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "interpretation": "Field event-interpreter call"
+    },
+    {
+      "file_start": "3835BB",
+      "file_end_exclusive": "38361F",
+      "byte_length": 100,
+      "sha256": "2b05a32a5a26d49c66bff848d714f05f7a020b10c810f0cc1736c1bdab0a1bef",
+      "interpretation": "Interpreter entry gates and loop entry"
+    },
+    {
+      "file_start": "3838F3",
+      "file_end_exclusive": "383961",
+      "byte_length": 110,
+      "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1",
+      "interpretation": "State05 finish, state04 service, busy and completion branches"
+    },
+    {
+      "file_start": "383A3D",
+      "file_end_exclusive": "383A45",
+      "byte_length": 8,
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "interpretation": "0F01 state04 assignment"
+    },
+    {
+      "file_start": "383C06",
+      "file_end_exclusive": "383C0D",
+      "byte_length": 7,
+      "sha256": "3519144401ca29c0c2159199d90c2b9c3097840ef5b62701893696c696576138",
+      "interpretation": "0F operand01 dispatch"
+    },
+    {
+      "file_start": "383C87",
+      "file_end_exclusive": "383C8A",
+      "byte_length": 3,
+      "sha256": "c324d20a6a73d577deb0b53f7b7d82a4f60f6c4b2ba1d389755287f3c747f810",
+      "interpretation": "0F handler returns to dispatch loop"
+    },
+    {
+      "file_start": "384964",
+      "file_end_exclusive": "384967",
+      "byte_length": 3,
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "interpretation": "Dispatch loop backedge"
+    },
+    {
+      "file_start": "384AA5",
+      "file_end_exclusive": "384AE3",
+      "byte_length": 62,
+      "sha256": "116bcfc0c7709994f3d652941faa607e5cfa49d3b0905c5278f3bba75fb15465",
+      "interpretation": "Interpreter return with state04 exit path"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "383009",
+      "byte_length": 130,
+      "sha256": "2fc11667c814f276f8015066454cac29267aaefe9072fbd3299bb04218f29887",
+      "interpretation": "All-actor sweep entry, selection and motion-busy gate"
+    },
+    {
+      "file_start": "383056",
+      "file_end_exclusive": "38309F",
+      "byte_length": 73,
+      "sha256": "046c80780cdec92ba676d9e693553de0ebe1584e4b8e7697bc3af684e64d881f",
+      "interpretation": "NPC delay decrement versus zero-timer dispatch"
+    },
+    {
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "byte_length": 29,
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1",
+      "interpretation": "Sweep next-actor loop and carry result"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "383420",
+      "byte_length": 1177,
+      "sha256": "4df2a9c5ee24d125ab22ab2b40c9585068ae5a9e0d43497b172db3778418ae1c",
+      "interpretation": "Complete actor sweep through ordinary delay and En command handlers, including nine-opportunity unit cadence."
+    }
+  ],
+  "existing_stack_composition": {
+    "idle_SP": "1ED8",
+    "local_frame_bytes": 40,
+    "sweep_snapshot_bytes": 21,
+    "selected_native_path_bytes": 9,
+    "selected_native_ledger": [
+      5,
+      2,
+      2
+    ],
+    "selected_native_meaning": "Private JSL plus PEA thunk5; native indirectJSR2; motion-testJSR2. No extra outer wrapper call.",
+    "single_non_nested_NMI_bytes": 18,
+    "selected_path_total_below_idle": 48,
+    "quiet_008003_bytes": 36,
+    "quiet_008003_ledger": [
+      3,
+      10,
+      4,
+      3,
+      2,
+      4,
+      2,
+      8
+    ],
+    "quiet_008003_meaning": "JSL;88F3 save;caller DP/DB/P;JSL028044;JSRC2B3;C2B3 live save;JSRCB90;CB90 peak.",
+    "standing_renderer_bytes": 19,
+    "overall_conditional_below_idle": 54,
+    "conditional_SP_floor": "1EA2",
+    "global_stack_reservation_claim": false,
+    "condition": "Explicit quiet/branch/IRQ/NMI guards must hold; transient21-byte snapshot is not live across original pump. The bound is source composition, not all-instruction measured depth."
+  },
+  "repository_read_ref": "cf09684f3ea1442aa390704b87ac9225b5b14ee7",
+  "repository_read_files": [
+    "README.md",
+    "docs/operations/WORKFLOW.md",
+    "docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md"
+  ]
+}

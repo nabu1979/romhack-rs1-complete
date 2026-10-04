@@ -229,3 +229,22 @@ stable4f091f…不変。各自ROM/endpoint setup→native Y/B reload・4A6/47 30
 証拠 `UNIT9_MAGIC_SHARED_UPDATE_2026-10-04.json` SHA `dcf5341830684a1b8c685aca162e6f24d4675b840e5e0c6d0992aa97741b4504`、source `UNIT9_MAGIC_SHARED_SOURCE_CONTRACT_2026-10-04.json` SHA `d9c034ff36ed1de8898d06feee3c7ba4c354ad41a5ed30c59ab84812ed4279fb`。tools5本 `tools/unit9_magic_shared_update/`。replay.pyは各sideのguard→同ROM active、check.pyはstable/original/work/source/output引数。normal/-O一致、78artifact hashes、親側再検査一致。元診断logはprivate保持。固定2updateの結果を任意loop/scene完成へ昇格しない。
 
 設計上はWSCの共通game-update機会をSFC原版frame service1回へ対応させるscene-local候補とし、各actorのbusy条件を保つ。表示Hz/実秒/pixel完全同値を主張しない。次は公式08 prefix00,E4,34だけの38共有update：1で00、2..37で36delay、38だけでrelease/初step。35→38の既存callee source条件は別に確認し、新R/phase codeのstack/owned-write guardは再検証する。timer0の37で成功扱いせず、他5人保持、全6退出・後続route・hide・Unit10は進めない。
+
+## 2026-10-04：公式E4 prefixの共有clock境界
+
+公式08 prefix00,E4,34を38共有updateで限定確認。1で00、2〜37で36待機、37のR0では動かず、38だけでnative初step79:4B→78:4B。全6退出やE6の証明ではない。
+
+temporary candidate `fe789b692aa8c8ffd0081a4ce73c2bc006d5aff9f801f574274660232c256547`、control `b33c1df1893d686157a278a3411d99eb87455322c9ae436596228ccb89ff32f2`。stable4f091f…不変、各ROMのnative4A/47/Y-B/endpoint setup→自ROM stateを使用。新4processはexit0/診断0。前工程の候補接近21,341診断は原因未解決の履歴で、今回0を修復証拠としない。
+
+- Controller746bytes、既存40-byte stack frameのheader counterと08のR/phaseのみを更新。追加push/call/newRAM0。公式R=9units＋timerに沿い、update1でleading00、2でR36を初期化して同じ機会に35へ減算、37で0に到達、次38でrelease。counter38だけで成功にしない。
+- CPU STA21:EBC7（callbackEBCB）がowned queue A481へ00→34を1回。count02/cursor01/tail00はresetしない。追加selected native serviceのSTA01:C57A（callbackC57D）が79→78、34→33、補間10を作る。前37までqueue/座標不変を保存ledgerで確認。他5人は00保持。
+- 各38pump、通常152/追加228＝actor380、532thunk/return＋008003×38。通常cursorと11scratch/fullCPUの追加sweep前後復元、caller/live stack復帰、pending work/B8B9・他NPCを保護。Rを通常/重複actor訪問ごとに減らさず、private controllerを共有updateごとに一度実行。
+- 最終全WRAM差10bytes＝08 gameplay4＋dead call-stack5＋終了済local phase1。最終writerを照合。他全byte/OAM一致。実PNGも一致し、first-stepの可視移動証拠とはしない。36/37/38の保存は追加frameなし。
+- 各38NMI/RTI、IRQ無効/4200書込0、重複なし。DMA6=544×38、DMA4/5=64×4ずつ、計21,184bytes。両側durationは7440×28、7448×6、9136×2、9120×2master clocks。native非接触判定/F9 fallback各10回、実接触/dispatcher/予約書込0。
+- 38-update source gateは152 ordinary callsでも各0D..12が5visits、EF61が7/15/23/31で旧有限geometry/write class内。新controller code自体は別にstack/store/predicateを検査。conditional selected48/quiet54（SP≥1EA2）と観測1EB5を分離し、全ゲームstack所有権は主張しない。
+- emitted controllerを読むoffline semantics68casesでR不変量・busy時R保持・premature release/final predicate拒否を確認。offline busy caseはnative runtime busy/pause再開の証明ではない。今回のfixed38 idle-eligibility前提を任意sceneへ広げない。
+
+証拠 `UNIT9_MAGIC_E4_CLOCK_2026-10-04.json` SHA `360ad7d03f52784d1bb0dbfcd544fb25be7fb506e9287cc7037759bef5d4d1ec`、source `UNIT9_MAGIC_E4_SOURCE_CONTRACT_2026-10-04.json` SHA `9a0f1d010e1266bae147a5247d65a5aa881f8a5985740215f52bff4ad331430c`、native gate `UNIT9_MAGIC_38_UPDATE_SOURCE_GATE_2026-10-04.json` SHA `308bde60ed4a3e51736746d08d0e5d1c921445c2e96119bb5df42da62a4b5707`。
+tools6本 `tools/unit9_magic_e4_clock/`、replayはsideごとguard→同ROM active。checker引数stable/original/wsc/work/source/output、normal/-O完全一致と親側再検査一致。source/runtime/hashは機能限定の証拠で、stable採用・実秒/Hz/pixel同値・E6/full leg/後続route/hide/全6終了/Unit9全体を主張しない。
+
+次は最初のwake一人だけ。WSC02公開が1機会、E6が54、空queue認識が1で56。native4A/47の前にpublication用1update sentinel、後にE6＋empty用sentinelを置き、次の人/041F/台詞へ入る前で止める設計。実layout/両return/native順序を新たに検証し、38のgeometryを56へ無条件継承しない。全6 wake/exitは未完、Unit10別承認は不変。

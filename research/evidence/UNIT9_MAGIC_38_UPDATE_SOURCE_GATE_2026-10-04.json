@@ -1,0 +1,85 @@
+{
+  "status": "NARROW_38_SHARED_UPDATE_SOURCE_GATE_RUNTIME_REQUIRED",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "prior_drain_gate_sha256": "4e6bd167f5aa6ea9eec0dc5d9ccafa20c55c9a69643dc175d1f1a927f7fbb246",
+  "prior_active_bound_sha256": "e509ff8b220bcc1042e781f14e4f04ff97359f15977c41b767242ef045485bc9",
+  "verified_adapter_reference": {
+    "sha256": "94618e64c6ca07ebc04338feace37f7375ac86bdfc6fc9aec06e28692245bab0",
+    "note": "Reference only. Future prefix builder must preserve its proved40-byte frame and21-byte temporary-save ABI; no extra held stack across native calls is assumed.",
+    "artifact_role": "Previously verified two-shared-update fixture source; content identified by SHA-256."
+  },
+  "source_spans": [
+    {
+      "name": "selected_native_entry",
+      "file_start": "00C397",
+      "file_end_exclusive": "00C404",
+      "sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26"
+    },
+    {
+      "name": "native_left_command",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C5BD",
+      "sha256": "d29a66ae81ea80de91f2d852f9641c4f14f3567a4611b09b8a94396b440e68f4"
+    },
+    {
+      "name": "native_left_motion_gate",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CADC",
+      "sha256": "378cc933e7f759fed2ba0541de173a079f722368d04b19007c3e66b05af97ab0"
+    }
+  ],
+  "scope": "One bounded38-update candidate/control prefix test: logical08 source00,E4,34; otherfiveownedactors remain native00. No fullroute,hide,B8commit,Hz conversion,effect suppression or cursor forcing.",
+  "schedule_gates": [
+    "One ordinary pump retains four C38D calls, then one selected07..0C sweep via unchangedC397.",
+    "Restore ordinary7E and all11 saved scratch bytes plus full10-byteCPU image after everyselectedsweep.",
+    "Ordinary entrycursor02; no newlyreached F2/otherdouble-advance command. Original0D..12 retainF4; hiddenothers retaincursorbit40.",
+    "R/phase remain within existing40-byte locals. No extraheld stack beyond the21-byte selected-sweep save when nativecalls execute.",
+    "Native08 current00 remains parked throughupdate37; update38 alone releases34 and calls it once. No subsequentordinarypump inthisprefix test.",
+    "Allquiet-service,effect61 pointers,actor bounds andIRQ/NMI prerequisites frompriorgate remain asserted,withoutforcingthem."
+  ],
+  "source_schedule_arithmetic": {
+    "ordinary_calls": 152,
+    "ordinary_calls_per_actor_0D_through_12": 5,
+    "ordinary_final_cursor": "1E",
+    "effect61_updates": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "effect61_count": 4,
+    "geometry": "EachunrelatedF4 actor canaccept atmostone tile percall. Withfivecalls max, originalx-distances26/19/16/19/20/21 leave at least11: stilloffscreen and neverequalhero75:4A.9531 mayenter but C1AD target-equalitybranch remains excluded."
+  },
+  "new_native_path": {
+    "entry": "01:C397 withA=ownedactorid,DP1800,DB01,M8/X16,maskDP0D=00FF",
+    "held00": "C397 mayinitialize nativecursor00→01 once,then current00 stalls. Its scratch and7E updates are restored; queuepayload/coordinates/motion unchanged.",
+    "release34": "Actor08 C54D left-step writes x1137:79→78, left interpolation1508:00→10, nativepayloadA481:34→33, settings1446:08→0A. Highword1508 is0010; vertical14CA/14CB andright1509 remainzero. No9661/collision/event call in3n handler.",
+    "future_draw": "Stopafterupdate38 selectedsweep. The newleftstepneednotyetappear inOAM before anothernormalD836; do notclaimdrain orvisualroutecompletion."
+  },
+  "stack_composition": {
+    "temporary_cpu_and_scratch": 21,
+    "selected00_native_peak": 5,
+    "selected3n_native_peak": 9,
+    "selected3n_total": 30,
+    "selected3n_plus_one_nmi": 48,
+    "quiet008003_total": 36,
+    "quiet_plus_one_nmi": 54,
+    "conditional_lowest_sp": "1EA2",
+    "conditions": "Freshruntimeguard/IRQ/NMI/DMA validation and unchangedprivateframe/noextraheldstack required."
+  },
+  "write_and_dma_consequence": "No new non-stack write-range class beyond previouslyreviewed standing/native00/3n andF4/F425 paths. FourF425 exposures andDMA4/5 64byteseachremainidentical; affectedNMI transfersmaytotal672bytes,otherones544. KeepactualDMA/NMIledger; noOAM-only assumption.",
+  "implementation_boundary": "This gate bounds nativecalls only. Correct virtual00 consumption,36eligibleR ticks onupdates2..37,releaseexactlyat38,eligibility checks and R/phasebookkeeping remain the test assertions. No source timingclaim outside thisshared-update contract.",
+  "scope_of_stack_numbers": "Existing native callee collection plus the previously verified adapter saves only. New timer/controller instructions and any new held stack are not included; the execution worker must separately compose the final controller before asserting a full bound.",
+  "queue_release_contract": {
+    "candidate_only_destination": "7E:A481 actor08 current nativepayload byte",
+    "expected_before": "00",
+    "released_value": "34",
+    "preconditions": [
+      "Private eligible-clock release is authorized onlyatupdate38.",
+      "A480=count02;A482=terminal00;116D cursor01;08bothmotionwordszero.",
+      "Actor08 remainsactiveownedstanding at79:4B withmapF9/scope5A20/rootentryunchanged."
+    ],
+    "native_followup": "Immediately use the verified selectedC397 adapter withA08; C54D changespayload34→33 andstartsoneleftstep.",
+    "restrictions": "No observerwrite. No forcedcursor/count reset or queue-tail borrowing. This bounds a proposed one-byte CPU writer; it does not independently approve a different writer implementation. The finalprivatecontroller/writeguard/code must be checked by the execution worker."
+  }
+}
