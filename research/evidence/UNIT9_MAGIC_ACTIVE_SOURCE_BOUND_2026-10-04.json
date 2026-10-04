@@ -1,0 +1,376 @@
+{
+  "status": "CONDITIONAL_SOURCE_COMPOSITION_NOT_RUNTIME_RESULT",
+  "scope": "One three-pump active/control pair. Six owned actors each get one service; final unrelated actor0D may run F4. No full scene, subsequent service cycle, or general IRQ/NMI proof.",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "source_spans": [
+    {
+      "name": "native_frame_service",
+      "file_start": "0008F3",
+      "file_end_exclusive": "000963",
+      "stable_sha256": "5807e8888ebbbcd93ce1058f31cca7c184608cb88490912053228147d393a8e5",
+      "original_equal": true
+    },
+    {
+      "name": "native_nmi",
+      "file_start": "000488",
+      "file_end_exclusive": "000652",
+      "stable_sha256": "daecff25bf3de4633f5dc7589fea3f4c14091a17148b6dae646c5af721de7f5e",
+      "original_equal": true
+    },
+    {
+      "name": "native_rng",
+      "file_start": "00087B",
+      "file_end_exclusive": "0008B8",
+      "stable_sha256": "ad38342da4efa19d5871a1a3d89ca640df40f63974ccc93f1803c38e70dd16d1",
+      "original_equal": true
+    },
+    {
+      "name": "phase",
+      "file_start": "00815D",
+      "file_end_exclusive": "008180",
+      "stable_sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b",
+      "original_equal": true
+    },
+    {
+      "name": "effects_dispatch",
+      "file_start": "00EF27",
+      "file_end_exclusive": "00EF58",
+      "stable_sha256": "6e962446f0bd8ef981b351de8d6a7f1b6f45a1217d26cf250be944c2e4f1865c",
+      "original_equal": true
+    },
+    {
+      "name": "actor_dispatch",
+      "file_start": "00C38D",
+      "file_end_exclusive": "00C404",
+      "stable_sha256": "f5775cdd78afd027b37ec7ec207ab328b5bed12cf101d0e301a46ccd9b1f2de8",
+      "original_equal": true
+    },
+    {
+      "name": "left_right_commands",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C62B",
+      "stable_sha256": "f56310520cd89366f3d08ef0bab932da56433efcdb986ef8d208bfe696cee5b1",
+      "original_equal": true
+    },
+    {
+      "name": "motion_tests",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CAF7",
+      "stable_sha256": "cf33d21927fba5dbc9f83bd91fca7d772550789c539b155de60fd03c159cfe23",
+      "original_equal": true
+    },
+    {
+      "name": "f_command_dispatch",
+      "file_start": "00C797",
+      "file_end_exclusive": "00C850",
+      "stable_sha256": "be17450c7153d5067d117427e65376a1589b95da81bda363200eba27fe5eda5b",
+      "original_equal": true
+    },
+    {
+      "name": "f4_step",
+      "file_start": "00CAF7",
+      "file_end_exclusive": "00CC35",
+      "stable_sha256": "30989627066a31e29ea463a3b9f6a3072ceeb64cb6ab28e518d386d2d78dc6e3",
+      "original_equal": true
+    },
+    {
+      "name": "terrain_collision",
+      "file_start": "009661",
+      "file_end_exclusive": "00980D",
+      "stable_sha256": "017e4a52442759d9fdb8addc4bd9c7e9933758ab6b8365a5eedae8b2a214c45f",
+      "original_equal": true
+    },
+    {
+      "name": "actor_collision_and_reservation",
+      "file_start": "009531",
+      "file_end_exclusive": "009661",
+      "stable_sha256": "47b0e4433aef3a5c3d15222a21fcc068943685fb768b30c15b67f6c1a86b70f5",
+      "original_equal": true
+    },
+    {
+      "name": "terrain_gate",
+      "file_start": "00928D",
+      "file_end_exclusive": "0092A5",
+      "stable_sha256": "e2f1f77720ffc3712b9c08fb5ab487e03bf3cad973aa9aa20e8505449a52aba7",
+      "original_equal": true
+    },
+    {
+      "name": "terrain_actor_gate",
+      "file_start": "00980D",
+      "file_end_exclusive": "009824",
+      "stable_sha256": "34c8d7d216ea10ddc07d59efd658d735bec984562f6e841fb78fccf5d6b07ca1",
+      "original_equal": true
+    },
+    {
+      "name": "inherited_collision_hook",
+      "file_start": "0094CC",
+      "file_end_exclusive": "0094EE",
+      "stable_sha256": "52bbbda2163e4f2c3246885ae1e96ddb6e44d9c1fba128f16bb2e58abf836be1",
+      "original_equal": false
+    },
+    {
+      "name": "inherited_counter_helper",
+      "file_start": "10D000",
+      "file_end_exclusive": "10D137",
+      "stable_sha256": "297af0955929e820cf081025958ec184e396ca34fee4d41c90452a85daaf7e0f"
+    },
+    {
+      "name": "actor_render_scan",
+      "file_start": "00D836",
+      "file_end_exclusive": "00DB2E",
+      "stable_sha256": "fed912cb4c5449db09ec1736704c94a0257327f9ae2ce4b8b3c77898c072dd8f",
+      "original_equal": true
+    },
+    {
+      "name": "render_motion_tests",
+      "file_start": "00DB2E",
+      "file_end_exclusive": "00DC3C",
+      "stable_sha256": "22aa78646bcf03b452a657d61561b553b224ed869c41b0702dc328b8e1a1925a",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_0",
+      "file_start": "00DC3C",
+      "file_end_exclusive": "00DD96",
+      "stable_sha256": "dc78bb975b7323c603eb2e5903ba8b2307729fc878286a2a6e65b4a31889412b",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_2",
+      "file_start": "00DD96",
+      "file_end_exclusive": "00DEF0",
+      "stable_sha256": "cbc579002a62e391dd60995ed5853d966165dae3961aca40eeecc11a484cb765",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_3",
+      "file_start": "00DF18",
+      "file_end_exclusive": "00DF40",
+      "stable_sha256": "22c0ffabf46a766b544960179cf990ee6d253dfd89c27795e07f2cae44071ac2",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_0_2",
+      "file_start": "00DF40",
+      "file_end_exclusive": "00E0C8",
+      "stable_sha256": "636d2975727887beccfd3d158e2399ce742fc6fd6d39d923242e1e8e22a7418d",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_3",
+      "file_start": "00E24A",
+      "file_end_exclusive": "00E3E4",
+      "stable_sha256": "dc75bd19a0bd18204f919cd7476cd06e441eef5531976750b1aeef0b377c260c",
+      "original_equal": true
+    },
+    {
+      "name": "offscreen_actor_render",
+      "file_start": "00E3E4",
+      "file_end_exclusive": "00E414",
+      "stable_sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc",
+      "original_equal": true
+    },
+    {
+      "name": "player_render",
+      "file_start": "00D2DC",
+      "file_end_exclusive": "00D836",
+      "stable_sha256": "543c357ccf635ceb4f276953e0a3ec2ced38b970f9606009549566ff2b46da63",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_wrapper",
+      "file_start": "010044",
+      "file_end_exclusive": "010047",
+      "stable_sha256": "88723750b226dd69f56f87defcbd6318068a011d822353c9bcf1a055a3fa0a13",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_frame_service",
+      "file_start": "0142B3",
+      "file_end_exclusive": "0142D2",
+      "stable_sha256": "20f0acd8af2ae49b6f9ae0885ed0891ce1538d3eb1c542a6f123768d796a6d82",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_optional_action",
+      "file_start": "012C04",
+      "file_end_exclusive": "012C5E",
+      "stable_sha256": "28acf5dc6660afd188979dd6e1f41168784cc1f44dfed71f41a7c27a1dda7c1f",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_counter_service",
+      "file_start": "014B90",
+      "file_end_exclusive": "014BDE",
+      "stable_sha256": "0200ff9a1cfd0d5912c06e06658de333e983d9bacf3ef82d4f60c16f2bb7d829",
+      "original_equal": true
+    }
+  ],
+  "anchors": [
+    {
+      "file_offset": "008015",
+      "bytes": "6B",
+      "meaning": "Existing RTL target for PEA8014 adapter"
+    },
+    {
+      "file_offset": "00C3A0",
+      "bytes": "BD65118940",
+      "meaning": "actor cursor bit40 gate"
+    },
+    {
+      "file_offset": "00C54D",
+      "bytes": "A5CA290FF04B",
+      "meaning": "native3n entry"
+    },
+    {
+      "file_offset": "00C5BD",
+      "bytes": "A5CA290FF04B",
+      "meaning": "native4n entry"
+    },
+    {
+      "file_offset": "00C7A9",
+      "bytes": "C9F4F01A",
+      "meaning": "F4 branch toC7C7"
+    },
+    {
+      "file_offset": "00C7C7",
+      "bytes": "825300",
+      "meaning": "F4 BRL toC81D"
+    },
+    {
+      "file_offset": "0094CC",
+      "bytes": "5C00D021",
+      "meaning": "active-ROM inherited hook"
+    },
+    {
+      "file_offset": "009531",
+      "bytes": "A5ACEB05AACD0B10D024",
+      "meaning": "attempted-coordinate versus hero gate"
+    },
+    {
+      "file_offset": "10D008",
+      "bytes": "08C23048DA5A",
+      "meaning": "helper seven-byte save"
+    },
+    {
+      "file_offset": "10D10D",
+      "bytes": "7AFA68285CED9401",
+      "meaning": "helper balanced F9 fallback"
+    },
+    {
+      "file_offset": "012C1C",
+      "bytes": "D03C",
+      "meaning": "8020!=1 branch toAC5A"
+    },
+    {
+      "file_offset": "014B90",
+      "bytes": "0B08C220483B5B68DAE2208B48A97F48AB68",
+      "meaning": "CB90 eight-byte peak prologue"
+    }
+  ],
+  "bounds_below_idle_sp": {
+    "owned_3n_4n": {
+      "bytes": 9,
+      "ledger": [
+        5,
+        2,
+        2
+      ],
+      "path": "private RTS/RTL thunk; C38D indirect JSR; CAC1/CADC motion test"
+    },
+    "standing_renderer": {
+      "bytes": 19,
+      "ledger": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "path": "thunk; D836 PHX; JSR D850; JSR DA41; DA41 PHX; direction-handler JSR; handler PHX; readiness JSR"
+    },
+    "unrelated_f4_rng": {
+      "bytes": 18,
+      "ledger": [
+        5,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "path": "thunk; C38D JSR; F4 PHX; RNG JSL; RNG PHX/PHD; temporary DP-install push or RNG internal JSR (nonoverlapping)"
+    },
+    "unrelated_f4_collision": {
+      "bytes": 25,
+      "ledger": [
+        5,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        7
+      ],
+      "path": "thunk; C38D JSR; F4 JSR CAF7; JSR9661; PHX/PHB; JSR95CD; JSR94CC; existing21D000 seven-byte F9 save. D115 two-byte call occurs before the seven-byte save."
+    },
+    "quiet_008003": {
+      "bytes": 36,
+      "ledger": [
+        3,
+        10,
+        4,
+        3,
+        2,
+        4,
+        2,
+        8
+      ],
+      "path": "JSL; 88F3 save; caller DP/DB/P; JSL028044; JSRC2B3; C2B3 live save; JSRCB90; CB90 peak"
+    },
+    "one_non_nested_nmi": 18,
+    "combined_if_quiet_guards_and_nmi_conditions_hold": 54,
+    "idle_sp": "1ED8",
+    "conditional_lowest_sp": "1EA2"
+  },
+  "required_preconditions": [
+    "Actual first-source entry ABI and 40-byte frame remain unchanged.",
+    "Three pumps start native actor cursor02 and preserve four C38D calls each; no extra actor-service dispatch.",
+    "Owned07..0C: kind0A, settings08 initially; cursor00/count02 and command3n/4n plus00, n2or4; zero initial motion. Direction settings may become0A/0B.",
+    "Unrelated0D starts5B:61 while hero75:4A, so each possible one-step CAF7 target differs from hero. Exclude9531→C1AD/event-reservation branch.",
+    "MapF9, DP1800/DB01, DP7C=0013, DP8B=004C; coordinate high bytes1891/1893/18AB/18AD=00.",
+    "00:8003 short-path guards must be measured anew:8020=00;1600/1620=00;16BD=00;19A0=00;1686=00. EF27 selected descriptors must be00 for this three-pump window.",
+    "Actual IRQ disabled/no enabling writes, and non-nested NMI/DMA conditions must be measured anew or independently established for this active pair."
+  ],
+  "write_ranges": {
+    "owned_movement": [
+      "1127+2i x coordinate",
+      "14F8/14F9+2i interpolation byte",
+      "143E+i direction bits",
+      "7E:A400+16i+cursor command nibble; for first service cursor1"
+    ],
+    "standing_render": [
+      "1A00+16i..1A0F+16i",
+      "1C00+i",
+      "DP1800 scratch"
+    ],
+    "unrelated_f4": [
+      "Original actor0D coordinate/motion/settings/cursor-bit/1400 flags as native terrain permits",
+      "DP1207/1208/1210/1211 RNG; DP1800 scratch",
+      "Read-only map planes viaA20E and actor/event-record scans",
+      "Existing21D000 F9 path uses only its own stack frame; other-map saved-A/X edits unreachable"
+    ],
+    "nonoverlap": "No non-stack CPU write in these guarded paths overlaps1E00..1FFF. DMA/NMI conclusion depends on separate measured conditions. This is not a global reservation of that range."
+  },
+  "unclosed_if_preconditions_fail": [
+    "9531 target equals hero can reachC1AD and queue event fields; do not clear or ignore them.",
+    "Nonzero EF27 descriptor opens uncomposed effect handlers.",
+    "Different actor settings/kinds/IDs, more service cycles, or changed00:8003 guards reopen the composed bound."
+  ]
+}

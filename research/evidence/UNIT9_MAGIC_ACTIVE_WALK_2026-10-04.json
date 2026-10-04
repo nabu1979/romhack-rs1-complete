@@ -1,0 +1,369 @@
+{
+  "status": "BOUNDED_SIX_ACTIVE_FIRST_STEP_PAIR_NORMAL_RETURN",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "probe_sha256": {
+    "control": "070e2d7945aee4559b2a176309676ef40f075413e389d497663776fb4870c9f9",
+    "candidate": "ae5c8d229731bfa4ee76928cb1b67a59dd1afd38d2558ccaf5879f4563d5f65e"
+  },
+  "entry": {
+    "source": "22:C342",
+    "end": "22:C367",
+    "resume": "22:C344",
+    "native_approach_frames": 985,
+    "actor_scheduler": "02",
+    "entryCPU_equal": true,
+    "entryRAM_differences": 6,
+    "script_insert_bytes": 150,
+    "sentinels": 1
+  },
+  "runtime": {
+    "control": {
+      "result": "ACTIVE_FIRST_STEP_NORMAL_RETURN",
+      "frames": 3,
+      "observed_min_sp": 7861,
+      "stack_write_min": 7861,
+      "stack_write_max": 7949,
+      "stack_writes": 1584,
+      "nmi": 3,
+      "irq": 0,
+      "pumps": 3,
+      "calls": 24,
+      "thunk_returns": 24,
+      "services": 12,
+      "nmi_period_master_clocks": [
+        357352,
+        357390
+      ],
+      "nmi_duration_master_clocks": [
+        7440,
+        7440,
+        7440
+      ]
+    },
+    "candidate": {
+      "result": "ACTIVE_FIRST_STEP_NORMAL_RETURN",
+      "frames": 3,
+      "observed_min_sp": 7861,
+      "stack_write_min": 7861,
+      "stack_write_max": 7949,
+      "stack_writes": 1608,
+      "nmi": 3,
+      "irq": 0,
+      "pumps": 3,
+      "calls": 24,
+      "thunk_returns": 24,
+      "services": 12,
+      "nmi_period_master_clocks": [
+        357352,
+        357368
+      ],
+      "nmi_duration_master_clocks": [
+        7440,
+        7440,
+        7440
+      ]
+    }
+  },
+  "owned_results": {
+    "actors": "07..0C",
+    "one_service_each": true,
+    "native_3n_dispatch": [
+      7,
+      8,
+      9
+    ],
+    "native_4n_dispatch": [
+      10,
+      11,
+      12
+    ],
+    "x_right": "79→78",
+    "x_left": "71→72",
+    "movement_completion": false,
+    "interpolation_remaining_right": 15,
+    "interpolation_remaining_left": 16,
+    "writer_cpu_pc_semantics": "write callbacks report next-PC; actual coordinate STA is01:C57A/C5EC, callback01:C57D/C5EF. Queue decrement attribution is source plus observed native handler/entry-final bytes, not a queue-write callback."
+  },
+  "full_RAM_pair_delta": {
+    "bytes": 60,
+    "categories": {
+      "coordinates": 6,
+      "settings": 6,
+      "interpolation": 6,
+      "queue": 6,
+      "OAM": 36
+    },
+    "all_other_bytes_equal": true,
+    "other_actors_entry_to_return_preserved": true,
+    "pending_fields_unchanged_no_writes": true,
+    "B8": 1
+  },
+  "interrupts": {
+    "actual_HV_IRQ_enabled": false,
+    "all_128_NMITIMEN_mirror_writes": 0,
+    "NMI_pairs_each": 3,
+    "max_NMI_duration_master_clocks": 7440,
+    "DMA_channel": 6,
+    "DMA_bytes_each": 544,
+    "no_overlap_in_observed_window": true
+  },
+  "source_bound": {
+    "evidence_sha256": "e509ff8b220bcc1042e781f14e4f04ff97359f15977c41b767242ef045485bc9",
+    "spans_verified": 29,
+    "anchors_verified": 21,
+    "active_boundary_preconditions_verified": true,
+    "quiet_guards_entry_and_return_zero": true,
+    "quiet_guards_intra_call_telemetry": false,
+    "conditional_bound_bytes_below_idle": 54,
+    "conditional_lowest_SP": "1EA2",
+    "claim": "Conditional source composition; quiet00:8003 guard invariance during calls is not independently instrumented here."
+  },
+  "pixels": {
+    "sha256": "88119d03d223e8170a2548b06e4ef309ec076a7ddffd8b124dcce563a81eb258",
+    "candidate_control_byte_identical": true,
+    "visually_inspected": true,
+    "finding": "Both show six standing NPCs. No visible movement or movement-completion claim at this stop point."
+  },
+  "limits": [
+    "Temporary probe only; stableROM unchanged; no fullscene, stagger, exit, B8completion or Unit9completion.",
+    "Mage approach is an explicitly initialized endpoint followed by native input, not natural full-story lineage.",
+    "Final six actors are still interpolating; screenshot does not yet show new movement.",
+    "MinimumSP1EB5 is boundedcallback observation; loweststackwrite can imply nextSP1EB4. Neither establishes global stack ownership.",
+    "One preliminary control execution is retained separately; canonical pair adds read-only boundary telemetry and CPU-mirror address normalization.",
+    "Conditional54-byte bound remains source-guarded, not universal IRQ/NMI/reentry safety."
+  ],
+  "artifacts": {
+    "guard_control": {
+      "build.json": {
+        "bytes": 10966,
+        "sha256": "435671c8fbbdc469046ed9d6aae03ac50c19d860a8eae561d4b89772f4ecf2d3"
+      },
+      "entry.mss": {
+        "bytes": 114257,
+        "sha256": "31640e3bececf8f86e2edbb275a9924ba7f56bc5783515facc2491dc7c54de5a"
+      },
+      "entry.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "f78aabe26fd6e3eced0df218386a6a51f9173817492338c5f2450a8860b3d38c"
+      },
+      "entry_cpu.json": {
+        "bytes": 289,
+        "sha256": "4ea32a96d62390a6e2bfe870695e3be10931446b75ec46c506ef2106c8021769"
+      },
+      "guard.tsv": {
+        "bytes": 8597,
+        "sha256": "85925648929cabead21bef50905236d765867bea431dd72be7bcb484b98d046b"
+      },
+      "identity.json": {
+        "bytes": 1180,
+        "sha256": "a991c78d0f1a754897ab601601d0d2f2cff82423e5e64a63e86594d75591363a"
+      },
+      "job.lua": {
+        "bytes": 1994,
+        "sha256": "5fe4195d3c6baaf86c6a5f91439b009f7db2b939d51f8a4e25d42af65ab4eea5"
+      },
+      "observer.lua": {
+        "bytes": 6382,
+        "sha256": "5383bc374d0ee9ede3d3f760d50255e46ea6c7c1077b012536bdab546e0bdbd0"
+      },
+      "pre_transform.mss": {
+        "bytes": 114138,
+        "sha256": "aebe27cf363b0b289499a463e5893e2563be5932774641f43dc20f66c66d6c47"
+      },
+      "pre_transform.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "pre_transform.ram": {
+        "bytes": 131072,
+        "sha256": "a55c36200865c6da441f92eff0491e308cf4ead54476f9bea67a3d11b911a33d"
+      },
+      "result.json": {
+        "bytes": 119,
+        "sha256": "0b5b4791658202ff58cbafe93d70b6fdaa734a24661c3765c289d1c2193b59f4"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "setup_writes.tsv": {
+        "bytes": 1581,
+        "sha256": "15dd95e245997b91c41c0dc41bb5c1c46054f066478f321251d2723949cba4d6"
+      }
+    },
+    "pair_control": {
+      "abi.tsv": {
+        "bytes": 21383,
+        "sha256": "2fb631e63926e7ced4698199cd6f64c9e089db7ce8f1d7a559b32fc193dfe38f"
+      },
+      "actor_writes.tsv": {
+        "bytes": 288,
+        "sha256": "d53dafa20540cb4674b28b00d09d1c2da32539704d301ee6bcc1c922fb2f6aab"
+      },
+      "build.json": {
+        "bytes": 10966,
+        "sha256": "435671c8fbbdc469046ed9d6aae03ac50c19d860a8eae561d4b89772f4ecf2d3"
+      },
+      "entry.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "f78aabe26fd6e3eced0df218386a6a51f9173817492338c5f2450a8860b3d38c"
+      },
+      "final.png": {
+        "bytes": 5077,
+        "sha256": "88119d03d223e8170a2548b06e4ef309ec076a7ddffd8b124dcce563a81eb258"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "ac92ecd9ad83a64c196840dbe9a3be25beaf9287a067bc4646bf496e463b2ad6"
+      },
+      "identity.json": {
+        "bytes": 1231,
+        "sha256": "35005718659565d6b17fb1ee9960b01844d97b9abfdba86c6e47c17f65d53fca"
+      },
+      "job.lua": {
+        "bytes": 470,
+        "sha256": "089867366dc5661b4ca18151499cdd571008bb9f4e6ee16264203c2a689b9a50"
+      },
+      "observer.lua": {
+        "bytes": 20538,
+        "sha256": "f7d857df5c752f5b64ee20205d45bf25c3884b5623f10ddef4b94495a28b1537"
+      },
+      "result.json": {
+        "bytes": 215,
+        "sha256": "65f26d8bec4ed298ad8f91342b793f1ac8f7a3c8760505a4b5bdf1fc4a0e3dcd"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stack_writes.tsv": {
+        "bytes": 33264,
+        "sha256": "82199f00a92056f5fc690bd062ca8cf84a2f37a966b42e98a56cb385c3f0439d"
+      }
+    },
+    "guard_candidate": {
+      "build.json": {
+        "bytes": 10968,
+        "sha256": "23bdba0628cad7d69d0eb5afddc3b6d313c2dde2475171c73ca742e6ab94b22f"
+      },
+      "entry.mss": {
+        "bytes": 114266,
+        "sha256": "1b42b22da609184fdb42e47b90d3951632fee78c938c718d37c29ed57c458883"
+      },
+      "entry.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "8544da2585b9de140093731b7548afd7c7a25c8a806a6fb42d2d379680202b83"
+      },
+      "entry_cpu.json": {
+        "bytes": 289,
+        "sha256": "581297a98648a94bf9f33bd902603841e859164389356a04ed90e5d6be1fd849"
+      },
+      "guard.tsv": {
+        "bytes": 8597,
+        "sha256": "95ac826d5c7472afdc3a9097eb1229b1e2e1a86ab3be6354c0bf9876deb74f28"
+      },
+      "identity.json": {
+        "bytes": 1180,
+        "sha256": "a8bb874238d587d67f79c847bb5d0e63ececcf3e618d1ffb13fb10760b9f639e"
+      },
+      "job.lua": {
+        "bytes": 1998,
+        "sha256": "3252f4762b573a81465dbd2979fc86e97b3a2ffbe80c89e362e40596e5dc8399"
+      },
+      "observer.lua": {
+        "bytes": 6382,
+        "sha256": "5383bc374d0ee9ede3d3f760d50255e46ea6c7c1077b012536bdab546e0bdbd0"
+      },
+      "pre_transform.mss": {
+        "bytes": 114138,
+        "sha256": "aebe27cf363b0b289499a463e5893e2563be5932774641f43dc20f66c66d6c47"
+      },
+      "pre_transform.png": {
+        "bytes": 5013,
+        "sha256": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8"
+      },
+      "pre_transform.ram": {
+        "bytes": 131072,
+        "sha256": "a55c36200865c6da441f92eff0491e308cf4ead54476f9bea67a3d11b911a33d"
+      },
+      "result.json": {
+        "bytes": 119,
+        "sha256": "0b5b4791658202ff58cbafe93d70b6fdaa734a24661c3765c289d1c2193b59f4"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "setup_writes.tsv": {
+        "bytes": 1581,
+        "sha256": "15dd95e245997b91c41c0dc41bb5c1c46054f066478f321251d2723949cba4d6"
+      }
+    },
+    "pair_candidate": {
+      "abi.tsv": {
+        "bytes": 22238,
+        "sha256": "048626d7a1c2525d1a7d30dc9603f9f1175ffeb46d46d43b58e7dcfe657951cd"
+      },
+      "actor_writes.tsv": {
+        "bytes": 1044,
+        "sha256": "7e94bafdb9fdc4c2ff1b98eff4769864ae89328b51227d535b00fe8878f98093"
+      },
+      "build.json": {
+        "bytes": 10968,
+        "sha256": "23bdba0628cad7d69d0eb5afddc3b6d313c2dde2475171c73ca742e6ab94b22f"
+      },
+      "entry.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "8544da2585b9de140093731b7548afd7c7a25c8a806a6fb42d2d379680202b83"
+      },
+      "final.png": {
+        "bytes": 5077,
+        "sha256": "88119d03d223e8170a2548b06e4ef309ec076a7ddffd8b124dcce563a81eb258"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "5db07bd74cb76b048ed0fedaaf1d4656f374eddbb9005e9d8461efa20ba0cb55"
+      },
+      "identity.json": {
+        "bytes": 1233,
+        "sha256": "b07c573cd08896f15f4d5b7bd4257a5c42786b1d6628e8b853fbf7fb4ec968d0"
+      },
+      "job.lua": {
+        "bytes": 476,
+        "sha256": "4783e0675e17d64e71ef59adb922e93b66c955f9f2b8f3cfcbd0703fbaa8eec6"
+      },
+      "observer.lua": {
+        "bytes": 20538,
+        "sha256": "f7d857df5c752f5b64ee20205d45bf25c3884b5623f10ddef4b94495a28b1537"
+      },
+      "result.json": {
+        "bytes": 215,
+        "sha256": "068c56977e67dd23979b950e5ce48d960053c522658f15eec10ad861c1bd03c8"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stack_writes.tsv": {
+        "bytes": 33768,
+        "sha256": "3da3b4ff6d87ecc641cad890b422a7748bde707c38b42e579d1bd0fd6116cb49"
+      }
+    }
+  }
+}

@@ -136,3 +136,35 @@ idle1ED8→1EB4、CB9F PHAが1EB5へ書いてSP1EB4となる。観測値から�
 現集約証拠SHA-256 `22615b3454cc2469a4b434acdc26984f5c9fb9d466194750964136bf798e9f3f`。旧70e39d…は前段時点の履歴。個別証拠 `UNIT9_MAGIC_STACK_IRQ_PENDING_2026-10-04.json` / `UNIT9_MAGIC_STACK_NMI_DMA_2026-10-04.json`。toolsのirq_pending.pyとnmi_dma.pyはstable/original/state/guard_rom/core/runner/work引数、同一pinned入力を使用。個別・集約checker normal/-O一致、親側再検査一致。source36byte合成は上記明示したbranch読解で、機械的な全CFG証明とはしない。
 
 次はinactive入口の反復を止め、既存native立姿初期化と公式routeの最小動作でactive07..0Cを扱う限定設計へ移る。movement/queue、standing描画、自然に走査される他NPC/contact、既存21:D000の到達前提を再合成する。gfxreload/追加scriptでscheduler位相が変わるため、旧187E=15や固定pump数をそのまま継承せず実入口から判断し、cursorを試験側で強制しない。新commonhook/RAMが必要とはまだ判明していない。Aの正式scene採用/全退出/Unit9全体PASS/Unit10承認にはしない。
+
+## 2026-10-04：6人active first-stepの限定pair
+
+6人のnative立姿初期化後、公式routeの最初の通常歩行1stepと停止対照を3pumpで比較し、原版writerによる6座標更新・正常ABI復帰・対象外RAM保護を限定確認。補間は残り、可視移動/全退出の完了ではない。
+
+stable4f091f…は不変。private temporary control ROM `070e2d7945aee4559b2a176309676ef40f075413e389d497663776fb4870c9f9`、candidate `ae5c8d229731bfa4ee76928cb1b67a59dd1afd38d2558ccaf5879f4563d5f65e`。2本とも同じ150-byteのnative4A/47初期化とdescriptor06B5補完、1sentinelだけを使用し、sourceC342/resumeC344/endC367を独立生成。旧C2AC/C2D3を流用しない。立姿source/assetは前の素材probeと同じ。共通hook/原版service/newpersistent RAM/既存FF契約の変更なし。
+
+### 入力・native起動
+
+既存near-mage endpointに130writesの明示初期setupを行う既存方式を保持し、通常Y/Bによるgfx再ロード1回と会話入力で各ROMから新入口へ985framesで到達。4A6回・47 30回、6体zero-transientと設定/素材をguardで確認。両ROMは自分自身から生成したentry stateを使う。自然な全story/取得経路とはしない。
+control state `31640e3bececf8f86e2edbb275a9924ba7f56bc5783515facc2491dc7c54de5a`。candidate stateはJSON manifest参照。entry CPUは一致、全RAM差は対象6queue payloadの6bytesだけ。
+自然な187E=02、181D=02/181C=01を確認して3pumpに固定。schedulerを試験側で書かない。02..0Dを12回serviceし、07..0Cを各1回、最後に既存0D/F4を通常処理する。
+
+candidate queue（awake in-place順）は0A:42、09:34、0C:44、08:34、0B:44、07:32、各count02/後続00。WSC first directional legのnative対応で、E4/E6待機や後続routeは含めない。controlは同count/同script長で全て00/00。各4Aの後、47でcursor00/event00FF/kind0A/settings08（最後）にする。既存0D..12は変換・queue置換しない。
+
+### 観測結果
+
+- canonical pairは各3frames/exit0/診断0、3pump、24 thunk/24 return、12 actor service。先頭00:8003を含むnative service数は27。40-byte局所frameと元CPU/live stackを復元し、C344選択時に停止。wake本文/後半sentinel/B8完了は実行しない。
+- 07/08/09は原版STA01:C57Aでx79→78、0A/0B/0CはSTA01:C5ECで71→72。callback CPU.pcはstore後なのでC57D/C5EFで記録される。3n/4n handler各3回を観測。queue32→31/34→33/42→41/44→43はnative handler＋source STA C58D/C5FFとentry/final bytesによる対応で、queue書込callback直接観測とはしない。
+- 最終全RAM差60bytes＝座標6＋向き/settings6＋補間6＋queue6＋対象OAM36。全て対象07..0Cのみ、他bytes一致。各target cursor01。candidate補間は右列0F、左列10が残る。controlは座標不変・補間0。B8=1維持。
+- 既存0D/F4はCAF7を2回、9661を1回。試行5C:61対player75:4A、DP7C0013/8B004C/high-byte91/93/AB/AD=00を実calleeで観測。pending setter9531/既存21:D000/consumerは0。接触予約・他NPCは実entry→returnも不変。通常3n/4nはcollision9661を直接呼ばないので対象6人の衝突policy検証とはしない。
+- 実IRQ H/Vは無効、全128mirror4200書込0。NMIは各3組entry→RTI→実復帰、重複なし、DMA各544bytesのみ。各7440master clocks、次周期control357352/357390、candidate357352/357368。観測minSP/stack書込下限1EB5は全命令最大証明ではない。
+- control preliminary1本を保存し、canonical pairはread-only callee値telemetryとCPU mirror address正規化を追加したもの。失敗や追加matrixにすり替えない。
+- 両PNGは実画素確認済み・byte一致（SHA `88119d03d223e8170a2548b06e4ef309ec076a7ddffd8b124dcce563a81eb258`）、6体立姿。最後のserviceによる移動は描画反映前であり、この画像を可視歩行/補間完了の証拠にはしない。
+
+### active source boundと限界
+
+29 spans/21 anchorsをcheckerで照合。原版通常移動最大9bytes、立姿方向描画19、既存0D/F4 RNG18／collision＋21:D000 F9 fallback25で、quiet00:8003のsource36以内。単一NMI18を加えた54/SP≥1EA2は明示前提付き。1600/1620/16BD/19A0/1686のquiet fieldsはentry/returnで全0だが各8003境界で専用telemetryしていないため、call中不変を独立に実測したとはせずconditionalのまま残す。正常復帰/局所保存のruntime結果とsource最大深度を分離する。補足source読解：9803→9A0C→9A19は1600/1620!=FFで直帰、9806→8B00は16BD=0ならHDMA register/DP05だけ、quiet88F3/8020=0とreviewed movement/render/RNG/F9helper/NMI write-setは5fieldを書かない。0D試行先!=playerで9531→C1ADも除外されるため、この閉じた3pump集合ではentry0から不変を条件付き帰納として扱える。専用telemetryを実施したことにはしない。一般stack所有権/任意割込/任意gfx/全sceneへ外挿しない。
+
+証拠 `UNIT9_MAGIC_ACTIVE_WALK_2026-10-04.json` SHA `8b45a1ff7e9230c1d6eaa0109f64aefd8d2ec723fede2846aa604393945e98c9`、source bound `UNIT9_MAGIC_ACTIVE_SOURCE_BOUND_2026-10-04.json` SHA `e509ff8b220bcc1042e781f14e4f04ff97359f15977c41b767242ef045485bc9`。source5本は `tools/unit9_magic_active_walk/`。replay.pyのside=control/candidate、mode=guard/activeを使い、各guardのentry.mss＋lineageを対応するactiveへ渡す。stable/original/core/runner/workを明示、private入力hash固定。check.pyのstable/original/work/source/outputで保存結果を照合。normal/-O出力一致と親側再検査一致、独立builder/差分限定確認。raw ROM/state/RAM/imagesはprivate保持。
+
+次の未確認要素は、公式first leg0A:71→73を最後まで実行したときのqueue終了とmotion drainの分離。3pumpを超えるとEF descriptor61→F425や他の0E..12が自然に走るため、今回の条件/上限をそのまま延長しない。descriptorや他NPCを抑止せず追加経路/接触geometryをsourceで限定した後、最小drain predicateを検証する。待機E4/E6のeligibleclock、全route/hide/全6完了/mapreload、A正式scene採用は未完。新RAM/commonhookが必要なら具体契約を承認へ戻し、Unit10別承認を保持する。

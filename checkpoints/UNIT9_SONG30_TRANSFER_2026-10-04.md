@@ -157,3 +157,13 @@ Magic専用stack-local候補Aの第1入口だけで、4 pumpからの正常復�
 IRQ実13境界/全128mirror ledger、NMI4回entry→RTI→実復帰/重複0、DMA544bytesのみ・最大7448master clocks vs最短次entry357356。source合成native36＋単一NMI18=54/SP≥1EA2は現在のinactive/描画条件内だけ。pending9bytes writer0。一般のF-family contactは単一予約slotを上書きするため、active sceneの不変性/消費時点は未確認。
 
 集約証拠22615b…、IRQ_PENDING/NMI_DMA個別JSON、六NPCconfirmed追記・portable2observer/checkerを保存。normal/-Oと親側一致。次はnative立姿と公式route最小動作のactive probe設計。自然なscheduler位相を再確認し、旧pump数/stack上限を持ち越さない。正式sceneは未採用、新hook/RAM/Unit10承認なし。
+
+## 最新：active6人のfirst-step pair
+
+6人のnative立姿初期化後、公式routeの最初の通常歩行1stepと停止対照を3pumpで比較し、原版writerによる6座標更新・正常ABI復帰・対象外RAM保護を限定確認。補間は残り、可視移動/全退出の完了ではない。
+
+各ROMでnative Y/B再ロード・4A6/47 30回を通り985frameで自然cursor02に到達。sourceC342/resumeC344/endC367、3pumpで各6人を一度service。candidate右列79→78/左列71→72、control停止。各3frame/診断0、全RAM差60byteはtarget coord/settings/interpolation/queue/OAMのみ。他NPC/pending予約不変、B8=1。補間0F/10残存、両PNG同じ立姿なので可視移動の完成証拠にしない。native STAはC57A/C5EC、callbackは次PC C57D/C5EF。
+
+実IRQ/NMI条件を再観測。54byte source上限はquiet fieldsのcall中専用telemetry未実施のためconditional。source29spans/21anchors、normal/-O/親側checker一致。証拠8b45a1ff…、sourcebounde509ff8b…、tools/unit9_magic_active_walk。stable4f091f…不変、一時ROMは未採用。
+
+次は0A公式firstleg71→73のqueue完了と補間drainの分離。より長いwindowで必ず動くEF61/F425・他0E..12を抑止せずsource条件を限定してから試験。eligible wait/fullroute/hide/全6完了/mapreloadは未確認。Unit9全体/Unit10承認に昇格しない。
