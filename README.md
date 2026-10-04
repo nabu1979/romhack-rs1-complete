@@ -22,6 +22,14 @@ G&S 6.5等は技術資料・比較対象として利用するが実装基盤そ�
 
 Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 
+### 再開時に最初に確認する状態（2026-10-04）
+
+- 技術的な最新checkpointは [UNIT9_MAGIC_CONNECTION_2026-10-04](checkpoints/UNIT9_MAGIC_CONNECTION_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
+- 最新の限定fixtureは2 MiB、SHA-256 `4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b`。26ケースの承諾・拒否・明示帰路eventがbounded PASS。通常の船接触／全actor演出／B8=2/3の通常SAVE/LOADは未確認。
+- 次の技術作業の前提は、南岸30:45の画像を示して上陸／乗船位置・操作をユーザーへ確認すること。位置を推測した追加試行、font拡張、採用済み逃走方針の再調査へ戻らない。
+- Unit 7のB8と`7F:FF00..FF11`は配置契約として確定済み。ただし現行Unit 9 fixtureは歴史的PoCを継承しており、FF20..FF41を使う旧機構の除去・契約への変換まで検証済みという意味ではない。Unit 10の最終実装開始は別途明示承認が必要。
+- 今回のsandbox委任は状態復元・整合性整理まで。整理結果を報告して停止し、新しいRS1研究・実装を開始しない。既存planの「次」は、この限定委任だけでは実行しない。
+
 ### Unit 8完了結果
 
 2 MiB capacity/reproducibility specimenを2回独立生成し、byte一致を確認した。
@@ -141,7 +149,7 @@ Confirmed:
 
 map02のカウンター越しA会話・勝利後の同じ位置への復帰・歩行もbounded PASS（2026-10-03）。ユーザー確定の操作は、左右に動くシェリルに対し、カウンター外のホークの隣で上を向き、1マスのカウンターを挟んで正面に来た時にA。旧fixtureの主人公43:54はカウンター内で歩行成功を確認していなかったため、今回の開始位置は実SAVEの位置/checksumだけを一度補正し、通常のリセット→タイトルLOADで42:56へ復帰させた。以後は位置・CPU entry・cursor・choice・結果・B8/E4を強制せず、42:57へ歩いて離れ、42:56へ戻って会話・二択へ入った。
 
-直前fixtureはこの正面Aから会話を始められず、原版NPC照合が1マス先のカウンターまでしか調べなかった。map02の上向きA・主人公row56・現在の同じcolumnのactive画像48/event00FFに限り、既存の1マス先照合を優先したうえでカウンター越しのシェリルを選ぶ249-byte helperを接続。人物の位置やquery座標を変えず、新規RAM0。追加original変更はhook4 bytes＋checksum4 bytes、2MiB維持。現在のfixture SHA-256は`66aa8c57cec8dff7dd8662fa7a09db442d43a5f4aa95df4667ce9683622b76d9`。
+直前fixtureはこの正面Aから会話を始められず、原版NPC照合が1マス先のカウンターまでしか調べなかった。map02の上向きA・主人公row56・現在の同じcolumnのactive画像48/event00FFに限り、既存の1マス先照合を優先したうえでカウンター越しのシェリルを選ぶ249-byte helperを接続。人物の位置やquery座標を変えず、新規RAM0。追加original変更はhook4 bytes＋checksum4 bytes、2MiB維持。このmap02工程のfixture SHA-256は`66aa8c57cec8dff7dd8662fa7a09db442d43a5f4aa95df4667ce9683622b76d9`。
 
 18 native実行exit0、complete report/payload verify-only PASS。承諾／中止／待機、正面不一致A／方向だけの非起動、7石欠落とホークの原版会話委譲対照を確認。勝利後は42:56へ戻り、E4/count1を1個・B8=1/B9=D・context終了、そこから42:57へ歩けた。正面Aによる再訪も再戦・重複報酬なし。原版会話対照は同じcounter helperを載せたcontrolとCPU/live stack/その他WRAMが一致し、使用済みstack差15/6 bytesを記録。純粋な原版とは実LOAD後の歩行・画面を別途比較した。診断はLOAD各16、原版walk2769、target accept2805で原因未解決、他14実行0。機能上の限定PASSであり全体回帰PASSではない。
 
@@ -149,7 +157,7 @@ map02のカウンター越しA会話・勝利後の同じ位置への復帰・�
 - `research/evidence/UNIT9_SHERYL_COUNTER_A_2026-10-03.json`
 - `checkpoints/UNIT9_SHERYL_COUNTER_A_2026-10-03.md`
 
-**mapAAの通常接近・カウンターA・勝利復帰・歩行も限定PASS（2026-10-03）。** 原版warp06CDで5E:08を構築後、通常歩行で62:05へ進み、下を向いてシェリル62:07の正面到来時にAを押す。間はカウンター62:06。原版/map02-only predecessorのAは届かず、既存helperへmapAA/down/row05→07条件だけを追加した。helper249→311 bytes、追加62 bytes、新RAM0、2MiB保持、原版領域追加変更はchecksum4のみ。map02の上向き条件は保持。現在のfixture SHA-256は893aedc65da13209fe42df3b2289333d32dc5034245fa043b1e6a16f6b5c1608。
+**mapAAの通常接近・カウンターA・勝利復帰・歩行も限定PASS（2026-10-03）。** 原版warp06CDで5E:08を構築後、通常歩行で62:05へ進み、下を向いてシェリル62:07の正面到来時にAを押す。間はカウンター62:06。原版/map02-only predecessorのAは届かず、既存helperへmapAA/down/row05→07条件だけを追加した。helper249→311 bytes、追加62 bytes、新RAM0、2MiB保持、原版領域追加変更はchecksum4のみ。map02の上向き条件は保持。このmapAA工程のfixture SHA-256は893aedc65da13209fe42df3b2289333d32dc5034245fa043b1e6a16f6b5c1608。
 
 21 native実行exit0とcomplete report/payload verify-only PASS。原版/targetのwarp・歩行PNG一致、承諾388、中止347、待機/不一致A/方向-only/原版A/predecessor A対照、原版会話のCPU/live stack/他WRAM一致（使用済みstack差15/6）、map02回帰を確認。承認済み残HP50/max40000の勝利1294で62:05へ戻り、E4を1個/B8=1/B9=D/context0、上入力で62:04へ歩行、158-frame再訪で再戦・重複報酬なし。純粋な原版warp3800/A2440の診断は原因未解決、他19実行0。全体回帰PASSではない。
 
