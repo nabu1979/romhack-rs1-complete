@@ -24,9 +24,9 @@ Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 
 ### 再開時に最初に確認する状態（2026-10-04）
 
-- 技術的な最新checkpointは [UNIT9_MAGIC_BOAT_RETURN_2026-10-04](checkpoints/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
-- 最新の限定fixtureは2 MiB、SHA-256 `2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7`。native船接触21ケース＋guard6対照組と既存26ケース回帰がbounded PASS。開始stateは旧人工boat setup由来で、承諾後からの通し導線／全actor演出／B8=2/3の通常SAVE/LOADは未確認。診断残件は最新checkpointに明記。
-- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。次はB8=2/3の通常SAVE/LOADを限定検証する。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
+- 技術的な最新checkpointは [UNIT9_MAGIC_MENU_SAVE_2026-10-04](checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
+- 最新の限定fixtureは2 MiB、SHA-256 `2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7`。native船接触21ケース＋guard6対照組と既存26ケース回帰がbounded PASS。開始stateは旧人工boat setup由来で、承諾後からの通し導線／全actor演出は未確認。B8=2/3の通常slot1 SAVE/reset/title LOADは、その後の原版対照付き限定検証でPASS。診断残件は最新checkpointに明記。
+- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。次は承諾後から船帰還までの連続導線を限定検証する。accepted_fieldは原版02D0の保留requestがあり、clear画像とscope0だけではquiescentと判定しない。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
 - Unit 7のB8と`7F:FF00..FF11`は配置契約として確定済み。ただし現行Unit 9 fixtureは歴史的PoCを継承しており、FF20..FF41を使う旧機構の除去・契約への変換まで検証済みという意味ではない。Unit 10の最終実装開始は別途明示承認が必要。
 - 状態復元・整合性整理だけのsandbox委任は報告・停止済みの履歴。2026-10-04のユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、`rs1-complete` の案件運営・継続実行を再委任された。現行Unit 9の承認済み範囲で進める。南岸画像に対し、ユーザーから「前方の茶色は岸壁であり、海を迂回して側面の緑が露出した場所から上陸する」と操作回答を得た。その回答に沿った上陸・native帰路接続の限定検証まで完了。Unit 10の別途明示承認と既存確定仕様は変更しない。
 
@@ -177,9 +177,17 @@ map02のカウンター越しA会話・勝利後の同じ位置への復帰・�
 
 native21ケース、guard6組12実行、既存26ケース回帰とverify-only PASS。対象外7組／guard6組はCPU/live stack/他WRAM一致、used stack6bytes差のみ。旧magic_v3/B8人工setup由来の着岸stateを用い、所持品・境界条件を初期設定した限定fixture。通常の承諾後からの全story導線ではない。guard1組と既存回帰4ケースの未初期化読込み診断を残し、全体回帰PASSとしない。
 
-- **現在のcheckpoint:** `checkpoints/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md`
+- **船接触工程checkpoint:** `checkpoints/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md`
 - `research/confirmed/SFC_UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md`
 - `research/evidence/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.json`
+
+B8=2/3の通常menu SAVE→reset→title LOADも原版対照付きbounded PASS（2026-10-04）。各stageのslot1を実SAVEし、9回のpreviewと確認後の実LOADを区別して、全62records＋reserved4、装備、B8/B9、AD/BF、map/位置・vehicle保存状態、checksum/CDCDとSRAMを保持。2組22 return境界はCPU/live stack/他WRAM/SRAM一致、used stack12〜18bytes差だけ。両stageのB中止／「いいえ」はSAVE/SRAM書込み0、LOAD後menu再開・終了も確認した。記録22実行exit0、complete report/payload verify-only PASS、ROM変更0。
+
+accepted_fieldは見た目のfield／scope0でも原版02D0 requestが保留中だったため、通常会話・確認済み第2選択で閉じてから検証。actor/tableとelapsed-timeの4bytes変化は原版対照でも一致。source2の承諾系とsource3の人工boat条件由来native帰還系は別で、連続storyではない。診断残件、slot1／1名party／既存PoC構造という範囲は最新checkpointに保持する。
+
+- **現在のcheckpoint:** `checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
+- `research/confirmed/SFC_UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`
+- `research/evidence/UNIT9_MAGIC_MENU_SAVE_2026-10-04.json`
 
 Unit 9で残る主対象：
 

@@ -94,3 +94,7 @@ runtimeはLinux x86-64用。実行再開時はSDL2/X11/標準C/C++依存とrunne
 ## 後続の限定接続（2026-10-04）
 
 通常A船接触からの帰路接続は、後続の `checkpoints/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md` でbounded PASSとなった。技術的な現在地点はそちら。上記の旧fixture・観測・未接続という記述は各工程時点の履歴として保持し、最終通しstory／全演出／Unit9全体の完了とは読み替えない。
+
+## accepted_fieldの後続確認（2026-10-04）
+
+`accepted_field.mss` は実承諾由来だが、180A=0004/18F0=02D0/18F6=C1/18F7=03の原版会話requestが保留中で、clear画像／scope0／depth0／mode0だけではquiescent fieldとは言えない。通常会話と確認済み第2選択で閉じ、原版対照でnormalization effectsを確認してからB8=2のSAVEを検証した。B8=2/3のslot1 SAVE/LOADの後続bounded PASSと現在地点は `checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md`。上記の旧saves0試行を成功へ読み替えない。

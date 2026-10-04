@@ -86,3 +86,7 @@ PYTHONPATH=R/tools python -c 'import unit9_magic_connection_replay as r; from un
 推奨：GPT-6.1 Sol / High（既存native SAVE観測器の限定再利用と新状態の境界比較）。委任中の実行モデル選択はorchestratorが判断する。操作上の新しい不明点が実際に出た場合だけ画像・状況・目的を示して早期相談する。
 
 その他：accepted_fieldから船までの通し導線、全actor演出、他入口/party/中断保護、曲30のゲーム内接続、production変換・全体回帰。Unit10は別途明示承認。font拡張、採用済み逃走方針の再調査、曲30の音調整を再開しない。
+
+## 後続のSAVE/LOAD限定確認（2026-10-04）
+
+上記のB8=2/3通常slot1 SAVE/reset/title LOADは、後続の `checkpoints/UNIT9_MAGIC_MENU_SAVE_2026-10-04.md` で原版対照付きbounded PASS。技術的な現在地点はそちら。native船接触／入力identity／診断と人工boat系統の境界は本書の記録を維持する。accepted_fieldのpending02D0 requestと通常会話normalizationについては後続checkpointを必ず確認する。
