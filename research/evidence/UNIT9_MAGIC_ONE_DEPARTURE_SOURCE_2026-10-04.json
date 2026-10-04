@@ -1,0 +1,124 @@
+{
+  "status": "READ_ONLY_DESIGN_NO_RUNTIME_OR_ROM_WRITE",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+  "official": {
+    "actor": "WSC10->SFC0A",
+    "sources": [
+      "0A2667:4A100100",
+      "0A26AB:4A10084212421402808000"
+    ],
+    "route": [
+      "71:4A",
+      "73:4A",
+      "73:4C",
+      "75:4C",
+      "75:50"
+    ],
+    "hide": "80:80"
+  },
+  "selected_abi": {
+    "entry": "01:C397",
+    "actor_binding": "DPCE on both exact02 and1n; only shared epilogue incrementsDP7E",
+    "extra_scratch_bytes": 0,
+    "existing_saved_scratch": "187E,1890,1892,1898,189C-D,18AA,18AC,18CA,18CE-F",
+    "native_peak_bytes": 9,
+    "conditional_sweep_with_NMI": 48,
+    "conditional_overall": 54,
+    "conditions": "Prior processor/context/quiet/IRQ/NMI guards, CPU10 plus scratch11 around supplemental sweep only; no new wrapper push"
+  },
+  "queue": {
+    "count": 8,
+    "initial_count_plus_payload": "080000000000808000",
+    "publish_slots": {
+      "1": "42",
+      "2": "12",
+      "3": "42",
+      "4": "14",
+      "5": "02"
+    },
+    "immutable_operands": {
+      "6": "80",
+      "7": "80"
+    },
+    "terminal_hold_slot": 8,
+    "cursor": "0 native-normalizes1; movement1->2->3->4->5;02 consumes3 bytes and advances5->8; no private cursor mutation",
+    "gate": "Exact previous endpoint, all four14CE/14CF/150C/150D zero, previous40/10 terminal, current slot00, correct phase/count/settings/kind/event before single-byte publication",
+    "leading": "One private00 logical phase; no payload byte allocated",
+    "tail": "Private trailing00 consumes one update while nativecursor8 holds; separate next update confirms empty"
+  },
+  "wsc_tail": "BP starts0 at382FD2; fetch including00 setsBP1 at38309F;38327F/383280 consumes tail00/count1->0;383317 low0 exits without clearingBP;383414 returns carry-set. Next sweep3832F5..383301 handlescount0->FF without settingBP, permitting carry-clear when every other actor idle.",
+  "hide": "Use literal native02/80/80. NativeC43A writes coordinates16bit unmasked, callbackC43D; no motion/settings/event clearing. With hero75:4A, x80 gives x-hero+9=14hex>=13hex atD850 visibility gate, routing toDA0F/E3E4; OAM X/Y bytes1AA0/1AA1,1AA4/1AA5,1AA8/1AA9,1AAC/1AAD becomeF0.7F also culls only under this fixed hero but is not equivalent: WSC occupancy3EC388/3EC3EB skipscoords>=80, whereas7F remains inbounds.",
+  "acceptance": "One held-control/candidate full-route pair after pinned all-awake entry; ten native increments in2-right/2-down/2-right/4-down order, all corners drained before next opcode, no early02; final80:80/cursor08/count08/motion0 and native OAM hide plus actual NMI delivery. Preserve ordinary pump/background/effects/pending/player/IRQ/NMI; no all-six procession.",
+  "conditional_window": "Ifleading00 update1 and first42 update2, settings08 keeps motion drain1 per pump and route stays visible: drained corners34/66/98,final75:50 plus02 update162,tail00 update163,empty acknowledgement update164. Ten tiles*16drains=160.164 is a failure ceiling absent complete positive predicates; this is source prediction, not measured runtime/video timing.",
+  "unknown": "Selected1n/02 runtime and native80:80 visible hide/complete164-update paired safety remain unexecuted. Revalidate long-window guards.041F/text integration,all-sixstagger,persistence/B8 and Unit9 are separate.",
+  "source_spans": [
+    {
+      "name": "dispatch",
+      "file_start": "00C404",
+      "file_end_exclusive": "00C425",
+      "sha256": "26b92e21386977123787bc29faff15892fd7b1078f0a07e0be86ef32d3ec2903"
+    },
+    {
+      "name": "native02",
+      "file_start": "00C425",
+      "file_end_exclusive": "00C456",
+      "sha256": "0cbf80008f067328681560d5e4ab623e3f58f47fb1e9bd2343db8ca2cb39088a"
+    },
+    {
+      "name": "native1n",
+      "file_start": "00C46F",
+      "file_end_exclusive": "00C4DD",
+      "sha256": "c6315e6b7d93fe79120c35b597a5805a83836e78b8f856aae8d509a3d4732642"
+    },
+    {
+      "name": "down_motion_gate",
+      "file_start": "00CAA6",
+      "file_end_exclusive": "00CAC1",
+      "sha256": "8ab6034b669ae6d6c757efaa1ec953e6c63035d51b4e84153b910c2b7edaf554"
+    },
+    {
+      "name": "visibility_motion",
+      "file_start": "00D850",
+      "file_end_exclusive": "00DA41",
+      "sha256": "a379b4f7767e9d90d2790b881f29eb267e8a225f37ea21d2d587fe01d862842c"
+    },
+    {
+      "name": "offscreen_OAM",
+      "file_start": "00E3E4",
+      "file_end_exclusive": "00E414",
+      "sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc"
+    },
+    {
+      "name": "official_queue",
+      "file_start": "0A2667",
+      "file_end_exclusive": "0A26CD",
+      "sha256": "ad301010453f71695f7d7b721611d4c8f36bf39103126a5f030e274f28ed1574"
+    },
+    {
+      "name": "WSC_fetch_busy",
+      "file_start": "383095",
+      "file_end_exclusive": "3830E0",
+      "sha256": "d117875496d333d1bd63dae1c2492eddbaeb8302da172dc11d2623d29acdde83"
+    },
+    {
+      "name": "WSC_tail",
+      "file_start": "383273",
+      "file_end_exclusive": "383341",
+      "sha256": "0c23f72ed95fb43662244111a8946d2b595fb87e13b3e89f0f7e318856119934"
+    },
+    {
+      "name": "WSC_busy_return",
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1"
+    },
+    {
+      "name": "WSC_occupancy_bounds",
+      "file_start": "3EC388",
+      "file_end_exclusive": "3EC450",
+      "sha256": "1fba7e257ae483cd0c049446423c98fdf6001083f58a20111ca893669e2b229f"
+    }
+  ]
+}

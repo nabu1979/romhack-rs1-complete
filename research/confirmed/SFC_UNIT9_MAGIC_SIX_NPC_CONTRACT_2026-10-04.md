@@ -291,3 +291,21 @@ Canonical4processすべてexit0/診断0。各336pump、ordinary1344、追加owne
 再現：replay.pyのguardは既存source endpointから各side固有ROMのnative入口を作り、activeは同sideのguard entryとlineageを要求する。checkerへ --source research/evidence/UNIT9_MAGIC_ALL_WAKES_SOURCE_2026-10-04.json --design research/evidence/UNIT9_MAGIC_ALL_WAKES_DESIGN_2026-10-04.json --background research/evidence/UNIT9_MAGIC_BACKGROUND_CUT_2026-10-04.json を渡す。stable/original/wsc/work/outputはprivate入力・生成先を指定する。capture.luaは今回observerと共用し、同一callbackでsavestateを二度取得しない。
 
 次はsourceで確定した0A単体の公式route42,12,42,14,02 80 80,00の区間drain/最終非表示を最小pairで検証する候補。各区間4motion bytes=0、native cursor、尾部00とemptyを別々に確認し、予測164というcap自体を成功にしない。6人並列退出、337/041F/text接続、stage2 mapreload、連続自然storyは未完。stable採用・Unit9全体PASS・Unit10開始へ昇格しない。
+
+## 2026-10-04：0A単体の公式全route・非表示・caller復帰
+
+WSC10→SFC0Aの公式route（leading00、42,12,42,14,02 80 80,00）を候補/同窓holding対照で限定確認。71:4A→73:4A→73:4C→75:4C→75:50→80:80。native10歩、各区間4motion bytesが0の34/66/98/162だけで次commandを公開し、162で原版02、163でOAMの8座標をF0、164のNMIでOAM DMA配送。尾部00とemptyを分離し、164というcapだけでは成功にしない。対照は71:4A/cursor01のまま。これは単体退出で、6人並列退出・041F/text・B8=2は未接続。
+
+前段all-wake ROM `4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9` の終了state `bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255` を使用する、明示的なcross-ROM互換seam。自ROMで336prefixを再実行したとは称さない。未fetch C354以降と既存12lookupで未到達のE179 miss枝、未使用ROM、checksumに変更を限定。既実行E1B4/12登録/上限00C0/endC379は保持。新gatewayはC363の限定scopeだけ処理し、他missは元delegateへ戻す。
+
+新ROMへの復元時にCPU/hardware602 scalar linesと全128KiB WRAMが一致。そこからnative4A×1/47×1を0frame/259writeで実行し、各ROM自身のC363入口を保存。候補/対照入口RAMも一致。seamのraw before値はlong-WRAM address正規化不足で各8rows誤っていた。rawは保存し、baseline＋先行実writeによるderived値で全RAM再生を検査する。active route ledgerには同誤り0。無根拠なstate移植やprivate RAM強制で開始しない。
+
+Temporary candidate `49a32d1dd24387c55b5e4deea6cc3d50c9381ea7d0662f11ea62d1a4c08aab8f`、control `b736d39bef940eb6ec90de8f9226113cb8b4e42433891f50cd24d11be5ad1c57`。gateway728/scene2073bytes、既存40-byte stack-local構成。new persistent RAM/common hook/FF契約変更0、stable4f091f…不変。
+
+本体pairは164/164update、両側exit0/診断0、候補241,538/対照241,961writeを検査。各164 complete NMI/RTI・IRQ0、既存背景/terrain cut/quiet/pending/CPU/scratch条件を保持。最終差18bytes＝選択actor座標2＋cursor1＋OAM座標8＋終了済call-stack return-address2＋route payload5、全件実writerへ帰属。実画像は候補で0Aだけ不在、対照で6人立姿。pixel一致は追加ACにしない。
+
+本体はhelperのRTL後、gatewayのcaller pull前で停止。保存した同ROM finalから6-byte epilogueだけを0frame/0writeで継続し、両側exit0/診断0でSP1F0D、DP1200、DB00、A=A400、X=Y=0、P=A0を実復元、各RAMは本体finalとbyte一致。最初の候補補助確認はresult保存後にprocess50秒timeout/exit124となったためFAILを保持。active=false＋終端callback除去をcapture/stop前へ揃えた1回修正版が成功。self-loop再入は原因仮説で、旧traceから断定しない。旧wrapperがtimeout stdout/stderrを失った限界を記録し、今後は保持する。route本体の再走はしていない。
+
+証拠 `UNIT9_MAGIC_ONE_DEPARTURE_2026-10-04.json` SHA `3b206fe5e1b414afb1b8e92ae94d018c40e33199672a8c82877bd85959ff8046`、SOURCE SHA `76331cc76994e297018fa4e525582c8e6fe7533ed5e4544639106e949b42af2a`。tools8本 `tools/unit9_magic_one_departure/`、normal/-O/親側保存検査一致、69 offline negativesと原版11source spansを確認。checkerの --base/--legacy-state/--legacy-ram/--baseline/--candidate-seam/--control-seam/--candidate/--control/--candidate-close/--control-close/--failed-close/--source-contract/--original/--wsc/--output は全て明示指定。baseline、seam各側、route各側、closure各側と失敗補助のprivate保存directoryを渡す。source-contractは公開SOURCE JSON、base/stateは上記all-wake入力。replay.pyの各mode/CLIを使い、binary/raw ledger/画像/runtimeはrepoへ置かない。
+
+次は公式6人分のE4時間差/全routeを同じ共有updateで扱うための設計・新controller検査。既存40byte枠・scene-local接続で閉じる条件を確かめ、共通hook/新RAMが必要なら実装前に戻す。337/041F/text接続、6人並列退出、stage2/mapreload、自然story、全scene採用は未完。Unit9全体PASSやUnit10開始ではない。

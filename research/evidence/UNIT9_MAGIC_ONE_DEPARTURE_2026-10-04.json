@@ -1,0 +1,666 @@
+{
+  "status": "ONE_OFFICIAL_DEPARTURE_ROUTE_AND_HELD_CONTROL_VERIFIED",
+  "compatibility_seam": {
+    "candidate": {
+      "zero_frames": true,
+      "writes": 259,
+      "restored_state_scalar_lines": 602,
+      "WRAM_equal_at_legacy_boundary": true,
+      "derived_before_corrections": [
+        {
+          "ordinal": 43,
+          "address": "0A4A0",
+          "raw_before": "00",
+          "derived_before": "01"
+        },
+        {
+          "ordinal": 77,
+          "address": "0A4A2",
+          "raw_before": "00",
+          "derived_before": "3F"
+        },
+        {
+          "ordinal": 94,
+          "address": "0A4A3",
+          "raw_before": "00",
+          "derived_before": "AC"
+        },
+        {
+          "ordinal": 111,
+          "address": "0A4A4",
+          "raw_before": "00",
+          "derived_before": "06"
+        },
+        {
+          "ordinal": 128,
+          "address": "0A4A5",
+          "raw_before": "00",
+          "derived_before": "C2"
+        },
+        {
+          "ordinal": 145,
+          "address": "0A4A6",
+          "raw_before": "00",
+          "derived_before": "92"
+        },
+        {
+          "ordinal": 162,
+          "address": "0A4A7",
+          "raw_before": "00",
+          "derived_before": "64"
+        },
+        {
+          "ordinal": 179,
+          "address": "0A4A8",
+          "raw_before": "00",
+          "derived_before": "A5"
+        }
+      ],
+      "raw_ledger_unchanged": true,
+      "route_entry_RAM_sha256": "92e7bcf2fac2f06eb97b7af68542d2fd01787677b6963d5dacc5ca31d93db732",
+      "rom_sha256": "49a32d1dd24387c55b5e4deea6cc3d50c9381ea7d0662f11ea62d1a4c08aab8f"
+    },
+    "control": {
+      "zero_frames": true,
+      "writes": 259,
+      "restored_state_scalar_lines": 602,
+      "WRAM_equal_at_legacy_boundary": true,
+      "derived_before_corrections": [
+        {
+          "ordinal": 43,
+          "address": "0A4A0",
+          "raw_before": "00",
+          "derived_before": "01"
+        },
+        {
+          "ordinal": 77,
+          "address": "0A4A2",
+          "raw_before": "00",
+          "derived_before": "3F"
+        },
+        {
+          "ordinal": 94,
+          "address": "0A4A3",
+          "raw_before": "00",
+          "derived_before": "AC"
+        },
+        {
+          "ordinal": 111,
+          "address": "0A4A4",
+          "raw_before": "00",
+          "derived_before": "06"
+        },
+        {
+          "ordinal": 128,
+          "address": "0A4A5",
+          "raw_before": "00",
+          "derived_before": "C2"
+        },
+        {
+          "ordinal": 145,
+          "address": "0A4A6",
+          "raw_before": "00",
+          "derived_before": "92"
+        },
+        {
+          "ordinal": 162,
+          "address": "0A4A7",
+          "raw_before": "00",
+          "derived_before": "64"
+        },
+        {
+          "ordinal": 179,
+          "address": "0A4A8",
+          "raw_before": "00",
+          "derived_before": "A5"
+        }
+      ],
+      "raw_ledger_unchanged": true,
+      "route_entry_RAM_sha256": "92e7bcf2fac2f06eb97b7af68542d2fd01787677b6963d5dacc5ca31d93db732",
+      "rom_sha256": "b736d39bef940eb6ec90de8f9226113cb8b4e42433891f50cd24d11be5ad1c57"
+    }
+  },
+  "offline": {
+    "status": "OFFLINE_EMITTED_GATEWAY_AND_ROUTE_CONTROLLER_VERIFIED",
+    "builds": {
+      "candidate": {
+        "rom_sha256": "49a32d1dd24387c55b5e4deea6cc3d50c9381ea7d0662f11ea62d1a4c08aab8f",
+        "scene_bytes": 2073,
+        "gateway_bytes": 728
+      },
+      "control": {
+        "rom_sha256": "b736d39bef940eb6ec90de8f9226113cb8b4e42433891f50cd24d11be5ad1c57",
+        "scene_bytes": 1673,
+        "gateway_bytes": 728
+      }
+    },
+    "negative_cases": 69,
+    "native_runtime_not_simulated": true,
+    "frame_base": 7897
+  },
+  "runtime": {
+    "candidate": {
+      "result": "ONE_OFFICIAL_ROUTE_NATIVE_HIDE_POSITIVE_RETURN",
+      "pumps": 164,
+      "frames": 164,
+      "writes": 241538,
+      "publications": [
+        [
+          "1",
+          "2",
+          "714A",
+          "42",
+          "01"
+        ],
+        [
+          "2",
+          "34",
+          "734A",
+          "12",
+          "02"
+        ],
+        [
+          "3",
+          "66",
+          "734C",
+          "42",
+          "03"
+        ],
+        [
+          "4",
+          "98",
+          "754C",
+          "14",
+          "04"
+        ],
+        [
+          "5",
+          "162",
+          "7550",
+          "02",
+          "05"
+        ]
+      ],
+      "increments": 10,
+      "hide_writes": 2,
+      "oam_f0_writes": 16,
+      "hide_dma": 1,
+      "nmi": 164,
+      "rti": 164,
+      "after_rti": 164,
+      "irq": 0,
+      "min_sp": 7861,
+      "calls": 1312,
+      "returns": 2296,
+      "owned_calls": 984,
+      "snapshots": [
+        {
+          "name": "entry",
+          "update": 0,
+          "writes": 0
+        },
+        {
+          "name": "route_start",
+          "update": 2,
+          "writes": 3438
+        },
+        {
+          "name": "corner_1",
+          "update": 34,
+          "writes": 50116
+        },
+        {
+          "name": "corner_2",
+          "update": 66,
+          "writes": 97174
+        },
+        {
+          "name": "corner_3",
+          "update": 98,
+          "writes": 144121
+        },
+        {
+          "name": "corner_4",
+          "update": 162,
+          "writes": 238182
+        },
+        {
+          "name": "final",
+          "update": 164,
+          "writes": 241538
+        }
+      ],
+      "cursor_writes": [
+        [
+          "1",
+          "00",
+          "01",
+          "01C3D3"
+        ],
+        [
+          "12",
+          "01",
+          "02",
+          "01C62A"
+        ],
+        [
+          "44",
+          "02",
+          "03",
+          "01C4DC"
+        ],
+        [
+          "76",
+          "03",
+          "04",
+          "01C62A"
+        ],
+        [
+          "139",
+          "04",
+          "05",
+          "01C4DC"
+        ],
+        [
+          "162",
+          "05",
+          "08",
+          "01C455"
+        ]
+      ],
+      "native_increments": [
+        [
+          "1",
+          "2",
+          "113B",
+          "71",
+          "72",
+          "01C5EF"
+        ],
+        [
+          "2",
+          "11",
+          "113B",
+          "72",
+          "73",
+          "01C5EF"
+        ],
+        [
+          "3",
+          "34",
+          "113C",
+          "4A",
+          "4B",
+          "01C4A1"
+        ],
+        [
+          "4",
+          "43",
+          "113C",
+          "4B",
+          "4C",
+          "01C4A1"
+        ],
+        [
+          "5",
+          "66",
+          "113B",
+          "73",
+          "74",
+          "01C5EF"
+        ],
+        [
+          "6",
+          "75",
+          "113B",
+          "74",
+          "75",
+          "01C5EF"
+        ],
+        [
+          "7",
+          "98",
+          "113C",
+          "4C",
+          "4D",
+          "01C4A1"
+        ],
+        [
+          "8",
+          "107",
+          "113C",
+          "4D",
+          "4E",
+          "01C4A1"
+        ],
+        [
+          "9",
+          "123",
+          "113C",
+          "4E",
+          "4F",
+          "01C4A1"
+        ],
+        [
+          "10",
+          "139",
+          "113C",
+          "4F",
+          "50",
+          "01C4A1"
+        ]
+      ],
+      "NMI_duration_max": 9136,
+      "active_raw_before_errors": 0,
+      "observer_sha256": "bfaff49f4c31075ce02ec43d936a35222ef854aac45a96c52f26182327818b62"
+    },
+    "control": {
+      "result": "EQUAL_WINDOW_HELD_CONTROL_RETURN",
+      "pumps": 164,
+      "frames": 164,
+      "writes": 241961,
+      "publications": [],
+      "increments": 0,
+      "hide_writes": 0,
+      "oam_f0_writes": 0,
+      "hide_dma": 0,
+      "nmi": 164,
+      "rti": 164,
+      "after_rti": 164,
+      "irq": 0,
+      "min_sp": 7861,
+      "calls": 1312,
+      "returns": 2296,
+      "owned_calls": 984,
+      "snapshots": [
+        {
+          "name": "entry",
+          "update": 0,
+          "writes": 0
+        },
+        {
+          "name": "final",
+          "update": 164,
+          "writes": 241961
+        }
+      ],
+      "cursor_writes": [
+        [
+          "1",
+          "00",
+          "01",
+          "01C3D3"
+        ]
+      ],
+      "native_increments": [],
+      "NMI_duration_max": 9136,
+      "active_raw_before_errors": 0,
+      "observer_sha256": "bfaff49f4c31075ce02ec43d936a35222ef854aac45a96c52f26182327818b62"
+    }
+  },
+  "native_caller_closure": {
+    "candidate": {
+      "result": "NATIVE_CALLER_EPILOGUE_CLOSED_ZERO_PUMPS",
+      "frames": 0,
+      "writes": 0,
+      "sp": 7949,
+      "a": 41984,
+      "x": 0,
+      "y": 0,
+      "p": 160,
+      "exit_code": 0,
+      "diagnostic_count": 0,
+      "same_rom_sha256": "49a32d1dd24387c55b5e4deea6cc3d50c9381ea7d0662f11ea62d1a4c08aab8f",
+      "successful_route_final_state_sha256": "2eeda64bc15922a43646b74a3c48c8e5ac6387774b9666b0ad728f0eab97c8ee",
+      "closure_final_state_sha256": "45a502fc71b3c9e927bc97653f5959256e790fb8f3fdac226a7cdec701bc49af",
+      "closure_observer_sha256": "a4aa0ab620408fba69a79f6c8e5e2b757f529675b96cdbd378d8186b638ba482"
+    },
+    "control": {
+      "result": "NATIVE_CALLER_EPILOGUE_CLOSED_ZERO_PUMPS",
+      "frames": 0,
+      "writes": 0,
+      "sp": 7949,
+      "a": 41984,
+      "x": 0,
+      "y": 0,
+      "p": 160,
+      "exit_code": 0,
+      "diagnostic_count": 0,
+      "same_rom_sha256": "b736d39bef940eb6ec90de8f9226113cb8b4e42433891f50cd24d11be5ad1c57",
+      "successful_route_final_state_sha256": "1136a2455f2df8054f89317a979bb0687fa94d0d8f77a050c88a794369d1cb88",
+      "closure_final_state_sha256": "156a0541059aca2f3b60ff1931cbc6da56c63622e7a738a04c764d042f8a6982",
+      "closure_observer_sha256": "a4aa0ab620408fba69a79f6c8e5e2b757f529675b96cdbd378d8186b638ba482"
+    }
+  },
+  "retained_failed_closure": {
+    "mode": "candidate closure only",
+    "accepted": false,
+    "exit_code": 124,
+    "runner_timeout_seconds": 30,
+    "process_timeout_seconds": 50,
+    "partial_stdout_preserved": false,
+    "native_result_is_not_process_success": true,
+    "hypothesis": "An active callback at the final self-loop could re-enter after stop; original trace does not establish causality.",
+    "repair": "Set active=false and remove terminal callback before capture/stop; preserve partial timeout stdout/stderr for future failures.",
+    "retry_scope": "One authorized same-ROM/same-final-state zero-frame auxiliary retry; no repeated route window."
+  },
+  "source_contract_sha256": "76331cc76994e297018fa4e525582c8e6fe7533ed5e4544639106e949b42af2a",
+  "source_span_checks": [
+    {
+      "name": "dispatch",
+      "file_start": "00C404",
+      "file_end_exclusive": "00C425",
+      "sha256": "26b92e21386977123787bc29faff15892fd7b1078f0a07e0be86ef32d3ec2903"
+    },
+    {
+      "name": "native02",
+      "file_start": "00C425",
+      "file_end_exclusive": "00C456",
+      "sha256": "0cbf80008f067328681560d5e4ab623e3f58f47fb1e9bd2343db8ca2cb39088a"
+    },
+    {
+      "name": "native1n",
+      "file_start": "00C46F",
+      "file_end_exclusive": "00C4DD",
+      "sha256": "c6315e6b7d93fe79120c35b597a5805a83836e78b8f856aae8d509a3d4732642"
+    },
+    {
+      "name": "down_motion_gate",
+      "file_start": "00CAA6",
+      "file_end_exclusive": "00CAC1",
+      "sha256": "8ab6034b669ae6d6c757efaa1ec953e6c63035d51b4e84153b910c2b7edaf554"
+    },
+    {
+      "name": "visibility_motion",
+      "file_start": "00D850",
+      "file_end_exclusive": "00DA41",
+      "sha256": "a379b4f7767e9d90d2790b881f29eb267e8a225f37ea21d2d587fe01d862842c"
+    },
+    {
+      "name": "offscreen_OAM",
+      "file_start": "00E3E4",
+      "file_end_exclusive": "00E414",
+      "sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc"
+    },
+    {
+      "name": "official_queue",
+      "file_start": "0A2667",
+      "file_end_exclusive": "0A26CD",
+      "sha256": "ad301010453f71695f7d7b721611d4c8f36bf39103126a5f030e274f28ed1574"
+    },
+    {
+      "name": "WSC_fetch_busy",
+      "file_start": "383095",
+      "file_end_exclusive": "3830E0",
+      "sha256": "d117875496d333d1bd63dae1c2492eddbaeb8302da172dc11d2623d29acdde83"
+    },
+    {
+      "name": "WSC_tail",
+      "file_start": "383273",
+      "file_end_exclusive": "383341",
+      "sha256": "0c23f72ed95fb43662244111a8946d2b595fb87e13b3e89f0f7e318856119934"
+    },
+    {
+      "name": "WSC_busy_return",
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1"
+    },
+    {
+      "name": "WSC_occupancy_bounds",
+      "file_start": "3EC388",
+      "file_end_exclusive": "3EC450",
+      "sha256": "1fba7e257ae483cd0c049446423c98fdf6001083f58a20111ca893669e2b229f"
+    }
+  ],
+  "input_sha256": {
+    "base": "4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9",
+    "legacy_state": "bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255",
+    "legacy_RAM": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54",
+    "original": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "difference_classification": {
+    "selected_coordinates": 2,
+    "selected_native_cursor": 1,
+    "native_OAM_coordinates": 8,
+    "dead_stack_return_address_bytes": 2,
+    "selected_route_payload_bytes": 5
+  },
+  "paired_differences": 18,
+  "actual_writer_attribution": [
+    {
+      "address": "0113B",
+      "candidate": "80",
+      "control": "71",
+      "candidate_last_pc": "01:C43D",
+      "control_last_pc": null
+    },
+    {
+      "address": "0113C",
+      "candidate": "80",
+      "control": "4A",
+      "candidate_last_pc": "01:C43D",
+      "control_last_pc": null
+    },
+    {
+      "address": "0116F",
+      "candidate": "08",
+      "control": "01",
+      "candidate_last_pc": "01:C455",
+      "control_last_pc": "01:C3D3"
+    },
+    {
+      "address": "01AA0",
+      "candidate": "F0",
+      "control": "38",
+      "candidate_last_pc": "01:E3F7",
+      "control_last_pc": "01:DF5E"
+    },
+    {
+      "address": "01AA1",
+      "candidate": "F0",
+      "control": "6F",
+      "candidate_last_pc": "01:E3FA",
+      "control_last_pc": "01:DF63"
+    },
+    {
+      "address": "01AA4",
+      "candidate": "F0",
+      "control": "40",
+      "candidate_last_pc": "01:E3FF",
+      "control_last_pc": "01:DF81"
+    },
+    {
+      "address": "01AA5",
+      "candidate": "F0",
+      "control": "6F",
+      "candidate_last_pc": "01:E402",
+      "control_last_pc": "01:DF99"
+    },
+    {
+      "address": "01AA8",
+      "candidate": "F0",
+      "control": "38",
+      "candidate_last_pc": "01:E407",
+      "control_last_pc": "01:DFB3"
+    },
+    {
+      "address": "01AA9",
+      "candidate": "F0",
+      "control": "77",
+      "candidate_last_pc": "01:E40A",
+      "control_last_pc": "01:DFC0"
+    },
+    {
+      "address": "01AAC",
+      "candidate": "F0",
+      "control": "40",
+      "candidate_last_pc": "01:E40F",
+      "control_last_pc": "01:DFDD"
+    },
+    {
+      "address": "01AAD",
+      "candidate": "F0",
+      "control": "77",
+      "candidate_last_pc": "01:E412",
+      "control_last_pc": "01:DFE5"
+    },
+    {
+      "address": "01EC1",
+      "candidate": "41",
+      "control": "B1",
+      "candidate_last_pc": "21:FC42",
+      "control_last_pc": "21:FAB2"
+    },
+    {
+      "address": "01EC2",
+      "candidate": "FC",
+      "control": "FA",
+      "candidate_last_pc": "21:FC42",
+      "control_last_pc": "21:FAB2"
+    },
+    {
+      "address": "0A4A1",
+      "candidate": "40",
+      "control": "00",
+      "candidate_last_pc": "01:C603",
+      "control_last_pc": null
+    },
+    {
+      "address": "0A4A2",
+      "candidate": "10",
+      "control": "00",
+      "candidate_last_pc": "01:C4B5",
+      "control_last_pc": null
+    },
+    {
+      "address": "0A4A3",
+      "candidate": "40",
+      "control": "00",
+      "candidate_last_pc": "01:C603",
+      "control_last_pc": null
+    },
+    {
+      "address": "0A4A4",
+      "candidate": "10",
+      "control": "00",
+      "candidate_last_pc": "01:C4B5",
+      "control_last_pc": null
+    },
+    {
+      "address": "0A4A5",
+      "candidate": "02",
+      "control": "00",
+      "candidate_last_pc": "21:FB7D",
+      "control_last_pc": null
+    }
+  ],
+  "limits": [
+    "Temporary Unit9 artificial endpoint probe; not041F/text/full story integration.",
+    "The legacy savestate seam is explicitly cross-ROM compatibility, not same-ROM prefix provenance.",
+    "Eight raw seam-ledger beforevalues are invalid due original long-address reads; derived correction uses baseline and prior actual writes. Native aftervalue ledger reconstructs all128KiB.",
+    "164 is a finite cap, not the success predicate or real-time/pixel-equivalence claim.",
+    "No stable-ROM adoption, common hook change, new persistent RAM, Unit10, or FF contract change."
+  ]
+}

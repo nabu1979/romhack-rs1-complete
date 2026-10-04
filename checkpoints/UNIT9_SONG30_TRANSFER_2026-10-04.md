@@ -205,3 +205,9 @@ Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragmen
 6人の公式順次起床を336 updateまで限定確認。4 canonical process exit0/診断0、12caller閉鎖、最終WRAM差97bytesは全帰属、normal/-O/親検査一致。C354未fetchで止め、337/041F/text/退出/B8=2へは未接続。観測timeout2件をFAIL保持し、終端重複captureだけ訂正。stable4f091f…不変。
 
 詳細・再現・条件は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節と `UNIT9_MAGIC_ALL_WAKES_2026-10-04.json`。次候補は0Aの公式全routeを、各区間補間drain・80:80非表示・尾部empty条件で限定検証する。6人並列退出、041F/台詞、stage2/mapreload・自然storyは別残件。Unit10別承認は不変。
+
+## 2026-10-04：0A単体の公式全route・非表示・caller復帰
+
+0Aの公式42,12,42,14,02 80 80,00を164updateの候補/holding対照で限定確認。全区間drain、native10歩、80:80とOAM/NMI配送、18byte差全帰属、両本体exit0/診断0。未実行tail/miss枝に限定したcross-ROM互換seamと、各自ROM finalからの0frame caller復帰を別々に検査。seam各8 before誤読はraw保持/derived再生、初回補助closure exit124はFAIL保持。normal/-O/親側出力一致、stable不変。
+
+詳細と再現は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節と `UNIT9_MAGIC_ONE_DEPARTURE_2026-10-04.json`。次は6人公式E4時間差/全routeの共有update設計。041F/台詞・全6並列退出・stage2/mapreload・自然storyは未完、Unit10別承認不変。
