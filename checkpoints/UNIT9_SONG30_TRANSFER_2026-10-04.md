@@ -199,3 +199,9 @@ CPU10＋scratch11の自sweep前後復元、40locals全不変、背景02..05→06
 Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragment/55→56 phaseを確認。native queueは01/00を保持しlogical empty認識を別phaseで対応。observer PC typoによる旧timeoutをFAIL保持、ROM不変の1回訂正再試験で閉じた。normal/-O/親checker一致、738offline cases。正本とJSON5079a5ae…に再現情報。
 
 次は公式6人順へ拡張して台詞直前まで。background x67の32tile cutがgeometryを条件付きで保護できるsource結果を追加。後続runtimeで32bytes/hero/table不変を観測し、短い歩数boundを無断継承しない。全6/退出/mapreload/Unit10は未完。
+
+## 2026-10-04：全6人の順次起床・336 update限定pair
+
+6人の公式順次起床を336 updateまで限定確認。4 canonical process exit0/診断0、12caller閉鎖、最終WRAM差97bytesは全帰属、normal/-O/親検査一致。C354未fetchで止め、337/041F/text/退出/B8=2へは未接続。観測timeout2件をFAIL保持し、終端重複captureだけ訂正。stable4f091f…不変。
+
+詳細・再現・条件は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節と `UNIT9_MAGIC_ALL_WAKES_2026-10-04.json`。次候補は0Aの公式全routeを、各区間補間drain・80:80非表示・尾部empty条件で限定検証する。6人並列退出、041F/台詞、stage2/mapreload・自然storyは別残件。Unit10別承認は不変。

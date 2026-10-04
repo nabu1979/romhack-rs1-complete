@@ -273,3 +273,21 @@ Canonical4processはexit0/診断0。全WRAM差16bytes＝0A definition/cursor/que
 Native A20EはDB7Eでbottom plane6000+128*y+xを参照。x67/y48..67の32bytes（raw WRAM08467..093E7、CPU7E:8467..93E7、stride80）は、DPE4=0F00と原版table0CD700で全てpropertyE000。上planeに関係なくC000を保ち、cursor80の両modeが9707/973D→9763で接触処理前に拒否する。F4のy範囲とunit-stepを保てば0D..12はx≤66、hero75:4Aから最低15tiles離れ、±9水平描画帯/接触に入れない。
 
 後続runでは32bytes/hero/DPE4/座標high bytes等を実入力で再確認し、書込みがないことを監視する。これはまだ全6 runtimeではなく、effect/IRQ/NMI/stackの別条件を免除しない。切断列や固定heroが変われば、visible renderer D87C/DA41と9531→C1ADを再調査する。背景を凍結する変更は行わない。
+
+## 2026-10-04：全6人の順次起床・336 update限定pair
+
+公式順0A,09,0C,08,0B,07の起床を、共有update1/57/113/169/225/281で原版4A/47により公開。各E6のR0到達55/111/167/223/279/335はまだbusyで、別empty phaseの56/112/168/224/280/336後だけ復帰する。12個の40-byte caller frameはそれぞれ閉じ、native VMをまたいで保持しない。最終PC21:E1B4/sourceC354、未登録marker未fetchで停止。337機会・041F・本文・退出・B8=2は未実行。
+
+Temporary candidate `4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9`、control `105aad8b26342c737461263ad84d7f8c303380ec62796587a22646f357984358`。stable4f091f…は不変。既存の明示endpoint setupとnative接近/Y-B経路から各自ROMの入口を取得し、別ROMへのstate移植は行わない。eventは377bytes/endC379、6組のpublication/wait登録と原版4A×6/47×30。原版0D..12を借用しない。
+
+Canonical4processすべてexit0/診断0。各336pump、ordinary1344、追加owned2016、thunk帰還4704。各追加sweepのCPU/11scratchと各caller/live stackを復元。背景0D..12は各43visits、heroから観測最小16tiles。既存32tile cut・hero・DPE4・quiet/pending条件を保持し、背景を凍結しない。各NMI/RTI/実帰還336、IRQ0、DMA420回/188,160bytes。全128mirror4200、NMI非重複、source条件付きstackを検査し、全ゲームのstack所有権へ外挿しない。FF01は原版effect61の00→04を許すのでdescriptor16bytes全不変とはしない。
+
+候補488,944/対照479,983 WRAM writeをentryから再生し、各保存境界と照合。最終差97bytes＝definition24＋cursor6＋queue6＋OAM48＋scratch4＋終了済phase6＋dead stack3、説明不能差0。scratch1898/189Cは各側のordinary scratch復元、18FA/18FBは原版renderer01:DA61。全WRAM同一ではない。実PNGで候補の6人立姿、対照の6人睡眠を確認した。
+
+観測FAILを2件保持：最初は固定300秒/途中276updateでexit124。実測に基づく600秒runは336復帰とstage_6保存後、同じexec callback内の二度目createSavestateがAPI例外となりexit124。終端を単回capture blob再利用→result/flush/stopへ整理し、0frame/WRAM write0のsmokeはexit0/診断0・復元RAM一致。未描画PNGは黒のためsmokeの表示同一性は不成立として保持。修正後canonical候補の全write ledgerとstage_6 RAM/MSS/PNGは600秒失敗runとbyte一致。失敗の昇格やROMの変更で隠さず、過去公開observerも変更しない。
+
+証拠 `UNIT9_MAGIC_ALL_WAKES_2026-10-04.json` SHA `ad28e4cb399979edaf321b92e4cb7d4cabed4f273eedaaeeaa23638c250ed01d`。SOURCE/DESIGN/FAILURES JSONを併記、背景条件は既存 `UNIT9_MAGIC_BACKGROUND_CUT_2026-10-04.json` を再利用。tools7本は `tools/unit9_magic_all_wakes/`。checkerはstable/original/wsc/work/source/design/background/outputを明示し、normal/-O/親側出力一致。578 offline negativesはruntime busy/中断の証明ではない。ROM/state/raw RAM/画像/runtimeはprivateに保持する。
+
+再現：replay.pyのguardは既存source endpointから各side固有ROMのnative入口を作り、activeは同sideのguard entryとlineageを要求する。checkerへ --source research/evidence/UNIT9_MAGIC_ALL_WAKES_SOURCE_2026-10-04.json --design research/evidence/UNIT9_MAGIC_ALL_WAKES_DESIGN_2026-10-04.json --background research/evidence/UNIT9_MAGIC_BACKGROUND_CUT_2026-10-04.json を渡す。stable/original/wsc/work/outputはprivate入力・生成先を指定する。capture.luaは今回observerと共用し、同一callbackでsavestateを二度取得しない。
+
+次はsourceで確定した0A単体の公式route42,12,42,14,02 80 80,00の区間drain/最終非表示を最小pairで検証する候補。各区間4motion bytes=0、native cursor、尾部00とemptyを別々に確認し、予測164というcap自体を成功にしない。6人並列退出、337/041F/text接続、stage2 mapreload、連続自然storyは未完。stable採用・Unit9全体PASS・Unit10開始へ昇格しない。

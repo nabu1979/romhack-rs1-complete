@@ -1,0 +1,938 @@
+{
+  "native_exact_writer_anchors": [
+    {
+      "next_pc": "009850",
+      "file_start": "00184E",
+      "instruction": "1405",
+      "addresses": [
+        "01205"
+      ],
+      "source_class": "native_graphics_DMA_flags"
+    },
+    {
+      "next_pc": "00986C",
+      "file_start": "00186A",
+      "instruction": "0405",
+      "addresses": [
+        "01205"
+      ],
+      "source_class": "native_graphics_DMA_flags"
+    },
+    {
+      "next_pc": "008B23",
+      "file_start": "000B21",
+      "instruction": "1405",
+      "addresses": [
+        "01205"
+      ],
+      "source_class": "native_graphics_DMA_flags"
+    },
+    {
+      "next_pc": "008B3F",
+      "file_start": "000B3D",
+      "instruction": "0405",
+      "addresses": [
+        "01205"
+      ],
+      "source_class": "native_graphics_DMA_flags"
+    },
+    {
+      "next_pc": "0082DB",
+      "file_start": "0002D9",
+      "instruction": "8600",
+      "addresses": [
+        "01200",
+        "01201"
+      ],
+      "source_class": "native_controller_poll"
+    },
+    {
+      "next_pc": "0082E0",
+      "file_start": "0002DE",
+      "instruction": "8613",
+      "addresses": [
+        "01213",
+        "01214"
+      ],
+      "source_class": "native_controller_poll"
+    },
+    {
+      "next_pc": "0082CA",
+      "file_start": "0002C8",
+      "instruction": "8615",
+      "addresses": [
+        "01215",
+        "01216"
+      ],
+      "source_class": "native_controller_poll"
+    },
+    {
+      "next_pc": "0082CC",
+      "file_start": "0002CA",
+      "instruction": "8517",
+      "addresses": [
+        "01217"
+      ],
+      "source_class": "native_controller_poll"
+    },
+    {
+      "next_pc": "0082CE",
+      "file_start": "0002CC",
+      "instruction": "8602",
+      "addresses": [
+        "01202",
+        "01203"
+      ],
+      "source_class": "native_controller_poll"
+    },
+    {
+      "next_pc": "008893",
+      "file_start": "000891",
+      "instruction": "8510",
+      "addresses": [
+        "01210"
+      ],
+      "source_class": "native_frame_PRNG"
+    },
+    {
+      "next_pc": "008895",
+      "file_start": "000893",
+      "instruction": "E611",
+      "addresses": [
+        "01211"
+      ],
+      "source_class": "native_frame_PRNG"
+    },
+    {
+      "next_pc": "00889D",
+      "file_start": "00089B",
+      "instruction": "6411",
+      "addresses": [
+        "01211"
+      ],
+      "source_class": "native_frame_PRNG"
+    },
+    {
+      "next_pc": "0088A5",
+      "file_start": "0008A3",
+      "instruction": "8508",
+      "addresses": [
+        "01208"
+      ],
+      "source_class": "native_frame_PRNG"
+    }
+  ],
+  "status": "ALL_SIX_SOURCE_CONTRACT_RUNTIME_REQUIRED",
+  "input_identities": {
+    "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "original_wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "design_contract_sha256": "203ae2a107277a6f7faba14488cab909df5a46372ff5b04379bf8cf29845a509",
+  "background_contract_sha256": "f87af1ef5f1bb8c2dfc06f8ebef7a1031c2740176d34291a7c2ad78f1e438441",
+  "predecessor_source_contract_sha256": "ad570b43844fc2caa2e7a11373d8ad94b895d5be83a2dbc3dcbfda9b842835e3",
+  "source_spans": [
+    {
+      "name": "native_frame_service",
+      "file_start": "0008F3",
+      "file_end_exclusive": "000963",
+      "sha256": "5807e8888ebbbcd93ce1058f31cca7c184608cb88490912053228147d393a8e5",
+      "original_equal": true
+    },
+    {
+      "name": "native_nmi",
+      "file_start": "000488",
+      "file_end_exclusive": "000652",
+      "sha256": "daecff25bf3de4633f5dc7589fea3f4c14091a17148b6dae646c5af721de7f5e",
+      "original_equal": true
+    },
+    {
+      "name": "phase",
+      "file_start": "00815D",
+      "file_end_exclusive": "008180",
+      "sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b",
+      "original_equal": true
+    },
+    {
+      "name": "effects_dispatch",
+      "file_start": "00EF27",
+      "file_end_exclusive": "00EF58",
+      "sha256": "6e962446f0bd8ef981b351de8d6a7f1b6f45a1217d26cf250be944c2e4f1865c",
+      "original_equal": true
+    },
+    {
+      "name": "actor_dispatch",
+      "file_start": "00C38D",
+      "file_end_exclusive": "00C404",
+      "sha256": "f5775cdd78afd027b37ec7ec207ab328b5bed12cf101d0e301a46ccd9b1f2de8",
+      "original_equal": true
+    },
+    {
+      "name": "left_right_commands",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C62B",
+      "sha256": "f56310520cd89366f3d08ef0bab932da56433efcdb986ef8d208bfe696cee5b1",
+      "original_equal": true
+    },
+    {
+      "name": "motion_tests",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CAF7",
+      "sha256": "cf33d21927fba5dbc9f83bd91fca7d772550789c539b155de60fd03c159cfe23",
+      "original_equal": true
+    },
+    {
+      "name": "actor_render_scan",
+      "file_start": "00D836",
+      "file_end_exclusive": "00DB2E",
+      "sha256": "fed912cb4c5449db09ec1736704c94a0257327f9ae2ce4b8b3c77898c072dd8f",
+      "original_equal": true
+    },
+    {
+      "name": "render_motion_tests",
+      "file_start": "00DB2E",
+      "file_end_exclusive": "00DC3C",
+      "sha256": "22aa78646bcf03b452a657d61561b553b224ed869c41b0702dc328b8e1a1925a",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_0",
+      "file_start": "00DC3C",
+      "file_end_exclusive": "00DD96",
+      "sha256": "dc78bb975b7323c603eb2e5903ba8b2307729fc878286a2a6e65b4a31889412b",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_2",
+      "file_start": "00DD96",
+      "file_end_exclusive": "00DEF0",
+      "sha256": "cbc579002a62e391dd60995ed5853d966165dae3961aca40eeecc11a484cb765",
+      "original_equal": true
+    },
+    {
+      "name": "standing_direction_3",
+      "file_start": "00DF18",
+      "file_end_exclusive": "00DF40",
+      "sha256": "22c0ffabf46a766b544960179cf990ee6d253dfd89c27795e07f2cae44071ac2",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_0_2",
+      "file_start": "00DF40",
+      "file_end_exclusive": "00E0C8",
+      "sha256": "636d2975727887beccfd3d158e2399ce742fc6fd6d39d923242e1e8e22a7418d",
+      "original_equal": true
+    },
+    {
+      "name": "standing_common_3",
+      "file_start": "00E24A",
+      "file_end_exclusive": "00E3E4",
+      "sha256": "dc75bd19a0bd18204f919cd7476cd06e441eef5531976750b1aeef0b377c260c",
+      "original_equal": true
+    },
+    {
+      "name": "offscreen_actor_render",
+      "file_start": "00E3E4",
+      "file_end_exclusive": "00E414",
+      "sha256": "8412de9ff50751e38f0350d54b7077fe4f36e091d449a75296808d14c5400fcc",
+      "original_equal": true
+    },
+    {
+      "name": "player_render",
+      "file_start": "00D2DC",
+      "file_end_exclusive": "00D836",
+      "sha256": "543c357ccf635ceb4f276953e0a3ec2ced38b970f9606009549566ff2b46da63",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_wrapper",
+      "file_start": "010044",
+      "file_end_exclusive": "010047",
+      "sha256": "88723750b226dd69f56f87defcbd6318068a011d822353c9bcf1a055a3fa0a13",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_frame_service",
+      "file_start": "0142B3",
+      "file_end_exclusive": "0142D2",
+      "sha256": "20f0acd8af2ae49b6f9ae0885ed0891ce1538d3eb1c542a6f123768d796a6d82",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_optional_action",
+      "file_start": "012C04",
+      "file_end_exclusive": "012C5E",
+      "sha256": "28acf5dc6660afd188979dd6e1f41168784cc1f44dfed71f41a7c27a1dda7c1f",
+      "original_equal": true
+    },
+    {
+      "name": "bank02_counter_service",
+      "file_start": "014B90",
+      "file_end_exclusive": "014BDE",
+      "sha256": "0200ff9a1cfd0d5912c06e06658de333e983d9bacf3ef82d4f60c16f2bb7d829",
+      "original_equal": true
+    },
+    {
+      "name": "selected_native_entry",
+      "file_start": "00C397",
+      "file_end_exclusive": "00C404",
+      "sha256": "2fde7adbebccfeeb7a2340fcd68a71b02e4ab20f2bb094ac549fdf0c1a04ce26",
+      "original_equal": true
+    },
+    {
+      "name": "native_left_command",
+      "file_start": "00C54D",
+      "file_end_exclusive": "00C5BD",
+      "sha256": "d29a66ae81ea80de91f2d852f9641c4f14f3567a4611b09b8a94396b440e68f4",
+      "original_equal": true
+    },
+    {
+      "name": "native_left_motion_gate",
+      "file_start": "00CAC1",
+      "file_end_exclusive": "00CADC",
+      "sha256": "378cc933e7f759fed2ba0541de173a079f722368d04b19007c3e66b05af97ab0",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect61",
+      "file_start": "00F425",
+      "file_end_exclusive": "00F5F6",
+      "sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect_dma_setup",
+      "file_start": "00F9DE",
+      "file_end_exclusive": "00FA4C",
+      "sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07",
+      "original_equal": true
+    },
+    {
+      "name": "native_effect_offsets",
+      "file_start": "00FEF8",
+      "file_end_exclusive": "00FF00",
+      "sha256": "3526aa20e2f20055f959e5eee6de68ffe2ee4c779dbbb47516ade0f6308e3d02",
+      "original_equal": true
+    },
+    {
+      "name": "native_right_command",
+      "file_start": "00C5BD",
+      "file_end_exclusive": "00C62B",
+      "sha256": "aaa793ffb25a8c203b14a121be69a8a2c399cb0ce013e2afa68e293bcac32eca",
+      "original_equal": true
+    },
+    {
+      "name": "native_right_motion_gate",
+      "file_start": "00CADC",
+      "file_end_exclusive": "00CAF7",
+      "sha256": "3df568d0a330eecc3b154a48bb67af772a017cb7037e9fbd3fcfd37a8cfd968a",
+      "original_equal": true
+    },
+    {
+      "name": "native_horizontal_drain",
+      "file_start": "00D8B0",
+      "file_end_exclusive": "00D916",
+      "sha256": "c636b3cfd7bcd7da7c27ccefed7d2534f46832d7a01990c0e63ff945b2a0c9f6",
+      "original_equal": true
+    },
+    {
+      "name": "native_VM_fragment_loop",
+      "file_start": "0020A5",
+      "file_end_exclusive": "0020D7",
+      "sha256": "ad82d50047acceade000b8036b0c3232a74d21120d9c45372e91536ec53d078e",
+      "original_equal": true
+    },
+    {
+      "name": "native47",
+      "file_start": "002F68",
+      "file_end_exclusive": "002F7B",
+      "sha256": "892f71cea48534ca66b1895553953b62865048ad80fd08f19f3eedac771afe82",
+      "original_equal": true
+    },
+    {
+      "name": "native4A",
+      "file_start": "0032BA",
+      "file_end_exclusive": "0032FA",
+      "sha256": "b77561727da3ec478753aad05e38641a49021992d66ab5a91122d5db8bd4a4e5",
+      "original_equal": true
+    },
+    {
+      "name": "F4_dispatch",
+      "file_start": "00C81D",
+      "file_end_exclusive": "00C850",
+      "sha256": "8a972c34fdf94e822ec1b1506c0eb3e7f55e6950dc6cc97255dd6bff252864f8",
+      "original_equal": true
+    },
+    {
+      "name": "F4_geometry_and_right_step",
+      "file_start": "00CAF7",
+      "file_end_exclusive": "00CBAF",
+      "sha256": "9a82b22ea64212dab9070b9691e6a9391b3c9d8d23d693625d96d013ec67b619",
+      "original_equal": true
+    },
+    {
+      "name": "horizontal_visibility_gate",
+      "file_start": "00D850",
+      "file_end_exclusive": "00D87C",
+      "sha256": "016f66bb205bef270205674e96b9eb63af957c614a46dd86cc6e067a184b0de9",
+      "original_equal": true
+    },
+    {
+      "name": "offscreen_motion_drain",
+      "file_start": "00DA0F",
+      "file_end_exclusive": "00DA41",
+      "sha256": "70a2bc436abe4a293201550f315ff7c9360aeeed543b8cb8d6aad0b9abf5be3e",
+      "original_equal": true
+    },
+    {
+      "name": "native_get_increment_then_read",
+      "file_start": "00216B",
+      "file_end_exclusive": "002172",
+      "sha256": "a786313528767e2de05d81a19ab83a080ac9cbff8d0de0451f4b19cb6b3937d2",
+      "original_equal": true
+    },
+    {
+      "name": "native_VM_read_and_increment",
+      "file_start": "0023C6",
+      "file_end_exclusive": "0023F3",
+      "sha256": "656e658a7bac6d5719de431e4e1fd1b67e6f8a101eca012a1ea6509633db7884",
+      "original_equal": true
+    },
+    {
+      "name": "native_VM_fragment_end_dispatch",
+      "file_start": "002443",
+      "file_end_exclusive": "002459",
+      "sha256": "d8ca1cf017788f07de9db8342ed520b0fe6140d63541ca42ff1666a5bdb73790",
+      "original_equal": true
+    },
+    {
+      "name": "F4_directional_steps",
+      "file_start": "00CAF7",
+      "file_end_exclusive": "00CC35",
+      "sha256": "30989627066a31e29ea463a3b9f6a3072ceeb64cb6ab28e518d386d2d78dc6e3",
+      "original_equal": true
+    },
+    {
+      "name": "native_terrain_collision",
+      "file_start": "009661",
+      "file_end_exclusive": "00980D",
+      "sha256": "017e4a52442759d9fdb8addc4bd9c7e9933758ab6b8365a5eedae8b2a214c45f",
+      "original_equal": true
+    },
+    {
+      "name": "native_extra_terrain_gate",
+      "file_start": "00980D",
+      "file_end_exclusive": "009824",
+      "sha256": "34c8d7d216ea10ddc07d59efd658d735bec984562f6e841fb78fccf5d6b07ca1",
+      "original_equal": true
+    },
+    {
+      "name": "native_map_lookup",
+      "file_start": "00A20E",
+      "file_end_exclusive": "00A21F",
+      "sha256": "153b44c2686a901f8e875e0c4980ee13650d6f950a75c890b1562f2008298e0d",
+      "original_equal": true
+    },
+    {
+      "name": "native_hero_contact_gate",
+      "file_start": "009531",
+      "file_end_exclusive": "009561",
+      "sha256": "9275c71e5741be15eae524232afbc8d66269039760363da088c467e38894a7ac",
+      "original_equal": true
+    },
+    {
+      "name": "background_cut_ROM_property_table",
+      "file_start": "0CD700",
+      "file_end_exclusive": "0CD800",
+      "sha256": "6b0f7dc86a5c2264bd29816932af5c4d33edc35f038eb5071a0b4f2c740d7631",
+      "original_equal": true
+    }
+  ],
+  "wsc_source_spans": [
+    {
+      "file_start": "3F1BEE",
+      "file_end_exclusive": "3F1BFF",
+      "sha256": "4c0fe77590b53056d0634f43fa43f614482c4def17951846d9f4c49472715885",
+      "name": "Main callback installation"
+    },
+    {
+      "file_start": "3F3FC0",
+      "file_end_exclusive": "3F4039",
+      "sha256": "95902b93f73ce1aa95a47ce18e637f86f85ba0171f584f3641e97404ecf6d321",
+      "name": "Main callback loop and display-finalization conditional wait"
+    },
+    {
+      "file_start": "3F4070",
+      "file_end_exclusive": "3F407B",
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "name": "Next-VBlank-counter-change wait"
+    },
+    {
+      "file_start": "3F1B8D",
+      "file_end_exclusive": "3F1B9E",
+      "sha256": "54bd93b27bb5c92e8ca26a6282263fe98392d24a436d57a94d71bbf12c6f9f41",
+      "name": "VBlank vector installation"
+    },
+    {
+      "file_start": "3F1C40",
+      "file_end_exclusive": "3F1CE0",
+      "sha256": "5f4d91514b9f3ad9c5a935a6e607fb716545ab22211581a52b1386882676e397",
+      "name": "VBlank handler and counter increment"
+    },
+    {
+      "file_start": "3C00A7",
+      "file_end_exclusive": "3C0151",
+      "sha256": "3d80df25a904414660edf3657c145c0db50ae0f7d97114d3c08c771413a5621b",
+      "name": "Main callback, skip gates and mode-dispatch call"
+    },
+    {
+      "file_start": "3C0FC4",
+      "file_end_exclusive": "3C104D",
+      "sha256": "f7886b9c3dcefb0ad0fc0e16a207b965eb02bd7a2c79256f39e8098a77202b79",
+      "name": "Stable-mode test and mode02 field dispatch"
+    },
+    {
+      "file_start": "3E3408",
+      "file_end_exclusive": "3E340D",
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "name": "Field event-interpreter call"
+    },
+    {
+      "file_start": "3835BB",
+      "file_end_exclusive": "38361F",
+      "sha256": "2b05a32a5a26d49c66bff848d714f05f7a020b10c810f0cc1736c1bdab0a1bef",
+      "name": "Interpreter entry gates and loop entry"
+    },
+    {
+      "file_start": "3838F3",
+      "file_end_exclusive": "383961",
+      "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1",
+      "name": "wait_state_and_completion"
+    },
+    {
+      "file_start": "383A3D",
+      "file_end_exclusive": "383A45",
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "name": "0F01_state04"
+    },
+    {
+      "file_start": "383C06",
+      "file_end_exclusive": "383C0D",
+      "sha256": "3519144401ca29c0c2159199d90c2b9c3097840ef5b62701893696c696576138",
+      "name": "0F operand01 dispatch"
+    },
+    {
+      "file_start": "383C87",
+      "file_end_exclusive": "383C8A",
+      "sha256": "c324d20a6a73d577deb0b53f7b7d82a4f60f6c4b2ba1d389755287f3c747f810",
+      "name": "0F handler returns to dispatch loop"
+    },
+    {
+      "file_start": "384964",
+      "file_end_exclusive": "384967",
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "name": "completion_backedge"
+    },
+    {
+      "file_start": "384AA5",
+      "file_end_exclusive": "384AE3",
+      "sha256": "116bcfc0c7709994f3d652941faa607e5cfa49d3b0905c5278f3bba75fb15465",
+      "name": "interpreter_return_tail"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "383009",
+      "sha256": "2fc11667c814f276f8015066454cac29267aaefe9072fbd3299bb04218f29887",
+      "name": "All-actor sweep entry, selection and motion-busy gate"
+    },
+    {
+      "file_start": "383056",
+      "file_end_exclusive": "38309F",
+      "sha256": "046c80780cdec92ba676d9e693553de0ebe1584e4b8e7697bc3af684e64d881f",
+      "name": "NPC delay decrement versus zero-timer dispatch"
+    },
+    {
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1",
+      "name": "sweep_carry_result"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "383420",
+      "sha256": "4df2a9c5ee24d125ab22ab2b40c9585068ae5a9e0d43497b172db3778418ae1c",
+      "name": "Complete actor sweep through ordinary delay and En command handlers, including nine-opportunity unit cadence."
+    },
+    {
+      "file_start": "0A25EE",
+      "file_end_exclusive": "0A25FE",
+      "sha256": "8e0b7dd607e6849f200da89a7ed028bfb209c7a12a155ec80cc3b2c9f9f35a56",
+      "name": "first_replacement_pair"
+    },
+    {
+      "file_start": "384797",
+      "file_end_exclusive": "3847FD",
+      "sha256": "77652964237e5557a2684d51ef97955b027673a17341728bec0e3da5ecef607d",
+      "name": "queue_append_4A"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "38309F",
+      "sha256": "e90b1b8368f727244e1f1e90402095ad6753119fae56145ae624562eb35e1a49",
+      "name": "actor_eligibility_and_timer"
+    },
+    {
+      "file_start": "38309F",
+      "file_end_exclusive": "3830E0",
+      "sha256": "4d9111bb5f1badfea3b0760a0766afe11a03e6beb108bb775253722a8a2cfdd5",
+      "name": "coordinate02_publication"
+    },
+    {
+      "file_start": "3832C9",
+      "file_end_exclusive": "383329",
+      "sha256": "f64f55c4b82b8c99954fca300cbea6340d35956037dcce1d9e7d74b9006f777f",
+      "name": "queue_compaction_and_empty_recognition"
+    },
+    {
+      "file_start": "38333A",
+      "file_end_exclusive": "3833BE",
+      "sha256": "053069523474c4b9430f9bf3d03aa16342bd0c9d4380e328c47a68075734e738",
+      "name": "En_unit_and_timer"
+    },
+    {
+      "file_start": "382776",
+      "file_end_exclusive": "382797",
+      "sha256": "5b82bc7604ae0b8708201354d07a6158652e7cd6184668a4302bf2b41a83c6e2",
+      "name": "wait_cleanup"
+    },
+    {
+      "name": "all_six_official_replacement_pairs",
+      "file_start": "0A25EE",
+      "file_end_exclusive": "0A264E",
+      "sha256": "ec4358035be179f6e35791629daa8764edc4ffb0f3eea272be51d4dd39a57904"
+    }
+  ],
+  "anchors": [
+    {
+      "file_offset": "008015",
+      "bytes": "6B",
+      "meaning": "Existing bank01 RTL target for PEA8014 adapter"
+    },
+    {
+      "file_offset": "00C397",
+      "bytes": "C220250D85CEAAE220",
+      "meaning": "Selected actor ID supplied in A; mask word DP0D; store DPCE; TAX; return M8"
+    },
+    {
+      "file_offset": "00C3A0",
+      "bytes": "BD65118940",
+      "meaning": "Selected actor cursor bit40 gate"
+    },
+    {
+      "file_offset": "00C3EB",
+      "bytes": "F015",
+      "meaning": "Fetched native00 branches to C402; does not dispatch handler"
+    },
+    {
+      "file_offset": "00C3FC",
+      "bytes": "FC04C4",
+      "meaning": "Native indirect JSR through command-family table"
+    },
+    {
+      "file_offset": "00C3FF",
+      "bytes": "E67E60",
+      "meaning": "Shared epilogue increments rotating cursor DP7E then RTS"
+    },
+    {
+      "file_offset": "00C402",
+      "bytes": "80FB",
+      "meaning": "Native00 and exhausted-count exit branches to C3FF"
+    },
+    {
+      "file_offset": "00C54D",
+      "bytes": "A5CA290FF04B",
+      "meaning": "3n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C5BD",
+      "bytes": "A5CA290FF04B",
+      "meaning": "4n low-nibble zero takes cursor-advance path without motion test"
+    },
+    {
+      "file_offset": "00C57A",
+      "bytes": "9D2711",
+      "meaning": "Original left coordinate STA; callback next PC C57D"
+    },
+    {
+      "file_offset": "00C5EC",
+      "bytes": "9D2711",
+      "meaning": "Original right coordinate STA; callback next PC C5EF"
+    },
+    {
+      "file_offset": "00C58D",
+      "bytes": "9F00A47E",
+      "meaning": "Original left queue nibble STA"
+    },
+    {
+      "file_offset": "00C5FF",
+      "bytes": "9F00A47E",
+      "meaning": "Original right queue nibble STA"
+    },
+    {
+      "file_offset": "00CAC1",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Left-motion gate checks vertical and horizontal interpolation"
+    },
+    {
+      "file_offset": "00CADC",
+      "bytes": "BDBA14C904B013",
+      "meaning": "Right-motion gate checks vertical and horizontal interpolation"
+    },
+    {
+      "file_offset": "00C3D0",
+      "bytes": "9D6511",
+      "meaning": "Original cursor00→01 STA; callback nextPC C3D3. ThefailedobserverusedC3D2,andwasnot a ROM defect."
+    },
+    {
+      "name": "collision_installs_DB7E",
+      "file_offset": "009661",
+      "cpu_address": "01:9661",
+      "bytes": "DA8BA97E48AB"
+    },
+    {
+      "name": "map_lookup_reads_via_DB",
+      "file_offset": "00A20E",
+      "cpu_address": "01:A20E",
+      "bytes": "C22098EB4A1865AE658185A0E220B2A060"
+    },
+    {
+      "name": "cursor80_clear_targetC000_reject",
+      "file_offset": "0096FD",
+      "cpu_address": "01:96FD",
+      "bytes": "890080D0028068890040D05A"
+    },
+    {
+      "name": "cursor80_set_targetC000_reject",
+      "file_offset": "009733",
+      "cpu_address": "01:9733",
+      "bytes": "890040D0028032890080D024"
+    },
+    {
+      "name": "rejection_returns_carry_set",
+      "file_offset": "009763",
+      "cpu_address": "01:9763",
+      "bytes": "20EE97E220ABFA3860"
+    }
+  ],
+  "wsc_anchors": [
+    {
+      "file_offset": "3F1BF3",
+      "bytes": "B800C0BBA7009AD23F00F0",
+      "sha256": "9a2326f4387b24ca062d0e539804b1c2c64dfb02ed52e232b75d6a352ee6d533",
+      "interpretation": "Install C000:00A7 main callback"
+    },
+    {
+      "file_offset": "3F3FC0",
+      "bytes": "36FF1E1B05E81E00",
+      "sha256": "a23d74654e3ff609f9df23672dfddfb9ae6b52968bed8250e0840d141e06977b",
+      "interpretation": "Call installed callback, then display finalizer"
+    },
+    {
+      "file_offset": "3C00AE",
+      "bytes": "9A704000F0",
+      "sha256": "7d683d5f136c6ee7b2083e36c11f98305b00f6bd5cc0eac94d8d3f1da4bf2f7c",
+      "interpretation": "Callback waits for next VBlank-counter change"
+    },
+    {
+      "file_offset": "3F4070",
+      "bytes": "A10205F43B06020574F9CB",
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "interpretation": "Snapshot word0502; HLT until changed; return"
+    },
+    {
+      "file_offset": "3F1B92",
+      "bytes": "BB9800C707401CC7470200F0",
+      "sha256": "2f266b2dd7014e140c4eff8404d8fc690db81349c1f5879bc2fabb091c2fa2f4",
+      "interpretation": "Install vector26 at F000:1C40"
+    },
+    {
+      "file_offset": "3F1C5E",
+      "bytes": "B040E6B6",
+      "sha256": "42f1f728fb8cb5a4d848ee735bf8cfd6aad6bcc6e88a83de9f2ce0aef2e8a479",
+      "interpretation": "Acknowledge interrupt40"
+    },
+    {
+      "file_offset": "3F1CBC",
+      "bytes": "36FF060205",
+      "sha256": "c8ee6d8f4a71197cf4a8cb2c9559ad90f4d38ae17ad92e19f526407041c15967",
+      "interpretation": "Increment word0502 in IRQ handler"
+    },
+    {
+      "file_offset": "3C0144",
+      "bytes": "E8760E",
+      "sha256": "4025735edc822a1a03dcf5e1df0f3f0c68adb19188988da1dccb3daacf9bb9de",
+      "interpretation": "Call mode dispatcher"
+    },
+    {
+      "file_offset": "3C0FE4",
+      "bytes": "9A122C00E0",
+      "sha256": "aff1b2cd3cb0ba0f69b21030e1e79b546cc5fd65db3e057e3a9620cf86ae7ac4",
+      "interpretation": "Mode02 field update call"
+    },
+    {
+      "file_offset": "3E3408",
+      "bytes": "9ABB350080",
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "interpretation": "Field update calls event interpreter"
+    },
+    {
+      "file_offset": "38392C",
+      "bytes": "E858F67303E97111",
+      "sha256": "7d3dede78dff0bc8af19958d01162eaeabc5065be3b3cde31305cd2c57d42fd0",
+      "interpretation": "One actor-work call; busy carry exits"
+    },
+    {
+      "file_offset": "383A3D",
+      "bytes": "C60667F204E94202",
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "interpretation": "0F01 sets state04 and returns to interpreter dispatch"
+    },
+    {
+      "file_offset": "384964",
+      "bytes": "E996EC",
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "interpretation": "Interpreter loop targets3835FD"
+    },
+    {
+      "file_offset": "382FF6",
+      "bytes": "807C5B007403E90604",
+      "sha256": "d019901c15744b28ace46d335695d5824f92245618ce94dc925a9170ca91ff76",
+      "interpretation": "Actor busy gate skips delay/command progress"
+    },
+    {
+      "file_offset": "0A25EE",
+      "bytes": "4A0A04027F7FE64A100402714AE60F01",
+      "interpretation": "Firstofficialreplacementpair;02publication followedbyE6and0F01,withnoleading00"
+    }
+  ],
+  "tool_sha256": {
+    "fixture.py": "ab9786e31ad74c88eaf9a920c07d050637fb0e9fdb0d77e52aaa6457ac2ad24b",
+    "semantics.py": "47398b7a1b05fac4d79cebffb6dbba1a54c3fdfdbf02b62925e6f439365c3a86"
+  },
+  "layout": {
+    "base": "22:C200",
+    "slot_end_exclusive": "22:C400",
+    "original_bytes": 207,
+    "original_body_sha256": "d6177b3c7cf7f5ad8284c6fa1ff5da76a7b405545b7852abd2d857d063b147b9",
+    "insertion_source": "22:C2AC",
+    "formula": "6*(publication00FF2 + nativefragment24 + wait00FF2) + unregistered00FF2",
+    "insert_bytes": 170,
+    "result_bytes": 377,
+    "remaining_slot_bytes": 135,
+    "stop_marker": "22:C354",
+    "untouched_original_wake_tail": "22:C356",
+    "end_exclusive": "22:C379",
+    "inherited_final_exit": "22:C377",
+    "registration_count": 12,
+    "tail_verification": "Stable file1142CF..114378 is FF-filled;1142CF..1143FF also FF-filled. Return event at114400 is occupied and must remain unchanged.",
+    "operands": "Patch both inherited accept-end installation and final-exit comparison independently, including changed C2->C3 high byte. Assert result<=512, exact bytes, no overlaps, all newly occupied tails FF.",
+    "future_only": "The existing unregisteredC354 marker can later be registered as a13th one-update publication barrier, returning toC356 at337 without changing script bytes/endC379. This proof neither registers nor executes it and does not establish041F/text handoff."
+  },
+  "runtime_required": {
+    "pumps": 336,
+    "helper_frames": 12,
+    "native4A": 6,
+    "native47": 30,
+    "ordinary_calls": 1344,
+    "owned_calls": 2016,
+    "background_visits_each": 43,
+    "NMI_entries": 336,
+    "DMA_channel6": 336,
+    "DMA_channel4": 42,
+    "DMA_channel5": 42,
+    "DMA_total_bytes": 188160
+  },
+  "background_contract": {
+    "cut_offsets": [
+      "08467",
+      "084E7",
+      "08567",
+      "085E7",
+      "08667",
+      "086E7",
+      "08767",
+      "087E7",
+      "08867",
+      "088E7",
+      "08967",
+      "089E7",
+      "08A67",
+      "08AE7",
+      "08B67",
+      "08BE7",
+      "08C67",
+      "08CE7",
+      "08D67",
+      "08DE7",
+      "08E67",
+      "08EE7",
+      "08F67",
+      "08FE7",
+      "09067",
+      "090E7",
+      "09167",
+      "091E7",
+      "09267",
+      "092E7",
+      "09367",
+      "093E7"
+    ],
+    "cut_bytes": "0303030303010100000000000000000000000000000000000000000003030303",
+    "transient_immutability": [
+      "cut32",
+      "hero100B..100C",
+      "E418E4..18E5"
+    ],
+    "native_lookup_invariants": [
+      "DP1800",
+      "DB7E at A20E",
+      "DP0D=00FF",
+      "1891/1893/18AB/18AD=00",
+      "ordinary F4 only",
+      "no contact equality",
+      "x<=66/y48..67"
+    ]
+  },
+  "repository_read_ref": "964c2ef8e9043c802c03ff4a97f0fba1453324f1",
+  "writer_contract": {
+    "native4A": [
+      "00:B2E2 count",
+      "00:B2EE payload"
+    ],
+    "native47": "00:AF78 exactly cursor,eventlow,eventhigh,kind,settings; settings last",
+    "native00_cursor": "01:C3D3 exactly0->1 at each first owned selected service",
+    "nativeF4_coordinate": "01:CB5B,01:CB9B,01:CBE6,01:CC22; ordinary unit-step only",
+    "private_locals": "40-byte allocated frame only; template_load+5; update_write+2; R_decrement_write+4; empty_phase_write+4",
+    "private_scratch": "eleven selected restoration scratch bytes only, emitted PLA/STA endpoint",
+    "VM_source": "00:A3D9 native read/increment or exact emitted bridge STA129C endpoint",
+    "whole_WRAM": "All write ordinals replay from own fresh entry, before-byte chain and every saved snapshot agree; all pair residuals have address-class/source writer attribution"
+  },
+  "stack": {
+    "local_frame_bytes": 40,
+    "sweep_snapshot_bytes": 21,
+    "idle_SP": "1ED8",
+    "conditional_floor": "1EA2",
+    "overall_conditional_below_idle": 54,
+    "native_VM_baseline_SP": "1F0D",
+    "native_VM_below_with_one_NMI": 25,
+    "native_VM_floor": "1EF4",
+    "template_initialization": "20 ROM word pushes descend only to1ED8; one18byteNMI here is shallower than1EA2; no nativeVM fragment overlaps helper lifetime",
+    "dynamic_routing": "No pushes or calls in record-pointer/routing/controller; runtime all12 actual caller frames plus emitted-instruction negatives required",
+    "global_stack_reservation_claim": false
+  },
+  "limits": [
+    "Source serialization and offline emitted-instruction tests alone are not runtime verification.",
+    "One independently reached fresh candidate/control pair through sixth positive return336; no next fetch337 or text041F.",
+    "No multiplied738-case suite, stable adoption or Unit10."
+  ]
+}

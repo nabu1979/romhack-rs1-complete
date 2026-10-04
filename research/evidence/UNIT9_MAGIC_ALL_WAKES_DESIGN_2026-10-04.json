@@ -1,0 +1,268 @@
+{
+  "status": "READ_ONLY_SOURCE_GATE_FOR_SIX_WAKE_336_UPDATE_PROOF_NOT_IMPLEMENTED_OR_RUNTIME_VERIFIED",
+  "repository_read_ref": "8509facb8384d322aaa8016c74a6b1262e02a04d",
+  "latest_publication_reported_by_parent": "964c2ef8e9043c802c03ff4a97f0fba1453324f1",
+  "input_identities": {
+    "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "original_wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "references": {
+    "verified_first_wake_evidence": "5079a5ae296b82c4920aa80c5181793d13d348d8459eb106f2ff84cd39a57702",
+    "first_wake_fixture_source": "21d5aa7eaba25bb47276e3284de3cd424a36a8bd747faa33b7b5c5cf6fa2d524",
+    "background_cut_source_contract": "f87af1ef5f1bb8c2dfc06f8ebef7a1031c2740176d34291a7c2ad78f1e438441"
+  },
+  "scope": "One candidate/control pair. Six in-place official wake replacements only, through sixth E6/empty return. No041F interpretation, text, routes/departure, hide, B8 completion, map reload, stable adoption or Unit10.",
+  "wsc_clock": {
+    "six_pairs_span": "0A25EE..0A264E",
+    "six_pairs_sha256": "ec4358035be179f6e35791629daa8764edc4ffb0f3eea272be51d4dd39a57904",
+    "unit": "Eligible all-actor game-update opportunity with established zero-motion/source guards, not rendered-frame or elapsed-time equivalence.",
+    "completion_control_flow": "38392C CALL382F87; carry-clear38392F->383934 writes state05;38395B CALL382776 cleanup;38395E->384964->3835FD; state05 at3838F3 adds2 toF194 at3838FA, clears state at3838FF, jumps384AA5 at383904, then LRET384AE2. No next main-script opcode fetch in this invocation.",
+    "cleanup_caveat": "382776 clears33 queue-count/current-command slots. Its timer store is unindexedF28C; do not claim all timers are reset. Each participating E6 timer is already0 at empty recognition.",
+    "after_sixth": "0A264C bytes0F011B041F108C. Sixth return is336;337 is earliest subsequent interpreter invocation. Stop before that opportunity."
+  },
+  "WSC_control_flow_spans": [
+    {
+      "name": "wait_state_and_completion",
+      "file_start": "3838F3",
+      "file_end_exclusive": "383961",
+      "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1"
+    },
+    {
+      "name": "wait_cleanup",
+      "file_start": "382776",
+      "file_end_exclusive": "382797",
+      "sha256": "5b82bc7604ae0b8708201354d07a6158652e7cd6184668a4302bf2b41a83c6e2"
+    },
+    {
+      "name": "completion_backedge",
+      "file_start": "384964",
+      "file_end_exclusive": "384967",
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654"
+    },
+    {
+      "name": "interpreter_return_tail",
+      "file_start": "384AA5",
+      "file_end_exclusive": "384AE3",
+      "sha256": "116bcfc0c7709994f3d652941faa607e5cfa49d3b0905c5278f3bba75fb15465"
+    }
+  ],
+  "actors": [
+    {
+      "stage": 1,
+      "old_wsc": "0A",
+      "awake_wsc": "10",
+      "native": "0A",
+      "xy": "714A",
+      "wsc_span": "0A25EE..0A25FE",
+      "wsc_bytes": "4A0A04027F7FE64A100402714AE60F01",
+      "publication_update": 1,
+      "E6_updates": [
+        2,
+        55
+      ],
+      "empty_update": 56,
+      "publication_source": "C2AC",
+      "fragment_source": "C2AE",
+      "wait_source": "C2C6",
+      "wait_continuation": "C2C8",
+      "prior_mask": "00",
+      "awake_mask": "08",
+      "R_stack_offset": 17,
+      "candidate_fragment": "4A0A010047116F00471490FF471491004714670A47144808",
+      "control_fragment": "4A0A01F147116F00471490A8471491024714676847144800"
+    },
+    {
+      "stage": 2,
+      "old_wsc": "09",
+      "awake_wsc": "0F",
+      "native": "09",
+      "xy": "794C",
+      "wsc_span": "0A25FE..0A260E",
+      "wsc_bytes": "4A0904027F7FE64A0F0402794CE60F01",
+      "publication_update": 57,
+      "E6_updates": [
+        58,
+        111
+      ],
+      "empty_update": 112,
+      "publication_source": "C2C8",
+      "fragment_source": "C2CA",
+      "wait_source": "C2E2",
+      "wait_continuation": "C2E4",
+      "prior_mask": "08",
+      "awake_mask": "0C",
+      "R_stack_offset": 13,
+      "candidate_fragment": "4A09010047116E0047148EFF47148F004714660A47144708",
+      "control_fragment": "4A0901F147116E0047148EA847148F024714666847144700"
+    },
+    {
+      "stage": 3,
+      "old_wsc": "0C",
+      "awake_wsc": "12",
+      "native": "0C",
+      "xy": "714C",
+      "wsc_span": "0A260E..0A261E",
+      "wsc_bytes": "4A0C0402797FE64A120402714CE60F01",
+      "publication_update": 113,
+      "E6_updates": [
+        114,
+        167
+      ],
+      "empty_update": 168,
+      "publication_source": "C2E4",
+      "fragment_source": "C2E6",
+      "wait_source": "C2FE",
+      "wait_continuation": "C300",
+      "prior_mask": "0C",
+      "awake_mask": "2C",
+      "R_stack_offset": 25,
+      "candidate_fragment": "4A0C010047117100471494FF471495004714690A47144A08",
+      "control_fragment": "4A0C01F147117100471494A8471495024714696847144A00"
+    },
+    {
+      "stage": 4,
+      "old_wsc": "08",
+      "awake_wsc": "0E",
+      "native": "08",
+      "xy": "794B",
+      "wsc_span": "0A261E..0A262E",
+      "wsc_bytes": "4A0804027F7FE64A0E0402794BE60F01",
+      "publication_update": 169,
+      "E6_updates": [
+        170,
+        223
+      ],
+      "empty_update": 224,
+      "publication_source": "C300",
+      "fragment_source": "C302",
+      "wait_source": "C31A",
+      "wait_continuation": "C31C",
+      "prior_mask": "2C",
+      "awake_mask": "2E",
+      "R_stack_offset": 9,
+      "candidate_fragment": "4A08010047116D0047148CFF47148D004714650A47144608",
+      "control_fragment": "4A0801F147116D0047148CA847148D024714656847144600"
+    },
+    {
+      "stage": 5,
+      "old_wsc": "0B",
+      "awake_wsc": "11",
+      "native": "0B",
+      "xy": "714B",
+      "wsc_span": "0A262E..0A263E",
+      "wsc_bytes": "4A0B0402797FE64A110402714BE60F01",
+      "publication_update": 225,
+      "E6_updates": [
+        226,
+        279
+      ],
+      "empty_update": 280,
+      "publication_source": "C31C",
+      "fragment_source": "C31E",
+      "wait_source": "C336",
+      "wait_continuation": "C338",
+      "prior_mask": "2E",
+      "awake_mask": "3E",
+      "R_stack_offset": 21,
+      "candidate_fragment": "4A0B010047117000471492FF471493004714680A47144908",
+      "control_fragment": "4A0B01F147117000471492A8471493024714686847144900"
+    },
+    {
+      "stage": 6,
+      "old_wsc": "07",
+      "awake_wsc": "0D",
+      "native": "07",
+      "xy": "794A",
+      "wsc_span": "0A263E..0A264E",
+      "wsc_bytes": "4A0704027F7FE64A0D0402794AE60F01",
+      "publication_update": 281,
+      "E6_updates": [
+        282,
+        335
+      ],
+      "empty_update": 336,
+      "publication_source": "C338",
+      "fragment_source": "C33A",
+      "wait_source": "C352",
+      "wait_continuation": "C354",
+      "prior_mask": "3E",
+      "awake_mask": "3F",
+      "R_stack_offset": 5,
+      "candidate_fragment": "4A07010047116C0047148AFF47148B004714640A47144508",
+      "control_fragment": "4A0701F147116C0047148AA847148B024714646847144500"
+    }
+  ],
+  "event_layout": {
+    "base": "22:C200",
+    "slot_end_exclusive": "22:C400",
+    "original_bytes": 207,
+    "original_body_sha256": "d6177b3c7cf7f5ad8284c6fa1ff5da76a7b405545b7852abd2d857d063b147b9",
+    "insertion_source": "22:C2AC",
+    "formula": "6*(publication00FF2 + nativefragment24 + wait00FF2) + unregistered00FF2",
+    "insert_bytes": 170,
+    "result_bytes": 377,
+    "remaining_slot_bytes": 135,
+    "stop_marker": "22:C354",
+    "untouched_original_wake_tail": "22:C356",
+    "end_exclusive": "22:C379",
+    "inherited_final_exit": "22:C377",
+    "registration_count": 12,
+    "tail_verification": "Stable file1142CF..114378 is FF-filled;1142CF..1143FF also FF-filled. Return event at114400 is occupied and must remain unchanged.",
+    "operands": "Patch both inherited accept-end installation and final-exit comparison independently, including changed C2->C3 high byte. Assert result<=512, exact bytes, no overlaps, all newly occupied tails FF.",
+    "future_only": "The existing unregisteredC354 marker can later be registered as a13th one-update publication barrier, returning toC356 at337 without changing script bytes/endC379. This proof neither registers nor executes it and does not establish041F/text handoff."
+  },
+  "registration_and_masks": {
+    "common_scope": "slot/depth129B=00, bank129E=22, exact129F/endC379, scope7FFF10..11=5A20, map15E0&0FFF=00F9, B8/B9 byte10F9=1D; exact source match among twelve listed rows only. Off-scope delegates unchanged.",
+    "mask_encoding": "bit(actor-07), six bits only. Candidate publication row uses prior_mask; candidate wait row uses awake_mask. Control hardware awake mask is always00 despite identical logical stage progression.",
+    "hardware_predicates": "Awake: settings08/kind0A/event00FF, queue count1/payload00, cursor1 after first post-publication selected service. Sleeping: settings00/kind68/event02A8, queue01/F1, cursor0. All six exact original coordinates and motion1400+i plus14BA+2i/14F8+2i words zero. Preserve complete16-byte queues and all other record fields.",
+    "temporal_predicates": "Only the current actor is rewritten by its native24-byte fragment after the listed publication update. All previous awake actors remain held00; all future actors remain original sleeping01/F1. Candidate cursor may be0 between publication and its first eligible service, then must remain1. Ordinary scheduling here makes that first initialization occur in the supplemental sweep at updates2,58,114,170,226,282; verify nativeC3D0 store/callbackC3D3.",
+    "source_of_state": "Stage is rederived from exact immutable source registration, not a persistent progress variable. Each helper frame is fresh; the continuous runtime ledger must establish all twelve entries/returns in order, not infer earlier completion from seeded local values."
+  },
+  "stack_only_parameterization": {
+    "proposed_tables": "One shared helper plus immutable ROM registration rows and40-byte frame templates. Twelve16-byte rows=192bytes; twelve40-byte templates=480bytes per ROM. Candidate/control ROMs each contain only their own templates. Place tables with emitted helper in pinned FF space, not in the event slot.",
+    "row_layout": "u16 source, u16 continuation, u16 frame_tail_ROM_offset, u16 before_count, u16 last_count, u8 actor, u8 hardware_awake_mask, u8 mode(0publication/1wait), u8 reserved0, u16 R_stack_offset. Exactly16bytes. R_stack_offset MUST be a full little-endian word because the proposed16-bit ADC.l reads two bytes. Resolve all ROM offsets after emission; no assumed helper/table addresses.",
+    "frame_layout": "base0..1=A55A;2..3=global count;4..27=six4-byte records in07..0C order(R16,phase8,C7);28..39=existing12 canary bytes963CC3695AA5699642BD18E7. Existing40-byte allocation preserved. Pub template count56*k/R0/currentphase81; wait template count56*k+1/currentR54/currentphase01(candidate) or41(control). Past records R0/phase02 or42; future R0/80.",
+    "entry_loading": "Bridge saves actual callerP/A/X/Y as before, validates exact row, passes its frame-tail offset inX to oneJSL. Helper PHB/PHD; explicit16-bitA/X/Y; load/push20 ROM words in reverse using X and a20-word Y countdown, no subroutine or extra held parameter push. Then install nativeDP1800/DB01 as before. ROM access uses explicit long addressing.",
+    "relookup": "Do not retain stage,table or actor registers across native pumps. Reload the exact row from129C after every pump and after selected-sweep restoration. Bridge relooks up afterRTL before setting continuation; no parameter frame survives across4A/47.",
+    "local_access": "CurrentR is at S+{5,9,13,17,21,25}; phase is+2. For generic access use explicit16-bit TSC/CLC/ADC.l row_R_offset,X/TAX and bank00 stack-mirror accesses, with no intervening push/call. This is new dynamic routing and must be proven. No private store may leave the40-byte frame.",
+    "stack_budget": "Retain21-byte selected CPU/scratch snapshot and existing no-extra-push controller. Recompose partial template loading, table lookup and indexed record stores as well as native paths. Existing conditional idle1ED8/54below/floor1EA2 and separate nativeVM baseline1F0D/25below/floor1EF4 are inputs, not automatically inherited results.",
+    "placement_bounds": "Bridge must stay before21:E400; inherited handler21:E800..E91A and thunks21:E980..E9A9 unchanged/disjoint. Emitted helper+tables must satisfy existing <0x1500-byte bound from21:EA00 and actual FF/nonoverlap checks. No code size fit claimed before emission."
+  },
+  "expected_ledger": {
+    "pumps": 336,
+    "ordinary_C38D_calls": 1344,
+    "ordinary_cursor_start": "02",
+    "ordinary_cursor_end": "0D",
+    "ordinary_modulus": 31,
+    "ordinary_visits_each_0D_through_12": 43,
+    "selected_owned_calls": 2016,
+    "all_C397_interior_entries": 3360,
+    "ordinary_thunk_calls": 2688,
+    "all_thunk_returns": 4704,
+    "native4A_fragments": 6,
+    "native47_instructions": 30,
+    "helper_frames_opened_and_closed": 12,
+    "effect61_updates": "7+8k for k=0..41 (last335)",
+    "effect_DMA_NMIs": "8+8k for k=0..41 (last336)",
+    "conditional_NMI_count": 336,
+    "conditional_DMA_channel6_selections": 336,
+    "conditional_DMA_channel4_selections": 42,
+    "conditional_DMA_channel5_selections": 42,
+    "conditional_DMA_total_bytes": 188160,
+    "count_caveat": "Counts independently derived from source and first-entry cursors. Original ordinaryC38D services current cursor then increments; do not count0D as44 visits. NMI/DMA totals require newly measured ledger and pinned quiet conditions."
+  },
+  "acceptance_conditions": [
+    "Build candidate/control independently from stable identity. Same native24-byte fragment lengths and336-update exposure; exact twelve rows/continuations/masks, unchanged common hook/FF contract, no new persistent RAM or borrowed actor. Preserve all source spans and geometry property/cut pins.",
+    "Natural independent lineage via pinned mage-approach setup and native Y/B06B5 reload; active observer writes no gameRAM/CPU/queue/source/scheduler. No cross-ROM or failed partial-state substitution.",
+    "Twelve independent actual caller snapshots and complete frame closure. Six native4A and thirty native47 only in the six fragment windows; settings last, cursor reset already0. Native writer/callback PCs verified; no shared pump inside fragments and no next publication on a completion update.",
+    "Exact publications1/57/113/169/225/281;54 E6 opportunities each;R0 on55/111/167/223/279/335 remains busy. Separate positive empty phases only56/112/168/224/280/336. Busy/corrupt/source failure is FAIL; cap/R0/queuecount are never success.",
+    "After every pump/sweep, positive all-six hardware masks, original coordinates and zero motion. Supplemental selected order07..0C exactly once; full10-byte CPU and11 scratch restore; all local canaries and caller live-stack preserve. Validate new ROM-indexed frame initialization, mask decoding, actor/register/record routing at everystage, especially high-byte source crossingC2FF->C300.",
+    "Use geometry cut contractf87af1ef...: actual32 bottom-plane bytes7E:8467..93E7 stride80, hero75:4A, DPE4=0F00, usedROMpropertyE000, DP0D/high-byte invariants at native lookups; watch transient changes, nativeF4-only progression, actual offscreen/contact boundaries. Keep ordinary0D..12 activity; never freeze/restore background.",
+    "Full pending02D0/other protected fields,player queue,inventory,B8/B9 andFF ownership remain unchanged. Complete wholeWRAM candidate/control diff attribution by actual last writers at stage/final boundaries, including OAM/dead-stack differences; no unclassified residual bytes.",
+    "Fresh actual hardware IRQ state and all128 NMITIMEN mirrors, complete nonnested NMI-entry/RTI/actual-return and DMA channel/length/start-clock ledgers; validate effect61 history and recomposed stack bounds. No broader stack ownership/seconds/pixel equivalence claim.",
+    "Save actual stage images/states at six positive wait returns and required publication/first-service boundaries without extra execution; visually inspect progressive1..6 standing vs control six sleeping. Render/OAM/transfer/raster boundaries remain distinct.",
+    "At sixth positive return336, close helper normally, restore its actual bridge caller and installC354; stop on emitted resume_jump before JML00:A0A5. C354 is unregistered and unfetched. Its00FF bytes are not a self-enforcing pause. Do not execute337/041F/text/B8/departure. Four canonical guard/active processes must exit0/diagnostics0, save failures separately, normal/-O checker results agree. Offline emitted-instruction negatives must include all twelve rows, masks, wrongslot/source/end, cross-stage/count/R/phase, busy/motion, index-width/routing and structuralframe corruption; do not label them runtimebusy tests."
+  ],
+  "provenance_limit": "Only source reads, arithmetic and contract serialization occurred. No all-six ROM build, emulator run, scene implementation, external publication or new runtime claim."
+}

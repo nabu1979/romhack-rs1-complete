@@ -1,0 +1,124 @@
+{
+  "retained_failures": [
+    {
+      "attempt": "candidate_timeout300",
+      "status": "FAILED_INCOMPLETE_OBSERVATION_PROCESS_TIMEOUT_NOT_GAME_PASS",
+      "exit_code": 124,
+      "diagnostic_count": 0,
+      "last_logged_update": 276,
+      "last_positive_wait": 224,
+      "result_json_exists": false,
+      "failure_record_sha256": "e7e936bea7ea7b00c54d8dbb8833e41a61546d11479b3c6d109b68712c054149",
+      "observer_sha256": "103311b465ea59f7f273a859af7eda52adfee4df81ebef56033649f6ecc8521a",
+      "ROM_sha256": "4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9",
+      "limitations": "Predeclared runner300seconds/process320seconds insufficient for whole-WRAM instrumentation; not extended during execution."
+    },
+    {
+      "attempt": "candidate_duplicate_capture600",
+      "status": "FAIL_OBSERVER_TERMINAL_DUPLICATE_CAPTURE_AFTER_336_BOUNDARY",
+      "exit_code": 124,
+      "diagnostic_count": 0,
+      "last_logged_update": 336,
+      "last_positive_wait": 336,
+      "result_json_exists": false,
+      "failure_record_sha256": "a34717195e3556b9de9800cded4521ef896b58442b2609a99c0fcbca62edc3b1",
+      "observer_sha256": "103311b465ea59f7f273a859af7eda52adfee4df81ebef56033649f6ecc8521a",
+      "ROM_sha256": "4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9",
+      "limitations": "Prefix336 has a saved restored boundary, but process did not stop cleanly there. Later execution after observer error is not covered; not canonical bounded PASS."
+    }
+  ],
+  "correction_scope": "ROM and all native success conditions unchanged. First correction increased finite cap300/320 to600/620 after observed throughput and approval. Second correction replaced duplicate terminal emu.createSavestate with reuse of the already-captured stage_6 bytes plus a shared flush/stop helper. Past artifacts are untouched and are not counted as canonical completed runs.",
+  "terminal_smoke": {
+    "status": "OBSERVER_TERMINAL_REUSE_STOP_VERIFIED_WITH_NO_GAME_STEP",
+    "exit_code": 0,
+    "diagnostic_count": 0,
+    "frames": 0,
+    "WRAM_writes": 0,
+    "restored_WRAM_equals_saved_boundary": true,
+    "aliases_identical": {
+      "ram": true,
+      "png": true,
+      "mss": true
+    },
+    "restore_pixel_limit": "Fresh core has an unrendered black screenshot buffer immediately after state load. An extra offline PNG-equality assertion failed; no further frame was run. This smoke proves terminal capture/reuse/flush/stop only, not a display comparison. Original stage_6 actual pixels remain untouched.",
+    "stage6_input_sha256": "bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255",
+    "shared_capture_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+    "artifacts": {
+      "capture.lua": {
+        "bytes": 800,
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "final.mss": {
+        "bytes": 110476,
+        "sha256": "5a842465e637aae1ff34d6c3e3d523d4e61215a58a1638ae5fbf915455ebcc8c"
+      },
+      "final.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54"
+      },
+      "identity.json": {
+        "bytes": 471,
+        "sha256": "75bf22709962e3f1eb752f9c2caa2b2489266c1fd03c0a4d72813dbe667f84ce"
+      },
+      "job.lua": {
+        "bytes": 248,
+        "sha256": "2795f2165d3617f8f2d79204e66084cabcf03fc564c7570c130703ecb3dc78e1"
+      },
+      "observer.lua": {
+        "bytes": 1586,
+        "sha256": "563ffaedbbfcc816e1890e165133cb529c1765766e487bc6319ca6161d9b91bb"
+      },
+      "result.json": {
+        "bytes": 147,
+        "sha256": "dd61dd9172655e1aa33ef3462e6192ad18b157d8f3093f0ab46d84fea98912ff"
+      },
+      "runner.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stage_6.mss": {
+        "bytes": 110476,
+        "sha256": "5a842465e637aae1ff34d6c3e3d523d4e61215a58a1638ae5fbf915455ebcc8c"
+      },
+      "stage_6.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "stage_6.ram": {
+        "bytes": 131072,
+        "sha256": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54"
+      },
+      "terminal.tsv": {
+        "bytes": 71,
+        "sha256": "26a98ef660adce57c3da8dddfbd8ff9a9245e01aad9926e7f99e3a8e8d7f4514"
+      }
+    }
+  },
+  "canonical_scope": "One clean candidate/control pair after retained failed observation attempts. Candidate begins at the original clean own-ROM first entry, never either failed partial state. Control reaches its own entry independently. This summary does not by itself assert pair acceptance.",
+  "terminal_fix_prefix_readback": {
+    "all_writes.tsv": {
+      "equal": true,
+      "failed_capture_sha256": "ba6e9761eb424f1163671c4f8d1b6e82a6e54767f444b11b53791cdaad957ed3",
+      "canonical_sha256": "ba6e9761eb424f1163671c4f8d1b6e82a6e54767f444b11b53791cdaad957ed3"
+    },
+    "stage_6.ram": {
+      "equal": true,
+      "failed_capture_sha256": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54",
+      "canonical_sha256": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54"
+    },
+    "stage_6.png": {
+      "equal": true,
+      "failed_capture_sha256": "874dcc62a7c9f7695401d8a4c64d69505c7f4b66e8dddf3f4de2c75ca71a8ef5",
+      "canonical_sha256": "874dcc62a7c9f7695401d8a4c64d69505c7f4b66e8dddf3f4de2c75ca71a8ef5"
+    },
+    "stage_6.mss": {
+      "equal": true,
+      "failed_capture_sha256": "bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255",
+      "canonical_sha256": "bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255"
+    }
+  }
+}
