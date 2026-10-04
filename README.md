@@ -155,9 +155,15 @@ map02のカウンター越しA会話・勝利後の同じ位置への復帰・�
 
 - `research/confirmed/SFC_UNIT9_SHERYL_MAPAA_2026-10-03.md`
 - `research/evidence/UNIT9_SHERYL_MAPAA_2026-10-03.json`
-- **現在のcheckpoint:** `checkpoints/UNIT9_SHERYL_MAPAA_2026-10-03.md`
+- **mapAAのcheckpoint:** `checkpoints/UNIT9_SHERYL_MAPAA_2026-10-03.md`
 
-次は既存の魔の島／魔のエメラルド一次根拠・B8状態対応をSFC入口へ接続し、Unit9の限定fixtureを検証する。逃走抑止の調査・接続は再開しない。操作や配置の不明点で停滞する場合は、画像・確認状況を添えて早めに相談する（WORKFLOWへユーザー指示を記録）。
+魔の島の承諾・拒否と直接帰路eventの限定接続もPASS（2026-10-04、26ケース）。承諾の8種消去→B8=2、拒否の保持、帰路の9種返還→既存0072脱出→到着後B8=3、空き9/8・count0・石欠落等を確認した。ユーザー指示により「救」は「すく」とし、font拡張は中止。SFC fontは変更していない。
+
+**通常の船への接触からの接続と全actor演出は未確認。** 帰路試験はmapF4でのevent0072明示要求であり、通常play通しPASSではない。南岸で船が止まっており、次は画像を示して上陸／乗船位置・操作を確認してからnative入口を接続する。逃走抑止の調査は再開しない。
+
+- **現在のcheckpoint:** `checkpoints/UNIT9_MAGIC_CONNECTION_2026-10-04.md`
+- `research/confirmed/SFC_UNIT9_MAGIC_CONNECTION_2026-10-04.md`
+- `research/evidence/UNIT9_MAGIC_CONNECTION_2026-10-04.json`
 
 Unit 9で残る主対象：
 

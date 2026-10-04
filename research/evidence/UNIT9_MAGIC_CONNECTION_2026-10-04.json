@@ -1,0 +1,765 @@
+{
+  "status": "BOUNDED_PASS",
+  "fixture": {
+    "status": "UNVERIFIED_BOUNDED_FIXTURE",
+    "parent_sha256": "893aedc65da13209fe42df3b2289333d32dc5034245fa043b1e6a16f6b5c1608",
+    "output_sha256": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+    "bytes": 2097152,
+    "choice_source": "22:C06C",
+    "root_end": "22:C093",
+    "accept_end": "22:C2C6",
+    "edits": [
+      {
+        "offset": 1105920,
+        "bytes": 148,
+        "before": "b0883db6a4d742caa0d111a0b067c4e966d09eab650e889b1836de04b259988f",
+        "after": "77f5d55551ffee14572751d7f7fd2c528cc291edf9af09a5e06119d8323ce184"
+      },
+      {
+        "offset": 1106176,
+        "bytes": 283,
+        "before": "f2cac70ad928287c9ced523befc6ec384d3714308680a8f77aa695ef4bcde627",
+        "after": "1dc88f0c50376a8a60f202b6fbe4fd20511acc346a20cf141fc3964ee2b3593d"
+      },
+      {
+        "offset": 1106944,
+        "bytes": 344,
+        "before": "3037f064706622ffeb6597ff97546c1192c6adcddfefb0c8cb71c4b2de4f7ddd",
+        "after": "76c8384bf22ed59e776881dab6dd572a34346eb8621446864c1cab030550d65b"
+      },
+      {
+        "offset": 1131520,
+        "bytes": 66,
+        "before": "a028401896102b6c6fb1993775fefff3cfb11d375938edfa00995fde8e0dea32",
+        "after": "d2ed05007b877f4708dae1863b54913c77964e2cb87aaec01ffc6995e03e7c1e"
+      },
+      {
+        "offset": 1132030,
+        "bytes": 2,
+        "before": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb",
+        "after": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8"
+      },
+      {
+        "offset": 1130496,
+        "bytes": 147,
+        "before": "a749aecc4d0b4dd259aa6b12a220c62b18ec1e67606f1ae74be156d6f8683043",
+        "after": "9805ebac0a20bf06d083548cd3e1fcc91520356a161ca691f9cc1bd34740b7e0"
+      },
+      {
+        "offset": 1131008,
+        "bytes": 198,
+        "before": "9d6b0f3d6b55fbc98cbbee3e6db9333825004d7430021dbfa8a239fb1ce9fe4b",
+        "after": "e230b1efa806c464cbef1f609ea5628a58c7fc3dd46de0998c9e68b2b853ff21"
+      },
+      {
+        "offset": 8562,
+        "bytes": 4,
+        "before": "2ec3972ceff5cf56b854adef7ff6a1b4adee010d3a9342d3be0d6a823d1e5722",
+        "after": "59194d47d55f736cc6adab7c464cfab3dc69ee2eea48c5d475b5167bda5f6359"
+      },
+      {
+        "offset": 8218,
+        "bytes": 4,
+        "before": "c5f246e03495e8b9cdb7f9595dd6d3bf22ae16688edfbd7421c49ea8404e4c02",
+        "after": "ed0e1a581acdea576fd0d19f5eee79fe3dbf0214e17e6558d07735891ef85d67"
+      }
+    ],
+    "font_changes": false,
+    "changed_original_offsets": [
+      "00201C",
+      "002174",
+      "007FDC",
+      "007FDD",
+      "007FDE",
+      "007FDF"
+    ],
+    "limits": [
+      "Dialogue/item/progress subset; full WSC choreography is not implemented.",
+      "Unavailable kanji use existing hiragana: 救→すく, 帰→かえ.",
+      "Return inserts into exactly 62 common records using the established free-slot helper.",
+      "Return subset intercepts native event0072 only at mapF4/B8=2; native boat source remains unverified."
+    ]
+  },
+  "results": [
+    {
+      "name": "accept",
+      "kind": "accept",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 284,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 2
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/accept/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/accept/job.lua": "028c8d539ecbcf9dfbceca07a04d773ce5f83583761c801811c7aed63fe69a4d",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "decline",
+      "kind": "decline",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 194,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 2
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/decline/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/decline/job.lua": "94fda1911c45d44adc779aff1f5327c2130c3cc90b4fccba19d9326d72020f87",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "free9",
+      "kind": "decline",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 194,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 2
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/free9/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/free9/job.lua": "cc9a7d9ea792dec601b89999756e229d7d76327c71d742f7fa546946b87014e0",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "free8",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/free8/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/free8/job.lua": "fb5fac44e4b8c3695ee6ecfac9405b263e715297afc052b7dfce5a20c7f7f85b",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "count0_free9",
+      "kind": "decline",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 194,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 2
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/count0_free9/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/count0_free9/job.lua": "ce8ab6942cab6f1c3081658e2b65ed787a1e763d8069807ab497b7214b947f5d",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "idle",
+      "kind": "idle",
+      "status": "PASS",
+      "result": {
+        "result": "BOUNDARY",
+        "frames": 192,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "5A20",
+        "waits": 2
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/idle/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/idle/job.lua": "b7f8032851c417998310abae6acd45888b0b828eeab7921659f690635f2989dd",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "stage0",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 0,
+        "flagbyte": 13,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/stage0/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/stage0/job.lua": "cc3697346ff1d64a9a8902a8a9fac929e8ef8d58a1feae8de06bf4ddaf646ecc",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "stage2",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/stage2/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/stage2/job.lua": "90892007f94aaf6f185fa23deebabc1484026e0096a3b8a6782253fd6c96cf5a",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "stage3",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 3,
+        "flagbyte": 61,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/stage3/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/stage3/job.lua": "91b72d1c8c5fa1883a38deabd67dce6d0106764aef29d920248c60212aa290b7",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "stage4",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 4,
+        "flagbyte": 77,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/stage4/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/stage4/job.lua": "77250574f7f5220e3917343f996e525e1b7b01e3b27bd8bf48910b737dd8fb65",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "stage15",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 15,
+        "flagbyte": 253,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/stage15/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/stage15/job.lua": "7f65a3b697ff6c750d6eaef92e5a5b010f8e3ba21b243f9ca7c61dd4031cc054",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missing26",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missing26/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missing26/job.lua": "e6d0b5ac5f666e565b72190f9fd593339c82c3c44eeb9eaee201068502403701",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missinge0",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missinge0/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missinge0/job.lua": "68abdcfe9130cb7e7ae5ffdb556d92db9f2a2a9a43a4a63bb75cc29d78c59cb0",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missinge1",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missinge1/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missinge1/job.lua": "5401efe7d21bed1aa3d81cdc2ed9dee0d913ccc8e5848019bd94d39c8f2851bb",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missinge2",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missinge2/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missinge2/job.lua": "8406e866c9a3f10b99b54da024b7cd22c09d8439d6dd6cf55db01e6731e2ddfa",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missinge3",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missinge3/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missinge3/job.lua": "c1c053f363d6338b458fe7eeb648788237558c92f0ad51b1b127e8be65f35d65",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missinge4",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missinge4/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missinge4/job.lua": "e67ac7ff5ab8b3759f236cb3f8a6ac0da6e9d848a9a1236025cdd16c1f6ab1e3",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missinge6",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missinge6/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missinge6/job.lua": "ee96525f39a8b6f1733e25879af0a2e7491bbcc249cc576628b80f5641127b94",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "missinge9",
+      "kind": "fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 150,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/missinge9/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/missinge9/job.lua": "3d91209635309380ff59d42d9c0962428026828cb546eda304b9bffeb3d954e3",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "equipped",
+      "kind": "accept",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 284,
+        "pos": "754A",
+        "map": "F910",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 2
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/equipped/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/equipped/job.lua": "280324c28529c7f98540b24a03a42a17336b928d527058c8606ac2ea707703d2",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/recovery_native_choice/choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "return9",
+      "kind": "return",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 270,
+        "pos": "424E",
+        "map": "1500",
+        "stage": 3,
+        "flagbyte": 61,
+        "scope": "0000",
+        "waits": 0
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/return9/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/return9/job.lua": "6be5cbd1ab81246078eaa82024c0fe69e0263d98a475cef79b73a42d2c5d4267",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/return_contact_native/final.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "return_free9",
+      "kind": "return",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 270,
+        "pos": "424E",
+        "map": "1500",
+        "stage": 3,
+        "flagbyte": 61,
+        "scope": "0000",
+        "waits": 0
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/return_free9/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/return_free9/job.lua": "2980f5e66195edbb34b25eae2643e216bf5dbc180229067451465092fa503ac4",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/return_contact_native/final.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "return_free8",
+      "kind": "return_blocked",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 270,
+        "pos": "2F34",
+        "map": "F400",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 1
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/return_free8/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/return_free8/job.lua": "bb72a3a4dc095e55ecf18a7fca679337b86f395b97fb2f308f47a520581c3e55",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/return_contact_native/final.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "return_count0",
+      "kind": "return",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 270,
+        "pos": "424E",
+        "map": "1500",
+        "stage": 3,
+        "flagbyte": 61,
+        "scope": "0000",
+        "waits": 0
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/return_count0/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/return_count0/job.lua": "f521e212bc3066698e535ef1c96d2761678bf4e475960945cf0df17ce3edb06a",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/return_contact_native/final.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "return_stage1",
+      "kind": "return_fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 270,
+        "pos": "424E",
+        "map": "1500",
+        "stage": 1,
+        "flagbyte": 29,
+        "scope": "0000",
+        "waits": 0
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/return_stage1/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/return_stage1/job.lua": "cd4b67fd421426a377b6031d89af3bdf7b82d3e09930ebd67e6cb6364fa3f185",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/return_contact_native/final.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "return_stage3",
+      "kind": "return_fallback",
+      "status": "PASS",
+      "result": {
+        "result": "RETURN",
+        "frames": 270,
+        "pos": "424E",
+        "map": "1500",
+        "stage": 3,
+        "flagbyte": 61,
+        "scope": "0000",
+        "waits": 0
+      },
+      "identity": {
+        "inputs": {
+          "work/magic_checked/return_stage3/observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+          "work/magic_checked/return_stage3/job.lua": "4abb72c2a985406fe1f1d538c317b321148e05fd5a29cebfbf11cbaf42b2fd59",
+          "work/magic_checked/fixture.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+          "work/return_contact_native/final.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+          "runtime/MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "runtime/mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "exit_code": 0
+      }
+    }
+  ],
+  "limits": [
+    "Return event is explicitly requested; ordinary boat contact is not proved.",
+    "No full WSC actor choreography, normal SAVE/LOAD, or production integration claim."
+  ]
+}
