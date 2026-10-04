@@ -90,3 +90,7 @@ runtimeはLinux x86-64用。実行再開時はSDL2/X11/標準C/C++依存とrunne
 6プロセスはexit0、Luaエラーなし。最初のscoutには未初期化読込み診断3763件、後続5実行は0件。全体回帰PASSではない。全stateの起源は旧人工boat setupであり、最終fixtureの承諾後 `accepted_field` からの通常story通し確認ではない。新しいROM変更は0。
 
 機械可読記録：`research/evidence/UNIT9_BOAT_LANDING_OBSERVATION_2026-10-04.json`。入力ROM/state/observer/job、出力state/RAM/PNG/traceのhashを記録し、binaryは私有環境に保持する。次は原版の乗船分岐とWSC native接触条件を照合し、必要な限定帰路入口と対象外対照を検証する。位置推測の乗降反復へ戻らない。
+
+## 後続の限定接続（2026-10-04）
+
+通常A船接触からの帰路接続は、後続の `checkpoints/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md` でbounded PASSとなった。技術的な現在地点はそちら。上記の旧fixture・観測・未接続という記述は各工程時点の履歴として保持し、最終通しstory／全演出／Unit9全体の完了とは読み替えない。

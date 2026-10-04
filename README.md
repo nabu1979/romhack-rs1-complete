@@ -24,11 +24,11 @@ Unit 0〜8は、それぞれの承認済み範囲でPASSしている。
 
 ### 再開時に最初に確認する状態（2026-10-04）
 
-- 技術的な最新checkpointは [UNIT9_MAGIC_CONNECTION_2026-10-04](checkpoints/UNIT9_MAGIC_CONNECTION_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
-- 最新の限定fixtureは2 MiB、SHA-256 `4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b`。26ケースの承諾・拒否・明示帰路eventがbounded PASS。通常の船接触／全actor演出／B8=2/3の通常SAVE/LOADは未確認。
-- 次の技術作業の前提は、南岸30:45の画像を示して上陸／乗船位置・操作をユーザーへ確認すること。位置を推測した追加試行、font拡張、採用済み逃走方針の再調査へ戻らない。
+- 技術的な最新checkpointは [UNIT9_MAGIC_BOAT_RETURN_2026-10-04](checkpoints/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md)。以降の各工程の記述・hashは、その工程時点の履歴として読む。
+- 最新の限定fixtureは2 MiB、SHA-256 `2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7`。native船接触21ケース＋guard6対照組と既存26ケース回帰がbounded PASS。開始stateは旧人工boat setup由来で、承諾後からの通し導線／全actor演出／B8=2/3の通常SAVE/LOADは未確認。診断残件は最新checkpointに明記。
+- 上陸操作はユーザー確認とnative入力で解決済み。茶色の岸壁と赤い松明を避け、海を迂回して空いた緑へ向けてA。次はB8=2/3の通常SAVE/LOADを限定検証する。位置推測の反復、font拡張、採用済み逃走方針の再調査へ戻らない。
 - Unit 7のB8と`7F:FF00..FF11`は配置契約として確定済み。ただし現行Unit 9 fixtureは歴史的PoCを継承しており、FF20..FF41を使う旧機構の除去・契約への変換まで検証済みという意味ではない。Unit 10の最終実装開始は別途明示承認が必要。
-- 状態復元・整合性整理だけのsandbox委任は報告・停止済みの履歴。2026-10-04のユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、`rs1-complete` の案件運営・継続実行を再委任された。現行Unit 9の承認済み範囲で進める。南岸画像に対し、ユーザーから「前方の茶色は岸壁であり、海を迂回して側面の緑が露出した場所から上陸する」と操作回答を得た。次はこの回答に沿った限定native入力の観測。Unit 10の別途明示承認と既存確定仕様は変更しない。
+- 状態復元・整合性整理だけのsandbox委任は報告・停止済みの履歴。2026-10-04のユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、`rs1-complete` の案件運営・継続実行を再委任された。現行Unit 9の承認済み範囲で進める。南岸画像に対し、ユーザーから「前方の茶色は岸壁であり、海を迂回して側面の緑が露出した場所から上陸する」と操作回答を得た。その回答に沿った上陸・native帰路接続の限定検証まで完了。Unit 10の別途明示承認と既存確定仕様は変更しない。
 
 ### Unit 8完了結果
 
@@ -167,11 +167,19 @@ map02のカウンター越しA会話・勝利後の同じ位置への復帰・�
 
 魔の島の承諾・拒否と直接帰路eventの限定接続もPASS（2026-10-04、26ケース）。承諾の8種消去→B8=2、拒否の保持、帰路の9種返還→既存0072脱出→到着後B8=3、空き9/8・count0・石欠落等を確認した。ユーザー指示により「救」は「すく」とし、font拡張は中止。SFC fontは変更していない。
 
-**通常の船への接触からの接続と全actor演出は未確認。** 帰路試験はmapF4でのevent0072明示要求であり、通常play通しPASSではない。南岸で船が止まっており、次は画像を示して上陸／乗船位置・操作を確認してからnative入口を接続する。逃走抑止の調査は再開しない。
+**この4164eb…前工程時点では通常の船への接触からの接続と全actor演出は未確認だった。** 帰路試験はmapF4でのevent0072明示要求であり、通常play通しPASSではない。当時は南岸で船が止まっていたが、操作確認とnative入口の後続結果は下記。逃走抑止の調査は再開しない。
 
-- **現在のcheckpoint:** `checkpoints/UNIT9_MAGIC_CONNECTION_2026-10-04.md`
+- **前工程checkpoint:** `checkpoints/UNIT9_MAGIC_CONNECTION_2026-10-04.md`
 - `research/confirmed/SFC_UNIT9_MAGIC_CONNECTION_2026-10-04.md`
 - `research/evidence/UNIT9_MAGIC_CONNECTION_2026-10-04.json`
+
+通常A船接触からの帰路もbounded PASS（2026-10-04）。parked vehicle番号3の原版照合後にmapF4/B8=2等だけを対象とする201-byte helperを接続し、空き9枠ならnative schedulerから0072を起動、9石返還→map15/42:4E→B8=3/AD08/scope0へ進む。8枠はeventも乗船も行わず、右へ歩行できる。新RAM0、original追加変更はhook5＋checksum4bytes、2MiB保持。
+
+native21ケース、guard6組12実行、既存26ケース回帰とverify-only PASS。対象外7組／guard6組はCPU/live stack/他WRAM一致、used stack6bytes差のみ。旧magic_v3/B8人工setup由来の着岸stateを用い、所持品・境界条件を初期設定した限定fixture。通常の承諾後からの全story導線ではない。guard1組と既存回帰4ケースの未初期化読込み診断を残し、全体回帰PASSとしない。
+
+- **現在のcheckpoint:** `checkpoints/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md`
+- `research/confirmed/SFC_UNIT9_MAGIC_BOAT_RETURN_2026-10-04.md`
+- `research/evidence/UNIT9_MAGIC_BOAT_RETURN_2026-10-04.json`
 
 Unit 9で残る主対象：
 

@@ -1,0 +1,79 @@
+-- Bounded Magic Island observer. Setup writes are explicit; gameplay uses inputs.
+local cfg=dofile(assert(os.getenv('RS1_MAGIC_JOB')))
+local phase='restore';local frame=0;local lines={};local lastpos=nil;local lastslot=nil
+local waits=0;local waitframe=nil;local started=nil;local returned=nil;local tracecount=0;local events={}
+local function r(a)return emu.read(a,emu.memType.snesWorkRam)end
+local function w(a,v)emu.write(a,v,emu.memType.snesWorkRam)end
+local function rw(a)return r(a)|(r(a+1)<<8)end
+local function raw(a,n)local t={}for i=0,n-1 do t[#t+1]=string.format('%02X',r(a+i))end;return table.concat(t)end
+local function slot()local b=0x129c+r(0x129b)*8;return string.format('%02X:%04X-%04X',r(b+2),rw(b),rw(b+3))end
+local function log(tag)
+ local s=emu.getState()
+ lines[#lines+1]=string.format('%d\t%s\tpc=%02X:%04X\ta=%04X\tx=%04X\ty=%04X\tp=%02X\td=%04X\tdb=%02X\tsp=%04X\tpos=%s\tmap=%s\tslot=%s\tB8B9=%02X\tdepth=%02X\tmode=%02X\tscope=%s\trequest=%s\tBF=%02X\n',frame,tag,s['cpu.k'],s['cpu.pc'],s['cpu.a'],s['cpu.x'],s['cpu.y'],s['cpu.ps'],s['cpu.d'],s['cpu.dbr'],s['cpu.sp'],raw(0x100b,2),raw(0x15e0,2),slot(),r(0x10f9),r(0x129b),r(0x1684),raw(0x1ff10,2),raw(0x18f0,2),r(0x10fc))
+end
+local function snap(n)
+ local t={}for a=0,0x1ffff do t[#t+1]=string.char(r(a))end
+ local f=assert(io.open(cfg.output..'/'..n..'.ram','wb'));f:write(table.concat(t));f:close()
+ f=assert(io.open(cfg.output..'/'..n..'.mss','wb'));f:write(emu.createSavestate());f:close()
+ f=assert(io.open(cfg.output..'/'..n..'.png','wb'));f:write(emu.takeScreenshot());f:close()
+end
+local function later(fn)local cb;cb=emu.addMemoryCallback(function()emu.removeMemoryCallback(cb,emu.callbackType.exec,0,0xffffff,emu.cpuType.snes,emu.memType.snesMemory);fn()end,emu.callbackType.exec,0,0xffffff,emu.cpuType.snes,emu.memType.snesMemory)end
+local function finish(tag)
+ phase='saving';log(tag);snap('final')
+ local f=assert(io.open(cfg.output..'/trace.tsv','w'));f:write(table.concat(lines));f:close()
+ f=assert(io.open(cfg.output..'/result.json','w'));f:write(string.format('{"result":"%s","frames":%d,"pos":"%s","map":"%s","stage":%d,"flagbyte":%d,"scope":"%s","waits":%d}\n',tag,frame,raw(0x100b,2),raw(0x15e0,2),r(0x10f9)>>4,r(0x10f9),raw(0x1ff10,2),waits));f:close();phase='done';emu.stop()
+end
+later(function()
+ local f=assert(io.open(cfg.state,'rb'));assert(emu.loadSavestate(f:read('*a')));f:close()
+ if cfg.stage then w(0x10f9,cfg.stage*16+13)end
+ if cfg.inventory then for i,v in ipairs(cfg.inventory)do w(0x101c+i,v)end end
+ for _,p in ipairs(cfg.setup or {})do w(p[1],p[2])end
+ if cfg.warp then w(0x18f0,cfg.warp&255);w(0x18f1,cfg.warp>>8);w(0x18f6,0x41);w(0x18f7,0);w(0x180a,4);w(0x180b,0)end
+ phase='run';if cfg.resume_dialogue then started=0 end;if cfg.initial_wait then waits=1;waitframe=0 end;log('RESTORED');snap('setup')
+end)
+for addr,name in pairs({[0x0198cb]='BOAT_MATCH',[0x0198d0]='BOAT_FALLBACK_RETURN',[0x21e700]='BOAT_HOOK',[0x01c056]='VEHICLE_ENTER',[0x0198a6]='VEHICLE_CONTACT',[0x018c9b]='VEHICLE_LEAVE',[0x01c0d6]='NPC_CALL',[0x01c0da]='NPC_RETURN',[0x00980c]='EVENT_ENTRY',[0x009ff7]='RESOLVE',[0x00a172]='JUMP',[0x00b427]='CHOICE_BRANCH',[0x00b450]='ITEM_CHECK',[0x00dd7c]='COMMON_VM',[0x21e100]='MAGIC_JUMP',[0x21e000]='MAGIC_GATE',[0x21e400]='MAGIC_RESOLVER'})do
+ emu.addMemoryCallback(function()
+  if phase~='run'then return end;log(name)
+  if name=='COMMON_VM'then local st=emu.getState();log(string.format('COMMON_%02X_PTR_%04X',st['cpu.a']&255,rw(0x13fe)))end
+  if name=='VEHICLE_ENTER'then snap('vehicle_enter')end
+  if name=='BOAT_MATCH'then snap('boat_match')end
+  if name=='BOAT_FALLBACK_RETURN'then snap('fallback_return')end
+  if name=='NPC_CALL'then started=frame;snap('npc_call')end
+  if name=='NPC_RETURN'then returned=frame;snap('npc_return')end
+  if name=='EVENT_ENTRY'then local s=emu.getState();events[#events+1]=s['cpu.x'];if cfg.event_snap then snap('event_'..string.format('%04X',s['cpu.x']))end end
+ end,emu.callbackType.exec,addr,addr,emu.cpuType.snes,emu.memType.snesMemory)
+end
+emu.addMemoryCallback(function()
+ if phase~='run'then return end
+ local k=slot();if k~=lastslot then lastslot=k;log('SLOT');if cfg.slots then snap('slot_'..k:gsub('[^%w]','_'))end end
+end,emu.callbackType.exec,0x00a0a5,0x00a0a5,emu.cpuType.snes,emu.memType.snesMemory)
+emu.addMemoryCallback(function()
+ if phase~='run'or waitframe then return end
+ local s=emu.getState();local n=r(0x1616+(s['cpu.y']&65535));if n<2 then return end
+ waits=waits+1;waitframe=frame;log('CHOICE_WAIT_'..waits);snap('choice_'..waits)
+end,emu.callbackType.exec,0x00bada,0x00bada,emu.cpuType.snes,emu.memType.snesMemory)
+emu.addMemoryCallback(function()
+ if phase~='run'then return end;log('STAGE_WRITE');snap('stage_write')
+end,emu.callbackType.write,0x10f9,0x10f9,emu.cpuType.snes,emu.memType.snesWorkRam)
+emu.addEventCallback(function()
+ if phase~='run'then return end
+ local inp={a=false,b=false,x=false,y=false,l=false,r=false,up=false,down=false,left=false,right=false,start=false,select=false}
+ for _,p in ipairs(cfg.inputs or {})do if frame>=p[1]and frame<p[2]then inp[p[3]]=true end end
+ if cfg.dialogue and started then
+  if waitframe then
+   local t=frame-waitframe;local pick=(cfg.choices or {})[waits]or 1
+   if pick==0 then else
+    for i=1,pick-1 do if t>=8*i and t<8*i+2 then inp.down=true end end
+    if t>=28 and t<30 then inp.a=true end
+    if t>=42 then waitframe=nil end
+   end
+  else inp.a=frame-started>=15 and (frame-started)%30<2 end
+ end
+ emu.setInput(inp,0,0)
+end,emu.eventType.inputPolled)
+emu.addEventCallback(function()
+ if phase~='run'then return end;frame=frame+1
+ for _,f in ipairs(cfg.shots or {})do if frame==f then later(function()snap('frame_'..f)end)end end
+ local p=raw(0x100b,2)..raw(0x15e0,2);if p~=lastpos then lastpos=p;log('POSITION')end
+ if frame>=cfg.frames or cfg.stop_choice and waits>=cfg.stop_choice and waitframe and frame-waitframe>=90 or cfg.stop_return and returned and frame-returned>=30 then phase='pending';later(function()phase='run';finish(returned and 'RETURN'or'BOUNDARY')end)end
+end,emu.eventType.endFrame)

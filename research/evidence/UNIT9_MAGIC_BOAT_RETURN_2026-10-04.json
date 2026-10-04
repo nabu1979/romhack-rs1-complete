@@ -1,0 +1,3537 @@
+{
+  "status": "BOUNDED_PASS_NATIVE_BOAT_RETURN",
+  "source_commit": "d0b2f740dd0ffed040c8b5fbba16cf353489d506",
+  "native": {
+    "status": "BOUNDED_PASS_NATIVE_BOAT_RETURN",
+    "fixture": {
+      "status": "UNVERIFIED_BOUNDED_NATIVE_BOAT_FIXTURE",
+      "parent_sha256": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+      "output_sha256": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+      "bytes": 2097152,
+      "hook": "01:98CB",
+      "payload": "21:E700",
+      "payload_bytes": 201,
+      "labels": {
+        "scan": 2221918,
+        "free": 2221938,
+        "next": 2221939,
+        "handled": 2221998,
+        "fallback": 2222010
+      },
+      "new_ram_bytes": 0,
+      "changed_original_offsets": [
+        "007FDC",
+        "007FDD",
+        "007FDE",
+        "007FDF",
+        "0098CB",
+        "0098CC",
+        "0098CD",
+        "0098CE",
+        "0098CF"
+      ],
+      "limits": [
+        "Historical Unit9 architecture, not Unit10 production approval",
+        "Hook requires native matched active vehicle3, mapF4, BF0, B8=2, depth0, inactive scope",
+        "Existing return resolver retains9-slot boundary; full choreography and normal-story journey remain unverified"
+      ]
+    },
+    "state_sha256": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+    "results": [
+      {
+        "name": "return9",
+        "kind": "return",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 304,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "return_count0",
+        "kind": "return",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 304,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "return_held_a",
+        "kind": "return",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 304,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "blocked8",
+        "kind": "blocked",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1E30",
+          "map": "F490",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "blocked8_walk",
+        "kind": "blocked",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 140,
+          "pos": "1F30",
+          "map": "F490",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "no_a",
+        "kind": "no_contact",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1E30",
+          "map": "F490",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "off_front_a",
+        "kind": "no_contact",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1F2F",
+          "map": "F490",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage0",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 0,
+          "flagbyte": 13,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage0_control",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 0,
+          "flagbyte": 13,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage1",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage1_control",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage3",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage3_control",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage4",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 4,
+          "flagbyte": 77,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage4_control",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 4,
+          "flagbyte": 77,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage15",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 15,
+          "flagbyte": 253,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "stage15_control",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 15,
+          "flagbyte": 253,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "othermap",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F590",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "othermap_control",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F590",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "vehicle1",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      },
+      {
+        "name": "vehicle1_control",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 170,
+          "pos": "1D30",
+          "map": "F490",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 0
+        },
+        "diagnostics": 0
+      }
+    ],
+    "fallback_pairs": [
+      {
+        "case": "stage0",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ]
+      },
+      {
+        "case": "stage1",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ]
+      },
+      {
+        "case": "stage3",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ]
+      },
+      {
+        "case": "stage4",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ]
+      },
+      {
+        "case": "stage15",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ]
+      },
+      {
+        "case": "othermap",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ]
+      },
+      {
+        "case": "vehicle1",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ]
+      }
+    ],
+    "limits": [
+      "Source landed state descends from historical magic_v3/artificialB8=2 boat exploration",
+      "Inventory/stage/othermap/vehicle-table test conditions are explicit initial setup; native movement and A initiate contact; no event request/CPU/cursor forcing",
+      "No full accepted_field storyline, actor choreography, B8=2/3 SAVE-LOAD, or production claim"
+    ]
+  },
+  "guards": {
+    "status": "BOUNDED_GUARD_PASS",
+    "state_sha256": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+    "target_sha256": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+    "predecessor_sha256": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+    "pairs": [
+      {
+        "case": "depth",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ],
+        "diagnostics_target": 0,
+        "diagnostics_control": 0
+      },
+      {
+        "case": "scope10",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ],
+        "diagnostics_target": 1387,
+        "diagnostics_control": 1379
+      },
+      {
+        "case": "scope11",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ],
+        "diagnostics_target": 0,
+        "diagnostics_control": 0
+      },
+      {
+        "case": "mode",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ],
+        "diagnostics_target": 0,
+        "diagnostics_control": 0
+      },
+      {
+        "case": "pending",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ],
+        "diagnostics_target": 0,
+        "diagnostics_control": 0
+      },
+      {
+        "case": "onboard",
+        "cpu_live_stack_equal": true,
+        "other_wram_equal": true,
+        "used_stack_difference_offsets": [
+          "01F11",
+          "01F13",
+          "01F14",
+          "01F15",
+          "01F16",
+          "01F17"
+        ],
+        "diagnostics_target": 0,
+        "diagnostics_control": 0
+      }
+    ],
+    "limits": [
+      "Authentic native matched-contact PC snapshot with explicit initial guard-byte edits, not normal-world reachability of busy states",
+      "No CPU/PC/event-outcome edits; execution ends at original fallback boundary"
+    ]
+  },
+  "regression26": {
+    "status": "BOUNDED_PASS",
+    "fixture": {
+      "status": "UNVERIFIED_BOUNDED_NATIVE_BOAT_FIXTURE",
+      "parent_sha256": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+      "output_sha256": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+      "bytes": 2097152,
+      "hook": "01:98CB",
+      "payload": "21:E700",
+      "payload_bytes": 201,
+      "labels": {
+        "scan": 2221918,
+        "free": 2221938,
+        "next": 2221939,
+        "handled": 2221998,
+        "fallback": 2222010
+      },
+      "new_ram_bytes": 0,
+      "changed_original_offsets": [
+        "007FDC",
+        "007FDD",
+        "007FDE",
+        "007FDF",
+        "0098CB",
+        "0098CC",
+        "0098CD",
+        "0098CE",
+        "0098CF"
+      ],
+      "limits": [
+        "Historical Unit9 architecture, not Unit10 production approval",
+        "Hook requires native matched active vehicle3, mapF4, BF0, B8=2, depth0, inactive scope",
+        "Existing return resolver retains9-slot boundary; full choreography and normal-story journey remain unverified"
+      ]
+    },
+    "results": [
+      {
+        "name": "accept",
+        "kind": "accept",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 284,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 2
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "3c6c00321bae2e9dbffbbc2a05c354da35b56becc700a9240cdbba675850ec82",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "decline",
+        "kind": "decline",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 194,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 2
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "d3fe0bb7576b0eeea4483e6aa2f82c505c1a5462f745e4ec49a32bb6ed3df5e7",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "free9",
+        "kind": "decline",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 194,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 2
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "d978dc3f4f9b8249472e3e1af944db3bbbcef0b5459a9fc3e6f177b9e09b2971",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "free8",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "ac775b6f2d8e2633119d3e2d09125893b72ca02ae3f2e2a6d122697d6d8f0e5a",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "count0_free9",
+        "kind": "decline",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 194,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 2
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "2e993363def52aacc746a31d302ad50fbc1d31f4a80a77151e9fa15eaba56519",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "idle",
+        "kind": "idle",
+        "status": "PASS",
+        "result": {
+          "result": "BOUNDARY",
+          "frames": 192,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "5A20",
+          "waits": 2
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "6bb78fa9b40aa399cfdbce3b42f6a89c3db649035015055ef3d1911df79b77e5",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "stage0",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 0,
+          "flagbyte": 13,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "9b7573d3ff872c42bb1dd3cded190d46f2e5396f71f92477e16c453c41d0b199",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "stage2",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "c8dc875f4661cb66edbc9d9282480aef85f12a6dd28fea237d9b1602307386d9",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "stage3",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "45a7e9fb770bb32e2e6832ac186ed807db54c3b7757303b641a9726a6fb252cd",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "stage4",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 4,
+          "flagbyte": 77,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "482093c5c932c11d6329aa4e1557ffb093ebdce2c279bcdce13b5c013ddba429",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "stage15",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 15,
+          "flagbyte": 253,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "339b30d1bf236a91739f1f8f55d23716362660ed8719d636fbf9356e0414b73c",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missing26",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "1a8babaa4cc5f1ea5bd8a32a32066d74ba274598fec791a5d92254e4e3cf511f",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missinge0",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "9b0eb79360608a556691a9982c989273900f1a0a8982de0327f7fb381572f90d",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missinge1",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "ef317b5999ac43e7393769404973468cd1993b05ed3ae46a919648daa6baecf1",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missinge2",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "9ee11eb5a7ee9ac7f4e3fa90bfe653a7de420821caab80214d134ade477da2da",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missinge3",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "b381642a79cde69bdb9b9eba865b4f628b8465317fb6d96323a1d4eef1737b68",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missinge4",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "ed59cbae82e37f78ffd55817ececcc6c6b71a63e8a0c45860593ee95ed7c11eb",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missinge6",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "cd991a5ab30eb53fbcfa75e97a57f951be332b2acc695b735988b13fcba854a1",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "missinge9",
+        "kind": "fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 150,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "4c39e216176d4eb654f5d08d93b10fde9970a783d5469a49512ab3ff6deb36fb",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "equipped",
+        "kind": "accept",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 284,
+          "pos": "754A",
+          "map": "F910",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 2
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "2e8f0f673aa7a4efc0bddb638ebeee81fa8ec7fb22b06a47191df89d89196548",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "return9",
+        "kind": "return",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 270,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "dc23b3abe35ba7bb86609a8a059a9cfbdb54db7f3c6150b29a4c4016e5ea93d4",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "return_free9",
+        "kind": "return",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 270,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "4e5ee6df9b3b28b678c711320bcd5444358bfe4e1c816887a2b0b08fdd1b13cc",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "return_free8",
+        "kind": "return_blocked",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 270,
+          "pos": "2F34",
+          "map": "F400",
+          "stage": 2,
+          "flagbyte": 45,
+          "scope": "0000",
+          "waits": 1
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "4fb996ac946fde55ccba6fefc7046f25516c58d932b7315219e32f625ea34449",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "return_count0",
+        "kind": "return",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 270,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "a09dbb61b78186d82bfe5accbeef6d4c909dc78fd905f8f96e638839c0a63df3",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "return_stage1",
+        "kind": "return_fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 270,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 1,
+          "flagbyte": 29,
+          "scope": "0000",
+          "waits": 0
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "8cd1c63b3ee84983750997f1caacf4985c2d88aff45fd8b786809112a78f87b8",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      },
+      {
+        "name": "return_stage3",
+        "kind": "return_fallback",
+        "status": "PASS",
+        "result": {
+          "result": "RETURN",
+          "frames": 270,
+          "pos": "424E",
+          "map": "1500",
+          "stage": 3,
+          "flagbyte": 61,
+          "scope": "0000",
+          "waits": 0
+        },
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "e1ecb709b5c9f279cea0ab4a132882fbd9c81c109461b8f5e88644bace908e67",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        }
+      }
+    ],
+    "limits": [
+      "Return event is explicitly requested; ordinary boat contact is not proved.",
+      "No full WSC actor choreography, normal SAVE/LOAD, or production integration claim."
+    ]
+  },
+  "landing_reproduction": {
+    "status": "BOUNDED_LANDING_REPRODUCTION",
+    "results": [
+      {
+        "result": "BOUNDARY",
+        "frames": 130,
+        "pos": "2645",
+        "map": "F490",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 0
+      },
+      {
+        "result": "BOUNDARY",
+        "frames": 320,
+        "pos": "1C31",
+        "map": "F490",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 0
+      },
+      {
+        "result": "BOUNDARY",
+        "frames": 100,
+        "pos": "1D31",
+        "map": "F490",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 0
+      },
+      {
+        "result": "BOUNDARY",
+        "frames": 100,
+        "pos": "1D31",
+        "map": "F490",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 0
+      },
+      {
+        "result": "BOUNDARY",
+        "frames": 110,
+        "pos": "1F30",
+        "map": "F490",
+        "stage": 2,
+        "flagbyte": 45,
+        "scope": "0000",
+        "waits": 0
+      }
+    ],
+    "landed_state_sha256": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+    "landed_ram_sha256": "9676ed3afd85eb67e7897e5c6b9ae3889d44f6d9e87a1c43653d1c74e9cdb9ba",
+    "limits": [
+      "Historical magic_v3 with pre-existing artificialB8=2 setup; not accepted story progression",
+      "Blocked shore/torch segments are retained only to reproduce the exact tested input identity"
+    ]
+  },
+  "runs": {
+    "native": {
+      "blocked8": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "2c5391589c7714c9cdfb817a7620b5572d61d56e10a2a162ed09775a6be3a891",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "a40bf834991893dce584b68d8089c0d9a0b11fd0251d5f3f92ad2993efe0ec25"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "de6ebc9a9fe09718c354e9cfe45fe2fa70c9e9ddec6a37cb5f7f93ebe916a100"
+          },
+          "final.mss": {
+            "bytes": 128277,
+            "sha256": "d125cab93c75039e46036d982d3d701f144bbfd7afded6fe749547f2dd757831"
+          },
+          "trace.tsv": {
+            "bytes": 1136,
+            "sha256": "bab1c62cb751363e598be4c2ff8d2538031c3721c0b700bcb2306ff15b794430"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "bf16af63fa7dc84bb1ac67d0243db264eeb27d7cef5545f2b727193a3dc92fa7"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "blocked8_walk": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "a1f1da3ab2a25d0c9729ac3bb25cfb70818139701c2d0aa67f6b253cf844a945",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "a40bf834991893dce584b68d8089c0d9a0b11fd0251d5f3f92ad2993efe0ec25"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "c9f797917c1ff460365947ba7f127cbba6b5248e5e1a4fdcb64203b374fe03a1"
+          },
+          "final.mss": {
+            "bytes": 127875,
+            "sha256": "47796d497468ea8bc4418f766dea5e9cb2f9f1ee00a330b9b63c001bc8392d9a"
+          },
+          "trace.tsv": {
+            "bytes": 1298,
+            "sha256": "399d79593c104a11d20ff23a5b3a6b4d3cf7da9ebbdcedefe0b96c71bb72c281"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "2fcdb497d11c9715f0dfbd518ee51f125c3e049b374d2add9dec205db65cdf47"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "no_a": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "137483eb75ec26ea7b8157c90b6946ab1c42d5295444a8d6c17cb86c1d38f70a",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "60140b46a3cc79f1dd5b4c4becbd14e5853776d01583d3a51aac229df6ed253d"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "b03dbb066fc6fd087768c081ca9a550868141c42a1a3e1ddf2b074acc2f1d6d7"
+          },
+          "final.mss": {
+            "bytes": 128278,
+            "sha256": "a49dc92a671453bd396a352bcedc36d5fc7b4fa69d1430a93c9812ae39508104"
+          },
+          "trace.tsv": {
+            "bytes": 643,
+            "sha256": "4502d5b0cfdb09207b274d749453763678cbebf53b91fe9a98d8677fe666b57f"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "bf16af63fa7dc84bb1ac67d0243db264eeb27d7cef5545f2b727193a3dc92fa7"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "off_front_a": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "64c4878973f4a653e89f053bcfd92adfd97a2e33bccacdc8883618d112516417",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "60140b46a3cc79f1dd5b4c4becbd14e5853776d01583d3a51aac229df6ed253d"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "b07a69ec581e1cc8d68b509854f7f184cc7589c732a935526a6fd7b02f218760"
+          },
+          "final.mss": {
+            "bytes": 128096,
+            "sha256": "1455a4ea453e9d03dd6d42f8ca308b7a78fbb53606fb3f2faae6ceca042c70c0"
+          },
+          "trace.tsv": {
+            "bytes": 811,
+            "sha256": "3e454e467055c6467b81b4a13ea92c564ce83f215034b1b53056f4fb64bdea46"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "0e2ebfa0ec95e8af896ae2fa82491a0ba151a2ff294c38804b2a463a23d7869b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "othermap": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "6cf28cd198d72b2c9f2a8b5b7e75c6bdabd6a343693a216f52dc0628cbfbb42c",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "39c0f41ee520f05e1edccb1c5f7d1250046b2698e9c41754399bac12424a6841"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "32ed0554fabc26d14b0101b41dab7bc9df6a04e32ceab95e9be2bf944efae5ad"
+          },
+          "final.mss": {
+            "bytes": 127955,
+            "sha256": "512df09971b695df25d4e0437a8647f2685a2eae8159c2436967708d26e0ee9d"
+          },
+          "trace.tsv": {
+            "bytes": 1636,
+            "sha256": "811ece41a8857c7cb556ec41718258e7577a1ef698dbd09ce793111ee7ec5963"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "eb956ecc09a68c0f0c3929abf7a168ca5e278bd9f1e89be93c227544f17ce729"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "othermap_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "5c416543cdbedb45ad38bf1effe6a0b8bc43dbd0a1be158ed1ee522b9f5510f1",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "39c0f41ee520f05e1edccb1c5f7d1250046b2698e9c41754399bac12424a6841"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "32ed0554fabc26d14b0101b41dab7bc9df6a04e32ceab95e9be2bf944efae5ad"
+          },
+          "final.mss": {
+            "bytes": 127960,
+            "sha256": "aa471f6ffa53fbf468ca1f43858b88c120c2bbdd0909945eece4318a3013993b"
+          },
+          "trace.tsv": {
+            "bytes": 1474,
+            "sha256": "7c7cc21bc752c0df8f3593d61a0f6ad4096f49d1a2958eb6ac72e87c8a614458"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "eb956ecc09a68c0f0c3929abf7a168ca5e278bd9f1e89be93c227544f17ce729"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return9": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "9f1a4c7f362216e65e319b6cc3235d51c78ef8368f8a6f38f272c651b1bfa78d",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "c89ea9f0983bb0281b068ca4f03cf75b482f4ae938b7666d71e96732596e456e"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "514e1b1bdc2e5184df6a6917f0aaf1cffcdc12a5abc9ed9468e3976405544e8d"
+          },
+          "final.mss": {
+            "bytes": 127681,
+            "sha256": "32225d10a182429006be63ac849ed53b3e52b81afade01360148acc05e6b2951"
+          },
+          "trace.tsv": {
+            "bytes": 20999,
+            "sha256": "8380b458ec6da8c31e2c52974beb349a504c780ab6e25295bba6dec47b1d6f2f"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "e8a46aec40f5a3295e4712338113f2547de7ad44c9f0e9b0558433666ac1c147"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return_count0": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "8fb248940889b620b8f8cfe7ef541f0773c1211c30eb549914437e1c3f82df89",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "75cfe0d59ee93725d32517ea92ffdf46f1baf20b4e6491e8497efd6aac304d78"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "514e1b1bdc2e5184df6a6917f0aaf1cffcdc12a5abc9ed9468e3976405544e8d"
+          },
+          "final.mss": {
+            "bytes": 127681,
+            "sha256": "939f1bd4a15025797d68cb9a7caf89573fee70cf43abab832da1337e69e5e816"
+          },
+          "trace.tsv": {
+            "bytes": 20999,
+            "sha256": "8380b458ec6da8c31e2c52974beb349a504c780ab6e25295bba6dec47b1d6f2f"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "e8a46aec40f5a3295e4712338113f2547de7ad44c9f0e9b0558433666ac1c147"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return_held_a": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "c8ce7991ed15b04c0c010067e495cb50f8d6a18391eb8da678d4f87ccaab62d4",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "60140b46a3cc79f1dd5b4c4becbd14e5853776d01583d3a51aac229df6ed253d"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "8c935ca5f867c0b755d2e89c45088f742321b4de44850fcbfb970cc281a9d2f7"
+          },
+          "final.mss": {
+            "bytes": 127683,
+            "sha256": "7c4a4971790b9b91bcd5b2f1990d16f10c4e99545fd16064cef3e5bb6e080e01"
+          },
+          "trace.tsv": {
+            "bytes": 20999,
+            "sha256": "8380b458ec6da8c31e2c52974beb349a504c780ab6e25295bba6dec47b1d6f2f"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "e8a46aec40f5a3295e4712338113f2547de7ad44c9f0e9b0558433666ac1c147"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage0": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "0572a9f8d2ba12f318d118f544b54bde67db00f04300beae26fe151df6290810",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "b1f3a141597acfe12fc986c742f9cf4ce57cf86d33f28df08d48f44ab3d5ce59"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "2dd69c73fc87a01468755158d6a39cf6b7520accbd2336a04300083fad0b2212"
+          },
+          "final.mss": {
+            "bytes": 127955,
+            "sha256": "a1b7967d6cb0d96e3ef97f3b6451d6b3eb109f183b60b5a08653ddc779e004c6"
+          },
+          "trace.tsv": {
+            "bytes": 1636,
+            "sha256": "87fd1c871e2143fae841bf01cfd4061872a9362da94ea5fc03433a02b90a2040"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "2bc8cda123d23e11501616aab5ef7285aad4f705416e22c6eb08557d3325bb00"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage0_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "5a727afd350218f9175a8071fafd617737647c74ccc915f5334af2fc3fd521b9",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "b1f3a141597acfe12fc986c742f9cf4ce57cf86d33f28df08d48f44ab3d5ce59"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "2dd69c73fc87a01468755158d6a39cf6b7520accbd2336a04300083fad0b2212"
+          },
+          "final.mss": {
+            "bytes": 127960,
+            "sha256": "396bfdfadc56964d5efac2aae99e5850de684a76ca63d86066dc695e03a6dd60"
+          },
+          "trace.tsv": {
+            "bytes": 1474,
+            "sha256": "4620528c1504717fcc9d7af6e6b86de785ad76cb7c7faa9080f9730584d33500"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "2bc8cda123d23e11501616aab5ef7285aad4f705416e22c6eb08557d3325bb00"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage1": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "0b98fc8144c69596fff2da77252d65acd71841b4a04d1f5a8c84fe38ed5f8fcc",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "f6f9ea5958e1be35f1303eed580beb6b398849fd53476d851f73ae79e6f37182"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "85282afc4ddc7c27cca77c977b47820dddc9eb02a0e7755c96b126612bac2eab"
+          },
+          "final.mss": {
+            "bytes": 127955,
+            "sha256": "814b07007e2d296169d04629dd355e1f1a3e89778f4f207d7bf1e244ea487300"
+          },
+          "trace.tsv": {
+            "bytes": 1636,
+            "sha256": "50cce30cb620020490a86e9b8eecddfd467b07d8ef2802c277e9f1bbd0ce412a"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "ca479a5ea18cd1a13ff0528074effc77c94dbe7a831e1c7ad624a022ec8ff8c1"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage15": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "877a3ab3f991ef380b128fd9d3f105c67b6647faf3543bfe79a7f5e4a2b95e94",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "5429b276c4f9b0e299746fba168ed5170d620ed1cd40c9771afd26e1bf75d459"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "42942c5748f8ba0ac7e548b6710379bac1011c6f011ef3b45666f5d61d831d73"
+          },
+          "final.mss": {
+            "bytes": 127955,
+            "sha256": "b3efbc8ea0d44cecb7caadb2a4a14cd63d0b8fd77a2f099802327383078c2fd4"
+          },
+          "trace.tsv": {
+            "bytes": 1636,
+            "sha256": "98fad2205d258126f65a4ec1bb1e3064b224e0f6340a8b82f15f73332264a3bf"
+          },
+          "result.json": {
+            "bytes": 112,
+            "sha256": "778320f3887da785ee75c6d2b733eb09867e87382a8c21b8c9f2d044a92f0afc"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage15_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "69cb18d6e145c14c32b0c9e4c51dce6034998aee598af5ceeda2e2602b850713",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "5429b276c4f9b0e299746fba168ed5170d620ed1cd40c9771afd26e1bf75d459"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "42942c5748f8ba0ac7e548b6710379bac1011c6f011ef3b45666f5d61d831d73"
+          },
+          "final.mss": {
+            "bytes": 127960,
+            "sha256": "7c9bee9491d458a95073a1423b5b1e9c0cb2ff65bc2cbf54f31c1556ca2aa574"
+          },
+          "trace.tsv": {
+            "bytes": 1474,
+            "sha256": "c1267168e02bfc560333131a4b4673f75d52d028c2319595af70c582476fad58"
+          },
+          "result.json": {
+            "bytes": 112,
+            "sha256": "778320f3887da785ee75c6d2b733eb09867e87382a8c21b8c9f2d044a92f0afc"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage1_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "8be9415deac7daa3e87ee2473289793f80edda8623415763ca0bf983a8d11486",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "f6f9ea5958e1be35f1303eed580beb6b398849fd53476d851f73ae79e6f37182"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "85282afc4ddc7c27cca77c977b47820dddc9eb02a0e7755c96b126612bac2eab"
+          },
+          "final.mss": {
+            "bytes": 127960,
+            "sha256": "87c55fee469fc16cf4d1f8354909291daafd5a2ed313ef20296aa30a2bc14f44"
+          },
+          "trace.tsv": {
+            "bytes": 1474,
+            "sha256": "a5d23e51894af91493b50eed8dbb26938f1244def22c9c55a2f9ce9289961601"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "ca479a5ea18cd1a13ff0528074effc77c94dbe7a831e1c7ad624a022ec8ff8c1"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage3": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "60aaa8fa0e2107835c98f1a33a7db236482e53a9853ed122f3bedf43d59dbb0f",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "c97be521862e8a4a2902d6dcb3cdff42e145f9df82ebcdcd734d2f56d8c84cc0"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "5520e08b13c042542d00598d817ceef05451a0349d315fb04ccb3899a256390c"
+          },
+          "final.mss": {
+            "bytes": 127955,
+            "sha256": "fcc471f50f889c171526c56bd52c70811a9527d06586e35a5f298855fc6b2320"
+          },
+          "trace.tsv": {
+            "bytes": 1636,
+            "sha256": "2d9c1e17354c9bfdf2071471f4b7552c2657dae701d1c56d403b5b8157ae72ea"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "d3c91525a188a67e04b4522c6e0dc95307bbe895f660b8515aee3a9a9a27465b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage3_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "c5de277d7434db80498e77d001367049689785c973968c8edd486d7585c2f184",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "c97be521862e8a4a2902d6dcb3cdff42e145f9df82ebcdcd734d2f56d8c84cc0"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "5520e08b13c042542d00598d817ceef05451a0349d315fb04ccb3899a256390c"
+          },
+          "final.mss": {
+            "bytes": 127960,
+            "sha256": "82b5f903f012540e6eca67ab1a1e885416ae464ddb5020ebd6888aeb85ab201f"
+          },
+          "trace.tsv": {
+            "bytes": 1474,
+            "sha256": "55a880d2c615d452c0e03435702c2d38a3f4d85a5d813d1e0d9bfc9e018b0303"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "d3c91525a188a67e04b4522c6e0dc95307bbe895f660b8515aee3a9a9a27465b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage4": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "5a6db99cba1a888aa02f9b0d1fbfbd7d2aa446b1e291a77258111da0aafb86d7",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "ae1186664502fa4a8f23c0dfe85ca6a111eedd844f86c4feb7943b298b480a7c"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "3f5e74a52692e13ca4628e066d4688437304de54018d47e2677c3b7bce3e692e"
+          },
+          "final.mss": {
+            "bytes": 127955,
+            "sha256": "bddfdefecdc7e24224a481ba3d8d93588db7001a95f4d7776dc31aaf8fa9ffc9"
+          },
+          "trace.tsv": {
+            "bytes": 1636,
+            "sha256": "c606168b22af14a1197a3b4b8c04262377ae5ce9bbb8469f3235121911477aa2"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "10dc3a3b22620fe6a87faee12d8534430b228fbf77892a45e306468f2b7b732f"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage4_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "22c66dfbd1040b3cf7ce7c2492b085d430304fec15dd97d966caee1b144eb269",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "ae1186664502fa4a8f23c0dfe85ca6a111eedd844f86c4feb7943b298b480a7c"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "3f5e74a52692e13ca4628e066d4688437304de54018d47e2677c3b7bce3e692e"
+          },
+          "final.mss": {
+            "bytes": 127960,
+            "sha256": "06cae7da6015f28bb6ff2723420f953a5a5d6eecb1680d1670d084f30e41b2c1"
+          },
+          "trace.tsv": {
+            "bytes": 1474,
+            "sha256": "494462b18ca6623f423e79c51c8ac7f2b19736e7a9a0fa38921fa54efc0982e4"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "10dc3a3b22620fe6a87faee12d8534430b228fbf77892a45e306468f2b7b732f"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "vehicle1": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "f3693752916e3fc3774da3e57d7548a0e89ee62d6e535ef3ef2ecf1beea966fc",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "fcb0583c5764cbd13c0b906e2a10843263c945a87a2020ac25458db224ca439f"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "2dd4d32aa2cf31f0ec4a2aaecf7cc71371fb5c84582d967e378fca74c675acbe"
+          },
+          "final.mss": {
+            "bytes": 127999,
+            "sha256": "436e1a6c18d479fb90d40decf2a46968529a326ec917def12d16c097b554f4f1"
+          },
+          "trace.tsv": {
+            "bytes": 1636,
+            "sha256": "c85769c650147c76042cf5d145d546b2862e577dc278b8d0d9f2e75ddeddc102"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "cdbb8d8a8c9b97fbe7fa8a711311df6f00ad8c8d43631068634a01e77465734f"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "vehicle1_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+            "job.lua": "0141599ca901ee18958abb899c2f820ca9ce8be36b64300fd98ffa0f57e6e1ee",
+            "final.mss": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "fcb0583c5764cbd13c0b906e2a10843263c945a87a2020ac25458db224ca439f"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "2dd4d32aa2cf31f0ec4a2aaecf7cc71371fb5c84582d967e378fca74c675acbe"
+          },
+          "final.mss": {
+            "bytes": 128004,
+            "sha256": "71099b5aa80a2022471a331c01de5e64289392275186f1120c65465b501058d4"
+          },
+          "trace.tsv": {
+            "bytes": 1474,
+            "sha256": "e62c23a6fe80ee7076eb17db67c22cb19d5b1c5337578f4aa9dc1754ca73d834"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "cdbb8d8a8c9b97fbe7fa8a711311df6f00ad8c8d43631068634a01e77465734f"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      }
+    },
+    "guards": {
+      "depth": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "08379e7dd98b9eb215961b6aec69ae5428a64920677e564c609390d9bb40f234",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "2ae75ae994052337028f4a1ac2387d4736ff293a47b7151726972bbf31f67094"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "d0c1b811eb122048772675f340a30c3c35b26f587d81710efc536fcea5aea51d"
+          },
+          "final.mss": {
+            "bytes": 122290,
+            "sha256": "f58af53666b9aa9b5f94bd0d34e8627f6e4cfcde3291aa1524140a662943bbf5"
+          },
+          "trace.tsv": {
+            "bytes": 662,
+            "sha256": "784b5b822acfabb87e4ca138202f66183bd1ab032581c72da1965a17985cd175"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "depth_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "d7bdb63ded9ffe3e38839e1e2345c92ac93a4b791950d1b2be6ebc27f7af4ad8",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "2ae75ae994052337028f4a1ac2387d4736ff293a47b7151726972bbf31f67094"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "2ae75ae994052337028f4a1ac2387d4736ff293a47b7151726972bbf31f67094"
+          },
+          "final.mss": {
+            "bytes": 122299,
+            "sha256": "0b20b959c6587873c7c273e05a344ba66e6df7fecbb6067a60eb2d75552399b9"
+          },
+          "trace.tsv": {
+            "bytes": 501,
+            "sha256": "c20f008712b9adf26b6ad59a9189090914569b9709669a1e036771e475affa57"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "mode": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "f958883b881aa1b141f7d52265ec68b5d4ee08e340fd7751eba2ea2981d8a3d2",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "82408102bbeeb2c2947cfd10e75ec719cfee7440dc6ec28b738bd1e34bbdfa5a"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "c6afef081d69009b14c1b8f1bf96744c1f6c9de6f138a3e073423b4ce92ac3ca"
+          },
+          "final.mss": {
+            "bytes": 122297,
+            "sha256": "99e1c6026d8a8ea02b3fd547a012685e58f419645fd6a6b73c26ae5ed0e91479"
+          },
+          "trace.tsv": {
+            "bytes": 662,
+            "sha256": "affbf9275a365eefee481ab36e67ce69eb332fa69fca18a78ad82f8e889c248a"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "mode_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "c7d7aa0b9494b1709a195b4258c2b89b440bbbd16e08b7d20bc4818ae167edee",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "82408102bbeeb2c2947cfd10e75ec719cfee7440dc6ec28b738bd1e34bbdfa5a"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "82408102bbeeb2c2947cfd10e75ec719cfee7440dc6ec28b738bd1e34bbdfa5a"
+          },
+          "final.mss": {
+            "bytes": 122302,
+            "sha256": "44121e0eed07c9e2be2024448956f1fbbf5b4d27e3ef740bc03004f27ebd3847"
+          },
+          "trace.tsv": {
+            "bytes": 501,
+            "sha256": "b13e27a6b6db03088e40c2cb8c5028f41a521dbde236a9f81037576dabda0075"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "onboard": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "c195eb0f3499b46f72b760049a7c50c1052fc81bace2dcd6df8d773e43ef0c9f",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "d0dba5c8955e50beb8bfcfa0db943b9e6492ea443c38563c4b19d1bb7e34659b"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "609e54ea425e794aa3d390509b75e79249f08c8ba6158e28001d89f1bf8bb52a"
+          },
+          "final.mss": {
+            "bytes": 122286,
+            "sha256": "3afe98f56952540f0b6ce920992101b64d12f6b6700c1a857eabcc34db0554f9"
+          },
+          "trace.tsv": {
+            "bytes": 662,
+            "sha256": "b2aacd7e87013629e2cd2c215fa97316dc352512151b2756baf8bacd4eaa2a69"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "onboard_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "8dae67c94e0cfd748afab0b262ebff447b32feb97e1fabc81aa42aaa7388d0a8",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "d0dba5c8955e50beb8bfcfa0db943b9e6492ea443c38563c4b19d1bb7e34659b"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "d0dba5c8955e50beb8bfcfa0db943b9e6492ea443c38563c4b19d1bb7e34659b"
+          },
+          "final.mss": {
+            "bytes": 122295,
+            "sha256": "d59588b2d0c345e91e2606ac10278d1f0666e661f4c9b084c82fd6b9b5c7cb3a"
+          },
+          "trace.tsv": {
+            "bytes": 501,
+            "sha256": "3103affdf19b5c23e132e8f8136777d6e0512faad154623dfafc5cb283715ee1"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "pending": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "0ab166b06a3bfcbaeac1171af38ce68e2f1072d7b1a02571b213c8ebc379ca58",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "4d3269271064115e71c2a282a82353183d8e1afe63ffbfef79ed20bb969f4c05"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "78a9eb34437b54bc502f1646019742ed50a1478d066438add3f374d74968a994"
+          },
+          "final.mss": {
+            "bytes": 122306,
+            "sha256": "14abd1c3accf9b52281c2e3e22133c0695494d4ed7f9a39a1ee3e6f2adc85861"
+          },
+          "trace.tsv": {
+            "bytes": 662,
+            "sha256": "eaac5752847b7bc16d197263f9532ef6c168e49bf6536a715bb3c4db0bd8515c"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "pending_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "4df04839b2d2db2c09fb9dfa4a09133cff7435cefa30be0667bfb18403734664",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "4d3269271064115e71c2a282a82353183d8e1afe63ffbfef79ed20bb969f4c05"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "4d3269271064115e71c2a282a82353183d8e1afe63ffbfef79ed20bb969f4c05"
+          },
+          "final.mss": {
+            "bytes": 122301,
+            "sha256": "dc698a2fa8f658b0dc32247051f0efb5cdf31e2ad220075eb1f2788e38c27a0d"
+          },
+          "trace.tsv": {
+            "bytes": 501,
+            "sha256": "b63f13eaa956d40f6f73c888936f02261bfabc58220bb6172022aed46b510ecf"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "7528a2fedcde25498a7d1d6b985a74d46ca7b1bb80946197fb628028a997c348"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "scope10": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "491dc81bc8cbe0beee9695ea711775329c7bed6b3a6b956991f1629836750395",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "8145a70c2108862cbce7e571fd9b7777504790daa2f4ebbc3ed49d5d9c57d57d"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "26fb429fea7a87adfeaded57a514ef5de384a3d953a6fb10bafdc55959d06f33"
+          },
+          "final.mss": {
+            "bytes": 122314,
+            "sha256": "5d42979efe555f4130ffe583541abd0892280101bd04f8f5199ece6c9014483b"
+          },
+          "trace.tsv": {
+            "bytes": 662,
+            "sha256": "35f31e48164730675b1d1c0c0babdc7240c3181037dce267559601660d803412"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "26e8d62908858f0a509bf838daafc47a5eccf195af3fbd32bccfe9d3dc8cb003"
+          }
+        },
+        "diagnostics_uninitialized_reads": 1387
+      },
+      "scope10_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "b4bd5d797a3656f49644d0fb91e67ffebf595db670838e25167cf8b36bf1f15f",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "8145a70c2108862cbce7e571fd9b7777504790daa2f4ebbc3ed49d5d9c57d57d"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "8145a70c2108862cbce7e571fd9b7777504790daa2f4ebbc3ed49d5d9c57d57d"
+          },
+          "final.mss": {
+            "bytes": 122305,
+            "sha256": "65ea52f32120e29668fdb141837a812ec64508c2da2ad7d242484d21c6db35bb"
+          },
+          "trace.tsv": {
+            "bytes": 501,
+            "sha256": "3d63f1e1342279a412071528c2dd6e0333abc846cbbbc1504cb97591e1ce2c32"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "26e8d62908858f0a509bf838daafc47a5eccf195af3fbd32bccfe9d3dc8cb003"
+          }
+        },
+        "diagnostics_uninitialized_reads": 1379
+      },
+      "scope11": {
+        "identity": {
+          "inputs": {
+            "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "40a3e873ee7c858168b91ea45256d0ca2edfe1e9c3129024a9b54320736a03cb",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "626d48797fc455aa44b37e64292022b1ecd551e8277864b7f210dba449cdbbcf"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "cd05a6a3ec20fec18cd963c9d4d432ec69d22f41be1863199ef9c896a566cb85"
+          },
+          "final.mss": {
+            "bytes": 122313,
+            "sha256": "974ffdeb59e6334cb3c22f35fc14e43e86c42c341ee139653a058192d62c69cb"
+          },
+          "trace.tsv": {
+            "bytes": 662,
+            "sha256": "6359d80cb1965451e1a7b8f0484c83aa165b8abecc45d745f0578ed8dbf15572"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "8fd2e9982aa0b3ea6cee1cf8607770e3030fce758b768a8bdad75421f92c1ca2"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "scope11_control": {
+        "identity": {
+          "inputs": {
+            "predecessor.sfc": "4164eb27a9e0dbd8c9deff64db52aeb052580602c5ddae7c57b7118a9d7d6a9b",
+            "observer.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+            "job.lua": "6c9c7cbcf1895bc31a1764c2f5b6349640efd4d9e5eea7d1df157ec91981b95b",
+            "boat_match.mss": "d4db4f3ebad38e8c8f9a0a210eca69890eda41aef6f24b54fc345b9410a2cd80",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "626d48797fc455aa44b37e64292022b1ecd551e8277864b7f210dba449cdbbcf"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "626d48797fc455aa44b37e64292022b1ecd551e8277864b7f210dba449cdbbcf"
+          },
+          "final.mss": {
+            "bytes": 122305,
+            "sha256": "62a0595dc7afb3b436f9c0ed786e582d77792f14c27b29e0d2b424380a8068f3"
+          },
+          "trace.tsv": {
+            "bytes": 501,
+            "sha256": "41c08d9bef5ff396bd4a1ec1ed5d95453fbaba62c1b705af5d4fd63d8a40a6dd"
+          },
+          "result.json": {
+            "bytes": 117,
+            "sha256": "8fd2e9982aa0b3ea6cee1cf8607770e3030fce758b768a8bdad75421f92c1ca2"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      }
+    },
+    "regression26": {
+      "accept": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "3c6c00321bae2e9dbffbbc2a05c354da35b56becc700a9240cdbba675850ec82",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "317659cb2f1c96b7ad0acecaa85deab4f0d60e266f2e9bec4c224ebb81e98cbb"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "d8f1e156ed98a4bdb3ab93b333acaeedde206501e8311adb6915d9b13b917615"
+          },
+          "final.mss": {
+            "bytes": 113487,
+            "sha256": "fd5d1ddb48b13f96486ab589bd879c0263011fcfd60bfc270a6a148013791638"
+          },
+          "trace.tsv": {
+            "bytes": 47903,
+            "sha256": "e85b6fd261dba1c8b584812a6b9ae427faa851e481212f7f530c2a76da2b720e"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "4ca52705e71acfb8109d7cb5181b6df680e3a367515f0316504a2b60956d0781"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "count0_free9": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "2e993363def52aacc746a31d302ad50fbc1d31f4a80a77151e9fa15eaba56519",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "ddb7570e223bad01631a179ec133e2a8fb1dfaa7479f93efb792da4d64c65dbe"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "686854631831bf65421229ce6acb93737899b46654e7407377f2ab93cd89d1fe"
+          },
+          "final.mss": {
+            "bytes": 113584,
+            "sha256": "f271b8a65438aec278dda3a9038aa3b54b41b25881dcc4bf1ad29b9e69decc95"
+          },
+          "trace.tsv": {
+            "bytes": 24938,
+            "sha256": "feb304be00d70e202e049c1e5c888a2cd4a9eaa39570885f364f63a6ae4be592"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "9d9992ab5f250ca11de165ad2fe8d7b3892601f88f4056015fb22e58977554ec"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "decline": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "d3fe0bb7576b0eeea4483e6aa2f82c505c1a5462f745e4ec49a32bb6ed3df5e7",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "317659cb2f1c96b7ad0acecaa85deab4f0d60e266f2e9bec4c224ebb81e98cbb"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "58e3cd7eba184510e7bb3c36433e7be75a359a4abd043309c9c8eee1060646b7"
+          },
+          "final.mss": {
+            "bytes": 113584,
+            "sha256": "00d9ec821ac59a3be41d8004877ac93f0ad0a27bf5c86428229a0c5ef448ae48"
+          },
+          "trace.tsv": {
+            "bytes": 24938,
+            "sha256": "feb304be00d70e202e049c1e5c888a2cd4a9eaa39570885f364f63a6ae4be592"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "9d9992ab5f250ca11de165ad2fe8d7b3892601f88f4056015fb22e58977554ec"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "equipped": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "2e8f0f673aa7a4efc0bddb638ebeee81fa8ec7fb22b06a47191df89d89196548",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "f865c88fda68229915d62f878c04c700c90035fc47f42f6213ac4215a6b377bb"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "ac466524871e952c39ad5c4ab352127fc3712219c03fbd4a625e0f6d578f686f"
+          },
+          "final.mss": {
+            "bytes": 113486,
+            "sha256": "199d8a8d12563e04c29e06b1dfb7a3b8ada38fc2f04d4a7e3ecf54d7126ad3b9"
+          },
+          "trace.tsv": {
+            "bytes": 47903,
+            "sha256": "47342a1c1e7bbdf9d86e8f66d62473487d3817fb22e03336f1eb6db46fa6fb8f"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "4ca52705e71acfb8109d7cb5181b6df680e3a367515f0316504a2b60956d0781"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "free8": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "ac775b6f2d8e2633119d3e2d09125893b72ca02ae3f2e2a6d122697d6d8f0e5a",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "05a8272b63d83ecaaf1214796d0022c99cca79ad699ed2c1dee1d09ab8d6641b"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "60adb34b2c135c0d4ee63ece6a7b8aeb388d6acf3371e40e047d3f0de52ae47c"
+          },
+          "final.mss": {
+            "bytes": 113325,
+            "sha256": "fc4324823a35ee7cf1f013ccc0c86f8f252b0a5451cfded01e148836829f3d9a"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "free9": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "d978dc3f4f9b8249472e3e1af944db3bbbcef0b5459a9fc3e6f177b9e09b2971",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "db36c4de62cee8f49c594fe0943e02167bd06dc0239e566b5dbab4044769d0f1"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "e44979a5bb4fdc5f0a5aaff9799e2e128e8e5999b5381407699a0b05488898d8"
+          },
+          "final.mss": {
+            "bytes": 113583,
+            "sha256": "2d94198290a13a7460d0a9badd5c668d355075df4fe5e4329f0f4b60476ddf1e"
+          },
+          "trace.tsv": {
+            "bytes": 24938,
+            "sha256": "feb304be00d70e202e049c1e5c888a2cd4a9eaa39570885f364f63a6ae4be592"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "9d9992ab5f250ca11de165ad2fe8d7b3892601f88f4056015fb22e58977554ec"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "idle": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "6bb78fa9b40aa399cfdbce3b42f6a89c3db649035015055ef3d1911df79b77e5",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "317659cb2f1c96b7ad0acecaa85deab4f0d60e266f2e9bec4c224ebb81e98cbb"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "9c73dd58cd37fd98c3181b6b5cba94715bbf6785285d771b52210bb2e5d6ac38"
+          },
+          "final.mss": {
+            "bytes": 114720,
+            "sha256": "188f64f311e8be36763a20b47d710a163160e911e6562c23922c0c46052c9782"
+          },
+          "trace.tsv": {
+            "bytes": 18115,
+            "sha256": "b5b7db72a0a7058d3df995dd55f537496825dd5f54ef90c6b0a08b8dc244db99"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "acee337707132d79e50a49b73dce531ccb601969746592b1e5db1d40677013a5"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "missing26": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "1a8babaa4cc5f1ea5bd8a32a32066d74ba274598fec791a5d92254e4e3cf511f",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "d61e80bbadd2828f64f48ba729801144f68c2386fb8c2101b06a4a02c46c463c"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "34dc81dc761ed5677a5828530cb98320e8ebd7318505d8efeabd376783b99998"
+          },
+          "final.mss": {
+            "bytes": 113325,
+            "sha256": "52b21e0ecc05b84fef6337c53a3e7c5c7bce84f7721f072d0317f56978476215"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 6682
+      },
+      "missinge0": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "9b0eb79360608a556691a9982c989273900f1a0a8982de0327f7fb381572f90d",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "8bd5a2c0717522622e6c62b4daa79b804d26ec24287c8207cd7facc777bb4ed0"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "70ff5711049fafa665248196c1cb1e81a3c87c72d478c99ef0e8f64de75aa048"
+          },
+          "final.mss": {
+            "bytes": 113324,
+            "sha256": "4bcfd0b153919c22a53fbafe628c323ffa8a16d1103cb618eedadaaaf6e54b7a"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "missinge1": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "ef317b5999ac43e7393769404973468cd1993b05ed3ae46a919648daa6baecf1",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "9bce3366e95fd7a65079f565179829d5ec04dbf9a77700cf63231d46df2b246f"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "68283c133db8434a857326658de3120de6d2cf9da9c9077f937509abbce1061c"
+          },
+          "final.mss": {
+            "bytes": 113324,
+            "sha256": "24cdc09cf2446716807e8f166ae4d33b56674a84677d520b63b1329bb0a08ebe"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "missinge2": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "9ee11eb5a7ee9ac7f4e3fa90bfe653a7de420821caab80214d134ade477da2da",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "7ad31d91dd08cb0b37e7fcbea6a2729f07ba7ff44510aa8ceaa9a7c0cd6d4c64"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "71ed3b732bb18cea560f189d91d4170f17b3295204c3a83b5c7166f46ebf095d"
+          },
+          "final.mss": {
+            "bytes": 113324,
+            "sha256": "8f418e0bf4a4b211c57c100b4d5e06efbf03cdcfa113bca1e13e8cb8f9dae02f"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "missinge3": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "b381642a79cde69bdb9b9eba865b4f628b8465317fb6d96323a1d4eef1737b68",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "2135ebbf6b2ca4bf454d2f90ff5150f41f43aadd5eaf11fbfa565993bc0e0137"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "adda97b83a26d7cc041dd808a50421b940f928cde3ee83ebea8b3b3a97943d74"
+          },
+          "final.mss": {
+            "bytes": 113324,
+            "sha256": "3432d36f4f0aea907085f20a884cd3478390f6e160bd72ce5ac3e1f71e5c4aef"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "missinge4": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "ed59cbae82e37f78ffd55817ececcc6c6b71a63e8a0c45860593ee95ed7c11eb",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "9dd2074758d74cf744d276edcc583f86af8862abb71b8ff405ba07fa985e1bb5"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "c80ea4e2cacaa696fb32166cfa003dbd5263721f006fafaafd4c0da38c4740c6"
+          },
+          "final.mss": {
+            "bytes": 113324,
+            "sha256": "2bdd855b03686f523f596cd3604ced35c32bf70d1bb1381398e4b8c98f601b5d"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "missinge6": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "cd991a5ab30eb53fbcfa75e97a57f951be332b2acc695b735988b13fcba854a1",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "4600c08b64e4ce0586eca3eb04b3af254a5b22b7dd5828301bb52f52ac006a77"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "e6268c1ff01d57bb49d399adac13125c18760093e91ab616290d19cdb07a3480"
+          },
+          "final.mss": {
+            "bytes": 113324,
+            "sha256": "7dfe1531b0c13b55b6d11b93d2d4016c34dcd994001fc7cc0a8244aa03b420d0"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "missinge9": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "4c39e216176d4eb654f5d08d93b10fde9970a783d5469a49512ab3ff6deb36fb",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "fbf44313cb3b45ff4cb141877ddf9ca43b72d542bcdd10224fe910a913ce4d00"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "c49c83a70285181857491d409bf647d9def6294233b5be09d145160d0ef969c9"
+          },
+          "final.mss": {
+            "bytes": 113324,
+            "sha256": "27bfae062b261b678370c5a1db80ff5ef3e3c7e47c0b542af836057e28c566ac"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "f2f1003327730398a018988189c06046b692fed8a015ef8d6f44d107567da51a"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "29a08e28bdafaba4f94d342c0402dc780a9d1d8a293aa99bba948b1773bb345b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return9": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "dc23b3abe35ba7bb86609a8a059a9cfbdb54db7f3c6150b29a4c4016e5ea93d4",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "3ff6453ddb39efa1e0a87e4ea91c541e1f26996531b580887d184c8d6372f932"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "ac384d4c763b429e6e93bd3139ebb6c0886be913b9b0628a6815644a34bdbc8d"
+          },
+          "final.mss": {
+            "bytes": 127378,
+            "sha256": "3e195016e3d7cd6a1650c859ceb548a9926f3e123f0be71f456ef907a1445114"
+          },
+          "trace.tsv": {
+            "bytes": 23495,
+            "sha256": "29d21277bcb1b346257bbd23b076b235025431c9105c1963ed1b369a2afcf17b"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "0f212587c662db43adb8db590d6bf5c941cbc9036c66e2364d33058a92d57c66"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return_count0": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "a09dbb61b78186d82bfe5accbeef6d4c909dc78fd905f8f96e638839c0a63df3",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "cde3cadaf9c26f3a1fce7b6247ee4d34ccd57861f47b3d66476702896bc23a70"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "261f1f52150bc3e451056ab523806bcdcf0c22289ad4c3e8b75a5a5cf155bfda"
+          },
+          "final.mss": {
+            "bytes": 127382,
+            "sha256": "e9d55570e6795fbb272d0e5d6e9c84075c912b9939f6c63820c8d19fe6a7c0a9"
+          },
+          "trace.tsv": {
+            "bytes": 23495,
+            "sha256": "29d21277bcb1b346257bbd23b076b235025431c9105c1963ed1b369a2afcf17b"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "0f212587c662db43adb8db590d6bf5c941cbc9036c66e2364d33058a92d57c66"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return_free8": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "4fb996ac946fde55ccba6fefc7046f25516c58d932b7315219e32f625ea34449",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "f3477d1d817d811c5c6b767da7156674e22e95eabb7e6f273f797722284df6d9"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "b3618d4d014e2017124fa0747ce538274f09574e363130aca236389a6253aa5b"
+          },
+          "final.mss": {
+            "bytes": 130484,
+            "sha256": "a213dc7dafed6655a69a80bebfe1e4e22d548fd24fed4b7ebcf02b41d3501400"
+          },
+          "trace.tsv": {
+            "bytes": 3560,
+            "sha256": "3794dbf7844bdcbdba94e16189b55b76dbb0efba159a4bd24c0501d4daf9ac4e"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "6fa947ae70883af0135c1f69f3584dd3ca575cfff3448ebba5de262ef359a78c"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return_free9": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "4e5ee6df9b3b28b678c711320bcd5444358bfe4e1c816887a2b0b08fdd1b13cc",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "23db9a19cc0d2c1c4119a5174526bfeb567f2c0a7d8512b5cd660a5267abb0d0"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "261f1f52150bc3e451056ab523806bcdcf0c22289ad4c3e8b75a5a5cf155bfda"
+          },
+          "final.mss": {
+            "bytes": 127376,
+            "sha256": "4a745837f5de34831a99367f27a83d3cdc756e6c2392fd150d613d681dbcd726"
+          },
+          "trace.tsv": {
+            "bytes": 23495,
+            "sha256": "29d21277bcb1b346257bbd23b076b235025431c9105c1963ed1b369a2afcf17b"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "0f212587c662db43adb8db590d6bf5c941cbc9036c66e2364d33058a92d57c66"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return_stage1": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "8cd1c63b3ee84983750997f1caacf4985c2d88aff45fd8b786809112a78f87b8",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "91f444520187f1271878158bdb81259b49e9caf8ecd08893b7269b0d3eaf98c1"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "2f0b124389c2be73359f68d7aa61aff0402444445085ca797d1d5bb0eb5234aa"
+          },
+          "final.mss": {
+            "bytes": 127802,
+            "sha256": "6e852f85d780666897a4d377732c69cb38372cd309cd535cc3508edf1316cd2a"
+          },
+          "trace.tsv": {
+            "bytes": 16242,
+            "sha256": "837f562e3846c200e56638d4484b61b03a80c0f45aeefea648a93272c4e56e42"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "dc56aac2d3b0a7c62b2035f4eb0efd780deb76524d5e31cf121f8d380953a10b"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "return_stage3": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "e1ecb709b5c9f279cea0ab4a132882fbd9c81c109461b8f5e88644bace908e67",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "return_input.mss": "049b3d6f9ec694930516b4fa857202e133183c11cd8a072b04943bc4b6dae94a",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "bec72371ff29d38979921a00929da240f6bea595ba56116b081a4a21f4cf8566"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "bd534533e5283e75559d153474d9f37168fe1742e9ba64a30ddd9df629cf494a"
+          },
+          "final.mss": {
+            "bytes": 127802,
+            "sha256": "30106b5e9da7c27f3df81d9e55f01f3d1af04e96718dc93bb2221d2a1fd0a2d1"
+          },
+          "trace.tsv": {
+            "bytes": 16242,
+            "sha256": "2186e60f107bafcaa0bbf19148dd34b55be4eec11bcf133e11b2c661a49a30fe"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "0f212587c662db43adb8db590d6bf5c941cbc9036c66e2364d33058a92d57c66"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage0": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "9b7573d3ff872c42bb1dd3cded190d46f2e5396f71f92477e16c453c41d0b199",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "c9014e0fab89c2dbfd3adbe99cbdc0338b174d12169dbb07d678f22c92b3afc2"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "f56929f14338397154a3ff34d56f8ab6bc87a78aa9c1364cc0afe3a2c1e744ca"
+          },
+          "final.mss": {
+            "bytes": 113325,
+            "sha256": "bb51e2cb1de87051b092d61c2b0fc088dc623a5bec5555401f04f93310537881"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "ac5c5754e8369a9d63f34c8c6ca1aa938f4d8a8a0cc8a66a14e36b7604a6071e"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "15e771d826bdfed79ea52f425dc1254a7d2a6bbe4c818ea0030a45493782690a"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      },
+      "stage15": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "339b30d1bf236a91739f1f8f55d23716362660ed8719d636fbf9356e0414b73c",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "3278f502755448983e1402756c43f7be23672af53a86ca2609ce0b56d1741768"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "56fbf60112af381774572b4f69d9f321e27c1b869098b3b0e9e80f88278db02d"
+          },
+          "final.mss": {
+            "bytes": 113326,
+            "sha256": "bd6ea539e087fe1d4fac195e98831b81ddda2924330b39384998a02bbf19e29d"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "7e9acc984bb6be4d21b9083272b7b0af140cf24d8cf19a7866f447f16d3ce357"
+          },
+          "result.json": {
+            "bytes": 110,
+            "sha256": "6eaf5286dd8c848256123066527ff13a3c6e83dea846b5321236bf182bb2582f"
+          }
+        },
+        "diagnostics_uninitialized_reads": 6603
+      },
+      "stage2": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "c8dc875f4661cb66edbc9d9282480aef85f12a6dd28fea237d9b1602307386d9",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "032afbc8992e6e56aae9ab82fb2e67b668a68b67d8d9e0563f848bf04a6e35b7"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "ba22aec92b9a4997afa20a556a94d5807da532e1744bdd7bab6e1359e0aa857d"
+          },
+          "final.mss": {
+            "bytes": 113326,
+            "sha256": "9f0d797ef9cd3e0eee84cc2b687eb9be0e1a86bc33f021ec414630ddefcd5335"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "6dfc4aae658c2629e53e40a6982d9b7573fc0ad08a7a579a147ebc1af0654f56"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "65b0a026a1d603a55d77c74e518689696402cf50306bb4dd9bc9ef8ddc578bd2"
+          }
+        },
+        "diagnostics_uninitialized_reads": 6603
+      },
+      "stage3": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "45a7e9fb770bb32e2e6832ac186ed807db54c3b7757303b641a9726a6fb252cd",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "a9f8bc71f64f80c2c5585407154895fa8ce439ea8b38121150bb65171af415e1"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "fa8bcf8ddf86408a86287dc848638595d360571e889ebe760ddde76d3dba6462"
+          },
+          "final.mss": {
+            "bytes": 113326,
+            "sha256": "68346939783c0cfcf86d5f099b19670439f28b41029ffeeb22fe5d9800926a32"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "7c049e31da951ee12d3e9dbf8e7fbe606f41f137cd3b9b10e182c420466206e9"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "52e107e0a55af90bab45f1653c8a8d11931fda136c39888fe6292e9fb8a5d59e"
+          }
+        },
+        "diagnostics_uninitialized_reads": 6603
+      },
+      "stage4": {
+        "identity": {
+          "inputs": {
+            "observer.lua": "dc992232113ba9cfd835566e8a41ed84dc21ed5500ffa0fb0718ed9ac31e7cbf",
+            "job.lua": "482093c5c932c11d6329aa4e1557ffb093ebdce2c279bcdce13b5c013ddba429",
+            "fixture.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+            "choice_1.mss": "95a8c6829c41e2a96aba03a1c8e4bc8fc374d4750c978b6279592c1dc84fa2fd",
+            "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+            "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "exit_code": 0
+        },
+        "outputs": {
+          "setup.ram": {
+            "bytes": 131072,
+            "sha256": "e1b968b27daf303b9ed850924e533063134d0e45c30b58e76f1754057126eafc"
+          },
+          "final.ram": {
+            "bytes": 131072,
+            "sha256": "437791b162f2c79a0da6f615f7ae1035c102cdd27b9119ee384f174dcd8db7a3"
+          },
+          "final.mss": {
+            "bytes": 113326,
+            "sha256": "93d560f76653157a7462ce658d202c278174850c9ce0be215152608d8c206743"
+          },
+          "trace.tsv": {
+            "bytes": 12155,
+            "sha256": "776d1e95893441ff2b2863a577a44223aaa0e488a5758203af9843e03154832d"
+          },
+          "result.json": {
+            "bytes": 108,
+            "sha256": "7feaa2192faef2008fedf5308794f826401dedae2b4aee1dc6e32602086b2599"
+          }
+        },
+        "diagnostics_uninitialized_reads": 0
+      }
+    }
+  },
+  "postreturn_walk": {
+    "result": {
+      "result": "RETURN",
+      "frames": 80,
+      "pos": "424D",
+      "map": "1500",
+      "stage": 3,
+      "flagbyte": 61,
+      "scope": "0000",
+      "waits": 0
+    },
+    "inputs": {
+      "inputs": {
+        "observer.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+        "job.lua": "2d8518a18f1feb0a5964ba3a8375be7f8b5a105f075800128f05f990963d23b6",
+        "target.sfc": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7",
+        "final.mss": "32225d10a182429006be63ac849ed53b3e52b81afade01360148acc05e6b2951",
+        "MesenCore.so": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "mesen_sfc_input_runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "exit_code": 0
+    },
+    "inventory_B8B9_preserved": true,
+    "note": "Existing map15 NPC035E ends before native up walking42:4E->42:4D; no additional return grant"
+  },
+  "verification": [
+    "two independent byte-identical builds",
+    "21-case native verify-only PASS",
+    "6-pair guard verify-only PASS",
+    "26-case regression verify-only PASS",
+    "landing state/RAM hashes match independent native-input replay",
+    "Python compileall PASS"
+  ],
+  "tool_sha256": {
+    "unit9_magic_boat_fixture.py": "667e84792a056d556c8b86437ff1868e6df910cffb56d134fa31ecb0fc8a500e",
+    "unit9_magic_boat_guard_probe.lua": "6f6d94d017bd68521417f45b92f846682b0469fcd0018f3d70712f478d46b7be",
+    "unit9_magic_boat_guard_replay.py": "9cb04a27f78cf8a3f7603d6eb0cd2d4203ac7e5faf182964efb4ae2c25edb5ec",
+    "unit9_magic_boat_landing_replay.py": "d51adee71edd0f04dd4adde6f49044649a1f7e5ac68119da32e55f218c1faf9f",
+    "unit9_magic_boat_probe.lua": "1f92e6f0787fa1a1d18d35e470388685aa045883403882274233a7526fe21100",
+    "unit9_magic_boat_replay.py": "1ca1f8c6811d8c05fc1dfcdd9b965fcd9629f6dd5d97c63bf02c53f9691578c9"
+  },
+  "unresolved": [
+    "Guard scope10 diagnostics target1387/control1379",
+    "Regression stage2/3/15 diagnostics6603 each; missing26 diagnostics6682",
+    "No accepted_field-to-boat complete story path, full actor choreography, B8=2/3 ordinarySAVE-LOAD, full regression, production or Unit10 approval"
+  ]
+}
+
