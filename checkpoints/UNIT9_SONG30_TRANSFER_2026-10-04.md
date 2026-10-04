@@ -89,3 +89,17 @@ Emerald E8の公式定義08→18を補完し、通常head装備→原版再計�
 正本 `research/confirmed/SFC_UNIT9_EMERALD_E8_2026-10-04.md`、JSON `UNIT9_EMERALD_E8_2026-10-04.json`、tools `tools/unit9_emerald_e8/`。初期所持fixture/1member/mapAA歴史的warpを維持し、native取得/効果名/damage同等/全効果は未証明。音楽/helper/他装備byteは全て前段不変。
 
 残るE0/E2/E3/E5/E6/E7も公式WSCに対する0x10差分を確認したが、technical factsと変更採用を区別し未変更。READMEの対象カテゴリだけから6件一括の細部採用は推定しない。次は既存Unit9のrequired-path結果と残リスクを整理し、この6件の採用判断を確認する材料を示す。Magic通常map連続性/actor演出、その他入口/中断、診断、production変換/最終回帰は未確認のまま。Unit9全体PASS、Unit10開始承認はしていない。
+
+## 最新：既定方針に沿う残6石の公式定義補完
+
+既定のWSC石正常化方針をユーザーが再確認し、残6定義E0/E2/E3/E5/E6/E7へ公式controlbit0x10を補完。bit shiftではなくenablebit追加で低位class/他4bytes不変。全10定義E0..E9が公式WSCと5bytes一致。新2MiB SHA-256 `06ce7fe00e74321ffb7df2ccd0947494e4caf4d11dfd10fc9650ee18eb43e574`、前段2f6ae88e…から6bytes＋checksum2だけ変更、allocation0。 2026-10-04ユーザーは『補完する想定。repoに書いてなかったかな。』と既存目的を明確化。以前の採用未確認記述は当時の確認状態であり、現在の停止理由ではない。取得eventや独自性能を追加しない。E7定義とevent武器26も同一視しない。
+
+Ruby指/classD=8044、Topaz首/classC=8010、Moonstone腕/classA=9000をnative menu→原版OR→battle actorで前後比較。class8はE8既存180hash/11negativesを再確認し共通VMbyte一致で再利用。E3/E5/E7は全5byte/mask静的proofで、新たな個別runtimeは主張しない。18新規実行exit0/今回診断0、独立build一致、324hash/12semantic＋3builder negatives、normal/-O PASS。既存E9menu/battleと全6石bag-onlyは全WRAM一致。targetbattle差は意図したmaskbytesだけ。Rubyのmenu作業値1396/1649/164C差も列挙し原因を推測しない。原版weapon region/music/helpers/E4/E8不変。
+
+正本 `research/confirmed/SFC_UNIT9_REMAINING_STONES_2026-10-04.md`、evidence `UNIT9_REMAINING_STONES_2026-10-04.json`、tools `tools/unit9_remaining_stones/`。初期bag明示setup/1member/mapAA歴史的warp、incoming damage/status/免疫名称/WSC live-effect未確認は維持。旧E8診断24,152等を消した主張ではない。Unit9全体PASS/Unit10承認はしない。
+
+## 次の実required-path：Magic追加actor/表示の具体的残差
+
+Magic承諾のWSC0407 actor06（0A2560/0A25C1）、07..12（0A25EE..0A264D/0A2667..0A26C9）、041F call0A264Eは現text-focused fixtureで省略。041F/0420/0421はCE依存の30/13/46 13表示で詳細意味未確定。帰路040B等の追加actor列も未移植。現在承諾endpointの1133/1134=75/49、116B=01は保持されており、古いSAVE normalizationの7F/7F・04への変化は別の原版02D0会話終了で生じたものなので、この承諾演出証拠に使わない。
+
+原版02D0/03FA/0072本文と帰還処理は保持され、boat hookはactorを書かない。一方Unit6 required graphは0407→041F等を含むため、省略を任意演出へ格下げしない。WSC RAM/code逐語copyも仕様ではない。次はactor06と起床表示の局所対応からSFCで保持すべき最小視覚結果をsourceで特定する。CE/人物名を推測せず、通常F9→F4伝播は別の未検証事項、長距離徒歩探索は停止のまま。新runtime/matrix/Unit10開始はこの静的整理だけでは承認しない。
