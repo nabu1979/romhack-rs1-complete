@@ -1,0 +1,549 @@
+{
+  "status": "BOUNDED_NATIVE_SONG30_PLAYBACK_PASS",
+  "repository_ref": "9db5af0c7fc6f75000b63f2b1585de41170478af",
+  "inputs": {
+    "rom": "8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77",
+    "spc": "be18648fbae8f42367a75cd58e8be69cc3941f792775d257a0695b745b252eff",
+    "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+    "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+    "state": "2c5d7a1c638786836556b25a6a46a77c9526d28fdd0817e77315fd595909b7ac"
+  },
+  "candidate_unchanged": true,
+  "run": {
+    "frames": 8000,
+    "process_exit": 0,
+    "diagnostics": 0,
+    "native_request_count": 1,
+    "explicit_setup_bytes": 4,
+    "spc_per_voice_initializer_visits": 4
+  },
+  "channels": [
+    {
+      "channel": 0,
+      "segments": 866,
+      "attacks": 339,
+      "controls": 52,
+      "ties_checked": 441,
+      "rest_releases_checked": 19,
+      "koff_events": 424,
+      "loop_returns": 2,
+      "last_tick": 19980,
+      "boundaries": [
+        {
+          "tick": 2106,
+          "seconds": 14.0252822265625
+        },
+        {
+          "tick": 10530,
+          "seconds": 69.924466796875
+        },
+        {
+          "tick": 18954,
+          "seconds": 125.827962890625
+        }
+      ],
+      "native_timing_max_error_seconds": 0.003165386649399693,
+      "dsp_pitch_max": 10268,
+      "sequence_mismatches": 0,
+      "control_mismatches": 0,
+      "internal_and_dsp_pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    },
+    {
+      "channel": 1,
+      "segments": 1728,
+      "attacks": 839,
+      "controls": 480,
+      "ties_checked": 634,
+      "rest_releases_checked": 140,
+      "koff_events": 1093,
+      "loop_returns": 2,
+      "last_tick": 19978,
+      "boundaries": [
+        {
+          "tick": 2106,
+          "seconds": 14.02505859375
+        },
+        {
+          "tick": 10530,
+          "seconds": 69.9244013671875
+        },
+        {
+          "tick": 18954,
+          "seconds": 125.8278974609375
+        }
+      ],
+      "native_timing_max_error_seconds": 0.0028839829139748474,
+      "dsp_pitch_max": 8160,
+      "sequence_mismatches": 0,
+      "control_mismatches": 0,
+      "internal_and_dsp_pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    },
+    {
+      "channel": 2,
+      "segments": 1024,
+      "attacks": 388,
+      "controls": 111,
+      "ties_checked": 405,
+      "rest_releases_checked": 111,
+      "koff_events": 618,
+      "loop_returns": 2,
+      "last_tick": 19890,
+      "boundaries": [
+        {
+          "tick": 2106,
+          "seconds": 14.024708984375
+        },
+        {
+          "tick": 10530,
+          "seconds": 69.9242099609375
+        },
+        {
+          "tick": 18954,
+          "seconds": 125.8277060546875
+        }
+      ],
+      "native_timing_max_error_seconds": 0.00324472920156893,
+      "dsp_pitch_max": 3976,
+      "sequence_mismatches": 0,
+      "control_mismatches": 0,
+      "internal_and_dsp_pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    },
+    {
+      "channel": 3,
+      "segments": 1489,
+      "attacks": 712,
+      "controls": 169,
+      "ties_checked": 517,
+      "rest_releases_checked": 98,
+      "koff_events": 971,
+      "loop_returns": 2,
+      "last_tick": 19890,
+      "boundaries": [
+        {
+          "tick": 2106,
+          "seconds": 14.023775390625
+        },
+        {
+          "tick": 10530,
+          "seconds": 69.9234345703125
+        },
+        {
+          "tick": 18954,
+          "seconds": 125.8269306640625
+        }
+      ],
+      "native_timing_max_error_seconds": 0.004637307326589735,
+      "dsp_pitch_max": 2978,
+      "sequence_mismatches": 0,
+      "control_mismatches": 0,
+      "internal_and_dsp_pitch_mismatches": 0,
+      "unexpected_tie_key_events": 0
+    }
+  ],
+  "memory": {
+    "bootstrap_blocks": 9,
+    "sequence_bytes": 3564,
+    "sequence_sha256": "ca6dc9015cdeb2b1a45e3d0a1aa275e0d59c3da68d17ef44bea167d128bc25fe",
+    "logical_samples": [
+      {
+        "program": 32,
+        "sample_id": 1,
+        "start": 18432,
+        "loop_offset": 27,
+        "size": 4221,
+        "sha256": "b9d74a0846df1c9aa478d2f2296455ad0357f402eef722dd35742cd1683ca2d3"
+      },
+      {
+        "program": 33,
+        "sample_id": 8,
+        "start": 30384,
+        "loop_offset": 3033,
+        "size": 3357,
+        "sha256": "7bdd3e4d03c1637a5d0d9df329307b9303b0c74e31de15199b0c4776cf528691"
+      }
+    ],
+    "driver_samples_sequence_unchanged": true
+  },
+  "semantic_negative_guards": [
+    {
+      "case": "opcode",
+      "rejected": true,
+      "reason": "ch0 sequence"
+    },
+    {
+      "case": "duration",
+      "rejected": true,
+      "reason": "ch0 sequence"
+    },
+    {
+      "case": "cursor",
+      "rejected": true,
+      "reason": "ch0 sequence"
+    },
+    {
+      "case": "volume",
+      "rejected": true,
+      "reason": "ch0 effective volume"
+    },
+    {
+      "case": "pan",
+      "rejected": true,
+      "reason": "ch0 effective pan"
+    },
+    {
+      "case": "tempo",
+      "rejected": true,
+      "reason": "ch0 effective tempo in execution order"
+    },
+    {
+      "case": "internal_pitch",
+      "rejected": true,
+      "reason": "ch2 internal pitch"
+    },
+    {
+      "case": "computed_pitch",
+      "rejected": true,
+      "reason": "ch2 original pitch calculation"
+    },
+    {
+      "case": "program",
+      "rejected": true,
+      "reason": "ch0 effective program"
+    },
+    {
+      "case": "loop_target",
+      "rejected": true,
+      "reason": "ch0 loop dispatch"
+    },
+    {
+      "case": "unexpected_music_voice",
+      "rejected": true,
+      "reason": "unexpected SPC music voice"
+    },
+    {
+      "case": "missing_KON",
+      "rejected": true,
+      "reason": "ch2 pitch/KON count"
+    },
+    {
+      "case": "premature_KOFF",
+      "rejected": true,
+      "reason": "ch2 premature KOFF across tie"
+    },
+    {
+      "case": "DSP_pitch",
+      "rejected": true,
+      "reason": "ch2 DSP pitch"
+    },
+    {
+      "case": "missing_loop_returns",
+      "rejected": true,
+      "reason": "ch0 two loop returns missing"
+    },
+    {
+      "case": "resident_sequence",
+      "rejected": true,
+      "reason": "final exact accepted resident sequence"
+    },
+    {
+      "case": "driver",
+      "rejected": true,
+      "reason": "final original bootstrap block"
+    },
+    {
+      "case": "BRR",
+      "rejected": true,
+      "reason": "final original BRR content"
+    },
+    {
+      "case": "loop_offset",
+      "rejected": true,
+      "reason": "final logical sample loop"
+    },
+    {
+      "case": "tuning",
+      "rejected": true,
+      "reason": "final original tuning"
+    },
+    {
+      "case": "ADSR",
+      "rejected": true,
+      "reason": "final original ADSR"
+    }
+  ],
+  "original_effects": {
+    "spc_effect_track_x": [],
+    "effect_cpu_records": 0,
+    "upper_voice_key_records": 0,
+    "music_voice_stealing_observed": false,
+    "music_pitch_and_KON_checks": "All actual music-voice DSP KON pitches, source numbers and ADSR match the unchanged accepted stream.",
+    "timing": "Quiet-field elapsed timing is measured separately from isolated libgme replay; the cold-title prefix also includes original sound-effect servicing."
+  },
+  "scope": [
+    "Prepared quiet-field state, natural Y-menu call and native B-close; only WRAM1700..1703 request is substituted.",
+    "Four music streams, effective controls, original internal/base/DSP pitches, every KON, tie continuity, rest release and two actual F1 back edges per voice.",
+    "The principal quiet-field replay has no extra music voices; the separate cold-title prefix retains original upper-voice sound effects.",
+    "The supplied prepared field endpoint has artificial lineage; no natural full-story traversal is implied.",
+    "No new audio listening/PCM equivalence claim. Supplied Mesen core hash verified; exact source-to-binary provenance remains unproved.",
+    "No natural Sheraha/battle lifecycle selection, full-game regression, Unit9 completion or Unit10 production approval."
+  ],
+  "evidence": {
+    "final.mss": {
+      "sha256": "9171ebe570bcf1e97e550b544ee517d0303171dce18a07912f6c0ecbdae6f3cc",
+      "bytes": 111738
+    },
+    "restored.spcram": {
+      "sha256": "87a009de04ae27fcb6bd3aa2995d86c8ab5c30fe19261a2a0e32c2c60b0a686f",
+      "bytes": 65536
+    },
+    "return.mss": {
+      "sha256": "2d03e9c03edbae5afaff3c84e40dde0ace52dfc33a78e498954aade762cc80a0",
+      "bytes": 111469
+    },
+    "before.dsp": {
+      "sha256": "289d4f583eb5b7f89507f8ae480c3d0eb781982dd1f78ee64ea28441e3c38fdc",
+      "bytes": 128
+    },
+    "before.state": {
+      "sha256": "07c7369e88cd10d7a3e5777209a1a1e1d64593c9d17abc94efdf2e34601af8f4",
+      "bytes": 8382
+    },
+    "setup.tsv": {
+      "sha256": "cf71f21db9cb13656735c9179a70240bbaf29b68f2cf9ede0190023b0c08e64f",
+      "bytes": 42
+    },
+    "runner.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "result.json": {
+      "sha256": "347d3fb1b90f3a00cd915bc4eaee4adb417b548300f18796544e145a16a9f973",
+      "bytes": 110
+    },
+    "restored.ram": {
+      "sha256": "06047e60b16c56e81fff6f56853d0aba79eac3c43f3d42632b7ba7efb5900dec",
+      "bytes": 131072
+    },
+    "final.spcram": {
+      "sha256": "2ed47e072b3ab17fe06dd19ada01f0c7c0252c1327658a70de4736177aeee9f6",
+      "bytes": 65536
+    },
+    "final.state": {
+      "sha256": "d1d425c091b251cfac4f7398e4af24b959cc76a098c6e33a159703b5daf827cd",
+      "bytes": 8366
+    },
+    "return.state": {
+      "sha256": "503115a880c0de7392008c9ded74a06a4702161d102f430a252d57cc3a2b7ab1",
+      "bytes": 8316
+    },
+    "final.ram": {
+      "sha256": "55f558f3693d674d4fb1a70b7fa9cec5e4a04dd8ab5d553d2189e8017999b2aa",
+      "bytes": 131072
+    },
+    "return.dsp": {
+      "sha256": "d96d7032e5c0a916a6916da8d3c78f709eaec9af8bd62614cb8b790bd0a65c9d",
+      "bytes": 128
+    },
+    "restored.mss": {
+      "sha256": "27545304a8e09b9766e80ad1b3faed5f5d0a2a44bd382644e2ce5b2fd6b75b2f",
+      "bytes": 109632
+    },
+    "service.tsv": {
+      "sha256": "038486c3979327709761abea1be4e84bb6d406a54466e523269c04bf064164c9",
+      "bytes": 62
+    },
+    "playback.tsv": {
+      "sha256": "6c41fbb66296d6138ece71172a10acb4a4c88d8f1326ca8cfcdfb3e5e2fc6274",
+      "bytes": 778005
+    },
+    "before.ram": {
+      "sha256": "1c34a485c0d751acd7853d00adb0c6103aa17f0b0d80e3f06aaa8f3edfd12461",
+      "bytes": 131072
+    },
+    "return.ram": {
+      "sha256": "41755c4eaf8fd7118ecf41f510470b747752d4340277f8cbe0a1ab0c557d567c",
+      "bytes": 131072
+    },
+    "final.dsp": {
+      "sha256": "32ea612338c0c361bedb1ff45d66047e22761922f1672b71c18c12b9ea6a6086",
+      "bytes": 128
+    },
+    "observer.lua": {
+      "sha256": "bdb9504327cfb5d2489a15d7aa7ced09cbd7c044b33098be619d5061fe0f6b56",
+      "bytes": 5082
+    },
+    "restored.state": {
+      "sha256": "0f62c90560f86cef1510b245f5b3b7441cf8ce58585558226ec512a5ef80d719",
+      "bytes": 8454
+    },
+    "before.mss": {
+      "sha256": "f112d226f8c419b17824d92d6933dccd04f0b93069fd85a5128219e186e9e747",
+      "bytes": 113478
+    },
+    "progress.json": {
+      "sha256": "c9f31b045ce4de0e12a50f8ebf2fd3181ccc4dd8d4472760a88ffc840156b32b",
+      "bytes": 40
+    },
+    "before.spcram": {
+      "sha256": "dbc82be96c5190aca13e4f4b4310b99bb3a42da0ce81887baa15dac18120d1df",
+      "bytes": 65536
+    },
+    "return.spcram": {
+      "sha256": "33fa2d1cda229282d04a22d6f2cbd417f561f03a9adc4c35ce7e11d306c6f626",
+      "bytes": 65536
+    },
+    "job.lua": {
+      "sha256": "f4a20db83bf4cf10978d9b19adcf3f35d4a5cefd11063b5e3398077b73d24715",
+      "bytes": 146
+    },
+    "restored.dsp": {
+      "sha256": "bfe323ca62ee7c617c15730fbbba04b46bc87ecc60b9cae348dc33c79b22ff51",
+      "bytes": 128
+    }
+  },
+  "source_sha256": {
+    "unit9_song30_playback.lua": "bdb9504327cfb5d2489a15d7aa7ced09cbd7c044b33098be619d5061fe0f6b56",
+    "run_song30_playback.py": "d7cbb2fcfe98924a14bd46fb060872ec15345c810b61429bc7303dfd61e98d6d",
+    "check_song30_playback.py": "41a9122cdc4a535ddaab4636825d835265698fd8db854c2b57b8c6b17d58ff0e"
+  },
+  "final_field": {
+    "map_bytes_hex": "f910",
+    "position": [
+      117,
+      74
+    ],
+    "pending_request": false,
+    "persistent_context_preserved": true
+  },
+  "cold_title_prefix": {
+    "status": "MATCHED_UNTIL_ORIGINAL_TITLE_MUSIC_TRANSITION",
+    "channels": [
+      {
+        "channel": 0,
+        "segments": 583,
+        "attacks": 222,
+        "controls": 37,
+        "ties_checked": 292,
+        "rest_releases_checked": 15,
+        "koff_events": 290,
+        "loop_returns": 1,
+        "last_tick": 13738,
+        "boundaries": [
+          {
+            "tick": 2106,
+            "seconds": 14.0522783203125
+          },
+          {
+            "tick": 10530,
+            "seconds": 69.9829541015625
+          }
+        ],
+        "native_timing_max_error_seconds": 0.06162343457795316,
+        "dsp_pitch_max": 10268,
+        "sequence_mismatches": 0,
+        "control_mismatches": 0,
+        "internal_and_dsp_pitch_mismatches": 0,
+        "unexpected_tie_key_events": 0
+      },
+      {
+        "channel": 1,
+        "segments": 1220,
+        "attacks": 590,
+        "controls": 341,
+        "ties_checked": 446,
+        "rest_releases_checked": 100,
+        "koff_events": 773,
+        "loop_returns": 1,
+        "last_tick": 13742,
+        "boundaries": [
+          {
+            "tick": 2106,
+            "seconds": 14.0520546875
+          },
+          {
+            "tick": 10530,
+            "seconds": 69.982888671875
+          }
+        ],
+        "native_timing_max_error_seconds": 0.061354769631137174,
+        "dsp_pitch_max": 8160,
+        "sequence_mismatches": 0,
+        "control_mismatches": 0,
+        "internal_and_dsp_pitch_mismatches": 0,
+        "unexpected_tie_key_events": 0
+      },
+      {
+        "channel": 2,
+        "segments": 684,
+        "attacks": 260,
+        "controls": 77,
+        "ties_checked": 270,
+        "rest_releases_checked": 75,
+        "koff_events": 414,
+        "loop_returns": 1,
+        "last_tick": 13738,
+        "boundaries": [
+          {
+            "tick": 2106,
+            "seconds": 14.051705078125
+          },
+          {
+            "tick": 10530,
+            "seconds": 69.982697265625
+          }
+        ],
+        "native_timing_max_error_seconds": 0.060815817390455607,
+        "dsp_pitch_max": 3976,
+        "sequence_mismatches": 0,
+        "control_mismatches": 0,
+        "internal_and_dsp_pitch_mismatches": 0,
+        "unexpected_tie_key_events": 0
+      },
+      {
+        "channel": 3,
+        "segments": 999,
+        "attacks": 475,
+        "controls": 117,
+        "ties_checked": 349,
+        "rest_releases_checked": 63,
+        "koff_events": 649,
+        "loop_returns": 1,
+        "last_tick": 13742,
+        "boundaries": [
+          {
+            "tick": 2106,
+            "seconds": 14.050771484375
+          },
+          {
+            "tick": 10530,
+            "seconds": 69.981921875
+          }
+        ],
+        "native_timing_max_error_seconds": 0.059935824318635866,
+        "dsp_pitch_max": 2978,
+        "sequence_mismatches": 0,
+        "control_mismatches": 0,
+        "internal_and_dsp_pitch_mismatches": 0,
+        "unexpected_tie_key_events": 0
+      }
+    ],
+    "next_song_initialization_frame": 5603,
+    "native_all_voice_stop_clock": 189820076,
+    "later_original_voice_initializers": 8,
+    "trace_sha256": "5702ae17ff35fe3efad9e767956d2e83a119f8a1d5056501bb0126f97e9057c4",
+    "principal_two_loop_run": false,
+    "original_effect_tracks": [
+      24,
+      26,
+      28,
+      30
+    ],
+    "original_upper_voice_key_records": 30,
+    "music_voice_stealing_observed": false,
+    "termination": "Manually interrupted with status130 after identifying the natural title music transition; no complete-process PASS is claimed."
+  }
+}

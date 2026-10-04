@@ -1,6 +1,6 @@
 # Unit9 checkpoint — Song0x30 native transfer/selection — 2026-10-04
 
-**採用済み4声payloadの原版65816転送・明示request seam選曲がbounded PASS。自然なシェラハ戦選曲と全再生検証は未確認。Unit9継続、Unit10別途明示承認。**
+**採用済み4声payloadの原版65816転送・明示request seam選曲がbounded PASS。後続の固定payload4声/2loop再生も限定PASS。自然なシェラハ戦選曲は未確認。Unit9継続、Unit10別途明示承認。**
 
 - 新fixtureは2MiB、SHA-256 `8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77`。
 - predecessorは`2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7`。前段Magic/通常SAVEの既存結果はそのfixtureの履歴として維持し、新fixtureの全ゲーム回帰とはしない。
@@ -32,8 +32,18 @@ metadata開始は04:84C6（静的候補84C5を訂正）。portはDB04の04:2140.
 
 ## 次の限定作業と承認境界
 
-音のデータを固定したまま、native SPC側の4声/control/pitch/KON/KOFF/2回loop復帰を確認する。その後、自然なシェラハ戦開始・終了/逃走/再入での選曲とfield音楽復帰を限定接続する。音色・tempo・balanceの追加調整、推定8声化、既存曲置換はしない。差異があれば原因と採用済み音への影響を報告し、勝手に音を変えて合わせない。
+固定payloadのnative SPC側4声/control/pitch/KON/KOFF/2回loop復帰は下記の限定範囲で確認済み。次に、自然なシェラハ戦開始・終了/逃走/再入での選曲とfield音楽復帰を限定接続する。音色・tempo・balanceの追加調整、推定8声化、既存曲置換はしない。差異があれば原因と採用済み音への影響を報告し、勝手に音を変えて合わせない。
 
 長いdungeonの逐次歩行はユーザー指摘で停止済み。Magicの正常map間伝播・連続story・全actor演出、他party/入口/中断、production legacy RAM変換、全体回帰は未確認のまま保持する。今回の転送PASSで完了基準を緩めず、Unit9全体PASSとしない。Unit10最終実装・最終配置・BPS releaseは別途明示承認。
 
 推奨：GPT-6.1 Sol / High。原版driver観測と固定payloadの比較を優先し、新しい音の設計や不要な探索へ広げない。
+
+## 後続：固定payload native playback（2026-10-04）
+
+固定payloadのnative再生もbounded PASS（2026-10-04）。8,000frames/exit0/診断0、4声の5,107segments・812controls・2,278 DSP KON・1,997 ties・368 rest releasesが一致し、各声の原版F1 loop returnを2回確認。21 semantic negativesとnormal/optimized verify-only PASS。ROM変更0、9bootstrap blocks/sequence/sample不変。準備済みfield＋明示request seamであり、自然なシェラハ戦選曲は次工程。
+
+2回目のloop returnは約125.827秒、採用native timing modelとの差は最大4.64ms。静かな既存field endpointをloadし、通常Yが原版04:8004へ到達した時だけ1700..1703を01/30/0F/00へ設定、通常Bで閉じる。SPC/port/PCは強制せず、実SPC opcode・pitch・DSP writes・F1 back edgeを観測した。元stateの人工lineageは維持する。
+
+cold titleでは約93秒/frame5603で原版次曲へ移るため2loop不足。そこまでの1loop prefixは一致し、原版上位voice SFXはmusic4声を奪っていない。約62msのtiming差はscene動作として区別。coldと途中field試行は手動停止で完走PASSに含めない。初期180frame API探索はexit0/診断3060、主要fieldは0であり原因修正を主張しない。
+
+正本：既存confirmedのplayback追記、`research/evidence/UNIT9_SONG30_PLAYBACK_2026-10-04.json`、`tools/run_song30_playback.py`、`tools/unit9_song30_playback.lua`、`tools/check_song30_playback.py`。新たな聴感承認/PCM一致、自然battle routing、全ゲーム回帰の主張はない。次は既存pending-originと正しいVM開始callを条件とする最小選曲接続を検証し、原版field曲復帰を保持する。Unit10境界は不変。
