@@ -131,3 +131,13 @@ WSC固有eventは公式WSCへ整合させ、ユーザーの攻略記憶/説明�
 次の限定調査①安全なnative gfx再ロード＋in-place47初期化。判定証拠は原版writer/描画資材/実PNG/他NPC不変、VRAM/actorの試験側注入なし。広いstate rebuildが必要なら止めて要求を戻す。②SFCscheduler/playerE/同期predicateが同じroutes/時間差/全退出後完了を表せるか。native-onlyで閉じなければ最小content-scoped hook要件までで止め、共通opcode/newRAM/flag architectureを追加しない。素材/待機の重複調査をせず、map条件変更も黙って含めない。
 
 正本 `SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md`、JSON `UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.json`、checker `tools/unit9_magic_six_npc/check_contract.py`。normal/-O出力一致。ROMは4f091f…のまま、6人scene未完成を維持。台詞だけsubsetへ格下げせず、WSC整合の原則とUnit10別承認を保つ。
+
+## 最新：立姿material proofと待機の設計境界
+
+素材/zero-transient初期化の限定probeがPASS。通常Y→Bで既存06B5をnative再ロードし、原版4A/47で07..0Cを立姿へ変換。0D..12を含む他NPC/全座標/queue/移動状態を保持。stable4f091f…は不変、probeは完成sceneへ未採用。 descriptor-only pairは409WRAM差がtype0Astaging7F:C000..C1FF内だけ、原版source512bytesと一致。立姿/対照はpre-transform全WRAM一致、30native47writesを観測、6体が実表示。最終78差（24定義＋48対象OAM＋2scratch＋4NMIphase stack）。同一PC補足では保存PC1byteだけが原版893B/893E waitloop相違として残り、live stack完全一致とはしない。normal/-O・10negative初期条件検査。portablewrapperは同observer/configから組み立てsyntax確認、追加4runを再実行したとはしない。
+
+WSC0F01は全actor work/motionを待ち、well-formed queuesではC0=2が全退出後となる。SFC0F01はplayerbuffer/phase回数制限、playerEnは17-iteration位相。NPCservice4体ずつ/00..1E巡回、高E未実装、00停止。native02は補間を待たない。調べた4A/playerE/0Fだけでは公式のstagger/hide/completion契約は成立しない。7anchors/17countermodel normal/-O一致、runtimeなし。全native施設の不可能証明とはしない。
+
+退出queue最大14payloadはSFC15内に収まるので容量拡張必須ではない。未使用tailの所有権/寿命/非到達性は未証明で配置未選定。FF00..11は空きではない。次はMagic専用の正確な接続点、participant所有権、eligibleclock、移動後hide/全6完了predicate、abort/reset/load清掃、非対象fallbackを設計候補として示す。新RAM/共通opcode/全体driver/既存契約変更が必要なら実装停止して具体的判断事項にする。目先のplayer待機で見かけを合わせず、退出・mapreload条件は未完として保持。
+
+正本 `SFC_UNIT9_MAGIC_STANDING_MATERIAL_2026-10-04.md` と `SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md`追記。証拠 `UNIT9_MAGIC_STANDING_MATERIAL_2026-10-04.json`、`UNIT9_MAGIC_WAIT_CONTRACT_2026-10-04.json`。scene完成/Unit9PASS/Unit10承認はしない。

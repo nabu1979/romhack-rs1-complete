@@ -1,0 +1,267 @@
+{
+  "status": "READ_ONLY_STATIC_CODE_AND_COUNTER_MODEL",
+  "input_identities": {
+    "sfc": {
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "wsc": {
+      "bytes": 4194304,
+      "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+    },
+    "current": {
+      "bytes": 2097152,
+      "sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0"
+    }
+  },
+  "anchors": [
+    {
+      "role": "sfc",
+      "file_offset": "00C384",
+      "bytes": "208DC3208DC3208DC3",
+      "interpretation": "Three calls followed by actor-service fall-through"
+    },
+    {
+      "role": "sfc",
+      "file_offset": "008484",
+      "bytes": "A583290FF00EA51CD009A5833AA6859F00A37E60E68560",
+      "interpretation": "Player En phase gate and decrement"
+    },
+    {
+      "role": "sfc",
+      "file_offset": "008172",
+      "bytes": "E61BA51CC9109003641C60E61C60",
+      "interpretation": "Phase cycles through 0..16"
+    },
+    {
+      "role": "sfc",
+      "file_offset": "00834A",
+      "bytes": "64F6A51CD0B7E687A587CF00A37E90AD",
+      "interpretation": "Player-loop cycle-limit exit"
+    },
+    {
+      "role": "wsc",
+      "file_offset": "383C06",
+      "bytes": "3C017503E930FE",
+      "interpretation": "0F operand01 selects wait-state handler"
+    },
+    {
+      "role": "wsc",
+      "file_offset": "383A3D",
+      "bytes": "C60667F204E94202",
+      "interpretation": "Set wait state04"
+    },
+    {
+      "role": "wsc",
+      "file_offset": "38392C",
+      "bytes": "E858F67303E97111",
+      "interpretation": "Actor work call and carry-busy branch"
+    }
+  ],
+  "anchors_verified": 7,
+  "current_sfc_unchanged_in_examined_segments": true,
+  "counter_model": {
+    "period": 17,
+    "cases": [
+      {
+        "initial_phase": 0,
+        "body_iterations": 34,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 1,
+        "body_iterations": 33,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 2,
+        "body_iterations": 32,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 3,
+        "body_iterations": 31,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 4,
+        "body_iterations": 30,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 5,
+        "body_iterations": 29,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 6,
+        "body_iterations": 28,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 7,
+        "body_iterations": 27,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 8,
+        "body_iterations": 26,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 9,
+        "body_iterations": 25,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 10,
+        "body_iterations": 24,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 11,
+        "body_iterations": 23,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 12,
+        "body_iterations": 22,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 13,
+        "body_iterations": 21,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 14,
+        "body_iterations": 20,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 15,
+        "body_iterations": 19,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      },
+      {
+        "initial_phase": 16,
+        "body_iterations": 18,
+        "exit_cycle_count": 2,
+        "residual_player_opcode": "E0"
+      }
+    ],
+    "cases_verified": 17,
+    "unit": "unobstructed player-loop body iterations",
+    "excludes": [
+      "bit20 prelude",
+      "final player drain loop",
+      "ineligible player-dispatch iterations"
+    ]
+  },
+  "source_segments": {
+    "sfc": [
+      {
+        "file_start": "0082E2",
+        "file_end_exclusive": "0084C7",
+        "sha256": "f3753852dcb1ef37caf7dbcb47935d300450201af6294a8e13635a92bcaa1a95"
+      },
+      {
+        "file_start": "00C384",
+        "file_end_exclusive": "00C46F",
+        "sha256": "fa856fa934344cee06e98578199121d09a0af7b0bc01d13d75e5dcbcd2fc5221"
+      },
+      {
+        "file_start": "00C4C0",
+        "file_end_exclusive": "00C7AF",
+        "sha256": "922566ae4dd6ba115100f3c2dd74beeec6efc40d39454096643b9632f6579db1"
+      },
+      {
+        "file_start": "00CA8B",
+        "file_end_exclusive": "00CAF7",
+        "sha256": "9c7ee6e43a2122c4c993f71ec9c95d9845c69d293b6335c4aafb06233fc711a8"
+      },
+      {
+        "file_start": "00D8B0",
+        "file_end_exclusive": "00D916",
+        "sha256": "c636b3cfd7bcd7da7c27ccefed7d2534f46832d7a01990c0e63ff945b2a0c9f6"
+      },
+      {
+        "file_start": "00D981",
+        "file_end_exclusive": "00D9D8",
+        "sha256": "cf59c9457d5a8c6ce4799c7bfc3d5a2bcfb72d4f57f7c710b3fe8df443566c25"
+      },
+      {
+        "file_start": "00815D",
+        "file_end_exclusive": "008180",
+        "sha256": "3a28ee3725614451d756afa28416e037b6e03dc0e708f57a7bf2e7b163955b5b"
+      },
+      {
+        "file_start": "0032BA",
+        "file_end_exclusive": "0032FA",
+        "sha256": "b77561727da3ec478753aad05e38641a49021992d66ab5a91122d5db8bd4a4e5"
+      },
+      {
+        "file_start": "002606",
+        "file_end_exclusive": "0026DC",
+        "sha256": "596d02e10597a2f58f0c3ac23a75b27bbcebe55d8ecc3c75238ab887add329a7"
+      },
+      {
+        "file_start": "0047A4",
+        "file_end_exclusive": "0047BC",
+        "sha256": "cd76c2bbf43b9879d5cf46323bacb7241929e563c35e097f8aeb0bc50aa39799"
+      }
+    ],
+    "wsc": [
+      {
+        "file_start": "382F87",
+        "file_end_exclusive": "3830E0",
+        "sha256": "ac99d0dbf3bba30df3872bf74aef67e733c89889857fc3c00fe3b331b67dbbaa"
+      },
+      {
+        "file_start": "383273",
+        "file_end_exclusive": "38341F",
+        "sha256": "24cfee9b7c20975606dfda58152af7586170c0022afb6ee6781755257784523a"
+      },
+      {
+        "file_start": "38390A",
+        "file_end_exclusive": "383961",
+        "sha256": "69e6251a2982ad5b873fe5d790c6084c98dd250aac380e2f603194579d127944"
+      },
+      {
+        "file_start": "383A3D",
+        "file_end_exclusive": "383A45",
+        "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b"
+      },
+      {
+        "file_start": "383C06",
+        "file_end_exclusive": "383C0D",
+        "sha256": "3519144401ca29c0c2159199d90c2b9c3097840ef5b62701893696c696576138"
+      }
+    ]
+  },
+  "conclusion": "Investigated native 4A/player-En/0F01 facilities do not establish the WSC stagger-and-all-actor-completion contract.",
+  "limits": [
+    "Not proof that every possible native event facility is incapable",
+    "Byte assertions and an arithmetic branch model are not CPU/runtime execution",
+    "No measured WSC or SFC video-frame timing or visual-spacing equivalence",
+    "No ROM, event, interpreter, actor, RAM-allocation, or repository modification by this checker",
+    "No helper implementation, hook placement, new opcode, or new RAM selected",
+    "No Magic or Unit9 overall completion claim"
+  ]
+}
