@@ -1,0 +1,528 @@
+{
+  "status": "STATIC_CONTRACT_ONLY_NO_ROM_CHANGE_NO_RUNTIME",
+  "identities": {
+    "original_sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "original_wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "current_fixture": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0"
+  },
+  "sfc_map_records": [
+    {
+      "actor": "06",
+      "record": "0C7702",
+      "expanded": "000F75490409D0020100",
+      "condition": "00",
+      "range": "0F",
+      "xy": "7549",
+      "settings": "0409",
+      "event": "02D0",
+      "payload": "00"
+    },
+    {
+      "actor": "07",
+      "record": "0C770C",
+      "expanded": "000F794A0068A80200",
+      "condition": "00",
+      "range": "0F",
+      "xy": "794A",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "08",
+      "record": "0C7715",
+      "expanded": "000F794B0068A80200",
+      "condition": "00",
+      "range": "0F",
+      "xy": "794B",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "09",
+      "record": "0C7719",
+      "expanded": "000F794C0068A80200",
+      "condition": "00",
+      "range": "0F",
+      "xy": "794C",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0A",
+      "record": "0C771D",
+      "expanded": "000F714A0068A80200",
+      "condition": "00",
+      "range": "0F",
+      "xy": "714A",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0B",
+      "record": "0C7721",
+      "expanded": "000F714B0068A80200",
+      "condition": "00",
+      "range": "0F",
+      "xy": "714B",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0C",
+      "record": "0C7725",
+      "expanded": "000F714C0068A80200",
+      "condition": "00",
+      "range": "0F",
+      "xy": "714C",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0D",
+      "record": "0C7729",
+      "expanded": "000F5865584C060E01F4",
+      "condition": "00",
+      "range": "0F",
+      "xy": "5865",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "0E",
+      "record": "0C7733",
+      "expanded": "000F5D68584C060E01F4",
+      "condition": "00",
+      "range": "0F",
+      "xy": "5D68",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "0F",
+      "record": "0C7737",
+      "expanded": "000F6263584C060E01F4",
+      "condition": "00",
+      "range": "0F",
+      "xy": "6263",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "10",
+      "record": "0C773B",
+      "expanded": "000F5C46584C060E01F4",
+      "condition": "00",
+      "range": "0F",
+      "xy": "5C46",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "11",
+      "record": "0C773F",
+      "expanded": "000F5E48584C060E01F4",
+      "condition": "00",
+      "range": "0F",
+      "xy": "5E48",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "12",
+      "record": "0C7743",
+      "expanded": "000F6046584C060E01F4",
+      "condition": "00",
+      "range": "0F",
+      "xy": "6046",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    }
+  ],
+  "wsc_map_records": [
+    {
+      "actor": "06",
+      "record": "05CFFA",
+      "expanded": "C00075490409D0020100",
+      "condition": "C0",
+      "range": "00",
+      "xy": "7549",
+      "settings": "0409",
+      "event": "02D0",
+      "payload": "00"
+    },
+    {
+      "actor": "07",
+      "record": "05D004",
+      "expanded": "C001794A0068A80200",
+      "condition": "C0",
+      "range": "01",
+      "xy": "794A",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "08",
+      "record": "05D00D",
+      "expanded": "C001794B0068A80200",
+      "condition": "C0",
+      "range": "01",
+      "xy": "794B",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "09",
+      "record": "05D011",
+      "expanded": "C001794C0068A80200",
+      "condition": "C0",
+      "range": "01",
+      "xy": "794C",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0A",
+      "record": "05D015",
+      "expanded": "C001714A0068A80200",
+      "condition": "C0",
+      "range": "01",
+      "xy": "714A",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0B",
+      "record": "05D019",
+      "expanded": "C001714B0068A80200",
+      "condition": "C0",
+      "range": "01",
+      "xy": "714B",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0C",
+      "record": "05D01D",
+      "expanded": "C001714C0068A80200",
+      "condition": "C0",
+      "range": "01",
+      "xy": "714C",
+      "settings": "0068",
+      "event": "02A8",
+      "payload": ""
+    },
+    {
+      "actor": "0D",
+      "record": "05D021",
+      "expanded": "C0007F7F080AFF000100",
+      "condition": "C0",
+      "range": "00",
+      "xy": "7F7F",
+      "settings": "080A",
+      "event": "00FF",
+      "payload": "00"
+    },
+    {
+      "actor": "0E",
+      "record": "05D02B",
+      "expanded": "C0007F7F080AFF000100",
+      "condition": "C0",
+      "range": "00",
+      "xy": "7F7F",
+      "settings": "080A",
+      "event": "00FF",
+      "payload": "00"
+    },
+    {
+      "actor": "0F",
+      "record": "05D02F",
+      "expanded": "C0007F7F080AFF000100",
+      "condition": "C0",
+      "range": "00",
+      "xy": "7F7F",
+      "settings": "080A",
+      "event": "00FF",
+      "payload": "00"
+    },
+    {
+      "actor": "10",
+      "record": "05D033",
+      "expanded": "C0007F7F080AFF000100",
+      "condition": "C0",
+      "range": "00",
+      "xy": "7F7F",
+      "settings": "080A",
+      "event": "00FF",
+      "payload": "00"
+    },
+    {
+      "actor": "11",
+      "record": "05D037",
+      "expanded": "C0007F7F080AFF000100",
+      "condition": "C0",
+      "range": "00",
+      "xy": "7F7F",
+      "settings": "080A",
+      "event": "00FF",
+      "payload": "00"
+    },
+    {
+      "actor": "12",
+      "record": "05D03B",
+      "expanded": "C0007F7F080AFF000100",
+      "condition": "C0",
+      "range": "00",
+      "xy": "7F7F",
+      "settings": "080A",
+      "event": "00FF",
+      "payload": "00"
+    },
+    {
+      "actor": "13",
+      "record": "05D03F",
+      "expanded": "C0005865584C060E01F4",
+      "condition": "C0",
+      "range": "00",
+      "xy": "5865",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "14",
+      "record": "05D049",
+      "expanded": "C0005D68584C060E01F4",
+      "condition": "C0",
+      "range": "00",
+      "xy": "5D68",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "15",
+      "record": "05D04D",
+      "expanded": "C0006263584C060E01F4",
+      "condition": "C0",
+      "range": "00",
+      "xy": "6263",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "16",
+      "record": "05D051",
+      "expanded": "C0005C46584C060E01F4",
+      "condition": "C0",
+      "range": "00",
+      "xy": "5C46",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "17",
+      "record": "05D055",
+      "expanded": "C0005E48584C060E01F4",
+      "condition": "C0",
+      "range": "00",
+      "xy": "5E48",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "18",
+      "record": "05D059",
+      "expanded": "C0006046584C060E01F4",
+      "condition": "C0",
+      "range": "00",
+      "xy": "6046",
+      "settings": "584C",
+      "event": "0E06",
+      "payload": "F4"
+    },
+    {
+      "actor": "19",
+      "record": "05D05D",
+      "expanded": "C51175490409FF000100",
+      "condition": "C5",
+      "range": "11",
+      "xy": "7549",
+      "settings": "0409",
+      "event": "00FF",
+      "payload": "00"
+    }
+  ],
+  "replacement_order": [
+    {
+      "offset": "0A25EE",
+      "old": "0A",
+      "new": "10",
+      "old_relocation": "7F7F",
+      "new_xy": "714A",
+      "delay": "E6",
+      "blocking": "0F01"
+    },
+    {
+      "offset": "0A25FE",
+      "old": "09",
+      "new": "0F",
+      "old_relocation": "7F7F",
+      "new_xy": "794C",
+      "delay": "E6",
+      "blocking": "0F01"
+    },
+    {
+      "offset": "0A260E",
+      "old": "0C",
+      "new": "12",
+      "old_relocation": "797F",
+      "new_xy": "714C",
+      "delay": "E6",
+      "blocking": "0F01"
+    },
+    {
+      "offset": "0A261E",
+      "old": "08",
+      "new": "0E",
+      "old_relocation": "7F7F",
+      "new_xy": "794B",
+      "delay": "E6",
+      "blocking": "0F01"
+    },
+    {
+      "offset": "0A262E",
+      "old": "0B",
+      "new": "11",
+      "old_relocation": "797F",
+      "new_xy": "714B",
+      "delay": "E6",
+      "blocking": "0F01"
+    },
+    {
+      "offset": "0A263E",
+      "old": "07",
+      "new": "0D",
+      "old_relocation": "7F7F",
+      "new_xy": "794A",
+      "delay": "E6",
+      "blocking": "0F01"
+    }
+  ],
+  "exit_queues": {
+    "0D": "00E4E4E4E4E43212321402808000",
+    "0E": "00E4341602808000",
+    "0F": "00E4E4E4341602808000",
+    "10": "004212421402808000",
+    "11": "00E4E4E4E4441602808000",
+    "12": "00E4E4441602808000"
+  },
+  "exit_start_order": [
+    "10",
+    "0E",
+    "12",
+    "0F",
+    "11",
+    "0D"
+  ],
+  "completion_after": "0A26C8 blocking 0F01; then 0A26CA C0=2",
+  "source_segments": {
+    "SFC": [
+      {
+        "offset": "0032BA",
+        "bytes": 64,
+        "sha256": "b77561727da3ec478753aad05e38641a49021992d66ab5a91122d5db8bd4a4e5"
+      },
+      {
+        "offset": "00C384",
+        "bytes": 65,
+        "sha256": "d328c11069bd9004983dddd2a7aee15403a41752edd552402f35dedc96c6cc9e"
+      },
+      {
+        "offset": "00D18E",
+        "bytes": 93,
+        "sha256": "209cdb82ac3c4e861cee6f7b7da300cac66db6882444ea33323940a006d6be34"
+      },
+      {
+        "offset": "00DA41",
+        "bytes": 98,
+        "sha256": "faad7dfcefe4f09e62cc5748cc1ce3db39ccd22d48f4acd689b9dd3514bd39bc"
+      }
+    ],
+    "WSC": [
+      {
+        "offset": "384797",
+        "bytes": 100,
+        "sha256": "a04ab8544612480dd53b6627fc178747340b073fb5bf86e8f2c8b82ee17d0c2e"
+      },
+      {
+        "offset": "382F87",
+        "bytes": 1177,
+        "sha256": "4df2a9c5ee24d125ab22ab2b40c9585068ae5a9e0d43497b172db3778418ae1c"
+      },
+      {
+        "offset": "3E1350",
+        "bytes": 272,
+        "sha256": "43eab555e872a6b7da4ff2ba9577ae9846cc58a26c3e3ddf7a00e9ed779f6f4b"
+      }
+    ]
+  },
+  "asset": {
+    "descriptor": "06B5",
+    "sfc_target": "0CFC94",
+    "wsc_source": "050494",
+    "other_sfc_references": [
+      "0CF81A",
+      "0CF850",
+      "0CF87A",
+      "0CF93A",
+      "0CF9A8",
+      "0CF9CA",
+      "0CFB1A",
+      "0CFB5A",
+      "0CFB7A",
+      "0CFBDA",
+      "0CFC0A",
+      "0CFC3A",
+      "0CFCD8",
+      "0CFD08",
+      "0CFD3A",
+      "0CFDBA"
+    ],
+    "loader": "01:D18E..D1C3",
+    "resolved_asset": {
+      "offset": "06EA00",
+      "bytes": 512,
+      "sha256": "037b6e919a54841d27fe0685e033a5844459c72aae651f168a3f74e0d48bd85d"
+    },
+    "nonzero_bytes": 403,
+    "wsc_pixel_identity_verified": false
+  },
+  "limits": [
+    "No SFC implementation selected",
+    "No new actor slots or RAM allocated",
+    "No timing in rendered frames verified",
+    "No graphics refresh or native47 conversion executed",
+    "No map-reload/persistence verification",
+    "No Unit9/Magic overall PASS"
+  ]
+}

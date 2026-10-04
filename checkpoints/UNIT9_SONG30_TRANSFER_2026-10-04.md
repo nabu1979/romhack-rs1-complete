@@ -119,3 +119,15 @@ loss/wake/NPC_RETURN時はmage3bytes以外のactor領域を保持、拒否pair�
 WSC mapF9定義で07..0C→0D..12は左右各3体のmap NPC置換と確認。player partyとは呼ばない。入替後に起床台詞、続いて10/0E/12/0F/11/0Dが動く。未移植NPC列を無視して本文のtailだけを主人公へ向ける根拠はない。ユーザーが6人起床/列退出の相違を指摘したので、次はその記憶も仮説としてWSC実event/dataと照合し、SFC人物record/原版commandへの最小対応を確定してから補完する。起床/本文/退出の実可視timingはscript順だけで断定しない。
 
 WSC固有eventは公式WSCへ整合させ、ユーザーの攻略記憶/説明も一次根拠で検証するという2026-10-04指示を適用する。既に明示採用されたSFC逃走差や承認境界をこの原則で無断上書きしない。新UI機構/全pixel一致/長距離歩行/Unit10はこの工程の対象外。
+
+## 最新：6 map NPC source契約で区切った段階
+
+6 map NPCのWSC source契約を確定し、SFCとの差を記録（実装/runtime0）。WSCは6体を順次入替後に起床台詞、6queueを時間差で中央x75へ合流/下方退出させ、全体待ちの後C0=2。SFC0D..12は別の既存NPCなので逐語ID移植不可、24byte追記/WSC00/E待機もSFC16byte上書き/停止/未実装と非互換。 WSC入替順0A→10、09→0F、0C→12、08→0E、0B→11、07→0D、開始delay順10/0E/12/0F/11/0D。E6=54/E4=36 eligible service passesはnative解析値でvideoframesとはしない。SFC0F01/0174をWSC全actor完了待ちと同一視しない。
+
+素材set18/type0Aだけdescriptor WSC06B5/SFC0000。他23一致。06B5は原版16箇所で使用し、01:D18Eがbank0D:EA00/file06EA00の512bytesへ解決する。既存asset参照を追加する2bytes候補で、新規画像生成は不要。ただしpreparedstateの旧VRAMへROM2byteだけでは届かない。実表示/WSCpixel同一性は未検証。
+
+最小候補は既存07..0Cをin-placeで立姿へ変え、SFC0D..12を保護する方法。native47が設定fieldへ書けるだけではmovement/OAM/gfx初期化の正しさを証明しない。WSC睡眠recordはC0=0..1、SFC原版は無条件なので、完了後再maploadの条件保持も明示残件。B8対応は候補であり未実装。
+
+次の限定調査①安全なnative gfx再ロード＋in-place47初期化。判定証拠は原版writer/描画資材/実PNG/他NPC不変、VRAM/actorの試験側注入なし。広いstate rebuildが必要なら止めて要求を戻す。②SFCscheduler/playerE/同期predicateが同じroutes/時間差/全退出後完了を表せるか。native-onlyで閉じなければ最小content-scoped hook要件までで止め、共通opcode/newRAM/flag architectureを追加しない。素材/待機の重複調査をせず、map条件変更も黙って含めない。
+
+正本 `SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md`、JSON `UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.json`、checker `tools/unit9_magic_six_npc/check_contract.py`。normal/-O出力一致。ROMは4f091f…のまま、6人scene未完成を維持。台詞だけsubsetへ格下げせず、WSC整合の原則とUnit10別承認を保つ。
