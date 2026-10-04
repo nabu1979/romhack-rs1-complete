@@ -71,4 +71,12 @@ runtimeはLinux x86-64用。実行再開時はSDL2/X11/標準C/C++依存とrunne
 
 整合性確認の基点はrs1-complete `da05b2cde802bab358c54b92afadc22040148af9`、運用参照はagent-governance `963b351b9714aca6b37028ad8dd17f49d226daa7`。README／workflow／approved plan／checkpoint／confirmed／保存evidence／関連source／Issueを比較した。open Issueは0で、closed Issueの旧作業提案は新しい正本を上書きしない。文書差分の構造・リンクをpinしたrepo treeへ照合し、diffの空白検査を実施。source、ROM、確定仕様、保存evidenceの判定は変更しない。
 
-今回のsandboxはこの状態の復元と整合性整理までで停止する。次のRS1技術作業は、位置・操作に必要なユーザー確認と、その作業への委任が揃ってから判断する。
+当時のsandboxはこの状態の復元と整合性整理までで報告・停止した。上記の検査記録はその時点の履歴として維持する。
+
+## 継続委任の更新（2026-10-04）
+
+ユーザーの明示指示「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」により、対象 `rs1-complete` の案件運営・継続実行は再委任された。旧sandbox限定の停止は現在の全作業停止指示ではない。現行Unit 9の承認済み範囲を継続し、Unit 10の別途明示承認、SFC原版＋公式WSC補完の範囲、確定済みfont・逃走・曲30方針は維持する。
+
+保存済み `states/boat/south_shore.png` の実画像を提示し、ユーザーから次の操作回答を得た：「船の前方にある茶色い部分は岸壁を表している。側面に移動して緑の部分が露出しているところから上陸できるよ。海を迂回せよ。」この地形解釈と迂回方針はユーザー確認済み。画像のbytesは325-file manifestに一致し、画面の内容を確認した。これは旧 `magic_v3`／B8=2 setupの探索画像であり、最終4164eb…fixtureの通常play証拠へ昇格しない。回答に沿って海側から側面へ迂回し、画面・位置を観測しながら少数の合理的入力で上陸を確認する。再び位置・操作が不明なら新画像と状況を示して相談し、無根拠な反復をしない。新しいゲーム実行・26ケース再実行・native船接触PASSはこの委任更新には含まれない。
+
+次は上記操作回答に沿い、最新mainとprivate入力のidentityを保ち、上陸とnative入口から帰路接続を限定検証する。推奨モデルはGPT-6.1 Sol / High（既知event接続と原版対照の追跡）。実行先・モデル選択は委任範囲内でorchestratorが判断する。

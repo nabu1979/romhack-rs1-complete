@@ -950,7 +950,7 @@ This plan authorizes research units only according to the per-unit confirmation 
 
 Current interpretation (2026-10-04): Unit 7 has since closed the bounded allocation decision for B8 and `7F:FF00..FF11`, as recorded in `checkpoints/UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md`. The historical exclusion of final RAM layout below must not reopen that completed allocation unit. It still does not authorize a final production implementation or claim that the legacy Unit 9 PoC has been converted to the fixed allocation/contract. New required-path evidence can reopen only the affected decision.
 
-The current sandbox request is limited to state restoration and consistency corrections. Stop after reporting those results; it does not authorize executing the next research/implementation step in this plan.
+Historical delegation boundary: the restoration-only sandbox request ended after its state-restoration/consistency report. On 2026-10-04 the user explicitly renewed project execution delegation: 「では、エージェントガバナンスのrs1-complateを有効化し、作業を引き継いで進めよ」 (target: `rs1-complete`). Continue within the existing approved Unit 9 scope under the orchestrated path. The required image-based user clarification has now been received: the brown area ahead is a cliff; detour by sea to a side with exposed green ground and land there. The immediate next step is bounded native-input observation using that guidance, not a claim of successful landing. This changes current execution authorization, not the historical audit result, verified technical scope, fixed SFC + official WSC scope, or Unit 10's separate approval boundary.
 
 It does **not** approve:
 
