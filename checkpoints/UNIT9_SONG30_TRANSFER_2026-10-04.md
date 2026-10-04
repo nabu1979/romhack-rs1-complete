@@ -98,8 +98,16 @@ Ruby指/classD=8044、Topaz首/classC=8010、Moonstone腕/classA=9000をnative m
 
 正本 `research/confirmed/SFC_UNIT9_REMAINING_STONES_2026-10-04.md`、evidence `UNIT9_REMAINING_STONES_2026-10-04.json`、tools `tools/unit9_remaining_stones/`。初期bag明示setup/1member/mapAA歴史的warp、incoming damage/status/免疫名称/WSC live-effect未確認は維持。旧E8診断24,152等を消した主張ではない。Unit9全体PASS/Unit10承認はしない。
 
-## 次の実required-path：Magic追加actor/表示の具体的残差
+## 石定義工程時点の残差：Magic追加actor/表示（actor06後続結果は下記）
 
 Magic承諾のWSC0407 actor06（0A2560/0A25C1）、07..12（0A25EE..0A264D/0A2667..0A26C9）、041F call0A264Eは現text-focused fixtureで省略。041F/0420/0421はCE依存の30/13/46 13表示で詳細意味未確定。帰路040B等の追加actor列も未移植。現在承諾endpointの1133/1134=75/49、116B=01は保持されており、古いSAVE normalizationの7F/7F・04への変化は別の原版02D0会話終了で生じたものなので、この承諾演出証拠に使わない。
 
 原版02D0/03FA/0072本文と帰還処理は保持され、boat hookはactorを書かない。一方Unit6 required graphは0407→041F等を含むため、省略を任意演出へ格下げしない。WSC RAM/code逐語copyも仕様ではない。次はactor06と起床表示の局所対応からSFCで保持すべき最小視覚結果をsourceで特定する。CE/人物名を推測せず、通常F9→F4伝播は別の未検証事項、長距離徒歩探索は停止のまま。新runtime/matrix/Unit10開始はこの静的整理だけでは承認しない。
+
+## 最新：actor06最終退場の局所補完
+
+Magic追加承諾内のactor06最終退場を限定PASS。石8種消去後・喪失台詞前へ原版と同一の4A0603027F7F＋0174同期を接続。同じ会話の原版01:C43Dが術士座標1133/1134を7F/7Fへ書き、後続喪失/起床/B8=2/通常終了を保持。新2MiB SHA-256 `4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0`。 script198→207bytes、end operand2bytes、checksum4bytes、newRAM0、独立build一致。他music/stone/boat/原版actor handlers不変。準備済みnear-mageから通常承諾し、795石消去→802hide→8160174復帰/喪失→855起床→885B8=2→897NPC_RETURN→60idleでrequest/context閉鎖。116Bはcommandcursor、player同期buffer変更は原版0174の既知処理。
+
+loss/wake/NPC_RETURN時はmage3bytes以外のactor領域を保持、拒否pairは全WRAM一致。idle後actor12wander差114C/1450は原版writerと時点を2本のread-only再開で確認し、原因を推測せず残す。主要4＋idle2本exit0/診断0、156hash/14negatives、normal/-O PASS。全138accept最終WRAM差を列挙。初期setup130writes/9changed、別02D0会話/actor試験書込み/新warpなし。
+
+正本 `research/confirmed/SFC_UNIT9_MAGIC_MAGE_HIDE_2026-10-04.md`、evidence `UNIT9_MAGIC_MAGE_HIDE_2026-10-04.json`、tools `tools/unit9_magic_mage_hide/`。これでfinalhideだけを閉じる。初期animation/party/帰路actor/CE表示・通常map連続性は残す。次はCE接触方向（WSC left3/right1/up0/down2、SFC15FA→128A）の寿命と表示offset対応をsourceで絞る。46 13逐語copyやCEをSFC永続flagへ書くことはしない。Unit9全体/Unit10承認境界は不変。
