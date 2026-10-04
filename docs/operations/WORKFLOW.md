@@ -282,3 +282,17 @@ AIセッションや会話履歴そのものをプロジェクトの正本にし
 この原則は、ユーザーが明示採用したSFC版固有の差（例：通常ID7D逃走）を無断で覆すものではない。既定の採用仕様・承認境界と、ゲーム事実についての記憶・仮説を区別する。
 
 script上の命令順と非同期actor処理の実可視timingを分ける。本文/flagだけを接続したsubsetを、未移植の人物入替・動作・退出を含む完成sceneと呼ばない。静的推論は実行された命令列・観測境界へ照らし、反証が出た場合は失効範囲を正本で訂正する。既存SFCの雰囲気・native機構を保ち、未根拠の演出、UI機構、pixel完全一致を追加目標にしない。
+
+## 新しい環境からの再開と入力identity
+
+READMEは目的・現在地・正本への入口とし、詳細な実行手順や工程ごとの検証履歴は本書、checkpoint、confirmedへ記録する。
+
+1. 最新mainのREADME、本書、承認済み計画、最新checkpoint、必要なconfirmedを確認する。current work briefが指定されている場合は該当briefを入口にし、最新mainとの整合を確認する。
+2. Issueはtracking情報として確認し、open状態や旧Acceptanceを作業ゲートにしない。資料の優先順位は本書「情報の優先順位」に従う。
+3. GitHubだけでは不足するprivate state / raw evidenceが必要と明記されている場合だけ、対応する既存private handoff bundleを取得し、manifest/hashを確認する。
+4. 基準ROM等は記録されたSHA-256に一致するユーザー管理binaryを別途供給し、MesenCore等の実行基盤は新環境に準備し、記録されたruntime identityと照合する。各工程の入力・runtime identityと再現条件を、該当confirmed / checkpointで照合する。
+5. work briefまたは最新checkpointの残件から継続する。最新の記録と安定基準fixtureを区別し、後続probeの成果を未採用のROMへ適用済みとは扱わない。
+
+旧来の長いHANDOFF、旧Work会話全文、2026-09-11時点のresumeを再開の前提にしない。9/11資料は当時のsavestate / MesenCore identity、復旧経緯、raw evidence等の歴史的provenanceとして保持する。過去成果の採否・訂正は `docs/review/REVIEWED_SOURCES.md`、一次ログの識別情報は `archive/source-logs/README.md` を参照する。レビュー順は正しさの優先順位ではない。
+
+引継ぎ専用資料は、本書「引継ぎ専用資料」のとおりユーザーが明示的に指示した場合のみ作成・更新する。
