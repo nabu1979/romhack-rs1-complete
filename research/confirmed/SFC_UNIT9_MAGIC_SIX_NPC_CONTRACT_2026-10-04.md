@@ -80,3 +80,33 @@ NPCschedulerC384 performs threeJSR C38D plusfallthrough, four successive opportu
 The known six WSC exit queues are at most14payloadbytes. Expanding append into one write can fitSFC15payloadbytes; buffer capacity expansion is not established as necessary for these exits. The problem is00/En/motion-gate/completion semantics. An unused queue-tail could be a state candidate only after ownership/lifetime/cursor-unreachability proof; no byte is allocated here, andFF00..11 is not spare.
 
 Minimum scene-local requirements: exactF9/phase/owner/07..0C initialization guard; source delay progression and releaseorder while earlieractorscontinue; expliciteligible-clock mapping; eachhideaftermotiondrain; allownedqueues/motion/hidden-state complete before progression; timeoutneverPASS; originalfallback forunrelatedactors; proven abort/reset/load lifetime. Current examined4A/playerE/0F mechanisms are insufficient by themselves. Next is a source-grounded scene-local seam/state proposal before implementation. NewFFcontract/RAM/commonopcode/globaldriver changes require an explicit boundary decision. The material/init result is separately confirmed and does not solve orchestration or mapreload/B8persistence.
+
+## 2026-10-04：候補Aの限定stack/ABI probe（正式scene未採用）
+
+Magic専用stack-local候補Aの第1入口だけで、4 pumpからの正常復帰・live-frame reset・8 guard拒否を限定確認。stable4f091f…は不変。36 native service呼出（32 thunk＋00:8003 4回）、C38D16回、NMI4回を観測し、元CPU/live stackと40-byte局所frameの契約を保持。対象07..0Cのservice、後半入口、IRQ重複、stack下限所有権、非reset unwindは未確認で、Aの全体安全性は未確定。
+
+### 入力・接続と観測
+
+- stable SHA-256 `4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0` を保持。private probe v2は `ea179ddfe44f1f0279f89426530138831c8ac9b31681f18a83612ae13c9d44b9`。共通hook/原版service byte不変、新persistent RAMなし。空き領域への一時probe配置であり、production配置の承認・所有権確定ではない。
+- 既存Magic専用bridge21:E100に登録source限定の00FFを追加。第1source22:C2AC/endC2D3/continuationC2AE。継承bridgeはprobe内21:E800へ移し、8 guard不一致はそこへ委譲。第2C2C8もbuilderに存在するが未実行。
+- 既存near-mage state `8978ef78cfb5e8ce45f61bee1df92795e93aa4dc147041e0458fdb8715686fa4` から、以前と同じ明示的B8/石/船record setup後の通常入力でframe855に新入口到達。自然な全story取得とはしない。実入口はnative mode、P=A0/M8/X16、A=FF00、X=Y=0、DP1200/DB00、SP1F0D、scope5A20/B8=1。
+- guard-only入口state `45cdbaff77a484855e50eadf4c17265b13e8865b0052a80226d9737715c062c4`、RAM `d0c6693994857c175fb4c6ad899a9c760c0f57fd022a8dc5ebe8bb6afaf42636` を短縮再開。保存時ROMはv1 `a1945506cbaa1e57a844ef78abc52f98f07536e0b0ec15f18152ed66965905c7`。v2との差はchecksumと未実行scene tailのみ、bridge/event layout一致を検査した互換再開であり、同一ROM stateとは呼ばない。observerのCPU/game RAM書込みなし。
+- private thunkはPEA8014/JML01:callee、原版RTS→既存01:8015 RTLで復帰。4 pumpで32 thunk呼出/32 return、各pump先頭00:8003を含め36service。実C38D走査IDは15..1F,01..05で、対象07..0Cのeligibility/movement証拠ではない。
+- 4frames/exit0/診断0。元P/A16/X/Y/DP/DB/SPとlive stackを復元しC2AEへ戻る。B8=1のまま。locals1ED9..1F00の38固定bytesを保持、counter2bytesは4→0。idleSP1ED8、観測SP最低/実stack書込下限1EB5。push後SP1EB4の可能性があり、全命令/全call-chain最大や下限領域所有権の証明ではない。NMI4観測、IRQ0はIRQ安全性の証拠ではない。
+
+### 中断・拒否対照と失敗履歴
+
+- 40-byte frame生存中にconsole reset、原版00:812A TXS後SP1F1F。180frames後scope0000/B8B9=00、旧runner復帰0/SAVE0。exit0だが001760/001761の未初期化read診断2件を保持し原因未確定。今回title LOADは未実行。
+- scope/phase/depth/bank/source/end/map/B8の各1fieldを宣言済み初期setupだけで変える8 helper-unit negatives。全件exit0/診断0、21:E800入口でCPU/live stack/他WRAM一致。解放済みstack1F07/1F0C/1F0Dの3byte差だけ。自然なゲーム経路の対照ではなく、拒否分岐以降へ進めない。
+- 初回v1はprobe counter後M16の復帰漏れをguardが検出しFAIL。修正版の全855frame接近runは90秒timeout/exit124でFAIL、最終ABI reportなし。全命令observer負荷が候補だがtimeout位置/原因は断定しない。上記短縮4frame結果だけを成功として扱い、失敗を消さない。
+
+### 再現・停止境界
+
+証拠 `research/evidence/UNIT9_MAGIC_STACK_ABI_2026-10-04.json`（SHA-256 `70e39d2d17fe31a7a537c673b5e24cf0fb7053e9068f92ddef60b0c41c7196bc`）、source `tools/unit9_magic_stack_abi/`。原版/安定版/一時probeのnative segments byte一致、LoROM file→CPU対応、独立build、保存結果checker normal/-O一致を確認。新規runtimeを増やさず、親側もchecker出力一致を確認。
+
+再実行する場合はpinned private入力を各CLIへ渡す。
+1. `run.py --mode guard --build-version v1` で前記入口stateを作る（fixture_v1は失敗履歴と同世代の入口再現用）。通常modeの旧全命令observerはtimeout失敗の記録用で、推奨経路ではない。
+2. `isolate.py --state <guard/final.mss> --guard_rom <guard/probe.sfc>` でv2短縮4pumpのみ。state隣の同名.ramも必要。
+3. `edges.py --state <guard/final.mss>` でresetと8拒否。全CLIのstable/original/core/runner/workは明示引数、hash固定。check.pyはstable/original/work/outputを受け、保存済み全runを照合する。raw ROM/state/RAM/logはprivate保持。
+
+ここでAの採用を止める。必要な次の判断はstack下限所有権/割込を含む最大深度、およびreset以外の非局所離脱でextra CPU frameを安全に解放できるか。後半入口・対象NPC・stagger/routes/hide・全6完了・map reloadも未証明。石rollback/B8強制完了を実装せず、B（共通NPC hook/new storage）へ自動移行しない。新RAM/既存FF契約/共通code変更が必要なら具体的変更範囲を承認へ戻す。scene/Unit9全体PASS、Unit10開始承認ではない。

@@ -141,3 +141,11 @@ WSC0F01は全actor work/motionを待ち、well-formed queuesではC0=2が全退�
 退出queue最大14payloadはSFC15内に収まるので容量拡張必須ではない。未使用tailの所有権/寿命/非到達性は未証明で配置未選定。FF00..11は空きではない。次はMagic専用の正確な接続点、participant所有権、eligibleclock、移動後hide/全6完了predicate、abort/reset/load清掃、非対象fallbackを設計候補として示す。新RAM/共通opcode/全体driver/既存契約変更が必要なら実装停止して具体的判断事項にする。目先のplayer待機で見かけを合わせず、退出・mapreload条件は未完として保持。
 
 正本 `SFC_UNIT9_MAGIC_STANDING_MATERIAL_2026-10-04.md` と `SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md`追記。証拠 `UNIT9_MAGIC_STANDING_MATERIAL_2026-10-04.json`、`UNIT9_MAGIC_WAIT_CONTRACT_2026-10-04.json`。scene完成/Unit9PASS/Unit10承認はしない。
+
+## 最新：候補Aの限定ABI結果と停止境界
+
+Magic専用stack-local候補Aの第1入口だけで、4 pumpからの正常復帰・live-frame reset・8 guard拒否を限定確認。stable4f091f…は不変。36 native service呼出（32 thunk＋00:8003 4回）、C38D16回、NMI4回を観測し、元CPU/live stackと40-byte局所frameの契約を保持。対象07..0Cのservice、後半入口、IRQ重複、stack下限所有権、非reset unwindは未確認で、Aの全体安全性は未確定。
+
+4frameの互換入口state再開で正常復帰。locals38固定bytes＋counter4→0、idleSP1ED8、観測下限1EB5（push後1EB4の可能性）。全stack安全性とはしない。Resetは原版TXS→1F1F、180frame後旧runner/SAVE0、scope/B8B9=0だが001760/001761診断2件。8人工helper guard対照はCPU/live stack/他WRAM一致、解放済stack3byte差のみ。v1 M幅bugとv2全接近90秒timeoutはFAILとして保持。短縮runのみ正常結果、対象NPC動作の証拠にはしない。
+
+証拠 `UNIT9_MAGIC_STACK_ABI_2026-10-04.json`、tools `tools/unit9_magic_stack_abi/`、既存六NPC confirmed追記に入力hash/互換性/再現手順あり。normal/-O/親側checker一致。Aを正式sceneへ採用せず、stack所有/IRQ最大・非reset離脱の安全契約が閉じない理由を次の判断事項として停止。Bへ自動移行しない。立姿probeと今回ABIを合成した全sceneは未実装、stable4f091f…不変、Unit10別承認を保持。
