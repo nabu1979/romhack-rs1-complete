@@ -1,0 +1,150 @@
+{
+  "status": "SOURCE_GATE_CLARIFICATION_NO_SCOPE_EXPANSION",
+  "original_gate_path": "research/evidence/UNIT9_MAGIC_DRAIN_SOURCE_GATE_2026-10-04.json",
+  "original_gate_sha256": "1529214b0bbbbb477813b074d59482dfefc25ab26ee6c0286b0b1da5329614f0",
+  "original_gate_unchanged": true,
+  "scope_protocol_clarification": "35 pumps is the source-supported upper bound. Candidate success requires the actual stated motion-drain predicate; stop on success, and give control exactly the candidate successful pump exposure. A cap or timeout without the predicate is failure. The actual candidate succeeded at35.",
+  "motion_notation_correction": {
+    "actor": "0A",
+    "right_motion_byte": "150D",
+    "horizontal_word_address": "150C",
+    "pump3": {
+      "byte": "10",
+      "word": "1000"
+    },
+    "pump10": {
+      "byte": "09",
+      "word": "0900"
+    },
+    "pump18": {
+      "byte": "11",
+      "word": "1100"
+    },
+    "pump26": {
+      "byte": "09",
+      "word": "0900",
+      "cursor": "02",
+      "current_command": "00"
+    },
+    "pump35": {
+      "byte": "00",
+      "horizontal_word": "0000",
+      "vertical_word": "0000"
+    },
+    "note": "Earlier strings interpolation0009/0010/0011 described the positive-motion byte magnitude, not the little-endian word. Preserve both byte/word distinctions."
+  },
+  "collision_check_clarification": {
+    "entry_not_forbidden": "9531 may execute; the excluded path is9531 target-equality→contact/reservation/C1AD.",
+    "source_anchor_9531": "A5ACEB05AACD0B10D024",
+    "source_anchor_955F": "1860",
+    "branch": "9539 BNE+24→955F CLC;9560 RTS when attemptedXY differs fromhero. No push or data write on this branch.",
+    "actual_targets": [
+      "actor11:62:4E,8 entries",
+      "actor12:60:4A,1 entry"
+    ],
+    "actual_hero": "75:4A",
+    "helper": "The following21:D000 entries are the previously-composed native lookup plus mapF9 fallback. Relocated-original call contributes2 stackbytes before the nonoverlapping7-byte P/A16/X16/Y16 save; fallbackD10D..D114 restores andJML01:94ED RTS. No non-stack write forF9.",
+    "stack_consequence": "Existing guarded collision peak25 belowidle remains; no new branch or increased bound.",
+    "candidate_trace_path": "run/pair_candidate/abi.tsv",
+    "candidate_trace_sha256": "d5a47049852662ad5560f1a4f5102aa06bc6f2c90f84399270296babb92a8947",
+    "actual_9531_entries": [
+      {
+        "line": 427,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 435,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 1251,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 1259,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 1277,
+        "actor": "12",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "6049",
+        "attemptXY": "6000/4A00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 2087,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 2902,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 3652,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      },
+      {
+        "line": 3660,
+        "actor": "11",
+        "7C": "0013",
+        "8B": "004C",
+        "high": "00/00/00/00",
+        "actorXY": "614E",
+        "attemptXY": "6200/4E00",
+        "heroXY": "754A"
+      }
+    ]
+  },
+  "execution": "Read-only source/trace review only; no new runtime or ROM change.",
+  "publication": {
+    "kind": "path-redacted metadata export with public gate link",
+    "private_original_sha256": "1ae48670f85a0d4114bc374225f307893acf407ceb396b39e8a68bcb93516bd1",
+    "private_original_gate_sha256": "4e6bd167f5aa6ea9eec0dc5d9ccafa20c55c9a69643dc175d1f1a927f7fbb246",
+    "technical_anchors_and_trace_rows_unchanged": true
+  }
+}

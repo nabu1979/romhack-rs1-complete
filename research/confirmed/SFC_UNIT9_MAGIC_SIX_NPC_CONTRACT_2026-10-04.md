@@ -168,3 +168,45 @@ candidate queue（awake in-place順）は0A:42、09:34、0C:44、08:34、0B:44�
 証拠 `UNIT9_MAGIC_ACTIVE_WALK_2026-10-04.json` SHA `8b45a1ff7e9230c1d6eaa0109f64aefd8d2ec723fede2846aa604393945e98c9`、source bound `UNIT9_MAGIC_ACTIVE_SOURCE_BOUND_2026-10-04.json` SHA `e509ff8b220bcc1042e781f14e4f04ff97359f15977c41b767242ef045485bc9`。source5本は `tools/unit9_magic_active_walk/`。replay.pyのside=control/candidate、mode=guard/activeを使い、各guardのentry.mss＋lineageを対応するactiveへ渡す。stable/original/core/runner/workを明示、private入力hash固定。check.pyのstable/original/work/source/outputで保存結果を照合。normal/-O出力一致と親側再検査一致、独立builder/差分限定確認。raw ROM/state/RAM/imagesはprivate保持。
 
 次の未確認要素は、公式first leg0A:71→73を最後まで実行したときのqueue終了とmotion drainの分離。3pumpを超えるとEF descriptor61→F425や他の0E..12が自然に走るため、今回の条件/上限をそのまま延長しない。descriptorや他NPCを抑止せず追加経路/接触geometryをsourceで限定した後、最小drain predicateを検証する。待機E4/E6のeligibleclock、全route/hide/全6完了/mapreload、A正式scene採用は未完。新RAM/commonhookが必要なら具体契約を承認へ戻し、Unit10別承認を保持する。
+
+## 2026-10-04：native0A first-leg terminalとmotion drain
+
+0A一人の公式first leg（71:4A→73:4A）で、native queue終端後も補間が残ることを観測し、補間4bytesが0となったpositive predicate後だけ復帰する限定probeを確認。全6退出・待機clock・scene採用ではない。
+
+stable4f091f…は不変。temporary candidate `b1effaedfb368766ccd33b880d1cc52644498be1f9693e137b0418f131140bf5`、control `84d02c2976ae191d5c9fdfe00f1bda26128aee589eda50a375dd3580651925dd`。
+前の6人first-stepから明示的に狭め、0Aだけnative42,00、他5人は00,00。原版4A/47で初期化し、observerがqueue/CPU/schedulerを書き換えない。各自ROMでY/B gfx reloadとnative会話を経て985frames/自然cursor02へ到達し、その同ROM stateで再開。全story/通常取得経路とはしない。
+
+- 実0A serviceはpump3/10/18/26/34。3/18で原版STA01:C5ECが71→72→73、queue STA01:C5FFが42→41→40。callback PCはstore後C5EF/C603。
+- 26でcursor02/count02/current00だが補間byte150D=09、little-endian word150C=0900。00は停止するためcursor>countを要求しない。
+- 35で座標73:4A、count02/cursor02/payload40,00、14CE/14CF/150C/150D全0、kind/settings/field/scope/source/end等を満たし、inline predicate後だけ正常復帰。35はsource-supported capであり成功条件ではない。外部timeoutやcounter到達で成功にしない。
+- controlは成功candidateと同じ35pump。各280thunk/35 native008003＝315 service、140正規化actor選択、35 NMI/RTI。元CPU/live stack/40-byte局所frame契約を保持、VM continuation実行前に停止。B8=1、wake/hide/後続route未実行。
+- 全WRAM差23bytes＝0A状態4＋0A OAM16＋終了済local3。他全byte、使用済call stack、gfx処理、無関係なnative動作は一致。既存actor12は両方で60:49→60:4Aへ通常移動し、凍結/復元しない。
+- 9531/既存21:D000到達9回は、actor11の試行62:4Eが8回、actor12の60:4Aが1回。hero75:4Aとは異なり9539→955F CLC/9560 RTSで戻る。push/data writeなし、C1AD予約枝に進まず、既存25byte collision bound内。pending予約writer0。
+- EF61はpump7/15/23/31で原版F425を実行。NMI8/16/24/32はchannel4/5各64＋6のOAM544＝672bytes、それ以外544。NMI最大candidate9120/control9128 master clocks、最小次entry周期357342。各35組entry→RTI→実復帰（893B又は893E）、pending/重複なし。実H/V IRQ無効、全128mirror4200書込0。
+- quiet fields等を今回は各008003と必要境界で確認。F425 stack16、他guarded枝はquiet native36以内、単一NMI18を加え54/SP≥1EA2は依然その前提内のsource合成。観測minSP/最低stack書込1EB5は全命令最大・全ゲーム所有権の証明ではない。40-byte frameは8-byte header＋6×4 records＋8 canary、delayは0、predicate追加callなし。
+
+実PNGを作業担当と親が確認し、candidateでは左列先頭0Aが中央寄りへ2tile移動、controlは元位置。active restore直後のentry PNGは黒く、実terminal/final画像だけを使う。装飾のための追加frameは実行していない。全6退出画像として扱わない。
+
+証拠 `UNIT9_MAGIC_MOTION_DRAIN_2026-10-04.json` SHA `f8205f106d490564aba7136cb3167207b5a5f4a17de13c86b23a31b6960271fa`。
+tools `tools/unit9_magic_motion_drain/` の5本。private原source gate4e6bd167…／addendum1ae48670…を変更せず保持。公開JSONはprivate絶対path3箇所だけをrepo-relativeへ除去したmetadata exportで、gate `1529214b0bbbbb477813b074d59482dfefc25ab26ee6c0286b0b1da5329614f0`、addendum `ba1058742da50743c40e642bf3a4d60d879472a13b14f20ee5739fb16b35a319`。技術spans/条件/trace rowsは不変、publication欄が元private hashを特定する。公開addendumは公開gate hashへリンク。historical runtime identity/evidenceは元raw gate hashのままであり、同一ファイルと誤認しない。
+
+再現はreplay.pyでcandidate/control各guard→active、sourceを--gateへ、control --exposureはcandidateの実成功数。stable/original/core/runner/state/lineageはhash確認付き引数。公開source gate/addendumを使う新replayは新identityとなる。addendumのcandidate trace hashもcheckerの固定照合対象なので、新実行で無条件に同じtrace hashになるとは主張しない。過去62artifactの検証にはhistorical raw gate/addendumを使う。check.pyはstable/original/work/source/prior/output、addendumはsource隣のsource-addendum.json。priorは前のactive source bound。normal/-O一致、62保存artifact hashと親側checker再確認、offline predicate negative20単独field＋実control/実terminal状態を拒否。追加runtime matrixではない。
+
+C3E7 traceのACTUAL_COMMAND列はload前の18CA残値なので実commandとは呼ばない。実nonzero dispatchはC3FC、terminal00はsource branch＋queue/cursor snapshotで確定する。
+
+次はこのdrain predicateをphase境界に使う設計へ進むが、以下の公式clockに合わせる必要がある。単なる長いplayer wait、timerzeroだけの完了、B8強制更新は採用しない。全route/6人hide/mapreload/正式scene/Unit10は未完。
+
+## 2026-10-04：公式WSC delay transitionとscene clock（実装未採用）
+
+WSC Enの残作業はR=9×remaining units＋timer。En fetchと最初のunit消費は同じeligible passでRが1減り、timer08設定後8回はdecrementだけ。1→0となったpassで次commandをfetchしない。E4は36pass/次commandは37、E6は54/次55。先頭00は別の1pass、終端Enのqueue-empty確認も後続pass。SI+5B motion-busyならtimer/unitsとも進まない。anchors：382FF6..2FFC、383056..3085→3403、383088..309F、383273..32F3、383317..333D、3833B1..33BC。既存wait contractと合わせたsource読解であり実WSC runtime測定ではない。
+
+より重要なのは時計の単位。WSC normal field callbackはVBlank-paced game updateで全actorを一度serviceする：
+- boot3F1BEE..1BFEがC000:00A7 callbackを設定、main3F3FC0→3C00AE→F000:4070。
+- 3F4070..407Aがword0502を保存しHLTで変化待ち。0502はvector26/IRQ6 handler3F1C40の3F1CBCで増え、B6へ40をackする。IRQ6=VBlankは[MAME hardware implementation](https://github.com/mamedev/mame/blob/master/src/mame/bandai/wswan.cpp)でも照合。
+- 3C0132→0144→0FBD、mode02→0FE4→3E2C12、3E3408でinterpreter3835BBを一度呼ぶ。state04の38392Cが382F87全actor sweepを一度実行し、busyでreturn。clearはstate05へ進めて0F01をadvanceしreturn。
+- 最初に0F01へ入ると同じinterpreter呼出し内でstate04へ進めるため、初回sweepのための余計なupdateは不要。
+- F191≥3/F192=0、C000/F0C0のstate gate、actor motion-busy等で実進行はskipされ得る。0502のelapsed deltaは使わずmissed VBlankをcatch-upしない。3F3FF0..3FF6にはscanline8Fに応じた追加waitもある。
+
+証拠 `UNIT9_WSC_MAGIC_SCENE_CLOCK_2026-10-04.json` SHA `15bc8cb2f79f7381125f9ecb3c671fa666bbebd603cf048c3e4409e4ae674694`、WSCidentity/14anchors/18spansを検証。semantic cadenceは手読解、sourcehash一致だけの自動的意味証明とはしない。
+
+従ってSFCの4actor巡回で各actorが選ばれる回数を36/54数える案は、公式のscene-update時計と同一扱いできない。SFCでの共通scene-update機会と各actor eligibilityの対応を明示してから実装する。WSC/SFC display時計、実sceneのoverrun/skip、実秒・rendered-frame spacingは未測定で換算率未採用。新timer16bitは40-byte既存recordに収まる候補だが、algorithm/hook/storage採用や実時間同値を意味しない。これを曖昧な承認で済ませず、SFC原版service・背景NPC保護と整合するscene-local接続を具体化する。

@@ -1,0 +1,132 @@
+{
+  "status": "SOURCE_GATE_FOR_ONE_BOUNDED_DRAIN_PAIR_RUNTIME_REQUIRED",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "prior_active_bound": "research/evidence/UNIT9_MAGIC_ACTIVE_SOURCE_BOUND_2026-10-04.json",
+  "source_spans": [
+    {
+      "name": "native_effect61",
+      "start": "00F425",
+      "end_exclusive": "00F5F6",
+      "sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399"
+    },
+    {
+      "name": "native_effect_dma_setup",
+      "start": "00F9DE",
+      "end_exclusive": "00FA4C",
+      "sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07"
+    },
+    {
+      "name": "native_effect_offsets",
+      "start": "00FEF8",
+      "end_exclusive": "00FF00",
+      "sha256": "3526aa20e2f20055f959e5eee6de68ffe2ee4c779dbbb47516ade0f6308e3d02"
+    },
+    {
+      "name": "native_right_command",
+      "start": "00C5BD",
+      "end_exclusive": "00C62B",
+      "sha256": "aaa793ffb25a8c203b14a121be69a8a2c399cb0ce013e2afa68e293bcac32eca"
+    },
+    {
+      "name": "native_right_motion_gate",
+      "start": "00CADC",
+      "end_exclusive": "00CAF7",
+      "sha256": "3df568d0a330eecc3b154a48bb67af772a017cb7037e9fbd3fcfd37a8cfd968a"
+    },
+    {
+      "name": "native_horizontal_drain",
+      "start": "00D8B0",
+      "end_exclusive": "00D916",
+      "sha256": "c636b3cfd7bcd7da7c27ccefed7d2534f46832d7a01990c0e63ff945b2a0c9f6"
+    }
+  ],
+  "scope": "Actor0A first leg71:4A to73:4A via native42 then00; equal35-pump candidate/control exposure. No next route command, no finalhide/B8 commit, no effect suppression or actor-cursor forcing.",
+  "entry_guards": [
+    "Original active-pair CPU/frame/quiet-service guards remain in force.",
+    "Native scheduler cursor187E=02. Four C38D calls per pump; reached queues are only paused00,3n/4n, or originalF4; otherF families remain cursor-hidden.",
+    "0A starts71:4A, kind0A/settings08, allmotion words zero, cursor00, count02/payload42,00; other owned actors pause under00. Hero stays75:4A.",
+    "Effects DP1D=02; descriptor slot0=61, slots1..7=00; FF40 word=B580, FF80 word=02C0. Do not modify these values.",
+    "Original0D..12 queues01/F4; their initial absolute x-distances fromhero are26,19,16,19,20,21. They get at most5services each in35pumps. F4 accepts at mostone tile per service.",
+    "DP7C=0013, DP8B=004C, coordinatehighbytes1891/1893/18AB/18AD=00; mapF9; existing21D000 F9 fallback.",
+    "RecheckactualIRQ flags/4200ledger, NMIentry/RTI nonoverlap,1980=08, DMA lengths/destinations in this longer window. OAM-only DMA is no longer a valid assumption."
+  ],
+  "source_predictions_conditional_on_service_ledger": {
+    "0A_service_pumps": [
+      3,
+      10,
+      18,
+      26,
+      34
+    ],
+    "pump3": "x71->72; command42->41; right interpolation0010",
+    "pump10": "interpolation0009 blocks another right step",
+    "pump18": "interpolation0001 permits x72->73; command41->40; interpolation0011",
+    "pump26": "zero-count40 advancescursor1->2/current00 while interpolation0009 remains",
+    "pump35": "right interpolation drains0001->0000; othermotionword remains0000",
+    "interpretation": "Native current00 withcount02 is not a claim that the native queue count is empty. Never release a next command or mark completion atcursor2 alone."
+  },
+  "effect61": {
+    "calls": "F425 JSRF428 then fallthrough invokes F428 twice; FF01 advances twice per effectservice.",
+    "source_service_pumps": [
+      7,
+      15,
+      23,
+      31
+    ],
+    "offset_table": "01:FEF8..FEFF = 0E 0C 0A 08 06 04 02 00",
+    "cpu_write_ranges": [
+      "7E:B580..B5BF",
+      "7E:B780..B7BF",
+      "7E:FE00..FE03",
+      "7E:FF01",
+      "DP1800 scratch;1204/120C..120E/16C5..16C7 andDMA4/5 registers"
+    ],
+    "dma4": {
+      "source": "7E:B580",
+      "bytes": 64,
+      "mode": 1,
+      "b_bus_register": "2118",
+      "vram_word_address": "02C0"
+    },
+    "dma5": {
+      "source": "7E:B780",
+      "bytes": 64,
+      "mode": 1,
+      "b_bus_register": "2118",
+      "vram_word_address": "03C0"
+    },
+    "expected_next_nmi_bytes": 672,
+    "nmi_note": "544-bytechannel6 plus64eachchannels4/5. Pendingbitscoalesce; do notcountfourtransfersbecauseF428runs twice. Measureactualledger."
+  },
+  "composed_stack": {
+    "effect61_peak_below_idle": 16,
+    "effect61_ledger": [
+      5,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "effect61_ledger_meaning": "adapter;EF27 PHB;indirectJSR;F425 JSR;outerPHX;JSRF9DE;F9DE PHB;PHK (PLB follows).",
+    "other_active_paths_max": 25,
+    "quiet008003_max": 36,
+    "single_nmi_max": 18,
+    "conditional_total": 54,
+    "conditional_min_sp": "1EA2",
+    "condition": "Requiresquiet-service andactivebranch guards andactualnon-nestedNMI/IRQ conditions; not a fullscene bound."
+  },
+  "geometry_proof": "Within35pumps eachunrelatedF4 actor moves at most5tiles. Smallest remaining x-distance is11 (>9 visible-bandhalfwidth and>0 contact equality). Therefore0D..12 stayoffscreen and9531 attemptedtarget cannot equalhero; noC1AD contact-reservation branch opens. Source actual12 Y mayalreadybe49 ratherthanolder4A; x-boundunchanged.",
+  "stop_conditions": [
+    "Returnafterexact35pumps inbothcases. Failureofguard,unexpectedservice, neweffectdescriptor,contactreservation,sourcepredictions,orfinaldrain isFAIL; do notextend orforce state.",
+    "Queue/currentcommand advancement whilemotionremains must be positively observed.",
+    "Preserveinheritedgraphicsactivity and originalunrelatedactorservices; verifytheirwrite ledgers ratherthanmaskthem."
+  ],
+  "publication": {
+    "kind": "path-redacted metadata export",
+    "private_original_sha256": "4e6bd167f5aa6ea9eec0dc5d9ccafa20c55c9a69643dc175d1f1a927f7fbb246",
+    "technical_source_spans_and_conditions_unchanged": true
+  }
+}

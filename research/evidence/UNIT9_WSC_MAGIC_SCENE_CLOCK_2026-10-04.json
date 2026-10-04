@@ -1,0 +1,248 @@
+{
+  "status": "READ_ONLY_STATIC_SOURCE_CLOCK_CONTRACT_NOT_ADOPTED",
+  "input_identity": {
+    "role": "original_wsc",
+    "bytes": 4194304,
+    "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "confirmed_contract": [
+    "Normal field-mode state04 service performs one all-actor sweep per eligible VBlank-gated game update.",
+    "Word0502 counts serviced VBlank interrupts; the main callback waits for its next change, without applying elapsed-counter delta or timer catch-up.",
+    "State04 busy returns immediately; completion enters state05, advances0F01 and returns, preventing a second state04 sweep in the same normal interpreter invocation.",
+    "First entering0F01 dispatches state04 within the current invocation, without requiring an additional main callback before its first sweep.",
+    "Interpreter enable gates, the field-transition gate and individual actor motion-busy gates can suppress progress.",
+    "The known E4/E6 counts remain36/54 eligible service opportunities; these are not measured rendered-frame counts or a cross-platform real-time equivalence."
+  ],
+  "unadopted_boundary": [
+    "No SFC scene-clock algorithm, common hook, RAM allocation or cross-platform conversion ratio selected.",
+    "Rotating SFC actor-slot visits are not established as equivalent to a WSC all-actor update opportunity.",
+    "Actual scene update overruns/skips, elapsed video frames and rendered spacing remain unmeasured."
+  ],
+  "verification": {
+    "rom_identity_verified": true,
+    "anchor_bytes_verified": 14,
+    "source_span_hashes_verified": 18,
+    "semantic_basis": "Human static source reading of the cited control-flow spans; byte/hash checks alone are not semantic proof.",
+    "runtime_executed": false,
+    "rom_or_implementation_modified": false,
+    "new_checker_infrastructure_created": false
+  },
+  "hardware_interrupt_reference": {
+    "url": "https://github.com/mamedev/mame/blob/master/src/mame/bandai/wswan.cpp",
+    "use": "Primary implementation corroborates VBlank interrupt flag0x40 / index6; not used as evidence of measured scene timing."
+  },
+  "anchors": [
+    {
+      "file_offset": "3F1BF3",
+      "bytes": "B800C0BBA7009AD23F00F0",
+      "sha256": "9a2326f4387b24ca062d0e539804b1c2c64dfb02ed52e232b75d6a352ee6d533",
+      "interpretation": "Install C000:00A7 main callback"
+    },
+    {
+      "file_offset": "3F3FC0",
+      "bytes": "36FF1E1B05E81E00",
+      "sha256": "a23d74654e3ff609f9df23672dfddfb9ae6b52968bed8250e0840d141e06977b",
+      "interpretation": "Call installed callback, then display finalizer"
+    },
+    {
+      "file_offset": "3C00AE",
+      "bytes": "9A704000F0",
+      "sha256": "7d683d5f136c6ee7b2083e36c11f98305b00f6bd5cc0eac94d8d3f1da4bf2f7c",
+      "interpretation": "Callback waits for next VBlank-counter change"
+    },
+    {
+      "file_offset": "3F4070",
+      "bytes": "A10205F43B06020574F9CB",
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "interpretation": "Snapshot word0502; HLT until changed; return"
+    },
+    {
+      "file_offset": "3F1B92",
+      "bytes": "BB9800C707401CC7470200F0",
+      "sha256": "2f266b2dd7014e140c4eff8404d8fc690db81349c1f5879bc2fabb091c2fa2f4",
+      "interpretation": "Install vector26 at F000:1C40"
+    },
+    {
+      "file_offset": "3F1C5E",
+      "bytes": "B040E6B6",
+      "sha256": "42f1f728fb8cb5a4d848ee735bf8cfd6aad6bcc6e88a83de9f2ce0aef2e8a479",
+      "interpretation": "Acknowledge interrupt40"
+    },
+    {
+      "file_offset": "3F1CBC",
+      "bytes": "36FF060205",
+      "sha256": "c8ee6d8f4a71197cf4a8cb2c9559ad90f4d38ae17ad92e19f526407041c15967",
+      "interpretation": "Increment word0502 in IRQ handler"
+    },
+    {
+      "file_offset": "3C0144",
+      "bytes": "E8760E",
+      "sha256": "4025735edc822a1a03dcf5e1df0f3f0c68adb19188988da1dccb3daacf9bb9de",
+      "interpretation": "Call mode dispatcher"
+    },
+    {
+      "file_offset": "3C0FE4",
+      "bytes": "9A122C00E0",
+      "sha256": "aff1b2cd3cb0ba0f69b21030e1e79b546cc5fd65db3e057e3a9620cf86ae7ac4",
+      "interpretation": "Mode02 field update call"
+    },
+    {
+      "file_offset": "3E3408",
+      "bytes": "9ABB350080",
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "interpretation": "Field update calls event interpreter"
+    },
+    {
+      "file_offset": "38392C",
+      "bytes": "E858F67303E97111",
+      "sha256": "7d3dede78dff0bc8af19958d01162eaeabc5065be3b3cde31305cd2c57d42fd0",
+      "interpretation": "One actor-work call; busy carry exits"
+    },
+    {
+      "file_offset": "383A3D",
+      "bytes": "C60667F204E94202",
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "interpretation": "0F01 sets state04 and returns to interpreter dispatch"
+    },
+    {
+      "file_offset": "384964",
+      "bytes": "E996EC",
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "interpretation": "Interpreter loop targets3835FD"
+    },
+    {
+      "file_offset": "382FF6",
+      "bytes": "807C5B007403E90604",
+      "sha256": "d019901c15744b28ace46d335695d5824f92245618ce94dc925a9170ca91ff76",
+      "interpretation": "Actor busy gate skips delay/command progress"
+    }
+  ],
+  "source_spans": [
+    {
+      "file_start": "3F1BEE",
+      "file_end_exclusive": "3F1BFF",
+      "byte_length": 17,
+      "sha256": "4c0fe77590b53056d0634f43fa43f614482c4def17951846d9f4c49472715885",
+      "interpretation": "Main callback installation"
+    },
+    {
+      "file_start": "3F3FC0",
+      "file_end_exclusive": "3F4039",
+      "byte_length": 121,
+      "sha256": "95902b93f73ce1aa95a47ce18e637f86f85ba0171f584f3641e97404ecf6d321",
+      "interpretation": "Main callback loop and display-finalization conditional wait"
+    },
+    {
+      "file_start": "3F4070",
+      "file_end_exclusive": "3F407B",
+      "byte_length": 11,
+      "sha256": "fbdff1a55c60cc0d141055a28d100e6ef640a9593f55f163debbf3200c82a6ad",
+      "interpretation": "Next-VBlank-counter-change wait"
+    },
+    {
+      "file_start": "3F1B8D",
+      "file_end_exclusive": "3F1B9E",
+      "byte_length": 17,
+      "sha256": "54bd93b27bb5c92e8ca26a6282263fe98392d24a436d57a94d71bbf12c6f9f41",
+      "interpretation": "VBlank vector installation"
+    },
+    {
+      "file_start": "3F1C40",
+      "file_end_exclusive": "3F1CE0",
+      "byte_length": 160,
+      "sha256": "5f4d91514b9f3ad9c5a935a6e607fb716545ab22211581a52b1386882676e397",
+      "interpretation": "VBlank handler and counter increment"
+    },
+    {
+      "file_start": "3C00A7",
+      "file_end_exclusive": "3C0151",
+      "byte_length": 170,
+      "sha256": "3d80df25a904414660edf3657c145c0db50ae0f7d97114d3c08c771413a5621b",
+      "interpretation": "Main callback, skip gates and mode-dispatch call"
+    },
+    {
+      "file_start": "3C0FC4",
+      "file_end_exclusive": "3C104D",
+      "byte_length": 137,
+      "sha256": "f7886b9c3dcefb0ad0fc0e16a207b965eb02bd7a2c79256f39e8098a77202b79",
+      "interpretation": "Stable-mode test and mode02 field dispatch"
+    },
+    {
+      "file_start": "3E3408",
+      "file_end_exclusive": "3E340D",
+      "byte_length": 5,
+      "sha256": "2c1d40c77085dcbf66bbba70843431ec418671b40c14a89bedff9705e419d7fd",
+      "interpretation": "Field event-interpreter call"
+    },
+    {
+      "file_start": "3835BB",
+      "file_end_exclusive": "38361F",
+      "byte_length": 100,
+      "sha256": "2b05a32a5a26d49c66bff848d714f05f7a020b10c810f0cc1736c1bdab0a1bef",
+      "interpretation": "Interpreter entry gates and loop entry"
+    },
+    {
+      "file_start": "3838F3",
+      "file_end_exclusive": "383961",
+      "byte_length": 110,
+      "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1",
+      "interpretation": "State05 finish, state04 service, busy and completion branches"
+    },
+    {
+      "file_start": "383A3D",
+      "file_end_exclusive": "383A45",
+      "byte_length": 8,
+      "sha256": "7d96ecd40ec19f12a33a007108e2e577497d5c4a9658cafd973340f98035115b",
+      "interpretation": "0F01 state04 assignment"
+    },
+    {
+      "file_start": "383C06",
+      "file_end_exclusive": "383C0D",
+      "byte_length": 7,
+      "sha256": "3519144401ca29c0c2159199d90c2b9c3097840ef5b62701893696c696576138",
+      "interpretation": "0F operand01 dispatch"
+    },
+    {
+      "file_start": "383C87",
+      "file_end_exclusive": "383C8A",
+      "byte_length": 3,
+      "sha256": "c324d20a6a73d577deb0b53f7b7d82a4f60f6c4b2ba1d389755287f3c747f810",
+      "interpretation": "0F handler returns to dispatch loop"
+    },
+    {
+      "file_start": "384964",
+      "file_end_exclusive": "384967",
+      "byte_length": 3,
+      "sha256": "5d72f5e57a3c96ac63643906e0d929d4d12a27cc5ba3430c2845077134ef7654",
+      "interpretation": "Dispatch loop backedge"
+    },
+    {
+      "file_start": "384AA5",
+      "file_end_exclusive": "384AE3",
+      "byte_length": 62,
+      "sha256": "116bcfc0c7709994f3d652941faa607e5cfa49d3b0905c5278f3bba75fb15465",
+      "interpretation": "Interpreter return with state04 exit path"
+    },
+    {
+      "file_start": "382F87",
+      "file_end_exclusive": "383009",
+      "byte_length": 130,
+      "sha256": "2fc11667c814f276f8015066454cac29267aaefe9072fbd3299bb04218f29887",
+      "interpretation": "All-actor sweep entry, selection and motion-busy gate"
+    },
+    {
+      "file_start": "383056",
+      "file_end_exclusive": "38309F",
+      "byte_length": 73,
+      "sha256": "046c80780cdec92ba676d9e693553de0ebe1584e4b8e7697bc3af684e64d881f",
+      "interpretation": "NPC delay decrement versus zero-timer dispatch"
+    },
+    {
+      "file_start": "383403",
+      "file_end_exclusive": "383420",
+      "byte_length": 29,
+      "sha256": "664039c2fa474645c6bafc7ef94b4b1274235cc4a2fe75d5aa92dfa8788dc6c1",
+      "interpretation": "Sweep next-actor loop and carry result"
+    }
+  ]
+}

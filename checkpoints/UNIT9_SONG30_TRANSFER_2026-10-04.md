@@ -167,3 +167,11 @@ IRQ実13境界/全128mirror ledger、NMI4回entry→RTI→実復帰/重複0、DM
 実IRQ/NMI条件を再観測。54byte source上限はquiet fieldsのcall中専用telemetry未実施のためconditional。source29spans/21anchors、normal/-O/親側checker一致。証拠8b45a1ff…、sourcebounde509ff8b…、tools/unit9_magic_active_walk。stable4f091f…不変、一時ROMは未採用。
 
 次は0A公式firstleg71→73のqueue完了と補間drainの分離。より長いwindowで必ず動くEF61/F425・他0E..12を抑止せずsource条件を限定してから試験。eligible wait/fullroute/hide/全6完了/mapreloadは未確認。Unit9全体/Unit10承認に昇格しない。
+
+## 最新：0A motion drainと公式scene clock境界
+
+0A一人の公式first leg（71:4A→73:4A）で、native queue終端後も補間が残ることを観測し、補間4bytesが0となったpositive predicate後だけ復帰する限定probeを確認。全6退出・待機clock・scene採用ではない。
+
+candidate35pumpでpositive predicate、control同35。26でcursor02/補間150D09、35で4byte0。全WRAM差23＝対象状態4＋OAM16＋閉じたlocal3、他全一致。各35NMI/RTI、原版EF61を抑止せずDMA672の新条件も確認、最長9128master clocks、予約writer0。実PNGは0A一人の2tile移動を示す。normal/-O、62hash、20offline negatives＋2実negative、親側一致。stable4f091f不変。source公開copyはpath-redacted metadata export、元rawhashと区別。再現詳細は既存六NPC confirmed末尾。
+
+待機はR=9×unit＋timer、E4=36/次37、E6=54/次55をsource確認。ただしWSCはVBlank-paced game updateごとに全actor sweep、SFCの4actor巡回数とは違う。scene共通update機会＋各actor eligibilityの接続を次に設計し、巡回回数をそのままdelayへ採用しない。表示frame/実秒換算、正式clock algorithm未採用。全6退出/後続route/hide/mapreload/Unit9全体/Unit10は未完。
