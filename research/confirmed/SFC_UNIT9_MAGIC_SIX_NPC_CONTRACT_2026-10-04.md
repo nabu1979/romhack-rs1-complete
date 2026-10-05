@@ -1,6 +1,6 @@
 # Unit9 Magic six-NPC scene: bounded static contract
 
-Status: source contract only. No ROM changes, new actor slots/RAM, emulator runs, save-data changes, or GitHub writes. The current fixture remains `4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0`. No Magic/Unit9 completion claim.
+Initial static-contract status (historical; later bounded implementation/results are recorded below): source contract only. No ROM changes, new actor slots/RAM, emulator runs, save-data changes, or GitHub writes. The current fixture remains `4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0`. No Magic/Unit9 completion claim.
 
 ## Confirmed official behavior
 
@@ -510,3 +510,19 @@ ROM `5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb` は変更
 証拠 `UNIT9_MAGIC_RETURN_CONTINUOUS_2026-10-05.json` SHA `5a32be8069deca18b5cbd64a18fc5ab0f95009897330ec6377ba206ca4c5c29b`、normal/-O/親checker一致。追加toolsは既存directoryのrun_continuous.py/verify_continuous.pyだけ。verifyは --run/--component/--rom/--state/--entry-ram/--destination-reference/--core/--runner/--nine-observer/--nine-build/--tail-build/--output を明示する。nine側は既存run3、componentは後段run2の保存artifactを使う。runは既存pin済みobserverを組み合わせ、同じ意味の全matrix再演は行わない。raw ROM/state/RAM/audio/画像はprivate、stable不変。
 
 統合前のread-only比較も区切った。stable4fを基準に、承諾6人fixture e3cdbf…は8496bytes、現在回収5bf9ac…は13175bytesを変更。共通変更位置7229のうち454は同値、6775は異値（checksum4bytesを含む）。主にbank21のprivate gateway/controllerが重なり、単純なbyte結合では両sceneを保存できない。同値byteも制御フロー互換の証明ではない。入力identity・比較式・範囲は `UNIT9_MAGIC_FIXTURE_OVERLAP_2026-10-05.json`。まだROM結合/配置変更/採用はしていない。次の統合には既存sceneの一時配置とdispatchを整合させる必要があり、Unit7拒否判断・剥奪SE/明滅・右側/必要中断・自然story・Unit10の未完を残す。
+
+## 2026-10-05：承諾6人と西回収の一時共存PoC
+
+衝突していたfixtureをsourceから再構築し、同じ2 MiB candidate `2096b6b17a66c508ab5f309811c22620d76ab3a1a39634990dba59f54272a802` で承諾側と西回収側の既存ACを確認した。stable4f091f…への採用、Unit9全体PASS、Unit10正式配置ではない。両sceneの実行は別々の検証済み人工入力からで、F9からF4までの自然な連続storyを通してはいない。
+
+回収codeはbank相対JSR BEE4を含むため21に保持し、承諾側の8ブロック/8016bytesを、3入力全てでFFの23:D200..FD49（11081bytes）内へ移設。low address、相対branch、frame寸法、algorithmを維持し、private JSL/JML/table参照61箇所とfallback1箇所だけを明示再構築した。bulk byte置換ではない。両元fixtureのsource再buildは各pinned ROMと完全一致。candidateは回収baseから8252byte差、空間/参照/重複/2MiB guardを維持。
+
+private21:E100→23:E100の承諾判定後、不一致はsaved P/A/X/Yを復元して21:DD00へ渡す。回収側のDD00→D200→E800→BC00と共通hookを保つ。承諾marker5A/20、回収5A/21はそのままで、移設先PBR23へ追従させない。DB01/DP1800と復元、native PEA8014/JML01 thunkのRTS→RTL契約も維持。新しいpersistent RAM/共通hook/状態意味は追加していない。
+
+原版file0CFC94..95の0000→B506は、起床NPC用group18/type0Aの画像参照として明示保持した。WSC対応wordと一致し、既存SFC06EA00..06EBFFの512bytesをnative loaderが読む依存で、試験入口のwarp/flag細工ではない。一方、承諾の130 WRAM endpoint初期化と通常Y→Bによる画像再読込はharness側の人工条件として分離し、ordinary map-entryを証明したとはしない。
+
+同じcandidateで承諾1695frame/337wake/344departure/22publication/late B8一回、西回収952frame/480鳥/13人物06、両exit0/診断0。回収は入口state一回だけで、9つの選択済み86・遅延返却・後段台詞/外側一歩・原版map15復帰とparameter復元を維持した。15件の実acceptance-miss→DD00でA/X/Y/P/D/DB/SP/emulation、live caller stack、6byte slotが一致。承諾の自然な非対象gate14件もE800経由でframe保持。回収final全128KiB WRAM/OAMは先行版と完全一致し、dead stack除外は使わない。承諾5場面と回収3場面のPNGも各先行版とbyte一致し、実speech/formation/後段台詞を目視確認した。承諾全WRAM同一や全device/波形同一は主張しない。
+
+公開用metadata `UNIT9_MAGIC_COEXISTENCE_2026-10-05.json` SHA `fc32c5ac35bc351a4492b496a7e37e3820e10d744e8e99607a4fe10faf0e13f0`、private完全checker SHA `dfa2474b1a802eea1605e0dd837657c831930629d04fe69028f2106e9a6e3cd2`。normal/-O/親検査一致、公開選択field/元hashも親側照合。tools11本 `tools/unit9_magic_coexistence/`。verify.pyは --stable/--original/--base/--wsc/--work/--acceptance-reference/--return-reference/--output を明示し、baseは5bf9ac…、参照は元承諾e3cdbf…と西回収continuousを使う。prepare_return.pyは既存のpinned observerを組み合わせ、実行済みROM/observer/helper/configを出力path正規化後に再構築できる。最終portable化後は保存検査を行い、追加runtimeしたとはしない。ROM/state/raw RAM/audio/画像はprivate保持。
+
+未完はordinary mapload/右入口/必要な中断・再訪、剥奪SE選択/明滅接続、自然story、Unit7拒否状態判断。共存化によってこれらをPASSへ変更せず、回収後段の別EF/flashとblue particleは未採用のまま。剥奪側のユーザー採用明滅方針は維持し、その接続を未完として扱う。

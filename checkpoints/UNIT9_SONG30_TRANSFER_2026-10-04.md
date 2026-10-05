@@ -287,3 +287,9 @@ normal/-O/親checker一致。SIX_NPC confirmed、RETURN_SPEAKER/SOURCE JSON、to
 最新回収ROM5bf9ac…を変更せず、元のgrant前legacy入力からstate load一回で952frameを連続実行。乗船→9鳥/86→frame516返却→06/台詞→船の一歩→元帰還がexit0/診断0。final全WRAM/OAMと人物/台詞/港画像は後段componentと一致。現在のprivate gatewayの前後段接続を閉じたが、人工初期条件・西側限定。CONTINUOUS JSON/既存directoryの追加tools2本とSIX_NPC confirmedへ再現情報を保存。
 
 次の主要残差は承諾6人fixtureとの統合。read-only比較では共通変更位置7229bytes中6775が異なり、private領域が重なるため単純結合不可。一時配置/dispatchの整理が必要で、まだ統合実装/採用していない。FIXTURE_OVERLAP JSON参照。剥奪SEの選択/明滅接続、Unit7拒否判断、右側/必要中断と自然story、Unit10別承認は維持。
+
+## 2026-10-05：承諾6人と西回収を同じ一時candidateへ共存
+
+source再buildで承諾側8ブロックを確認済みFFのbank23へ移し、bank21回収との衝突を解消。2 MiB candidate2096b6b1…で承諾1695frame/西回収952frameを別々に実行し、両exit0/診断0。15件の新しい不一致委譲と既存14gateでframe/slot保持、回収全WRAM/OAM・両sceneの画像は先行版と一致。scope marker5A20/5A21、DB01、既存RAM/common hookを維持した。
+
+COEXISTENCE JSON、tools/unit9_magic_coexistence/、SIX_NPC confirmedへ参照再構築と入力条件を保存。normal/-O/親checker一致。承諾130write初期化とY/B刷新、西側legacy B8=2入力、別々の実行という限界を維持し、stable採用/自然story/Unit9全体完了にはしない。残件はordinary mapload/右側/必要中断・再訪、剥奪SE/明滅、Unit7拒否判断とUnit10別承認。
