@@ -606,3 +606,21 @@ raw observerのCF0D「FRESH」/CF1B「RESTORE」は同じrecord passの入口と
 `UNIT9_MAGIC_ACCEPTED_SAVE_2026-10-05.json` SHA `5b851add58dffee99d9876c171e5c3b34e3e8509bad7b5e4e54ddec948fbbf43`、normal/-O/親保存checker一致。tools/unit9_magic_accepted_save/3本は、実行後にwrapper/checkerの環境固定pathを明示CLIへ整理した公開版。run1のobserver/config/helper・runtime artifactと旧private evidence49389fb2…は不変で、別directoryのprepare-onlyがROM/observer/helperと出力先だけ正規化したconfigを再現することを検査した。追加native実行0。check.pyは --run/--prepared/--historical-evidence/--old-slot1-target-log/--old-slot1-original-log/--canonical-reset-load-log/--output を指定し、他のprivate inputを別配置にする場合も個別CLIで明示する。
 
 現在sceneからの通常SAVE/menu復帰/title LOADでの非表示維持を限定確認したが、隣接mapからの再入場、拒否と承諾を分けるpersistent条件、自然story、最終回帰は未解決。新flag/filter実装は行わず、Unit7の保留判断とUnit10別承認、stable不変を維持する。
+
+## 2026-10-05：拒否・再訪は既存B8を維持し、限定的な差を残す
+
+ユーザーは拒否/再訪の不整合について「残しててもいい」「どちらでも大きな差はない」とし、見直しを裁量委任した（Slack1791207161.529459）。石の再消去・重複返還・進行不能の具体影響を先に調べ、変更を小さくする方針で評価した結果、**新しい拒否flag/filterを作らず、既存B8=0〜3とsave互換を維持する**。残す差は人物の再訪表示と、B8=1の拒否後も条件を満たせば提案を受け直せること。WSC C0による拒否の不可逆性と完全一致したとはしない。この特定問題の判断待ちは解消し、Unit10の別承認は維持する。
+
+current d14ee70…の実物で、提案gateはB8=1/八石/空き9、船接触と返還はB8=2/空き9と既存native条件を検査することをsource照合した。B8=2/3は追加剥奪のgateを通らず、B8=3は追加返還を通らない。容量不足はB8=2のまま無授受となり、空きを作れば再試行できる。元のF9 Mage/6人recordは00/0F、AA|2は選択前なので拒否結果の代用にはしない。
+
+委譲先の原版02D0/03F9/03FA/0174・台詞子eventも不変で、追加の石消去を含まない。02D0のcommon1E16は消去1E15と異なる。1D:C06A→D719/C08FはRAM1125をROM09:BC60+2×10F5のthresholdと比較し、成立時だけ10F5更新とD455の原版flag更新を行う。会話ごとの無条件加算ではない。今回のindex2/counter50/threshold64では不成立。原版の条件付き進行処理自体は残るため、全条件で会話の副作用が0とはしない。
+
+最小runtimeは既存の拒否後field MSS `bd8cdd63735087b3e05bba87c85d0f2b4743745f820636a179b55ae18c435d10`／RAM `11f590341e018223beeff83ba2d639b1cd875c2a185da9214be475ed14977962` から二件だけ。old4f…とcurrentのnative復帰codeを照合し、全WRAM/CPU一致後、00:893B/SP1F12から01:80CEへ自然復帰して通常Aを使った。fresh-map移動そのものは実行せず、B9=D/hero75:4Aの準備field条件である。
+- 再拒否：初期write0、choices2/2で再提案一回・再拒否、639frames。Mageは75:49に残る。
+- 完了相当：初期10F9の1D→3Dと空きrecordのE8:01追加という3writesだけ。原版の第2選択source1B:CF5Dから03FAへ進み、595frames。九石を保ち、原版処理でMageは7F:7Fへ隠れる。
+
+両exit0/診断0、NPC_RETURN後60frameでnative field復帰、scope/depth/request-valid0。袋・装備・B8/B9・AA/AB・10BC・10F5・1125・flags40..9Fを保持し、common15/item writesは0。選択write journalはAAAB=2Dと10BC=00の同値再書込みだけ。全mirrorの書込み監査ではない。上限各1200frames/120秒、再試行/ROM変更/全scene再演0。実proposalと最終画像を確認し、normal/-O/親保存checkerは一致した。
+
+証拠 `UNIT9_MAGIC_REVISIT_RISK_2026-10-05.json` SHA `b45f914aa975d5ef84878923e336cae01bc5a82c606842af708a90fa5a57a99c`、portable tools4本はtools/unit9_magic_revisit_risk/。run.py prepare/executeはROM/old-ROM/original/state/RAM/core/runner/capture/case/workを明示し、check.py --run/--reference-ram/--outputは保存検査。今回の再開では最新private作業directoryが見つからなかったため、残存pinned入力とmain5965…のsourceから5bf9…→2096…→d14…をoffline再buildし既知SHAへ完全一致させた。過去の欠けたruntime state/evidenceを復旧したとはしない。
+
+二例を一般的な安全保証には広げない。特に追加提案gateはB8 high nibbleを検査する一方、承諾choreographyの後段は固定の全byte1Dとhero75:4Aを要求する。任意B9/接近位置からの承諾は既存PoCの通常入口統合制約として残り、今回の拒否方針で解決したとはしない。自然map間story、必要な最終回帰、stable採用/Unit10も別の未完境界である。

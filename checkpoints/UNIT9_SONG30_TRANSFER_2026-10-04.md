@@ -331,3 +331,11 @@ d14ee70…上で旧人工B8=2乗船stateのnative frame復帰を確認し、海�
 実承諾・6人退出後の同版endpointから、通常field→native SAVE→menu帰還→reset/title LOADを一回実行。1537frame/exit0で8080座標・B8/B9=2D・空袋・scope0が維持され、最終field画像でも6人は不在。旧prototype保存の寝た6人とは入力来歴が異なる。新SRAM3a98683e…はSAVE後から不変、slot2/3も保持。30診断は旧stage2 target/originalログと全byte一致し、診断なし/原因解消とはしない。
 
 LOADは原版kind68/event02A8へ戻してもrestore条件で座標を保持するため、このPASSはfresh-map filterの成立ではない。raw record-loaderラベルと途中fieldラベルの誤解をsource照合で訂正し、ACCEPTED_SAVE JSON/既存confirmed/toolsへ入力・再現・限界を記録する。環境固定pathを除いた公開sourceは実行後のportable整理で、native再走を意味しない。次の中心課題はUnit7拒否/再訪条件と人物filterの保留判断。自然map間story・必要な最終回帰・stable採用/Unit10は未完として保持する。
+
+## 2026-10-05：拒否・再訪の判断待ちを解消、既存B8とsaveを維持
+
+ユーザーの裁量委任を受け、石の再消去/重複返還/進行リスクを優先してsourceと最小2例を確認した。再拒否639frameとB8=3・九石の明示setupでの原版03FA595frameは両exit0/診断0、石/進行値不変でfield復帰。原版common16は条件付きcatch-upで、今回50<64は不成立。追加剥奪はB8=1、返還はB8=2のgateで一回性を保つ。
+
+新拒否flag/filterは作らず0〜3の意味とsave互換を維持する。拒否後に提案を受け直せることと再訪時の人物表示差を既知差として残す。REVISIT_RISK JSON/既存confirmed/portable tools4本へ保存し、normal/-O/親checker一致。fresh-map移動自体は未走行、限定二例を一般化しない。任意B9/接近位置への承諾は固定1D/75:4Aという別のPoC統合制約であり、自然story/最終回帰/Unit10別承認と併せて残す。
+
+最新ROMは残存入力と正本sourceからd14ee70…へoffline再構築できた。欠けた過去private runtime成果まで復旧したものではない。今回の新規2実行の証拠は別に保存した。

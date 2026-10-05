@@ -995,6 +995,13 @@ It does **not** approve:
 
 Unit 10 requires a separate explicit user approval.
 
+
+### 2026-10-05：Magic拒否/再訪の限定判断
+
+ユーザーは当該不整合を残す選択も許容し、具体策を裁量委任した（Slack1791207161.529459）。source照合と二つの準備field相互作用では再剥奪・重複返還・新しい進行不能を示す結果がなく、最小変更を優先して**B8=0〜3と既存save互換を維持し、新しい拒否flag/filterは追加しない**。拒否後の再提案可と再訪表示を既知のWSC差として残す。AA|2を拒否結果として流用しない。
+
+確認範囲と限界はSIX_NPC confirmedおよびREVISIT_RISK証拠を参照。fresh-map移動・任意B9/接近座標の承諾・自然story・全体回帰まで保証した判断ではない。特に承諾後段の固定1D/75:4A条件は別の通常入口統合制約として残す。この判断でUnit7の既定値を変更せず、Unit10も開始しない。
+
 ## Unit 5 progress — 2026-09-28 first native-driver preview delivered
 
 The explicit Song30 manufacturing request authorized the first listening baseline. This bounded step is complete; it does not expand Unit10 or final-production approval.
