@@ -1,0 +1,250 @@
+{
+  "status": "READ_ONLY_NATIVE_SOUND_AND_BLINK_PROPOSAL_NO_IMPLEMENTATION",
+  "identities": {
+    "original_sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "original_wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "stable_fixture": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0"
+  },
+  "scope": "User-chosen simplified confiscation dialogue/sound/blink; no blue-particle renderer. Direct existing SFC/WSC handlers and native effect-directory entries only. No runtime.",
+  "sound": {
+    "wsc": "461201EE/EF setsF189;1E0B routes through8000:2134 toC000:0E27, whose high-bit branch masks7F and selects effect6E/6F.",
+    "sfc_command": "0B nn is a native direct event command.00:A172 stores opcode/operand in15F1/15F0;01:BEAC dispatches0B to01:C0AA; it writes1700..1703=01,nn,11,F8 and calls04:8004.",
+    "sfc_index": "04:8139 tests1701 sign and routes high-bit IDs to04:8545. The resident SPC handler at1526 masks7F and computes E900+8*index; each row has four16-bit voice-stream pointers.",
+    "table_provenance": "Native04:8008 upload includes ROM02430D header0400 bytes toSPC E900, with directory bytes024311..024710. All128 indices are addressable.",
+    "rejected_ids": {
+      "EE": {
+        "index": "6E",
+        "row_ROM": "024681",
+        "row_hex": "0000000000000000"
+      },
+      "EF": {
+        "index": "6F",
+        "row_ROM": "024689",
+        "row_hex": "0000000000000000"
+      }
+    },
+    "rejected_meaning": "NativeEE/EF select no voice streams. They are not audible equivalents of the WSC effects.",
+    "bounded_audition_candidates": {
+      "83": {
+        "index": "03",
+        "row_ROM": "024329",
+        "pointers": [
+          "3056",
+          "0000",
+          "0000",
+          "0000"
+        ]
+      },
+      "86": {
+        "index": "06",
+        "row_ROM": "024341",
+        "pointers": [
+          "3093",
+          "30AC",
+          "0000",
+          "0000"
+        ]
+      }
+    },
+    "candidate_limits": "Existing01:81DE/81F7 request83/86 with1702..1703=0F,4F; direct event0B uses11,F8 instead. The preview must report the actual chosen command/parameters. Audible similarity and suitability for confiscation are unproven; do not label these EE/EF equivalents.",
+    "caller_context": "83 is explicitly used by01:8210 before native event0400 (the already observed Y-menu entry), and also by01:823F.86 is used at01:81B8 before01:81CE dispatches native event040C; the wrapper calls83 again afterward. No magical-exchange role is established."
+  },
+  "blink": {
+    "preferred_minimal_candidate": "0F F1 then optional1401 then0F F0: an existing whole-screen dark fade/pulse, not a white-flash equivalence claim.",
+    "dispatch": "Native0F routes through01:BEFC. OperandF1 calls01:B716;F0 calls01:B6FF.",
+    "fade_out": "01:B716 writes2100=0F, calls008003 once for each descending level15..1, and finishes with2100=00:15 frame-service calls.",
+    "fade_in": "01:B6FF writes2100=00, calls008003 and writes each ascending level0..15:16 frame-service calls; finishes at0F, then clears11AD bit02.",
+    "cleanup_preconditions": "Require actual starting brightness0F and11AD bit02 already clear. With these guards the native pair restores exact brightness and leaves that flag unchanged. It does not modify CGRAM.",
+    "wait": "Native14 nn calls00:A334 before its2*nn counted frame-service calls. A334 performs one or two frame services while uploading existing display buffers, depending on DP0F/DP8C. At the guarded all-wake seam both select the two-call path:1401 uses4 total pumps, not2.40 57 enters the same timed loop while skippingA334; it was not used in this probe.",
+    "palette_alternative": "40 34 lo hi changes only CGRAM entries00,02,06 after one frame service.40 50 writes constant color2DF0 fromROM00:94BA to the same three entries; this is not arbitrary prior-palette restoration. Do not claim whole-background white or exact cleanup without actual before-values."
+  },
+  "minimal_probe_proposal": {
+    "status": "PROPOSED_NOT_RUN",
+    "plan": "Flash-only primitive pair authorized after this source pass: candidate0FF1/1401/0FF0 followed by1401 display wait, versus1411 followed by1401. At the guarded seam, expected exposure is39 versus40 native pumps including the4-pump final display wait. Sound candidates remain unselected and untested.",
+    "acceptance": "Actual native entry brightness15/forcedBlankfalse/11ADbit02clear without setup writes; actual black midpoint after raster/NMI delivery; restored displayed full brightness; unchangedCGRAM/guarded flag and normal interpreter return. One-frame control skew is explicit; no same-time regression or full-WRAM equality claim."
+  },
+  "source_spans": [
+    {
+      "role": "sfc",
+      "name": "direct_event_dispatch",
+      "file_start": "002172",
+      "file_end_exclusive": "002190",
+      "sha256": "965a41167b9f2cb4f771a8bfe2e3ac0009b34aa5579984d61050a40e0d93e112",
+      "stable_equals_original": false
+    },
+    {
+      "role": "sfc",
+      "name": "field_direct_dispatch",
+      "file_start": "00BE8C",
+      "file_end_exclusive": "00BECC",
+      "sha256": "0dee007a1400fae449d0727f2fd14665d92412a5b2aca4c59fd281f016cfa610",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "native_sound_request",
+      "file_start": "00C0AA",
+      "file_end_exclusive": "00C0C4",
+      "sha256": "620a0347fd354038a3897dc5b740e0c21b90c88a1dd36ac1f0b727092b7ca514",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "native_field_sound03_06",
+      "file_start": "0081DE",
+      "file_end_exclusive": "008210",
+      "sha256": "e300c8a28b1d2a644c3612ef060f82477682dbf26fbec946946ab3c752d20b07",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "audio_request_high_bit_path",
+      "file_start": "020139",
+      "file_end_exclusive": "0201A2",
+      "sha256": "747458c110c2f2fe09caf9538ddf42d2a34943d20188c20b04a8206a47f08012",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "audio_effect_ports",
+      "file_start": "020545",
+      "file_end_exclusive": "020573",
+      "sha256": "677c0116a228bcbc6db066c04f0a4861da9dd8e010d2a6527f76a02c3a925c8e",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "SPC_initial_upload",
+      "file_start": "020060",
+      "file_end_exclusive": "020105",
+      "sha256": "661b50a2bd6f3a0e556589ee914f1c59d0e8da1356d27bdb4b8a659e4529da2e",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "SPC_sound_dispatch",
+      "file_start": "0211D4",
+      "file_end_exclusive": "021201",
+      "sha256": "4deb5efc84ac824733ba327ed75c29f83169f47dba9b402175c52911b6369270",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "SPC_effect_index_and_directory",
+      "file_start": "02132C",
+      "file_end_exclusive": "0213FD",
+      "sha256": "8b29bda7575b2d8ec6e980fd4d56c31f927fe1753c5857efe9eb2c3ff9598891",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "effect03_row",
+      "file_start": "024329",
+      "file_end_exclusive": "024331",
+      "sha256": "41467f0f3926526350ce363cf79017091160927fda64984251f3e841091d8344",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "effect06_row",
+      "file_start": "024341",
+      "file_end_exclusive": "024349",
+      "sha256": "285b714477ac131ca8f10bd50c2a475d780ecb383f46f8858dc84035c6c5ea13",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "empty_effect6E_6F_rows",
+      "file_start": "024681",
+      "file_end_exclusive": "024691",
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "native0F_fade_dispatch",
+      "file_start": "00BF54",
+      "file_end_exclusive": "00BF66",
+      "sha256": "d0b91d24678e358692154b9f39b5cb6f0f9030e21b48bf82631688d676777294",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "brightness_fade_in_out",
+      "file_start": "00B6FF",
+      "file_end_exclusive": "00B729",
+      "sha256": "dc2da3e46643c1d73b02bfffac8f695ef5d931335df8b22e2a24a8b674c7c53a",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "native_timed_wait",
+      "file_start": "004695",
+      "file_end_exclusive": "0046B0",
+      "sha256": "295b646a0be5db0e69f40bd1f28b5c544bbf0d68f3a9f38f288e41cb6f9504cc",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "three_color_change_and_constant_restore",
+      "file_start": "004245",
+      "file_end_exclusive": "004292",
+      "sha256": "00f23464678de6c1ff8c33cb1f7634857e02ea2a6f1f111d3cebe9830192f658",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "palette_restore_constant",
+      "file_start": "0014BA",
+      "file_end_exclusive": "0014BC",
+      "sha256": "5b479cfa336a95fbe5d630facf6cd3959e13c88135ab213e2fae01234bf8eaf6",
+      "stable_equals_original": true
+    },
+    {
+      "role": "wsc",
+      "name": "initial_transfer_and_flash",
+      "file_start": "0A255A",
+      "file_end_exclusive": "0A25C9",
+      "sha256": "8eda4968a41ac95499176d25640f7d366f0ef9632b461a7cd15c964837c7fb21"
+    },
+    {
+      "role": "wsc",
+      "name": "audio_dispatch",
+      "file_start": "382134",
+      "file_end_exclusive": "38215F",
+      "sha256": "a6b950e32f6f51bc7d38959445d4c4a825b0f6b9d9fb775008875153e8ef191a"
+    },
+    {
+      "role": "wsc",
+      "name": "audio_high_bit_effect_branch",
+      "file_start": "3C0E27",
+      "file_end_exclusive": "3C0E44",
+      "sha256": "1a822f9a8c6c35944999f13c59c775a9817511af42df788845b68465036adc6f"
+    },
+    {
+      "role": "wsc",
+      "name": "seven_palette_controls",
+      "file_start": "384400",
+      "file_end_exclusive": "384420",
+      "sha256": "9fbe12f71397eab453bd819dff5ae86cdf519a55780670528b2e5a6fa4684fc0"
+    },
+    {
+      "role": "sfc",
+      "name": "wait_display_buffer_flush",
+      "file_start": "002334",
+      "file_end_exclusive": "0023C6",
+      "sha256": "88bc126994187e94a1184af04cae3596d1b37406feee749061b06bb943713789",
+      "stable_equals_original": true
+    },
+    {
+      "role": "sfc",
+      "name": "native_sound_caller_context",
+      "file_start": "0081B4",
+      "file_end_exclusive": "008268",
+      "sha256": "f103e554a377c8d6ec069b2bc438c0ef64e82b36faa234155dafb85c83859ef2",
+      "stable_equals_original": true
+    }
+  ],
+  "runtime_executed": false,
+  "ROM_modified": false
+}

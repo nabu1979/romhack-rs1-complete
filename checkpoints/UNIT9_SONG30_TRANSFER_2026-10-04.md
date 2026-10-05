@@ -245,3 +245,9 @@ WSC冒頭spriteはplayer画面座標起点・resource C8:F69C・単一tile1F6と
 添付WSC動画の剥奪57〜59秒と回収104.5〜111.5秒を実frame観測。青い光自体が授受を示し、石本体との二層は確認できない。ユーザーの新指定で、剥奪は台詞/効果音/明滅、回収は台詞/効果音/鳥へ簡略化し、青いparticle描画追加は行わない。旧particle承認待ちを置き換える。Unit7拒否/再訪は引き続き別回答待ち。
 
 原版SFC F4に鳥の画像と普通6鳥は存在し、offline native合成で羽上げ/下げを確認。一方9鳥の回収構成は未実装で、普通23actorとの一時所有/終了時復帰が必要。現返却subsetは入口grant/台詞/0072だけで、公式の鳥列/返却時点/後段配置・移動の証拠ではない。正本SIX_NPC confirmed最終節とVIDEO_OBSERVATION/RETURN_VISUAL_SOURCE JSON参照。次は既存音/明滅機構の対応と一つの限定回収scene設計へ進む。新common hook/恒久RAM/状態契約変更が要る場合は停止し具体化。stable4f091f…/Unit10境界不変。
+
+## 2026-10-05：原版の一往復暗転primitiveを限定確認
+
+未fetch tail互換入口でnative0FF1/1401/0FF0を確認。表示配送まで候補39/対照40機会、実黒画面→元の画面へ復帰、CGRAM全保持/write0、11AD保持、正常return。native14前処理を見落とした初回observer FAILを残し、修正版一組はnormal/-O/親checker一致。WSC白背景flashと同等ではなく、ユーザー簡略化向けのdark pulse候補。剥奪scene未接続、音要求0。
+
+SFC EE/EFのeffect rowsは空なので直訳不可。既存83/86はメニュー等の候補で、別の短い実試聴へ進める。正本SIX_NPC confirmed最終節、NATIVE_BLINK/NATIVE_SOUND_BLINK_SOURCE JSONとportable tools参照。鳥は互換legacy船入口から一体のnative表示/動作→0072移動先再構築の限定準備中。stable4f091f…不変、全scene/Unit9/Unit10の完了ではない。

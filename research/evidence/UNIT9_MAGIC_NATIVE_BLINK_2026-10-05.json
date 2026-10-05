@@ -1,0 +1,185 @@
+{
+  "status": "BOUNDED_NATIVE_DARK_PULSE_PRIMITIVE_PASS",
+  "base_sha256": "4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9",
+  "entry_state_sha256": "bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255",
+  "input_RAM_sha256": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54",
+  "runs": {
+    "candidate": {
+      "result": "NATIVE_BLINK_PRIMITIVE_RETURN",
+      "side": "candidate",
+      "frames": 39,
+      "pumps": 39,
+      "nmi": 39,
+      "fade_out": 1,
+      "fade_in": 1,
+      "native_waits": 2,
+      "brightness_writes": 34,
+      "cgram_writes": 0,
+      "stop_pc": 41125,
+      "sp": 7949,
+      "brightness": 15,
+      "forced_blank": false,
+      "flag11AD": 0,
+      "postreturn_native_wait_pumps": 4,
+      "cross_ROM_unused_tail_compatibility": true,
+      "own_ROM_prefix_claim": false
+    },
+    "control": {
+      "result": "NATIVE_BLINK_PRIMITIVE_RETURN",
+      "side": "control",
+      "frames": 40,
+      "pumps": 40,
+      "nmi": 40,
+      "fade_out": 0,
+      "fade_in": 0,
+      "native_waits": 2,
+      "brightness_writes": 0,
+      "cgram_writes": 0,
+      "stop_pc": 41125,
+      "sp": 7949,
+      "brightness": 15,
+      "forced_blank": false,
+      "flag11AD": 0,
+      "postreturn_native_wait_pumps": 4,
+      "cross_ROM_unused_tail_compatibility": true,
+      "own_ROM_prefix_claim": false
+    }
+  },
+  "pixel_checks": {
+    "candidate_midpoint_entirely_black": true,
+    "restored_images_pixel_identical": true,
+    "actual_images_visually_inspected": true
+  },
+  "CGRAM_sha256": "c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce",
+  "observer_game_writes": 0,
+  "native_sound_requests": 0,
+  "new_persistent_RAM": 0,
+  "original_handlers_and_inherited_controller_unchanged": true,
+  "candidate_body": "0FF1 1401 0FF0 1401",
+  "control_body": "1411 1401",
+  "timing": "At this guarded seam, each14 invokes two A334 display-buffer frame services before its2*n loop. Primitive candidate35 versus control36; final1401 adds4 display pumps, giving39 versus40. This is not a global14 timing guarantee.",
+  "scope": [
+    "Cross-ROM compatibility at the existing unfetchedC354 tail, originalendC379; not a fresh own-ROM six-wake prefix.",
+    "One whole-screen dark fade/pulse, not the WSC white-background effect or complete confiscation integration.",
+    "One-frame control skew; no same-time regression or full-WRAM equality claim.",
+    "No audio was selected, requested, synthesized or auditioned.",
+    "First attempt failed because the observer omitted A334 frame services; retained as FAIL. One repaired pair passed.",
+    "The portable CLI wrapper was checked against these saved artifacts and syntax-checked after argument-only refactoring; the native pair was not rerun."
+  ],
+  "artifacts": {
+    "candidate": {
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "f358fa3c3476a275f3dcbe29b9af2d21995dffc58e0c1ec142dcfb9a6b0c9379"
+      },
+      "result.json": {
+        "bytes": 357,
+        "sha256": "a5e140d76a18e06246b7a5ef054124465f70e1968f2e830ceb9f3e42c3e5d517"
+      },
+      "identity.json": {
+        "bytes": 1293,
+        "sha256": "cb9c201f982fa6efce7802dc3fb415d6d5095bdcfeda27c0167568d0fd964e58"
+      },
+      "trace.tsv": {
+        "bytes": 578,
+        "sha256": "0b2d74136a8e6579edb3f1ace507ca0dacef7e71bb8a7019939f6876a936c0ae"
+      },
+      "brightness.tsv": {
+        "bytes": 545,
+        "sha256": "56cb80b105353a5c7bf2d9290eddcb03dfa5a618586a1b5631fbd031f9d4416a"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54"
+      },
+      "midpoint.ram": {
+        "bytes": 131072,
+        "sha256": "38d2db6e235231954a485c4738fa9cd69e9d72ec7fd10042358a17fd1e4bad0b"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "33ce05cf1283c03d4b3c95e91d010f9ed43941928a846eef3cfb981690a5c924"
+      },
+      "entry.cgram": {
+        "bytes": 512,
+        "sha256": "c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce"
+      },
+      "midpoint.cgram": {
+        "bytes": 512,
+        "sha256": "c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce"
+      },
+      "final.cgram": {
+        "bytes": 512,
+        "sha256": "c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce"
+      },
+      "midpoint.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "final.png": {
+        "bytes": 5072,
+        "sha256": "e140e1f3447a3b35985bfada4352e746c58fb42457fc08304825b049f550f168"
+      }
+    },
+    "control": {
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "5771aa1ad966b603f0cd1d608ea28c66dd4e3fb3ec1a079ae3b0d899aa82b3a0"
+      },
+      "result.json": {
+        "bytes": 354,
+        "sha256": "27bb81ab4bcc19f99f40248651c94a1a8ad748031827336f9c0b4fc29a4945b1"
+      },
+      "identity.json": {
+        "bytes": 1291,
+        "sha256": "ac9b86cb26b7b7b3ccd87df29b3e483f9c88406e347cee03209109d32e7d9c99"
+      },
+      "trace.tsv": {
+        "bytes": 396,
+        "sha256": "a97f1cbd708e5f3f1043fa95693a1d7a406dbb0bc9f6282eca2087371ff03510"
+      },
+      "brightness.tsv": {
+        "bytes": 21,
+        "sha256": "bfe5d13e21ec2e3c5312592a8ed9b08ea785e80e99b79a06a31d318296b25ccc"
+      },
+      "entry.ram": {
+        "bytes": 131072,
+        "sha256": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54"
+      },
+      "midpoint.ram": {
+        "bytes": 131072,
+        "sha256": "2b0a9bfc12478111fd2c7398f1ee6c3720a4edf3453fd18954b7d99323466ae8"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "19ee116a34e973c1509c6ea48f07291dbabaf94ec774b3fede76eabdc4a68d15"
+      },
+      "entry.cgram": {
+        "bytes": 512,
+        "sha256": "c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce"
+      },
+      "midpoint.cgram": {
+        "bytes": 512,
+        "sha256": "c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce"
+      },
+      "final.cgram": {
+        "bytes": 512,
+        "sha256": "c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce"
+      },
+      "midpoint.png": {
+        "bytes": 5072,
+        "sha256": "e140e1f3447a3b35985bfada4352e746c58fb42457fc08304825b049f550f168"
+      },
+      "final.png": {
+        "bytes": 5072,
+        "sha256": "e140e1f3447a3b35985bfada4352e746c58fb42457fc08304825b049f550f168"
+      }
+    }
+  },
+  "tools": {
+    "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+    "run.py": "6226601ca9535061aba2a0310e0a5d4d6e822f42168edbca3cb811cf74c22eb2",
+    "check.py": "8c664ad283892b62b4d953b5f0fa3c0ba26e0b5ada378252b0df2723ea20f21e",
+    "observer.lua": "6082b0a426588c498553f9ce8f0ffd73c5de7ffbda3f9587f3fe61b09a769c7a"
+  }
+}

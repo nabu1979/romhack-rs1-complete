@@ -408,3 +408,15 @@ WSC F4はC0=0の普通23recordを除外し、C0=2のMage＋9鳥をruntime06..0F�
 次は既存F4/B8=2/該当船/capacity条件の回収scene内で、普通のactor/通常mapを保つ一時構成、公式relative route/時間差/全体待ち、返却タイミング、配置/台詞/player移動から既存0072への接続を一つの限定変更として設計・検証する。具体actor枠/復元方法は未選定。剥奪は既存SFC効果音/明滅commandのsource対応から短い検証へ進む。新common hook/恒久RAM/Unit7状態/Unit10が必要になった場合だけ、その具体境界で止める。stable4f091f…は変更していない。
 
 証拠は `UNIT9_MAGIC_VIDEO_OBSERVATION_2026-10-05.json` と `UNIT9_MAGIC_RETURN_VISUAL_SOURCE_2026-10-05.json`。前者は時刻/記録frame/hashと目視範囲、後者は原版/stable identity・event/handler/map/素材span hash・差分を保存。動画、抽出PNG、原版画像bytes、ROM/runtimeはprivate保持。source比較とoffline画像確認のみで、新しいgame runtime/描画実装はまだ行っていない。
+
+## 2026-10-05：原版dark pulseの限定primitive
+
+ユーザー採用の明滅候補として、既存0F/F1→14/01→0F/F0を一往復だけ確認。all-wake finalの未fetch C354/endC379を使うcross-ROM互換seamであり、自ROMの起床prefixを新たに通した証拠ではない。base `4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9`、state `bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255`。stable4f091f…と既存handler/controllerは今回変更なし、setup/game RAM write0。
+
+入力brightness15/forcedBlankfalse/11AD bit02 clearをguard。candidateは暗転15pump＋最初1401の4pump＋復帰16pump、表示配送用の末尾1401を含め39frames/pumps/NMI。対照は1411＋末尾1401で40。native14は先にA334を呼び、この入口ではdisplay-buffer処理が2pumpあるため、operandだけから2*nとは数えない。1frame差を隠さず、同時刻の全RAM回帰とはしない。初回observerはこの前処理を見落として有限上限でFAIL、対照は開始せず、観測/終了条件だけを訂正した一組で正常復帰した。
+
+実中間PNGは全黒、復帰PNGは対照とpixel同一。actual brightness0→15、forcedBlankfalse、11AD=00を維持。CGRAM全512bytesは前/中/後/両側で同一（`c4a885c5d82047b3444eb1ef4cddba2c12d5388a7468f3a2c211f8012eb349ce`）、CGRAM write0。candidateのnative brightness write34、control0。最後は00:A0A5/SP1F0Dへ通常復帰。WSCの人物を残す白背景flashと同じ見た目ではなく、画面全体を暗くして戻す簡略候補のprimitiveで、剥奪sceneへはまだ接続していない。
+
+原版音もsource照合した。WSC EE/EFはeffect6E/6Fだが、SFCの同じtable rowsは全0で、0BEE/0BEFを同等の可聴音として採用できない。既存83/86はnonzeroだがメニューwrapper等の使用例で、魔術的意味/聴感は未確認。別の限定試聴候補に留め、このflash pairは音要求0。40/34はCGRAM3色のみ変更し、40/50は固定色2DF0への復元なので、全背景白化/任意元palette復元と誤認して採用しない。
+
+証拠 `UNIT9_MAGIC_NATIVE_BLINK_2026-10-05.json` SHA `ea5302cca5a85c21e45492068b8f8b6030e935e23c70c15976af3bad876a959b`、source時点の提案/未試聴範囲は `UNIT9_MAGIC_NATIVE_SOUND_BLINK_SOURCE_2026-10-05.json`。normal/-O/親保存checker一致、実PNGを目視確認。tools4本 `tools/unit9_magic_native_blink/`。run/checkは --work/--base/--state/--ram/--core/--runner を明示し、capture.luaは兄弟file。portable引数化後は保存検査/syntaxを確認し、native pairを再走したとはしない。ROM/state/CGRAM/画像/raw trace/失敗runはprivate保持。音の選択、剥奪への接続、鳥の回収scene、拒否/再訪、Unit10はこのprimitiveのPASSに含めない。
