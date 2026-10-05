@@ -569,7 +569,7 @@ pairの8画像はbyte一致し、最終128KiB WRAM差は1701のinactive request 
 
 剥奪cueを含むcandidate d14ee70…を変更せず、右側の未実行分岐を確認した。まず歴史的4164ebのB8=2乗船state（SHA `457cbe32f4d51549235cab1dac66edf28ea2d68d120c57ece3a74eec1c2bc9c7`）をloadし、128KiB RAMとCPU00:893E/SP1F12を照合。これはnative1206待ちの途中で、idle境界ではない。無入力で予測した01:80CE/SP1F1F/A0010/X0000/Y0032/P23/D1800/DB01へ戻った後に入力を開始した。使用native code/地形の一致を先に確認し、途中RAMやPCを調整しない。
 
-保存map planesと原版F4 propertyを根拠に、船1D:30→1D:45→43:45→43:30の80tile海路を通常入力で移動。全海路は上層00/水面61・63、上陸先42:30は実証済み西岸1E:30と同じ空いた緑地で、42:31の松明を避けた。738frames/exit0/診断0、42:30へ上陸して船43:30へ右向きA、native NPC_CALL01:C0D6/X0072のresolver前で保存。map planeは既存保存RAM由来で、原版から新しく展開した地形ではない。最終23通常actorのflags/motionは全0、既存kind/eventを保持。入口取得の上限900frames/120秒、ROM/ゲームRAM書換え0。
+保存map planesと原版F4 propertyを根拠に、船1D:30→1D:45→43:45→43:30の80tile海路を通常入力で移動。全海路は上層00/水面61・63、上陸先42:30は実証済み西岸1E:30と同じ空いた緑地で、42:31の松明を避けた。738frames/exit0/診断0、42:30へ上陸して船43:30へ右向きA、native NPC_CALL01:C0D6/X0072のresolver前で保存。map planeは既存保存RAM由来で、原版から新しく展開した地形ではない。最終23通常actorのflags/motionは全0、既存kind/eventを保持。入口取得の上限900frames/120秒、ROM変更/試験側RAM書換え0。
 
 この入力の袋には26/E0/E1/E2/E3/E6/E9が一個ずつ既にあり、空き55recordsだった。歴史的な人工B8=2の条件としてそのまま保持し、旧西側の空袋期待値を流用しない。取得state SHA `1ebd9044e8ccbbafe589d70b87c7c501c537e4b9089f525d43af373145ae3b3f`、RAM SHA `b0cbd6a99af5e5fc2ec75bb402279991d9535bad23af46846157f6a688c40322`。
 
@@ -578,3 +578,15 @@ pairの8画像はbyte一致し、最終128KiB WRAM差は1701のinactive request 
 後段453frames、人物06は42:30・settings07・13更新、native30/48の吹き出しが左の人物を指す実画像を確認した。最後の0F41で船45:30、原版0072でmap15/42:4Eへ戻りB8/B9=3D・scope0・原版actor06を再構築。後段の追加86は0。最終BGM10、request parameter/cache0F4F、exit0/診断0/FAIL fileなし。既存observerを右座標/向き・実袋に限定して再合成し、九鳥667更新/後段768/全体1565frames・180秒の上限を保持した。source/controlを変更したROMを作らず、西側/無音対照/海路の再実行もしていない。
 
 証拠RIGHT_CONTACT JSON SHA `8201d14d69c544ce9599793eea67da09c69197fe5be8aece4f95515e3cd8f8e5`、RIGHT_RETURN JSON SHA `ec89075de1de2be5b0f303170e3f8a300b99b369ba8c848413b672a0f77cf2b4`。tools/unit9_magic_right_contact/3本は既存capture.luaをhash pinで指定し、verify.py --run/--source-ram/--outputで保存検査。tools/unit9_magic_right_return/2本は既存unit9_magic_return_speakerの連続composerとnine/tail observer・metadataをpin付きで再利用し、CLIの全入力を明示する。親の保存検査も一致。raw state/RAM/画像/ROMはprivate。右側の接触から帰還までを確認したが、自然な承諾→長いmap間移動のstory、ordinary F9 mapload/再訪、他中断、全体回帰は未証明。stable4f…への採用とUnit10は未承認、Unit7拒否状態判断は引き続き別回答待ち。
+
+## 2026-10-05：native title LOADからF9素材を供給
+
+現在candidate d14ee70…をcold bootし、既存native slot1 SAVEの8192byte SRAM `c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff` をそのままLOADした。旧2cc40a…の承諾後・原版会話終了後に作られた保存で、歴史的人工入口/B8=2/空袋/駐船record F4003056を含む。最新6人scene後のSAVEではない。旧MSS復元、新warp、flag/PC/VRAMへの試験側書込み、Y/B刷新、歩行、SAVEは0。
+
+preview3件（307〜310）と実LOAD1件（457→458）を区別し、実LOAD後180frames・計638framesで停止、exit0/診断0。実LOAD_RETURN時のmapは0000で、保存block復元と後続map構築を区別した。529でmap側01:BD29→01:D18Eを一度通り、menu側01:C170は0。530でdescriptor fetch01:D1A9のX0494/Y C000とword06B5、正しいMVN先頭01:D1C0のA01FF/X EA00/Y C000を実測した。旧menu observerのD1C1指定はoperandであり、直接のMVN入口証拠には使わない。この訂正で過去のmenu経路/pixel/staging RAM比較を撤回するものではない。
+
+531→536のnative01:D169→D18D転送により、7F:A000..DFFFの16KiBがVRAM byteC000..FFFFへ届いた。standing素材の7F:C000..C1FFとVRAM byteE000..E1FFは、原版file06EA00..06EBFF/512bytes/SHA `037b6e919a54841d27fe0685e033a5844459c72aae651f168a3f74e0d48bd85d` に転送後・最終で一致。最終F9/75:4A/B8B9=2Dのfieldとdepth/mode/scope0を確認し、全captureとbacking save fileのSRAMは入力にbyte一致した。
+
+`UNIT9_MAGIC_F9_NATIVE_LOAD_2026-10-05.json` SHA `3ef534573e866fc047f18ff62a3f8796f2b334f2a7b50b5abd0a3f31a5f7b0b1`、35 artifact hashes、normal/-O/親保存checker一致。tools/unit9_magic_f9_load/のrun.pyは --rom/--sram/--original/--capture/--core/--runner/--out を指定し --prepare-only 後に --prepared-run で一度実行、check.py --run/--output は保存検査。上限750frames/120秒を固定し、延長/再実行なし。READMEのcurrent statusだけを最新限定成果へ更新し、履歴はここに保持する。
+
+このPASSは「既存保存からのnative F9再構築が必要なstanding素材を供給する」という条件に限る。旧SRAMの寝た6人/Mageの表示を正しい再訪仕様とはしない。一方、その古い保存画像だけで最新の実退出後SAVEも人物復活すると断定しない。次の未確認は最新承諾endpointの通常field/menu/SAVE/LOADでの人物状態伝播。Unit7拒否/再訪filterの変更、自然story/隣接map入口、stable採用、Unit10は別境界のまま。

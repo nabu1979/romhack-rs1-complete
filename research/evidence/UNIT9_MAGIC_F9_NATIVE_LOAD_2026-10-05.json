@@ -1,0 +1,123 @@
+{
+  "status": "NATIVE_TITLE_LOAD_F9_ASSET_PASS",
+  "runtime": {
+    "result": "NATIVE_TITLE_LOAD_F9_ASSET_PASS",
+    "frames": 638,
+    "actual_load_frame": 458,
+    "post_load_frames": 180,
+    "loads": 4,
+    "load_returns": 4,
+    "map_calls": 1,
+    "menu_calls": 0,
+    "group_loads": 1,
+    "target_descriptors": 1,
+    "target_mvn_entries": 1,
+    "transfers": 1,
+    "transfer_returns": 1,
+    "sram_writes": 0,
+    "saves": 0,
+    "observer_game_writes": 0,
+    "map": 4345,
+    "position": 19061,
+    "B8B9": 45
+  },
+  "diagnostics": 0,
+  "inputs": {
+    "rom": {
+      "bytes": 2097152,
+      "sha256": "d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134"
+    },
+    "sram": {
+      "bytes": 8192,
+      "sha256": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff"
+    },
+    "capture": {
+      "bytes": 800,
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    },
+    "core": {
+      "bytes": 61865984,
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+    },
+    "runner": {
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    },
+    "original": {
+      "bytes": 1048576,
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    }
+  },
+  "source": {
+    "observer.lua": "4a5ac5909a9375d6da282b3c9e6f7f592aa83344149ce884027e97fdb103d2d9",
+    "job.lua": "0937f6e786109ef405ca57bd68a76b81569cdb15e130b6c43fa232854983b354",
+    "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+  },
+  "caps": {
+    "frames": 750,
+    "post_load_frames": 180,
+    "runner_seconds": 120,
+    "process_seconds": 130
+  },
+  "native_anchors": [
+    {
+      "offset": "00BD29",
+      "bytes": 12,
+      "sha256": "a019b9d25923924d07ce99607fb783210ee840b1d854c8db6cc1f6b77d9e8a5b"
+    },
+    {
+      "offset": "00D169",
+      "bytes": 130,
+      "sha256": "6007c8d583229936cde4e0518629b160b10d5ad18ca221f303ae70050adef705"
+    }
+  ],
+  "artifacts": {
+    "before_transfer.sram": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff",
+    "final.mss": "64e5076498a9bd371a35ed17fc8a56905c0916035fd43a740b11c47ad8607eca",
+    "actual_load_return.png": "d16d8fac7a5b60cdca40615d1e240d97ddb4ceaf45f572e2c61edc20868f00b6",
+    "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+    "runner.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after_transfer.sram": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff",
+    "after_transfer.mss": "81debd97a11be5a453e83f7dcb0211008f9e659ab67d45e2ea2f75ca401a0753",
+    "actual_load_return.ram": "633578e39146b425d16f87e2806b33d857d7976f3b30c888224a3f08d4cf9c93",
+    "probe.sfc": "d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134",
+    "final.sram": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff",
+    "runner.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual_load_entry.vram": "3271455d302b7d4f30e348ffaa571937d7ec61df6c46b65a871cb9d5f5af907b",
+    "result.json": "ec9cb1730b3e04f2ff2e3d742ef781c3a36dbdd582836bf4b45b59e49bac81ca",
+    "final.ram": "b3f5f4e46a3fe2b6bd50f2002988fd54f74bcc3d709b78dc3b7c21594352da7a",
+    "actual_load_entry.png": "d16d8fac7a5b60cdca40615d1e240d97ddb4ceaf45f572e2c61edc20868f00b6",
+    "before_transfer.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+    "actual_load_return.vram": "3271455d302b7d4f30e348ffaa571937d7ec61df6c46b65a871cb9d5f5af907b",
+    "actual_load_entry.sram": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff",
+    "actual_load_entry.ram": "9fe63cb2be6b4511017a2fba6801385d2633b8ad86b3395004303c0ad61ff3d5",
+    "runner.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before_transfer.mss": "bcd3e6c5cfe0e11a0b3c8010e39368b0bd78dbeec2bf87c6f9a00bd6b76b6f3e",
+    "after_transfer.ram": "89e7106df6a8c994961b677619d6263206ef16deecdab2f6519086c0bc4a6542",
+    "after_transfer.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+    "initial.sram": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff",
+    "after_transfer.vram": "c022ce7f990aa0ede7d39a88d0e2d3cfd2f251548802813b5a3df87de0af424e",
+    "final.png": "e13bbc724d64b6750209afb26c2ff02c266b93453b7420a9a5187453bad88ad0",
+    "observer.lua": "4a5ac5909a9375d6da282b3c9e6f7f592aa83344149ce884027e97fdb103d2d9",
+    "actual_load_return.sram": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff",
+    "before_transfer.vram": "3271455d302b7d4f30e348ffaa571937d7ec61df6c46b65a871cb9d5f5af907b",
+    "actual_load_entry.mss": "3117ed3980011260041473e93a041b9327c6adf9fa6683b32aa916dbc1ca3d74",
+    "before_transfer.ram": "759fd5e31baae097b9d0464a9a72bdab8339d60ac1d48a24ffffb0535ceeace1",
+    "job.lua": "0937f6e786109ef405ca57bd68a76b81569cdb15e130b6c43fa232854983b354",
+    "final.vram": "20bfb565d6b9c87aa4c10aec8022fa09b56b0dec1b0291059564ef029e53f1af",
+    "trace.tsv": "8bbea224001bc107a5511d883c5c0a9c280445148e86126f1d35368d708cfc26",
+    "actual_load_return.mss": "4c9bcaf652e9ac43e1bf08328a42b8c056cb4ca2a143c88771f24f31d721af71"
+  },
+  "asset_sha256": "037b6e919a54841d27fe0685e033a5844459c72aae651f168a3f74e0d48bd85d",
+  "provenance": "Old 2cc40a6f fixture: historical artificial acceptance endpoint, native conversation normalization, native slot1 SAVE; B8B9=2D, parked F4003056. This is current-ROM cold boot from unchanged SRAM, without old MSS reuse.",
+  "limits": [
+    "Asset-loader prerequisite only. Sleeping actors/Mage appearance is not accepted as correct revisit behavior.",
+    "No Unit7 refusal/revisit filter change, fresh story lineage, neighboring-map entry, standing-scene replay, overall Unit9 PASS or Unit10 approval.",
+    "Prior menu D1C1 callback was an operand-byte watch; this test observes instruction start D1C0. Prior menu pixel/RAM findings remain valid."
+  ],
+  "portable_source": {
+    "run.py": "60e4b69a335c141709f096cc6c201fe45bca25039d490be1f1a2f9f2f9e6f478",
+    "check.py": "1e8bf54c62eb28767fb650a0b7e9dc31e403832b54ced49e4fc9166c9a7046ab",
+    "observer.lua": "4a5ac5909a9375d6da282b3c9e6f7f592aa83344149ce884027e97fdb103d2d9"
+  }
+}

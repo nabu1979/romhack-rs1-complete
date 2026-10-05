@@ -319,3 +319,9 @@ CONFISCATION_CUE JSON、tools/unit9_magic_confiscation_cue/とSIX_NPC confirmed�
 d14ee70…上で旧人工B8=2乗船stateのnative frame復帰を確認し、海路80tile→空いた東岸42:30へ通常上陸→船43:30へ右向きAを738frame/exit0/診断0で取得。次にその同版native contact stateから969frameの右側回収を一回実行。9鳥480更新/86各9回、全退場後の9件追加、左岸人物06/13更新/話者方向、船の右一歩、原版港復帰を確認した。両実行とも初期RAM/ROM書換え0。
 
 元袋7recordsは保持した人工入力なので、結果の合計16recordsを通常storyの仕様とはしない。最終音parameter/cache0F4F・BGM10・B8/B9=3D・scope0、exit0/診断0。RIGHT_CONTACT/RIGHT_RETURN JSON、portable tools計5本とSIX_NPC confirmedへ入力・画像hash・再現を保存、親保存checker一致。入口取得と本体は同版stateを挟む別実行であり、全story連続走行ではない。残るordinary F9 mapload/再訪・自然story・必要中断/最終回帰とUnit7拒否状態の判断待ち、Unit10別承認を維持する。
+
+## 2026-10-05：既存保存のnative F9再構築でstanding素材を確認
+
+現候補d14ee70…をcold bootし、旧native SAVEのSRAM c229ae82…を変更せずLOAD。638frame/exit0/診断0、preview3/actual1、map側loader1/menu刷新0。正しいD1C0 MVNから512bytesがstaging RAMとVRAMへ届き、原版素材と一致した。SRAM不変、試験側RAM/VRAM/PC操作・新warp・旧MSS復元なし。旧D1C1 watchの訂正と35artifact/normal/-O/親checker一致をF9_NATIVE_LOAD JSON・既存confirmed・portable tools3本へ保存。
+
+画像供給の必要条件は閉じたが、入力は6人演出実装前の人工B8=2保存なので人物の再訪表示PASSではない。最新の実承諾・6人退出後stateから通常field/menu/SAVE/LOADへ人物状態がどう伝播するかを次に切り分ける。新flag/filterは実装せず、Unit7の判断待ちとUnit10別承認、自然story/最終回帰は維持する。
