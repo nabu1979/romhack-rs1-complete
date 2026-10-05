@@ -1621,12 +1621,12 @@
       "checker_sha256": "524ac3a879b9fad05afbd377e749afae7813320dac22e7c2212d7c9a11a07474",
       "exception_type": "ValueError",
       "detail": "B9 in every boundary",
-      "cause": "RESTORED precedes the explicitly declared1D\u219210 setup write; the old checker incorrectly applied post-setup B9=0 to this pre-setup lineage boundary.",
+      "cause": "RESTORED precedes the explicitly declared1D→10 setup write; the old checker incorrectly applied post-setup B9=0 to this pre-setup lineage boundary.",
       "read_only_confirmation": {
         "boundary_values": {
-          "1D": 1,
           "10": 126,
-          "20": 8
+          "20": 8,
+          "1D": 1
         },
         "only_nonzero_low_nibble_boundary": "RESTORED frame0 1D",
         "setup_journal": [
@@ -1997,5 +1997,97 @@
     },
     "side_strict_failure": "complete named snapshot setup.png",
     "native_rerun": false
+  },
+  "side_initial_diagnostic_followup": {
+    "status": "SHORT_PROBE_DID_NOT_REPRODUCE_PRIOR_DIAGNOSTICS",
+    "scope": "One restore-to-first-drained-down-step observation, not a full side fallback or acceptance rerun.",
+    "native_processes": 1,
+    "caps": {
+      "frames": 40,
+      "runner_seconds": 25,
+      "process_seconds": 30
+    },
+    "frames": 26,
+    "elapsed_seconds": 5.449754577999556,
+    "diagnostics": 0,
+    "exit_code": 0,
+    "process_timeout": false,
+    "inputs_sha256": {
+      "rom": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c",
+      "state": "bd8cdd63735087b3e05bba87c85d0f2b4743745f820636a179b55ae18c435d10",
+      "reference_ram": "11f590341e018223beeff83ba2d639b1cd875c2a185da9214be475ed14977962",
+      "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+      "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+      "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    },
+    "observed": {
+      "restored_cpu_full_wram_equal": true,
+      "setup_writes": 0,
+      "setup_mss_identical_to_old_side_setup": true,
+      "setup_png": "258-byte valid black256x239; old zero-byte PNG remains unchanged",
+      "first_post_endframe_exec_png": "frame1,5244 bytes,valid256x239 field image",
+      "first_target_reads": [
+        {
+          "address": "001206",
+          "frame": 0,
+          "read_callback_reported_pc": "00893E",
+          "value": "01"
+        },
+        {
+          "address": "001204",
+          "frame": 0,
+          "read_callback_reported_pc": "008632",
+          "value": "00"
+        },
+        {
+          "address": "001205",
+          "frame": 0,
+          "read_callback_reported_pc": "0084C7",
+          "value": "03"
+        },
+        {
+          "address": "001A00",
+          "frame": 0,
+          "read_callback_reported_pc": "0084CF",
+          "value": "F0"
+        },
+        {
+          "address": "001A01",
+          "frame": 0,
+          "read_callback_reported_pc": "0084CF",
+          "value": "F0"
+        },
+        {
+          "address": "001A02",
+          "frame": 0,
+          "read_callback_reported_pc": "0084CF",
+          "value": "00"
+        }
+      ],
+      "pc_limit": "These are read callback reported PCs, not proven instruction-start PCs. Old source candidate00895A was not established as the read PC.",
+      "first_down_input_frame": 9,
+      "first_waypoint": {
+        "frame": 26,
+        "position": "75:4B",
+        "movement1805": "00",
+        "confirmation_pc": "0180CE"
+      },
+      "second_step_started": false
+    },
+    "executed_source_sha256": {
+      "observe.lua": "67fe174229eb221b3c09822990e719d2b71c446f5cda2bb47ebda2c7b33b8b8e",
+      "job.lua": "22304b337d977a5652508ab5ddc67f2f0bf970aba22f2b92d774473c2ea413b6",
+      "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "launch.py": "ae35fee972378a323b0f8191150f088b6c9e1d28763944227d343e8a8bc8befd"
+    },
+    "portable_source": {
+      "path": "tools/unit9_magic_entry_bounds/side_initial_diagnostic.py",
+      "sha256": "602f1c2eb3b2ae1d22059524ff81e822c3867457dcaee7f909443248465a0fe1",
+      "written_after_run": true,
+      "native_executed": false,
+      "offline_reconstructs_executed_observer": true
+    },
+    "preserved_prior_result": "Strict side checker FAIL(empty setup PNG) and2824 uninitialized-read diagnostics remain; time and cause unresolved. This probe did not reproduce them; no full fallback pass or harmless classification.",
+    "additional_native_runs": 0
   }
 }

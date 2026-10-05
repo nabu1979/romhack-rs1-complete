@@ -638,3 +638,11 @@ current d14ee70…の実物で、提案gateはB8=1/八石/空き9、船接触と
 側面は74:4Aの松明を避け、75:4A→75:4B→74:4B→73:4B→73:4A→73:49→74:49の通常6歩を各移動drain付きで確認。初期write0、actor06/event02D0→choice2→gate拒否→原版03FA→field60、702frames/exit0。追加提案・石授受・B8変更・cue/6人sceneは0。保存checkerはこの局所条件まで成立したが、初期setup.pngが0byteでFAIL。後段画像は非空で実見した。2824件の未初期化read診断はアドレスだけを持ちframe/PCがないため、発生時点や新コードとの因果は未確定。初期RAM/CPUはpin一致、同一exec-only helperによる一度のcaptureであり、空PNGを成功へ読み替えず再走もしていない。
 
 証拠は `UNIT9_MAGIC_ENTRY_BOUNDS_2026-10-05.json`（SHA `89de079589d78a6dec23276ccaece82c130e59f6ac29a6f847a1e58ca37d3205`）、再現sourceはtools/unit9_magic_entry_bounds/。任意B9はsourceで独立maskを示した範囲、runtimeはD/0だけ。側面は安全な原版委譲の局所証拠に留まり、保存FAIL/診断を閉じていない。全方向の追加scene対応は正式採用前残件。stable4f…、既存拒否方針、自然story/必要回帰/Unit10別承認は維持する。
+
+### 側面初動26framesの補助観測（旧FAILを維持）
+
+同じ候補・state・RAM・core/runnerで最初の下1歩75:4Bまでを一回実行し、26frames/5.45秒・exit0/診断0で停止した。上限40frames/runner25秒/外側30秒、step2以降は実行0。restore/capture/各frame/input変更をstdoutへ直接flushし、対象1204..1206/1A00..02の最初のreadだけを記録。runner/coreは不変で、原版入力やゲームRAM/CPUを初期化していない。
+
+setup.pngは258bytesの有効PNG、最初のendFrame後execのPNGは5244bytesで原版fieldを実見。初期WRAM/CPUは元pinと一致した。今回の最初の1206/1204/1205 readはframe0のunwind中、callback報告PCは00893E/008632/0084C7、1A00..02は0084CF。最初のdownはframe9で、これらのreadより後にある。read callbackのPCを命令先頭と同一視せず、旧source候補00895Aを今回の実行PCとして扱わない。
+
+旧2824診断と空setup画像は再現しなかったため、旧診断の発生時点・原因は未確定のまま。上流sourceのstd::endlと同stream markerだけでpinned coreの診断配送順を無条件保証せず、今回診断0を旧全側面caseのclean PASSへ昇格しない。旧証拠/FAILを保持し、追加native再走なし。今回の入力・source・出力hashとportable再現は既存ENTRY_BOUNDS証拠の補助sectionへ記録する。

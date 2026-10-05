@@ -347,3 +347,7 @@ LOADは原版kind68/event02A8へ戻してもrestore条件で座標を保持す�
 既存拒否後fieldを使うB9=D/0の承諾は各1603frames・exit0/診断0、8石消去→96一回/暗転39→起床337→退出344→late B8→field60まで保存検査PASS。0だけ初期1byteを1D→10とし、終値2D/20を確認した。側面は通常6歩で74:49へ進み、702framesで原版03FAへ委譲、授受/B8変更0・field復帰の局所条件を確認したが、初期PNG0byteと2824診断を残すため保存FAIL。診断はアドレスのみで時点/原因未確定、再実行していない。
 
 ENTRY_BOUNDS証拠と既存SIX_NPC confirmedへ初回の入力待ちobserver FAIL、setup前RESTOREDのchecker訂正を含め保存。今回を全方向対応や統合採用にしない。次は側面観測の欠損を解消する必要性と方法を判断し、正式採用前の入口範囲/必要回帰を閉じる。拒否flag/filterを追加しない決定、stable不変、自然story未完とUnit10別承認を維持する。
+
+### 側面初動の短い診断切り分け
+
+同候補・同stateで最初の下1歩までを一回だけ実行し、26frames/5.45秒・診断0、75:4Bの移動drainへ到達。restore/capture/描画/input前後を同streamへ記録したが、旧2824診断と空PNGは再現しなかった。旧ログ先頭の対象readは今回のframe0復帰中、最初のdown入力はframe9である。これは旧診断の時点・原因の確定ではない。旧側面702frameの保存FAILは維持し、全経路再走・追加runは行わない。ENTRY_BOUNDSの追記へ入力・hash・観測限界を保存。入口全方向対応と正式採用前の必要回帰は残る。
