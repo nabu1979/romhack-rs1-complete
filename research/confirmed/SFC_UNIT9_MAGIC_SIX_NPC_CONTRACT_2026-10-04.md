@@ -446,3 +446,19 @@ SPC受理点のRAM/DSP/registerから標準SPCへexportし、installed libgmeで
 raw upper-voice KONは4/5回。初期effect voice maskに一致するKONは3/4回だが、後のBGM再利用を含み得る。dynamic ownershipをtraceしていないので「全て効果音由来」とした初期metadataの表現を訂正し、旧hashをprovenanceへ残した。修正はlabel/検査の限定性だけで、runtime/SPC/WAVを再実行・再生成していない。回収のWSC EC/index6Cも原版SFC row024671..024679が全0と確認（隣の6Dも0）。授受どちらもWSC番号の直訳で鳴るとはいえない。
 
 証拠 `UNIT9_MAGIC_NATIVE_SFX_2026-10-05.json` SHA `9ff0fd636877ae3f8c11cfce7d49ba22f9a1599d8a055fb46dac9f24d72d5ef2`、AUDITION JSON SHA `b2555417dab0a4771f0ef6d1528399cf3bfd1fc952d3f9a620cc2c9b0a7a187b`、tools4本 `tools/unit9_magic_native_sfx/`。normal/-O/親checker一致。check.pyは --work/--base/--original、run.pyは明示private入力、render.pyは保存captureから試聴を作る。原版音源/SPC/RAM/DSP/WAVはrepoに置かず、WAVは別途ユーザー試聴用に保存。stable4f091f…不変、既存曲再設計/新音生成/音の正式採用ではない。鳥sceneの設計は音の選択と独立して進める。
+
+## 2026-10-05：回収SE選択と乗船入口の限定確認
+
+ユーザーは試聴2つ目の既存86を回収用SEとして選択した（Slack1791175782.349569：「二つ目は回収の際のSEとして使えそうだね」）。剥奪用83は不採用。回収には試聴時の原版packet `01 86 11 F8` を接続し、鳴る時点・BGM・終了復帰を検証する。元音源変更はしない。この選択はUnit7拒否/再訪契約の承認ではない。83/86の前節「未採用」は試聴前の履歴として保持する。
+
+回収の公式順を再照合し、鳥の前に乗船とplayer移動があるため入口を限定確認した。stable4f091f…から、既存resolverの入口135byte早期grantだけをNOP化し、C400へ原版0F93/1402を置くprobe。入力はlegacy NPC_CALL state `5f91c647bb7ae08951b4ccf27ca8d6bf346e6ecbe02c6347f7958d404001c97e`、RAM `beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0`。人工B8=2/B9=D・空所持品条件を継承し、現ROMの自然storyではない。
+
+30frameで原版C056/C07Dを各一回通り、hero1E:30→1D:30、BF/10FB=3、motion drainを確認。所持品/B8/B9は不変、observer game write0、exit0/診断0。ただしBF確定後のD836が0で、保存PNGには人が重なり、元判定FAIL_VISIBLE_FINISHを保持した。同じfinal MSSから将来の未fetch部分だけを0F01/1402へ変えた9frameの表示継続では、原版D836/D2DC各一回と8表示frameを通り、人OAM05/1FがF0へ隠れ、実PNGは船だけになった。乗船を再実行していない。
+
+表示継続も全船OAM不変という過剰条件でFAIL_FRESH_OAM_OWNERSHIPだった。差はtile byte4箇所24/25→26/27のみ、座標/attribute保持、hardware OAMとWRAM一致。原版DB2E/DE19/DF40のboat animationによる交替とsource照合し、限定した表示機能を確認する。両FAILを変更せず、全process/scene PASSへ言い換えない。保存はいずれも00:A0A5/SP1F0Dのexec内共通helperで完了。直接0F93は通常接触caller後処理のterrain bit80を再現せず、11A0=34と通常B4等の差が残るため、通常接触の全状態同一とはしない。
+
+訂正：乗船状態はBFで、1684 bit01ではない。WSC opcode28はflagが指定範囲内のとき次2bytesをskipする。0408/1E81はX≤30hexで3F=0、X>30で1なので、正しくはX≤30→0409/player31左、X>30→040A/player41右。以前の逆向き説明を撤回する。今回の乗船後X1Dは左を選ぶが、前移動はまだruntime未実行。またwrite callbackのPCは次命令を示しており、座標writerは乗船01:8BF9（報告8BFC）、一体鳥01:C5EC（前節の報告C5EF）と訂正する。F4後段actor06はkind14、F9魔道士06はkind09で、同一人物/同じ素材と未確認のまま呼ばない。
+
+証拠 `UNIT9_MAGIC_RETURN_BOARDING_2026-10-05.json` SHA `d3b317701f1549b77699fc82967a9a94e80087f13ff8eb97298573335b07787a`。tools6本 `tools/unit9_magic_return_boarding/`。verify_boarding.pyは --base/--wsc/--original-sfc/--source-state/--source-ram/--native-control-ram/--work/--output を明示し、保存証拠だけを再検査する。normal/-O/親checker一致。native-control RAMはSHA `3e769fd840b7500886b3d877bb0f8aef66befb234775af6754cb4b6d2b582e3b`。raw ROM/state/RAM/画像はprivate。
+
+次は同じgrant前入口から、scene限定の普通actor所有→原版乗船/公式前移動→9鳥の時間差route/86→全体完了後grant→既存帰還を接続する。後段actor06の配置/台詞話者・移動は別の未完要素として残し、9鳥部分を回収scene全体と呼ばない。stable不変、拒否/再訪・Unit10別承認を維持。

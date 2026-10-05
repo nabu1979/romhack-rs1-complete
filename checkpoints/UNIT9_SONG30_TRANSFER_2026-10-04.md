@@ -263,3 +263,9 @@ SFC EE/EFのeffect rowsは空なので直訳不可。既存83/86はメニュー�
 ## 2026-10-05：既存83/86の短い試聴、用途は未確定
 
 各18frameでnative0B→原版driver→SPC受理を確認し、各2秒の試聴出力を作成。メニュー系の既存音であり、魔術/取得音としての用途根拠は小範囲で未特定、採用保留。実初期voice割当に合わせた試聴でも終了後にBGMが戻り得るため、純粋なSFX分離/実行bit同一録音とはしない。KON3/4は初期maskに一致する数へ表現訂正（効果音専用数未証明）。回収EC/index6Cも原版table空。正本SIX_NPC confirmedとNATIVE_SFX/AUDITION JSON、portable toolsに再現情報を保存。音源/曲変更0、stable不変。9鳥scene設計は独立継続。
+
+## 2026-10-05：回収86採用・乗船入口の機能境界
+
+ユーザーは試聴2つ目86を回収SEに選択、剥奪83は不採用。元音を変えずpacket01/86/11/F8を接続して時点/BGM/復帰を検証する。原版0F93による乗船は30frameで座標/BF=3/所持品不変を確認し、同finalからの9frame表示継続で船だけの実画面を確認。元の表示前終了FAILと、船アニメのtile差を誤拒否したOAM FAILを保持し、全scene PASSにはしない。normal/-O/親checker一致、stable不変。
+
+WSC前移動をX≤30→左、X>30→右へ訂正。BFと1684の誤読、write callbackの次PCと実writer、F4後段kind14とF9魔道士kind09の区別も正本SIX_NPC confirmed/RETURN_BOARDING JSONへ保存。次はgrant前の互換legacy入口で乗船→前移動→9鳥/86→全完了後grant→既存帰還の限定接続。後段actor06の演出・剥奪SE/明滅接続・拒否/再訪・自然storyは未完、Unit10は別承認。

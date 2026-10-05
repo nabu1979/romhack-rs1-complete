@@ -66,6 +66,8 @@ Historical progress notes below are retained for auditability. Where older parag
 
 - Unit 9 user-selected presentation policy (2026-10-05): 実WSC動画で剥奪/回収の青い光を確認後、ユーザーが剥奪を台詞・効果音・明滅、回収を台詞・効果音・鳥へ簡略化するよう指定。青いparticle描画は追加しない。原版SFC鳥素材はoffline確認済み、9体のscene限定配置・普通map保護・公式返却時点/後段接続は未実装。既存音/明滅機構と限定sceneで検証し、WSC完全再現とは呼ばない。新common hook/恒久RAM/Unit7拒否状態/Unit10は別境界。詳細はSIX_NPC confirmedと現checkpoint。
 
+- Unit 9 recovery sound decision (2026-10-05): ユーザーが試聴2つ目の既存SE86を回収用に選択（Slack1791175782.349569）。試聴packet01/86/11/F8を変更せずsceneへ接続し、時点/BGM/終了復帰を検証する。剥奪用83は不採用・別候補未確定。音源再設計、Unit7拒否/再訪契約、Unit10の承認には拡張しない。
+
 ## Preserved research policy
 
 Maintain:

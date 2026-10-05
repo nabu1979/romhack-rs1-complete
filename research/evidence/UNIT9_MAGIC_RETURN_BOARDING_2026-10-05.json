@@ -1,0 +1,292 @@
+{
+  "status": "BOARDING_AND_DISPLAY_COMPONENT_EVIDENCE_WITH_RETAINED_OBSERVER_FAILURES",
+  "base_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+  "probe_sha256": "91826a60035935f251286560705169e7c18b5460d59690a874ec6c52c5860473",
+  "display_probe_sha256": "d2fbd3574935f0c8b97bcb9b4465b7aabc6e1611d79fbac496c06a06916cdc55",
+  "original_runtime_records": {
+    "boarding": {
+      "result": "FAIL_VISIBLE_FINISH",
+      "frames": 30,
+      "boarding_entries": 1,
+      "native_move_entries": 1,
+      "boarding_returns": 1,
+      "draw_calls_after_boarding": 0,
+      "displayed_frames_after_draw": 0,
+      "coordinate_writes": 1,
+      "BF_writes": 2,
+      "hero": 12317,
+      "BF": 3,
+      "B8B9": 45,
+      "inventory_equal": true,
+      "player_motion": 0,
+      "setup_game_writes": 0
+    },
+    "display": {
+      "result": "FAIL_FRESH_OAM_OWNERSHIP",
+      "frames": 9,
+      "native_actor_draws": 1,
+      "native_player_draws": 1,
+      "display_frames_after_draw": 8,
+      "hero": 12317,
+      "BF": 3,
+      "B8B9": 45,
+      "inventory_equal": true,
+      "boat_WRAM_group_preserved": false,
+      "boat_hardware_matches_WRAM": true,
+      "hero_WRAM_hidden": true,
+      "hero_hardware_hidden": true,
+      "setup_game_writes": 0,
+      "boarding_replay": false
+    }
+  },
+  "process_status": {
+    "boarding": {
+      "exit_code": 0,
+      "diagnostics": 0
+    },
+    "display": {
+      "exit_code": 0,
+      "diagnostics": 0
+    }
+  },
+  "checks": {
+    "native_boarding_position_and_BF": true,
+    "inventory_B8_B9_unchanged": true,
+    "native_render_pipeline_observed": true,
+    "boat_geometry_and_attributes_preserved": true,
+    "boat_tile_only_animation_delta": [
+      2,
+      6,
+      10,
+      14
+    ],
+    "hardware_boat_matches_WRAM": true,
+    "hero_WRAM_and_hardware_hidden": true,
+    "both_terminal_captures_safe_exec": true,
+    "boarding_replay_in_display": false
+  },
+  "source_ranges": [
+    {
+      "name": "native_boarding",
+      "file_start": "00C056",
+      "file_end_exclusive": "00C0AA",
+      "sha256": "4cc22d1304d1a44e71734c02c1f2ad61e80ac599b0bf74bb13344febb54f3652"
+    },
+    {
+      "name": "native_display_loop",
+      "file_start": "0082E2",
+      "file_end_exclusive": "00837F",
+      "sha256": "3965dcb8a01efb6fa8c0301d20b531db576576fbf01fcd5d2b6c3206e0886bc0"
+    },
+    {
+      "name": "hero_draw_and_hide",
+      "file_start": "00D2DC",
+      "file_end_exclusive": "00D30A",
+      "sha256": "dd06024e097780485f3f26a1a065d4960b2cfef3e745b5d7c15c7751aa5142aa"
+    },
+    {
+      "name": "boat_animation_phase",
+      "file_start": "00DB2E",
+      "file_end_exclusive": "00DB38",
+      "sha256": "a6482384eb32b4de94d9b70b3b5a963b36a5e3904d2b3fffcbfd8a9264857836"
+    },
+    {
+      "name": "boat_native_tile_choices",
+      "file_start": "00DE19",
+      "file_end_exclusive": "00DE91",
+      "sha256": "fc8f7966e4ae596324b0108cd09f9df368bf5b67c27bcad18078c05424200be3"
+    },
+    {
+      "name": "OAM_writer",
+      "file_start": "00DF40",
+      "file_end_exclusive": "00DF78",
+      "sha256": "e2a7fca184a0b99eeeda4f82ab766f705b8021c295218da311b745cd33b8de30"
+    },
+    {
+      "name": "boarding_coordinate_instruction",
+      "file_start": "008BF9",
+      "file_end_exclusive": "008BFC",
+      "sha256": "9b4557a89f1048cdf949a0dc206c67880db655d7235424adb47cb95e4d6525ef"
+    },
+    {
+      "name": "bird_coordinate_instruction",
+      "file_start": "00C5EC",
+      "file_end_exclusive": "00C5EF",
+      "sha256": "abdf2c21f775a9e5468618a557977208b8a50aee3acda5e66c6bfb65052489e6"
+    },
+    {
+      "name": "WSC_operation81",
+      "file_start": "382520",
+      "file_end_exclusive": "38253C",
+      "sha256": "b8196321066f7fccc0b8afe2cda2ff2ab751348a6b0848602c66381fe41369bd"
+    },
+    {
+      "name": "WSC_opcode28",
+      "file_start": "383F75",
+      "file_end_exclusive": "383FA4",
+      "sha256": "c6778fa4d792861da8aae95bc44f6fc7b393b5a5ec09f2a72cb62c725661c4fa"
+    }
+  ],
+  "wsc_events": {
+    "0408": {
+      "file_offset": "0AAA9A",
+      "bytes": 9,
+      "sha256": "e224d38dbdfcb86457cd33f6c273796c1bc33fad39651cf0e10de0680f630190"
+    },
+    "0409": {
+      "file_offset": "0BA316",
+      "bytes": 13,
+      "sha256": "3fb7e154137115f0422d4f6e92b983eb2365f3a6ee4819524c904320fb214875"
+    },
+    "040A": {
+      "file_offset": "0AA882",
+      "bytes": 13,
+      "sha256": "333a2e0df0db589cfe4889cc35e8d889a64163a4ea58a9fe9c85e5b4df4a8b95"
+    }
+  },
+  "entry_direction": {
+    "previous_claim": "The previous X>30\u21920409/left statement was incorrect.",
+    "opcode28": "Advance3; skip the following2 bytes only when the flag lies inside the inclusive nibble range.",
+    "operation81": "3F=0 for playerX<=30hex;3F=1 for playerX>30hex.",
+    "selection": [
+      "X<=30hex:0409/player31 left",
+      "X>30hex:040A/player41 right"
+    ],
+    "legacy_input": "After boardingX=1Dhex selects0409/left; no coordinate adaptation needed.",
+    "runtime_pre_move_tested": false
+  },
+  "source_label_corrections": [
+    {
+      "instruction": "01:8BF9 DEC $100B",
+      "callback_next_PC": "01:8BFC"
+    },
+    {
+      "instruction": "01:C5EC STA $1127,X",
+      "callback_next_PC": "01:C5EF"
+    }
+  ],
+  "later_actor06": "F4 kind14 is not identified as F9 kind09 mage; reserve hidden until its later speaker identity/layout is mapped.",
+  "artifacts": {
+    "boarding": {
+      "final.mss": {
+        "bytes": 127471,
+        "sha256": "68085a14b3f00ae91b70e80bc272380d07a642c710d26c5c431479c63c8aca93"
+      },
+      "capture.lua": {
+        "bytes": 800,
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "build.json": {
+        "bytes": 2641,
+        "sha256": "631364641da58f2c5111a58eb5146c64ebbfa76c7ef4f4f30846a11edc6a13fb"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "91826a60035935f251286560705169e7c18b5460d59690a874ec6c52c5860473"
+      },
+      "boarding.lua": {
+        "bytes": 6921,
+        "sha256": "8cbb42d88c9d2126dae3c662f75f126ea5a67109c074239322f45596f48956db"
+      },
+      "identity.json": {
+        "bytes": 1283,
+        "sha256": "dc34a7f3042a73135380e6bca1e1d1ccd7fcc5e7c46e3cdd3289cc1da428d702"
+      },
+      "result.json": {
+        "bytes": 302,
+        "sha256": "c962ecd63f9cc6ce25ba80ac4fee4e63a60c2d9b788c0b7051b0149863119bfd"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "418becf9cdceb9e07733ad7be119b32b7027359d4fb4818e6257bd671efacb5d"
+      },
+      "final.state.tsv": {
+        "bytes": 19910,
+        "sha256": "8bc1d1436b462f5f8d40da4ab69534fc062e547d0be0c631f986b9c75ee108f2"
+      },
+      "entry.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "final.png": {
+        "bytes": 6591,
+        "sha256": "976e122e3585e8a7ac5c264c664f4a3f909ce9d3d8e8034265d1bcb4ba4ac50e"
+      },
+      "job.lua": {
+        "bytes": 361,
+        "sha256": "65b1eb1c731d9055f96180b1f160fff87f1c61303b3f0241b246c5e950209314"
+      },
+      "trace.tsv": {
+        "bytes": 1371,
+        "sha256": "e69f08fb8fcdc9e3a781ed8dd3b4262b5899b37c9e8004ea3a5cba3f612a90a2"
+      }
+    },
+    "display": {
+      "final.mss": {
+        "bytes": 127568,
+        "sha256": "15dc5eb711949ef9ae1508b089de2bcb3c2d03614124b4e19d941072fb61c8ed"
+      },
+      "capture.lua": {
+        "bytes": 800,
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "build.json": {
+        "bytes": 456,
+        "sha256": "17255de6e4f68735f1b30c5748777f690b4d23e2a4e93e9fbe912036289b3d1c"
+      },
+      "display.lua": {
+        "bytes": 6038,
+        "sha256": "a2491c683228a763c2329aa3ea81e14cc292d74ab5924a9461ed5b502cbff96c"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "d2fbd3574935f0c8b97bcb9b4465b7aabc6e1611d79fbac496c06a06916cdc55"
+      },
+      "identity.json": {
+        "bytes": 1295,
+        "sha256": "52ca2b828ffbe2caea8414c3aaaab5020cf9c41debb354e4feacd4dce37ac468"
+      },
+      "result.json": {
+        "bytes": 345,
+        "sha256": "39248a0c01fe6670ae5ca97df8730356916c3499ee789d4e97b762c60c8773c4"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "94fc8e0ddbb2f2dc5e4b2dd367f4ad2eb38de18cb32fb5e40a5c3c7c7b86d40c"
+      },
+      "final.state.tsv": {
+        "bytes": 19906,
+        "sha256": "2a31301961cb5402b034c773d27a95a1cb3b03a79b75c779da5ab4d20f779e8d"
+      },
+      "final.png": {
+        "bytes": 6733,
+        "sha256": "f58c3f6874b9288c96547ccce0347e43180fedfae047dc069aee2d34d34788c9"
+      },
+      "job.lua": {
+        "bytes": 328,
+        "sha256": "377b6a5a37eeebca2b6341c19e5f43b69cc893e4a07563d568d26d0452059f03"
+      },
+      "final.oam": {
+        "bytes": 544,
+        "sha256": "30ae633ba3d1127573d2701f9cbfb01e7c0e51604043ec5a6cef81f50fc4127a"
+      },
+      "trace.tsv": {
+        "bytes": 487,
+        "sha256": "e8864919f826ab784d3929f842ff5149b3421dd32710b5e2aa518616f7e7ee19"
+      }
+    }
+  },
+  "source_control_RAM": {
+    "bytes": 131072,
+    "sha256": "3e769fd840b7500886b3d877bb0f8aef66befb234775af6754cb4b6d2b582e3b"
+  },
+  "limits": [
+    "Compatible legacy entry with historical artificial B8=2/B9=D and empty inventory; not a current-ROM full-story journey.",
+    "Both original observer FAIL results remain unchanged. The display failure was an overstrict full-OAM byte-identity condition; source-proven animation changes only tile numbers.",
+    "Native displayed boat/hidden hero ownership is established for this bounded component. No nine birds, WSC pre-move, recovery sound, grant timing or destination cleanup was executed here.",
+    "Normal-contact postamble terrain flags are not reproduced by the direct0F93 primitive; the actual visual and logical boarding checks have the stated narrower scope.",
+    "Raw ROM, savestates, RAM and audio state remain private; this export contains statuses, selected gameplay fields and hashes only."
+  ]
+}
