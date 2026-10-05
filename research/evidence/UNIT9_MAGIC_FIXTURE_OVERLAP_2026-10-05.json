@@ -1,0 +1,83 @@
+{
+  "status": "READ_ONLY_BYTE_OVERLAP_NOT_A_MERGED_FIXTURE",
+  "base_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "acceptance_sha256": "e3cdbf8f925729f777985035da0491e833179dff7b74b3eaa2278bde1c816108",
+  "return_sha256": "5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb",
+  "acceptance_changes": 8496,
+  "return_changes": 13175,
+  "shared_changed_bytes": 7229,
+  "equal_shared_bytes": 454,
+  "conflicting_bytes": 6775,
+  "conflict_groups_gap_le16": [
+    {
+      "file_start": "007FDC",
+      "file_end_exclusive": "007FE0",
+      "changed_bytes": 4
+    },
+    {
+      "file_start": "10D200",
+      "file_end_exclusive": "10DA96",
+      "changed_bytes": 2119
+    },
+    {
+      "file_start": "10DC00",
+      "file_end_exclusive": "10DC1F",
+      "changed_bytes": 30
+    },
+    {
+      "file_start": "10DC30",
+      "file_end_exclusive": "10DC7D",
+      "changed_bytes": 68
+    },
+    {
+      "file_start": "10DD00",
+      "file_end_exclusive": "10DDF4",
+      "changed_bytes": 228
+    },
+    {
+      "file_start": "10E8CA",
+      "file_end_exclusive": "10E8D0",
+      "changed_bytes": 2
+    },
+    {
+      "file_start": "10E8EC",
+      "file_end_exclusive": "10E900",
+      "changed_bytes": 4
+    },
+    {
+      "file_start": "10E980",
+      "file_end_exclusive": "10E9AA",
+      "changed_bytes": 40
+    },
+    {
+      "file_start": "10EA00",
+      "file_end_exclusive": "10EBEC",
+      "changed_bytes": 473
+    },
+    {
+      "file_start": "10EC00",
+      "file_end_exclusive": "10F648",
+      "changed_bytes": 2556
+    },
+    {
+      "file_start": "10F6E0",
+      "file_end_exclusive": "10FAEF",
+      "changed_bytes": 989
+    },
+    {
+      "file_start": "10FC00",
+      "file_end_exclusive": "10FCC7",
+      "changed_bytes": 197
+    },
+    {
+      "file_start": "10FD00",
+      "file_end_exclusive": "10FD49",
+      "changed_bytes": 65
+    }
+  ],
+  "limits": [
+    "Only byte differences against stable4f; equal bytes are not proof of compatible control flow.",
+    "No ROM union, relocation, implementation or runtime was performed."
+  ],
+  "reproduction": "For the three pinned 2097152-byte inputs, A={offset|acceptance!=base}, B={offset|return!=base}; conflicting={offset in A intersection B|acceptance!=return}. Group consecutive conflicts with gaps no greater than16 bytes; spans may include unchanged gaps. Checksum conflicts are included explicitly."
+}

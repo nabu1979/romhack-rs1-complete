@@ -1,0 +1,291 @@
+{
+  "ROM_sha256": "5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb",
+  "artifacts": {
+    "actor_ready.png": {
+      "bytes": 5616,
+      "sha256": "a0a35c56eea40a4656524212848f6af475f9846c998b00d0638a7e47b08e7fc8"
+    },
+    "birds_first_transfer.png": {
+      "bytes": 5636,
+      "sha256": "53173fcf2015490645e50b551f96ecd14978b12116ce42eb5d986a5cfd4d0c72"
+    },
+    "final.mss": {
+      "bytes": 127708,
+      "sha256": "d86dbd813ec237713d4c8a6e29fb74b6d10e479278ef764a0ebbe2667c061767"
+    },
+    "final.oam": {
+      "bytes": 544,
+      "sha256": "187bdc329b5466dc41727b81873c7e24805b2f4ebda5c84bab05ee9f4d0d4fc7"
+    },
+    "final.png": {
+      "bytes": 4535,
+      "sha256": "051586033a20fc028829e6763828cb8a6e2aa287ac201f14b053fb5f273646cb"
+    },
+    "final.ram": {
+      "bytes": 131072,
+      "sha256": "245ea2f9e332101d0b038dbbb3395bdd722e94699418f1d146a12d53422fb186"
+    },
+    "final.state.tsv": {
+      "bytes": 19846,
+      "sha256": "b9de1da3f75781787eeadba1216e55f8a7a741a1e2ccf1d604ef34e5a0adc309"
+    },
+    "identity.json": {
+      "bytes": 2180,
+      "sha256": "9038523a989a85c83acadee75c8d4f828cb6c8b52a70005ead274155693d0cb1"
+    },
+    "later_dialogue.png": {
+      "bytes": 5707,
+      "sha256": "514f477e9737e932f4fc119cd53d4e0ebeb7708c41e011f56f12567621687580"
+    },
+    "prefix-result.json": {
+      "bytes": 1253,
+      "sha256": "1b0445258310dc28db66d4c8599042110b08510ad6bce7ad3d0587f97dec6f37"
+    },
+    "prefix.trace.tsv": {
+      "bytes": 2250,
+      "sha256": "ddafbf932b7604b42a9c50bdc3ee5abe9a0ef339893a7f1077bbf5c710135da3"
+    },
+    "result.json": {
+      "bytes": 528,
+      "sha256": "262f1468c8d6dface27a8466ca803009dff5379f133213bc2178fbe3f9c4a19b"
+    },
+    "tail.trace.tsv": {
+      "bytes": 1209,
+      "sha256": "1db21883028c9288d6684518c6c98d5d9fb607cc6f9e720c3606661068484c25"
+    }
+  },
+  "checker": {
+    "bytes": 6939,
+    "sha256": "cae5e1597a455fed758e26141f00af554e41f351d216515bb1e35ebd1ac560b1"
+  },
+  "identical_component_artifacts": {
+    "actor_ready.png": true,
+    "final.oam": true,
+    "final.png": true,
+    "final.ram": true,
+    "later_dialogue.png": true
+  },
+  "inputs": {
+    "core": {
+      "bytes": 61865984,
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+    },
+    "destination_reference": {
+      "bytes": 131072,
+      "sha256": "fc7a820b4ce39cdc7d594812c009952ba6de5803cdf19bbf9cd9693a5dc03916"
+    },
+    "helper": {
+      "bytes": 800,
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    },
+    "job": {
+      "bytes": 16733,
+      "sha256": "1822f994fedcb83f601854e6ecbf495b06513a282ecda74ec0705b6c2e17f04d"
+    },
+    "nine_build": {
+      "bytes": 30982,
+      "sha256": "372d5425816b9c2a6e8505bb34c3c67e0b7f22f0652eb5a81a433b90a5d7d72e"
+    },
+    "nine_observer": {
+      "bytes": 17010,
+      "sha256": "ff675b9e5400c3950883a6e62cc3ed3e81afa6820c27f115a8e33e5d224bd1a7"
+    },
+    "observer": {
+      "bytes": 30484,
+      "sha256": "acc0afc30ab84d0d4440c4bd87806932ec0b502957ac39d38470e4cd3da7a1c6"
+    },
+    "reference_ram": {
+      "bytes": 131072,
+      "sha256": "beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0"
+    },
+    "rom": {
+      "bytes": 2097152,
+      "sha256": "5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb"
+    },
+    "runner": {
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    },
+    "runner_source": {
+      "bytes": 7866,
+      "sha256": "85c77e7484c690b306664acb38d47a8d1daa47793dc745e0500f136e237056bd"
+    },
+    "state": {
+      "bytes": 127802,
+      "sha256": "5f91c647bb7ae08951b4ccf27ca8d6bf346e6ecbe02c6347f7958d404001c97e"
+    },
+    "tail_build": {
+      "bytes": 3025,
+      "sha256": "c863b3324dd24e06fc3a4613d2926e04ea9ccffc0a55ba16a7a4f72308c6143a"
+    },
+    "tail_observer": {
+      "bytes": 11844,
+      "sha256": "39c2a8fe7de8ab9f8b04e7748886e6e90f51e5c35d739bc2ee30444167dc2292"
+    }
+  },
+  "later_actor_tail": {
+    "B8B9": 61,
+    "EF_and_flash_adopted": false,
+    "actor_updates": 13,
+    "continuous": true,
+    "destination_draws": 19,
+    "dialogue_image_captured": true,
+    "frames": 436,
+    "hero": 20034,
+    "map": 21,
+    "motion_initializations": 1,
+    "native47": 12,
+    "native4a": 1,
+    "new86_requests": 0,
+    "nmi": 13,
+    "oam_clears": 1,
+    "outward_calls": 1,
+    "player_coordinate_writes": 1,
+    "record_loads": 1,
+    "result": "PASS_CONTINUOUS_RETURN_VISUAL_REVIEW_PENDING",
+    "rti": 13,
+    "runtime_side": "west",
+    "scope": 0,
+    "setup_game_writes": 0,
+    "sweeps": 13,
+    "terminal_phase": "exit",
+    "total_frames": 952,
+    "visual_review": "pending"
+  },
+  "limits": [
+    "West-entry artificial legacy lineage only; no long normal-story traversal or east-side runtime.",
+    "Accepted six-scene integration remains separate from this return fixture.",
+    "Blue particles and separate EF/flash are omitted; native86 remains at the nine transfer beats.",
+    "No new common hook, persistent RAM, stable adoption, Unit7/refusal/B8 semantics change or Unit10 work.",
+    "No complete device/audio waveform identity claim."
+  ],
+  "lineage": "One initial verified historical pre-grant NPC_CALL state with artificial B8=2 and empty bag. The latest speaker ROM runs continuously; no intermediate state swap or observer PC/RAM write.",
+  "measured_total_frames": 952,
+  "nine_prefix": {
+    "B8B9": 45,
+    "SPC_acceptances": 9,
+    "actor_completions": {
+      "10": 264,
+      "11": 251,
+      "12": 315,
+      "13": 371,
+      "14": 439,
+      "15": 480,
+      "7": 143,
+      "8": 143,
+      "9": 296
+    },
+    "actor_tile_writes": {
+      "10": 20,
+      "11": 17,
+      "12": 16,
+      "13": 23,
+      "14": 18,
+      "15": 23,
+      "7": 17,
+      "8": 17,
+      "9": 24
+    },
+    "boarding_calls": 1,
+    "destination_draws": 0,
+    "driver_returns": 9,
+    "frames": 516,
+    "grant_writes": 18,
+    "hero": 12316,
+    "irq": 0,
+    "later_actor06_staged": false,
+    "logical08": 9,
+    "lower_music_KON": 9,
+    "map": 37108,
+    "min_observed_sp": 7868,
+    "motion_initializations": 0,
+    "native47": 108,
+    "native4a": 9,
+    "nmi": 480,
+    "oam_clears": 0,
+    "player_coordinate_writes": 2,
+    "pre_move_calls": 1,
+    "publication_counts": {
+      "10": 7,
+      "11": 6,
+      "12": 7,
+      "13": 5,
+      "14": 6,
+      "15": 6,
+      "7": 5,
+      "8": 8,
+      "9": 5
+    },
+    "pumps": 480,
+    "record_loads": 0,
+    "result": "PASS_CONTINUOUS_NINE_PREFIX",
+    "rti": 480,
+    "scope": 8538,
+    "setup_game_writes": 0,
+    "sound_requests": 9,
+    "sweeps": 480,
+    "terminal_phase": "tail",
+    "terrain_suffix_calls": 1,
+    "transfer_events": {
+      "1": {
+        "actor": 7,
+        "frame": 104,
+        "update": 68
+      },
+      "2": {
+        "actor": 8,
+        "frame": 136,
+        "update": 100
+      },
+      "3": {
+        "actor": 11,
+        "frame": 196,
+        "update": 160
+      },
+      "4": {
+        "actor": 10,
+        "frame": 233,
+        "update": 197
+      },
+      "5": {
+        "actor": 9,
+        "frame": 265,
+        "update": 229
+      },
+      "6": {
+        "actor": 12,
+        "frame": 308,
+        "update": 272
+      },
+      "7": {
+        "actor": 13,
+        "frame": 340,
+        "update": 304
+      },
+      "8": {
+        "actor": 14,
+        "frame": 408,
+        "update": 372
+      },
+      "9": {
+        "actor": 15,
+        "frame": 433,
+        "update": 397
+      }
+    },
+    "upper_voice_KON": 47
+  },
+  "process": {
+    "diagnostics": 0,
+    "exit_code": 0,
+    "outer_seconds": 190,
+    "runner_seconds": 180,
+    "total_frame_cap": 1565
+  },
+  "status": "PASS_CONTINUOUS_WEST_RETURN_ON_OWN_UNCHANGED_ROM",
+  "visual_review": {
+    "dialogue_sha256": "514f477e9737e932f4fc119cd53d4e0ebeb7708c41e011f56f12567621687580",
+    "method": "Actual continuous screenshot inspected; pixel-identical to the reviewed corrected component image.",
+    "status": "PASS_READABLE_TEXT_AND_SEMANTIC_SPEAKER_TARGET"
+  }
+}

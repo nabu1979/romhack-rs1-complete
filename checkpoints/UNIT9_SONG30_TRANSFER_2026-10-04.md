@@ -281,3 +281,9 @@ stable4f091f…への採用はしていない。次の残差はF4後段actor06�
 検証済み9鳥ROMを一度だけframe516の未fetch tailまで進め、同版中間stateを採取。将来tailだけの互換入口から人物06(kind14/既存graphic11)を右岸へ置き、13更新、後段台詞、船の外側への一歩、原版0072/港再構築を436frame・exit0/診断0で確認した。初回の吹き出し位置不良は保持し、既知のnative10→13/30順とscreen-cell座標B8で修正、実画像の話者方向/可読性を確認。追加EF/明滅は未採用、86は9鳥側だけ。
 
 normal/-O/親checker一致。SIX_NPC confirmed、RETURN_SPEAKER/SOURCE JSON、tools/unit9_magic_return_speaker/へ入力・hash・source・失敗・再現を保存。右側はsource/offlineのみ、新ROM全prefix/自然storyの証明ではなくstableも不変。残る剥奪SE/明滅接続、必要な中断/右側/再訪、Unit7拒否判断とUnit10別承認を維持する。
+
+## 2026-10-05：最新ROMで西入口から後段まで連続確認
+
+最新回収ROM5bf9ac…を変更せず、元のgrant前legacy入力からstate load一回で952frameを連続実行。乗船→9鳥/86→frame516返却→06/台詞→船の一歩→元帰還がexit0/診断0。final全WRAM/OAMと人物/台詞/港画像は後段componentと一致。現在のprivate gatewayの前後段接続を閉じたが、人工初期条件・西側限定。CONTINUOUS JSON/既存directoryの追加tools2本とSIX_NPC confirmedへ再現情報を保存。
+
+次の主要残差は承諾6人fixtureとの統合。read-only比較では共通変更位置7229bytes中6775が異なり、private領域が重なるため単純結合不可。一時配置/dispatchの整理が必要で、まだ統合実装/採用していない。FIXTURE_OVERLAP JSON参照。剥奪SEの選択/明滅接続、Unit7拒否判断、右側/必要中断と自然story、Unit10別承認は維持。

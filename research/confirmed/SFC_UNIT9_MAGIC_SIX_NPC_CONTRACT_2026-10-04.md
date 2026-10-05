@@ -500,3 +500,13 @@ grant前の互換legacy NPC_CALLから、原版乗船→tile/layer後処理→�
 証拠 `UNIT9_MAGIC_RETURN_SPEAKER_2026-10-05.json` SHA `c557235d03bc4b1f339edd61aa768d2a536d263053e3cae71aa2d3d8359d774d`、source根拠は `UNIT9_MAGIC_RETURN_SPEAKER_SOURCE_2026-10-05.json`。normal/-O/親checker一致。tools7本 `tools/unit9_magic_return_speaker/`。verify_tail.pyは --evidence/--base/--wsc/--legacy-state/--legacy-ram/--destination-reference/--core/--runner/--output を明示し、保存証拠を検査する。--baseは直前9鳥run3 candidate ff6b2afe…、--destination-referenceは同run3終端WRAM hash fc7a820b…、元入力は前節のNPC_CALL state/RAM、runtimeは既存pinを使う。source-facts.jsonはSOURCE JSONと対応する。capture_seam.py/run_tail.pyは明示入力と兄弟helperを使い、ROM/state/RAM/PNG/raw deviceはprivate保持する。
 
 残件は左右/中断/再訪のうち必要な未確認条件、剥奪SE選択と明滅接続、自然な連続story。後段を確認しても旧Unit7拒否状態の判断待ちやUnit10別承認は解消しない。
+
+## 2026-10-05：最新回収ROMの西入口を一本で接続
+
+ROM `5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb` は変更せず、検証済みgrant前NPC_CALL入力から952frameの連続実行を行った。state loadは入口一回のみ、途中save/reload・PC/RAM注入0。既存9鳥/後段observerを、実際に到達した00:A0A5/CA41で観測上だけ引き継ぎ、古いseam stateへ差し替えていない。prefix128、9鳥667更新/669frame、後段768、全体1565frame、runner180秒/外側190秒の有限上限内でexit0/診断0。
+
+原版乗船/前移動、9鳥480更新/175歩、選択済み86の要求/return/SPC受理各9、全非表示/empty後の18返却writesをframe516で確認。その同じCPU実行から06の13更新、既存nativeB8の読める台詞、外側への一歩、map15/42:4E/B8B9=3D/予約とscope清掃、BGM pair/cache0F4Fへ進んだ。人物/台詞/港の実PNG、final128KiB WRAM/OAMは後段run2とbyte一致し、画像の話者方向も実画素で再確認した。これで現在のprivate gatewayの入口委譲→9鳥→後段→元returnを同じROMで閉じた。人工B8=2/B9=D・空袋のlegacy入力は変わらず、自然story/右入口/全device波形同一とはしない。
+
+証拠 `UNIT9_MAGIC_RETURN_CONTINUOUS_2026-10-05.json` SHA `5a32be8069deca18b5cbd64a18fc5ab0f95009897330ec6377ba206ca4c5c29b`、normal/-O/親checker一致。追加toolsは既存directoryのrun_continuous.py/verify_continuous.pyだけ。verifyは --run/--component/--rom/--state/--entry-ram/--destination-reference/--core/--runner/--nine-observer/--nine-build/--tail-build/--output を明示する。nine側は既存run3、componentは後段run2の保存artifactを使う。runは既存pin済みobserverを組み合わせ、同じ意味の全matrix再演は行わない。raw ROM/state/RAM/audio/画像はprivate、stable不変。
+
+統合前のread-only比較も区切った。stable4fを基準に、承諾6人fixture e3cdbf…は8496bytes、現在回収5bf9ac…は13175bytesを変更。共通変更位置7229のうち454は同値、6775は異値（checksum4bytesを含む）。主にbank21のprivate gateway/controllerが重なり、単純なbyte結合では両sceneを保存できない。同値byteも制御フロー互換の証明ではない。入力identity・比較式・範囲は `UNIT9_MAGIC_FIXTURE_OVERLAP_2026-10-05.json`。まだROM結合/配置変更/採用はしていない。次の統合には既存sceneの一時配置とdispatchを整合させる必要があり、Unit7拒否判断・剥奪SE/明滅・右側/必要中断・自然story・Unit10の未完を残す。
