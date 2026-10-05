@@ -1,0 +1,108 @@
+{
+  "status": "BOUNDED_EXISTING_SFX_CAPTURE_AND_EXPORT_PASS_NOT_SELECTED",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "base_sha256": "4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9",
+  "runs": {
+    "83": {
+      "native_request": "018311F8",
+      "frames": 18,
+      "pumps": 18,
+      "initial_effect_voice_mask": "80",
+      "KON_on_initial_effect_voice_mask": 3,
+      "KON_frames_on_initial_effect_voice_mask": [
+        2,
+        4,
+        7
+      ],
+      "raw_upper_voice_KON_records": 4,
+      "KON_ownership_limit": "The mask was captured once at effect acceptance. These records can include later BGM reuse; dynamic effect ownership was not traced. They do not establish SFX-only KON counts.",
+      "WAV": "existing-native-83-audition.wav",
+      "WAV_sha256": "6869fb4060dc11f381bb9caa3cebd8d7f6b460174272a926fb7d0e2098582917",
+      "peak": 2226,
+      "SPC_sha256": "8e55bd3fc3f28b7e374e85803024845ffab234cbd530b71243e29d953284fc68",
+      "native_capture_artifacts": {
+        "probe.sfc": "6a0c885a15a1f458f10abc510f1a47eeb655164824a7c5f95b27e87e26159f1a",
+        "result.json": "4b1bfee17873f954c3920a0b60e6b14056cf95c1d43355034a9a9059d7fed659",
+        "identity.json": "a22dd4a546b39e08767524186a5765f65f84c89875213b9014ef4bf44cd3c1b7",
+        "trace.tsv": "871ff9516d2f25b7ff206849ce7aae0798dc39e7f35570f85fef1f296b22a6db",
+        "accepted.spcram": "6e979e51e56892b81d7454a1104cfc8cf068da63c8c16cc5a54fad41b8c140f8",
+        "accepted.dsp": "2d600d6d3c3dd16bd870a512088c29f05e2553b8cc77f114a29cd19ffa279228",
+        "accepted.registers.json": "1ec7f7dc42ebeae9ee012559f073f10a35c6ea5b0230cf3e6c76e8d74dbb3992"
+      }
+    },
+    "86": {
+      "native_request": "018611F8",
+      "frames": 18,
+      "pumps": 18,
+      "initial_effect_voice_mask": "C0",
+      "KON_on_initial_effect_voice_mask": 4,
+      "KON_frames_on_initial_effect_voice_mask": [
+        2,
+        7,
+        11,
+        16
+      ],
+      "raw_upper_voice_KON_records": 5,
+      "KON_ownership_limit": "The mask was captured once at effect acceptance. These records can include later BGM reuse; dynamic effect ownership was not traced. They do not establish SFX-only KON counts.",
+      "WAV": "existing-native-86-audition.wav",
+      "WAV_sha256": "a6731e7059cc834ac77ceb89c1031d56910153fe6fc353427e290d890af41eac",
+      "peak": 7899,
+      "SPC_sha256": "ddde5c124a3bd0e85b0fcdc52c1fe5666fb978797087463249cc6efa2f78d633",
+      "native_capture_artifacts": {
+        "probe.sfc": "fd458cab47a41c1b4078bb55436378c924b978b38ef9422856150fa71087888d",
+        "result.json": "ddd0d3e276b2d4dde5f0e5cb6e18ef08cb5d9ef35091c636cbaf36d480f61835",
+        "identity.json": "4c6377c2dbc5c183b5ca547a65fa5a9a448374e05c94087faaf672a85738bbe7",
+        "trace.tsv": "79b66f110d7818a01f727e1a476b4635235fa2b752731aa6e2a0ad1e06e6e4f7",
+        "accepted.spcram": "a98a391908a5ab7f1f5bb59d573169b56ea6d52e5eef9003a82ed287619e6698",
+        "accepted.dsp": "1e55b714fbaf3bd1b66d86d2d7f570d304efedd97525dae572fb967bd6d7596c",
+        "accepted.registers.json": "a238badbab74e69f2b87053082a6d3a72df6f78a620c00b21848f0225bbe1a2d"
+      }
+    }
+  },
+  "two_auditions_differ": true,
+  "observer_game_writes": 0,
+  "audio_driver_sample_edits": 0,
+  "additional_empty_native_effect_rows": {
+    "EC": {
+      "index": "6C",
+      "file_start": "024671",
+      "file_end_exclusive": "024679",
+      "bytes": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "all_voice_pointers_zero": true,
+      "base_equals_original": true
+    },
+    "ED": {
+      "index": "6D",
+      "file_start": "024679",
+      "file_end_exclusive": "024681",
+      "bytes": 8,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "all_voice_pointers_zero": true,
+      "base_equals_original": true
+    }
+  },
+  "empty_row_limit": "EC and ED index original directory rows6C and6D, which contain no effect voice streams. This does not mean background music is silent.",
+  "correction_provenance": {
+    "superseded_evidence_sha256": "1663f805674ef3b4ee58cdac76629d5377fe46ef0e3e0abe70968cf4b735e4ef",
+    "superseded_audition_metadata_sha256": "1a999afb9e6c743d7bc6dd60e0a4938b9d8ce4281190e2344fd32040d92814c0",
+    "change": "Replace the unsupported SFX-only KON attribution with KON on the initial effect voice mask, retaining raw upper-voice counts and warning about BGM reuse. Verify only the additionalEC/ED directory rows.",
+    "new_runtime": false,
+    "new_audio_render": false
+  },
+  "limits": [
+    "Menu-related existing candidates; no magical-transfer role or WSC EE/EF equivalence is claimed.",
+    "Native0B uses request parameters11/F8, while existing native field wrappers use0F/4F.",
+    "The game driver and sample data are unchanged. Standard-SPC export normalizes only mapped F0..FF register bytes from the captured state.",
+    "The installed libgme audition retains the initial effect voice allocation:voice7 for83,voices6/7 for86. Other voices are muted only during playback. Music can resume on a shared voice after an effect ends, so these are not proven pure isolated SFX clips.",
+    "Standard SPC restores registers/RAM/DSP but resets timer divider and DSP internal phase; rendered PCM is not a bit-identical recording of the Mesen run.",
+    "The runtime upper-voice KON counter includes music. Filtering by the initial effect voice mask can still include later BGM reuse; dynamic effect ownership was not traced, so SFX-only KON counts are unproven.",
+    "No subjective listening verdict is recorded. Sound selection remains pending."
+  ],
+  "tools": {
+    "run.py": "30b743dcfc136a03f2372a5e8b75dade140c726bf7202e1c911d4d24d21d9b15",
+    "check.py": "7c1c22af20acbe52100b5e8393ad449488c8f67841e0b3de57ba9f0aab216392",
+    "observer.lua": "666fa410b62eb8cf99134d22d1c259eb71c847388afd3f66ce9dcea85c1e535f",
+    "render.py": "c4dadc1ae2c0e52f7fa6aa4ccdd68b27c5ee768846581c400af71f34dfbc4c54"
+  }
+}

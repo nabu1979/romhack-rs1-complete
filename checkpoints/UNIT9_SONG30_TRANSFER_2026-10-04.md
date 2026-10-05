@@ -259,3 +259,7 @@ SFC EE/EFのeffect rowsは空なので直訳不可。既存83/86はメニュー�
 両body processの後段timeout、endFrame最終保存のtimeout、candidateのload前7083診断をFAIL/未解決として保存。0frame補助はexec内共通helperでexit0/診断0・保存/停止成功だが、SPC176fieldの全device一致検査はFAIL。機能証拠とprocess失敗を混同しない。以後のobserverは共通helper＋exec限定guard、endFrameは終了要求だけに修正（本体再走なし）。正本SIX_NPC confirmed最終節、RETURN_BIRD metadata/portable tools参照。
 
 次はこの一体の根拠を使い、scene限定の9鳥構成/公式relative routeと時間差/完了後返却を設計する。stack/所有/通常map復帰は拡張範囲に合わせて検証し、一体のguardを無条件に流用しない。音は用途未確定の既存候補試聴を準備済み、未採用。stable4f091f…/Unit7拒否判断/Unit10境界不変。
+
+## 2026-10-05：既存83/86の短い試聴、用途は未確定
+
+各18frameでnative0B→原版driver→SPC受理を確認し、各2秒の試聴出力を作成。メニュー系の既存音であり、魔術/取得音としての用途根拠は小範囲で未特定、採用保留。実初期voice割当に合わせた試聴でも終了後にBGMが戻り得るため、純粋なSFX分離/実行bit同一録音とはしない。KON3/4は初期maskに一致する数へ表現訂正（効果音専用数未証明）。回収EC/index6Cも原版table空。正本SIX_NPC confirmedとNATIVE_SFX/AUDITION JSON、portable toolsに再現情報を保存。音源/曲変更0、stable不変。9鳥scene設計は独立継続。

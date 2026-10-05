@@ -436,3 +436,13 @@ DP80 bit80 clear、07のmotion/terrain0をguardし、CPU実行の原版4A/47で0
 後続の承認済み補助一回は、safe execのreturn保存点から0frameで共通capture helperを呼び、exit0/診断0でMSS/result/flush/stopを完了した。CPU/WRAM/non-SPC device一致。一方、保存前TSVとの全device比較は176のSPC/DSP/timer field差でFAIL、音声状態同一性は未証明。この補助は保存・終了方式だけの確認で、前のFAILを修復した再走ではない。future field observersは兄弟共通helper必須、snapshotは登録exec callback内だけ、endFrameはfinish要求を立てるだけとする局所guardを実装しsyntax検査。修正版field observersの本体再走はしていない。
 
 公開metadata `UNIT9_MAGIC_RETURN_BIRD_2026-10-05.json` SHA `ef77d15a0f7f29c73461ad80b9fca6c5772f602630da1dbc44df7e05288b5cd3`、private完全検証JSON SHA `4ddb4c63ebba49545163cfd13aa7a451c556869f068bbab94c2a7a5e0dd54a58`。176field名/不一致の事実を公開し、raw SPC値はprivate保持。normal/-O/親checkerのprivate/public出力が一致。tools11本 `tools/unit9_magic_return_bird/`、verify_evidence.py --work/--base/--output/--public-outputで保存資料を再検査する。prepare_entryは --old-rom/--current-rom/--state/--reference-ram/--core/--runner/--work/--mode、one_bird_runは --base/--state/--reference-ram/--core/--runner/--work、close_bird_runは --lineage/--core/--runner/--work、terminal_smoke_runは --rom/--state/--reference-ram/--reference-state/--core/--runner/--workを明示。raw実行資料/ROM/画像/stateはprivate。普通23actorのtakeover、9鳥の並行動作、reset/LOAD/再訪・正式scene採用・Unit10へは外挿しない。
+
+## 2026-10-05：既存効果音83/86の要求・試聴出力（未採用）
+
+音の番号直訳を避けるため、既存SFCメニューwrapper等で使用される83/86を、同じ未fetch tail互換入口から各18frameだけ要求した。各一回のnative0B request/driver return/SPC受理を確認、両exit0/診断0、observer game write0。実packetは01/83または86/11/F8で、元のfield wrapperの0F/4Fとは異なる。この試験は発音経路を閉じるもので、魔術演出に適切な音だと確定しない。既存4019→1E15の石除去VMは所持品word消去だけでSFXを指定せず、既知reward接続も原版取得音の根拠にならなかった。小範囲では意味の合う原版音の使用例を特定できず、83/86はfallback試聴候補のまま。
+
+SPC受理点のRAM/DSP/registerから標準SPCへexportし、installed libgmeで各2秒/32kHz/stereoのWAVを生成。83はvoice7、86はvoice6/7の初期効果音割当に合わせて他声部を試聴時だけmute。波形は異なり、peak2226/7899、gain追加なし。元driver/sampleとgame ROM音源の変更なし。ただし効果音終了後は同じ声部にBGMが戻り得るため、純粋に分離した効果音ではない。SPC formatに合わせたF0..FF mapped-register正規化とtimer/DSP内部位相の再初期化もあり、Mesen実行のbit同一録音とはしない。聴感評価/scene採用は未確定。
+
+raw upper-voice KONは4/5回。初期effect voice maskに一致するKONは3/4回だが、後のBGM再利用を含み得る。dynamic ownershipをtraceしていないので「全て効果音由来」とした初期metadataの表現を訂正し、旧hashをprovenanceへ残した。修正はlabel/検査の限定性だけで、runtime/SPC/WAVを再実行・再生成していない。回収のWSC EC/index6Cも原版SFC row024671..024679が全0と確認（隣の6Dも0）。授受どちらもWSC番号の直訳で鳴るとはいえない。
+
+証拠 `UNIT9_MAGIC_NATIVE_SFX_2026-10-05.json` SHA `9ff0fd636877ae3f8c11cfce7d49ba22f9a1599d8a055fb46dac9f24d72d5ef2`、AUDITION JSON SHA `b2555417dab0a4771f0ef6d1528399cf3bfd1fc952d3f9a620cc2c9b0a7a187b`、tools4本 `tools/unit9_magic_native_sfx/`。normal/-O/親checker一致。check.pyは --work/--base/--original、run.pyは明示private入力、render.pyは保存captureから試聴を作る。原版音源/SPC/RAM/DSP/WAVはrepoに置かず、WAVは別途ユーザー試聴用に保存。stable4f091f…不変、既存曲再設計/新音生成/音の正式採用ではない。鳥sceneの設計は音の選択と独立して進める。

@@ -1,0 +1,194 @@
+{
+  "status": "EXISTING_NATIVE_SFX_AUDITIONS_RENDERED_NOT_SELECTED",
+  "runs": {
+    "83": {
+      "native": {
+        "result": "EXISTING_NATIVE_SFX_CAPTURED",
+        "id": 131,
+        "request_hex": "018311F8",
+        "frames": 18,
+        "pumps": 18,
+        "requests": 1,
+        "driver_returns": 1,
+        "SPC_acceptances": 1,
+        "native_upper_voice_KON_records": 4,
+        "stop_pc": 41125,
+        "sp": 7949,
+        "observer_game_writes": 0,
+        "cross_ROM_unused_tail_compatibility": true,
+        "own_ROM_prefix_claim": false
+      },
+      "SPC_sha256": "8e55bd3fc3f28b7e374e85803024845ffab234cbd530b71243e29d953284fc68",
+      "SPC_bytes": 66048,
+      "captured_RAM_sha256": "6e979e51e56892b81d7454a1104cfc8cf068da63c8c16cc5a54fad41b8c140f8",
+      "captured_DSP_sha256": "2d600d6d3c3dd16bd870a512088c29f05e2553b8cc77f114a29cd19ffa279228",
+      "register_normalization": [
+        {
+          "address": "00F0",
+          "raw_RAM": 71,
+          "mapped_register": 10
+        },
+        {
+          "address": "00F5",
+          "raw_RAM": 187,
+          "mapped_register": 0
+        },
+        {
+          "address": "00F6",
+          "raw_RAM": 68,
+          "mapped_register": 17
+        },
+        {
+          "address": "00F7",
+          "raw_RAM": 212,
+          "mapped_register": 248
+        },
+        {
+          "address": "00F8",
+          "raw_RAM": 157,
+          "mapped_register": 0
+        },
+        {
+          "address": "00F9",
+          "raw_RAM": 76,
+          "mapped_register": 0
+        },
+        {
+          "address": "00FC",
+          "raw_RAM": 140,
+          "mapped_register": 0
+        },
+        {
+          "address": "00FD",
+          "raw_RAM": 24,
+          "mapped_register": 0
+        },
+        {
+          "address": "00FE",
+          "raw_RAM": 64,
+          "mapped_register": 8
+        },
+        {
+          "address": "00FF",
+          "raw_RAM": 250,
+          "mapped_register": 0
+        }
+      ],
+      "WAV": "existing-native-83-audition.wav",
+      "WAV_sha256": "6869fb4060dc11f381bb9caa3cebd8d7f6b460174272a926fb7d0e2098582917",
+      "seconds": 2,
+      "rate": 32000,
+      "channels": 2,
+      "peak": 2226,
+      "captured_effect_voice_mask": "80",
+      "playback_mute_mask": "7F",
+      "gain_applied": 1
+    },
+    "86": {
+      "native": {
+        "result": "EXISTING_NATIVE_SFX_CAPTURED",
+        "id": 134,
+        "request_hex": "018611F8",
+        "frames": 18,
+        "pumps": 18,
+        "requests": 1,
+        "driver_returns": 1,
+        "SPC_acceptances": 1,
+        "native_upper_voice_KON_records": 5,
+        "stop_pc": 41125,
+        "sp": 7949,
+        "observer_game_writes": 0,
+        "cross_ROM_unused_tail_compatibility": true,
+        "own_ROM_prefix_claim": false
+      },
+      "SPC_sha256": "ddde5c124a3bd0e85b0fcdc52c1fe5666fb978797087463249cc6efa2f78d633",
+      "SPC_bytes": 66048,
+      "captured_RAM_sha256": "a98a391908a5ab7f1f5bb59d573169b56ea6d52e5eef9003a82ed287619e6698",
+      "captured_DSP_sha256": "1e55b714fbaf3bd1b66d86d2d7f570d304efedd97525dae572fb967bd6d7596c",
+      "register_normalization": [
+        {
+          "address": "00F0",
+          "raw_RAM": 71,
+          "mapped_register": 10
+        },
+        {
+          "address": "00F5",
+          "raw_RAM": 187,
+          "mapped_register": 0
+        },
+        {
+          "address": "00F6",
+          "raw_RAM": 68,
+          "mapped_register": 17
+        },
+        {
+          "address": "00F7",
+          "raw_RAM": 212,
+          "mapped_register": 248
+        },
+        {
+          "address": "00F8",
+          "raw_RAM": 157,
+          "mapped_register": 0
+        },
+        {
+          "address": "00F9",
+          "raw_RAM": 76,
+          "mapped_register": 0
+        },
+        {
+          "address": "00FC",
+          "raw_RAM": 140,
+          "mapped_register": 0
+        },
+        {
+          "address": "00FD",
+          "raw_RAM": 24,
+          "mapped_register": 0
+        },
+        {
+          "address": "00FE",
+          "raw_RAM": 64,
+          "mapped_register": 8
+        },
+        {
+          "address": "00FF",
+          "raw_RAM": 250,
+          "mapped_register": 0
+        }
+      ],
+      "WAV": "existing-native-86-audition.wav",
+      "WAV_sha256": "a6731e7059cc834ac77ceb89c1031d56910153fe6fc353427e290d890af41eac",
+      "seconds": 2,
+      "rate": 32000,
+      "channels": 2,
+      "peak": 7899,
+      "captured_effect_voice_mask": "C0",
+      "playback_mute_mask": "3F",
+      "gain_applied": 1
+    }
+  },
+  "source": "https://github.com/libgme/game-music-emu/blob/master/gme/Snes_Spc.cpp",
+  "source_blob_sha": "a2a7597ef5b691ab765eecfa43625ac10a0255f8",
+  "limits": [
+    "Menu-related existing candidates; no magical-transfer role or WSC EE/EF equivalence is claimed.",
+    "Native0B uses request parameters11/F8, while existing native field wrappers use0F/4F.",
+    "The game driver and sample data are unchanged. Standard-SPC export normalizes only mapped F0..FF register bytes from the captured state.",
+    "The installed libgme audition retains the initial effect voice allocation:voice7 for83,voices6/7 for86. Other voices are muted only during playback. Music can resume on a shared voice after an effect ends, so these are not proven pure isolated SFX clips.",
+    "Standard SPC restores registers/RAM/DSP but resets timer divider and DSP internal phase; rendered PCM is not a bit-identical recording of the Mesen run.",
+    "The runtime upper-voice KON counter includes music. Filtering by the initial effect voice mask can still include later BGM reuse; dynamic effect ownership was not traced, so SFX-only KON counts are unproven.",
+    "No subjective listening verdict is recorded. Sound selection remains pending."
+  ],
+  "tools": {
+    "run.py": "30b743dcfc136a03f2372a5e8b75dade140c726bf7202e1c911d4d24d21d9b15",
+    "check.py": "7c1c22af20acbe52100b5e8393ad449488c8f67841e0b3de57ba9f0aab216392",
+    "observer.lua": "666fa410b62eb8cf99134d22d1c259eb71c847388afd3f66ce9dcea85c1e535f",
+    "render.py": "c4dadc1ae2c0e52f7fa6aa4ccdd68b27c5ee768846581c400af71f34dfbc4c54"
+  },
+  "correction_provenance": {
+    "superseded_metadata_sha256": "1a999afb9e6c743d7bc6dd60e0a4938b9d8ce4281190e2344fd32040d92814c0",
+    "change": "Correct initial voice-allocation and KON-attribution limits only. Audio files and native captures are unchanged.",
+    "new_runtime": false,
+    "new_audio_render": false
+  }
+}
