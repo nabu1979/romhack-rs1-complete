@@ -15,7 +15,7 @@ Status:
 This is not approval to start final implementation.
 
 
-## Current consolidated status — updated through 2026-10-04
+## Current consolidated status — updated through 2026-10-05
 
 The chronological migration/review of the original Work sequence is complete.
 
@@ -63,6 +63,8 @@ Authoritative current progress:
 
 Historical progress notes below are retained for auditability. Where older paragraphs call a later-completed unit "current", "not started", "fixture only" or "still unresolved", this section and the status table supersede that temporal label while preserving the older evidence description.
 
+
+- Unit 9 user-selected presentation policy (2026-10-05): 実WSC動画で剥奪/回収の青い光を確認後、ユーザーが剥奪を台詞・効果音・明滅、回収を台詞・効果音・鳥へ簡略化するよう指定。青いparticle描画は追加しない。原版SFC鳥素材はoffline確認済み、9体のscene限定配置・普通map保護・公式返却時点/後段接続は未実装。既存音/明滅機構と限定sceneで検証し、WSC完全再現とは呼ばない。新common hook/恒久RAM/Unit7拒否状態/Unit10は別境界。詳細はSIX_NPC confirmedと現checkpoint。
 
 ## Preserved research policy
 

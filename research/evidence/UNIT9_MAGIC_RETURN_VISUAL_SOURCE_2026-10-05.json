@@ -1,0 +1,672 @@
+{
+  "status": "BOUNDED_READ_ONLY_SOURCE_COMPARISON_NO_IMPLEMENTATION_NO_RUNTIME",
+  "identities": {
+    "original_wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "original_sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "stable": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0"
+  },
+  "source_facts": {
+    "return_order": "040B: append27 queues for actors07..0F; all-actor0F01 at0B33E1; nine stone insertions0B33E3..0B340F; wait and explanation;040C with040D alternative;040E; optional041E;0072.",
+    "returned_items": [
+      "26",
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E6",
+      "E8",
+      "E9"
+    ],
+    "transfer": {
+      "opcode": "08",
+      "spawn_attempts": 9,
+      "origin": "Global player screen fieldsF039/F03B, not selected bird record. x=low(F039)+(signed8(r3)>>5), y=low(F03B)-32; byte arithmetic wraps.",
+      "velocity": "+(96+(r1>>2)) in8.8 Y; downward. Second random draw is overwritten because the third random helper clearsAH.",
+      "resource": "Same allocator381D64, resourceC8:F69C, variant0/tile1F6 as initial07.",
+      "lifetime": "Eight existing pool records; first ageFF slot; full pool drops spawn; update33 removes instance. Event0F01 does not itself wait on pool; event exit drains it.",
+      "audio": "RequestsEC throughC000:0E27.",
+      "initial_contrast": "Initial07 starts playerY-8 with negativeYvelocity. The source provides opposite-direction transfer primitives; no separate stone-object constructor occurs in these return queues."
+    },
+    "return_children": "040C/040D add4614 settings and waits, relative actor06 placement/facing/E1/tail, then040E speech and pacing.040E/041E select player41/31 movement and0F01 before0072.",
+    "routes": [
+      {
+        "actor": "07",
+        "queue_offsets": [
+          "0B3304",
+          "0B3335",
+          "0B333E"
+        ],
+        "combined_payload_bytes": 13,
+        "initial_delay_units": 0,
+        "origin_relative_xy": [
+          -8,
+          -2
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "08",
+        "queue_offsets": [
+          "0B3308",
+          "0B3347",
+          "0B3353"
+        ],
+        "combined_payload_bytes": 16,
+        "initial_delay_units": 0,
+        "origin_relative_xy": [
+          3,
+          7
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            3,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "09",
+        "queue_offsets": [
+          "0B330C",
+          "0B335C",
+          "0B3366"
+        ],
+        "combined_payload_bytes": 14,
+        "initial_delay_units": 11,
+        "origin_relative_xy": [
+          5,
+          9
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            5,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "0A",
+        "queue_offsets": [
+          "0B3311",
+          "0B336E",
+          "0B3378"
+        ],
+        "combined_payload_bytes": 16,
+        "initial_delay_units": 11,
+        "origin_relative_xy": [
+          -4,
+          -9
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            -4,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "0B",
+        "queue_offsets": [
+          "0B3316",
+          "0B3382",
+          "0B338C"
+        ],
+        "combined_payload_bytes": 15,
+        "initial_delay_units": 12,
+        "origin_relative_xy": [
+          2,
+          -6
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            2,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "0C",
+        "queue_offsets": [
+          "0B331B",
+          "0B3395",
+          "0B33A0"
+        ],
+        "combined_payload_bytes": 17,
+        "initial_delay_units": 20,
+        "origin_relative_xy": [
+          8,
+          1
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "0D",
+        "queue_offsets": [
+          "0B3321",
+          "0B33A9",
+          "0B33B3"
+        ],
+        "combined_payload_bytes": 15,
+        "initial_delay_units": 20,
+        "origin_relative_xy": [
+          -6,
+          7
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            -6,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "0E",
+        "queue_offsets": [
+          "0B3327",
+          "0B33BB",
+          "0B33C6"
+        ],
+        "combined_payload_bytes": 17,
+        "initial_delay_units": 32,
+        "origin_relative_xy": [
+          -8,
+          0
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            -2,
+            0
+          ],
+          [
+            -2,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      },
+      {
+        "actor": "0F",
+        "queue_offsets": [
+          "0B332E",
+          "0B33CE",
+          "0B33D8"
+        ],
+        "combined_payload_bytes": 17,
+        "initial_delay_units": 32,
+        "origin_relative_xy": [
+          5,
+          -10
+        ],
+        "approach_waypoints_relative_xy": [
+          [
+            5,
+            -2
+          ],
+          [
+            0,
+            -2
+          ]
+        ],
+        "transfer_opcode": "08",
+        "departure_ends_hidden_xy": "80:80"
+      }
+    ]
+  },
+  "stable_comparison": {
+    "script_generated_match": true,
+    "script_bytes": 66,
+    "resolver_generated_match": true,
+    "resolver_bytes": 344,
+    "native0072_and_direct_children_unchanged": true,
+    "behavior": "Resolver grants all nine items immediately;66-byte script displays selected040B and040E text, calls native0072, then setsB8=3.",
+    "missing": "Bird composition/routes/staggered return choreography, source item-after-transfer timing, source waits and actor06/player staging are absent. Source07/08 blue transfer particles are also absent but intentionally omitted under the latest user direction; do not plan their renderer."
+  },
+  "F4_mapping": {
+    "wsc": {
+      "map": "054668->05CC91",
+      "records": "05CCAD..05CD4E",
+      "ordinary_count": 23,
+      "ordinary_condition": "C0=0 only",
+      "return_condition": "C0=2 only",
+      "mage_record": "05CD1B",
+      "bird_records": [
+        "05CD25",
+        "05CD2F",
+        "05CD33",
+        "05CD37",
+        "05CD3B",
+        "05CD3F",
+        "05CD43",
+        "05CD47",
+        "05CD4B"
+      ],
+      "return_runtime_slots": "Mage06, birds07..0F. Rejected ordinary records do not consume slots: loader decrementsF064 at3E1596.",
+      "bird_fields": {
+        "settings": "1C",
+        "kind": "50",
+        "event": "00FF",
+        "initial_xy": "7F:7F",
+        "initial_queue": "one00"
+      }
+    },
+    "sfc": {
+      "map": "0C01E8->0C73E5",
+      "records": "0C73FD..0C746A",
+      "ordinary_count": 23,
+      "ordinary_slots": "06..1C",
+      "condition": "00/range0F, unrestricted",
+      "return_records": 0,
+      "capacity": "Native ordinary/FE record guards reject count>=1F; only1D/1E are below the limit after23 records. Two possible record positions are not nine and are not certified safe.",
+      "stable_map_records_unchanged": true,
+      "existing_bird_material_users": "Six ordinary actors06..0B, records0C73FD/0C7407/0C740B/0C740F/0C7413/0C7417, use settings18/kind42/event0E0B/defaultF3. Kind42 selects group04/type02/0948. They are occupied normal map actors, not nine scene records."
+    },
+    "consequence": "Same actor IDs are occupied by ordinarySFC actors. Record staging/ownership, cleanup and map conditions require a scene design; no reuse or new actor allocation is selected."
+  },
+  "art_candidate": {
+    "wsc": "Group20/type10 at050620 is16C8; kind50 masks to type10.",
+    "sfc": "F4 group04/type02 at0CF8C4 is0948. Both descriptor low7bits select index48, but display metadata differ. CurrentF4/type10 is0DE7.",
+    "native_resolution": "01:D18E masks7bits; index48 takes bit40 branch, masks to08, copies512bytes from0E:9000 (file071000..0711FF). Existing F4 group already loads this source for type02.",
+    "native_asset_sha256": "3d28af5988721b5a5c72561fc8476e5ff025c9e4cc8821d79af64b8d353e69a4",
+    "nonzero_bytes": 312,
+    "claim": "Native bird form visually confirmed offline. Decoded source071000..0711FF with native SNES4bpp, then composed native down-facing settings1C frames using the exact original tile/flip branch. Viewed raised-wing and lowered-wing bird forms. WSC resolved bitmap/palette parity remains unproved; native runtime palette, motion and rendering suitability still need validation.",
+    "exact_16C8_in_reviewed_SFC_group_table": false,
+    "table_scope": "0CF800..0CFDFF, descriptor words only",
+    "offline_composition": "01:DCC0..DD23 selects tile pairs0/1 or2/3 with mirrored right halves;01:DF40..E004 places four entries at(x,y),(x+8,y),(x,y+8),(x+8,y+8). Grayscale index rendering makes no game-palette claim.",
+    "offline_images": [
+      {
+        "file": "native-index48-tiles.png",
+        "bytes": 10195,
+        "sha256": "119be27600873658cc09b7349e88e45e487ec2222cc1ce3eda1b698d2751c043"
+      },
+      {
+        "file": "native-index48-down-composition.png",
+        "bytes": 7200,
+        "sha256": "384bd28c14cebeb248388dcbf168f848baff7d4cd2abe0d23ce192853842b599"
+      }
+    ]
+  },
+  "movement": {
+    "native": "ExistingNPC1n/2n/3n/4n are down/up/left/right;02 positions/hides. Their ordinary movement gates/interpolators still apply.",
+    "unsupported_literal": "Native low0 handler recognizes02 only, so WSC06 relative placement and08 effects cannot be copied.00 stalls;En isRTS;4A overwrites instead of appending and has15 payload bytes maximum. Combined WSC routes have13..17 payload bytes.",
+    "unproved": "Timing/flight/collision behavior for bird settings1C; source-to-native wait/pacing and actor lifecycle. Earlier settings08 walking proof cannot silently establish this."
+  },
+  "proposal_boundary": "One bounded return-scene design: enter only the existingF4/B8=2/capacity-qualified return; temporarily stage nine birds with existing native art and a chosen exact actor ownership/restore plan; preserve source relative routes, stagger and completion-before-item/text ordering; retain current inventory/native0072/B8 progression; return all borrowed normal map actors/state to their verified lifecycle. Initial confiscation separately uses source-backed text/audio/blink. No blue particle renderer. Existing record conditions/progression must not be globally replaced merely to imitateWSC C0. Actor IDs, new descriptor references, transient preservation/stack budget, wait integration and cleanup remain design/proof gates, not implemented choices.",
+  "source_spans": [
+    {
+      "event": "040B",
+      "table": "04D058",
+      "role": "wsc",
+      "name": "event_040B",
+      "file_start": "0B3304",
+      "file_end_exclusive": "0B3437",
+      "sha256": "322aad30e18cf76b3ab1470857e97398c8221fc377212dc93d37cf6351cbf429"
+    },
+    {
+      "event": "040C",
+      "table": "04D060",
+      "role": "wsc",
+      "name": "event_040C",
+      "file_start": "0B8064",
+      "file_end_exclusive": "0B80A4",
+      "sha256": "9affad52b153f1a423325b0120858bfdd8d5d97894ae757d08dfb2ad67e4f22c"
+    },
+    {
+      "event": "040D",
+      "table": "04D068",
+      "role": "wsc",
+      "name": "event_040D",
+      "file_start": "0A8A60",
+      "file_end_exclusive": "0A8A99",
+      "sha256": "a0489e35f0f274e1a2a9100112b523459dbc4a979c39f20a7247edfb77925461"
+    },
+    {
+      "event": "040E",
+      "table": "04D070",
+      "role": "wsc",
+      "name": "event_040E",
+      "file_start": "0B9328",
+      "file_end_exclusive": "0B934C",
+      "sha256": "f77be12dae943c9d3d207438d9f193beb5173242a019962fd252fa227282475f"
+    },
+    {
+      "event": "041E",
+      "table": "04D0F0",
+      "role": "wsc",
+      "name": "event_041E",
+      "file_start": "0AAB18",
+      "file_end_exclusive": "0AAB20",
+      "sha256": "75250af7ca2d0312566fb2b1b3fdcaa781bd94acd347d989edac8b5d0506589e"
+    },
+    {
+      "role": "wsc",
+      "name": "queue06_relative_position",
+      "file_start": "383112",
+      "file_end_exclusive": "383137",
+      "sha256": "b24721d8fa78f2dc42d91b018214297221b920f239758e08ae5b3b356b782f7e"
+    },
+    {
+      "role": "wsc",
+      "name": "queue08_return_transfer",
+      "file_start": "38317B",
+      "file_end_exclusive": "3831CD",
+      "sha256": "d67da69df4fbdd22d88d9e29b4d67026313126ef110d3b78f605524c98fbf51b"
+    },
+    {
+      "role": "wsc",
+      "name": "pool_allocate_update",
+      "file_start": "381D64",
+      "file_end_exclusive": "381E18",
+      "sha256": "2d2463b0ef11904d3d9ba322760dfdc63fa0af1639349ea76d9aacfd015fec7e"
+    },
+    {
+      "role": "wsc",
+      "name": "F4_F9_effect_enable",
+      "file_start": "382797",
+      "file_end_exclusive": "3827DC",
+      "sha256": "75056c2f29f1583e2f30fdf3f9207d211c532579540580320e92897e0b087901"
+    },
+    {
+      "role": "wsc",
+      "name": "queue_append",
+      "file_start": "384797",
+      "file_end_exclusive": "3847FD",
+      "sha256": "77652964237e5557a2684d51ef97955b027673a17341728bec0e3da5ecef607d"
+    },
+    {
+      "role": "wsc",
+      "name": "random_byte",
+      "file_start": "3F47F4",
+      "file_end_exclusive": "3F480B",
+      "sha256": "1a032049fe28278976b91fb048c030eab8e52190e24bfa0662ab0b7290de220e"
+    },
+    {
+      "role": "wsc",
+      "name": "F4_map_pointer",
+      "file_start": "054668",
+      "file_end_exclusive": "05466A",
+      "sha256": "2cfe1768eb1611f9afafe1e9ac8781252a26a7d2f096f92428ed2b5b6deae8a6"
+    },
+    {
+      "role": "wsc",
+      "name": "F4_map_header_records",
+      "file_start": "05CC91",
+      "file_end_exclusive": "05CD50",
+      "sha256": "c47d9809d1e1d8d4c8c7f9db598b2fdb48ffcfea778fd63d0647a5b44f6c3e8f"
+    },
+    {
+      "role": "wsc",
+      "name": "F4_group20",
+      "file_start": "050600",
+      "file_end_exclusive": "050630",
+      "sha256": "717f48ae6d35000ca9152e63b527c8229786378006484ad53bca7f6647a79c33"
+    },
+    {
+      "role": "wsc",
+      "name": "conditional_record_loader",
+      "file_start": "3E1330",
+      "file_end_exclusive": "3E15CB",
+      "sha256": "7f5b108d817714a431c56f0758fb9d3861c32c58bee5063a537f6d44ad61c550"
+    },
+    {
+      "role": "sfc",
+      "name": "native0072",
+      "file_start": "0D2E5D",
+      "file_end_exclusive": "0D2E85",
+      "sha256": "420dbcb834704ec6b4d692697338d0f74adf4ec2294131276e75203aace9ccdf"
+    },
+    {
+      "role": "sfc",
+      "name": "native0174",
+      "file_start": "0D7A58",
+      "file_end_exclusive": "0D7A5F",
+      "sha256": "2c21dc6ea39e6a3e58069e92cb847b1ee0030e89c6dbf6441755012d936cdc4c"
+    },
+    {
+      "role": "sfc",
+      "name": "native0194",
+      "file_start": "0D7F4D",
+      "file_end_exclusive": "0D7FB5",
+      "sha256": "e6d12e208cf6d6f4175ce2d328d3a09c4ee2cc49edc9af99d7c3d3f89a0ddf25"
+    },
+    {
+      "role": "sfc",
+      "name": "F4_map_pointer",
+      "file_start": "0C01E8",
+      "file_end_exclusive": "0C01EA",
+      "sha256": "cdd19515fc54f381804465ec6f2dfe512206569a2d736d6c9427b68c3a0d20ce"
+    },
+    {
+      "role": "sfc",
+      "name": "F4_map_header_records",
+      "file_start": "0C73E5",
+      "file_end_exclusive": "0C746C",
+      "sha256": "bdd6b0d87ed84fc9aa4a8ffe23388ebc58825f09b1a3743547de210e36369d43"
+    },
+    {
+      "role": "sfc",
+      "name": "F4_group04",
+      "file_start": "0CF8C0",
+      "file_end_exclusive": "0CF8F0",
+      "sha256": "ee095c408c0f9195f035120dc77e5c8a4d318f9a7f144762469c0d9b39d8c748"
+    },
+    {
+      "role": "sfc",
+      "name": "group_graphic_loader",
+      "file_start": "00D18E",
+      "file_end_exclusive": "00D1EB",
+      "sha256": "209cdb82ac3c4e861cee6f7b7da300cac66db6882444ea33323940a006d6be34"
+    },
+    {
+      "role": "sfc",
+      "name": "descriptor_render_metadata",
+      "file_start": "00DA41",
+      "file_end_exclusive": "00DAA3",
+      "sha256": "faad7dfcefe4f09e62cc5748cc1ce3db39ccd22d48f4acd689b9dd3514bd39bc"
+    },
+    {
+      "role": "sfc",
+      "name": "candidate_index48_asset",
+      "file_start": "071000",
+      "file_end_exclusive": "071200",
+      "sha256": "3d28af5988721b5a5c72561fc8476e5ff025c9e4cc8821d79af64b8d353e69a4"
+    },
+    {
+      "role": "sfc",
+      "name": "ordinary_record_capacity_guard",
+      "file_start": "00CFA1",
+      "file_end_exclusive": "00CFAE",
+      "sha256": "49739035734a698f6636fb624e4a4fdda45d0eeca4c1788b11a0ec1f6d96047c"
+    },
+    {
+      "role": "sfc",
+      "name": "FE_record_capacity_guard",
+      "file_start": "00D0A2",
+      "file_end_exclusive": "00D0AE",
+      "sha256": "ef8dddac53782bea4bcf1aff81ecd6f30dbcb07b706dfbb2dc0aeda24916afd3"
+    },
+    {
+      "role": "sfc",
+      "name": "cardinal_motion_handlers",
+      "file_start": "00C46F",
+      "file_end_exclusive": "00C62B",
+      "sha256": "b57c776b797b7d741cf550d01df967ca6bb3946bbb1f5756be5d391e148076d0"
+    },
+    {
+      "role": "stable",
+      "name": "return_subset_script",
+      "file_start": "114400",
+      "file_end_exclusive": "114442",
+      "sha256": "d2ed05007b877f4708dae1863b54913c77964e2cb87aaec01ffc6995e03e7c1e"
+    },
+    {
+      "role": "stable",
+      "name": "return_subset_resolver",
+      "file_start": "10E400",
+      "file_end_exclusive": "10E558",
+      "sha256": "76c8384bf22ed59e776881dab6dd572a34346eb8621446864c1cab030550d65b"
+    },
+    {
+      "role": "sfc",
+      "name": "native_down_bird_composition",
+      "file_start": "00DCC0",
+      "file_end_exclusive": "00DD24",
+      "sha256": "01cb74a603947d3522e6c58fb063b9c741dbc32ba5d4b18b6ad4ae2b81713640"
+    },
+    {
+      "role": "sfc",
+      "name": "native_four_sprite_positions",
+      "file_start": "00DF40",
+      "file_end_exclusive": "00E005",
+      "sha256": "413dc71b490ec1e3cec1fe2c15b38486be8ab812a2aba3eb9bac03105368550d"
+    },
+    {
+      "role": "sfc",
+      "name": "native_operation_dispatch",
+      "file_start": "002172",
+      "file_end_exclusive": "00218E",
+      "sha256": "2d2d3f10a33f1ac011a523e07c5d51a680a0bc6dcb0905dbcd17aa3c1ab9d43c",
+      "stable_bytes_equal": false
+    },
+    {
+      "role": "sfc",
+      "name": "native_operation_long_entry",
+      "file_start": "008005",
+      "file_end_exclusive": "008008",
+      "sha256": "781aa230ac4183261917e00afc58174cf1e8684e5cb48cf93c616a282c41315f",
+      "stable_bytes_equal": true
+    },
+    {
+      "role": "sfc",
+      "name": "native_operation_group_table8",
+      "file_start": "00BE9C",
+      "file_end_exclusive": "00BE9E",
+      "sha256": "e724aad7733c3576f95793b3535a5098f6c337ddbfc2586893d9ac7ca6530ddd",
+      "stable_bytes_equal": true
+    },
+    {
+      "role": "sfc",
+      "name": "native_operation_group_dispatch",
+      "file_start": "00BEAC",
+      "file_end_exclusive": "00BECA",
+      "sha256": "d5ba4c09486abd11dcb96271a79b99dd4d6ecd7f7548b12548d2f95106f35f1a",
+      "stable_bytes_equal": true
+    },
+    {
+      "role": "sfc",
+      "name": "warp_operation_destination_read",
+      "file_start": "00BAF4",
+      "file_end_exclusive": "00BB61",
+      "sha256": "09e5f91e6f541e2994e53619651165050ffbe1fa94e53e41742b83b7e6e88903",
+      "stable_bytes_equal": true
+    },
+    {
+      "role": "sfc",
+      "name": "warp0860_destination_record",
+      "file_start": "0CF580",
+      "file_end_exclusive": "0CF584",
+      "sha256": "a3cc115eb8983143985bad44db98c062cb9d85217f20248d7aebc2439867ac66",
+      "stable_bytes_equal": true
+    },
+    {
+      "role": "sfc",
+      "name": "initial_fade_loop",
+      "file_start": "00B716",
+      "file_end_exclusive": "00B729",
+      "sha256": "386f40cc2730b5e20749fad9a1d1db272642c78f4f42326faa1a6c876e5258b1",
+      "stable_bytes_equal": true
+    }
+  ],
+  "limits": [
+    "No game runtime, ROM changes or publication. Offline native4bpp image decoding only.",
+    "No whole-ROM search. Only named events/direct children, established map pointers/loaders and bounded graphic descriptor table.",
+    "Native bird form was inspected offline; WSC pixel/palette parity and native runtime behavior remain unproved.",
+    "No persistent state, actor ownership, staging implementation or blue particle design selected."
+  ],
+  "current_task_direction": "Parent relayed explicit user simplification: confiscation uses text+sound+screen blinking; recovery uses text+sound+birds; blue transfer particles are intentionally omitted. Historical07/08 source facts are retained for provenance, not an implementation requirement. Scene-limited bird staging must preserve normal map/actors; no newcommonhook/persistentRAM/Unit7 change.",
+  "native_return_exit": {
+    "result": "Normal original0072 execution unconditionally invokes warp0860 before either direct child; target is map0015 at42:4E. No choice, same-F4 branch or early event return precedes it.",
+    "anchors": [
+      "0D2E5D:initial0FF1 fade command",
+      "0D2E65:warp0860",
+      "0D2E67:child0194",
+      "0D2E6A:child0174",
+      "00:A172..A18C stores the two-byte native operation and calls01:8005",
+      "01:8005 branches01:BEAC",
+      "01:BEAC..BEC9 selects handler by high operation nibble",
+      "01:BE9C high-nibble8 entry selectsBAD6",
+      "01:BB1F..BB34 resolves(0860-0500)*4 from19:E800 and stores destination15E0",
+      "19:F580/file0CF580 holds map0015 and42:4E"
+    ],
+    "initial_fade": "01:B716..B728 performs finite brightness15-to0 loop with native update calls and returns; no menu choice.",
+    "children": "0194 conditional00FF returns are after the warp and return only from that called event.0174 is playerE2/00 synchronization. Neither offers a return-scene cancel path.",
+    "stable_note": "Original0072, selected native operation handler, warp table and fade code remain unchanged. Current overlay calls0072 at depth1 through the established delegation path; the general event-jump entry is patched and is not claimed globally original.",
+    "design_implication": "A destination-map reconstruction lifecycle is a plausible bounded alternative to preserving every liveF4 actor position. Do not promise unchanged liveF4 positions. It still requires exact takeover entry, destination actor reconstruction, and interruption/reset/abnormal-exit lifetime proofs before implementation.",
+    "limits": "No newruntime, generic maploader search, chosen actor takeover, snapshot allocation or reset cleanup implementation. This does not prove that every abnormal interruption rebuilds actor state."
+  }
+}

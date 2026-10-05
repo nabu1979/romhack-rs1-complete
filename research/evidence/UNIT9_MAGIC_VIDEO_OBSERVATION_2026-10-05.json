@@ -1,0 +1,91 @@
+{
+  "status": "ACTUAL_USER_VIDEO_FRAME_OBSERVATION_NO_ROM_CHANGE",
+  "source_url": "https://www.youtube.com/watch?v=LFsIJ8UWuxw",
+  "video_sha256": "c3350a9d38f11495d57b646635f13f34d383eb98d34200a165f7e7477eebf5ce",
+  "duration_seconds": 127.510884,
+  "recording_fps": 30,
+  "observations": [
+    {
+      "scene": "confiscation",
+      "sampled_interval_seconds": [
+        57.0,
+        58.5
+      ],
+      "observed": "Multiple blue cross-shaped lights occur above player head and extend upward toward/overlap mage; no separate stone-body sprites observed. Six side NPCs still lie down.",
+      "source_correspondence": "WSC0407 (07,E1)x8, player screen origin, upward velocity, one tile1F6 sprite per effect; source schedule is eligible updates, not recording frames."
+    },
+    {
+      "scene": "post_confiscation",
+      "sampled_times_seconds": [
+        59.0,
+        59.233333,
+        59.5,
+        59.733333
+      ],
+      "observed": "Background whitening with actor sprites retained, then mage absent, then loss dialogue.",
+      "source_correspondence": "Later4614 sequence then mage02 hide and loss text; visible whitening is distinct from blue transfer sprites."
+    },
+    {
+      "scene": "recovery",
+      "sampled_interval_seconds": [
+        104.5,
+        111.5
+      ],
+      "observed": "Birds approach and fly around boat. Small blue cross-shaped light above boat in multiple105.5..109.5 second samples. Dialogue visible at111.5. No separate stone-body sprite observed.",
+      "source_correspondence": "WSC040B approach queues end in08, using same381D64 pool/resource as07 with downward velocity and player-screen y-32 origin. Source correspondence, not emulator trace of this recording."
+    }
+  ],
+  "limits": [
+    "Sampled actual frames, not complete frame-by-frame or sound observation.",
+    "Do not count source particles from video sample count.",
+    "Glow simplification permission does not imply deletion of transfer presentation.",
+    "No new renderer/pool/persistent RAM/commonhook/Unit7 change selected."
+  ],
+  "frames": [
+    {
+      "sha256": "f83bac1135bf0e9368c413c594eb10f7172ab7da31ce785a86ee8dc4b7e15b60",
+      "recording_frame_index": 1710,
+      "recording_time_seconds": 57.0
+    },
+    {
+      "sha256": "e6d08925959fb287d7dccb4e39fcbc632018530c6f05fc432d637ebd4e9af8cc",
+      "recording_frame_index": 1725,
+      "recording_time_seconds": 57.5
+    },
+    {
+      "sha256": "961f299b9f272b4eb1a748ea0cd50d3608d1ae85463844a3ef35f4575b1640ff",
+      "recording_frame_index": 1755,
+      "recording_time_seconds": 58.5
+    },
+    {
+      "sha256": "f3405b40f7247681de0002a265630ca382b68eaebb10a06f02a913b64831f6e7",
+      "recording_frame_index": 1777,
+      "recording_time_seconds": 59.233333333333334
+    },
+    {
+      "sha256": "fa73d1b92d25c7dfea16745f890daeb204af0f9f81d2c647970822e51dfdd741",
+      "recording_frame_index": 1785,
+      "recording_time_seconds": 59.5
+    },
+    {
+      "sha256": "997de3d0a85bf7221ef7d1fde775f5490e7f88cc93a0efc6211bde7b1daef8c5",
+      "recording_frame_index": 1792,
+      "recording_time_seconds": 59.733333333333334
+    },
+    {
+      "sha256": "c392d9983ae96a7d8ff878972b3788567d4de4caa497cb8d8060cada4845b205",
+      "recording_frame_index": 3165,
+      "recording_time_seconds": 105.5
+    },
+    {
+      "sha256": "a5f77ac08863a1603464e5121976de97450b3409f9f4fc07ed046e40e3a4fa7b",
+      "recording_frame_index": 3225,
+      "recording_time_seconds": 107.5
+    },
+    {
+      "sha256": "9d406bb9de2a2dd7b1081b8f1f013f4256bd52596e50c220c3f5b8fecf86ce27",
+      "recording_frame_index": 3345,
+      "recording_time_seconds": 111.5
+    }
+  ]
+}

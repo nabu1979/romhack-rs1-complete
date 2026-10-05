@@ -239,3 +239,9 @@ Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragmen
 source照合のみを保存。F9のC0/00 consumerにより、提案前/拒否後を共にB8=1とする現Unit7契約では公式再訪条件をそのまま表せない。AAは02D0選択前にOR2されることまで確認し、既存状態の流用可否は未確定。decline endpointを最終可視結果とせず、event ID残値とvalid flagも区別する。新state/flag/filterは実装せず、契約見直しへの回答を待つ。
 
 WSC冒頭spriteはplayer画面座標起点・resource C8:F69C・単一tile1F6とsource確認。SFC F9の周期tile/palette familyと既知02D0/03F9/03FAからは対応する独立短命spriteの足場が得られなかった。全ROM不存在とはしない。原版SFCの具体scene/操作/直前stateまたは映像位置を待ち、漫然と探索を広げない。既存SIX_NPC confirmed最終節とREVISIT_SOURCE/INITIAL_EFFECT_SOURCEの2026-10-05 JSONを参照。stable・承諾probe・Unit10境界は不変。
+
+## 2026-10-05：動画確認後、授受演出を明示簡略化して再開
+
+添付WSC動画の剥奪57〜59秒と回収104.5〜111.5秒を実frame観測。青い光自体が授受を示し、石本体との二層は確認できない。ユーザーの新指定で、剥奪は台詞/効果音/明滅、回収は台詞/効果音/鳥へ簡略化し、青いparticle描画追加は行わない。旧particle承認待ちを置き換える。Unit7拒否/再訪は引き続き別回答待ち。
+
+原版SFC F4に鳥の画像と普通6鳥は存在し、offline native合成で羽上げ/下げを確認。一方9鳥の回収構成は未実装で、普通23actorとの一時所有/終了時復帰が必要。現返却subsetは入口grant/台詞/0072だけで、公式の鳥列/返却時点/後段配置・移動の証拠ではない。正本SIX_NPC confirmed最終節とVIDEO_OBSERVATION/RETURN_VISUAL_SOURCE JSON参照。次は既存音/明滅機構の対応と一つの限定回収scene設計へ進む。新common hook/恒久RAM/状態契約変更が要る場合は停止し具体化。stable4f091f…/Unit10境界不変。

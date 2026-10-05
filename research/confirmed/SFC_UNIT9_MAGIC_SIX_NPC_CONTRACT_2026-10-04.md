@@ -392,3 +392,19 @@ native4writeはopcode C0E4→18FD C0→00、C0F7→1444 04→04、C0FA→18FD 00
 直接足場があるSFC F9の01/61/0E→EF27/F425系列はtile/paletteの周期更新であり、独立位置/速度/age/割当・解放のAPIを確認できない。このfamilyだけを対応候補から除外する。既知原版02D0/03F9/03FAのactor06 queueは02 75 47または02 7F 7F、WSC03F9の0422→0423→0424はCE/台詞geometryで、次の独立sprite sceneの足場は得られなかった。限定したconfirmed/reviewed資料検索の否定結果であり、全ROMにbackendが存在しないという証明ではない。次に必要なのは原版SFCで短命の独立spriteが出る具体scene・操作・直前stateまたは映像位置。入力待ちで探索を止め、新pool/RAM/common hook/asset/NPC-slot流用は選定しない。
 
 source証拠は `UNIT9_MAGIC_REVISIT_SOURCE_2026-10-05.json`（SHA `fb0c6f0c24a937ca085cde3892e48ed306f568a31f2665d8fd65b59fb1bde9b3`）と `UNIT9_MAGIC_INITIAL_EFFECT_SOURCE_2026-10-05.json`（SHA `ade44d1411d67976a498d0190e2ca7bcfede269eefaa83001761506406ad7c07`）。入力identity・source spans/hash・限定結論を保存し、未採用filter案/未実行matrixはexportから除外。元private sourceのhashとexportの訂正点を併記した。stable4f091f…不変、承諾probeの限定性・自然story未完・Unit10別承認を維持する。
+
+## 2026-10-05：実動画の授受確認とユーザー採用の簡略演出
+
+ユーザー提供のWSC動画 `https://www.youtube.com/watch?v=LFsIJ8UWuxw` を添付MP4の実frameで確認した（127.510884秒、30fps、SHA `c3350a9d38f11495d57b646635f13f34d383eb98d34200a165f7e7477eebf5ce`）。57.0〜58.5秒の剥奪ではplayer頭上の複数の青い十字状の光が上方のMageへ重なる。別の石本体spriteは確認できない。59.0/59.233秒の背景白化は人物を残す別の閃光で、59.5秒にはMageが消え、59.733秒に喪失本文。104.5秒以降の回収では鳥が船の周囲へ飛来し、105.5〜109.5秒の複数sampleに船上方の小さな青い光、111.5秒に返却説明が見える。石実体と発光という二層を仮定した説明は撤回する。sampled動画frameであり、source update数・全発生回数・音の観測証明ではない。
+
+動画の光は授受そのものを表すと確認した後、ユーザーは「剥奪はセリフと効果音、画面全体の明滅だけ」「回収も…セリフと効果音と鳥の演出」を指定した。この明示方針により、青い光の移動は両側とも追加しない。以前のscene限定particle/OAM追加承認待ちはこの方針で置き換える。WSC完全再現とは呼ばず、公式の進行を土台にしたユーザー採用の視覚簡略化とする。明滅は動画の背景白化と原版SFC機構を優先し、人物まで白くする新方式へ無断拡張しない。拒否/再訪のUnit7見直しは別の回答待ちで、この指定から承認を推定しない。
+
+回収のsourceは040B（0B3304..0B3437 exclusive）に9体×3のqueue列、0B33E1の全体待ち、その後9石返却がある。各approach末尾08は剥奪07と同じallocator/resourceを使い、player画面Y-32から正Y速度で下降する。07のY-8から負Y速度の上昇とは反対方向。今回08の光は省略しても、原版の効果音要求ECと鳥の移動/待機の役割は別に扱う。040C/040Dは配置・明滅/待機等、040E/041Eは本文と条件付きplayer移動、最後に0072。現stableの66byte scriptと344byte resolverは旧台詞/所持品subsetと一致し、入口で9個を与えてから選択本文/0072/B8=3へ進む。鳥、08、公式の返却時点、後段配置/移動は未実装。以前のnative帰還/保存PASSをこれらの可視演出へ外挿しない。
+
+WSC F4はC0=0の普通23recordを除外し、C0=2のMage＋9鳥をruntime06..0Fへ詰める。原版SFC F4は普通23体が06..1Cを使い、native上限1F未満の残りは1D/1Eだけなので9鳥を単純追記できない。ただし普通06..0Bの6体は既存鳥kind42/group04/type02/descriptor0948を使用し、index48の原版512bytes（file071000..0711FF、SHA `3d28af5988721b5a5c72561fc8476e5ff025c9e4cc8821d79af64b8d353e69a4`）はnative4bppと01:DCC0..DD23のtile合成で羽を上げ下げした鳥として実画素確認した。新しい鳥bitmapは不要な候補。WSC palette/pixel同一性やSFC実runtime適合は未検証で、素材存在だけでは9actorの利用権を得ない。
+
+正常終了の原版0072は0D2E65の0860で無条件にmap0015/42:4Eへ移り、その後に0194/0174を呼ぶ。warp前に選択/同map復帰/早期returnはない。大きな旧F4 actor snapshotではなく、通常の移動先map再構築を終了境界に使う案を検討できるが、再構築そのものとreset/割込/失敗時の寿命はまだ証明していない。
+
+次は既存F4/B8=2/該当船/capacity条件の回収scene内で、普通のactor/通常mapを保つ一時構成、公式relative route/時間差/全体待ち、返却タイミング、配置/台詞/player移動から既存0072への接続を一つの限定変更として設計・検証する。具体actor枠/復元方法は未選定。剥奪は既存SFC効果音/明滅commandのsource対応から短い検証へ進む。新common hook/恒久RAM/Unit7状態/Unit10が必要になった場合だけ、その具体境界で止める。stable4f091f…は変更していない。
+
+証拠は `UNIT9_MAGIC_VIDEO_OBSERVATION_2026-10-05.json` と `UNIT9_MAGIC_RETURN_VISUAL_SOURCE_2026-10-05.json`。前者は時刻/記録frame/hashと目視範囲、後者は原版/stable identity・event/handler/map/素材span hash・差分を保存。動画、抽出PNG、原版画像bytes、ROM/runtimeはprivate保持。source比較とoffline画像確認のみで、新しいgame runtime/描画実装はまだ行っていない。
