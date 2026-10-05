@@ -251,3 +251,11 @@ WSC冒頭spriteはplayer画面座標起点・resource C8:F69C・単一tile1F6と
 未fetch tail互換入口でnative0FF1/1401/0FF0を確認。表示配送まで候補39/対照40機会、実黒画面→元の画面へ復帰、CGRAM全保持/write0、11AD保持、正常return。native14前処理を見落とした初回observer FAILを残し、修正版一組はnormal/-O/親checker一致。WSC白背景flashと同等ではなく、ユーザー簡略化向けのdark pulse候補。剥奪scene未接続、音要求0。
 
 SFC EE/EFのeffect rowsは空なので直訳不可。既存83/86はメニュー等の候補で、別の短い実試聴へ進める。正本SIX_NPC confirmed最終節、NATIVE_BLINK/NATIVE_SOUND_BLINK_SOURCE JSONとportable tools参照。鳥は互換legacy船入口から一体のnative表示/動作→0072移動先再構築の限定準備中。stable4f091f…不変、全scene/Unit9/Unit10の完了ではない。
+
+## 2026-10-05：一体鳥の機能境界と帰還後の再構築
+
+互換legacy船入口からnative4A/47で一体07を構成し、右一歩/補間drain/32共有更新を観測。候補・停止対照の非対象WRAM一致。各自body_returnから通常入力で0072を継続し、map15で原版NPCへ再構築、returnと30idle後の全WRAM/PNG一致。早期9個grantは据置、9鳥全体の証拠ではない。
+
+両body processの後段timeout、endFrame最終保存のtimeout、candidateのload前7083診断をFAIL/未解決として保存。0frame補助はexec内共通helperでexit0/診断0・保存/停止成功だが、SPC176fieldの全device一致検査はFAIL。機能証拠とprocess失敗を混同しない。以後のobserverは共通helper＋exec限定guard、endFrameは終了要求だけに修正（本体再走なし）。正本SIX_NPC confirmed最終節、RETURN_BIRD metadata/portable tools参照。
+
+次はこの一体の根拠を使い、scene限定の9鳥構成/公式relative routeと時間差/完了後返却を設計する。stack/所有/通常map復帰は拡張範囲に合わせて検証し、一体のguardを無条件に流用しない。音は用途未確定の既存候補試聴を準備済み、未採用。stable4f091f…/Unit7拒否判断/Unit10境界不変。

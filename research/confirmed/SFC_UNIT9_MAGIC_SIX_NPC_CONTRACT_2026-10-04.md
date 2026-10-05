@@ -420,3 +420,19 @@ WSC F4はC0=0の普通23recordを除外し、C0=2のMage＋9鳥をruntime06..0F�
 原版音もsource照合した。WSC EE/EFはeffect6E/6Fだが、SFCの同じtable rowsは全0で、0BEE/0BEFを同等の可聴音として採用できない。既存83/86はnonzeroだがメニューwrapper等の使用例で、魔術的意味/聴感は未確認。別の限定試聴候補に留め、このflash pairは音要求0。40/34はCGRAM3色のみ変更し、40/50は固定色2DF0への復元なので、全背景白化/任意元palette復元と誤認して採用しない。
 
 証拠 `UNIT9_MAGIC_NATIVE_BLINK_2026-10-05.json` SHA `ea5302cca5a85c21e45492068b8f8b6030e935e23c70c15976af3bad876a959b`、source時点の提案/未試聴範囲は `UNIT9_MAGIC_NATIVE_SOUND_BLINK_SOURCE_2026-10-05.json`。normal/-O/親保存checker一致、実PNGを目視確認。tools4本 `tools/unit9_magic_native_blink/`。run/checkは --work/--base/--state/--ram/--core/--runner を明示し、capture.luaは兄弟file。portable引数化後は保存検査/syntaxを確認し、native pairを再走したとはしない。ROM/state/CGRAM/画像/raw trace/失敗runはprivate保持。音の選択、剥奪への接続、鳥の回収scene、拒否/再訪、Unit10はこのprimitiveのPASSに含めない。
+
+## 2026-10-05：一体の鳥と原版移動先再構築（機能観測・process FAIL併記）
+
+既存F4の鳥素材を使う一体07で、native4A一回/47十三回による初期化、native右一歩、32共有更新の補間完了、後続0072の移動先再構築を観測した。stable4f091f…は不変。candidate `1e4878a58bea265b962eeee3110f643eed79cff77c23a8939ab95a4f54c2f8a7`、control `b9279f6e33427b146063b211d4a21aa2612b89145c189c4b57164895663971ce`。完走processの全体PASSではなく、保存されたpositive境界の機能証拠と失敗を併記する。
+
+入力は人工B8=2/B9=D/所持品初期条件と既存上陸・船接触に遡るlegacy state。旧2cc/現4fの0step復元と未fetch22:C400までの5frameで、CPU/device/WRAM/VRAM/CGRAM/OAM/PNGが一致し、3947差分ROM bytesのread/execはそのprefix中0。現4f入口stateは `3e707d4a3c8cb9fb1320a7e74d04c63d3d1b0d891f3719676b5776b7f0ac7c5e`。これはprefix限定の互換性で、旧ROMのstory全体や後続音/warp全経路の同一性ではない。既存stage2 SRAMはF9なので長距離歩行・warp注入へは戻らなかった。
+
+DP80 bit80 clear、07のmotion/terrain0をguardし、CPU実行の原版4A/47で07だけをinactive40の間に1D:2E/settings1C/kind42/eventFFへ初期化、cursor00で公開。observer側のRAM/VRAM注入0。候補は01:C5EFでXを1D→1Eへ一回更新し、settingsの方向は1Fへ通常遷移。補間は2unit/updateで9までにdrain、停止対照は1D:2Eに留まる。32追加serviceのCPU/11 scratch/live stack、32NMI/RTI、IRQ/非局所event guardを確認。最下位観測stack write1ED9/SP guard1EBDで、一般最大depthの保証とはしない。5比較点の全WRAM差は07状態/queue/OAMだけ、player/所持品/B8B9/予約状態を保持。実frame8で鳥表示を確認し、周囲の通常actorも動作。9鳥・全routeの証拠ではない。
+
+各自ROMのbody_return保存点から、通常Aを30frameごとに入力して既存台詞/0072を継続した。record再生成78、OAM消去85、motion初期化/再描画123、元caller return194でmap0015/42:4Eへ到達。07は移動先の原版3F:44/settings11/kind12/eventFF/cursor80/motion0に再構築され、B8B9=3D・scope/depth/予約は通常終端値へ。return点と30idle後の全WRAM/PNGは両側byte一致。device差は累積cycle2項目だけ各206。既存入口の早期9-item grantは今回変更しておらず、公式の返却時点への接続は残件。
+
+失敗を保持する。①入口準備の2frame想定は実5frameで不適切、有限8上限の準備で閉じた。②初回pairはLua config予約語returnの未quoteで初期化前FAIL。全key quoteと事前syntax検査を追加。③修正pairはpositive32/body_returnに達した後、重い観測が台詞中に60秒上限となりexit124。candidateはscript load前に7083 uninitialized-read診断、後は0、controlは0。④軽量継続は帰還/30idleを観測したがendFrame内のinline createSavestateで止まり、final RAM/PNG/stateは有効、final MSS/resultなし、両exit124。ゲーム機能が観測できてもこれらを完走PASSにしない。
+
+後続の承認済み補助一回は、safe execのreturn保存点から0frameで共通capture helperを呼び、exit0/診断0でMSS/result/flush/stopを完了した。CPU/WRAM/non-SPC device一致。一方、保存前TSVとの全device比較は176のSPC/DSP/timer field差でFAIL、音声状態同一性は未証明。この補助は保存・終了方式だけの確認で、前のFAILを修復した再走ではない。future field observersは兄弟共通helper必須、snapshotは登録exec callback内だけ、endFrameはfinish要求を立てるだけとする局所guardを実装しsyntax検査。修正版field observersの本体再走はしていない。
+
+公開metadata `UNIT9_MAGIC_RETURN_BIRD_2026-10-05.json` SHA `ef77d15a0f7f29c73461ad80b9fca6c5772f602630da1dbc44df7e05288b5cd3`、private完全検証JSON SHA `4ddb4c63ebba49545163cfd13aa7a451c556869f068bbab94c2a7a5e0dd54a58`。176field名/不一致の事実を公開し、raw SPC値はprivate保持。normal/-O/親checkerのprivate/public出力が一致。tools11本 `tools/unit9_magic_return_bird/`、verify_evidence.py --work/--base/--output/--public-outputで保存資料を再検査する。prepare_entryは --old-rom/--current-rom/--state/--reference-ram/--core/--runner/--work/--mode、one_bird_runは --base/--state/--reference-ram/--core/--runner/--work、close_bird_runは --lineage/--core/--runner/--work、terminal_smoke_runは --rom/--state/--reference-ram/--reference-state/--core/--runner/--workを明示。raw実行資料/ROM/画像/stateはprivate。普通23actorのtakeover、9鳥の並行動作、reset/LOAD/再訪・正式scene採用・Unit10へは外挿しない。
