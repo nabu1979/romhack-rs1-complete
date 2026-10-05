@@ -371,3 +371,13 @@ ENTRY_BOUNDS証拠と既存SIX_NPC confirmedへ初回の入力待ちobserver FAI
 前候補dffe…と現候補4a77…で、実際に変更chainを通る2条件だけを比較した。原版actor0B/event0206は47f接触→137f帰還→197f終了、各3chain/26境界と7個の全WRAMが一致。シェリルは今回自然到達した選択待ちから通常Aだけを入力し、22fで0403→共有chain→既存21:BC00の命令実行前へ停止。各境界と3個の全WRAMが一致した。両pairとも診断0、bridge PCの移設以外のABI差0、観測側RAM/CPU write0。
 
 初回の原版選択肢禁止は観測器FAILとして保持。シェリル拒否は共有chainを通らないため終端条件FAILを保持し、現候補での同じ拒否再走を省いた。置換した短い上段pairは戦闘/報酬の実行0で、戦闘全体の回帰PASSにはしない。SHARED_ENTRY_REGRESSION証拠と既存confirmedへ入力来歴・source・訂正・比較・限界を保存し、追加caseは行わない。上側到達、自然story、必要な残回帰、stable/Unit10の境界は維持する。
+
+## Current resume decision — 2026-10-05：帰路入力の確認まで実走停止
+
+Unit9の必須ACは承認済み計画の「実入口から会話/条件/flag/戦闘/結果/報酬/終了/原版復帰を一経路、save、関連中断、原版保護」。全map/全party/全中断を新たな網羅条件にはしない。今回変更した共有入口の保護は上記2pairで閉じており、従前の戦闘/鳥/装備/SAVEを総再演する新しい根拠はない。一方、計画が明記するMagic承諾後の通常map伝播は別fixtureや17項目endpoint一致で置き換えず、Unit9全体PASSへ進めない。
+
+次の最大価値の一工程は、同じ承諾後状態から通常操作で魔の島の船へ戻り、B8=2・空袋・船記録を保ったまま既存回収→一度の返却→原版帰還/B8=3/context閉鎖へ接続すること。経路全体の入力を現在画像付きで確認してから再開する。逐次tile質問、新warp、座標/flag/船記録の移植、追加の経路探索は今は行わない。
+
+保存済みの現候補4a77a19e…の正面finalはF9/75:4A、B8/B9=20、AA/AB=2D、空袋、scope0。船記録1015..18=E5061D30と1099..9C=FFFFFFFFを入力から保持しており、追加移植は不要。private MSS SHA `9547021871d0039186af178b5b271f32ea4c610086b0de6bc0db3bbf91d24004`、RAM SHA `982c3887b49de3e1d2d370439e3a42b3f879d137f481a8ac5b09af350896b36b`。FOUR_DIRECTIONSのfront/final証拠と同じ実退出後状態で、元の準備state来歴は保持する。実画面も確認済み。
+
+上側接触は通常到達/runtime未証明の留保であり、到達不能とも4方向完了ともしていない。拒否後再提案/再訪表示、particle省略、採用96/86は決定済みの既知差/仕様として維持。旧診断/observer FAILは履歴のまま。production RAM/hook変換、stable採用、production ROM/BPSはUnit10の別途明示承認事項であり、先に行わないとUnit9を評価できないという循環条件にはしない。現在は経路入力の確認を待つ境界で実走を停止する。
