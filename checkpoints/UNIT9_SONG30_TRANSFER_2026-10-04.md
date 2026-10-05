@@ -269,3 +269,9 @@ SFC EE/EFのeffect rowsは空なので直訳不可。既存83/86はメニュー�
 ユーザーは試聴2つ目86を回収SEに選択、剥奪83は不採用。元音を変えずpacket01/86/11/F8を接続して時点/BGM/復帰を検証する。原版0F93による乗船は30frameで座標/BF=3/所持品不変を確認し、同finalからの9frame表示継続で船だけの実画面を確認。元の表示前終了FAILと、船アニメのtile差を誤拒否したOAM FAILを保持し、全scene PASSにはしない。normal/-O/親checker一致、stable不変。
 
 WSC前移動をX≤30→左、X>30→右へ訂正。BFと1684の誤読、write callbackの次PCと実writer、F4後段kind14とF9魔道士kind09の区別も正本SIX_NPC confirmed/RETURN_BOARDING JSONへ保存。次はgrant前の互換legacy入口で乗船→前移動→9鳥/86→全完了後grant→既存帰還の限定接続。後段actor06の演出・剥奪SE/明滅接続・拒否/再訪・自然storyは未完、Unit10は別承認。
+
+## 2026-10-05：9鳥・回収86・遅延返却・帰還の限定pair
+
+互換legacy grant前入口から原版乗船/terrain後処理/左前移動、9鳥の全175歩と時間差、選択済み86、全退場後の9個返却、既存0072帰還を接続。候補/無音対照とも480更新・frame516返却・frame708帰還、exit0/診断0、final PNG一致。候補の音要求/受理9、対照0、scene中BGM/低声部継続。SE用parameter残留の旧2byte差も、native ack後の元pair復元で解消し、最終の全128KiB WRAM/PNG/OAMが両側一致。音callの外側P保存不足による旧FAILは残し、原版driverを変えずPHP/PLPを加えた修正版でexact ABI確認。詳細・入力hash・失敗・再現はSIX_NPC confirmedとRETURN_NINE証拠へ。
+
+stable4f091f…への採用はしていない。次の残差はF4後段actor06の公式配置/話者/player移動をこの限定sceneへ接続すること。剥奪SE/明滅接続、Unit7拒否/再訪、自然story、Unit10は別の未完境界。今回を回収scene全体やUnit9のPASSに昇格しない。

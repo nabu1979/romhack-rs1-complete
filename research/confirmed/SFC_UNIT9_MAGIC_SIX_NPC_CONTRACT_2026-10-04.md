@@ -462,3 +462,19 @@ raw upper-voice KONは4/5回。初期effect voice maskに一致するKONは3/4�
 証拠 `UNIT9_MAGIC_RETURN_BOARDING_2026-10-05.json` SHA `d3b317701f1549b77699fc82967a9a94e80087f13ff8eb97298573335b07787a`。tools6本 `tools/unit9_magic_return_boarding/`。verify_boarding.pyは --base/--wsc/--original-sfc/--source-state/--source-ram/--native-control-ram/--work/--output を明示し、保存証拠だけを再検査する。normal/-O/親checker一致。native-control RAMはSHA `3e769fd840b7500886b3d877bb0f8aef66befb234775af6754cb4b6d2b582e3b`。raw ROM/state/RAM/画像はprivate。
 
 次は同じgrant前入口から、scene限定の普通actor所有→原版乗船/公式前移動→9鳥の時間差route/86→全体完了後grant→既存帰還を接続する。後段actor06の配置/台詞話者・移動は別の未完要素として残し、9鳥部分を回収scene全体と呼ばない。stable不変、拒否/再訪・Unit10別承認を維持。
+
+## 2026-10-05：乗船・9鳥・選択済み86・遅延返却・原版帰還の限定接続
+
+grant前の互換legacy NPC_CALLから、原版乗船→tile/layer後処理→公式左前移動→9鳥の時間差route/SE86→全非表示・empty後の9個返却→既存台詞/0072帰還を一連で確認した。人工B8=2/B9=D・空所持品の入力lineageを維持し、自然storyや回収scene全体の完成ではない。stable4f091f…不変。
+
+最初に普通06..1Cがmotion0であることをguardし、cursor bit40でsceneの間だけ非表示/非serviceとする。player/boat0..5は原版で乗船し1E:30→1D:30/BF3。直接0F93に欠けた通常接触suffix01:98DB..98FFを既存call-return方式で呼び、tile/layerから11A0=B4を原版処理で再計算する。flagsを試験側から直接代入しない。公式分岐に従う原版0F31で1C:30へ移動後に9鳥を初期化。終了は旧mapへのsnapshot復元ではなく、元0072の無条件warpと移動先map15/42:4Eの通常再構築へ接続する。
+
+両側は480実共有更新・175原版cardinal tile writesで全9鳥を完了し、各actorの時間差/arrival/terminal/empty時点が一致。sourceからの保守上限667、offline model663はruntime実数と区別する。保守式は各actorのR＋16×総tile数＋移動command数＋7で、全体は9体の最大値。1更新ごとの完全renderと各actor一回service、固定anchor/設定、各区間drainが前提。到達上限だけを成功条件にせず、全phase/非表示/emptyを別検査する。候補のみ9 logical08時点でpacket01/86/11/F8を要求、driver return/SPC受理各9。無音対照は0。同じBGM ID1Bと低声部note-on9件を保持した。効果音と上声部を共用するため、そのKON差と音声内部状態をbit同一とはしない。
+
+全9鳥が80:80/motion0/terminal/emptyとなるまで所持品write0。frame516で既存62slot helperによる18writes（9個）を行い、frame708で元callerへ帰還。B8B9=3D、scope/pending清掃、移動先原版actor recordとOAM再生成を確認。480組のNMI/RTI、IRQ0、CPU/status/11scratch/live-stackの各境界検査が通過。最下位観測SP1EBCは観測値であり一般最大depthではない。共通hook/恒久RAM/原版音源変更0。両process exit0/診断0、終端はsafe SNES exec内の共通helper一回でcapture/flush/stop。最終修正版の全128KiB WRAM・原版港PNG・OAMは両側byte一致。SE呼出し前の1702/1703を既存CPU stackへ保存し、原版driverが要求をAPUへ送りackを受けた後に復元する。1706/1707のBGM cacheは直接触らず、原版が帰還先曲ID10/parameter0F4Fへ更新し、対照と一致した。device差はSPC内部58項目とCPU累積時間2項目で、波形/device全体同一とはしない。
+
+失敗は保持する。offline初回はactor07..0Bの4377bytesを4096byte枠へ置いてguard失敗、0Bを既存の別FF枠へ移して双方を既定範囲に収めた。次はsceneとthunkの重複guardで停止し、既存audio/scene間の確認済みFF隙間にthunkを配置して重複/参照検査を保持した。いずれもROM出力前。最初のruntimeはframe104/update68の最初の音でFAIL_AUDIO_ABI_ps、対照未実行、grant0。原版driverのPLP後のPLD/PLBでNが変わる（P A1→21）ことを保存stack/sourceで確定し、scene音呼出しの外側PHP/PLPだけを追加した。P完全一致検査を緩めず、追加stack1byteを検査した修正版pairが上記結果。原版driver/音packet/sampleは不変。その最初の修正版run2は機能完走したが、最終1703/1707がF8/4Fで異なり、SE用parameterが次BGMへ残る終了復帰条件を満たさなかった。原版04:8545..8572のack後はrequest pairを戻せる一方、cache1706/1707は音楽側所有とsource確認し、既存CPU stack2bytesでpair保存復元を追加。PLPを最後へ置いてexact CPU/Pを維持する最終run3 pairで全WRAM一致まで閉じた。run2のpositive機能証拠と2byte残差も保存し、旧結果を書き換えない。
+
+後段actor06（F4 kind14）の出現/配置/話者・playerとの位置関係はまだ未接続であり、今回の9鳥/返却/帰還を公式回収scene全体の完成と呼ばない。剥奪SEは83不採用のまま別候補未確定、明滅primitiveの承諾scene接続も残る。Unit7拒否/再訪、自然story、Unit10別承認を維持する。
+
+最終candidate SHA `ff6b2afe936a1ed1d663d946f34fb081e3a975442958cd1876b4a04c323c85c8`、silent control `6b2af9a542f45c14800410d0fc457447a337413aa653afa3ee880f496ac96027`。証拠 `UNIT9_MAGIC_RETURN_NINE_2026-10-05.json` SHA `cde7b9e4f611d528a3a76615b58f39ade8d0053f1350af65175438b203794247`、normal/-O/親checker一致。offline normal/-O SHA `56318782ca9a9a574040595187749456ab8da4c22d825bf3aeb8397bfe126958`。tools6本 `tools/unit9_magic_return_nine/`：verify_evidence.py --work/--base/--wsc/--output は保存artifact検査のみ、fixture.py/offline.py/run.py は明示private入力と兄弟observe.lua/capture.luaで再現する。入力state/RAM/runtime hash、source spans、FF空間、stack前提、旧失敗とrun2残差はJSONへ保存。ROM/state/SPC/raw RAM/画像はprivate。今回は左入口だけで、右入口・reset/LOAD/再訪・後段actor06・自然storyの追加runtime証拠ではない。

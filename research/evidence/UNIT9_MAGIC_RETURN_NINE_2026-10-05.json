@@ -1,0 +1,1009 @@
+{
+  "status": "PASS_NINE_RETURN_COMPONENTS_AND_NATIVE_AUDIO_PARAMETER_RESTORATION",
+  "base_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+  "builds": {
+    "candidate": "ff6b2afe936a1ed1d663d946f34fb081e3a975442958cd1876b4a04c323c85c8",
+    "control": "6b2af9a542f45c14800410d0fc457447a337413aa653afa3ee880f496ac96027"
+  },
+  "runs": {
+    "candidate": {
+      "result": {
+        "B8B9": 61,
+        "SPC_acceptances": 9,
+        "actor_completions": {
+          "10": 264,
+          "11": 251,
+          "12": 315,
+          "13": 371,
+          "14": 439,
+          "15": 480,
+          "7": 143,
+          "8": 143,
+          "9": 296
+        },
+        "actor_tile_writes": {
+          "10": 20,
+          "11": 17,
+          "12": 16,
+          "13": 23,
+          "14": 18,
+          "15": 23,
+          "7": 17,
+          "8": 17,
+          "9": 24
+        },
+        "boarding_calls": 1,
+        "destination_draws": 25,
+        "driver_returns": 9,
+        "frames": 708,
+        "grant_writes": 18,
+        "hero": 20034,
+        "irq": 0,
+        "later_actor06_staged": false,
+        "logical08": 9,
+        "lower_music_KON": 9,
+        "map": 21,
+        "min_observed_sp": 7868,
+        "motion_initializations": 1,
+        "native47": 108,
+        "native4a": 9,
+        "nmi": 480,
+        "oam_clears": 1,
+        "player_coordinate_writes": 2,
+        "pre_move_calls": 1,
+        "publication_counts": {
+          "10": 7,
+          "11": 6,
+          "12": 7,
+          "13": 5,
+          "14": 6,
+          "15": 6,
+          "7": 5,
+          "8": 8,
+          "9": 5
+        },
+        "pumps": 480,
+        "record_loads": 1,
+        "result": "PASS_UNIFIED_NINE_RETURN_COMPONENTS",
+        "rti": 480,
+        "scope": 0,
+        "setup_game_writes": 0,
+        "sound_requests": 9,
+        "sweeps": 480,
+        "terminal_phase": "tail",
+        "terrain_suffix_calls": 1,
+        "transfer_events": {
+          "1": {
+            "actor": 7,
+            "frame": 104,
+            "update": 68
+          },
+          "2": {
+            "actor": 8,
+            "frame": 136,
+            "update": 100
+          },
+          "3": {
+            "actor": 11,
+            "frame": 196,
+            "update": 160
+          },
+          "4": {
+            "actor": 10,
+            "frame": 233,
+            "update": 197
+          },
+          "5": {
+            "actor": 9,
+            "frame": 265,
+            "update": 229
+          },
+          "6": {
+            "actor": 12,
+            "frame": 308,
+            "update": 272
+          },
+          "7": {
+            "actor": 13,
+            "frame": 340,
+            "update": 304
+          },
+          "8": {
+            "actor": 14,
+            "frame": 408,
+            "update": 372
+          },
+          "9": {
+            "actor": 15,
+            "frame": 433,
+            "update": 397
+          }
+        },
+        "upper_voice_KON": 47
+      },
+      "process_exit": 0,
+      "diagnostics": 0,
+      "input_identity": {
+        "base": {
+          "sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+          "bytes": 2097152
+        },
+        "wsc": {
+          "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+          "bytes": 4194304
+        },
+        "state": {
+          "sha256": "5f91c647bb7ae08951b4ccf27ca8d6bf346e6ecbe02c6347f7958d404001c97e",
+          "bytes": 127802
+        },
+        "reference_ram": {
+          "sha256": "beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0",
+          "bytes": 131072
+        },
+        "core": {
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "bytes": 61865984
+        },
+        "runner": {
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+          "bytes": 23544
+        },
+        "rom": {
+          "sha256": "ff6b2afe936a1ed1d663d946f34fb081e3a975442958cd1876b4a04c323c85c8",
+          "bytes": 2097152
+        },
+        "observer": {
+          "sha256": "ff675b9e5400c3950883a6e62cc3ed3e81afa6820c27f115a8e33e5d224bd1a7",
+          "bytes": 17010
+        },
+        "helper": {
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+          "bytes": 800
+        },
+        "job": {
+          "sha256": "fac34db5a42ab94677e7b9391eaedbed9be2cb8fadcdf445247735a50c283dae",
+          "bytes": 15579
+        }
+      },
+      "timing": {
+        "NINE_HIDDEN_EMPTY_BEFORE_GRANT": {
+          "frame": 516,
+          "update": 480
+        },
+        "GRANT_BEGIN": {
+          "frame": 516,
+          "update": 480
+        },
+        "EXISTING_TEXT_EXIT_TAIL": {
+          "frame": 516,
+          "update": 480
+        },
+        "DESTINATION_RECORDS": {
+          "frame": 594,
+          "update": 480
+        }
+      },
+      "artifacts": {
+        "result.json": {
+          "sha256": "abb52b9dfb7663ee2252f6e838f3739c132d77684ccbe7baaf7389fea02970ef",
+          "bytes": 1256
+        },
+        "identity.json": {
+          "sha256": "4c735b5d0d2d1eb6291e71df636adca42bab25a4c8b99a88b8f2093093100b87",
+          "bytes": 1521
+        },
+        "trace.tsv": {
+          "sha256": "a217822b76d11745d88734b3cf5750ced5f5ca21be9b0736cbd180e210c3bd25",
+          "bytes": 2335
+        },
+        "final.ram": {
+          "sha256": "fc7a820b4ce39cdc7d594812c009952ba6de5803cdf19bbf9cd9693a5dc03916",
+          "bytes": 131072
+        },
+        "final.mss": {
+          "sha256": "ded6ac2baaa5f4e4b3e59986242c3bc2e0d5715fa39bb7314b2b7fa1eb28b3a0",
+          "bytes": 127651
+        },
+        "final.png": {
+          "sha256": "f1477ca9814652646b4ea0c8aec9c88d5aba10b558b763cc1a41fa4eace978d2",
+          "bytes": 4546
+        },
+        "final.oam": {
+          "sha256": "c698b4693643d41a272b4ce798776f8bcf1608dee38893addc6d8b0ed0625be5",
+          "bytes": 544
+        },
+        "final.state.tsv": {
+          "sha256": "05840d1adb09fc00978b73a1b24eab6d8b7ea65cc09399006afd3352578db3fd",
+          "bytes": 19942
+        },
+        "birds_first_transfer.png": {
+          "sha256": "53173fcf2015490645e50b551f96ecd14978b12116ce42eb5d986a5cfd4d0c72",
+          "bytes": 5636
+        }
+      }
+    },
+    "control": {
+      "result": {
+        "B8B9": 61,
+        "SPC_acceptances": 0,
+        "actor_completions": {
+          "10": 264,
+          "11": 251,
+          "12": 315,
+          "13": 371,
+          "14": 439,
+          "15": 480,
+          "7": 143,
+          "8": 143,
+          "9": 296
+        },
+        "actor_tile_writes": {
+          "10": 20,
+          "11": 17,
+          "12": 16,
+          "13": 23,
+          "14": 18,
+          "15": 23,
+          "7": 17,
+          "8": 17,
+          "9": 24
+        },
+        "boarding_calls": 1,
+        "destination_draws": 25,
+        "driver_returns": 0,
+        "frames": 708,
+        "grant_writes": 18,
+        "hero": 20034,
+        "irq": 0,
+        "later_actor06_staged": false,
+        "logical08": 9,
+        "lower_music_KON": 9,
+        "map": 21,
+        "min_observed_sp": 7868,
+        "motion_initializations": 1,
+        "native47": 108,
+        "native4a": 9,
+        "nmi": 480,
+        "oam_clears": 1,
+        "player_coordinate_writes": 2,
+        "pre_move_calls": 1,
+        "publication_counts": {
+          "10": 7,
+          "11": 6,
+          "12": 7,
+          "13": 5,
+          "14": 6,
+          "15": 6,
+          "7": 5,
+          "8": 8,
+          "9": 5
+        },
+        "pumps": 480,
+        "record_loads": 1,
+        "result": "PASS_UNIFIED_NINE_RETURN_COMPONENTS",
+        "rti": 480,
+        "scope": 0,
+        "setup_game_writes": 0,
+        "sound_requests": 0,
+        "sweeps": 480,
+        "terminal_phase": "tail",
+        "terrain_suffix_calls": 1,
+        "transfer_events": {
+          "1": {
+            "actor": 7,
+            "frame": 104,
+            "update": 68
+          },
+          "2": {
+            "actor": 8,
+            "frame": 136,
+            "update": 100
+          },
+          "3": {
+            "actor": 11,
+            "frame": 196,
+            "update": 160
+          },
+          "4": {
+            "actor": 10,
+            "frame": 233,
+            "update": 197
+          },
+          "5": {
+            "actor": 9,
+            "frame": 265,
+            "update": 229
+          },
+          "6": {
+            "actor": 12,
+            "frame": 308,
+            "update": 272
+          },
+          "7": {
+            "actor": 13,
+            "frame": 340,
+            "update": 304
+          },
+          "8": {
+            "actor": 14,
+            "frame": 408,
+            "update": 372
+          },
+          "9": {
+            "actor": 15,
+            "frame": 433,
+            "update": 397
+          }
+        },
+        "upper_voice_KON": 77
+      },
+      "process_exit": 0,
+      "diagnostics": 0,
+      "input_identity": {
+        "base": {
+          "sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+          "bytes": 2097152
+        },
+        "wsc": {
+          "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+          "bytes": 4194304
+        },
+        "state": {
+          "sha256": "5f91c647bb7ae08951b4ccf27ca8d6bf346e6ecbe02c6347f7958d404001c97e",
+          "bytes": 127802
+        },
+        "reference_ram": {
+          "sha256": "beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0",
+          "bytes": 131072
+        },
+        "core": {
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "bytes": 61865984
+        },
+        "runner": {
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+          "bytes": 23544
+        },
+        "rom": {
+          "sha256": "6b2af9a542f45c14800410d0fc457447a337413aa653afa3ee880f496ac96027",
+          "bytes": 2097152
+        },
+        "observer": {
+          "sha256": "ff675b9e5400c3950883a6e62cc3ed3e81afa6820c27f115a8e33e5d224bd1a7",
+          "bytes": 17010
+        },
+        "helper": {
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+          "bytes": 800
+        },
+        "job": {
+          "sha256": "55b07ecde6a2aaf83714129744cb64f862e51d8291dfcf2d7946b901923d4c59",
+          "bytes": 15573
+        }
+      },
+      "timing": {
+        "NINE_HIDDEN_EMPTY_BEFORE_GRANT": {
+          "frame": 516,
+          "update": 480
+        },
+        "GRANT_BEGIN": {
+          "frame": 516,
+          "update": 480
+        },
+        "EXISTING_TEXT_EXIT_TAIL": {
+          "frame": 516,
+          "update": 480
+        },
+        "DESTINATION_RECORDS": {
+          "frame": 594,
+          "update": 480
+        }
+      },
+      "artifacts": {
+        "result.json": {
+          "sha256": "a76e3df1a2e6d6ccc977314d638604862c11d0b2990b6ff73c4d4013243a02e7",
+          "bytes": 1256
+        },
+        "identity.json": {
+          "sha256": "2e6f43dc9e7b3c4ffc3f412197ff4e7d2854622d897078733ed7c31c1376ca81",
+          "bytes": 1519
+        },
+        "trace.tsv": {
+          "sha256": "a217822b76d11745d88734b3cf5750ced5f5ca21be9b0736cbd180e210c3bd25",
+          "bytes": 2335
+        },
+        "final.ram": {
+          "sha256": "fc7a820b4ce39cdc7d594812c009952ba6de5803cdf19bbf9cd9693a5dc03916",
+          "bytes": 131072
+        },
+        "final.mss": {
+          "sha256": "55be11b78cc725ea8d0867c4755958d39d93170db83cd99ab337aa943820034e",
+          "bytes": 127675
+        },
+        "final.png": {
+          "sha256": "f1477ca9814652646b4ea0c8aec9c88d5aba10b558b763cc1a41fa4eace978d2",
+          "bytes": 4546
+        },
+        "final.oam": {
+          "sha256": "c698b4693643d41a272b4ce798776f8bcf1608dee38893addc6d8b0ed0625be5",
+          "bytes": 544
+        },
+        "final.state.tsv": {
+          "sha256": "a84a15af4e036eebe1355c43d55733e22b1b183b32ca94339afe50c4d4dfb509",
+          "bytes": 19931
+        },
+        "birds_first_transfer.png": {
+          "sha256": "53173fcf2015490645e50b551f96ecd14978b12116ce42eb5d986a5cfd4d0c72",
+          "bytes": 5636
+        }
+      }
+    }
+  },
+  "pair_checks": {
+    "route_and_grant_timings_equal": true,
+    "render_artifacts_equal": {
+      "final.png": true,
+      "final.oam": true,
+      "birds_first_transfer.png": true
+    },
+    "whole_WRAM_equal": true,
+    "WRAM_difference_count": 0,
+    "WRAM_difference_addresses": [],
+    "destination_BGM_parameter_equal": true,
+    "main_CPU_logical_state_equal": true,
+    "device_difference_count": 60,
+    "device_difference_fields": [
+      "cpu.cycleCount",
+      "internalRegisters.aluMulDiv.prevCpuCycle",
+      "spc.a",
+      "spc.dsp.brrData",
+      "spc.dsp.brrHeader",
+      "spc.dsp.echoHistory0",
+      "spc.dsp.echoHistory1",
+      "spc.dsp.echoHistory10",
+      "spc.dsp.echoHistory11",
+      "spc.dsp.echoHistory12",
+      "spc.dsp.echoHistory13",
+      "spc.dsp.echoHistory14",
+      "spc.dsp.echoHistory15",
+      "spc.dsp.echoHistory2",
+      "spc.dsp.echoHistory3",
+      "spc.dsp.echoHistory4",
+      "spc.dsp.echoHistory5",
+      "spc.dsp.echoHistory6",
+      "spc.dsp.echoHistory7",
+      "spc.dsp.echoHistory8",
+      "spc.dsp.echoHistory9",
+      "spc.dsp.echoIn0",
+      "spc.dsp.echoIn1",
+      "spc.dsp.echoOut0",
+      "spc.dsp.echoOut1",
+      "spc.dsp.outRegBuffer",
+      "spc.dsp.outSamples0",
+      "spc.dsp.outSamples1",
+      "spc.dsp.voiceOutput",
+      "spc.dsp.voices[0].interpolationPos",
+      "spc.dsp.voices[1].interpolationPos",
+      "spc.dsp.voices[2].brrAddress",
+      "spc.dsp.voices[2].brrOffset",
+      "spc.dsp.voices[2].bufferPos",
+      "spc.dsp.voices[2].interpolationPos",
+      "spc.dsp.voices[2].sampleBuffer10",
+      "spc.dsp.voices[2].sampleBuffer11",
+      "spc.dsp.voices[2].sampleBuffer8",
+      "spc.dsp.voices[2].sampleBuffer9",
+      "spc.dsp.voices[3].brrOffset",
+      "spc.dsp.voices[3].bufferPos",
+      "spc.dsp.voices[3].interpolationPos",
+      "spc.dsp.voices[3].sampleBuffer4",
+      "spc.dsp.voices[3].sampleBuffer5",
+      "spc.dsp.voices[3].sampleBuffer6",
+      "spc.dsp.voices[3].sampleBuffer7",
+      "spc.dsp.voices[5].brrAddress",
+      "spc.dsp.voices[5].brrOffset",
+      "spc.dsp.voices[5].bufferPos",
+      "spc.dsp.voices[5].interpolationPos",
+      "spc.dsp.voices[5].sampleBuffer4",
+      "spc.dsp.voices[5].sampleBuffer5",
+      "spc.dsp.voices[5].sampleBuffer6",
+      "spc.dsp.voices[5].sampleBuffer7",
+      "spc.dsp.voices[6].interpolationPos",
+      "spc.dsp.voices[7].interpolationPos",
+      "spc.dspReg",
+      "spc.pc",
+      "spc.sp",
+      "spc.y"
+    ],
+    "device_difference_values_exported": false
+  },
+  "audio_parameter_finding": {
+    "observed": "Corrected candidate/control both end with request pair$1702/$1703=0F4F, cached pair$1706/$1707=0F4F and BGM ID10.",
+    "source": {
+      "file_start": "0201B8",
+      "file_end_exclusive": "0201BF",
+      "sha256": "8b9bbe960729d0e1296a9a3c51b8751a9019f0ed832c5cb0f5c4622917e3bdad",
+      "meaning": "Native LDX $02; STX $2142; STX $06 sends and caches the 16-bit parameters from $1702/$1703 when starting BGM."
+    },
+    "classification": "The caller saves the incoming pair on two temporary stack bytes and restores it after the native driver acknowledges the unchanged018611F8 packet. Native cache/APU ports are not directly changed by the restoration.",
+    "limit": "Destination music parameters now match; bit-identical audio is not claimed. Upper-voice KON also includes BGM reuse; counts are not isolated effect counts."
+  },
+  "previous_audio_parameter_residual": {
+    "status": "FUNCTIONAL_PAIR_PASS_WITH_DESTINATION_BGM_PARAMETER_DIFFERENCE",
+    "difference_addresses": [
+      "01703",
+      "01707"
+    ],
+    "candidate_values": [
+      248,
+      248
+    ],
+    "control_values": [
+      79,
+      79
+    ],
+    "metadata_before_fix": {
+      "sha256": "b0658cc725deb25cb2b8c02ba70acab55b3813f4fac6784b913b9cb13a5a614e",
+      "bytes": 22798
+    },
+    "results": {
+      "candidate": {
+        "B8B9": 61,
+        "SPC_acceptances": 9,
+        "actor_completions": {
+          "10": 264,
+          "11": 251,
+          "12": 315,
+          "13": 371,
+          "14": 439,
+          "15": 480,
+          "7": 143,
+          "8": 143,
+          "9": 296
+        },
+        "actor_tile_writes": {
+          "10": 20,
+          "11": 17,
+          "12": 16,
+          "13": 23,
+          "14": 18,
+          "15": 23,
+          "7": 17,
+          "8": 17,
+          "9": 24
+        },
+        "boarding_calls": 1,
+        "destination_draws": 25,
+        "driver_returns": 9,
+        "frames": 708,
+        "grant_writes": 18,
+        "hero": 20034,
+        "irq": 0,
+        "later_actor06_staged": false,
+        "logical08": 9,
+        "lower_music_KON": 9,
+        "map": 21,
+        "min_observed_sp": 7868,
+        "motion_initializations": 1,
+        "native47": 108,
+        "native4a": 9,
+        "nmi": 480,
+        "oam_clears": 1,
+        "player_coordinate_writes": 2,
+        "pre_move_calls": 1,
+        "publication_counts": {
+          "10": 7,
+          "11": 6,
+          "12": 7,
+          "13": 5,
+          "14": 6,
+          "15": 6,
+          "7": 5,
+          "8": 8,
+          "9": 5
+        },
+        "pumps": 480,
+        "record_loads": 1,
+        "result": "PASS_UNIFIED_NINE_RETURN_COMPONENTS",
+        "rti": 480,
+        "scope": 0,
+        "setup_game_writes": 0,
+        "sound_requests": 9,
+        "sweeps": 480,
+        "terminal_phase": "tail",
+        "terrain_suffix_calls": 1,
+        "transfer_events": {
+          "1": {
+            "actor": 7,
+            "frame": 104,
+            "update": 68
+          },
+          "2": {
+            "actor": 8,
+            "frame": 136,
+            "update": 100
+          },
+          "3": {
+            "actor": 11,
+            "frame": 196,
+            "update": 160
+          },
+          "4": {
+            "actor": 10,
+            "frame": 233,
+            "update": 197
+          },
+          "5": {
+            "actor": 9,
+            "frame": 265,
+            "update": 229
+          },
+          "6": {
+            "actor": 12,
+            "frame": 308,
+            "update": 272
+          },
+          "7": {
+            "actor": 13,
+            "frame": 340,
+            "update": 304
+          },
+          "8": {
+            "actor": 14,
+            "frame": 408,
+            "update": 372
+          },
+          "9": {
+            "actor": 15,
+            "frame": 433,
+            "update": 397
+          }
+        },
+        "upper_voice_KON": 47
+      },
+      "control": {
+        "B8B9": 61,
+        "SPC_acceptances": 0,
+        "actor_completions": {
+          "10": 264,
+          "11": 251,
+          "12": 315,
+          "13": 371,
+          "14": 439,
+          "15": 480,
+          "7": 143,
+          "8": 143,
+          "9": 296
+        },
+        "actor_tile_writes": {
+          "10": 20,
+          "11": 17,
+          "12": 16,
+          "13": 23,
+          "14": 18,
+          "15": 23,
+          "7": 17,
+          "8": 17,
+          "9": 24
+        },
+        "boarding_calls": 1,
+        "destination_draws": 25,
+        "driver_returns": 0,
+        "frames": 708,
+        "grant_writes": 18,
+        "hero": 20034,
+        "irq": 0,
+        "later_actor06_staged": false,
+        "logical08": 9,
+        "lower_music_KON": 9,
+        "map": 21,
+        "min_observed_sp": 7868,
+        "motion_initializations": 1,
+        "native47": 108,
+        "native4a": 9,
+        "nmi": 480,
+        "oam_clears": 1,
+        "player_coordinate_writes": 2,
+        "pre_move_calls": 1,
+        "publication_counts": {
+          "10": 7,
+          "11": 6,
+          "12": 7,
+          "13": 5,
+          "14": 6,
+          "15": 6,
+          "7": 5,
+          "8": 8,
+          "9": 5
+        },
+        "pumps": 480,
+        "record_loads": 1,
+        "result": "PASS_UNIFIED_NINE_RETURN_COMPONENTS",
+        "rti": 480,
+        "scope": 0,
+        "setup_game_writes": 0,
+        "sound_requests": 0,
+        "sweeps": 480,
+        "terminal_phase": "tail",
+        "terrain_suffix_calls": 1,
+        "transfer_events": {
+          "1": {
+            "actor": 7,
+            "frame": 104,
+            "update": 68
+          },
+          "2": {
+            "actor": 8,
+            "frame": 136,
+            "update": 100
+          },
+          "3": {
+            "actor": 11,
+            "frame": 196,
+            "update": 160
+          },
+          "4": {
+            "actor": 10,
+            "frame": 233,
+            "update": 197
+          },
+          "5": {
+            "actor": 9,
+            "frame": 265,
+            "update": 229
+          },
+          "6": {
+            "actor": 12,
+            "frame": 308,
+            "update": 272
+          },
+          "7": {
+            "actor": 13,
+            "frame": 340,
+            "update": 304
+          },
+          "8": {
+            "actor": 14,
+            "frame": 408,
+            "update": 372
+          },
+          "9": {
+            "actor": 15,
+            "frame": 433,
+            "update": 397
+          }
+        },
+        "upper_voice_KON": 77
+      }
+    },
+    "final_RAM_hashes": {
+      "candidate": "0296e3606e7782f1ded51f988ad33f48467b11541b7ad05ec37652c65e89e4bf",
+      "control": "fc7a820b4ce39cdc7d594812c009952ba6de5803cdf19bbf9cd9693a5dc03916"
+    }
+  },
+  "historical_failure": {
+    "result": {
+      "B8B9": 45,
+      "SPC_acceptances": 0,
+      "actor_completions": {},
+      "actor_tile_writes": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "7": 8,
+        "8": 9,
+        "9": 0
+      },
+      "boarding_calls": 1,
+      "destination_draws": 0,
+      "driver_returns": 1,
+      "frames": 104,
+      "grant_writes": 0,
+      "hero": 12316,
+      "irq": 0,
+      "later_actor06_staged": false,
+      "logical08": 1,
+      "lower_music_KON": 2,
+      "map": 37108,
+      "min_observed_sp": 7868,
+      "motion_initializations": 0,
+      "native47": 108,
+      "native4a": 9,
+      "nmi": 68,
+      "oam_clears": 0,
+      "player_coordinate_writes": 2,
+      "pre_move_calls": 1,
+      "publication_counts": {
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "7": 2,
+        "8": 4,
+        "9": 0
+      },
+      "pumps": 68,
+      "record_loads": 0,
+      "result": "FAIL_AUDIO_ABI_ps",
+      "rti": 68,
+      "scope": 8538,
+      "setup_game_writes": 0,
+      "sound_requests": 1,
+      "sweeps": 67,
+      "terminal_phase": "body",
+      "terrain_suffix_calls": 1,
+      "transfer_events": {
+        "1": {
+          "actor": 7,
+          "frame": 104,
+          "update": 68
+        }
+      },
+      "upper_voice_KON": 2
+    },
+    "identity": {
+      "inputs": {
+        "base": {
+          "sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+          "bytes": 2097152
+        },
+        "wsc": {
+          "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+          "bytes": 4194304
+        },
+        "state": {
+          "sha256": "5f91c647bb7ae08951b4ccf27ca8d6bf346e6ecbe02c6347f7958d404001c97e",
+          "bytes": 127802
+        },
+        "reference_ram": {
+          "sha256": "beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0",
+          "bytes": 131072
+        },
+        "core": {
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+          "bytes": 61865984
+        },
+        "runner": {
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+          "bytes": 23544
+        },
+        "rom": {
+          "sha256": "f6c5bfe96329a8033af783483958941f8b691faff78a5d64425ccb2f93744d9c",
+          "bytes": 2097152
+        },
+        "observer": {
+          "sha256": "d29155498c837a7cdc772dbe066a8d833a46a1c413a91e65a4d89e8cf5412b33",
+          "bytes": 16648
+        },
+        "helper": {
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+          "bytes": 800
+        },
+        "job": {
+          "sha256": "545d9dbfafa8488c8a8ce81f1f339807d62065ba036706161d48b1de536b3728",
+          "bytes": 15525
+        }
+      },
+      "side": "candidate",
+      "setup_game_writes": 0,
+      "prefix_frame_cap": 128,
+      "body_update_cap": 667,
+      "tail_frame_cap": 256,
+      "runner_seconds": 120,
+      "process_seconds": 130,
+      "exit_code": 0,
+      "diagnostics": 0
+    },
+    "diagnosis": {
+      "status": "CALLER_STATUS_RESTORE_MISSING",
+      "runtime_result": "FAIL_AUDIO_ABI_ps",
+      "frames": 104,
+      "controller_update": 68,
+      "P_before": 161,
+      "P_after": 33,
+      "changed_P_bits": 128,
+      "before_evidence": "Retired native PHP cell $1ECA, verified against both saved return addresses and saved D/DB in terminal RAM.",
+      "after_boundary": "21:E944, after JSL04:8004 and before private RTL",
+      "native_source": {
+        "file_start": "020175",
+        "file_end_exclusive": "020180",
+        "sha256": "736149c3bcc65021946a7d93eeb2cec67e9edb1110aabbd429080ca3e8b3ae93",
+        "epilogue": "REP20/REP10/PLY/PLX/PLA/PLP/PLD/PLB/RTS; PLD and PLB overwrite N/Z after PLP."
+      },
+      "required_correction": "Private PHP before the driver JSL and PLP before the owned return comparison; silent skip grows24\u219226 bytes. Retain exact P comparison.",
+      "scope": "One temporary stack byte; no new persistent RAM, common hook, driver data or packet changes.",
+      "control_started": false,
+      "emulator_exit_code": 0,
+      "diagnostics": 0,
+      "files": {
+        "final.ram": "8fcc791961f4e4820d40282b3cf113f4b4c009812109e9fc629ac3c7470d6a56",
+        "final.mss": "9ff8e00c7f2b1bc10de4b9d66e7ca6ddfb2a86badf1f1a3a2b3ad3afa22d9d4f",
+        "final.state.tsv": "6ead90efb82a49013ce600071d7a91b77d0c55ea7da56bf2a37b5b5f455de93b",
+        "result.json": "920751a0fa5fc354d4e08d0411ea03d831b8381e93dfff20418b59b038ccd49c",
+        "trace.tsv": "89be54987718f9105b5961e0ce8da201be996c897ff130c9853dd26126484e95",
+        "birds_first_transfer.png": "53173fcf2015490645e50b551f96ecd14978b12116ce42eb5d986a5cfd4d0c72"
+      }
+    }
+  },
+  "offline": {
+    "sha256": "56318782ca9a9a574040595187749456ab8da4c22d825bf3aeb8397bfe126958",
+    "model_updates": 663,
+    "source_conservative_update_cap": 667,
+    "actual_updates": 480,
+    "negative_checks": 90
+  },
+  "pre_output_failures": [
+    {
+      "step": 1,
+      "error": "ValueError: actor code free bounds",
+      "source_sha256": "9bad4ae9dca90f7b1399df6ccfc072061f35860358e36037de947e2dbc9b2654",
+      "ROM_output_created": false,
+      "reason": "Actor07..0B emitted4377 bytes into4096-byte verified window.",
+      "correction": "Actor0B moved into the already verified21:EC00..FFFF group; all bounds retained."
+    },
+    {
+      "step": 2,
+      "error": "ValueError: thunks after scene",
+      "ROM_output_created": false,
+      "reason": "620-byte scene at21:E980 ends21:EBEC, after tentative thunk address21:EB80.",
+      "correction": "42-byte thunks placed21:E950..E979 between audio endingE947 and scene startingE980, with explicit ordering guard."
+    }
+  ],
+  "verified_FF_windows": [
+    {
+      "file_start": "10D200",
+      "file_end_exclusive": "10E000",
+      "bytes": 3584,
+      "sha256": "92feb2e31d43ffb2ce5935a4a58559c35aa422cf7e6f829ddaa5aef1a69190c9"
+    },
+    {
+      "file_start": "10E800",
+      "file_end_exclusive": "110000",
+      "bytes": 6144,
+      "sha256": "884929e08ec0c709c085488ca1b0c61bb9749b0f38bd253c97c073657116f5be"
+    },
+    {
+      "file_start": "115000",
+      "file_end_exclusive": "116000",
+      "bytes": 4096,
+      "sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+    },
+    {
+      "file_start": "114800",
+      "file_end_exclusive": "115000",
+      "bytes": 2048,
+      "sha256": "d0ff1b294b5288d1ae1421eadf5b2d38a8752b76d472ff30bed9028e25b1c5b8"
+    }
+  ],
+  "stack_contract": {
+    "controller_local_bytes": 40,
+    "native_sweep_saved_bytes": 21,
+    "audio_parameter_temporary_bytes": 2,
+    "audio_existing_status_bytes": 1,
+    "conditional_audio_plus_NMI_floor": "1EAC",
+    "guarded_field_floor": "1EA8",
+    "minimum_observed_callback_SP": "1EBC"
+  },
+  "audio_parameters_restored_after_each_effect": true,
+  "tools": {
+    "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+    "verify_evidence.py": "c1188aa12f4db512469fb490ebbce08239b94225fcb4a9bf44723975058137e0",
+    "offline.py": "06c16625ee533c5d1056c9f8832c08d33a3555d42983a4755fbcabed92d03e88",
+    "run.py": "577633a6c8101b89f18843d520bf9f89691ea415b4e6f2268aa71cf1aecea48f",
+    "observe.lua": "ff675b9e5400c3950883a6e62cc3ed3e81afa6820c27f115a8e33e5d224bd1a7",
+    "fixture.py": "814cf14824fcc60d73a9d5d4110fed0b2cd822cf0a81a293dc02da2665a7bfa7"
+  },
+  "limits": [
+    "Historical compatible legacy NPC_CALL with artificial B8=2/B9=D and empty bag; no current-ROM full-story claim.",
+    "Normal native boarding and its exact terrain suffix were measured before the official left pre-move; both sides preserve player/boat state through birds.",
+    "Later F4 actor06 speaker/staging remains unfinished. Blue particles are omitted by user choice.",
+    "Runtime processes and component AC, including destination music parameter equality, passed. No stable adoption is claimed.",
+    "Raw ROM/state/SPC/audio buffers remain private. This export contains hashes, counters, selected gameplay/command fields and difference field names only.",
+    "Only the supplied west-side legacy entry was run; the source-selected right branch was not runtime-tested. No further runtime followed the final corrected pair."
+  ]
+}
