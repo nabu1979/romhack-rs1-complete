@@ -359,3 +359,9 @@ ENTRY_BOUNDS証拠と既存SIX_NPC confirmedへ初回の入力待ちobserver FAI
 同じ旧state来歴＋B9=0の初期1byte/YB刷新から、正面1586frames、左/右は通常各6歩を含む1722framesで完走。全3例exit0/診断0、337起床/344退出、layout handler一回、遅いB8 10→20、方位/XY/camera保持と原版field帰還。normal/-O/親保存checker一致。台詞の正面C7は従来画像と一致、左右は原版の上下自動配置で下側boxとなる。
 
 上側は近道の松明/壁をsource確認して未実行。WSC CE2 fallbackに沿うC7を静的候補に残すが、4方向全体PASSではない。旧側面2824診断/空PNGのFAILも別履歴として保持。FOUR_DIRECTIONS証拠・既存confirmedへsource前提/再現/限界を保存する。次は上側の通常到達条件と必要な統合回帰を判断し、stable/Unit10採用へは進めない。
+
+### 上側入口の部屋内source境界を確定
+
+保持mapのx6E..7C/y41..55（315tile）では、Mage在席の正面成分46tileと上側成分32tileは非接続。中央の上側通路は右外周へ続き、両成分が別々に南境界へ出るため、map全体で到達不能とは断定しない。部屋外での合流/通常入口は未確定のまま、追加の歩行実験・座標注入は行わず停止した。raw高bitの後続処理は地形BFSだけでは証明していない。FOUR_DIRECTIONSの追記参照。
+
+現4a77候補のE0〜E9定義は公式WSCと全byte一致し、採用済み7件の有効化bitも保持。静的な残存確認だけで、新しい装備効果runtimeを意味しない。次の統合回帰は共有入口の原版委譲/シェラハ側など実用上の未確認条件を選び、同じsceneの反復を目的にしない。

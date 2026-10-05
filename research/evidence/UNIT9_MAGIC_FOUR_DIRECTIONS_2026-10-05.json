@@ -1129,5 +1129,220 @@
     "stable": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
     "original_sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
     "original_wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  },
+  "north_room_connectivity_followup": {
+    "status": "READ_ONLY_NORTH_REACHABILITY_UNRESOLVED_OUTSIDE_ROOM_BOUNDARY",
+    "question": "Can current Mage-present front field normally reach75:48 within mapF9?",
+    "answer": "UNDETERMINED for the full current map; the bounded room components are disconnected. North is not a dead end: a terrain-open passage leaves the examined room to the southeast.",
+    "inputs": {
+      "reference_ram_sha256": "11f590341e018223beeff83ba2d639b1cd875c2a185da9214be475ed14977962",
+      "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "bounds_inclusive": {
+      "x": [
+        "6E",
+        "7C"
+      ],
+      "y": [
+        "41",
+        "55"
+      ]
+    },
+    "cell_count": 315,
+    "preconditions": {
+      "player": "75:4A",
+      "mage": "75:49",
+      "map": "0F9",
+      "player11A0": "14",
+      "DP04": "80",
+      "vehicle10FB": "00",
+      "property_table": "19:D700/file0CD700"
+    },
+    "native_predicate": "In this retained normal-plane state(11A0 bit80 clear), empty targets with upper/lower OR lacking8000 pass the examined terrain rejection gate. All blocked cells in this ROI haveE000 in at least one layer. Vehicle10FB=0 andDP04 bit08=0. Active actor06..12 positions are excluded; this is a static terrain/occupancy graph, not an event-dispatch or movement runtime.",
+    "components": {
+      "front_cells": 46,
+      "north_cells": 32,
+      "connected_with_mage_present": false,
+      "front_exits": [
+        {
+          "last_inside": "75:55",
+          "outside_neighbor": "75:56",
+          "outside_terrain": [
+            {
+              "raw_address": "04B75",
+              "tile": "7F",
+              "descriptor": "0000"
+            },
+            {
+              "raw_address": "08B75",
+              "tile": "11",
+              "descriptor": "2012"
+            }
+          ]
+        }
+      ],
+      "north_exits": [
+        {
+          "last_inside": "7B:55",
+          "outside_neighbor": "7B:56",
+          "outside_terrain": [
+            {
+              "raw_address": "04B7B",
+              "tile": "08",
+              "descriptor": "0312"
+            },
+            {
+              "raw_address": "08B7B",
+              "tile": "AC",
+              "descriptor": "0012"
+            }
+          ]
+        }
+      ]
+    },
+    "north_witness_path_to_boundary": [
+      "75:48",
+      "75:47",
+      "75:46",
+      "75:45",
+      "75:44",
+      "75:43",
+      "75:42",
+      "76:42",
+      "77:42",
+      "78:42",
+      "79:42",
+      "7A:42",
+      "7B:42",
+      "7B:43",
+      "7B:44",
+      "7B:45",
+      "7B:46",
+      "7B:47",
+      "7B:48",
+      "7B:49",
+      "7B:4A",
+      "7B:4B",
+      "7B:4C",
+      "7B:4D",
+      "7B:4E",
+      "7B:4F",
+      "7B:50",
+      "7B:51",
+      "7B:52",
+      "7B:53",
+      "7B:54",
+      "7B:55"
+    ],
+    "counterfactual_ignore_only_mage": {
+      "path": [
+        "75:4A",
+        "75:49",
+        "75:48"
+      ],
+      "meaning": "The direct two-step connection crosses actor06 at75:49 and is unavailable while that Mage is present. No actor removal or coordinate edit was performed."
+    },
+    "diagram": {
+      "columns": "6E 6F 70 71 72 73 74 75 76 77 78 79 7A 7B 7C",
+      "rows": [
+        "41 ###############",
+        "42 #######nnnnnnn#",
+        "43 #######n#####n#",
+        "44 #######n#####n#",
+        "45 #######n#####n#",
+        "46 #######n#####n#",
+        "47 #######n#####n#",
+        "48 #####f#N#f###n#",
+        "49 ####fffMfff##n#",
+        "4A ###Aff#P#ffA#n#",
+        "4B ###AfffffffA#n#",
+        "4C ###AfffffffA#n#",
+        "4D ####fffffff##n#",
+        "4E #####fffff###n#",
+        "4F #######f#####n#",
+        "50 #######f#####n#",
+        "51 #######f#####n#",
+        "52 #######f#####n#",
+        "53 #######f#####n#",
+        "54 #######f#####n#",
+        "55 #######f#####n#"
+      ],
+      "legend": {
+        "#": "native blocking propertyE000",
+        "f": "front reachable component",
+        "n": "north reachable component",
+        "P": "current player75:4A",
+        "N": "candidate75:48",
+        "M": "Mage06",
+        "A": "sleeping actors07..0C"
+      }
+    },
+    "special_passage": {
+      "high_bit_floor": "75:42..44,76:42..7B:42,7B:43 include raw85, but(tile&7F) descriptor05 is4012. Do not infer blockage or a map warp from blue pixels/raw highbit alone.",
+      "east_column": "7B:44..55 uses upper08/property0312 and lowerAC/property0012. Neither has8000; these are terrain-open in the retained normal-plane state.",
+      "native_raw_highbit": "01:8C6F..8C99 examines raw target highbits and togglesDP04 bit40/request mode02. Its complete subsequent behavior is not certified by this BFS."
+    },
+    "stop_boundary": "No connectivity search south of55 or elsewhere in the dungeon. One immediate boundary row56 was checked to establish both open exits75:55->75:56 and7B:55->7B:56. These exits remain separate at the inspected boundary.",
+    "additional_source_needed": "A bounded extension connecting the outside75:56 and7B:56 front/east-corridor components, plus native coordinate-event/transition entries along that actual route; alternatively a source-proved normal map entry that arrives in the north component. No broad dungeon search is implied.",
+    "minimum_runtime_condition": "Only after a concrete source-approved route/entry is known: same unchanged ROM, native inputs and per-step position/drain checks; stop on unexpected map/event/actor contact. Confirm75:48, selected06,event02D0,15FA=2,camera1805/1806=0 before allowing acceptance. Then the existing finite accepted-scene and CE2/C7 layout checks; no coordinate injection or created savestate.",
+    "runtime_started": false,
+    "ROM_changes": 0,
+    "source_spans": [
+      {
+        "file_start": "008CE3",
+        "file_end_exclusive": "008E63",
+        "sha256": "7505d3b62302823c0c87ddb62ba3c59d3e9b7773ff80df73cb4bbb679c6e7729",
+        "role": "two-plane native movement terrain gate"
+      },
+      {
+        "file_start": "008E63",
+        "file_end_exclusive": "008E8C",
+        "sha256": "303cd15cba2ee172c654ed9b58b35b6d01e5eff3b03e91b6992be48f0e815def",
+        "role": "vehicle and traversal gate"
+      },
+      {
+        "file_start": "00943C",
+        "file_end_exclusive": "0094EE",
+        "sha256": "552fdcf020414bf3b02295da05129d3296322521d715ceafdfa6fe0f08ba7ed7",
+        "role": "native contact and actor coordinate search"
+      },
+      {
+        "file_start": "00A20E",
+        "file_end_exclusive": "00A21F",
+        "sha256": "153b44c2686a901f8e875e0c4980ee13650d6f950a75c890b1562f2008298e0d",
+        "role": "map index formula"
+      },
+      {
+        "file_start": "008C6F",
+        "file_end_exclusive": "008C9A",
+        "sha256": "2304d18195e4fdaab79b452a93e4cd42e5d7a47e452a285d4c2bb49eeb2d1f8a",
+        "role": "raw highbit handling"
+      },
+      {
+        "file_start": "0CD700",
+        "file_end_exclusive": "0CD800",
+        "sha256": "6b0f7dc86a5c2264bd29816932af5c4d33edc35f038eb5071a0b4f2c740d7631",
+        "role": "original property table"
+      }
+    ]
+  },
+  "current_stone_definition_check": {
+    "status": "STATIC_OFFICIAL_DEFINITIONS_RETAINED_NO_NEW_RUNTIME",
+    "candidate_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+    "sfc_record_base": "0EDC80",
+    "record_bytes": 5,
+    "item_range": "E0..E9",
+    "official_wsc_base": "1D5070",
+    "all_ten_equal": true,
+    "approved_control_bit_changes_retained": [
+      "E0",
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7",
+      "E8"
+    ],
+    "new_implementation": false
   }
 }

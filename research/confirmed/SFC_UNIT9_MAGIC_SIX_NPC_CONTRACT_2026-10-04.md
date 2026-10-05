@@ -662,3 +662,11 @@ runtimeは同じ旧拒否後state bd8cdd63…/RAM11f59034…から各一回、�
 正面台詞PNGは先行版と全pixel一致。左D8と右B8は既存13/0Cの自動上下配置により下側box/上向きtailとなり、両実画像を確認した。これはscene限定の座標供給であり、新しい共通UIではない。上側は74/76:48の松明と近傍壁で短い回り込みが閉じず、中央通路からの別入口側経路も未確定なので実行しなかった。座標注入や長い探索で補わず、方位2のlayout/背景条件はstaticのみとする。
 
 証拠は `UNIT9_MAGIC_FOUR_DIRECTIONS_2026-10-05.json`（SHA `2660d521e3f83aadc486ad38781159cf318893c2321111a6fc39c6b2f4424a2c`）、portable sourceはtools/unit9_magic_four_directions/。旧702frame側面FAIL/2824診断と短26frame未再現は別履歴として残す。新3例のclean PASSは旧原因の解明でも、4方向/自然story/最新候補の全体回帰PASSでもない。stable4f…、拒否flag/filterを追加しない方針、Unit10の別承認を維持する。
+
+### 上側到達の有限source照合と既存定義の残存
+
+保持RAM11f59034…と原版property table19:D700を用い、x6E..7C/y41..55の315tileを通常plane/車両条件・active actor占有付きで照合した。正面成分46tileと上側成分32tileは非接続。正面は75:55→75:56、上側は75:48→75:42→7B:42→7B:55→7B:56という別の南境界へ続く。上側から7B:55までは31歩の地形経路。Mageを無視した2歩の直線は実際の在席条件で使えない。
+
+raw85の青い見た目や高bitを壁の根拠にせず、tile&7Fのdescriptorとnative01:8C6Fの高bit処理を区別した。後者のrequest/plane進行、座標event、部屋外の二通路の合流は未証明。これは静的な地形/占有graphであり通常到達runtimeではない。既存FOUR_DIRECTIONS証拠に図・31歩・source spans・停止境界を保持し、全map到達不能や上側PASSとはせず、追加runtime/ROM/state変更0で区切る。
+
+同時に現4a77…候補のSFC file0EDC80+5×itemIDを原版WSC1D5070からの10recordと照合し、E0..E9の全50bytes一致を確認。既に採用されたE8と他6定義のcontrol bitは現在candidateにも残っている。新たな変更・効果計算の再実験・一般的な回帰PASSではない。
