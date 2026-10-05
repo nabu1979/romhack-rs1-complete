@@ -564,3 +564,17 @@ canonical callbackの失敗記録はpersist/flushしてからerrorとなり、�
 pairの8画像はbyte一致し、最終128KiB WRAM差は1701のinactive request ID96対83の一byteだけ。1700は0、parameter/cacheは0F4Fである。旧1695frame版との比較では5画像の40/44/220/56/56pixelsと最終WRAM50bytesが異なるため全差を記録し、時間差だけで原因を断定しない。装備・袋・hero・全actor座標・B8は旧版と一致し、旧版とのpixel/device同一は主張しない。
 
 `UNIT9_MAGIC_CONFISCATION_CUE_2026-10-05.json` SHA `23b8448574cd2ad7412a5b2656fdbf0e6ad876467ed7939d81aee42f58b53f1f`、full saved checker SHA `768cc8a0da71b82c98a89d116fd6a304dc9eee65da8eabb70ba9c7c9e69846ca`。normal/-O/親検査一致、10 semantic/4 input negatives拒否。portable source7本はtools/unit9_magic_confiscation_cue/。check.py --work/--base/--stable/--original/--wsc/--reference/--outputで保存検査し、baseは2096b6…、referenceは同base承諾実行。run.pyはさらに既存--acceptance-job/--core/--runner/--out/--sideを指定する。最終guard強化後のsource再buildは実行ROMに一致し、observerは実行時から不変。130write人工endpointとY/B刷新のlineageを維持し、自然story/ordinary mapload/全中断の証拠へ拡張しない。stable4f…、Unit7拒否/再訪判断、Unit10別承認は不変。
+
+## 2026-10-05：右岸への通常接触と同版の右側回収
+
+剥奪cueを含むcandidate d14ee70…を変更せず、右側の未実行分岐を確認した。まず歴史的4164ebのB8=2乗船state（SHA `457cbe32f4d51549235cab1dac66edf28ea2d68d120c57ece3a74eec1c2bc9c7`）をloadし、128KiB RAMとCPU00:893E/SP1F12を照合。これはnative1206待ちの途中で、idle境界ではない。無入力で予測した01:80CE/SP1F1F/A0010/X0000/Y0032/P23/D1800/DB01へ戻った後に入力を開始した。使用native code/地形の一致を先に確認し、途中RAMやPCを調整しない。
+
+保存map planesと原版F4 propertyを根拠に、船1D:30→1D:45→43:45→43:30の80tile海路を通常入力で移動。全海路は上層00/水面61・63、上陸先42:30は実証済み西岸1E:30と同じ空いた緑地で、42:31の松明を避けた。738frames/exit0/診断0、42:30へ上陸して船43:30へ右向きA、native NPC_CALL01:C0D6/X0072のresolver前で保存。map planeは既存保存RAM由来で、原版から新しく展開した地形ではない。最終23通常actorのflags/motionは全0、既存kind/eventを保持。入口取得の上限900frames/120秒、ROM/ゲームRAM書換え0。
+
+この入力の袋には26/E0/E1/E2/E3/E6/E9が一個ずつ既にあり、空き55recordsだった。歴史的な人工B8=2の条件としてそのまま保持し、旧西側の空袋期待値を流用しない。取得state SHA `1ebd9044e8ccbbafe589d70b87c7c501c537e4b9089f525d43af373145ae3b3f`、RAM SHA `b0cbd6a99af5e5fc2ec75bb402279991d9535bad23af46846157f6a688c40322`。
+
+その同版stateから別の一実行を開始し、途中reload/ROM変更/初期RAM writeなしで右側回収を969frames連続確認。原版乗船で43:30、terrain A4、0F41で44:30、9鳥は480更新で全退場、86の要求/native return/SPC受理は各9。frame516で18writesにより旧7recordsを保持して新9recordsを追加し、合計16/空き46・reserved4bytes保持。これは人工入力での既存挿入処理の結果で、通常剥奪後storyの所持数を16と定義するものではない。
+
+後段453frames、人物06は42:30・settings07・13更新、native30/48の吹き出しが左の人物を指す実画像を確認した。最後の0F41で船45:30、原版0072でmap15/42:4Eへ戻りB8/B9=3D・scope0・原版actor06を再構築。後段の追加86は0。最終BGM10、request parameter/cache0F4F、exit0/診断0/FAIL fileなし。既存observerを右座標/向き・実袋に限定して再合成し、九鳥667更新/後段768/全体1565frames・180秒の上限を保持した。source/controlを変更したROMを作らず、西側/無音対照/海路の再実行もしていない。
+
+証拠RIGHT_CONTACT JSON SHA `8201d14d69c544ce9599793eea67da09c69197fe5be8aece4f95515e3cd8f8e5`、RIGHT_RETURN JSON SHA `ec89075de1de2be5b0f303170e3f8a300b99b369ba8c848413b672a0f77cf2b4`。tools/unit9_magic_right_contact/3本は既存capture.luaをhash pinで指定し、verify.py --run/--source-ram/--outputで保存検査。tools/unit9_magic_right_return/2本は既存unit9_magic_return_speakerの連続composerとnine/tail observer・metadataをpin付きで再利用し、CLIの全入力を明示する。親の保存検査も一致。raw state/RAM/画像/ROMはprivate。右側の接触から帰還までを確認したが、自然な承諾→長いmap間移動のstory、ordinary F9 mapload/再訪、他中断、全体回帰は未証明。stable4f…への採用とUnit10は未承認、Unit7拒否状態判断は引き続き別回答待ち。

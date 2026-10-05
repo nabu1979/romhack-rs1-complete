@@ -313,3 +313,9 @@ SFX96 SOURCE/AUDITION JSON、tools/unit9_magic_sfx96/、SIX_NPC confirmedへ根�
 選択済み01960F2Fを八種消去後・Mage hide前へ一度接続し、39frameのnative暗転とその後の承諾sceneを確認。候補d14ee70a…/無音同暗転controlとも1725frame、337wake/344departure/late B8/caller復帰、exit0/診断0。CPU/P/live stack/音parameter/cacheを保持、BGM10継続、終端SPC8F=0。pair8画像一致、最終WRAM差はinactive ID一byteだけ。旧版との5画像/50byte差は列挙し、原因を全て時間差と断定せず、保護対象一致と区別した。
 
 CONFISCATION_CUE JSON、tools/unit9_magic_confiscation_cue/とSIX_NPC confirmedへ再現情報を保存。normal/-O/親checker一致。これは人工承諾endpointからの限定接続で、WSC白flash完全再現・stable採用・Unit9全体PASSではない。次は未確認右側回収入口/ordinary mapload等の有効な残差を優先し、Unit7拒否/再訪は別回答待ち、Unit10は別承認。回収86/鳥は前段共存版の結果を維持し、今回全matrix再実行はしていない。
+
+## 2026-10-05：右側接触を通常入力で取得し、同版で回収完走
+
+d14ee70…上で旧人工B8=2乗船stateのnative frame復帰を確認し、海路80tile→空いた東岸42:30へ通常上陸→船43:30へ右向きAを738frame/exit0/診断0で取得。次にその同版native contact stateから969frameの右側回収を一回実行。9鳥480更新/86各9回、全退場後の9件追加、左岸人物06/13更新/話者方向、船の右一歩、原版港復帰を確認した。両実行とも初期RAM/ROM書換え0。
+
+元袋7recordsは保持した人工入力なので、結果の合計16recordsを通常storyの仕様とはしない。最終音parameter/cache0F4F・BGM10・B8/B9=3D・scope0、exit0/診断0。RIGHT_CONTACT/RIGHT_RETURN JSON、portable tools計5本とSIX_NPC confirmedへ入力・画像hash・再現を保存、親保存checker一致。入口取得と本体は同版stateを挟む別実行であり、全story連続走行ではない。残るordinary F9 mapload/再訪・自然story・必要中断/最終回帰とUnit7拒否状態の判断待ち、Unit10別承認を維持する。

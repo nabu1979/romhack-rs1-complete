@@ -1,0 +1,203 @@
+{
+  "status": "PASS_BOUNDED_RIGHT_CONTACT_ACQUISITION_BEFORE_RESOLVER",
+  "result": {
+    "result": "PASS_RIGHT_CONTACT_ACQUIRED_PRE_RESOLVER",
+    "terminal_phase": "contact_press",
+    "frames": 738,
+    "native_frame_returns": 1,
+    "native_draws": 737,
+    "disembark_calls": 1,
+    "vehicle_C056_calls": 1,
+    "input_polls": 738,
+    "hero": 12354,
+    "boat": 12355,
+    "BF": 0,
+    "B8B9": 45,
+    "scope": 0,
+    "setup_game_writes": 0,
+    "ROM_edits": 0,
+    "state_loads": 1,
+    "grants_run": false,
+    "historical_nonempty_bag": true
+  },
+  "execution": {
+    "count": 1,
+    "exit_code": 0,
+    "uninitialized_memory_diagnostics": 0,
+    "first_failure_file_present": false,
+    "frame_cap": 900,
+    "runner_seconds": 120,
+    "process_seconds": 130
+  },
+  "inputs": {
+    "rom": {
+      "bytes": 2097152,
+      "sha256": "d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134"
+    },
+    "state": {
+      "bytes": 128105,
+      "sha256": "457cbe32f4d51549235cab1dac66edf28ea2d68d120c57ece3a74eec1c2bc9c7"
+    },
+    "reference_ram": {
+      "bytes": 131072,
+      "sha256": "3e769fd840b7500886b3d877bb0f8aef66befb234775af6754cb4b6d2b582e3b"
+    },
+    "core": {
+      "bytes": 61865984,
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+    },
+    "runner": {
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    },
+    "capture_helper": {
+      "bytes": 800,
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    },
+    "observe.lua": {
+      "sha256": "195784513141fe8a6b74efdaeedf05db8ec912a36724a61a5a46c990a36bdc96"
+    },
+    "capture.lua": {
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    },
+    "job.lua": {
+      "sha256": "2014a443e6bff1a7f428dfc962096a813b335be1e1892b2bae2c93ccf0afd88d"
+    }
+  },
+  "source_spans": [
+    {
+      "start": "00093B",
+      "end": "00095A",
+      "sha256": "769f0f6efdf8dc740c2e41284886deb412890001aa53a2f93f1566978d368e83"
+    },
+    {
+      "start": "0080AB",
+      "end": "0080E0",
+      "sha256": "4137ea67fc5fe9f58300fe34ffe0f484a556f4cfcd8b48d5d2fab8f889bda49a"
+    },
+    {
+      "start": "0CCD00",
+      "end": "0CCE00",
+      "sha256": "94af421f5ab9ec6a3fe2d3d9484afe271c632f4da4cf1b3d3309ccb82e302fd5"
+    },
+    {
+      "start": "0098DB",
+      "end": "009900",
+      "sha256": "2b737fc7e45d67f938d1088daae3b98a7099041c32b5003c82d171c9b98d4c89"
+    }
+  ],
+  "route": {
+    "waypoints": [
+      "1D:30",
+      "1D:45",
+      "43:45",
+      "43:30"
+    ],
+    "sea_tiles": 80,
+    "waypoint_frames": [
+      182,
+      495,
+      672
+    ],
+    "landing_drained_frame": 703,
+    "landing_capture_frame": 715,
+    "boat_match_frame": 721,
+    "contact_frame": 738
+  },
+  "native_return": {
+    "frame": 0,
+    "CPU": "01:80CE",
+    "SP": "1F1F",
+    "A": "0010",
+    "X": "0000",
+    "Y": "0032",
+    "P": "23",
+    "D": "1800",
+    "DB": "01",
+    "before_first_movement": true
+  },
+  "bag": {
+    "exact128bytes_preserved": true,
+    "sha256": "6bdab4260237c4ec39e561534ef72c450cfb12838ab030c4bc8721d1f2a080d2",
+    "free_common_records": 55,
+    "initial_and_final_items": [
+      "26:01",
+      "E0:01",
+      "E1:01",
+      "E2:01",
+      "E3:01",
+      "E6:01",
+      "E9:01"
+    ]
+  },
+  "contact": {
+    "CPU": "01:C0D6",
+    "SP": "1F14",
+    "A": "0002",
+    "X": "0072",
+    "Y": "0000",
+    "P": "20",
+    "D": "1800",
+    "DB": "01",
+    "hero": "42:30",
+    "boat": "43:30",
+    "parked_record": "E5064330",
+    "BF": "00",
+    "facing": "24",
+    "B8B9": "2D",
+    "scope": "0000",
+    "request": "0072",
+    "request_flags": "0041",
+    "request_mode": "0004",
+    "pending_NMI": false,
+    "IRQ_source": 0,
+    "all23_ordinary_motion_drained": true
+  },
+  "artifacts": {
+    "starting.png": {
+      "sha256": "cce494c43b45054e0dcfb5e8982c1c73030bfbf10654bf61abef697bf8fce9c6",
+      "bytes": 6717
+    },
+    "landing.png": {
+      "sha256": "6cc0c3293fca3abc9e9e03786b3ad190658e04c233fc7511a8829b5c991b636a",
+      "bytes": 6438
+    },
+    "final.png": {
+      "sha256": "9fbca6f3903ae19280813a35d4749c0fbfd666ba9dfef57309f3f0198e439316",
+      "bytes": 6453
+    },
+    "final.mss": {
+      "sha256": "1ebd9044e8ccbbafe589d70b87c7c501c537e4b9089f525d43af373145ae3b3f",
+      "bytes": 126582
+    },
+    "final.ram": {
+      "sha256": "b0cbd6a99af5e5fc2ec75bb402279991d9535bad23af46846157f6a688c40322",
+      "bytes": 131072
+    },
+    "final.state.tsv": {
+      "sha256": "599c06801f8b7f8600af633041fe1caec791eb8dfc3778dcc5dfe7a4e8eabd0d",
+      "bytes": 19919
+    },
+    "trace.tsv": {
+      "sha256": "02904c481e095d81403753bfd3980adca5ff5f0f31414dff8c14d856c79453a9",
+      "bytes": 3068
+    },
+    "result.json": {
+      "sha256": "48ba82e80b9b94140dac5bfa97328a65e8d6de928c3292bb53cd06e9d934f055",
+      "bytes": 360
+    }
+  },
+  "visual_review": {
+    "starting": "Historical small sea sprite remains; normal vehicle-art parity is not established.",
+    "landing": "Player stands on the clear eastern green tile beside the separate sea sprite; row31 torch was avoided.",
+    "contact": "Player faces the parked sea sprite; no dialogue at the saved pre-resolver boundary."
+  },
+  "limits": [
+    "Historical artificial B8=2 lineage and seven existing stones preserved; not an accepted-story journey.",
+    "Right contact acquisition only. No right return choreography, grants, music, native exit, stable adoption, Unit9 whole PASS, or Unit10 claim.",
+    "Final artifact is saved before native NPC_CALL dispatch/resolver. Subsequent emulation is not part of this measurement.",
+    "Future return verification must use this actual nonempty bag; west empty-bag assertions do not apply.",
+    "Map-plane source is the pinned existing RAM; it was not independently decompressed from original ROM.",
+    "All generated savestates/ROM/RAM/device-state buffers remain private."
+  ]
+}

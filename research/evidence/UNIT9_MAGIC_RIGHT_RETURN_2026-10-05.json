@@ -1,0 +1,748 @@
+{
+  "status": "PASS_BOUNDED_CONTINUOUS_RIGHT_RETURN_ON_UNCHANGED_CURRENT_ROM",
+  "ROM_sha256": "d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134",
+  "source_state_sha256": "1ebd9044e8ccbbafe589d70b87c7c501c537e4b9089f525d43af373145ae3b3f",
+  "source_ram_sha256": "b0cbd6a99af5e5fc2ec75bb402279991d9535bad23af46846157f6a688c40322",
+  "measured_total_frames": 969,
+  "nine_prefix": {
+    "B8B9": 45,
+    "SPC_acceptances": 9,
+    "actor_completions": {
+      "10": 264,
+      "11": 251,
+      "12": 315,
+      "13": 371,
+      "14": 439,
+      "15": 480,
+      "7": 143,
+      "8": 143,
+      "9": 296
+    },
+    "actor_tile_writes": {
+      "10": 20,
+      "11": 17,
+      "12": 16,
+      "13": 23,
+      "14": 18,
+      "15": 23,
+      "7": 17,
+      "8": 17,
+      "9": 24
+    },
+    "boarding_calls": 1,
+    "destination_draws": 0,
+    "driver_returns": 9,
+    "frames": 516,
+    "grant_writes": 18,
+    "hero": 12356,
+    "irq": 0,
+    "later_actor06_staged": false,
+    "logical08": 9,
+    "lower_music_KON": 9,
+    "map": 37108,
+    "min_observed_sp": 7868,
+    "motion_initializations": 0,
+    "native47": 108,
+    "native4a": 9,
+    "nmi": 480,
+    "oam_clears": 0,
+    "player_coordinate_writes": 2,
+    "pre_move_calls": 1,
+    "publication_counts": {
+      "10": 7,
+      "11": 6,
+      "12": 7,
+      "13": 5,
+      "14": 6,
+      "15": 6,
+      "7": 5,
+      "8": 8,
+      "9": 5
+    },
+    "pumps": 480,
+    "record_loads": 0,
+    "result": "PASS_CONTINUOUS_NINE_PREFIX",
+    "rti": 480,
+    "scope": 8538,
+    "setup_game_writes": 0,
+    "sound_requests": 9,
+    "sweeps": 480,
+    "terminal_phase": "tail",
+    "terrain_suffix_calls": 1,
+    "transfer_events": {
+      "1": {
+        "actor": 7,
+        "frame": 104,
+        "update": 68
+      },
+      "2": {
+        "actor": 8,
+        "frame": 136,
+        "update": 100
+      },
+      "3": {
+        "actor": 11,
+        "frame": 196,
+        "update": 160
+      },
+      "4": {
+        "actor": 10,
+        "frame": 233,
+        "update": 197
+      },
+      "5": {
+        "actor": 9,
+        "frame": 265,
+        "update": 229
+      },
+      "6": {
+        "actor": 12,
+        "frame": 308,
+        "update": 272
+      },
+      "7": {
+        "actor": 13,
+        "frame": 340,
+        "update": 304
+      },
+      "8": {
+        "actor": 14,
+        "frame": 408,
+        "update": 372
+      },
+      "9": {
+        "actor": 15,
+        "frame": 433,
+        "update": 397
+      }
+    },
+    "upper_voice_KON": 65
+  },
+  "later_actor_tail": {
+    "B8B9": 61,
+    "EF_and_flash_adopted": false,
+    "actor_updates": 13,
+    "continuous": true,
+    "destination_draws": 28,
+    "dialogue_image_captured": true,
+    "frames": 453,
+    "hero": 20034,
+    "map": 21,
+    "motion_initializations": 1,
+    "native47": 12,
+    "native4a": 1,
+    "new86_requests": 0,
+    "nmi": 13,
+    "oam_clears": 1,
+    "outward_calls": 1,
+    "player_coordinate_writes": 1,
+    "record_loads": 1,
+    "result": "PASS_RIGHT_RETURN_VISUAL_REVIEW_PENDING",
+    "rti": 13,
+    "runtime_side": "east",
+    "scope": 0,
+    "setup_game_writes": 0,
+    "sweeps": 13,
+    "terminal_phase": "exit",
+    "total_frames": 969,
+    "visual_review": "pending"
+  },
+  "routes": [
+    {
+      "actor": 7,
+      "spawn_relative": [
+        -8,
+        -2
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        72
+      ],
+      "departure": [
+        66,
+        23
+      ],
+      "initial_delay": 0,
+      "native_tile_writes": 17,
+      "empty_update": 143,
+      "source_cap": 282,
+      "transfer": {
+        "actor": 7,
+        "frame": 104,
+        "update": 68
+      }
+    },
+    {
+      "actor": 8,
+      "spawn_relative": [
+        3,
+        7
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        36,
+        50,
+        37,
+        49
+      ],
+      "departure": [
+        50,
+        35
+      ],
+      "initial_delay": 0,
+      "native_tile_writes": 17,
+      "empty_update": 143,
+      "source_cap": 285,
+      "transfer": {
+        "actor": 8,
+        "frame": 136,
+        "update": 100
+      }
+    },
+    {
+      "actor": 9,
+      "spawn_relative": [
+        5,
+        9
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        43,
+        53
+      ],
+      "departure": [
+        56
+      ],
+      "initial_delay": 99,
+      "native_tile_writes": 24,
+      "empty_update": 296,
+      "source_cap": 493,
+      "transfer": {
+        "actor": 9,
+        "frame": 265,
+        "update": 229
+      }
+    },
+    {
+      "actor": 10,
+      "spawn_relative": [
+        -4,
+        -9
+      ],
+      "arrival_relative": [
+        1,
+        -2
+      ],
+      "approach": [
+        23,
+        69
+      ],
+      "departure": [
+        66,
+        34,
+        68
+      ],
+      "initial_delay": 99,
+      "native_tile_writes": 20,
+      "empty_update": 264,
+      "source_cap": 431,
+      "transfer": {
+        "actor": 10,
+        "frame": 233,
+        "update": 197
+      }
+    },
+    {
+      "actor": 11,
+      "spawn_relative": [
+        2,
+        -6
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        20,
+        50
+      ],
+      "departure": [
+        52,
+        23
+      ],
+      "initial_delay": 108,
+      "native_tile_writes": 17,
+      "empty_update": 251,
+      "source_cap": 391,
+      "transfer": {
+        "actor": 11,
+        "frame": 196,
+        "update": 160
+      }
+    },
+    {
+      "actor": 12,
+      "spawn_relative": [
+        8,
+        1
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        54,
+        35,
+        50
+      ],
+      "departure": [
+        50,
+        35
+      ],
+      "initial_delay": 180,
+      "native_tile_writes": 16,
+      "empty_update": 315,
+      "source_cap": 448,
+      "transfer": {
+        "actor": 12,
+        "frame": 308,
+        "update": 272
+      }
+    },
+    {
+      "actor": 13,
+      "spawn_relative": [
+        -6,
+        7
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        41,
+        70
+      ],
+      "departure": [
+        72
+      ],
+      "initial_delay": 180,
+      "native_tile_writes": 23,
+      "empty_update": 371,
+      "source_cap": 558,
+      "transfer": {
+        "actor": 13,
+        "frame": 340,
+        "update": 304
+      }
+    },
+    {
+      "actor": 14,
+      "spawn_relative": [
+        -8,
+        0
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        70,
+        34,
+        66
+      ],
+      "departure": [
+        72
+      ],
+      "initial_delay": 288,
+      "native_tile_writes": 18,
+      "empty_update": 439,
+      "source_cap": 587,
+      "transfer": {
+        "actor": 14,
+        "frame": 408,
+        "update": 372
+      }
+    },
+    {
+      "actor": 15,
+      "spawn_relative": [
+        5,
+        -10
+      ],
+      "arrival_relative": [
+        0,
+        -2
+      ],
+      "approach": [
+        24,
+        53
+      ],
+      "departure": [
+        51,
+        23
+      ],
+      "initial_delay": 288,
+      "native_tile_writes": 23,
+      "empty_update": 480,
+      "source_cap": 667,
+      "transfer": {
+        "actor": 15,
+        "frame": 433,
+        "update": 397
+      }
+    }
+  ],
+  "inventory": {
+    "fixture_only": true,
+    "original_records": 7,
+    "added_records": 9,
+    "final_occupied_records": 16,
+    "final_free_records": 46,
+    "original7_preserved": true,
+    "common124_sha256": "17b2024fc839c019e6bda6f360217f303d270a5e5811c08893db6a5c01dfacb1",
+    "reserved4_preserved": true,
+    "exact_new_record_writes": [
+      [
+        4139,
+        38
+      ],
+      [
+        4140,
+        1
+      ],
+      [
+        4141,
+        224
+      ],
+      [
+        4142,
+        1
+      ],
+      [
+        4143,
+        225
+      ],
+      [
+        4144,
+        1
+      ],
+      [
+        4145,
+        226
+      ],
+      [
+        4146,
+        1
+      ],
+      [
+        4147,
+        227
+      ],
+      [
+        4148,
+        1
+      ],
+      [
+        4149,
+        228
+      ],
+      [
+        4150,
+        1
+      ],
+      [
+        4151,
+        230
+      ],
+      [
+        4152,
+        1
+      ],
+      [
+        4153,
+        232
+      ],
+      [
+        4154,
+        1
+      ],
+      [
+        4155,
+        233
+      ],
+      [
+        4156,
+        1
+      ]
+    ]
+  },
+  "visual_review": {
+    "status": "PASS_EAST_NATIVE_SPEAKER_TARGET_AND_READABLE_TEXT",
+    "image_sha256": "fd3b8d12fcd133d436825bd902539c8b4c86ab1c5fd92e14eb8e1b6197bcf950",
+    "observed": "Actor06 is visibly left of the boat and faces right. The cell48 native speech tail points toward actor06; the line わしのエメラルドをかえせ！！ is readable.",
+    "placement": {
+      "actor_tile": "42:30",
+      "player_tile": "44:30",
+      "native30_operand": "48",
+      "cell_x": 4,
+      "cell_y": 8
+    },
+    "method": "Actual saved actor-ready, later-dialogue and native-destination screenshots inspected; no generated or reconstructed image."
+  },
+  "process": {
+    "executions": 1,
+    "exit_code": 0,
+    "diagnostics": 0,
+    "runner_seconds": 180,
+    "process_seconds": 190,
+    "total_frame_cap": 1565,
+    "state_loads": 1,
+    "observer_game_writes": 0,
+    "ROM_edits": 0
+  },
+  "source_spans": [
+    {
+      "start": "114400",
+      "end": "114402",
+      "sha256": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8"
+    },
+    {
+      "start": "10E47F",
+      "end": "10E506",
+      "sha256": "9ecbcab8de184386e8e95da609117debc781ff498f0d38536aa459e4e4fb0157"
+    },
+    {
+      "start": "114800",
+      "end": "114A83",
+      "sha256": "a933340e3a53bda8ad800ae0cc26e48ae9ec305fa89da6fb7c627ba75bcf18b3"
+    },
+    {
+      "start": "10D200",
+      "end": "10DA96",
+      "sha256": "77587c964e5e6169ff2f1b871d52a4de9c2f5c7d26de6081bf20b40e377e7d50"
+    },
+    {
+      "start": "10DC00",
+      "end": "10DC1F",
+      "sha256": "28e5c83a2105c19541abe0f269e58522301b640e4e2e4e7cadb9a6ebcff18cec"
+    },
+    {
+      "start": "10DC30",
+      "end": "10DC37",
+      "sha256": "f0402344cfa0aef68daff9259c9649298175ca5fe201a6d132701890dfea8f72"
+    },
+    {
+      "start": "10DC40",
+      "end": "10DC7D",
+      "sha256": "adbc3dbacc5a7accea07a8212839ba72a1dbe07da1d03c78c2ea4226584ff09c"
+    },
+    {
+      "start": "10E980",
+      "end": "10EBEC",
+      "sha256": "d1353df17178ff2fd21dfe24ddb79ed96dc829acc5edf9de17790ee2d4f7de82"
+    },
+    {
+      "start": "10E950",
+      "end": "10E97A",
+      "sha256": "e333e0e03c1bf0d249a9fc972ae007172eb179fd22c12234284d66f139ff1dc7"
+    },
+    {
+      "start": "115000",
+      "end": "115309",
+      "sha256": "422a441df318e8c19f41e56db5b1eab4d619ef50a077f0cf12d4e1cea0c8277d"
+    },
+    {
+      "start": "115309",
+      "end": "115708",
+      "sha256": "df68542f021c120bdb8c2f1f2da0a75cb8fee88f0faf5f122c3912f25217fe53"
+    },
+    {
+      "start": "115708",
+      "end": "115A11",
+      "sha256": "1d5212f6d7d0e34ed3cb0f321a2daf04b6702b4d8f4d2cfc7e094e8ae6478fa6"
+    },
+    {
+      "start": "115A11",
+      "end": "115DBE",
+      "sha256": "326dc5478e9e0b9c75a43ba07186660906dbe27bf3487238f706a01783db1f2e"
+    },
+    {
+      "start": "10EC00",
+      "end": "10EF5B",
+      "sha256": "4c4546e0920241a47f360a74b7b2acbba8d558ccf3860e2dc558ddb361bb48d6"
+    },
+    {
+      "start": "10EF5B",
+      "end": "10F308",
+      "sha256": "ee3ce11b0ddef8f4d3429df7efa903dc135a481e221b4f360243b231e0d48162"
+    },
+    {
+      "start": "10F308",
+      "end": "10F611",
+      "sha256": "9d8600daf987f55f25ebc9db77fcbd704216d079c273bea0e0edb69f80dfe178"
+    },
+    {
+      "start": "10F611",
+      "end": "10F96C",
+      "sha256": "975a07ef0647b04691122e24631499f299e61d0349b4c806a4031e51f1826a88"
+    },
+    {
+      "start": "10F96C",
+      "end": "10FCC7",
+      "sha256": "ea1c86f45258f416cde8b569d6db60fdc5605186e67075f65672dcacfda6f9a5"
+    },
+    {
+      "start": "114A41",
+      "end": "114A43",
+      "sha256": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8"
+    },
+    {
+      "start": "114B00",
+      "end": "114BA7",
+      "sha256": "5284088401594cafb3f38e0d985a3a858551b60089ddd8aa8285c7939ca451a3"
+    },
+    {
+      "start": "10DD00",
+      "end": "10DFA9",
+      "sha256": "066845fc5b6e3999c4833bb64dce43deee777c5d7a868ff3f4d6eb32d8b07fa5"
+    },
+    {
+      "start": "10FD00",
+      "end": "10FF2C",
+      "sha256": "8fac633dd59cc5842c623a3b97fc8bdeb48837a96aa702b33a59d834ce053952"
+    }
+  ],
+  "inputs": {
+    "rom": {
+      "sha256": "d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134",
+      "bytes": 2097152
+    },
+    "state": {
+      "sha256": "1ebd9044e8ccbbafe589d70b87c7c501c537e4b9089f525d43af373145ae3b3f",
+      "bytes": 126582
+    },
+    "reference_ram": {
+      "sha256": "b0cbd6a99af5e5fc2ec75bb402279991d9535bad23af46846157f6a688c40322",
+      "bytes": 131072
+    },
+    "destination_reference": {
+      "sha256": "fc7a820b4ce39cdc7d594812c009952ba6de5803cdf19bbf9cd9693a5dc03916",
+      "bytes": 131072
+    },
+    "core": {
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+      "bytes": 61865984
+    },
+    "runner": {
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+      "bytes": 23544
+    },
+    "nine_observer": {
+      "sha256": "ff675b9e5400c3950883a6e62cc3ed3e81afa6820c27f115a8e33e5d224bd1a7",
+      "bytes": 17010
+    },
+    "nine_build": {
+      "sha256": "372d5425816b9c2a6e8505bb34c3c67e0b7f22f0652eb5a81a433b90a5d7d72e",
+      "bytes": 30982
+    },
+    "tail_build": {
+      "sha256": "c863b3324dd24e06fc3a4613d2926e04ea9ccffc0a55ba16a7a4f72308c6143a",
+      "bytes": 3025
+    },
+    "tail_rom": {
+      "sha256": "5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb",
+      "bytes": 2097152
+    }
+  },
+  "executed_files": {
+    "observe.lua": "6e0f95bace8ddbf107ad7a600609a56d07e1c1b1fbfaa32957b8b70a6bc89510",
+    "job.lua": "0b58fab8c02ea156c57996bb8e3f0bfb2b7661fbcdf79ec3e40175b780163241",
+    "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+  },
+  "artifacts": {
+    "identity.json": {
+      "sha256": "e993e02461178f00545bbf2eba54114f9f698d94dcb51e4fa6fbfa4b1be4a2f2",
+      "bytes": 6190
+    },
+    "prefix-result.json": {
+      "sha256": "45713f82ab935a1aec28a8f62d9abdb945b5b3687175840dfce07d0d48f653f8",
+      "bytes": 1253
+    },
+    "result.json": {
+      "sha256": "ad64e7c6e51ec5760a554ab94f51c8ca4d640508001738f5fba076753c1f3d54",
+      "bytes": 523
+    },
+    "prefix.trace.tsv": {
+      "sha256": "ec1262879ee955397e3f7205832c8006d16a5fc938ede44b60e7220e033b0114",
+      "bytes": 2251
+    },
+    "tail.trace.tsv": {
+      "sha256": "315d07f981fc309f3eedf5589b4e66853f858cc9165126158b17a6084a284050",
+      "bytes": 1205
+    },
+    "birds_first_transfer.png": {
+      "sha256": "474e384ff48870d1fc4e318d0128913af23afed65d212f680c83da8fd04a3856",
+      "bytes": 6507
+    },
+    "actor_ready.png": {
+      "sha256": "88908b133e5305b9e3f4433b160ecef41b84d8765b5bdfda4a395eca70377a30",
+      "bytes": 6221
+    },
+    "actor06.oam": {
+      "sha256": "254369bd3509ca9f3ec35bd2ec90c5072d6a04a57f8d01c4b6b13f93f4d83d10",
+      "bytes": 16
+    },
+    "later_dialogue.png": {
+      "sha256": "fd3b8d12fcd133d436825bd902539c8b4c86ab1c5fd92e14eb8e1b6197bcf950",
+      "bytes": 6649
+    },
+    "final.png": {
+      "sha256": "9e10b148177269a2c8262790d7af88db02ac3a2d7c19b60ba36dc8abf83fc1fd",
+      "bytes": 4467
+    },
+    "final.ram": {
+      "sha256": "7e5b2b93ac06af233e9244c6cf8307cf508adeb6201743bd7c8b3c28022bacda",
+      "bytes": 131072
+    },
+    "final.mss": {
+      "sha256": "a4a705af677c4e832bdf398a12596c89bfa7c4d803967a1241f57d96398a4ebc",
+      "bytes": 127743
+    },
+    "final.oam": {
+      "sha256": "c3f3ac5fac764db5472155122f5bc37a73416fe08b6de4b445ca46ddf2075be5",
+      "bytes": 544
+    },
+    "final.state.tsv": {
+      "sha256": "49a6ec8598e09ebb18fdd9174f49ba647aa2c8fa864033d5bb41e55226363064",
+      "bytes": 19886
+    }
+  },
+  "sources": {
+    "run.py": {
+      "sha256": "25a1cf2cc7fdad856fd9300ce09ebc3e802e121635b46d4c905a0833352121e1",
+      "bytes": 11634
+    },
+    "verify.py": {
+      "sha256": "82f5177477fe2a90a9e9b24da8bde2926db80d90dd7171ca6980fcc2eef52e54",
+      "bytes": 10452
+    }
+  },
+  "limits": [
+    "Historical artificial B8=2 boat lineage; the prior acquisition preserves seven stones. Sixteen final occupied records are this fixture result, not a normal post-confiscation story specification.",
+    "One initial current-ROM contact load and continuous right return; no sea-route rerun, intermediate reload, initial RAM setup, or ROM change.",
+    "Nine selected86 events, driver/SPC acceptance, saved parameter/cache restoration and bounded native music activity are checked; no waveform/device identity or individual effect-KON isolation claim.",
+    "Right actor06 is13 source-protocol updates. Later scene emits no extra86; blue particles and separateEF/flash remain omitted.",
+    "Other branches, silent controls, west controls, interruptions, acceptance-to-return story, global regression, stable adoption and Unit10 are not newly tested.",
+    "Raw ROM/savestate/RAM/OAM/device-state buffers remain private; report contains hashes and selected gameplay counters only."
+  ]
+}
