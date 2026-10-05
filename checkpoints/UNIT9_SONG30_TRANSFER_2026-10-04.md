@@ -293,3 +293,9 @@ normal/-O/親checker一致。SIX_NPC confirmed、RETURN_SPEAKER/SOURCE JSON、to
 source再buildで承諾側8ブロックを確認済みFFのbank23へ移し、bank21回収との衝突を解消。2 MiB candidate2096b6b1…で承諾1695frame/西回収952frameを別々に実行し、両exit0/診断0。15件の新しい不一致委譲と既存14gateでframe/slot保持、回収全WRAM/OAM・両sceneの画像は先行版と一致。scope marker5A20/5A21、DB01、既存RAM/common hookを維持した。
 
 COEXISTENCE JSON、tools/unit9_magic_coexistence/、SIX_NPC confirmedへ参照再構築と入力条件を保存。normal/-O/親checker一致。承諾130write初期化とY/B刷新、西側legacy B8=2入力、別々の実行という限界を維持し、stable採用/自然story/Unit9全体完了にはしない。残件はordinary mapload/右側/必要中断・再訪、剥奪SE/明滅、Unit7拒否判断とUnit10別承認。
+
+## 2026-10-05：移設されたactive人物frameからreset→LOAD
+
+共存candidateの23:EFA1、起床2更新/40byte frame/scope5A20の最中にconsole reset一回。既存SRAMのslot1をnative LOADし、1615frameで保存field/所持品/装備/B8/B9/BGMへ戻り、180frameの旧scene非復活・SAVE/報酬なしを確認。正常dispatcher6回を旧controllerと分け、初回の広すぎる監視FAILは保持。exit0だが過去と同じ16診断を残し、全体cleanとはしない。
+
+ACTIVE_RESET_LOAD JSON、SIX_NPC confirmed、tools/unit9_magic_reset_load/へ再現とobserver訂正を保存。normal/-O/親checker一致、SRAM/ROM不変。将来用error-stop guardはpure-Lua検査のみでnative再走なし。これは一つの実到達active境界からの中断証拠で、全scene/全slot/右側/再訪/自然storyへ一般化しない。

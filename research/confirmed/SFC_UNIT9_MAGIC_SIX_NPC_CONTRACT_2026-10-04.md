@@ -526,3 +526,15 @@ private21:E100→23:E100の承諾判定後、不一致はsaved P/A/X/Yを復元�
 公開用metadata `UNIT9_MAGIC_COEXISTENCE_2026-10-05.json` SHA `fc32c5ac35bc351a4492b496a7e37e3820e10d744e8e99607a4fe10faf0e13f0`、private完全checker SHA `dfa2474b1a802eea1605e0dd837657c831930629d04fe69028f2106e9a6e3cd2`。normal/-O/親検査一致、公開選択field/元hashも親側照合。tools11本 `tools/unit9_magic_coexistence/`。verify.pyは --stable/--original/--base/--wsc/--work/--acceptance-reference/--return-reference/--output を明示し、baseは5bf9ac…、参照は元承諾e3cdbf…と西回収continuousを使う。prepare_return.pyは既存のpinned observerを組み合わせ、実行済みROM/observer/helper/configを出力path正規化後に再構築できる。最終portable化後は保存検査を行い、追加runtimeしたとはしない。ROM/state/raw RAM/audio/画像はprivate保持。
 
 未完はordinary mapload/右入口/必要な中断・再訪、剥奪SE選択/明滅接続、自然story、Unit7拒否状態判断。共存化によってこれらをPASSへ変更せず、回収後段の別EF/flashとblue particleは未採用のまま。剥奪側のユーザー採用明滅方針は維持し、その接続を未完として扱う。
+
+## 2026-10-05：active bank23のreset→既存保存LOAD（16診断を保持）
+
+共存ROM2096b6b1…を変更せず、最初の起床中にconsole resetし、既存slot1をnative title/file/YesでLOADする限定ACを確認した。frame987の23:EFA1で0Aは立姿、40byte局所frameのcount2/R53、SP1ED8/DB01/DP1800、scope5A20/B8B9=1D。そこからreset要求一回。原版clear routineは988と1217の二回通るが、console reset二回ではない。最初のclear終端999でFF00..FF41は0。preview3回とactual LOAD1回を区別し、actual1434→1435の後180frame、計1615で終了。
+
+元の8192byte SRAM `130f59429e83052c02eb10e7f6ef0192eddce77df59f2b5807b4784c5065b1f1` をそのまま使用し、map02/42:56、B8/B9=0/D、所持品/装備/field BGM10を復元。native曲10のsequence/driver/fixed BRRも既存証拠と一致した。owned controller再開/演出完了/late B8更新/SAVE/SRAMwrite/報酬/storage/新戦闘は0。通常のcleared-scope dispatcher23:E100は6回・93命令を実行し、旧scene再開とは区別する。SRAM変更なし、CPU/device/全dead stack同一や自然storyは主張しない。
+
+初回はbank23の広い範囲を数え、この正常dispatcherを誤拒否したobserver-AC FAILとして保存。sourceでowned controller/continuationを限定した一回の訂正runで閉じた。両exit0だが16診断があり、歴史的reset/LOADのaddress・順序と一致する例外として保持し、全体cleanや原因解消とはしない。追加cold-title対照は必要な差がなかったため実行していない。
+
+canonical callbackの失敗記録はpersist/flushしてからerrorとなり、成功run中の失敗fileは0。今後用observerにはfirst-failure保持→callback無効化→emu.stopを追加し、syntax/pure-Lua stub検査を行った。実行済みobserverは別file/hashで保存し、将来のstop pathをnative実証済みとはしない。これだけのための第三game runは行わない。
+
+証拠 `UNIT9_MAGIC_ACTIVE_RESET_LOAD_2026-10-05.json` SHA `a3132ea6c2b56f624046dbc5ef8772a2ab1084560dba11bed7b068ec0da561bb`、84 native artifact hashes/7 semantic negatives、normal/-O/親checker一致。tools7本 `tools/unit9_magic_reset_load/`。check.pyは --work/--acceptance-job/--historical-load/--development-work/--output で保存検査。observer_executed.luaがcanonical実行source、observer.luaは将来error-stop強化版と明示する。承諾130 WRAM初期化/Y→B刷新、保存位置/checksum修正とmapAA warpの既存lineageを保持し、新しいSRAM加工はしていない。実active/復帰PNGを確認した。stable、Unit7拒否/再訪判断、右側/普通mapload、剥奪SE/明滅、Unit10の残件は不変。
