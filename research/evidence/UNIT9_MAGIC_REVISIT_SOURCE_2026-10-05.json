@@ -1,0 +1,361 @@
+{
+  "status": "READ_ONLY_STATIC_SOURCE_RESULT_NO_ROM_EDIT_OR_RUNTIME",
+  "input_sha256": {
+    "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "stable": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0"
+  },
+  "format": {
+    "full": "condition_id, inclusive_range(min high nibble/max low nibble), x, y, settings, kind, event_lo, event_hi, payload_length, payload",
+    "compressed": "FE, inclusive_range, x, y; condition id inherited from last full record. SFC settings/event/queue copied from preceding instantiated runtime actor when accepted.",
+    "termination": "FF; group descriptor index is one byte before first record.",
+    "unconditional_original": "00/0F is universal range0..15 on flag00;00 is not a bypass opcode."
+  },
+  "flag_encoding": {
+    "SFC": "RAM109D+(flag_id>>1); even id selects high nibble, odd id low. B8=(RAM10F9>>4)&0F, B9=RAM10F9&0F.",
+    "WSC": "DS:SI=D2D6, flags atSI+009D; C0 high nibble atD3D3.",
+    "distinction": "Condition byteB8 is flag index184, not raw RAM address00B8 or loader DP temporaryB8 (D=1800 on map loader). Movement/cursor1165+i and dispatcher scratch are unrelated."
+  },
+  "official_F9": {
+    "sleepers_records_07_to_0C": {
+      "condition": "C0",
+      "range": "01",
+      "accepted": [
+        0,
+        1
+      ],
+      "record_starts": [
+        "05D004",
+        "05D00D",
+        "05D011",
+        "05D015",
+        "05D019",
+        "05D01D"
+      ]
+    },
+    "awake_records_0D_to_12": {
+      "condition": "C0",
+      "range": "00",
+      "accepted": [
+        0
+      ],
+      "record_starts": [
+        "05D021",
+        "05D02B",
+        "05D02F",
+        "05D033",
+        "05D037",
+        "05D03B"
+      ]
+    },
+    "C0_equals2": "Both groups rejected on fresh map condition evaluation; completion setter at0A26CA follows common wait. Official loader also compacts rejected records.",
+    "broader_shared_conditions": "WSC original mage06 at05CFFA and other group13..18 at05D03F..05D059 alsoC0/00. Final record19 at05D05D usesC5/11. Do not transfer these broader changes implicitly."
+  },
+  "limits": [
+    "No ROM generated or modified; no emulator/gameplay/save experiment.",
+    "No Unit9 completion or Unit10 production approval implied.",
+    "No new condition chosen for Mage06 or unrelated six despite broader WSC C0 condition."
+  ],
+  "source_spans": {
+    "sfc": [
+      {
+        "file_start": "00BCCF",
+        "file_end_exclusive": "00BCE3",
+        "sha256": "2c193b79c131a9423288104c4b86aeb31ae5bde7fa6f63aa6f73df70e3c7d8f2",
+        "meaning": "01:BCCF initializes next runtime actor slot to06, calls record loader01:CF0D."
+      },
+      {
+        "file_start": "00CF0D",
+        "file_end_exclusive": "00CF63",
+        "sha256": "7108d44860cc331532dabc754fa75be6222efc6e66290e09f16cae3f03272a88",
+        "meaning": "01:CF0D reads graphic-group byte; FF terminates and marks remaining slots inactive; FE uses compressed path."
+      },
+      {
+        "file_start": "00CF63",
+        "file_end_exclusive": "00CFAC",
+        "sha256": "6a9bf8c40842ca86f9de41745aa7c7e2eec6baa460fb3df18cc9814ec11bc269",
+        "meaning": "01:CF63..CFAB extracts condition nibble from109D+(id>>1); checks max>=value>=min; also rejects when next slot>=1F."
+      },
+      {
+        "file_start": "00D04A",
+        "file_end_exclusive": "00D0AE",
+        "sha256": "edc21e83bc909a8184b771a67c12c6ccf5f138238db9dbe38eb296337671aa32",
+        "meaning": "01:D04A failure skips full record without incrementing actor count;01:D065..D0AD FE path repeats condition extraction/range comparison using inherited BA."
+      },
+      {
+        "file_start": "00D0D8",
+        "file_end_exclusive": "00D148",
+        "sha256": "8d85d39fc6a904f958523600770271e7a21ce50902795ede49703601a3a93a48",
+        "meaning": "01:D0D8 copies accepted preceding runtime actor settings/event/queue for FE; increments count only for accepted compressed record; failure skips3 remaining bytes."
+      },
+      {
+        "file_start": "00D148",
+        "file_end_exclusive": "00D169",
+        "sha256": "177d94707d6785048ff8957f314728bc97377a9511dc36cf4575985cb0726d49",
+        "meaning": "01:D148 initializes empty movement payload to01 F1 and increments accepted runtime count."
+      },
+      {
+        "file_start": "0C7702",
+        "file_end_exclusive": "0C7748",
+        "sha256": "471bd948defd01812c9d00648386c59499dbbc1606e5ce2df7148a5f58cdbd36",
+        "meaning": "Original SFC F9 full record stream, including terminator; identical in stable fixture."
+      }
+    ],
+    "wsc": [
+      {
+        "file_start": "3C05F2",
+        "file_end_exclusive": "3C05FF",
+        "sha256": "e71fcdfb7235277593a7a5d6aaea8dede697667c651b76b7f66fb8c6c6331c71",
+        "meaning": "Persistent data block base DS:SI=0000:D2D6."
+      },
+      {
+        "file_start": "3C07F6",
+        "file_end_exclusive": "3C081E",
+        "sha256": "fb8a56bd57d54f3a44314950c246a9792033042729a9fece925f6d36a3504d83",
+        "meaning": "Native flag getter: base+009D+(id>>1); even id high nibble, odd id low nibble; C0=high nibble atD3D3."
+      },
+      {
+        "file_start": "38269F",
+        "file_end_exclusive": "3826AA",
+        "sha256": "fcb881ee501553043096d11ef0142ab4f89eb14c072ed38824143e7ddd96044e",
+        "meaning": "Flag getter wrapper callsC000:07F6 withDS=0."
+      },
+      {
+        "file_start": "3E1351",
+        "file_end_exclusive": "3E13BC",
+        "sha256": "58a701a145cda837264b5d33c4dff41bb88f11b7fa70c105eb1fbde2a81520ac",
+        "meaning": "Full/FE condition selection, restore-mode getter choice, inclusive high-nibble lower and low-nibble upper comparator."
+      },
+      {
+        "file_start": "3E14A0",
+        "file_end_exclusive": "3E14B1",
+        "sha256": "39ad49a3f320eeb3b7ba6371e2f793572e7476700c72daf801b6665d46c4c2e1",
+        "meaning": "Increments candidate runtime actor count before final rejection handling."
+      },
+      {
+        "file_start": "3E1544",
+        "file_end_exclusive": "3E15C4",
+        "sha256": "78b9c568d2c4b9092ad5a71e6160d94403916fdf4427d0e3581ec6414c603570",
+        "meaning": "Rejected candidate cleared and count decremented at3E1596; full/FE data advancement and terminator."
+      },
+      {
+        "file_start": "3E08F8",
+        "file_end_exclusive": "3E0998",
+        "sha256": "a48f49a7b493cb50b99072c21df3d36892d57925a87a6922554e609664fd873f",
+        "meaning": "Restore-mode saved condition snapshot accessor and normal-mode condition snapshot registration; snapshot restoration is distinct from fresh flag read."
+      },
+      {
+        "file_start": "05CFFA",
+        "file_end_exclusive": "05D068",
+        "sha256": "c84df1d4a4eeb0380ecce6fa71991fe206bd32735b9a84d250a39e7b51d50a8b",
+        "meaning": "Official F9 NPC stream."
+      },
+      {
+        "file_start": "0A26C8",
+        "file_end_exclusive": "0A26CE",
+        "sha256": "89dff7e51dd084c90255ef9183063950623d50595a87d7cee4b959a4fff769ac",
+        "meaning": "Common0F01 wait then29 C0 02 thenFF completion."
+      }
+    ]
+  },
+  "state_correspondence_addendum": {
+    "critical_correction": "Official C0 and approved B8 are different semantic spaces. There is no normal accepted0->1->2 sequence: proposal reachable with mage present hasC0=0, refusal branch sets1, accepted0407 branch sets2 only at the late completion point.",
+    "official_sources": [
+      {
+        "event": "02D0",
+        "table_offset": "04C680",
+        "table_bytes": "2E17CB00FC010000",
+        "span": "0B172E..0B192A exclusive",
+        "sha256": "5564ea5edc615f502128d0f719e920d4b576467a1212c161fd9051a6950760a1",
+        "C0_direct_setters": [
+          {
+            "offset": "0B1927",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "event": "03F9",
+        "table_offset": "04CFC8",
+        "table_bytes": "4471CB005F000000",
+        "span": "0B7144..0B71A3 exclusive",
+        "sha256": "21e88813773d009883c44ce68874c3d7e802748c78fae5c9aa05c667108f4e9e",
+        "C0_direct_setters": [
+          {
+            "offset": "0B71A0",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "event": "03FA",
+        "table_offset": "04CFD0",
+        "table_bytes": "D67BCB0049000000",
+        "span": "0B7BD6..0B7C1F exclusive",
+        "sha256": "870ae0137b071350cf5d2d5ba83abd2360c498b7285258c62fce9a443da649a0",
+        "C0_direct_setters": [
+          {
+            "offset": "0B7C1C",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "event": "0406",
+        "table_offset": "04D030",
+        "table_bytes": "2C50CB00C8000000",
+        "span": "0B502C..0B50F4 exclusive",
+        "sha256": "bd59965971bdfbffe81406c134a955a70c2fa62cd2ba9fe7a91ac38e89da90c6",
+        "C0_direct_setters": [
+          {
+            "offset": "0B50F1",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "event": "0407",
+        "table_offset": "04D038",
+        "table_bytes": "1225CA00BB010000",
+        "span": "0A2512..0A26CD exclusive",
+        "sha256": "445ee342cbbde272b7f998e8692f70ac3eb960d79562f7af2da4326cc1ff03b9",
+        "C0_direct_setters": [
+          {
+            "offset": "0A26CA",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "event": "0409",
+        "table_offset": "04D048",
+        "table_bytes": "16A3CB000D000000",
+        "span": "0BA316..0BA323 exclusive",
+        "sha256": "3fb7e154137115f0422d4f6e92b983eb2365f3a6ee4819524c904320fb214875",
+        "C0_direct_setters": []
+      },
+      {
+        "event": "040A",
+        "table_offset": "04D050",
+        "table_bytes": "82A8CA000D000000",
+        "span": "0AA882..0AA88F exclusive",
+        "sha256": "333a2e0df0db589cfe4889cc35e8d889a64163a4ea58a9fe9c85e5b4df4a8b95",
+        "C0_direct_setters": []
+      }
+    ],
+    "official_branches": [
+      {
+        "state": "C0=0",
+        "meaning": "Official F9 original mage and other group are instantiated only at0. This establishes the pre-proposal map condition, not a newly verified full new-game lifecycle."
+      },
+      {
+        "state": "C0=1",
+        "meaning": "0406 inline refusal at0B50F1 after hiding mage to80:80 and0F01. Also set by original resolution branches02D0 at0B1927,03F9 at0B71A0,03FA at0B7C1C. It is used, and is not acceptance/return-ready."
+      },
+      {
+        "state": "C0=2",
+        "meaning": "0407 accepted route ends with common six-departure wait0A26C8, then29C002 at0A26CA. NoC0=1 setter inside0407;0409/040A requireC0=2."
+      }
+    ],
+    "unit7_approved_B8": [
+      {
+        "value": 0,
+        "name": "PRE_SHERYL"
+      },
+      {
+        "value": 1,
+        "name": "SHERYL_DONE"
+      },
+      {
+        "value": 2,
+        "name": "MAGIC_RETURN_READY"
+      },
+      {
+        "value": 3,
+        "name": "MAGIC_DONE"
+      },
+      {
+        "values": "4..15",
+        "name": "reserved/invalid"
+      }
+    ],
+    "unit7_collapse": "Unit7 deliberately keeps Magic refusal atB8=1 because the reviewed required graph then had no downstream consumer distinguishing officialC0=1 from ordinary non-2. C0=0 before Magic proposal andC0=1 after refusal both map toB8=1 on the relevant Sheryl-completed path.",
+    "current_fixture": {
+      "ROM_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+      "setup": "tools/replay.py setup writesRAM10F9=1D before mage approach; tools/unit9_magic_connection_fixture.py gate requires high nibble10. B8=1 is before Magic acceptance.",
+      "acceptance": "Prior prepared-endpoint accept_fixed observation only: setup1D -> endpoint2D; native event29B802 atfile1142C6 after wake text; mage7549 ->7F7F. This is not proof that every later original02D0 request has drained.",
+      "decline": "Prior prepared-endpoint decline_fixed observation only: setup1D -> endpoint1D; mage7549 ->7549. Do not infer the final normal-progress refusal result or enduring visibility while original02D0 may remain pending.",
+      "return": "Existing return bytecode29B803 atfile114439 after native0072 child.",
+      "tool_hashes": {
+        "fixture.py": "1d5ef74d5ac429be5e9c3f609f516720c11695d8bfe5f549c2ba0902534d3941",
+        "replay.py": "6fdf5275604e14820d5d314443c221d5085b5ce52e517ed7980a5d4fb0df792b",
+        "check.py": "ab10438f465e597ee5610d205d3bdedd934814e4cf96a96629c4bd9190421727"
+      },
+      "endpoint_limit": "Saved decline endpoint does not establish final normal-progress refusal visibility. Retained event ID alone is not a valid pending request; inspect request-valid fields for that exact input."
+    },
+    "mapping_decisions": [
+      {
+        "target": "Six sleepersC0/01",
+        "result": "DistinguishingC0=0 from1 is unnecessary; B8/01 expresses keepingB8=0/1 and suppressing2/3, with native runtime compaction caveat."
+      },
+      {
+        "target": "Mage06/awake/additional groupC0/00",
+        "result": "B8/00 direct translation suppresses current legitimateB8=1 pre-proposal state. B8/01 would keep both pre-proposal and refusal, unlike WSC. Current B8 alone cannot distinguish the two without changing its approved semantics."
+      }
+    ],
+    "approval_boundary": "The newly identified F9C0/00 consumer is a concrete distinction omitted from the earlier reviewed required-consumer graph. Parent must decide the intended SFC visibility/refusal scope before any implementation. Do not silently change B8 meanings, introduce persistent storage, or extend filtering to mage/other NPCs. Current task applies no edits, including the six-only seven-byte proposal.",
+    "sources": [
+      {
+        "url": "https://github.com/nabu1979/rs1-complete/blob/85a323498f513f46c1b7cc2cb18aecab162aa469/research/confirmed/SFC_UNIT7_FLAG_ALLOCATION_STATIC_2026-10-03.md",
+        "git_blob_sha": "da2ce5e76431933ffe842967844acca14b79956b"
+      },
+      {
+        "url": "https://github.com/nabu1979/rs1-complete/blob/85a323498f513f46c1b7cc2cb18aecab162aa469/research/confirmed/SFC_UNIT7_PERSISTENCE_RUNTIME_2026-10-03.md",
+        "git_blob_sha": "598bf7719b98727c1738a02aaf445d29ca4962c3"
+      }
+    ]
+  },
+  "native_existing_state_addendum": {
+    "scope": "Read-only exact original/fixture02D0,03F9,03FA,0174, direct known text children, known F9 NPC conditions and existing overlay gate. No general flag-candidate search and no runtime.",
+    "AA_entry": {
+      "file_offset": "0DCDFE",
+      "bytes": "3B AA 82",
+      "meaning": "Unconditional AA|2 before dialogue choice. Native handler00:A632..A65E selectsOR because bit80 is set and passes low nibble2 to original writer00:C7BD. AA is10F2 high nibble; adjacentAB retained.",
+      "handler_span_sha256": "3fdcb55548c26eaa032d5ebfab4d445ac4c4a998575f36f9b11bc287ee981da9"
+    },
+    "original_events_unchanged_in_fixture": [
+      {
+        "event": "02D0",
+        "span": "0DCDFE..0DCFD2 exclusive",
+        "sha256": "4ef1fe7913dbe50d8f80ebf330b621ce2bce4c6b1ce4d526b058e00a073b5fa2",
+        "finding": "Only identified AA update is entry3BAA82, before choice targets00FF/03F9/03FA. Own nonjump tail queues mage7F:7F but has no later AA outcome update."
+      },
+      {
+        "event": "03F9",
+        "span": "0E2531..0E258F exclusive",
+        "sha256": "b46f806a7e847222b2d1299d12f9aa20d10ccbd694db332335e20846aa9d2aa2",
+        "finding": "Queues mage movement, writes47 11 6B 80 to actor06 cursor/movement state, hides mage7F:7F and calls0174; no distinct AA outcome write."
+      },
+      {
+        "event": "03FA",
+        "span": "0E258F..0E25D4 exclusive",
+        "sha256": "b425b44407230059efdf0a24db2da65e527580de6b5e1c10c4ce50ee587cf3de",
+        "finding": "Queues mage7F:7F and calls0174; no distinct AA outcome write."
+      },
+      {
+        "event": "0174",
+        "span": "0D7A58..0D7A5F exclusive",
+        "bytes": "4A2002E2000F01",
+        "finding": "Native player synchronization only; no event-flag update."
+      }
+    ],
+    "AA_is_not_C0": "Official WSC02D0 also sets3BAA82 at entry, before its choice targets00FF/03F9/0406. Target00FF is empty, while later refusal and other resolution branches explicitly setC0=1. Thus the entry AA bit does not itself encode that laterC0 transition.",
+    "known_consumers": "Original SFC F9 Mage/sleepers/other group use00/0F, notAA. Existing Magic overlay gate atfile10E000 testsB8=1 plus stones/capacity, notAA. In these identified consumers there is no established original use ofAA as a C0=0/1-equivalent reload selector.",
+    "conclusion": "B8 alone still merges relevant C0=0/1 cases. In this bounded already-identified event/consumer closure, no source-backed existing original persistent outcome state was established that can supply the missing distinction in its intended use. This is not a claim that all global flags have been exhaustively ruled out. Stop without proposing reuse, new enums, duplicate records, or hooks.",
+    "implementation_status": "No implementation, including six-only filter. Parent policy decision remains required."
+  },
+  "export_provenance": {
+    "private_source_sha256": "7bb4291cc12c9d6208ff96b9e99eeed28f656b3fec4bdced1c5217058faade88",
+    "export": "Facts and source spans only; unselected seven-byte design and unrun acceptance matrix omitted. No ROM/state/filter change."
+  }
+}

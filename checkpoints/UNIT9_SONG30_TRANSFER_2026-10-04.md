@@ -233,3 +233,9 @@ Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragmen
 ## 2026-10-05：元caller後処理の19命令だけを継続
 
 同じ承諾finalから、原版PLD/PLB・向き更新・flags clear・RTSを19命令/64cycles/0frameで確認し、01:BEC9直前へ到達。全WRAM差18FD C0→0だけ、4native writes、B8/B9と他状態は保持。18F0=02D0はID残値、18F6は既に0だったことを分離して記録。normal/-O/親check PASS、追加body run/ROM変更なし。正本はSIX_NPC confirmed最終節と `UNIT9_MAGIC_CALLER_CLEANUP_2026-10-05.json`。field全体静止/拒否/再訪へ外挿せず、B8契約/冒頭effectの判断待ちは維持。
+
+## 2026-10-05：次の作業は拒否契約とeffectの具体scene入力待ち
+
+source照合のみを保存。F9のC0/00 consumerにより、提案前/拒否後を共にB8=1とする現Unit7契約では公式再訪条件をそのまま表せない。AAは02D0選択前にOR2されることまで確認し、既存状態の流用可否は未確定。decline endpointを最終可視結果とせず、event ID残値とvalid flagも区別する。新state/flag/filterは実装せず、契約見直しへの回答を待つ。
+
+WSC冒頭spriteはplayer画面座標起点・resource C8:F69C・単一tile1F6とsource確認。SFC F9の周期tile/palette familyと既知02D0/03F9/03FAからは対応する独立短命spriteの足場が得られなかった。全ROM不存在とはしない。原版SFCの具体scene/操作/直前stateまたは映像位置を待ち、漫然と探索を広げない。既存SIX_NPC confirmed最終節とREVISIT_SOURCE/INITIAL_EFFECT_SOURCEの2026-10-05 JSONを参照。stable・承諾probe・Unit10境界は不変。

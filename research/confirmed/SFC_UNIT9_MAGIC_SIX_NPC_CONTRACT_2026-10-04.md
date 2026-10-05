@@ -380,3 +380,15 @@ native4writeはopcode C0E4→18FD C0→00、C0F7→1444 04→04、C0FA→18FD 00
 証拠 `UNIT9_MAGIC_CALLER_CLEANUP_2026-10-05.json` SHA `5fd6343d50f6467056463dae795bc89164a9b210890a3c0f1fb21d9ae6241f13` とCHECKS JSON。tools4本 `tools/unit9_magic_caller_cleanup/`、run.pyは --rom/--state/--ram/--original/--core/--runner/--workを明示し、capture.luaは兄弟file。check.py --work はprivate preflight/runtime/run資料を読む。normal/-O一致・親再検査PASS。公開はsource/数値metadataのみ、private path付きpreflight/runtime、raw trace/ROM/state/RAM/PNGはlocal保持。最終state SHA `b79900a6c7c5a6bbcdc4c8c116f0751e4391b2fd4ed1194710ea5239959248fc`。
 
 同一ROM/stateのこの後処理だけを閉じた。field loop全体、quiescence、拒否/再訪、Unit7の新state/filter、stable採用/Unit10は主張しない。冒頭effectの対応探索と拒否後の状態契約判断は別残件として保持する。
+
+## 2026-10-05：拒否・再訪の状態対応と冒頭effectのsource境界
+
+追加runtime/ROM変更なしの限定source照合。WSC F9の睡眠07..0CはC0/01（0..1）、awake0D..12・Mage06・別群13..18はC0/00（0のみ）。両loaderの範囲は上位nibbleが下限、下位が上限のinclusive比較で、拒否recordはruntime IDを詰める。公式0406はMageを80:80へ隠して0F01後、0B50F1でC0=1。承諾0407はC0=1を経由せず、全6退出後の0A26CAで2を設定する。現Unit7のB8=1はSheryl完了後の提案前C0=0と拒否後C0=1を畳み込むため、C0/00→B8/00直訳は正当な提案前にもMageを消してしまう。Unit7静的契約§3の「拒否を区別する後続consumer未確認」という前提に対し、F9出現条件が具体的consumerとなる。既存0..3 SAVE/LOAD証拠を否定する結果ではない。
+
+原版SFC02D0入口0DCDFEの3B AA 82は選択前のAA|2。限定した02D0/03F9/03FA/0174には後段の別AA outcome更新を確認できず、同じ入口AA更新を持つWSCではさらにC0を更新する。これだけでAAの利用可能性を一般に否定したり、拒否区別へ流用可能と断定したりしない。他consumer/保存寿命との同等性は未確認。保存されたdecline endpointのB8=1/Mage旧位置は、その後も永続的にMageが残る証明ではない。またevent ID残値とrequest-validは別であり、個別inputのflagを確かめず「pending」と判断しない。新enum/flag流用/6人filterを含む変更は未実装、拒否・再訪の契約見直し回答待ち。
+
+冒頭0407の(07,E1)×8はactor06の姿勢変化ではなくWSC既存8-slot transient sprite生成。originはplayer record EFE9の描画座標F039/F03B。C8:F69Cはsprite-resource pointerであり、初期解析のcallback表現を訂正する。確認したvariant0はtile1F6の単一8×8 sprite、offset(-3,-3)。4tile loadを4frame animationとはしない。実appearance/色は未観測なので光・煙等の名称を確定しない。source条件下でspawn機会1,11,…71、最後のE1完了80、別empty81。effect更新がactorより先で、33更新目に解放する。0F01はparticle寿命を待たず、続く1410は40 eligible interpreter increments。frame/秒への換算やSFC実装の採用はしていない。EE/EFは既存audio dispatch経由、4614は7byte設定までの確認で、音や画面効果の同等性は未検証。
+
+直接足場があるSFC F9の01/61/0E→EF27/F425系列はtile/paletteの周期更新であり、独立位置/速度/age/割当・解放のAPIを確認できない。このfamilyだけを対応候補から除外する。既知原版02D0/03F9/03FAのactor06 queueは02 75 47または02 7F 7F、WSC03F9の0422→0423→0424はCE/台詞geometryで、次の独立sprite sceneの足場は得られなかった。限定したconfirmed/reviewed資料検索の否定結果であり、全ROMにbackendが存在しないという証明ではない。次に必要なのは原版SFCで短命の独立spriteが出る具体scene・操作・直前stateまたは映像位置。入力待ちで探索を止め、新pool/RAM/common hook/asset/NPC-slot流用は選定しない。
+
+source証拠は `UNIT9_MAGIC_REVISIT_SOURCE_2026-10-05.json`（SHA `fb0c6f0c24a937ca085cde3892e48ed306f568a31f2665d8fd65b59fb1bde9b3`）と `UNIT9_MAGIC_INITIAL_EFFECT_SOURCE_2026-10-05.json`（SHA `ade44d1411d67976a498d0190e2ca7bcfede269eefaa83001761506406ad7c07`）。入力identity・source spans/hash・限定結論を保存し、未採用filter案/未実行matrixはexportから除外。元private sourceのhashとexportの訂正点を併記した。stable4f091f…不変、承諾probeの限定性・自然story未完・Unit10別承認を維持する。

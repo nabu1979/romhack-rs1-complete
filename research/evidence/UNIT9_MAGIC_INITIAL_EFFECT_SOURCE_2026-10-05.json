@@ -1,0 +1,651 @@
+{
+  "status": "READ_ONLY_SOURCE_FACTS_NO_RUNTIME_OR_IMPLEMENTATION",
+  "export_provenance": {
+    "initial_source_sha256": "3f7ab9136bf62510c0d9148eb22ad02619a1ad5ed09a631d27237f74cff6532f",
+    "counterpart_source_sha256": "9d63a3eef6b67bc834ea73c6d915f49b2fa7d1184810be68f369b026e088b4d2",
+    "scene_comparison_sha256": "fb4595f1d6404c529f0ecbd3a0a0916c4c23f36e71096daf7be07b7e6307eae9",
+    "correction": "C8:F69C is resource data, correcting the initial callback wording. Initial proposed next probe omitted; bounded comparison is now complete."
+  },
+  "initial_sequence": {
+    "status": "READ_ONLY_INITIAL_MAGE_QUEUE_SOURCE_BOUND_NO_IMPLEMENTATION",
+    "identities": {
+      "original_wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+      "original_sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "queue": {
+      "event": "0407",
+      "record": "04D038",
+      "file_offset": "0A2560",
+      "bytes": "4A061007E107E107E107E107E107E107E107E1",
+      "actor": "06",
+      "payload_length": 16,
+      "payload": "07E107E107E107E107E107E107E107E1",
+      "trailing_00": false,
+      "next": "0A2573:0F01;0A2575:1410"
+    },
+    "scene_order": [
+      "Accepted dialogue ends with12/15 at0A2558..2559.",
+      "0A255A:461201EE storesEE inF189;0A255E:1E0B invokes existing audio dispatch using that value. No new music/audio mapping investigated.",
+      "0A2560:4A0610/(07E1)x8;0A2573:0F01 all-actor queue wait;0A2575:1410 timed wait.",
+      "0A2577..259E removes eight stones26,E0,E1,E2,E3,E4,E6,E9 in that order.",
+      "0A259F:461201EF;0A25A3:1E0B; then461420/1401,461410/1401,461420/1401,461410/1401,461420/1408,461410. 4614 writes the same byte toF0A9..F0AF; no SFC visual equivalent claimed.",
+      "0A25C1:4A0603027F7F;0A25C7:0F01; only then the loss dialogue, six wake sequence,041F,wake/home dialogue,six departures andC0=2. Existing later stages not reinvestigated."
+    ],
+    "semantics": {
+      "07": "WSC383137..38317A makes three calls toF000:47F4 and one to8000:1D64; consumes one queue byte and one eligible actor opportunity. It writes no actor06 coordinates, facing or pose. Effect origin reads global low bytesF039/F03B, not the selected actor record.",
+      "random_and_parameters": "First random byte r1 gives signed velocity CX=-(64+(r1>>2)), i.e.-64..-127 in8.8 coordinates. Second draw is moved intoAH, but the third random-byte helper clearsAH before return; literal dataflow therefore gives x=low(F039)+(signed8(r3)>>5) (addition modulo256), y=low(F03B)-8 (modulo256). This subtle result is static only; no visual claim or inferred actor-centered anchor.",
+      "particle": "Existing WSC eight records at7F00 with stride17hex. Allocator takes first ageFF slot, stores x/y shifted8,velocity,age00,sprite-resource pointerC8:F69C (not executable callback) andattribute11F4; if full it creates nothing, though command and random draws still occur. Updater addsvelocity toY, incrementsage and frees whenage>20hex (33 update calls).",
+      "lifetime": "F4/F9 event initialization enablesF2CE, loads existing source dataC9:D61C and initializes particle pool. Enabled event interpreter entry runs updater before its actor/state dispatch.0F01 has no particle-pool predicate. Event-exit path3849F6 checks all effects drained before clearingF2CE. Replacing this with blocking each particle would change overlap/order.",
+      "E1": "Fetch into active opcode, consume its one low-nibble unit and installtimer08 in the same eligible opportunity, then8 decrement-only opportunities. Nine eligible opportunities total. No implicit00 after finalE1.",
+      "conditional_schedule": "Assuming initially quiescent actor06, no preexisting queue, no busy/service skips, and otheractors not extending0F01:07 attempts at1,11,21,31,41,51,61,71; each followingE1 consumes9; finaldelay completes80; empty acknowledgment81. The next event instruction starts a subsequent interpreter invocation. These are source opportunities, not measured frames/seconds.",
+      "14": "WSC14nn installs -floor(2*nn*75/60) intoF265; each eligible interpreter entry increments once; state07 advances whenzero and returns. Thus1410 has40 increments,1401 has2 and1408 has20. No SFC timing conversion selected."
+    },
+    "existing_SFC_boundary": [
+      "Proven native02 and existing0174 already implement separate final actor06 hide; no reason to change that path.",
+      "Established local countdown arithmetic offers E1=9 pacing and explicit exhausted/empty phases, but its actual E1/actor06 extension is not runtime-tested; existing six-record controller targets07..0C.",
+      "Original NPC low0 handler01:C425 recognizes only02.07 returns without cursor advance and cannot spawn an effect. HighE dispatch isRTS01:C424. Selected01:C397 alone does not implement either07 orE1.",
+      "Native4A copies count plus payload into16-byte actor slots;16 payload bytes overwrite the next slot count. Neither literal queue nor splitting it fixes unsupported07/E1.",
+      "No native SFC particle allocator, matching existing tile, update/lifetime routine or renderer ABI is established by current contracts. The existing actor CPU10/scratch11 preservation proof does not cover an unknown effect helper.",
+      "Pacing could stay scene-local without new persistent RAM. Complete effect parity requires proving/reusing a native effect backend or a new effect implementation; no new common opcode, persistent RAM,common update hook orFF contract is selected/authorized here."
+    ],
+    "source_spans": [
+      {
+        "role": "wsc",
+        "name": "initial_queue_and_wait",
+        "file_start": "0A2560",
+        "file_end_exclusive": "0A2577",
+        "sha256": "6806667542706f7b8aad675b130d07405ca10bee5d62de5e174d3f6a30b2488b"
+      },
+      {
+        "role": "wsc",
+        "name": "bounded_scene_context",
+        "file_start": "0A255A",
+        "file_end_exclusive": "0A25C9",
+        "sha256": "8eda4968a41ac95499176d25640f7d366f0ef9632b461a7cd15c964837c7fb21"
+      },
+      {
+        "role": "wsc",
+        "name": "queue07_handler",
+        "file_start": "383137",
+        "file_end_exclusive": "38317B",
+        "sha256": "d54d71a4cf5a977574c139b070d2d8d10d8ed1c1790d8aba8fcc005346a05fb9"
+      },
+      {
+        "role": "wsc",
+        "name": "random_byte",
+        "file_start": "3F47F4",
+        "file_end_exclusive": "3F480B",
+        "sha256": "1a032049fe28278976b91fb048c030eab8e52190e24bfa0662ab0b7290de220e"
+      },
+      {
+        "role": "wsc",
+        "name": "particle_initialize_allocate_update",
+        "file_start": "381D20",
+        "file_end_exclusive": "381E18",
+        "sha256": "e11354c6c1a8cbe00ed66e0120ccea6bb9746d768cc71bce24c1906495a2af1f"
+      },
+      {
+        "role": "wsc",
+        "name": "map_f4_f9_effect_enable",
+        "file_start": "382797",
+        "file_end_exclusive": "3827DC",
+        "sha256": "75056c2f29f1583e2f30fdf3f9207d211c532579540580320e92897e0b087901"
+      },
+      {
+        "role": "wsc",
+        "name": "effect_update_per_interpreter_entry",
+        "file_start": "3835BB",
+        "file_end_exclusive": "3835FD",
+        "sha256": "d326b2374dbada13475bc23d0c4aa11f7745be524e92b650d5b1687faf5f344e"
+      },
+      {
+        "role": "wsc",
+        "name": "actor_queue_delay_and_fetch",
+        "file_start": "382FD2",
+        "file_end_exclusive": "38309F",
+        "sha256": "bc7b5f88e0f3d8176a6ad1dbf40f538c092c5f36ae47cb1878f09741b384c318"
+      },
+      {
+        "role": "wsc",
+        "name": "queue_tail_and_E_handler",
+        "file_start": "3832C9",
+        "file_end_exclusive": "383420",
+        "sha256": "808624c2e741133988b4da058af65b8c014b012da3d4fb90cff2345c34325a06"
+      },
+      {
+        "role": "wsc",
+        "name": "all_actor_wait",
+        "file_start": "3838F3",
+        "file_end_exclusive": "383961",
+        "sha256": "4fad3965bf4c7f3d7b37079f968a8efdb52993e94cd41ddaed2e510b7ff0a6c1"
+      },
+      {
+        "role": "wsc",
+        "name": "14_wait_install",
+        "file_start": "383DCB",
+        "file_end_exclusive": "383DEA",
+        "sha256": "9e55e1eb2eee04a68a91dbbfe63eba12a1bd21c06deb2d58c01bd56e9e51ba12"
+      },
+      {
+        "role": "wsc",
+        "name": "14_wait_finish",
+        "file_start": "38397F",
+        "file_end_exclusive": "38399D",
+        "sha256": "a3ce8409915228bd8ff863fa465fc182e266ed09604b0cf336900260c0d5a88e"
+      },
+      {
+        "role": "wsc",
+        "name": "end_event_effect_drain",
+        "file_start": "3849F6",
+        "file_end_exclusive": "384A3A",
+        "sha256": "aadfd7694e211428d7d589ff5c11724b75e94401c21c7d8cfc584c3d50d015ac"
+      },
+      {
+        "role": "sfc",
+        "name": "native_queue_writer",
+        "file_start": "0032BA",
+        "file_end_exclusive": "0032FB",
+        "sha256": "89f64b8c1a560a1e5536cf9afd87c698b4c843cecce6f1cd54925b647195f597"
+      },
+      {
+        "role": "sfc",
+        "name": "native_selected_dispatch_and_low0",
+        "file_start": "00C397",
+        "file_end_exclusive": "00C456",
+        "sha256": "9d25ccd0d55c6a194060849c0fba22948d2eddcfe6659f599a880f0abe1cf0bb"
+      }
+    ],
+    "limits": [
+      "Human bounded source interpretation and hash/byte checks; not runtime execution.",
+      "No ROM/repository/controller changes; no six-wake/departure regression reopened.",
+      "No B8/state/refusal/revisit/Unit10 changes or analysis.",
+      "No claim that no native SFC effect facility exists; its equivalent is simply unproven."
+    ]
+  },
+  "counterpart_comparison": {
+    "status": "READ_ONLY_SOURCE_COMPLETE_DIRECT_NATIVE_CANDIDATE_REJECTED_NO_IMPLEMENTATION",
+    "identities": {
+      "wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+      "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "scope": "Initial accepted-Magic queue07 only; original WSC render/asset/origin and directly anchored original SFC field-effect family. No audio/palette scene translation, state/refusal/revisit, Unit10, ROM/repository/controller changes or runtime.",
+    "wsc": {
+      "origin": {
+        "record": "EFE9 player record",
+        "screen_fields": [
+          "F039 = EFE9+50",
+          "F03B = EFE9+52"
+        ],
+        "producer": "3E:3C37 sets SI=EFE9, calls5275; 3E:5455..5519 writes +50/+52 from world +54/+56, cameraE085/E087 and interpolation. NPC loop startsE089 and advances7B, separate from this record.",
+        "effect_input": "queue07 reads the low bytes of these player screen coordinates, not the selected actor06 record. x=low(F039)+(signed8(r3)>>5), modulo256; y=low(F03B)-8, modulo256. Pool promotes these byte positions to8.8 and converts to renderer coordinates with signedSAR8."
+      },
+      "resource_not_callback": "C8:F69C is a ROM sprite-variant resource pointer stored by F000:39FA/3AAD; it is not an executable render callback.",
+      "asset": {
+        "load": "F4/F9 initialization requests C9:D61C at destination tile1F4 via E000:1991. Header dimensions04×01 cause128 tile bytes at09D622..09D6A1 to be copied to7E80..7EFF.",
+        "variants": "C8:F69C has four single-sprite variants. Constructor sets variant0; reviewed07 allocator, updater and renderer do not advance the variant.",
+        "selected": "variant0 is one sprite entry, tileoffset02, source attribute2A02, signed offsets(-3,-3). Combined with object attribute11F4 this writes sprite word3BF6 (tile1F6), using source09D662..09D681.",
+        "visual_limits": "No light/smoke/etc label, color/palette equivalence or runtime appearance claim. Four loaded tiles do not prove four-frame animation."
+      },
+      "state_and_lifecycle": "Existing8 records at0000:7F00, stride17hex; particle x/y/velocity/age plus16-byte linked render object. First ageFF slot is used; full pool drops spawn. Constructor attaches object to existing render list with CX0. 33rd eligible update sets ageFF and removes its render object through F000:3A7E. No actor06 pose/movement is added.",
+      "order_preserved": "Effect update precedes actor processing. Under previously stated quiescent conditions last spawn age0 at opportunity71, age10 at0F01 completion, age11 when1410 is installed. It frees22 updates into the following40-increment wait. Do not extend0F01 to wait for effect exhaustion."
+    },
+    "sfc_candidate": {
+      "original_callsite": "MapF9 pointer18:81F2=F6F0. Record18:F6F0 has flagsEC at+0A and18:F6FE bytes01 61 0E: count1/type61/tile-block0E. Native map initialization loads it; ordinary field loop callsEF27.",
+      "loader": "01:BC5E..BCCF sequentially loads descriptor/phase slots then clears unused descriptors through7. No first-free search or spawn API.",
+      "state": "Eight map animation entries at7E:FF00+2i (descriptor),FF01+2i(phase),FF40+2i(source),FF80+2i(VRAM destination); DP1D round-robin cursor,DP96 slot*2. This is not the allocated7F:FF00..11 patch contract.",
+      "asset": "OriginalF9 tile-block0E selector19:B71C=0C7F selects bank0A asset7F. Original source0A:BDC0..BDFF and0A:BFC0..BFFF populateB580/B780; FF40=B580, FF80=02C0. This is background resource identification only.",
+      "update_render": "01:EF27 services one map descriptor per call. Type61/F425 callsF428 then falls throughF428 again, increments/wraps phase0..7, transforms tile bytes using row-offset and bit-reversal tables, queues64-byte VRAM transfers to02C0/03C0 with DMA4/5 viaF9DE. Existing original background animation must remain live.",
+      "capacity_lifetime_cleanup": "Eight descriptor entries are not eight particles. There are no instanceX/Y, velocity or age fields, finite particle expiration or full-pool behavior in this family. Activity cycles until scene load replaces/clears descriptors.",
+      "dispatch_table": [
+        "0:EF78",
+        "1:F2AD",
+        "2:F2AA",
+        "3:F2A7",
+        "4:EF79",
+        "5:EF79",
+        "6:F425",
+        "7:F5F6",
+        "8:FA4C",
+        "9:FA4C",
+        "A:EF78",
+        "B:F2E8",
+        "C:F2E5",
+        "D:F2E2",
+        "E:EF78",
+        "F:EF78"
+      ],
+      "family_bound": "Reviewed high-nibble dispatch targets are tile shifts/rotations, tile-frame selection, palette cycling, orRTS. No independent positioned OAM particle allocation/update/cleanup path is exposed by this loader/dispatcher family.",
+      "result": "This directly anchored family does not justify representing the WSC independent transient sprite sequence. No global claim that originalSFC lacks another backend."
+    },
+    "remaining_boundary": {
+      "unproven": "An originalSFC field-compatible sprite allocator with per-instance position/motion, finite release, usable existing art, and coexistence with current actors/background. No helperABI, stack/scratch preservation or lifetime proof for that missing backend exists.",
+      "smallest_discriminating_next_source_test": "Use a concrete originalSFC field scene already known to emit short-lived independent sprites as the next anchor; trace only its native event callsite, allocator, sprite resource, update and cleanup. No such second scene/candidate was established by this bounded probe. A separate originalWSC single07 observation can validate actual placement/appearance, but cannot establish anSFC backend.",
+      "approval": "Stop before implementation. Calling an unproven effect helper is not covered by the old selectedC397 CPU10+scratch11/native9+NMI18 proof. If no existing counterpart can be anchored, a newscene-local renderer/state design, newpool/RAM/commonhook or newasset requires an explicit scope decision; none is selected here."
+    },
+    "anchors": [
+      {
+        "role": "wsc",
+        "file_offset": "3E3C37",
+        "bytes": "8D36E9EFE83716"
+      },
+      {
+        "role": "wsc",
+        "file_offset": "3E3C44",
+        "bytes": "8D3689E0"
+      },
+      {
+        "role": "wsc",
+        "file_offset": "3E5466",
+        "bytes": "895C50"
+      },
+      {
+        "role": "wsc",
+        "file_offset": "3E5482",
+        "bytes": "895C52"
+      },
+      {
+        "role": "wsc",
+        "file_offset": "3F3AB4",
+        "bytes": "C6470600"
+      },
+      {
+        "role": "sfc",
+        "file_offset": "0C01F2",
+        "bytes": "F0F6"
+      },
+      {
+        "role": "sfc",
+        "file_offset": "0C76FE",
+        "bytes": "01610E"
+      },
+      {
+        "role": "sfc",
+        "file_offset": "0CB71C",
+        "bytes": "7F0C"
+      }
+    ],
+    "source_spans": [
+      {
+        "role": "wsc",
+        "name": "queue07",
+        "file_start": "383137",
+        "file_end_exclusive": "38317B",
+        "sha256": "d54d71a4cf5a977574c139b070d2d8d10d8ed1c1790d8aba8fcc005346a05fb9"
+      },
+      {
+        "role": "wsc",
+        "name": "pool_initialize_allocate_update",
+        "file_start": "381D20",
+        "file_end_exclusive": "381E18",
+        "sha256": "e11354c6c1a8cbe00ed66e0120ccea6bb9746d768cc71bce24c1906495a2af1f"
+      },
+      {
+        "role": "wsc",
+        "name": "map_effect_resource_load",
+        "file_start": "382797",
+        "file_end_exclusive": "3827DC",
+        "sha256": "75056c2f29f1583e2f30fdf3f9207d211c532579540580320e92897e0b087901"
+      },
+      {
+        "role": "wsc",
+        "name": "graphics_loader",
+        "file_start": "3E1991",
+        "file_end_exclusive": "3E19CE",
+        "sha256": "58334ac1d630587c2ce3f2139ab58587fe687bf5f989d39966027e7ddf203ed0"
+      },
+      {
+        "role": "wsc",
+        "name": "render_object_constructor_and_list_remove",
+        "file_start": "3F39FA",
+        "file_end_exclusive": "3F3AC7",
+        "sha256": "c2d7523555828c1f05c86b0e01560cd4a99b2ef0fa5488848bf1cb4e4c590b0d"
+      },
+      {
+        "role": "wsc",
+        "name": "render_list_to_sprite_entries",
+        "file_start": "3F3AE7",
+        "file_end_exclusive": "3F3C92",
+        "sha256": "2bcfbcad93d184de7d00b99f07343ca800c7b41ae66a85794b240cdba737437a"
+      },
+      {
+        "role": "wsc",
+        "name": "sprite_variants_resource",
+        "file_start": "08F69C",
+        "file_end_exclusive": "08F6BE",
+        "sha256": "27602c85967883813aad0c6118be91eecad00ed15e76c50c8a0d84c8bba723aa"
+      },
+      {
+        "role": "wsc",
+        "name": "four_tiles_resource",
+        "file_start": "09D61C",
+        "file_end_exclusive": "09D6A2",
+        "sha256": "e21b23a03b1bda179a11157d9045a16c155fa10131d5722ddeab9ca9b44b2330"
+      },
+      {
+        "role": "wsc",
+        "name": "selected_tile_1F6",
+        "file_start": "09D662",
+        "file_end_exclusive": "09D682",
+        "sha256": "f2f0a947a7af0ef50a46406fb56aae158cd704887186a24f741aea4b7ef55dee"
+      },
+      {
+        "role": "wsc",
+        "name": "player_and_npc_render_calls",
+        "file_start": "3E3C37",
+        "file_end_exclusive": "3E3C56",
+        "sha256": "738722211bcf780245bf6d7fbc1705025bbb9bf5fbb622d2c893101ec49ba018"
+      },
+      {
+        "role": "wsc",
+        "name": "record_to_screen_coordinates",
+        "file_start": "3E5439",
+        "file_end_exclusive": "3E5536",
+        "sha256": "5ff3b09757f1f36774fe36d3813149e1023d117a5944ebbb29e78bc199f210a9"
+      },
+      {
+        "role": "sfc",
+        "name": "map_descriptor_loader",
+        "file_start": "00BC5E",
+        "file_end_exclusive": "00BCCF",
+        "sha256": "7259c2da92c2bdb93963a7f5c55d3696270f17af4b025cc23bbc267e5b125558"
+      },
+      {
+        "role": "sfc",
+        "name": "source_and_vram_pointer_initializer",
+        "file_start": "00ED55",
+        "file_end_exclusive": "00ED74",
+        "sha256": "ddd9dda819d18d376c959084fbc454ab3dbe7e108eb726962a82fc50b5eef103"
+      },
+      {
+        "role": "sfc",
+        "name": "effect_dispatch_and_table",
+        "file_start": "00EF27",
+        "file_end_exclusive": "00EF79",
+        "sha256": "4ef6039bf6a20811109972580ca4eb40a0dce676bf599549c3858c6e7a0c4c14"
+      },
+      {
+        "role": "sfc",
+        "name": "type61_tile_transform",
+        "file_start": "00F425",
+        "file_end_exclusive": "00F5F6",
+        "sha256": "b00d6d547fcd80ca80280c2b98d236fad515afdd5913791707b9c992d07a8399"
+      },
+      {
+        "role": "sfc",
+        "name": "effect_dma_setup",
+        "file_start": "00F9DE",
+        "file_end_exclusive": "00FA4C",
+        "sha256": "7b76d31c235e40cb0bef573ba20d976bb4f8626959af7e552699ae95430cda07"
+      },
+      {
+        "role": "sfc",
+        "name": "palette_cycle_family",
+        "file_start": "00FA4C",
+        "file_end_exclusive": "00FAB2",
+        "sha256": "ab2bbb88a4a8c8d8ccac6defa9c5ce8d84e9a4fff31267275a1344714a2b7907"
+      },
+      {
+        "role": "sfc",
+        "name": "type61_row_offsets",
+        "file_start": "00FEF8",
+        "file_end_exclusive": "00FF00",
+        "sha256": "3526aa20e2f20055f959e5eee6de68ffe2ee4c779dbbb47516ade0f6308e3d02"
+      },
+      {
+        "role": "sfc",
+        "name": "type61_bit_reversal",
+        "file_start": "00FF00",
+        "file_end_exclusive": "010000",
+        "sha256": "459cb7f92764cf14cedc73ac8441f9632c2f3c921d6548a7f0672d182b2f13f6"
+      },
+      {
+        "role": "sfc",
+        "name": "F9_map_pointer",
+        "file_start": "0C01F2",
+        "file_end_exclusive": "0C01F4",
+        "sha256": "80375a2b01163394f45e6c55e4ea6998c5fee56aa7906aa337d729777fd15618"
+      },
+      {
+        "role": "sfc",
+        "name": "F9_map_record_and_effect_descriptor",
+        "file_start": "0C76F0",
+        "file_end_exclusive": "0C7701",
+        "sha256": "26942037b19e0dbf50d7847280be27bb7f600cf81e5f143881099185466b1fbb"
+      },
+      {
+        "role": "sfc",
+        "name": "F9_tile_block_0E_graphics_selector",
+        "file_start": "0CB71C",
+        "file_end_exclusive": "0CB71E",
+        "sha256": "bde2e56a9ed4dd69b4e7e1dc1c22105e71ec05f45b40d456c8746c23e725f16d"
+      },
+      {
+        "role": "sfc",
+        "name": "native_background_tile_source_low",
+        "file_start": "053DC0",
+        "file_end_exclusive": "053E00",
+        "sha256": "703647c65dcbdf8c39d5399742e68178304adef4c6a2afb540f002f61a8e116d"
+      },
+      {
+        "role": "sfc",
+        "name": "native_background_tile_source_high",
+        "file_start": "053FC0",
+        "file_end_exclusive": "054000",
+        "sha256": "08f5ddec14100cecc9c9c8a19e5e814f2bac3f2bf76a79ac69a3d0f65281f28a"
+      }
+    ],
+    "verification": "Original file hashes, listed byte anchors and complete256-entry bit-reversal table verified by strict checks; source/disassembly interpretation only. No runtime execution."
+  },
+  "known_scene_comparison": {
+    "status": "BOUNDED_COMPARISON_AND_DOCUMENTATION_SEARCH_NO_SECOND_NATIVE_SCENE_ANCHOR",
+    "input_identities": {
+      "wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+      "sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    "scope": "OriginalknownMagic02D0/03F9/03FA event spans; directly referenced sync0174 and WSC03F9 child0422..0424; confirmed/reviewed repository documentation. No broaderROM search, ROM/code edit or runtime.",
+    "events": [
+      {
+        "role": "wsc",
+        "event": "02D0",
+        "file_start": "0B172E",
+        "file_end_exclusive": "0B192A",
+        "sha256": "5564ea5edc615f502128d0f719e920d4b576467a1212c161fd9051a6950760a1",
+        "reviewed_actor_queues": [
+          {
+            "offset": "0B1921",
+            "command": "4A0603027F7F",
+            "payload": "027F7F"
+          }
+        ]
+      },
+      {
+        "role": "wsc",
+        "event": "03F9",
+        "file_start": "0B7144",
+        "file_end_exclusive": "0B71A3",
+        "sha256": "21e88813773d009883c44ce68874c3d7e802748c78fae5c9aa05c667108f4e9e",
+        "reviewed_actor_queues": [
+          {
+            "offset": "0B7147",
+            "command": "4A0603027547",
+            "payload": "027547"
+          },
+          {
+            "offset": "0B7188",
+            "command": "4A0603027F7F",
+            "payload": "027F7F"
+          }
+        ]
+      },
+      {
+        "role": "wsc",
+        "event": "03FA",
+        "file_start": "0B7BD6",
+        "file_end_exclusive": "0B7C1F",
+        "sha256": "870ae0137b071350cf5d2d5ba83abd2360c498b7285258c62fce9a443da649a0",
+        "reviewed_actor_queues": [
+          {
+            "offset": "0B7C03",
+            "command": "4A0603027F7F",
+            "payload": "027F7F"
+          }
+        ]
+      },
+      {
+        "role": "sfc",
+        "event": "02D0",
+        "file_start": "0DCDFE",
+        "file_end_exclusive": "0DCFD2",
+        "sha256": "4ef1fe7913dbe50d8f80ebf330b621ce2bce4c6b1ce4d526b058e00a073b5fa2",
+        "reviewed_actor_queues": [
+          {
+            "offset": "0DCFCC",
+            "command": "4A0603027F7F",
+            "payload": "027F7F"
+          }
+        ]
+      },
+      {
+        "role": "sfc",
+        "event": "03F9",
+        "file_start": "0E2531",
+        "file_end_exclusive": "0E258F",
+        "sha256": "b46f806a7e847222b2d1299d12f9aa20d10ccbd694db332335e20846aa9d2aa2",
+        "reviewed_actor_queues": [
+          {
+            "offset": "0E2534",
+            "command": "4A0603027547",
+            "payload": "027547"
+          },
+          {
+            "offset": "0E2577",
+            "command": "4A0603027F7F",
+            "payload": "027F7F"
+          }
+        ]
+      },
+      {
+        "role": "sfc",
+        "event": "03FA",
+        "file_start": "0E258F",
+        "file_end_exclusive": "0E25D4",
+        "sha256": "b425b44407230059efdf0a24db2da65e527580de6b5e1c10c4ce50ee587cf3de",
+        "reviewed_actor_queues": [
+          {
+            "offset": "0E25BB",
+            "command": "4A0603027F7F",
+            "payload": "027F7F"
+          }
+        ]
+      }
+    ],
+    "direct_WSC_children": [
+      {
+        "event": "0174",
+        "table_offset": "04BBA0",
+        "table_bytes": "98ABCA0007000000",
+        "file_start": "0AAB98",
+        "file_end_exclusive": "0AAB9F",
+        "bytes": "4A2002E2000F01",
+        "sha256": "2c21dc6ea39e6a3e58069e92cb847b1ee0030e89c6dbf6441755012d936cdc4c"
+      },
+      {
+        "event": "0422",
+        "table_offset": "04D110",
+        "table_bytes": "04A8CA000D000000",
+        "file_start": "0AA804",
+        "file_end_exclusive": "0AA811",
+        "bytes": "28CE3304233026130C461302FB",
+        "sha256": "1c3fcd73e3c62a4743fa60921475cacc0759f6a76a2440be36ca0b79df9349ee"
+      },
+      {
+        "event": "0423",
+        "table_offset": "04D118",
+        "table_bytes": "A6A2CB000D000000",
+        "file_start": "0BA2A6",
+        "file_end_exclusive": "0BA2B3",
+        "bytes": "28CE1104243026130C461302FF",
+        "sha256": "8711433a0262619a23912cf56810bbc271854f54a3f2f1b16118c417123d1051"
+      },
+      {
+        "event": "0424",
+        "table_offset": "04D120",
+        "table_bytes": "30ABCA0008000000",
+        "file_start": "0AAB30",
+        "file_end_exclusive": "0AAB38",
+        "bytes": "3024130C461302FD",
+        "sha256": "5288fe44a5477efb7f91b8a777996e3adf71037aba6555ec2009f81087042967"
+      }
+    ],
+    "findings": [
+      "All reviewed4A actor06 payloads in the three known rootevents are02 75 47 or02 7F 7F. They change position/hide through existing02, not the initialaccepted0407 queue07 particle constructor. Their source boundaries andpayload counts are checked; no positive effect claim is based on a raw07 pattern.",
+      "WSC03F9 at0B7147 queues02 75 47, calls0174 then0422. The0422→0423→0424 closure containsCE tests and30/13/4613 settings, not actor07 generation. 0174 is4A20/02 E2 00 followed0F01, the already-established player synchronization.",
+      "NativeSFC03F9 has30 74 whereWSC calls0422. Nativecommand30 at00:C58B..C59F merely stores operandnibbles into1293/1294, then resumes event parsing. WSC30 similarly storesF259/F25A; WSC4613 storesF186/F187. These do not expose a particleallocator.",
+      "Existing1E16 in02D0 was checked separately onWSC:8000:2225..2285 is persistent-field/threshold-loop work, not a07/render-object constructor. Native1E16 routes through00:AF5A→DD7C to existing dataVM; its entire arithmetic subprogram closure was not expanded and is not claimed globally sprite-free.",
+      "No alternate originalSFC field scene with independent temporary sprite allocator/render/cleanup was documented by the boundedconfirmed/reviewed search. Existing sprite references concern normalNPC staging/rendering or the rejectedFF61 family."
+    ],
+    "documentation_search": {
+      "repository_ref": "7e1d301433565170555f010dd7906849b174e412",
+      "confirmed_index_files": 110,
+      "query_terms": [
+        "particle",
+        "sprite",
+        "effect scene",
+        "allocator",
+        "スプライト",
+        "煙"
+      ],
+      "sources": [
+        "https://github.com/nabu1979/rs1-complete/blob/7e1d301433565170555f010dd7906849b174e412/research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md",
+        "https://github.com/nabu1979/rs1-complete/blob/7e1d301433565170555f010dd7906849b174e412/research/confirmed/SFC_UNIT9_MAGIC_STANDING_MATERIAL_2026-10-04.md"
+      ],
+      "limit": "Documentation-search negative, not wholeROM absence proof."
+    },
+    "next_material_needed": "A specific unmodifiedSFC field scene name and action sequence, or a video timecode/pre-effectoriginal save-state showing short-lived independently positioned sprites. That would supply a bounded event/native-entry anchor. If an observation is needed to map it, obtain approval for that singleoriginalROM observation before runtime. No such concrete secondscene was established here.",
+    "boundary": "Stop without implementation or speculative effect labels, no newpool/RAM/commonhook/artwork and no borrowedNPC-slot design. Originalbackground activity remains untouched.",
+    "additional_source_spans": [
+      {
+        "role": "sfc",
+        "name": "event30_writes_nibble_parameters",
+        "file_start": "00458B",
+        "file_end_exclusive": "0045A0",
+        "sha256": "41442d83e57999a6919b20301cac394ab5098b4ed49784b65ea5d3bc7656c829"
+      },
+      {
+        "role": "sfc",
+        "name": "event13_existing_window_path",
+        "file_start": "004666",
+        "file_end_exclusive": "004680",
+        "sha256": "d8d5fc017e08fed723aa161eb373b6259f3aa94d87e723c05eabddc5d49e7535"
+      },
+      {
+        "role": "sfc",
+        "name": "event1E_dispatch_to_existing_VM",
+        "file_start": "002F5A",
+        "file_end_exclusive": "002F68",
+        "sha256": "1e6e91a5612c02a6473d6db619ee8ede20296eae4bfa78ddd4dafd36536f3330"
+      },
+      {
+        "role": "wsc",
+        "name": "event30_writes_parameters",
+        "file_start": "383FF3",
+        "file_end_exclusive": "38400F",
+        "sha256": "0f37e0d17dabe9bc60a5f11e4a997c4bed8785d8d6041c6beabfb4261d7b2102"
+      },
+      {
+        "role": "wsc",
+        "name": "event4613_writes_parameters",
+        "file_start": "3843C3",
+        "file_end_exclusive": "384400",
+        "sha256": "7d795f022fed742484c918c940c0bad5663b1ae8decc11ae08cca2f356a59f4b"
+      },
+      {
+        "role": "wsc",
+        "name": "event1E16_selected_handler",
+        "file_start": "382225",
+        "file_end_exclusive": "382286",
+        "sha256": "cff6af7fe8dbd8c6c204f48e01b5c0ff4f8de2b3208caf68a8e4a794664b60fd"
+      }
+    ]
+  }
+}
