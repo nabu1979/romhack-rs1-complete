@@ -325,3 +325,9 @@ d14ee70…上で旧人工B8=2乗船stateのnative frame復帰を確認し、海�
 現候補d14ee70…をcold bootし、旧native SAVEのSRAM c229ae82…を変更せずLOAD。638frame/exit0/診断0、preview3/actual1、map側loader1/menu刷新0。正しいD1C0 MVNから512bytesがstaging RAMとVRAMへ届き、原版素材と一致した。SRAM不変、試験側RAM/VRAM/PC操作・新warp・旧MSS復元なし。旧D1C1 watchの訂正と35artifact/normal/-O/親checker一致をF9_NATIVE_LOAD JSON・既存confirmed・portable tools3本へ保存。
 
 画像供給の必要条件は閉じたが、入力は6人演出実装前の人工B8=2保存なので人物の再訪表示PASSではない。最新の実承諾・6人退出後stateから通常field/menu/SAVE/LOADへ人物状態がどう伝播するかを次に切り分ける。新flag/filterは実装せず、Unit7の判断待ちとUnit10別承認、自然story/最終回帰は維持する。
+
+## 2026-10-05：現sceneの退出済み人物はnative SAVE/LOADでも非表示
+
+実承諾・6人退出後の同版endpointから、通常field→native SAVE→menu帰還→reset/title LOADを一回実行。1537frame/exit0で8080座標・B8/B9=2D・空袋・scope0が維持され、最終field画像でも6人は不在。旧prototype保存の寝た6人とは入力来歴が異なる。新SRAM3a98683e…はSAVE後から不変、slot2/3も保持。30診断は旧stage2 target/originalログと全byte一致し、診断なし/原因解消とはしない。
+
+LOADは原版kind68/event02A8へ戻してもrestore条件で座標を保持するため、このPASSはfresh-map filterの成立ではない。raw record-loaderラベルと途中fieldラベルの誤解をsource照合で訂正し、ACCEPTED_SAVE JSON/既存confirmed/toolsへ入力・再現・限界を記録する。環境固定pathを除いた公開sourceは実行後のportable整理で、native再走を意味しない。次の中心課題はUnit7拒否/再訪条件と人物filterの保留判断。自然map間story・必要な最終回帰・stable採用/Unit10は未完として保持する。

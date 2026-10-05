@@ -1,0 +1,607 @@
+{
+  "status": "BOUNDED_CURRENT_SCENE_SAVE_LOAD_HIDDEN_COORDINATES_PASS",
+  "runtime": {
+    "result": "PASS_CURRENT_ACCEPTED_SIX_SAVE_LOAD",
+    "phase": "field_after_load",
+    "frames": 1537,
+    "saves": 1,
+    "save_returns": 1,
+    "loads": 10,
+    "load_returns": 10,
+    "title_loads": 4,
+    "reset_requested": true,
+    "actual_load_frame": 1357,
+    "menu_return_frame": 783,
+    "stable_frames": 109,
+    "first_visible_frame": -1,
+    "visible_original_six": 0,
+    "map_calls": 1,
+    "record_loads": 2,
+    "menu_calls": 1,
+    "sram_writes": 5094,
+    "flag_writes": 6,
+    "observer_game_writes": 0,
+    "map": 4345,
+    "position": 19061,
+    "B8B9": 45,
+    "scope": 0,
+    "depth": 0,
+    "mode": 0
+  },
+  "inputs": {
+    "rom": {
+      "sha256": "d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134",
+      "bytes": 2097152
+    },
+    "state": {
+      "sha256": "150e55334aeef547945f802d2cf717f6114a4169018156f4167f9d768a3c7843",
+      "bytes": 114085
+    },
+    "ram": {
+      "sha256": "842910f56c9aafa93cb3faf3eb12a2c875a4b25c6b7a908d775e67b5de05bd0b",
+      "bytes": 131072
+    },
+    "boundaries": {
+      "sha256": "3a9df2b481bcc84cb65cb27c78b3d385299c6e0691d80255b922512dd2382197",
+      "bytes": 27571
+    },
+    "capture": {
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "bytes": 800
+    },
+    "core": {
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+      "bytes": 61865984
+    },
+    "runner": {
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+      "bytes": 23544
+    },
+    "original": {
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "bytes": 1048576
+    }
+  },
+  "executed_source": {
+    "observer.lua": "ba2a048d3f515e2afbf715f3c6e690e255e5a47224c484024466e42c88bd8645",
+    "job.lua": "858f3b6692496a530bf2896969b3c602a69db1e0f4e42f4434b36b17bd2c4ad9",
+    "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+  },
+  "caps": {
+    "frames": 1700,
+    "initial_field": 120,
+    "stable_field_frames": 30,
+    "reset_frame": 900,
+    "post_load_frames": 180,
+    "runner_seconds": 240,
+    "process_seconds": 250
+  },
+  "saved_sram_sha256": "3a98683e77af1df6eeee41112f1b25b48768c8869e5cdf06e8a4b46cbf7304a7",
+  "slot1_checksum": "6EDD",
+  "slot1_terminator": "CDCD",
+  "selected_slot_changes": 102,
+  "persistent_block_exact": true,
+  "unselected_slots_unchanged": true,
+  "source": [
+    {
+      "file_start": "000850",
+      "file_end": "000853",
+      "sha256": "23781fcb88895ee4e0d3333f535893ccf32820720422f474b0b1b330820b634e",
+      "meaning": "Native SRAM-to-WRAM MVN instruction at00:8850; write callback reports following00:8853."
+    },
+    {
+      "file_start": "00CFBD",
+      "file_end": "00CFD5",
+      "sha256": "d0167b37fc7baecccbcd041f01201a09a3e42fb70c8339af11c6d6cc647c64f1",
+      "meaning": "Full-record DP80 test and BMI skip of native coordinate stores."
+    },
+    {
+      "file_start": "00D0BF",
+      "file_end": "00D0D8",
+      "sha256": "5b265add31aee461f5b32bdaa339cbb70157f3ea347c516de4666349b9855613",
+      "meaning": "Compressed FE-record DP80 test and BMI skip of native coordinate stores."
+    },
+    {
+      "file_start": "00CF0D",
+      "file_end": "00CF23",
+      "sha256": "4e810689eaf1d8466bfc627b128ad2b0f0f17c67156f58e2117a1615ae6100c0",
+      "meaning": "CF0D is common stream entry; CF1B is the FF terminator path, not a second reload."
+    },
+    {
+      "file_start": "0C770C",
+      "file_end": "0C7729",
+      "sha256": "8dc9ab9cdabc67abb587ff9ccee08ed796f27fe72bee1a397b525c89a0ee12b9",
+      "meaning": "Original six universal00/0F and FE0F map records remain unfiltered."
+    }
+  ],
+  "stages": {
+    "field_before_save": {
+      "actors": [
+        {
+          "actor": 6,
+          "xy": "7F7F",
+          "settings": 4,
+          "kind": 9,
+          "event": 720
+        },
+        {
+          "actor": 7,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 8,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 9,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 10,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 11,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 12,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        }
+      ],
+      "map": "10F9",
+      "position": "754A",
+      "B8B9": "2D"
+    },
+    "field_after_menu": {
+      "actors": [
+        {
+          "actor": 6,
+          "xy": "7F7F",
+          "settings": 4,
+          "kind": 9,
+          "event": 720
+        },
+        {
+          "actor": 7,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 8,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 9,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 10,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 11,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        },
+        {
+          "actor": 12,
+          "xy": "8080",
+          "settings": 8,
+          "kind": 10,
+          "event": 255
+        }
+      ],
+      "map": "10F9",
+      "position": "754A",
+      "B8B9": "2D"
+    },
+    "actual_load_return": {
+      "actors": [
+        {
+          "actor": 6,
+          "xy": "7F7F",
+          "settings": 0,
+          "kind": 0,
+          "event": 0
+        },
+        {
+          "actor": 7,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 0,
+          "event": 0
+        },
+        {
+          "actor": 8,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 0,
+          "event": 0
+        },
+        {
+          "actor": 9,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 0,
+          "event": 0
+        },
+        {
+          "actor": 10,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 0,
+          "event": 0
+        },
+        {
+          "actor": 11,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 0,
+          "event": 0
+        },
+        {
+          "actor": 12,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 0,
+          "event": 0
+        }
+      ],
+      "map": "0000",
+      "position": "754A",
+      "B8B9": "2D"
+    },
+    "load_field_return": {
+      "actors": [
+        {
+          "actor": 6,
+          "xy": "7F7F",
+          "settings": 4,
+          "kind": 9,
+          "event": 720
+        },
+        {
+          "actor": 7,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 8,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 9,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 10,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 11,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 12,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        }
+      ],
+      "map": "10F9",
+      "position": "754A",
+      "B8B9": "2D"
+    },
+    "final": {
+      "actors": [
+        {
+          "actor": 6,
+          "xy": "7F7F",
+          "settings": 4,
+          "kind": 9,
+          "event": 720
+        },
+        {
+          "actor": 7,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 8,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 9,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 10,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 11,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        },
+        {
+          "actor": 12,
+          "xy": "8080",
+          "settings": 0,
+          "kind": 104,
+          "event": 680
+        }
+      ],
+      "map": "10F9",
+      "position": "754A",
+      "B8B9": "2D"
+    }
+  },
+  "stage_frames": {
+    "RESTORED_CURRENT_SCENE": 0,
+    "NATIVE_CALLER_EPILOGUE_RETURN": 0,
+    "STABLE_FIELD_BEFORE_SAVE": 120,
+    "SAVE_ENTRY": 607,
+    "SAVE_RETURN": 609,
+    "FIELD_RETURN_AFTER_MENU": 783,
+    "MENU_GFX_CALL": 784,
+    "STABLE_FIELD_AFTER_MENU": 900,
+    "CONSOLE_RESET_REQUEST": 900,
+    "LOAD_10_ENTRY": 1356,
+    "LOAD_10_RETURN": 1357,
+    "NATIVE_RECORD_LOADER_FRESH": 1428,
+    "NATIVE_RECORD_LOADER_RESTORE": 1428,
+    "MAP_GFX_CALL": 1428,
+    "PASS_CURRENT_ACCEPTED_SIX_SAVE_LOAD": 1537
+  },
+  "diagnostics": {
+    "count": 30,
+    "addresses_in_order": [
+      "001760",
+      "001761",
+      "7EA472",
+      "7EA473",
+      "7EA474",
+      "7EA475",
+      "7EA476",
+      "7EA477",
+      "7EA478",
+      "7EA479",
+      "7EA47A",
+      "7EA47B",
+      "7EA47C",
+      "7EA47D",
+      "7EA47E",
+      "7EA47F",
+      "7EA4D2",
+      "7EA4D3",
+      "7EA4D4",
+      "7EA4D5",
+      "7EA4D6",
+      "7EA4D7",
+      "7EA4D8",
+      "7EA4D9",
+      "7EA4DA",
+      "7EA4DB",
+      "7EA4DC",
+      "7EA4DD",
+      "7EA4DE",
+      "7EA4DF"
+    ],
+    "historical_comparison": [
+      {
+        "name": "old_slot1_target",
+        "sha256": "02c58be2580d7be2ec74a4d9766b7dd6d99b4f8ef15ded0bba9652ab1c44e30c",
+        "bytes": 1230,
+        "count": 30,
+        "addresses_in_order": [
+          "001760",
+          "001761",
+          "7EA472",
+          "7EA473",
+          "7EA474",
+          "7EA475",
+          "7EA476",
+          "7EA477",
+          "7EA478",
+          "7EA479",
+          "7EA47A",
+          "7EA47B",
+          "7EA47C",
+          "7EA47D",
+          "7EA47E",
+          "7EA47F",
+          "7EA4D2",
+          "7EA4D3",
+          "7EA4D4",
+          "7EA4D5",
+          "7EA4D6",
+          "7EA4D7",
+          "7EA4D8",
+          "7EA4D9",
+          "7EA4DA",
+          "7EA4DB",
+          "7EA4DC",
+          "7EA4DD",
+          "7EA4DE",
+          "7EA4DF"
+        ],
+        "same_address_order": true,
+        "byte_identical_log": true
+      },
+      {
+        "name": "old_slot1_original",
+        "sha256": "02c58be2580d7be2ec74a4d9766b7dd6d99b4f8ef15ded0bba9652ab1c44e30c",
+        "bytes": 1230,
+        "count": 30,
+        "addresses_in_order": [
+          "001760",
+          "001761",
+          "7EA472",
+          "7EA473",
+          "7EA474",
+          "7EA475",
+          "7EA476",
+          "7EA477",
+          "7EA478",
+          "7EA479",
+          "7EA47A",
+          "7EA47B",
+          "7EA47C",
+          "7EA47D",
+          "7EA47E",
+          "7EA47F",
+          "7EA4D2",
+          "7EA4D3",
+          "7EA4D4",
+          "7EA4D5",
+          "7EA4D6",
+          "7EA4D7",
+          "7EA4D8",
+          "7EA4D9",
+          "7EA4DA",
+          "7EA4DB",
+          "7EA4DC",
+          "7EA4DD",
+          "7EA4DE",
+          "7EA4DF"
+        ],
+        "same_address_order": true,
+        "byte_identical_log": true
+      },
+      {
+        "name": "canonical_reset_load",
+        "sha256": "0f847126f50e604d9b1f14738e831df44444ca3c64e3147617c76fc61c7d1fc5",
+        "bytes": 656,
+        "count": 16,
+        "addresses_in_order": [
+          "001760",
+          "001761",
+          "7EA4E2",
+          "7EA4E3",
+          "7EA4E4",
+          "7EA4E5",
+          "7EA4E6",
+          "7EA4E7",
+          "7EA4E8",
+          "7EA4E9",
+          "7EA4EA",
+          "7EA4EB",
+          "7EA4EC",
+          "7EA4ED",
+          "7EA4EE",
+          "7EA4EF"
+        ],
+        "same_address_order": false,
+        "byte_identical_log": false
+      }
+    ],
+    "interpretation": "Two historical SAVE logs match byte-for-byte; this does not establish a shared cause. Canonical reset-load differs. No additional runtime diagnostic investigation."
+  },
+  "artifacts": {
+    "entry.ram": "842910f56c9aafa93cb3faf3eb12a2c875a4b25c6b7a908d775e67b5de05bd0b",
+    "caller_return.ram": "0f6015174b57ed74e202d437f776c4eccb0bf05f6832784e93c594a01fc10c6d",
+    "field_before_save.png": "7ec700757bf5b24904385ea91c5339067ef15e4ed87a194b5c01e35829228f3c",
+    "field_before_save.ram": "38d833556ca59c66561e8c780625897aa74e6f962ed2d0267c4238668761f8c1",
+    "save_entry.ram": "3eb21ae084bd46c3b5933e7bfae17a738af2a8b03c6701fcc376f10fbdc56b2d",
+    "save_return.sram": "3a98683e77af1df6eeee41112f1b25b48768c8869e5cdf06e8a4b46cbf7304a7",
+    "field_after_menu.png": "4606a357562322b69392ad9391f93b0071a0e4553b90a37cc48013cbdc0bb5ea",
+    "field_after_menu.ram": "79c34122beef3f5c2df95f2c8283e939fea81aab62325d68b1c97fcc3955b618",
+    "actual_load_return.ram": "3f7aa467ca2d91375533032eebc68737fc781b69641d118bd61faa654c20a1dd",
+    "load_field_return.ram": "d39b7922c351810ec147b5313bb997e1d22d0c866b0ffa0b12c44076294ecc00",
+    "final.png": "05b7d62efaec448b4b1964d86dae7c992b053fa2af1e1521eadba43c5c246cb0",
+    "final.ram": "c0ac83bdb568b6e19565d35d8fde698f34032f44ea708bf0f63f7149a688a2f9",
+    "final.mss": "6a048ee74b5e6fed703ef74c56921101a042459cc6d2e2e695c9eb6ec2cf33ad",
+    "final.sram": "3a98683e77af1df6eeee41112f1b25b48768c8869e5cdf06e8a4b46cbf7304a7",
+    "trace.tsv": "24ae50039e0c8e7dace3bb502981034e34a490d22c1b42da76915a6fe5129386",
+    "actor_writes.tsv": "f81532eae88de9ea8122e75207b052d20d26b092b4c983302e7f4c1a0b7bad96",
+    "sram_writes.tsv": "2a4834f72d5b27cd1bc671e39ec28f76df4bc9425de862ee077dd723b5ff1379",
+    "stdout.log": "02c58be2580d7be2ec74a4d9766b7dd6d99b4f8ef15ded0bba9652ab1c44e30c",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "interpretation": "New native SAVE from the latest six-departure endpoint preserves8080 actor coordinates through menu return and title LOAD. Native LOAD reconstructs original sleeper definitions while retaining saved hidden coordinates. This is saved-state continuation, not proof of fresh-map flag filtering.",
+  "limits": [
+    "Historical130-write/Y/B entry lineage remains; this is not a new-game story path.",
+    "The current ROM still has universal original six map records; no Unit7/refusal/new flag/filter edits.",
+    "Trace labels NATIVE_RECORD_LOADER_FRESH and NATIVE_RECORD_LOADER_RESTORE name common entryCF0D and terminatorCF1B. record_loads2 is two observation points in one loader pass, not two map reloads.",
+    "FIELD_RETURN_AFTER_LOAD at1429 is data/context readiness during graphics MVN; final1537 at00:893E and its screenshot are the settled field evidence.",
+    "The actor-write journal retains matching raw callback addresses only and is not a complete mirror-normalized game-write audit. Saved RAM, native source and exact actualLOAD coordinate writes establish the stated result.",
+    "30 uninitialized-read diagnostics remain; no diagnostic-free/global regression claim.",
+    "No adjacent-map entry, route walking, Unit9 completion, stable fixture adoption, or Unit10 approval."
+  ],
+  "checker_source_sha256": "023bc186e629c4f570f72082c9eeca131903431fd11afeb8f29177ab992ecb1e",
+  "post_run_portability": {
+    "description": "Only wrapper/checker portability changed after the completed native run. Observer/config/helper and all historical runtime artifacts remain unchanged.",
+    "additional_native_runs": 0,
+    "historical_private_evidence_sha256": "49389fb2709a1807479e33d9e0bdeec0e8c6e53312ef8df75fe32e407abc1ac2",
+    "historical_run_manifest_sha256": "a6670389fbd3188d10c0d16172a549afa85dcc130de403ed0e6c843f3fdad73d",
+    "prepared_only": true,
+    "prepared_rom_observer_helper_identical": true,
+    "config_output_path_only_normalization": true,
+    "normalized_config_sha256": "69fd4cda625f223d7604dc74c79ae9d13a350e6aa159c285dfb4b183b3f44c58",
+    "portable_tools": {
+      "run.py": "74a8c0c768a4d39ed509a8bbfe37f5bc769b5e49cc7469c929c75c8db4a629e6",
+      "check.py": "023bc186e629c4f570f72082c9eeca131903431fd11afeb8f29177ab992ecb1e",
+      "observer.lua": "ba2a048d3f515e2afbf715f3c6e690e255e5a47224c484024466e42c88bd8645"
+    }
+  }
+}

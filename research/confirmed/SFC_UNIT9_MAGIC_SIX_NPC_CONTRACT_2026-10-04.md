@@ -590,3 +590,19 @@ preview3件（307〜310）と実LOAD1件（457→458）を区別し、実LOAD後
 `UNIT9_MAGIC_F9_NATIVE_LOAD_2026-10-05.json` SHA `3ef534573e866fc047f18ff62a3f8796f2b334f2a7b50b5abd0a3f31a5f7b0b1`、35 artifact hashes、normal/-O/親保存checker一致。tools/unit9_magic_f9_load/のrun.pyは --rom/--sram/--original/--capture/--core/--runner/--out を指定し --prepare-only 後に --prepared-run で一度実行、check.py --run/--output は保存検査。上限750frames/120秒を固定し、延長/再実行なし。READMEのcurrent statusだけを最新限定成果へ更新し、履歴はここに保持する。
 
 このPASSは「既存保存からのnative F9再構築が必要なstanding素材を供給する」という条件に限る。旧SRAMの寝た6人/Mageの表示を正しい再訪仕様とはしない。一方、その古い保存画像だけで最新の実退出後SAVEも人物復活すると断定しない。次の未確認は最新承諾endpointの通常field/menu/SAVE/LOADでの人物状態伝播。Unit7拒否/再訪filterの変更、自然story/隣接map入口、stable採用、Unit10は別境界のまま。
+
+## 2026-10-05：最新の6人退出後stateからnative SAVE→LOAD
+
+旧保存での寝た6人の表示と区別するため、現在d14ee70…候補の実承諾・剥奪cue・6人起床/退出済みendpointから一回だけ継続した。same-ROM MSS SHA `150e55334aeef547945f802d2cf717f6114a4169018156f4167f9d768a3c7843`、RAM SHA `842910f56c9aafa93cb3faf3eb12a2c875a4b25c6b7a908d775e67b5de05bd0b`。元の130write/Y/B初期化の人工lineageは維持するが、今回のROM変更・試験側ゲームRAM write・新warp・歩行は0。原版caller epilogueから01:BEC9へ戻り、18FD C0→00だけの差を確認。120framesの無入力fieldで6人の8080座標とB8/B9=2Dを保持した。
+
+native slot1 SAVEは607→609に一回、menu preview LOAD6回は一時WRAM交換として別計数。B/Bで783にmenuを抜け、784の01:C170 graphics刷新後も900まで6人は非表示だった。900にreset一回、title preview3回、actual LOAD1356→1357、以後180framesで計1537まで実行。LOADで新SRAM0800..09FBがWRAM1000..11FBへ一致し、座標12bytesを00→80へ戻す原版MVN00:8850を確認（write callbackのPC8853は次命令）。最終00:893EのfieldでF9/75:4A/B8B9=2D、scope/depth/mode0、空袋・六人不在を画像とRAMで確認した。上限1700frames/240秒、追加runなし。
+
+重要なのは保存座標の維持である。LOAD後の人物定義は原版settings00/kind68/event02A8へ戻るが、8080座標で表示されない。原版full-record01:CFBD/compressed-FE01:D0BFのDP80/BMIはrestore条件で座標書込みを飛ばす。実捕捉1880=82と結果が整合するが、そのbranch自体を別途instrumentしたとはしない。F9元6recordの00/0F無条件定義は不変なので、fresh-mapのWSC C0=2除外条件が成立した証拠ではない。
+
+raw observerのCF0D「FRESH」/CF1B「RESTORE」は同じrecord passの入口とFF終端を誤って命名したもの。record_loads=2は二回reloadではなく一passの二観測点として訂正した。1429のfieldラベルもgraphics MVN途中なので、安定fieldの根拠は1537のCPU/画像とする。write journalは記録されたaddress範囲だけで、mirrorを全正規化した監査ではない。
+
+新8192byte SRAM SHA `3a98683e77af1df6eeee41112f1b25b48768c8869e5cdf06e8a4b46cbf7304a7`、slot1 checksum6EDD/terminatorCDCD。5094 native writesは607..609だけ、slot2/3は不変。SAVE直後・以後のcapture・最終backing fileがbyte一致し、元private入力は上書きしていない。exit0だが未初期化read30件を保持する。log全byte/SHA `02c58be2580d7be2ec74a4d9766b7dd6d99b4f8ef15ded0bba9652ab1c44e30c` は歴史的stage2_slot1_target/originalと一致。canonical active-resetの16件とは異なる系列で、共通原因やdiagnostic-freeとは主張しない。
+
+`UNIT9_MAGIC_ACCEPTED_SAVE_2026-10-05.json` SHA `5b851add58dffee99d9876c171e5c3b34e3e8509bad7b5e4e54ddec948fbbf43`、normal/-O/親保存checker一致。tools/unit9_magic_accepted_save/3本は、実行後にwrapper/checkerの環境固定pathを明示CLIへ整理した公開版。run1のobserver/config/helper・runtime artifactと旧private evidence49389fb2…は不変で、別directoryのprepare-onlyがROM/observer/helperと出力先だけ正規化したconfigを再現することを検査した。追加native実行0。check.pyは --run/--prepared/--historical-evidence/--old-slot1-target-log/--old-slot1-original-log/--canonical-reset-load-log/--output を指定し、他のprivate inputを別配置にする場合も個別CLIで明示する。
+
+現在sceneからの通常SAVE/menu復帰/title LOADでの非表示維持を限定確認したが、隣接mapからの再入場、拒否と承諾を分けるpersistent条件、自然story、最終回帰は未解決。新flag/filter実装は行わず、Unit7の保留判断とUnit10別承認、stable不変を維持する。
