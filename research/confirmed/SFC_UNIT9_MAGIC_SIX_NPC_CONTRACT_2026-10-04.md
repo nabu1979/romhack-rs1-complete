@@ -670,3 +670,17 @@ runtimeは同じ旧拒否後state bd8cdd63…/RAM11f59034…から各一回、�
 raw85の青い見た目や高bitを壁の根拠にせず、tile&7Fのdescriptorとnative01:8C6Fの高bit処理を区別した。後者のrequest/plane進行、座標event、部屋外の二通路の合流は未証明。これは静的な地形/占有graphであり通常到達runtimeではない。既存FOUR_DIRECTIONS証拠に図・31歩・source spans・停止境界を保持し、全map到達不能や上側PASSとはせず、追加runtime/ROM/state変更0で区切る。
 
 同時に現4a77…候補のSFC file0EDC80+5×itemIDを原版WSC1D5070からの10recordと照合し、E0..E9の全50bytes一致を確認。既に採用されたE8と他6定義のcontrol bitは現在candidateにも残っている。新たな変更・効果計算の再実験・一般的な回帰PASSではない。
+
+## 2026-10-05：共有dispatchの原版・シェリル接点だけを限定回帰
+
+4方向化が動かした21:E100→旧23:E100/新23:FDA0→21:DD00→21:D200→21:E800→21:BC00の委譲を、前候補dffec46b…と現4a77a19e…で比較した。継承されたdelegateとnative hookはbyte不変。元mapAA approach_targetのMSS0ece419c…/RAM989fd2ff…をpinし、元の06CD warp/七石setupという歴史的来歴を明示。今回の観測側RAM/CPU書換えは0。
+
+原版nearest controlは通常right入力でactor0B/kind45/event0206へ47fに接触し、原版上段選択00から137fに戻り、60f後の197fで停止。各3回の共有chain・26境界のframe/CPU/slot/live stackが一致し、7個の全128KiB WRAMも一致。各wrapperの7byte退避以外のchain内writeはなく、pair間の使用済みstack差も0。金銭/持物/加入の後段へ入らず、bag/進行/partyを保持した。
+
+初回parentは「原版NPCに選択なし」という観測器の誤条件で107fにFAIL。原版1B:9EB2の19 00FF 00FFとevent00FF=1Aにより、index0はreturnへ進むことを確認し、exact slot/index/countだけを許可する一回の訂正再試行を行った。旧FAIL/実行sourceを保持した。未実行のシェリル拒否に対する過剰禁止も、phase01の報酬guard A=0復帰・store未到達を条件に訂正。
+
+そのシェリルparent拒否は215f接触→285f選択→307f下段01→317f帰還したが、共有chain到達0のため377fの観測器終端条件でFAIL。22:BA4Aの19 00FF 0403 10 15 11 15をsource照合し、下段はinline closeへ進む非影響経路と判明した。83byte rootは歴史入力/前候補/現候補で一致。現候補での同じ拒否runは実行せず、このFAILを共有入口PASSへ読み替えない。
+
+必要な接点は上段0403なので、この実行から自然取得したchoice_wait MSS fe70b691…/RAM d1360aaa…（PC00:BADA/SP1F00/scope5A01）を互換入口に使った。保存時点まで共有dispatch未通過、00:BADA・native19・rootとlive stackの参照codeが不変と確認し、通常Aを既存wait+22..23に入力。両候補とも22fで22:BA4D/0403→全delegate境界→21:BC00実行前へ停止した。40f/25秒runner/30秒外側上限で各一回。戦闘02:8000・報酬store到達0、全境界frame/CPU/slot/live stackとsetup/entry/final全WRAMがpair一致、診断0。各run内の使用済みstack5bytesは既存4wrapperの7byte push/popに対応する全値を記録し、pair間差0と区別した。
+
+証拠は `UNIT9_SHARED_ENTRY_REGRESSION_2026-10-05.json`（SHA `4a2490419d1d62fe9e7c95b353864bb82c0b5a05e2f087f87afa1ae77ad3c482`）、再現sourceはtools/unit9_shared_entry_regression/。portable整理は実行後のpath引数化とCLI対象限定で、observer/helperは実行版とbyte一致、追加native実行なし。保存checkerと親側比較は両pair一致。原版会話とSheryl phase5A01のこの接点に限る結果で、全戦闘/報酬/すべての状態/Unit9全体の回帰証明ではない。旧2FAILと元入力の人工来歴を保持し、追加case・ROM変更・stable採用・Unit10は行っていない。

@@ -1,0 +1,1153 @@
+{
+  "status": "BOUNDED_AFFECTED_SHARED_ENTRY_PAIRS_PASS",
+  "date": "2026-10-05",
+  "source_commit": "3537c817209f31bb0c4fde80025d9791915fcb62",
+  "scope": "Only newly affected shared private-dispatch contacts; native ordinary dialogue and Sheryl phase01 upper-choice delegation. No full matrix replay.",
+  "ROMs": {
+    "parent": {
+      "bytes": 2097152,
+      "sha256": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c"
+    },
+    "current": {
+      "bytes": 2097152,
+      "sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0"
+    },
+    "old_rom": {
+      "bytes": 2097152,
+      "sha256": "893aedc65da13209fe42df3b2289333d32dc5034245fa043b1e6a16f6b5c1608"
+    }
+  },
+  "unchanged_stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "common_hooks_unchanged": [
+    "file002172",
+    "file00201A"
+  ],
+  "dispatch_change": "21:E100 JML23:E100 \u2192 JML23:FDA0; old23:E100 is not executed by current",
+  "new_ROM_builds": 0,
+  "new_common_hooks": 0,
+  "new_persistent_RAM": 0,
+  "observer_RAM_CPU_writes": 0,
+  "native_launches": 6,
+  "bounded_results": {
+    "native_nearest": {
+      "status": "PASS_PAIRED_SHARED_ENTRY",
+      "contact_frame": 47,
+      "upper_choice_frame": 107,
+      "return_frame": 137,
+      "completion_frame": 197,
+      "chains_per_ROM": 3,
+      "aligned_boundaries": 26,
+      "all_boundary_frame_CPU_slot_live_stack_equal_except_bridge_PC": true,
+      "all7_full_RAM_capture_pairs_equal": true,
+      "paired_used_stack_differences": {
+        "chain_entry": [],
+        "chain_exit": [],
+        "final": [],
+        "native_dialogue": [],
+        "npc_call": [],
+        "npc_return": [],
+        "setup": []
+      },
+      "fixed_caps": {
+        "frames": 600,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      }
+    },
+    "sheryl_shared_boundary": {
+      "status": "PASS_PAIRED_SHERYL_SHARED_BOUNDARY",
+      "ordinary_A_frames": [
+        22,
+        23
+      ],
+      "completion_frame": 22,
+      "source": "22:BA4D/0403,scope5A01",
+      "stop": "21:BC00 before first instruction executes",
+      "chain": [
+        "21:E100",
+        "23:E100(parent)/23:FDA0(current)",
+        "21:DD00",
+        "21:D200",
+        "21:E800",
+        "21:BC00"
+      ],
+      "all_boundary_frame_CPU_slot_live_stack_equal_except_bridge_PC": true,
+      "all3_full_RAM_capture_pairs_equal": true,
+      "paired_used_stack_differences": {
+        "setup": [],
+        "chain_entry": [],
+        "final": []
+      },
+      "within_run_used_stack_differences_parent": [
+        {
+          "address": "7E:1F04",
+          "before": 0,
+          "after": 32
+        },
+        {
+          "address": "7E:1F05",
+          "before": 32,
+          "after": 0
+        },
+        {
+          "address": "7E:1F06",
+          "before": 32,
+          "after": 0
+        },
+        {
+          "address": "7E:1F09",
+          "before": 167,
+          "after": 0
+        },
+        {
+          "address": "7E:1F0A",
+          "before": 4,
+          "after": 160
+        }
+      ],
+      "within_run_used_stack_differences_current": [
+        {
+          "address": "7E:1F04",
+          "before": 0,
+          "after": 32
+        },
+        {
+          "address": "7E:1F05",
+          "before": 32,
+          "after": 0
+        },
+        {
+          "address": "7E:1F06",
+          "before": 32,
+          "after": 0
+        },
+        {
+          "address": "7E:1F09",
+          "before": 167,
+          "after": 0
+        },
+        {
+          "address": "7E:1F0A",
+          "before": 4,
+          "after": 160
+        }
+      ],
+      "stack_difference_cause": "Same four7-byte PHP/16-bitA/X/Y save frames; no non-save-stack write occurred. No general interrupt-safety claim.",
+      "battle_reward_entries": 0,
+      "scope_at_stop": "5A01",
+      "fixed_caps": {
+        "frames": 40,
+        "runner_seconds": 25,
+        "process_seconds": 30
+      }
+    }
+  },
+  "retained_failures": [
+    {
+      "run": "retained_native_failure",
+      "frame": 107,
+      "reason": "Observer incorrectly rejected native actor0B choice opcode19. Parent authorized exact upper-return correction and one new bounded attempt. Original FAIL retained.",
+      "source_resolution": "1B:9EB2 bytes1900FF00FF; selected00 skips first pair to9EB5/00FF; original event00FF is1A return. Lower01 joining conversation is forbidden."
+    },
+    {
+      "run": "retained_decline_failure",
+      "frame": 377,
+      "reason": "Normal lower choice and rejected award guard returned at317, but selected-case coverage check failed because this source path never executes21:E100. Original FAIL retained.",
+      "source_resolution": "22:BA4A bytes1900FF040310151115; lower01 skips both pairs and closes windows inline atBA4F..BA52, reaching exclusive endBA53 without changed dispatcher. Source83bytes unchanged historical/parent/current.",
+      "guard": "phase01 at21:C200 rejects, returns A lowbyte0 at21:BD04, no21:BE56 storage.",
+      "current_counterpart": "Never launched. Replaced only after explicit authorization by the short upper-choice boundary pair."
+    }
+  ],
+  "state_lineage": {
+    "field": "Pinned historical mapAA state from native06CD warp request plus seeded seven stones, then native walking. Not natural world/story access.",
+    "choice": "Authentically reached00:BADA at source-runframe285 through native A contact/dialogue; snapshot before later terminal coverage failure. Exact MSS/RAM/CPU/caller stack verified.",
+    "ROM_swap": "Same parent-generated choice state restored on current candidate. Native00:BADA handler,00:B427 choice handler,22:BA00..BA52 and saved caller/native code closure byte-identical. Changed private bridge/gate/layout/template regions not executed in captured prefix.",
+    "choice_CPU": {
+      "k": 0,
+      "pc": 47834,
+      "a": 279,
+      "x": 0,
+      "y": 32,
+      "ps": 33,
+      "d": 4608,
+      "dbr": 0,
+      "sp": 7936
+    },
+    "unchanged_choice_closure": [
+      {
+        "offset": 15056,
+        "end": 15360,
+        "sha256": "7b9edf8e08c92495396a4680b775802a3b8a35f0d3db1e0df9a789216c4b3b65"
+      },
+      {
+        "offset": 13351,
+        "end": 13392,
+        "sha256": "01d3489268cd2083b767197b605f603829c2695cc6cf50b787926ba5b0492310"
+      },
+      {
+        "offset": 8357,
+        "end": 9232,
+        "sha256": "9b95592d512f0129eebabcffec184a02c85941568a552a40ce0086f5b0c32c0f"
+      },
+      {
+        "offset": 1128960,
+        "end": 1129043,
+        "sha256": "837d70e1405d87947e8e27b263700076c31606e6ac22289cd6b6ab7f127ebba0"
+      },
+      {
+        "offset": 1093632,
+        "end": 1105152,
+        "sha256": "3365f1ffb5f82131f67c0a80dbb920e1ba264bdff555bf7a7216552f56e3e786"
+      },
+      {
+        "offset": 1105152,
+        "end": 1105920,
+        "sha256": "50b936bff95952c7fdb8596c2126da2dd8faf5cbfa88e9962ecf6df103ea63ab"
+      },
+      {
+        "offset": 1107968,
+        "end": 1108256,
+        "sha256": "5f50667e5f5b4c49c37912996141b7909aff1fbe87dc741d1121e4a62a55814a"
+      }
+    ],
+    "no_PC_choice_result_actor_RAM_injection": true
+  },
+  "source_references": [
+    {
+      "path": "tools/unit9_sheryl_mapaa_replay.py",
+      "blob": "4896c54a8c2658910fed8ff3cdbf06fc212eea88"
+    },
+    {
+      "path": "tools/unit9_native_pub_probe.lua",
+      "blob": "eb0cef02e721d77487e8f7e1bd0baf8688fd89c7"
+    },
+    {
+      "path": "research/evidence/UNIT9_SHERYL_MAPAA_2026-10-03.json",
+      "blob": "843401e39595ace419f808eb0cc74a07fec6182e"
+    }
+  ],
+  "saved_verification": {
+    "status": "SAVED_TWO_PAIRS_PASS_TWO_FAILURES_RETAINED",
+    "native": {
+      "status": "PASS_PAIRED_SHARED_ENTRY",
+      "frames": 197,
+      "boundaries": 26,
+      "chains": 3,
+      "paired_RAM_differences": 0
+    },
+    "sheryl": {
+      "status": "PASS_PAIRED_SHERYL_SHARED_BOUNDARY",
+      "frames": 22,
+      "stopped_before_BC00_instruction": true,
+      "paired_RAM_differences": 0,
+      "battle_reward_entries": 0
+    },
+    "retained_failures": [
+      {
+        "result": "FAIL_RETAINED",
+        "frame": 107,
+        "reason": "one expected choice branch",
+        "not_reclassified_as_PASS": true
+      },
+      {
+        "result": "FAIL_RETAINED",
+        "frame": 377,
+        "reason": "complete shared chain",
+        "not_reclassified_as_PASS": true
+      }
+    ],
+    "current_decline_unlaunched": true,
+    "launches": 6,
+    "native_execution_performed": false
+  },
+  "independent_parent_verification": {
+    "native_pair": {
+      "status": "PASS_PAIRED_SHARED_ENTRY",
+      "sha256": "165a353e3e6672157bba3210212bf8ddd9ce56e21621bd64da22e188fd4192e1"
+    },
+    "sheryl_pair": {
+      "status": "PASS_PAIRED_SHERYL_SHARED_BOUNDARY",
+      "sha256": "f1d00f41a4fb9879e0d94954a15221902f36a50acb317af28b4022b8d5c57271"
+    },
+    "both_pairs_RAM_differences": 0
+  },
+  "runs": {
+    "native_parent": {
+      "result": {
+        "result": "PASS_BOUNDED_SHARED_ENTRY",
+        "detail": "",
+        "case": "native_nearest",
+        "variant": "parent",
+        "frames": 197,
+        "ready_frame": 0,
+        "talk_frame": -1,
+        "wait_frame": -1,
+        "return_frame": 137,
+        "counts": {
+          "bridge_entries": 3,
+          "chain_stack_writes": 84,
+          "chains": 3,
+          "choice_branches": 1,
+          "delegate_BC00": 3,
+          "delegate_D200": 3,
+          "delegate_DD00": 3,
+          "delegate_E800": 3,
+          "native_dialogue": 1,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "post_return_idle": 59,
+          "sheryl_wrapper": 1,
+          "verified_chains": 3
+        }
+      },
+      "ROM_sha256": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c",
+      "input_state": {
+        "bytes": 132431,
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "input_RAM": {
+        "bytes": 131072,
+        "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+      },
+      "observer_sha256": "9e8f729e6f92c1d62bbe638c33839ab7ef7f789da748d66b8a8b84cefac1be1e",
+      "capture_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "exit_code": 0,
+      "process_timeout": false,
+      "diagnostics": 0,
+      "evidence_files": {
+        "boundaries.tsv": {
+          "bytes": 17309,
+          "sha256": "cc20eb175eb3295581a0b8d65b81c30032a235dd31c63c2b93de55d984938362"
+        },
+        "chain_entry.mss": {
+          "bytes": 132284,
+          "sha256": "2fa229d0d4ddbab65e7a057848c75243633d6d38cd5e5f9525b18a69dd2d44ee"
+        },
+        "chain_entry.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "chain_entry.ram": {
+          "bytes": 131072,
+          "sha256": "43b03d43ba1e6a3b2c891a8b38e4a6525928ab02a703fe106fed7171cce05a0a"
+        },
+        "chain_exit.mss": {
+          "bytes": 132333,
+          "sha256": "227cf0359056238f3242fbf2202b897c92736bdcabcf76811ccf1914a01a8bcf"
+        },
+        "chain_exit.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "chain_exit.ram": {
+          "bytes": 131072,
+          "sha256": "660057a6a30eea562e8688bf9868990b03a9374a3e38c1c0b3d3c9d649d61875"
+        },
+        "final.mss": {
+          "bytes": 132700,
+          "sha256": "3edb009e2e5d1e140684baa63835715eccd776d969e2db22776fef7ca7cb710a"
+        },
+        "final.png": {
+          "bytes": 6613,
+          "sha256": "21a73b54510fcf4e38fa26f15c1937daca2aecb9bb4ba652ca4445d9d5efbdf5"
+        },
+        "final.ram": {
+          "bytes": 131072,
+          "sha256": "a2dcd38aea2367bdf4df811746f96189f097c4665f7d0f8a21fc4fd2e8fc100e"
+        },
+        "inputs.tsv": {
+          "bytes": 47,
+          "sha256": "b9093fec4f7561e02dba55df745a0215e0f801430ae36017e1ad61992f7ef59d"
+        },
+        "launch.once": {
+          "bytes": 43,
+          "sha256": "87b9a4840d257e924161d0853e41143b39d1a041329122e8e1ca03680b01c3c0"
+        },
+        "native_dialogue.mss": {
+          "bytes": 132530,
+          "sha256": "ed7573312f66c7340a29e47f699a4ceb9df550078f2386616288c2fb017cb259"
+        },
+        "native_dialogue.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "native_dialogue.ram": {
+          "bytes": 131072,
+          "sha256": "9c6b3ea2b3cc00fc30b399f82f28fd399ddaec6df8b7d44e9ebfb803d5fd58de"
+        },
+        "npc_call.mss": {
+          "bytes": 132531,
+          "sha256": "cb20737d0b9382602a1df254643d2a62ac3c7caf6ca25282b42f912cb7166882"
+        },
+        "npc_call.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "npc_call.ram": {
+          "bytes": 131072,
+          "sha256": "48b4069c980e0f2ecb7cddaf9b3e7a6e548989e43f6e45fb0bb9a9ef485f9f7b"
+        },
+        "npc_return.mss": {
+          "bytes": 131695,
+          "sha256": "2cf55fe8f39ef5a3138dba407d1a939693e19b442b88ed7918516a86e6eec415"
+        },
+        "npc_return.png": {
+          "bytes": 5280,
+          "sha256": "25cd16ff0402b22194619ca89498e7c651ade364eb19a946c87b6648a3fe974d"
+        },
+        "npc_return.ram": {
+          "bytes": 131072,
+          "sha256": "cce8fb8d30e091983e639047038e4958f2cdc9fe8a25b37882c489fa06e3df8a"
+        },
+        "result.json": {
+          "bytes": 442,
+          "sha256": "5f90914cd790e0af85d3f9fa970d95ead9da35974152478b5ae002eb0cd5d62d"
+        },
+        "setup.mss": {
+          "bytes": 127264,
+          "sha256": "b27cb08fee153f64474e943b866fd5e440b9f79051a9d5c9bba095a6072640b3"
+        },
+        "setup.png": {
+          "bytes": 258,
+          "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+        },
+        "setup.ram": {
+          "bytes": 131072,
+          "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+        },
+        "setup_writes.tsv": {
+          "bytes": 21,
+          "sha256": "89cbc93b5fe52bd1a3aa70ef6cdfc3d8545c9d672b11419765958b2b26cf091c"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "native_current": {
+      "result": {
+        "result": "PASS_BOUNDED_SHARED_ENTRY",
+        "detail": "",
+        "case": "native_nearest",
+        "variant": "current",
+        "frames": 197,
+        "ready_frame": 0,
+        "talk_frame": -1,
+        "wait_frame": -1,
+        "return_frame": 137,
+        "counts": {
+          "bridge_entries": 3,
+          "chain_stack_writes": 84,
+          "chains": 3,
+          "choice_branches": 1,
+          "delegate_BC00": 3,
+          "delegate_D200": 3,
+          "delegate_DD00": 3,
+          "delegate_E800": 3,
+          "native_dialogue": 1,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "post_return_idle": 59,
+          "sheryl_wrapper": 1,
+          "verified_chains": 3
+        }
+      },
+      "ROM_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+      "input_state": {
+        "bytes": 132431,
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "input_RAM": {
+        "bytes": 131072,
+        "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+      },
+      "observer_sha256": "9e8f729e6f92c1d62bbe638c33839ab7ef7f789da748d66b8a8b84cefac1be1e",
+      "capture_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "exit_code": 0,
+      "process_timeout": false,
+      "diagnostics": 0,
+      "evidence_files": {
+        "boundaries.tsv": {
+          "bytes": 17309,
+          "sha256": "adc976872175ed9bc110da845360fcd84e0fd5983dac74371c2d68c4ca53a858"
+        },
+        "chain_entry.mss": {
+          "bytes": 132284,
+          "sha256": "2fa229d0d4ddbab65e7a057848c75243633d6d38cd5e5f9525b18a69dd2d44ee"
+        },
+        "chain_entry.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "chain_entry.ram": {
+          "bytes": 131072,
+          "sha256": "43b03d43ba1e6a3b2c891a8b38e4a6525928ab02a703fe106fed7171cce05a0a"
+        },
+        "chain_exit.mss": {
+          "bytes": 132333,
+          "sha256": "227cf0359056238f3242fbf2202b897c92736bdcabcf76811ccf1914a01a8bcf"
+        },
+        "chain_exit.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "chain_exit.ram": {
+          "bytes": 131072,
+          "sha256": "660057a6a30eea562e8688bf9868990b03a9374a3e38c1c0b3d3c9d649d61875"
+        },
+        "final.mss": {
+          "bytes": 132700,
+          "sha256": "3edb009e2e5d1e140684baa63835715eccd776d969e2db22776fef7ca7cb710a"
+        },
+        "final.png": {
+          "bytes": 6613,
+          "sha256": "21a73b54510fcf4e38fa26f15c1937daca2aecb9bb4ba652ca4445d9d5efbdf5"
+        },
+        "final.ram": {
+          "bytes": 131072,
+          "sha256": "a2dcd38aea2367bdf4df811746f96189f097c4665f7d0f8a21fc4fd2e8fc100e"
+        },
+        "inputs.tsv": {
+          "bytes": 47,
+          "sha256": "b9093fec4f7561e02dba55df745a0215e0f801430ae36017e1ad61992f7ef59d"
+        },
+        "launch.once": {
+          "bytes": 43,
+          "sha256": "87b9a4840d257e924161d0853e41143b39d1a041329122e8e1ca03680b01c3c0"
+        },
+        "native_dialogue.mss": {
+          "bytes": 132530,
+          "sha256": "ed7573312f66c7340a29e47f699a4ceb9df550078f2386616288c2fb017cb259"
+        },
+        "native_dialogue.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "native_dialogue.ram": {
+          "bytes": 131072,
+          "sha256": "9c6b3ea2b3cc00fc30b399f82f28fd399ddaec6df8b7d44e9ebfb803d5fd58de"
+        },
+        "npc_call.mss": {
+          "bytes": 132531,
+          "sha256": "cb20737d0b9382602a1df254643d2a62ac3c7caf6ca25282b42f912cb7166882"
+        },
+        "npc_call.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "npc_call.ram": {
+          "bytes": 131072,
+          "sha256": "48b4069c980e0f2ecb7cddaf9b3e7a6e548989e43f6e45fb0bb9a9ef485f9f7b"
+        },
+        "npc_return.mss": {
+          "bytes": 131695,
+          "sha256": "2cf55fe8f39ef5a3138dba407d1a939693e19b442b88ed7918516a86e6eec415"
+        },
+        "npc_return.png": {
+          "bytes": 5280,
+          "sha256": "25cd16ff0402b22194619ca89498e7c651ade364eb19a946c87b6648a3fe974d"
+        },
+        "npc_return.ram": {
+          "bytes": 131072,
+          "sha256": "cce8fb8d30e091983e639047038e4958f2cdc9fe8a25b37882c489fa06e3df8a"
+        },
+        "result.json": {
+          "bytes": 443,
+          "sha256": "52819774f92dcecb97dc9c19c893cd1a64d6129560556359a07f53c6aa96f208"
+        },
+        "setup.mss": {
+          "bytes": 127264,
+          "sha256": "b27cb08fee153f64474e943b866fd5e440b9f79051a9d5c9bba095a6072640b3"
+        },
+        "setup.png": {
+          "bytes": 258,
+          "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+        },
+        "setup.ram": {
+          "bytes": 131072,
+          "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+        },
+        "setup_writes.tsv": {
+          "bytes": 21,
+          "sha256": "89cbc93b5fe52bd1a3aa70ef6cdfc3d8545c9d672b11419765958b2b26cf091c"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "sheryl_parent": {
+      "result": {
+        "result": "PASS_SHERYL_SHARED_BOUNDARY",
+        "detail": "Stopped before21:BC00 first instruction; no accepted phase/battle/reward executed.",
+        "variant": "parent",
+        "frames": 22,
+        "counts": {
+          "boundary_1": 1,
+          "boundary_2": 1,
+          "boundary_3": 1,
+          "boundary_4": 1,
+          "boundary_5": 1,
+          "chain_stack_writes": 28,
+          "choice_branches": 1,
+          "private_entries": 1
+        }
+      },
+      "ROM_sha256": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c",
+      "input_state": {
+        "sha256": "fe70b691352eaa6a8b4f662caddf0d198b9603f8df40c66efebb54fd3a9849b1",
+        "bytes": 132452
+      },
+      "input_RAM": {
+        "sha256": "d1360aaad61d429f61d3b99154f9580fc43b82373c6a466a67d4cf171df22b93",
+        "bytes": 131072
+      },
+      "observer_sha256": "39154f5afab93a671c7d7b8df77ee42991ce9c279c597fd942e73fb40cddb37e",
+      "capture_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "exit_code": 0,
+      "process_timeout": false,
+      "diagnostics": 0,
+      "evidence_files": {
+        "boundaries.tsv": {
+          "bytes": 5717,
+          "sha256": "7fa6e3f210203854bdf8f187c11733321db0cd728323fe53cbc69fb07d767c3d"
+        },
+        "chain_entry.mss": {
+          "bytes": 132229,
+          "sha256": "64fa0a6aec079313d7ae138634a4f1eb46261c86191204d94d8e470021f051ce"
+        },
+        "chain_entry.png": {
+          "bytes": 5638,
+          "sha256": "85a49c4974a992e8a204239e0c676f6b1d554bc9432fccc86bf3eff07a89ec06"
+        },
+        "chain_entry.ram": {
+          "bytes": 131072,
+          "sha256": "e29c95bf0ccf0ec622a97ed4a7844fd46a49cd40c4720fc65d3aa3d4ca6f11fa"
+        },
+        "final.mss": {
+          "bytes": 132241,
+          "sha256": "ad7ad8ead3c3dedb8ff0d997e54559db409e0553b26d9ace33ae346a70787788"
+        },
+        "final.png": {
+          "bytes": 5638,
+          "sha256": "85a49c4974a992e8a204239e0c676f6b1d554bc9432fccc86bf3eff07a89ec06"
+        },
+        "final.ram": {
+          "bytes": 131072,
+          "sha256": "4efa0d6ee32983ea9df8d92c6960358159460140d307d18629997efd4ee2c6a1"
+        },
+        "inputs.tsv": {
+          "bytes": 80,
+          "sha256": "ecdf9268f04f94784ab68e7c1e6e25e9ca32717a010d4d6674478287f03e5830"
+        },
+        "launch.once": {
+          "bytes": 40,
+          "sha256": "a6e6ac870af64175410a9dacc7f80a15371f25afd0b3a4de102572713624a46f"
+        },
+        "result.json": {
+          "bytes": 316,
+          "sha256": "ae57cbb9e3b1be0ec94de8c4a8dd137f664a67cd3de4c3f498086bded00fe71f"
+        },
+        "setup.mss": {
+          "bytes": 127843,
+          "sha256": "2478598875e26b72d17068eef66bb4f25a182f568d8bbb64aa12c7e01fcd475a"
+        },
+        "setup.png": {
+          "bytes": 258,
+          "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+        },
+        "setup.ram": {
+          "bytes": 131072,
+          "sha256": "d1360aaad61d429f61d3b99154f9580fc43b82373c6a466a67d4cf171df22b93"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "sheryl_current": {
+      "result": {
+        "result": "PASS_SHERYL_SHARED_BOUNDARY",
+        "detail": "Stopped before21:BC00 first instruction; no accepted phase/battle/reward executed.",
+        "variant": "current",
+        "frames": 22,
+        "counts": {
+          "boundary_1": 1,
+          "boundary_2": 1,
+          "boundary_3": 1,
+          "boundary_4": 1,
+          "boundary_5": 1,
+          "chain_stack_writes": 28,
+          "choice_branches": 1,
+          "private_entries": 1
+        }
+      },
+      "ROM_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+      "input_state": {
+        "sha256": "fe70b691352eaa6a8b4f662caddf0d198b9603f8df40c66efebb54fd3a9849b1",
+        "bytes": 132452
+      },
+      "input_RAM": {
+        "sha256": "d1360aaad61d429f61d3b99154f9580fc43b82373c6a466a67d4cf171df22b93",
+        "bytes": 131072
+      },
+      "observer_sha256": "39154f5afab93a671c7d7b8df77ee42991ce9c279c597fd942e73fb40cddb37e",
+      "capture_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "exit_code": 0,
+      "process_timeout": false,
+      "diagnostics": 0,
+      "evidence_files": {
+        "boundaries.tsv": {
+          "bytes": 5717,
+          "sha256": "c9b04f18bbb772224ffb5d5b5b794a021a5dbef8268327de37cb4f441ca6831e"
+        },
+        "chain_entry.mss": {
+          "bytes": 132229,
+          "sha256": "64fa0a6aec079313d7ae138634a4f1eb46261c86191204d94d8e470021f051ce"
+        },
+        "chain_entry.png": {
+          "bytes": 5638,
+          "sha256": "85a49c4974a992e8a204239e0c676f6b1d554bc9432fccc86bf3eff07a89ec06"
+        },
+        "chain_entry.ram": {
+          "bytes": 131072,
+          "sha256": "e29c95bf0ccf0ec622a97ed4a7844fd46a49cd40c4720fc65d3aa3d4ca6f11fa"
+        },
+        "final.mss": {
+          "bytes": 132241,
+          "sha256": "ad7ad8ead3c3dedb8ff0d997e54559db409e0553b26d9ace33ae346a70787788"
+        },
+        "final.png": {
+          "bytes": 5638,
+          "sha256": "85a49c4974a992e8a204239e0c676f6b1d554bc9432fccc86bf3eff07a89ec06"
+        },
+        "final.ram": {
+          "bytes": 131072,
+          "sha256": "4efa0d6ee32983ea9df8d92c6960358159460140d307d18629997efd4ee2c6a1"
+        },
+        "inputs.tsv": {
+          "bytes": 80,
+          "sha256": "ecdf9268f04f94784ab68e7c1e6e25e9ca32717a010d4d6674478287f03e5830"
+        },
+        "launch.once": {
+          "bytes": 40,
+          "sha256": "a6e6ac870af64175410a9dacc7f80a15371f25afd0b3a4de102572713624a46f"
+        },
+        "result.json": {
+          "bytes": 317,
+          "sha256": "70c774fb3601d134e06c8416ea0edce83d88942abaacbdc011612b7cfae34b41"
+        },
+        "setup.mss": {
+          "bytes": 127843,
+          "sha256": "2478598875e26b72d17068eef66bb4f25a182f568d8bbb64aa12c7e01fcd475a"
+        },
+        "setup.png": {
+          "bytes": 258,
+          "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+        },
+        "setup.ram": {
+          "bytes": 131072,
+          "sha256": "d1360aaad61d429f61d3b99154f9580fc43b82373c6a466a67d4cf171df22b93"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "retained_native_failure": {
+      "result": {
+        "result": "FAIL",
+        "detail": "one expected choice branch",
+        "case": "native_nearest",
+        "variant": "parent",
+        "frames": 107,
+        "ready_frame": 0,
+        "talk_frame": -1,
+        "wait_frame": -1,
+        "return_frame": -1,
+        "counts": {
+          "bridge_entries": 2,
+          "chain_stack_writes": 56,
+          "chains": 2,
+          "delegate_BC00": 2,
+          "delegate_D200": 2,
+          "delegate_DD00": 2,
+          "delegate_E800": 2,
+          "native_dialogue": 1,
+          "npc_calls": 1,
+          "sheryl_wrapper": 1,
+          "verified_chains": 2
+        }
+      },
+      "ROM_sha256": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c",
+      "input_state": {
+        "bytes": 132431,
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "input_RAM": {
+        "bytes": 131072,
+        "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+      },
+      "observer_sha256": "9cfc18ea7cf9f173b85937aa70156cc366c2b4c10abf6fda9a5c2582d9832f7c",
+      "capture_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "exit_code": 0,
+      "process_timeout": false,
+      "diagnostics": 0,
+      "evidence_files": {
+        "boundaries.tsv": {
+          "bytes": 11956,
+          "sha256": "2675f0b73ba1105176734260c974c7d6a8a1d04540ceb7d32b5166b68c01e823"
+        },
+        "chain_entry.mss": {
+          "bytes": 132284,
+          "sha256": "2fa229d0d4ddbab65e7a057848c75243633d6d38cd5e5f9525b18a69dd2d44ee"
+        },
+        "chain_entry.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "chain_entry.ram": {
+          "bytes": 131072,
+          "sha256": "43b03d43ba1e6a3b2c891a8b38e4a6525928ab02a703fe106fed7171cce05a0a"
+        },
+        "chain_exit.mss": {
+          "bytes": 132333,
+          "sha256": "227cf0359056238f3242fbf2202b897c92736bdcabcf76811ccf1914a01a8bcf"
+        },
+        "chain_exit.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "chain_exit.ram": {
+          "bytes": 131072,
+          "sha256": "660057a6a30eea562e8688bf9868990b03a9374a3e38c1c0b3d3c9d649d61875"
+        },
+        "failure.json": {
+          "bytes": 388,
+          "sha256": "a3b47b0dde721746a165f6d284da014ee07a732e01b64e3d158f55c54bec1b06"
+        },
+        "failure.mss": {
+          "bytes": 131779,
+          "sha256": "593e90c003c7faacf7cc3420bea8e0ed4c4f90b328650db2bd75464918a11d1b"
+        },
+        "failure.png": {
+          "bytes": 5280,
+          "sha256": "25cd16ff0402b22194619ca89498e7c651ade364eb19a946c87b6648a3fe974d"
+        },
+        "failure.ram": {
+          "bytes": 131072,
+          "sha256": "c4649a53e31121530ad909cb8b1f26e5bab141c5c76a77e06cbb26df7df0a3c2"
+        },
+        "inputs.tsv": {
+          "bytes": 31,
+          "sha256": "f6d09e0b65fbc7c0b5623cd2fac0a63035d0bd357092add331443ca98890192a"
+        },
+        "launch.once": {
+          "bytes": 43,
+          "sha256": "87b9a4840d257e924161d0853e41143b39d1a041329122e8e1ca03680b01c3c0"
+        },
+        "native_dialogue.mss": {
+          "bytes": 132530,
+          "sha256": "ed7573312f66c7340a29e47f699a4ceb9df550078f2386616288c2fb017cb259"
+        },
+        "native_dialogue.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "native_dialogue.ram": {
+          "bytes": 131072,
+          "sha256": "9c6b3ea2b3cc00fc30b399f82f28fd399ddaec6df8b7d44e9ebfb803d5fd58de"
+        },
+        "npc_call.mss": {
+          "bytes": 132531,
+          "sha256": "cb20737d0b9382602a1df254643d2a62ac3c7caf6ca25282b42f912cb7166882"
+        },
+        "npc_call.png": {
+          "bytes": 6597,
+          "sha256": "3fabfd94f8d893ca6d455db65e060c9438aaf409ba5cc8416aa4241b38451ded"
+        },
+        "npc_call.ram": {
+          "bytes": 131072,
+          "sha256": "48b4069c980e0f2ecb7cddaf9b3e7a6e548989e43f6e45fb0bb9a9ef485f9f7b"
+        },
+        "result.json": {
+          "bytes": 388,
+          "sha256": "a3b47b0dde721746a165f6d284da014ee07a732e01b64e3d158f55c54bec1b06"
+        },
+        "setup.mss": {
+          "bytes": 127264,
+          "sha256": "b27cb08fee153f64474e943b866fd5e440b9f79051a9d5c9bba095a6072640b3"
+        },
+        "setup.png": {
+          "bytes": 258,
+          "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+        },
+        "setup.ram": {
+          "bytes": 131072,
+          "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+        },
+        "setup_writes.tsv": {
+          "bytes": 21,
+          "sha256": "89cbc93b5fe52bd1a3aa70ef6cdfc3d8545c9d672b11419765958b2b26cf091c"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "retained_decline_failure": {
+      "result": {
+        "result": "FAIL",
+        "detail": "complete shared chain",
+        "case": "sheryl_decline",
+        "variant": "parent",
+        "frames": 377,
+        "ready_frame": 0,
+        "talk_frame": 198,
+        "wait_frame": 285,
+        "return_frame": 317,
+        "counts": {
+          "choice_branches": 1,
+          "choice_waits": 1,
+          "guard_stack_writes": 7,
+          "native_dialogue": 1,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "post_return_idle": 59,
+          "rejection_guard_calls": 1,
+          "rejection_guard_returns": 1,
+          "sheryl_roots": 1,
+          "sheryl_wrapper": 1
+        }
+      },
+      "ROM_sha256": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c",
+      "input_state": {
+        "bytes": 132431,
+        "sha256": "0ece419c0de04622c435c7718242cf514317a9adab413a6b61135cff65c1796a"
+      },
+      "input_RAM": {
+        "bytes": 131072,
+        "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+      },
+      "observer_sha256": "9e8f729e6f92c1d62bbe638c33839ab7ef7f789da748d66b8a8b84cefac1be1e",
+      "capture_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "exit_code": 0,
+      "process_timeout": false,
+      "diagnostics": 0,
+      "evidence_files": {
+        "boundaries.tsv": {
+          "bytes": 8651,
+          "sha256": "10b7a49ef221b6ae5346f1d62f5b1c6dc6f136166ea4095896291bcf453d0058"
+        },
+        "choice_wait.mss": {
+          "bytes": 132452,
+          "sha256": "fe70b691352eaa6a8b4f662caddf0d198b9603f8df40c66efebb54fd3a9849b1"
+        },
+        "choice_wait.png": {
+          "bytes": 5642,
+          "sha256": "b1929c81b2042390216c072aaeae2af122e33b77a1c35d2cba6820ffe13546b3"
+        },
+        "choice_wait.ram": {
+          "bytes": 131072,
+          "sha256": "d1360aaad61d429f61d3b99154f9580fc43b82373c6a466a67d4cf171df22b93"
+        },
+        "failure.json": {
+          "bytes": 409,
+          "sha256": "8c9134706722195f13fd42d6e6f1c8d5c01615aaeca78bfc4c6880d5f108ebfe"
+        },
+        "failure.mss": {
+          "bytes": 130918,
+          "sha256": "d82a20c77f9d71ebdba323784031bf4d8ade204f1ee34c891b8238e02acd5154"
+        },
+        "failure.png": {
+          "bytes": 6555,
+          "sha256": "87ab034bf54478dfa72a1a1aedf86ab6368ca178969f978d3e3642a584ac768a"
+        },
+        "failure.ram": {
+          "bytes": 131072,
+          "sha256": "66e507a029e214a6a8a2309a97791a187ff2666253678afcf6697bc3ce10af5e"
+        },
+        "inputs.tsv": {
+          "bytes": 61,
+          "sha256": "1bc2c8c7e567c9ff4625d422677a94335198f97a7891a643d11506d55d901e7b"
+        },
+        "launch.once": {
+          "bytes": 43,
+          "sha256": "87b9a4840d257e924161d0853e41143b39d1a041329122e8e1ca03680b01c3c0"
+        },
+        "native_dialogue.mss": {
+          "bytes": 132557,
+          "sha256": "4546815a9531aab2b69709d1d1d90c17f12f340ae0bc178317caf2708198f295"
+        },
+        "native_dialogue.png": {
+          "bytes": 6531,
+          "sha256": "d5c77379444d29deaa1a53fb97217aabf55db4b5121aa74803f55d6a3dc14755"
+        },
+        "native_dialogue.ram": {
+          "bytes": 131072,
+          "sha256": "7f89d6a9918cd252014adee6efb14d7dfb9a113c1f61c6efb9be26cad9f54b68"
+        },
+        "npc_call.mss": {
+          "bytes": 132502,
+          "sha256": "c3e6f5898a5e1596c98ffe89e2d76c927643b25c0d5f6ff5ae1623f8724dbfd5"
+        },
+        "npc_call.png": {
+          "bytes": 6531,
+          "sha256": "d5c77379444d29deaa1a53fb97217aabf55db4b5121aa74803f55d6a3dc14755"
+        },
+        "npc_call.ram": {
+          "bytes": 131072,
+          "sha256": "b07097015502e8aab623f075c0e8567a82170f18fb96b3d863519c35c9df6792"
+        },
+        "npc_return.mss": {
+          "bytes": 132155,
+          "sha256": "368184c8145ebdc63eae48d87ce6cc40451fb56722e9a8c23b03e39bff2c64bc"
+        },
+        "npc_return.png": {
+          "bytes": 6560,
+          "sha256": "1017e639d4451897609b05557bac310d665c490c694a45bcd664e4063bd10df1"
+        },
+        "npc_return.ram": {
+          "bytes": 131072,
+          "sha256": "fe12ce2d7f09c751f437ccd002abda16cfd2c10a6895267e4ca459e0fd54cfc5"
+        },
+        "result.json": {
+          "bytes": 409,
+          "sha256": "8c9134706722195f13fd42d6e6f1c8d5c01615aaeca78bfc4c6880d5f108ebfe"
+        },
+        "setup.mss": {
+          "bytes": 127264,
+          "sha256": "b27cb08fee153f64474e943b866fd5e440b9f79051a9d5c9bba095a6072640b3"
+        },
+        "setup.png": {
+          "bytes": 258,
+          "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+        },
+        "setup.ram": {
+          "bytes": 131072,
+          "sha256": "989fd2ffcfe0972589e86d697799552b2d53b6fbbafd0dc7b25f8ff29a976067"
+        },
+        "setup_writes.tsv": {
+          "bytes": 21,
+          "sha256": "89cbc93b5fe52bd1a3aa70ef6cdfc3d8545c9d672b11419765958b2b26cf091c"
+        },
+        "sheryl_root.mss": {
+          "bytes": 132435,
+          "sha256": "b505569e7874109b3cf622d047831594b2b93454e34d7391495c5b93a645a4c2"
+        },
+        "sheryl_root.png": {
+          "bytes": 6536,
+          "sha256": "e648674354a110be46857cc3364750fa52fafbaf34f58154c72be25ef2e02dd7"
+        },
+        "sheryl_root.ram": {
+          "bytes": 131072,
+          "sha256": "0531dbbd8a4c97133122e10168f7809d2e02d99840b628f455f32c1022d0eace"
+        },
+        "stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "portable_tools_after_runtime": {
+    "performed_after_native_runs": true,
+    "changes": [
+      "Replace executor-specific paths with required input JSON/work/source-run arguments.",
+      "Observers and capture helper copied byte-for-byte from executed passing runs.",
+      "Native runner CLI restricted to affected native_nearest case; nonaffected decline is not offered for rerun.",
+      "Add saved-only verification entrypoint covering both pairs and both retained failures."
+    ],
+    "validation": [
+      "Python syntax and Lua parse passed",
+      "Original/portable native and Sheryl preflights produced identical receipts with same pinned inputs",
+      "Saved portable verifier confirms both pairs, both retained failures, six launch receipts, and unlaunched current decline"
+    ],
+    "native_execution_performed_after_portable_changes": false,
+    "native_input_manifest_keys": [
+      "parent",
+      "current",
+      "state",
+      "ram",
+      "old_rom",
+      "core",
+      "runner"
+    ],
+    "sheryl_input_manifest_keys": [
+      "parent",
+      "current",
+      "state",
+      "ram",
+      "core",
+      "runner"
+    ],
+    "capture_helper_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+    "saved_verification_CLI": "python tools/unit9_shared_entry_regression/verify.py --private-root PRIVATE_EVIDENCE_ROOT --out LOCAL_VERIFICATION_JSON"
+  },
+  "limits": [
+    "Prepared historical source, not normal story/world access.",
+    "Sheryl upper choice stops before21:BC00 changes accepted phase or starts battle.",
+    "No current full-decline run; parent decline coverage FAIL retained.",
+    "No new battle/reward/effect/full-regression matrix or Unit10 proof.",
+    "No further native cases after the two affected pairs."
+  ],
+  "tools": {
+    "tools/unit9_shared_entry_regression/capture.lua": {
+      "bytes": 800,
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    },
+    "tools/unit9_shared_entry_regression/native/check.py": {
+      "bytes": 6706,
+      "sha256": "334ada930708edbc5fc2d8ec37f803b716daa7fa42c0df046dea79729fa61948"
+    },
+    "tools/unit9_shared_entry_regression/native/observe.lua": {
+      "bytes": 12563,
+      "sha256": "9e8f729e6f92c1d62bbe638c33839ab7ef7f789da748d66b8a8b84cefac1be1e"
+    },
+    "tools/unit9_shared_entry_regression/native/run.py": {
+      "bytes": 8328,
+      "sha256": "b11d790f04787e6a57664c4f0b0a7fab359af850364c25f2932ef44e971f0943"
+    },
+    "tools/unit9_shared_entry_regression/sheryl/observe.lua": {
+      "bytes": 7335,
+      "sha256": "39154f5afab93a671c7d7b8df77ee42991ce9c279c597fd942e73fb40cddb37e"
+    },
+    "tools/unit9_shared_entry_regression/sheryl/run.py": {
+      "bytes": 10458,
+      "sha256": "ad2d7ffda40f25dd40025eb0359b87f5f8e66120bbc51888c1b51900ce333e8a"
+    },
+    "tools/unit9_shared_entry_regression/verify.py": {
+      "bytes": 2839,
+      "sha256": "65cf4ce2e6eac47f77c2dd1d483dedcc7fe6d6809564fd32d8bd5c83b87913c4"
+    }
+  }
+}
