@@ -1,0 +1,57 @@
+{
+  "WSC_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+  "native_base_sha256": "ff6b2afe936a1ed1d663d946f34fb081e3a975442958cd1876b4a04c323c85c8",
+  "WSC_order": [
+    "040B ends the nine routes, grants items, gives its explanation, waits1415, then040C.",
+    "040C/040D request EF separately, then alternate20/10 flash settings, then actor06 relative placement/facing/E1/terminal00, then0F01 and side dialogue setup.",
+    "040E gives its separate later line with timed hold;040E/041E then move the player outward one tile, drain with0F01, and call0072."
+  ],
+  "WSC_offsets": {
+    "040B": "0B3304",
+    "040C": "0B8064",
+    "040D": "0A8A60",
+    "040E": "0B9328",
+    "041E": "0AAB18",
+    "F4_actor06": "05CD1B",
+    "branch28": "383F75..383FA3",
+    "side81": "382520"
+  },
+  "side_mapping": {
+    "west": "playerX<=30hex;040D actor06 +2X facing30;041E player31 outward left.",
+    "east": "playerX>30hex;040C actor06 -2X facing40;040E player41 outward right."
+  },
+  "native_actor": {
+    "settings": "04",
+    "kind": "14",
+    "graphic_index": "11",
+    "descriptor_file": "0CF8E8",
+    "art_file_span": "06A200..06A3FF",
+    "art_sha256": "890a07decb3e74e03d35800053a0c9a6fb1bdadb4021b4dc7f1da5f0cce30faa",
+    "existing_loaded_WRAM": "7F:D400..D5FF",
+    "identity": "Later F4 actor06; not identified as F9 Mage kind09."
+  },
+  "native_text_mapping": {
+    "10": "00:BEA3..BED5 selects lower window and clears128E.",
+    "13": "00:C666 sets128E=1 for custom style.",
+    "first_glyph": "00:A498 selects9AAA only when128E is nonzero.",
+    "30": "00:C58B stores high/low operand nibbles at1293/1294.",
+    "geometry": "00:9AF1..9B80 and existing pointer table00:9E8A; native style0C descriptor03:A0C0.",
+    "required_order": "Native10 precedes13/30; remove the redundant leading10 from the later text payload.",
+    "west_operand": "B8, chosen for measured actor center160,128; actual image reviewed.",
+    "east_operand": "48, source/static mirrored mapping only; no east runtime claim."
+  },
+  "presentation_policy": {
+    "blue_particles": false,
+    "separate_EF_and_flash": false,
+    "selected86": "Retained unchanged at nine prior logical08 transfer beats; none added in later actor component."
+  },
+  "pre_output_layout_failures": [
+    "Old native-exit suffix was initially sliced as11 bytes; exact-source guard failed before output. Corrected to the original12-byte suffix.",
+    "First gateway exceeded existing768-byte window; capacity guard failed before output. Factored duplicated domain guard; final681 bytes in the same verified window."
+  ],
+  "limits": [
+    "No new persistent RAM or common hook.",
+    "Compatible post-nine saved-seam component; not an own-ROM integrated story replay.",
+    "Only west side runtime-tested."
+  ]
+}

@@ -275,3 +275,9 @@ WSC前移動をX≤30→左、X>30→右へ訂正。BFと1684の誤読、write c
 互換legacy grant前入口から原版乗船/terrain後処理/左前移動、9鳥の全175歩と時間差、選択済み86、全退場後の9個返却、既存0072帰還を接続。候補/無音対照とも480更新・frame516返却・frame708帰還、exit0/診断0、final PNG一致。候補の音要求/受理9、対照0、scene中BGM/低声部継続。SE用parameter残留の旧2byte差も、native ack後の元pair復元で解消し、最終の全128KiB WRAM/PNG/OAMが両側一致。音callの外側P保存不足による旧FAILは残し、原版driverを変えずPHP/PLPを加えた修正版でexact ABI確認。詳細・入力hash・失敗・再現はSIX_NPC confirmedとRETURN_NINE証拠へ。
 
 stable4f091f…への採用はしていない。次の残差はF4後段actor06の公式配置/話者/player移動をこの限定sceneへ接続すること。剥奪SE/明滅接続、Unit7拒否/再訪、自然story、Unit10は別の未完境界。今回を回収scene全体やUnit9のPASSに昇格しない。
+
+## 2026-10-05：西側回収後の人物・台詞・船の一歩
+
+検証済み9鳥ROMを一度だけframe516の未fetch tailまで進め、同版中間stateを採取。将来tailだけの互換入口から人物06(kind14/既存graphic11)を右岸へ置き、13更新、後段台詞、船の外側への一歩、原版0072/港再構築を436frame・exit0/診断0で確認した。初回の吹き出し位置不良は保持し、既知のnative10→13/30順とscreen-cell座標B8で修正、実画像の話者方向/可読性を確認。追加EF/明滅は未採用、86は9鳥側だけ。
+
+normal/-O/親checker一致。SIX_NPC confirmed、RETURN_SPEAKER/SOURCE JSON、tools/unit9_magic_return_speaker/へ入力・hash・source・失敗・再現を保存。右側はsource/offlineのみ、新ROM全prefix/自然storyの証明ではなくstableも不変。残る剥奪SE/明滅接続、必要な中断/右側/再訪、Unit7拒否判断とUnit10別承認を維持する。

@@ -478,3 +478,25 @@ grant前の互換legacy NPC_CALLから、原版乗船→tile/layer後処理→�
 後段actor06（F4 kind14）の出現/配置/話者・playerとの位置関係はまだ未接続であり、今回の9鳥/返却/帰還を公式回収scene全体の完成と呼ばない。剥奪SEは83不採用のまま別候補未確定、明滅primitiveの承諾scene接続も残る。Unit7拒否/再訪、自然story、Unit10別承認を維持する。
 
 最終candidate SHA `ff6b2afe936a1ed1d663d946f34fb081e3a975442958cd1876b4a04c323c85c8`、silent control `6b2af9a542f45c14800410d0fc457447a337413aa653afa3ee880f496ac96027`。証拠 `UNIT9_MAGIC_RETURN_NINE_2026-10-05.json` SHA `cde7b9e4f611d528a3a76615b58f39ade8d0053f1350af65175438b203794247`、normal/-O/親checker一致。offline normal/-O SHA `56318782ca9a9a574040595187749456ab8da4c22d825bf3aeb8397bfe126958`。tools6本 `tools/unit9_magic_return_nine/`：verify_evidence.py --work/--base/--wsc/--output は保存artifact検査のみ、fixture.py/offline.py/run.py は明示private入力と兄弟observe.lua/capture.luaで再現する。入力state/RAM/runtime hash、source spans、FF空間、stack前提、旧失敗とrun2残差はJSONへ保存。ROM/state/SPC/raw RAM/画像はprivate。今回は左入口だけで、右入口・reset/LOAD/再訪・後段actor06・自然storyの追加runtime証拠ではない。
+
+## 2026-10-05：回収後の人物06・後段台詞・最後の船移動
+
+公式040C/040Dは、回収説明の後に人物06を置き、040Eの別台詞を表示してから船を外側へ一歩進め、0072へ戻る。西/X≤30hexは人物を船の右2tile・左向き、東/X>30は左2tile・右向き。F4 recordはsettings04/kind14/event00FF。F9魔道士kind09と同一素材ではなく、原版descriptor0711/graphic11の512bytesが既存F4ロード済み画像に一致し、新素材を追加しない。WSCの別EF音/20・10明滅は、ユーザー採用「回収＝台詞・効果音・鳥」の簡略範囲では追加採用しない。86は9鳥の授受時点に限定する。
+
+既存run3に鳥完了後の中間MSSがなかったため、同じ検証済みROM/input/runtimeを一度だけ進め、frame516/update480で9鳥empty・9個返却後の未fetch22:CA41/endCA83を保存した。上限524frame/80秒、台詞/退出再演なし、exit0/診断0。MSS SHA `3efc62704d3a2dcc524086e4b19d39128888966af8114c8ca4744478fc781059`、RAM `87c7ebf628c307789d1a6e36e119e3366876a04a5fca9d5719990f71e6b80d22`、CPU00:A0A5/SP1F0D/D1200/DB00。これは人工B8=2/B9=D・legacy入口のlineageを継承する。
+
+後段候補はそのslot/endをguardした既存private gatewayで、実CPUに新script範囲を設定させる。観測側のPC/RAM/flag書込み0、共通hook/恒久RAM変更0。保存時live chainはnativeのみで、旧鳥controller frameはない。将来tailとの互換性を確認するcomponentであり、新ROM全prefixを自然に通した統合証明ではない。
+
+西側の初回runは436frame、native47×12/4A×1、人物06を1E:30/左向き、13更新、船1C:30→1B:30の原版移動一回、map15/42:4Eへの再構築までexit0/診断0。所持品と既存進行/音parameterを保護し、新しい86要求0。機能条件は通ったが、実画像の吹き出し先端が人物より左に出るためvisual ACは未達として保持した。後段040Eの本文は先行040B説明とは別で、本文破損を示す証拠ではない。
+
+左右はsource/offline照合し、runtimeは供給された西側のみ。右入口・自然story・拒否/再訪・Unit10へ外挿せず、stable4f091f…への採用とも区別する。
+
+訂正は既存native表示機構だけで行った。SFC先頭10が128Eを消すため、既に6人台詞で確定した「最初10の後に13/30」を適用。WSC30の座標は直訳せず、SFC既存style0C・pointer tableのscreen-cell式に従い、西の人物画面座標(160,128)にnativeB8を対応させた。東48はsource/offline候補のみ。修正版の実PNGでは小さい窓と先端が人物の下端へ接続し、本文を読めることを確認した。pixel完全一致や新rendererを追加せず、初回のvisual未達画像/判定は保持する。
+
+修正版も436frame・人物13更新/13sweep・NMI/RTI13、原版outward move一回を経てmap15/42:4Eへ復帰。B8B9=3D、scope/pending清掃、移動先record/OAM再生成、BGM parameter0F4Fを確認。終端はsafe SNES exec内共通helper一回。追加EF/flash/86要求0。実画像の話者方向/可読性と機能ACを確認して区切り、追加runtimeは行わない。
+
+初期offline guardはexit suffixの11/12byte数え違いとprivate gatewayの768byte枠超過を出力前に検出した。元suffix12bytesをそのまま保持し、重複domain guardを共通化して681bytesへ収めた。guard削除・新しいROM範囲確保はしていない。最終candidate SHA `5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb`。両run exit0/診断0、初回visual FAILと修正版の実画像評価を分ける。
+
+証拠 `UNIT9_MAGIC_RETURN_SPEAKER_2026-10-05.json` SHA `c557235d03bc4b1f339edd61aa768d2a536d263053e3cae71aa2d3d8359d774d`、source根拠は `UNIT9_MAGIC_RETURN_SPEAKER_SOURCE_2026-10-05.json`。normal/-O/親checker一致。tools7本 `tools/unit9_magic_return_speaker/`。verify_tail.pyは --evidence/--base/--wsc/--legacy-state/--legacy-ram/--destination-reference/--core/--runner/--output を明示し、保存証拠を検査する。--baseは直前9鳥run3 candidate ff6b2afe…、--destination-referenceは同run3終端WRAM hash fc7a820b…、元入力は前節のNPC_CALL state/RAM、runtimeは既存pinを使う。source-facts.jsonはSOURCE JSONと対応する。capture_seam.py/run_tail.pyは明示入力と兄弟helperを使い、ROM/state/RAM/PNG/raw deviceはprivate保持する。
+
+残件は左右/中断/再訪のうち必要な未確認条件、剥奪SE選択と明滅接続、自然な連続story。後段を確認しても旧Unit7拒否状態の判断待ちやUnit10別承認は解消しない。

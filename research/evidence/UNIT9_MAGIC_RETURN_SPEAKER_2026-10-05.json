@@ -1,0 +1,440 @@
+{
+  "artifacts": {
+    "run1": {
+      "actor06.oam": {
+        "bytes": 16,
+        "sha256": "de01d93052283223073a71de8680677127e495416d39f1af2408ac338c97de60"
+      },
+      "actor_ready.png": {
+        "bytes": 5616,
+        "sha256": "a0a35c56eea40a4656524212848f6af475f9846c998b00d0638a7e47b08e7fc8"
+      },
+      "build.json": {
+        "bytes": 3025,
+        "sha256": "14c1bfda52e7c4568206daf7e96d490c8eb9230c021f7a62c7de153e3da4e3c3"
+      },
+      "final.mss": {
+        "bytes": 127709,
+        "sha256": "41ad3e629ab695ae013963a98539f3ede3e0f865d7530b100bf1a9660aa42070"
+      },
+      "final.oam": {
+        "bytes": 544,
+        "sha256": "187bdc329b5466dc41727b81873c7e24805b2f4ebda5c84bab05ee9f4d0d4fc7"
+      },
+      "final.png": {
+        "bytes": 4535,
+        "sha256": "051586033a20fc028829e6763828cb8a6e2aa287ac201f14b053fb5f273646cb"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "9330091067d48ab840dc6760acb36e724bccf3fad371c6068693516543bcf8a9"
+      },
+      "final.state.tsv": {
+        "bytes": 19846,
+        "sha256": "4786fe14ebe9dd3beca716db422053c0d01545e4ddc37a7487bc9022857d15fa"
+      },
+      "identity.json": {
+        "bytes": 1710,
+        "sha256": "f77aff855f5ba4fdc197e8ad03025842707c1252e92ca7c8a922be18e57d319c"
+      },
+      "later_dialogue.png": {
+        "bytes": 5594,
+        "sha256": "66f577614a13cfaa165db7715ee36162b58818efca60bb319d1d0e77c56e80e9"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "ba28bf806dfec0d4f10d217c50480ce1582bed24a08365bad854dfe58ab49a6e"
+      },
+      "result.json": {
+        "bytes": 496,
+        "sha256": "b681d2990b82ae69a0870adce90df4aa5f7dedc57d4f5c1a67956fe4c16b585e"
+      },
+      "trace.tsv": {
+        "bytes": 1217,
+        "sha256": "44eef4d16b2c7200e9c1035834adff223a7dbb40ba9e924c5080b015a0dd0145"
+      },
+      "visual-review.json": {
+        "bytes": 700,
+        "sha256": "7f9f6ab1919270ff9ca196c0e98591cdba56eee99d154b080cb09bd80f95b84a"
+      }
+    },
+    "run2": {
+      "actor06.oam": {
+        "bytes": 16,
+        "sha256": "de01d93052283223073a71de8680677127e495416d39f1af2408ac338c97de60"
+      },
+      "actor_ready.png": {
+        "bytes": 5616,
+        "sha256": "a0a35c56eea40a4656524212848f6af475f9846c998b00d0638a7e47b08e7fc8"
+      },
+      "build.json": {
+        "bytes": 3025,
+        "sha256": "c863b3324dd24e06fc3a4613d2926e04ea9ccffc0a55ba16a7a4f72308c6143a"
+      },
+      "final.mss": {
+        "bytes": 127708,
+        "sha256": "26ecded0216eb8f4e9e57b2aae6eb2bade860e3c5599d7a63930951e383bd834"
+      },
+      "final.oam": {
+        "bytes": 544,
+        "sha256": "187bdc329b5466dc41727b81873c7e24805b2f4ebda5c84bab05ee9f4d0d4fc7"
+      },
+      "final.png": {
+        "bytes": 4535,
+        "sha256": "051586033a20fc028829e6763828cb8a6e2aa287ac201f14b053fb5f273646cb"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "245ea2f9e332101d0b038dbbb3395bdd722e94699418f1d146a12d53422fb186"
+      },
+      "final.state.tsv": {
+        "bytes": 19846,
+        "sha256": "9738ce34338df4373815cb3c961a42972c017bf90182b9fb2297e08cf57599e0"
+      },
+      "identity.json": {
+        "bytes": 1710,
+        "sha256": "4ae82a6667c3f08a7b51885b935a2a4ec3424f799adfbf987b2865997770ba81"
+      },
+      "later_dialogue.png": {
+        "bytes": 5707,
+        "sha256": "514f477e9737e932f4fc119cd53d4e0ebeb7708c41e011f56f12567621687580"
+      },
+      "probe.sfc": {
+        "bytes": 2097152,
+        "sha256": "5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb"
+      },
+      "result.json": {
+        "bytes": 496,
+        "sha256": "b681d2990b82ae69a0870adce90df4aa5f7dedc57d4f5c1a67956fe4c16b585e"
+      },
+      "trace.tsv": {
+        "bytes": 1217,
+        "sha256": "013fc0265422d6be0b1f0183f6cd247c7b9b29367c916b3422c9b7c2c2ac5e58"
+      },
+      "visual-review.json": {
+        "bytes": 781,
+        "sha256": "8be64d6fe24dba89a34e1977698b93067d0d87757f794ff015b96886916e3030"
+      }
+    },
+    "seam": {
+      "final.mss": {
+        "bytes": 127026,
+        "sha256": "3efc62704d3a2dcc524086e4b19d39128888966af8114c8ca4744478fc781059"
+      },
+      "final.oam": {
+        "bytes": 544,
+        "sha256": "88bf48ebe33395e96c06ca8ce1098605dcfcd560b622edb4e3b0a44ee930236f"
+      },
+      "final.png": {
+        "bytes": 5577,
+        "sha256": "37b3678c0824a706f9692df885dc763e86408ae419732fb7f6f16bc0d36a2d9c"
+      },
+      "final.ram": {
+        "bytes": 131072,
+        "sha256": "87c7ebf628c307789d1a6e36e119e3366876a04a5fca9d5719990f71e6b80d22"
+      },
+      "final.state.tsv": {
+        "bytes": 19975,
+        "sha256": "adccbe884dbf6c6029f53f687dedcbdf7163c0295c11a64e004786a2d1868c73"
+      },
+      "identity.json": {
+        "bytes": 1506,
+        "sha256": "259fa6632325143eefbe81997356a98f27e5cc43ad47486080b0df2e00977e58"
+      },
+      "result.json": {
+        "bytes": 1260,
+        "sha256": "807eff660e5fb502c8d84e01dec62f9cf0443ad77d0a2ec798daf5c01c38e713"
+      },
+      "trace.tsv": {
+        "bytes": 2259,
+        "sha256": "46f25e2634c41e711b2808d9b57378173165e3685011a8462c14b654e03f8d0c"
+      }
+    }
+  },
+  "input_lineage": "Artificial historical B8=2/empty-inventory legacy boat-contact entry; unchanged nine-run3 candidate acquired a real post-grant CA41 seam. Tail uses guarded CPU-side slot transition from that seam, with zero observer game writes.",
+  "inputs": {
+    "base": {
+      "bytes": 2097152,
+      "sha256": "ff6b2afe936a1ed1d663d946f34fb081e3a975442958cd1876b4a04c323c85c8"
+    },
+    "core": {
+      "bytes": 61865984,
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+    },
+    "destination_reference": {
+      "bytes": 131072,
+      "sha256": "fc7a820b4ce39cdc7d594812c009952ba6de5803cdf19bbf9cd9693a5dc03916"
+    },
+    "legacy_ram": {
+      "bytes": 131072,
+      "sha256": "beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0"
+    },
+    "legacy_state": {
+      "bytes": 127802,
+      "sha256": "5f91c647bb7ae08951b4ccf27ca8d6bf346e6ecbe02c6347f7958d404001c97e"
+    },
+    "runner": {
+      "bytes": 23544,
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+    },
+    "wsc": {
+      "bytes": 4194304,
+      "sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+    }
+  },
+  "limits": [
+    "West-side component only; no own-ROM full story/prefix proof and no east runtime.",
+    "Exact WSC pointer pixels, audio waveform and complete device-state identity are not claimed.",
+    "Separate EF/flash and blue particles remain intentionally unadopted.",
+    "No new common hook/persistent RAM, stable adoption, Unit7/refusal/B8 change, or Unit10 work."
+  ],
+  "offline": {
+    "ROM_edit_ranges": [
+      {
+        "bytes": 4,
+        "file_offset": "10E100"
+      },
+      {
+        "bytes": 2,
+        "file_offset": "114A41"
+      },
+      {
+        "bytes": 167,
+        "file_offset": "114B00"
+      },
+      {
+        "bytes": 681,
+        "file_offset": "10DD00"
+      },
+      {
+        "bytes": 556,
+        "file_offset": "10FD00"
+      }
+    ],
+    "ROM_sha256": "5bf9ac8ee48a03452281a1fb88760154df3ae1348d39fcce2df143aae35332bb",
+    "limits": [
+      "Private controller and gate instructions are executed offline; native rendering/dialogue/interrupts are not emulated.",
+      "Both side calculations are checked; the actual runtime input is west-side only."
+    ],
+    "non_target_delegate_cases": 9,
+    "sides": [
+      {
+        "face": 48,
+        "final_outward": [
+          27,
+          48
+        ],
+        "origin": [
+          28,
+          48
+        ],
+        "speaker": [
+          30,
+          48
+        ],
+        "updates": 13
+      },
+      {
+        "face": 64,
+        "final_outward": [
+          69,
+          48
+        ],
+        "origin": [
+          68,
+          48
+        ],
+        "speaker": [
+          66,
+          48
+        ],
+        "updates": 13
+      }
+    ],
+    "status": "OFFLINE_TAIL_PROTOCOL_CHECKED_RUNTIME_PENDING"
+  },
+  "runs": {
+    "run1": {
+      "diagnostics": 0,
+      "functional": {
+        "B8B9": 61,
+        "EF_and_flash_adopted": false,
+        "actor_updates": 13,
+        "destination_draws": 19,
+        "dialogue_image_captured": true,
+        "frames": 436,
+        "hero": 20034,
+        "map": 21,
+        "motion_initializations": 1,
+        "native47": 12,
+        "native4a": 1,
+        "new86_requests": 0,
+        "nmi": 13,
+        "oam_clears": 1,
+        "outward_calls": 1,
+        "player_coordinate_writes": 1,
+        "record_loads": 1,
+        "result": "PASS_ACTOR06_TEXT_STEP_EXIT_VISUAL_REVIEW_PENDING",
+        "rti": 13,
+        "runtime_side": "west",
+        "scope": 0,
+        "setup_game_writes": 0,
+        "sweeps": 13,
+        "terminal_phase": "exit",
+        "visual_review": "pending"
+      },
+      "process_exit": 0,
+      "visual": {
+        "actor_updates": 13,
+        "correction": "Native10 before13/30; native30 B8 for west and48 for static east geometry; native renderer and text bytes unchanged.",
+        "finding": "Later actor06 is at screen center x160; default dialogue pointer points near x99/y132. Native10 cleared custom placement set by preceding13/30.",
+        "frames": 436,
+        "functional_result": "PASS_ACTOR06_TEXT_STEP_EXIT_VISUAL_REVIEW_PENDING",
+        "image_sha256": "66f577614a13cfaa165db7715ee36162b58818efca60bb319d1d0e77c56e80e9",
+        "result": "FAIL_VISUAL_SPEAKER_TARGET",
+        "runtime_side": "west",
+        "text_review": "The later040E line is separate from the earlier040B Destiny Stone explanation; no encoding defect established."
+      }
+    },
+    "run2": {
+      "diagnostics": 0,
+      "functional": {
+        "B8B9": 61,
+        "EF_and_flash_adopted": false,
+        "actor_updates": 13,
+        "destination_draws": 19,
+        "dialogue_image_captured": true,
+        "frames": 436,
+        "hero": 20034,
+        "map": 21,
+        "motion_initializations": 1,
+        "native47": 12,
+        "native4a": 1,
+        "new86_requests": 0,
+        "nmi": 13,
+        "oam_clears": 1,
+        "outward_calls": 1,
+        "player_coordinate_writes": 1,
+        "record_loads": 1,
+        "result": "PASS_ACTOR06_TEXT_STEP_EXIT_VISUAL_REVIEW_PENDING",
+        "rti": 13,
+        "runtime_side": "west",
+        "scope": 0,
+        "setup_game_writes": 0,
+        "sweeps": 13,
+        "terminal_phase": "exit",
+        "visual_review": "pending"
+      },
+      "process_exit": 0,
+      "visual": {
+        "actor_image_sha256": "a0a35c56eea40a4656524212848f6af475f9846c998b00d0638a7e47b08e7fc8",
+        "finding": "Actor06 stands on shore right of the boat, facing left. The native bubble is below that actor, and its tip reaches the actor lower-right edge. The later040E line is readable.",
+        "image_sha256": "514f477e9737e932f4fc119cd53d4e0ebeb7708c41e011f56f12567621687580",
+        "limits": [
+          "West side only.",
+          "Semantic speaker target checked; exact WSC tip-pixel parity is not claimed.",
+          "This later040E line is separate from the preceding040B Destiny Stone explanation."
+        ],
+        "method": "Manual inspection of actual emulator screenshots, no edited image.",
+        "result": "PASS_WEST_SPEAKER_TARGET_AND_READABLE_TEXT",
+        "text": "わしのエメラルドをかえせ！！"
+      }
+    }
+  },
+  "seam": {
+    "accepted86": 9,
+    "frame_cap": 524,
+    "frames": 516,
+    "grant_writes": 18,
+    "nine_updates": 480,
+    "result": "PASS_POST_NINE_UNFETCHED_TAIL_SEAM"
+  },
+  "source_facts": {
+    "WSC_offsets": {
+      "040B": "0B3304",
+      "040C": "0B8064",
+      "040D": "0A8A60",
+      "040E": "0B9328",
+      "041E": "0AAB18",
+      "F4_actor06": "05CD1B",
+      "branch28": "383F75..383FA3",
+      "side81": "382520"
+    },
+    "WSC_order": [
+      "040B ends the nine routes, grants items, gives its explanation, waits1415, then040C.",
+      "040C/040D request EF separately, then alternate20/10 flash settings, then actor06 relative placement/facing/E1/terminal00, then0F01 and side dialogue setup.",
+      "040E gives its separate later line with timed hold;040E/041E then move the player outward one tile, drain with0F01, and call0072."
+    ],
+    "WSC_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "limits": [
+      "No new persistent RAM or common hook.",
+      "Compatible post-nine saved-seam component; not an own-ROM integrated story replay.",
+      "Only west side runtime-tested."
+    ],
+    "native_actor": {
+      "art_file_span": "06A200..06A3FF",
+      "art_sha256": "890a07decb3e74e03d35800053a0c9a6fb1bdadb4021b4dc7f1da5f0cce30faa",
+      "descriptor_file": "0CF8E8",
+      "existing_loaded_WRAM": "7F:D400..D5FF",
+      "graphic_index": "11",
+      "identity": "Later F4 actor06; not identified as F9 Mage kind09.",
+      "kind": "14",
+      "settings": "04"
+    },
+    "native_base_sha256": "ff6b2afe936a1ed1d663d946f34fb081e3a975442958cd1876b4a04c323c85c8",
+    "native_text_mapping": {
+      "10": "00:BEA3..BED5 selects lower window and clears128E.",
+      "13": "00:C666 sets128E=1 for custom style.",
+      "30": "00:C58B stores high/low operand nibbles at1293/1294.",
+      "east_operand": "48, source/static mirrored mapping only; no east runtime claim.",
+      "first_glyph": "00:A498 selects9AAA only when128E is nonzero.",
+      "geometry": "00:9AF1..9B80 and existing pointer table00:9E8A; native style0C descriptor03:A0C0.",
+      "required_order": "Native10 precedes13/30; remove the redundant leading10 from the later text payload.",
+      "west_operand": "B8, chosen for measured actor center160,128; actual image reviewed."
+    },
+    "pre_output_layout_failures": [
+      "Old native-exit suffix was initially sliced as11 bytes; exact-source guard failed before output. Corrected to the original12-byte suffix.",
+      "First gateway exceeded existing768-byte window; capacity guard failed before output. Factored duplicated domain guard; final681 bytes in the same verified window."
+    ],
+    "presentation_policy": {
+      "blue_particles": false,
+      "selected86": "Retained unchanged at nine prior logical08 transfer beats; none added in later actor component.",
+      "separate_EF_and_flash": false
+    },
+    "side_mapping": {
+      "east": "playerX>30hex;040C actor06 -2X facing40;040E player41 outward right.",
+      "west": "playerX<=30hex;040D actor06 +2X facing30;041E player31 outward left."
+    }
+  },
+  "status": "PASS_WEST_LATER_ACTOR06_COMPONENT_WITH_RETAINED_RUN1_VISUAL_FAILURE",
+  "tools": {
+    "capture.lua": {
+      "bytes": 800,
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    },
+    "capture_seam.py": {
+      "bytes": 5377,
+      "sha256": "48930a8282bf78d3b2f6184ada7bd967ca5d8172edb245289e683a3ac6d20990"
+    },
+    "observe_tail.lua": {
+      "bytes": 11844,
+      "sha256": "39c2a8fe7de8ab9f8b04e7748886e6e90f51e5c35d739bc2ee30444167dc2292"
+    },
+    "offline_tail.py": {
+      "bytes": 7101,
+      "sha256": "dc26e47e1f3767f6a91a2f3d4148d2bb19482a734b5159eeb9eecdf16712829d"
+    },
+    "run_tail.py": {
+      "bytes": 3713,
+      "sha256": "5c79c6ccab95537b0fb1778eb4d26345276d680a0e902ba3a895a68923b60713"
+    },
+    "tail_fixture.py": {
+      "bytes": 8829,
+      "sha256": "9fcc0fa1325f35951d4b444097fb6aae8c704e6590aea1f270c023d2af6e2f76"
+    },
+    "verify_tail.py": {
+      "bytes": 7079,
+      "sha256": "f13de2c04094697f1508ca81290c1a4a909d19e522942baaf404b1269d11ac50"
+    }
+  }
+}
