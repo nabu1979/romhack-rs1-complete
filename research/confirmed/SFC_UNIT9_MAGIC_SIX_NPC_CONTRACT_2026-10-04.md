@@ -538,3 +538,17 @@ private21:E100→23:E100の承諾判定後、不一致はsaved P/A/X/Yを復元�
 canonical callbackの失敗記録はpersist/flushしてからerrorとなり、成功run中の失敗fileは0。今後用observerにはfirst-failure保持→callback無効化→emu.stopを追加し、syntax/pure-Lua stub検査を行った。実行済みobserverは別file/hashで保存し、将来のstop pathをnative実証済みとはしない。これだけのための第三game runは行わない。
 
 証拠 `UNIT9_MAGIC_ACTIVE_RESET_LOAD_2026-10-05.json` SHA `a3132ea6c2b56f624046dbc5ef8772a2ab1084560dba11bed7b068ec0da561bb`、84 native artifact hashes/7 semantic negatives、normal/-O/親checker一致。tools7本 `tools/unit9_magic_reset_load/`。check.pyは --work/--acceptance-job/--historical-load/--development-work/--output で保存検査。observer_executed.luaがcanonical実行source、observer.luaは将来error-stop強化版と明示する。承諾130 WRAM初期化/Y→B刷新、保存位置/checksum修正とmapAA warpの既存lineageを保持し、新しいSRAM加工はしていない。実active/復帰PNGを確認した。stable、Unit7拒否/再訪判断、右側/普通mapload、剥奪SE/明滅、Unit10の残件は不変。
+
+## 2026-10-05：原版詠唱音96のsource照合・短い試聴候補
+
+剥奪用83の不採用後、Dark Web85:06/global spell2Eの詠唱経路だけを照合した。caster animation EF→script1E:DBB9→call1E:EA0Fの先頭22 96へ到達するsource鎖を確認。native packetはlinked record type04なら01 96 0F 2F、それ以外は01 96 0F 6F。effect index16の原版row0243C1は335A/3373の2streamを持つ。これは共用し得る詠唱音の使用例で、剥奪専用や最適な音という証明ではない。target animation AFに隣接する22ADを到達音と見なす推測は採用せず、96を別のEF経路で根拠付けた。28 source spans/hashはSOURCE JSONに保存した。
+
+01 96 0F 2Fの一例だけを既存native-driver手順で試聴化。all-wake base4ed5b137…/statebb844447…の未fetch tail互換入口から0B96を実行し、04:8004で元field packet019611F8を確認後、1702の11→0F、1703のF8→2Fという明示test setup2writesだけを行った。原版driver/dataを変えず、要求/return/SPC受理各1、18frame/18pump、00:A0A5/SP1F0Dへの通常復帰、exit0/診断0。実Dark Web戦闘、own-ROM prefix、effect終端は実行・証明していない。6F側packetも未試験。
+
+捕捉SPCからinstalled libgmeで2秒/32kHz/stereoを出力、peak12830/gain1。初期割当voice6/7以外を試聴時だけmuteするが、終了後のBGM再利用を含み得る。mapped-register正規化とtimer/DSP内部位相の再初期化があり、純粋なSFX分離やMesen bit同一録音とはしない。WAV SHA `3d247da6520b0f5fb55b57548993447cc4a795585826d32e485360c30de50157`。聴感確認・剥奪用採用・scene接続は未確定で、既に選択済みの回収86を置換しない。
+
+`UNIT9_MAGIC_SFX96_SOURCE_2026-10-05.json` SHA `d7e0611ce3ac6d55f7471caaf120044d2f4f254aa8fd9c6f082391894fed7f7a`、`UNIT9_MAGIC_SFX96_AUDITION_2026-10-05.json` SHA `9fe8795a26b2f777516343c8471bc0aec70d00510de34f63341467aab86bf25a`。normal/-O/親checker一致。tools4本 `tools/unit9_magic_sfx96/`、check.py --work/--base/--original/--source-contract は保存検査、render.pyは捕捉stateからprivate auditionを生成する。ROM/SPC/raw audio/WAVはrepoに入れない。現在共存candidate2096b6…/stable4f…とも変更なし、Unit7/Unit10境界も不変。
+
+### 同日：剥奪用96の人間選択
+
+候補96の上記WAVに対し、ユーザーは「良いね。これで進めて」と返答した（Slack1791197190.830809。直前の質問は原版Dark Web詠唱音96を剥奪に使う試聴評価）。剥奪用は原版packet01 96 0F 2Fで進め、既存の明滅へ限定接続し、CPU/statusと音parameter/BGM復帰を検証する。音源/曲の調整はしない。前節とAUDITION JSONの「未採用」は技術capture作成時点の履歴で、この人間選択が現在の方針。まだsceneへ接続済みとはしない。回収86とUnit7/Unit10境界は不変。

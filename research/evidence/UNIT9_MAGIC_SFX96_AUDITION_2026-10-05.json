@@ -1,0 +1,81 @@
+{
+  "status": "BOUNDED_NATIVE96_SOURCE_PACKET_AUDITION_PASS_NOT_SELECTED",
+  "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "base_sha256": "4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9",
+  "entry_state_sha256": "bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255",
+  "source_contract_sha256": "d7e0611ce3ac6d55f7471caaf120044d2f4f254aa8fd9c6f082391894fed7f7a",
+  "packet": "01960F2F",
+  "alternate_source_packet_not_tested": "01960F6F",
+  "runtime": {
+    "result": "NATIVE96_SOURCE_PACKET_CAPTURED",
+    "id": 150,
+    "request_hex": "01960F2F",
+    "field_packet_before_setup": "019611F8",
+    "frames": 18,
+    "pumps": 18,
+    "requests": 1,
+    "driver_returns": 1,
+    "SPC_acceptances": 1,
+    "native_upper_voice_KON_records": 5,
+    "stop_pc": 41125,
+    "sp": 7949,
+    "observer_game_writes": 2,
+    "observer_setup_writes": 2,
+    "actual_DarkWeb_battle_executed": false,
+    "effect_end_proven": false,
+    "cross_ROM_unused_tail_compatibility": true,
+    "own_ROM_prefix_claim": false
+  },
+  "explicit_setup": [
+    {
+      "address": "01702",
+      "before": "11",
+      "after": "0F",
+      "pc": "048004"
+    },
+    {
+      "address": "01703",
+      "before": "F8",
+      "after": "2F",
+      "pc": "048004"
+    }
+  ],
+  "KON_on_initial_effect_voice_mask": 5,
+  "KON_ownership_limit": "Initial allocation was captured once; these key-ons can include BGM reuse and are not an SFX-only attribution.",
+  "WAV": "native-96-01960F2F-audition.wav",
+  "WAV_sha256": "3d247da6520b0f5fb55b57548993447cc4a795585826d32e485360c30de50157",
+  "WAV_bytes": 256044,
+  "seconds": 2,
+  "sample_rate": 32000,
+  "peak": 12830,
+  "native_driver_sample_data_unchanged": true,
+  "sound_selected": false,
+  "subjective_listening_performed": false,
+  "limits": [
+    "Sound96 is source-linked to the DarkWeb caster-animation entry; this run did not execute DarkWeb or a battle.",
+    "Representative source branch01960F2F was explicitly chosen. The alternate01960F6F branch was not auditioned.",
+    "At the original04:8004 field caller seam, two recorded observer writes changed1702/1703 from11/F8 to0F/2F. This is a controlled request setup, not natural casting or zero-write observation.",
+    "The game driver and sample data are unchanged. Standard-SPC export normalizes only mapped F0..FF register bytes from the captured state.",
+    "The libgme audition retains the initial effect voice allocation6/7. Other voices are muted only during playback; BGM can resume on shared voices, so this is not proven pure isolated SFX.",
+    "Standard SPC restores registers/RAM/DSP but resets timer divider and DSP internal phase; rendered PCM is not a bit-identical recording of the Mesen run.",
+    "Upper-voice KON records can include music. Even filtering by the initial effect mask does not prove dynamic SFX-only ownership.",
+    "No effect-end, subjective listening, final-game integration or sound-adoption claim is made. Human acceptance remains required."
+  ],
+  "artifacts": {
+    "probe.sfc": "f4d3eead81272ad72f95e178fbd6a5c6787b9db03f6482116755c10dd486fdba",
+    "result.json": "0cec2c6f11f9f20443958129de6a032a9698c49e6f2898c103a771e583dd2060",
+    "identity.json": "0da3bca68bed99140ec1b44337457bf4467c86c8e84a17a12b92a1a4ab161e44",
+    "trace.tsv": "281be0cf5f2b55c32d17645e40296ef1eb1a99f3721772800653f012327908aa",
+    "setup.tsv": "0e6a1e0174e74362558cd27c898844995bcfc9440022a3c393f56c95b768a022",
+    "accepted.spcram": "56d02135ae827363255a16bca2dc4adb010db5cfe4bb52b9c71deec059177bdb",
+    "accepted.dsp": "1e55b714fbaf3bd1b66d86d2d7f570d304efedd97525dae572fb967bd6d7596c",
+    "accepted.registers.json": "3f45f10a5c9d65e622961e1c41ab3176a8ef2d65731779d084904682a731ea99",
+    "native-accepted.spc": "ef0c626fdc50887fd490d26d05415fdfe5f4ac307cde08cbd8120f5629c70de2"
+  },
+  "tools": {
+    "run.py": "e0e20374522534d43bcd3ab7fbb2dd5f10cf4d9533bcbb71d3cb37bea3019ddb",
+    "check.py": "daa66b29f4f40d84edc3a3c501b14ce3c6e386a4e0dcdabd0db70d09588d05a4",
+    "observer.lua": "57c6bfb04eb751d53308b6af46e69ae7ce0cd706f8657fbb659b1d799cb5cf57",
+    "render.py": "71863b158561d8d1657b888ad0546bc288a750dbf0b79925d9acfd146951a2d5"
+  }
+}

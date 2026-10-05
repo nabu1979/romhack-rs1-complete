@@ -68,6 +68,8 @@ Historical progress notes below are retained for auditability. Where older parag
 
 - Unit 9 recovery sound decision (2026-10-05): ユーザーが試聴2つ目の既存SE86を回収用に選択（Slack1791175782.349569）。試聴packet01/86/11/F8を変更せずsceneへ接続し、時点/BGM/終了復帰を検証する。剥奪用83は不採用・別候補未確定。音源再設計、Unit7拒否/再訪契約、Unit10の承認には拡張しない。
 
+- Unit 9 confiscation sound decision (2026-10-05): 候補96の原版Dark Web詠唱音試聴（packet01/96/0F/2F）に、ユーザーが「良いね。これで進めて」と回答（Slack1791197190.830809）。剥奪用96を原版音源のまま明滅へ限定接続し、CPU/statusと音parameter/BGM復帰を確認する。回収86は維持。Unit7拒否状態やUnit10の承認には拡張しない。
+
 ## Preserved research policy
 
 Maintain:

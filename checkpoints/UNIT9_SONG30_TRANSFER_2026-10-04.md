@@ -299,3 +299,11 @@ COEXISTENCE JSON、tools/unit9_magic_coexistence/、SIX_NPC confirmedへ参照�
 共存candidateの23:EFA1、起床2更新/40byte frame/scope5A20の最中にconsole reset一回。既存SRAMのslot1をnative LOADし、1615frameで保存field/所持品/装備/B8/B9/BGMへ戻り、180frameの旧scene非復活・SAVE/報酬なしを確認。正常dispatcher6回を旧controllerと分け、初回の広すぎる監視FAILは保持。exit0だが過去と同じ16診断を残し、全体cleanとはしない。
 
 ACTIVE_RESET_LOAD JSON、SIX_NPC confirmed、tools/unit9_magic_reset_load/へ再現とobserver訂正を保存。normal/-O/親checker一致、SRAM/ROM不変。将来用error-stop guardはpure-Lua検査のみでnative再走なし。これは一つの実到達active境界からの中断証拠で、全scene/全slot/右側/再訪/自然storyへ一般化しない。
+
+## 2026-10-05：剥奪SEの別候補96を用意（未採用）
+
+原版Dark Webのcaster EF→DBB9→EA0F→22 96をsource確認し、既存詠唱音96のpacket01960F2Fを短く試聴化。元field packetから2parameterだけを明示setupし、原版driverで一要求/一受理・18frame/診断0。2秒clipは準備済みだが、共用声部/BGMとSPC exportの限界があり、聴感・採用・scene接続は未確定。回収86は維持。
+
+SFX96 SOURCE/AUDITION JSON、tools/unit9_magic_sfx96/、SIX_NPC confirmedへ根拠と再現を保存。剥奪SEはこの候補の人間判断が必要。Unit7拒否/再訪判断は別に保留し、候補の技術試聴成功を仕様承認へ変換しない。
+
+同日追記：候補96の試聴にユーザーが「良いね。これで進めて」と回答（Slack1791197190.830809）。剥奪用96/packet01960F2Fを採用し、原版音源を変えず既存明滅との一時PoC接続へ進む。CPU/status・request parameter・BGM復帰をACとする。音の人間選択待ちは解消、Unit7拒否/再訪の判断待ちは別に維持する。

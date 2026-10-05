@@ -1,0 +1,214 @@
+{
+  "status": "SOURCE_BACKED_NATIVE96_CASTING_SOUND_CANDIDATE_NOT_SELECTED",
+  "original_sfc_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "scope": "One focused DarkWeb85:06 record-to-animation-to-sound source linkage. No runtime, archive download, catalogue audition, ROM change or sound creation.",
+  "candidate": {
+    "sound_id": "96",
+    "native_effect_index": "16",
+    "original_use": "The first sound in the EF caster-animation subroutine used by the ordinary Dark Web85:06 presentation path. This is casting-source evidence, not a claim of a sound unique to Dark Web or a confiscation match.",
+    "packet_type04": "01 96 0F 2F",
+    "packet_other_type": "01 96 0F 6F",
+    "packet_condition": "02:9425 examines the linked record type byte:04 selects2F; every other value selects6F. No player/enemy label is inferred here.",
+    "directory_file_start": "0243C1",
+    "directory_file_end_exclusive": "0243C9",
+    "directory_row_hex": "5A33733300000000",
+    "voice_stream_pointers": [
+      "335A",
+      "3373",
+      "0000",
+      "0000"
+    ],
+    "native_row_nonempty": true,
+    "voice_data_residency": "335A and3373 lie within the original resident SPC3000..47FF effect-data upload.",
+    "adoption": "Not selected; a separately authorized bounded native-driver audition and human acceptance remain."
+  },
+  "source_chain": [
+    "Known command85:06 maps to global spell2E.1D:CD85 computes E180+12*((85&7F)*8+06)=E3A8.",
+    "The record loader1D:CD59 copies12 bytes to13C9..13D4. DarkWeb recordbyte9 is10 (effect routine selector); byte11 isEF (caster animation).",
+    "On the ordinary presentation branch,1D:8B31 callsD263,D2D1,D2EE before dispatching the effect routine. D2D1 writes13D4 to7F:(8000+current actor index), using the existing animation queue. The VM6A destination handler explicitly selects bank7F.",
+    "Selector10 indexes1D:97F5+2*10=9815, whose word is9B29. The DarkWeb routine reaches1D:9B41 callD364; D364 calls native02:8030 to service the queued presentation. This describes the normal presentation path, not every possible cancellation or disabled-presentation branch.",
+    "02:8030 calls88C4, which invokes8776.8776 scans the32 existing7F:8000 entries;874A resolves a nonzero animation ID through word table1E:D0F8+2*ID.",
+    "For EF, table address1E:D2D6(file0F52D6) isDBB9.02:86DF/8552 creates the native script object with pointer+0A=DBB9 and bank+0C=1E;8443 dispatches its script.",
+    "1E:DBB9 begins F0 0F EA. NativeF0 pushes its continuation and enters1E:EA0F. EA0F begins22 96, before subsequent commands or branches.",
+    "Native opcode22 selects02:9425, places operand96 in1701, writes1700=01/1702=0F/1703=2F or6F, then calls9412 and04:8004. The existing high-bit sound path masks96 to effect index16; its original directory row is nonempty."
+  ],
+  "excluded_false_lead": {
+    "AD": "DarkWeb target animationAF resolves to1E:FB9A. Its root contains F9 4A D4, an unconditional jump, immediately before adjacent22AD bytes. Those adjacent bytes are not reached by falling through that AF root and are not sufficient evidence to adoptAD. No AD candidate is retained.",
+    "EF": "EF is the caster animation ID, not the sound ID. Native effectEF/6F remains empty, as previously established."
+  },
+  "implementation_boundary": "No field implementation or packet selection was made. Reusing field event0B96 would send01 96 11 F8, which differs from the demonstrated battle-animation parameters; a later audition must identify its actual packet.",
+  "source_spans": [
+    {
+      "name": "DarkWeb_record",
+      "file_start": "0EE3A8",
+      "file_end_exclusive": "0EE3B4",
+      "sha256": "8f013934388d34f0546650804a18572126bfee21bed2b14edc9331b7f78407b9"
+    },
+    {
+      "name": "spell_record_address",
+      "file_start": "0ECD85",
+      "file_end_exclusive": "0ECD98",
+      "sha256": "e108a8b515eaa6e38a8e274399f83fe0428239f8d4161f549f9285bd35461c89"
+    },
+    {
+      "name": "record_copy_to_13C9_13D4",
+      "file_start": "0ECD59",
+      "file_end_exclusive": "0ECD78",
+      "sha256": "9c1b1f0ea2b2baee8cc412bca3f6bc9a9bf15263e9f42eaaec5d4ea044e629aa"
+    },
+    {
+      "name": "normal_action_presentation_and_effect_dispatch",
+      "file_start": "0E8B26",
+      "file_end_exclusive": "0E8B4C",
+      "sha256": "76ab3b3894a4343c13aaf83e726d2a10d7d4f9c6f774641bc9c5026362991f38"
+    },
+    {
+      "name": "caster_animation_queue",
+      "file_start": "0ED2D1",
+      "file_end_exclusive": "0ED2EE",
+      "sha256": "19fbbfbb17db68df9c6cfb7cb11ede573ba112ce4aac99e8adb4131ae75904fb"
+    },
+    {
+      "name": "DarkWeb_effect_routine_pointer",
+      "file_start": "0E9815",
+      "file_end_exclusive": "0E9817",
+      "sha256": "125eeb1a1fa17c50a2625803b04792226bf54bac41ac396691f0acf58376f8f3"
+    },
+    {
+      "name": "DarkWeb_effect_routine",
+      "file_start": "0E9B29",
+      "file_end_exclusive": "0E9B4A",
+      "sha256": "0b67caec2666a644079943b6f6dce2ae1357c895fa9ab2e3b361ddbb6006887c"
+    },
+    {
+      "name": "effect_animation_flush",
+      "file_start": "0ED364",
+      "file_end_exclusive": "0ED36D",
+      "sha256": "1ed6f3561e33f2846e533e607c245003f033797f3827e79c1248e972c41535c6"
+    },
+    {
+      "name": "native_animation_entry",
+      "file_start": "010030",
+      "file_end_exclusive": "010034",
+      "sha256": "6bdffffc0389039faa2777a5506f125550568d26dbf3cc21b7e807e0bac73269"
+    },
+    {
+      "name": "native_presentation_and_queue_services",
+      "file_start": "0108C4",
+      "file_end_exclusive": "01091B",
+      "sha256": "8c8f309c3dfb8f681b1e8eec6957ad57f809163de85da0bc43fe59ba98d74ae5"
+    },
+    {
+      "name": "animation_queue_scan",
+      "file_start": "010776",
+      "file_end_exclusive": "0107B0",
+      "sha256": "bfff503402c789f39ddcd435e351dfc37b555a4ff3c60daa6d75cf3cc0c82d77"
+    },
+    {
+      "name": "animation_to_script_lookup",
+      "file_start": "01074A",
+      "file_end_exclusive": "010776",
+      "sha256": "940996fc7e90b30b1ca6e653fe01757e5f694eef89e9ddfd64ecd3d9a87cbe41"
+    },
+    {
+      "name": "EF_script_pointer",
+      "file_start": "0F52D6",
+      "file_end_exclusive": "0F52D8",
+      "sha256": "4fe3f303ffe94eda2d4e4db3df0c45bb86bb8e1ebdd0137f8b9dc7056c24dbab"
+    },
+    {
+      "name": "script_object_constructor",
+      "file_start": "010552",
+      "file_end_exclusive": "0105E8",
+      "sha256": "67512e6f475107466deeaf48e84a102561636d299668b60a5fe5ba1f9795e587"
+    },
+    {
+      "name": "animation_object_creation",
+      "file_start": "0106DF",
+      "file_end_exclusive": "010712",
+      "sha256": "d1c2206c10bf64f091373473a3718d110f209404ab2e5095322b2c596ec7e39e"
+    },
+    {
+      "name": "native_script_dispatch",
+      "file_start": "010443",
+      "file_end_exclusive": "010470",
+      "sha256": "e88aa74476b2c46fb37508466ad2b4c4b79285f22ee57e50945237d768d26269"
+    },
+    {
+      "name": "EF_caster_script_entry",
+      "file_start": "0F5BB9",
+      "file_end_exclusive": "0F5BBF",
+      "sha256": "2fbe89cb4d2888bd16421f40a6258d444dc4e3b6b3770963475b77f435d9d6b6"
+    },
+    {
+      "name": "script_F0_call",
+      "file_start": "010C07",
+      "file_end_exclusive": "010C39",
+      "sha256": "9e0a279f9638a2922ecd3b4e859ef75996749495352260da9fc5792d3e29e7fd"
+    },
+    {
+      "name": "first_caster_sound_instruction",
+      "file_start": "0F6A0F",
+      "file_end_exclusive": "0F6A11",
+      "sha256": "8a1a591ae296181e1e055a6780f9bcc8db9da111aee7d6a6d3bc179c7789c5bf"
+    },
+    {
+      "name": "script_sound_command",
+      "file_start": "011425",
+      "file_end_exclusive": "01146D",
+      "sha256": "f06508ad86a5acfc22dba4e6109a6daccc99ffb8e13e4251f03e3403ae66ad6d"
+    },
+    {
+      "name": "native_audio_wrapper",
+      "file_start": "011412",
+      "file_end_exclusive": "011425",
+      "sha256": "cd7d3957d1be1fbe915b61df722f7e5dc995cb1d75cce03427432edbf80c2dc7"
+    },
+    {
+      "name": "sound96_directory_row",
+      "file_start": "0243C1",
+      "file_end_exclusive": "0243C9",
+      "sha256": "ea1757d824a72d9b9e80f98e7cd3433967fc03229e3eabc22db5db95c6da5bae"
+    },
+    {
+      "name": "target_animation_lookup",
+      "file_start": "0ED2EE",
+      "file_end_exclusive": "0ED32D",
+      "sha256": "1a6f666a81c8ce3663f7abcc127e3f9b74f042ca8eb56a4b1161a0ecd59e850d"
+    },
+    {
+      "name": "DarkWeb_target_animation",
+      "file_start": "0EFE0B",
+      "file_end_exclusive": "0EFE0C",
+      "sha256": "5a6e7a4754af8e7f47fc9493040d853e7b01e39d537cb1dd353c93b7ae58eb3d"
+    },
+    {
+      "name": "AF_script_pointer",
+      "file_start": "0F5256",
+      "file_end_exclusive": "0F5258",
+      "sha256": "4ad535a8197d9b995856efacc09fcb861f0f43d0ec419fb644759bfc9726e544"
+    },
+    {
+      "name": "AF_root_tail_and_adjacent_bytes",
+      "file_start": "0F7B9A",
+      "file_end_exclusive": "0F7BB0",
+      "sha256": "52c640e2e9d2a4cb03b35eddb642b1127fe964591bc8f898eefc9a87ff2d1a12"
+    },
+    {
+      "name": "script_F9_jump",
+      "file_start": "010D9D",
+      "file_end_exclusive": "010DB0",
+      "sha256": "51c89020f8e20e69c747bf50b00f52484d3360d0e99039b9f31efb7e3f685235"
+    },
+    {
+      "name": "VM_7F_indirect_destination",
+      "file_start": "005EBA",
+      "file_end_exclusive": "005F02",
+      "sha256": "1fdde8597b7198e45fb3695bd18590e8b9fdd6f199fb22fc13dfd6e793171d33"
+    }
+  ],
+  "runtime_executed": false,
+  "ROM_modified": false,
+  "audio_rendered": false,
+  "sound_selected": false
+}
