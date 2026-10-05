@@ -1027,3 +1027,7 @@ The next bounded work is Unit6's minimal overlay contract/provenance and ABI clo
 ### 2026-10-05：通常接触の授受とscene条件を一致させる限定修正
 
 固定B9=Dを承諾後段の条件から外し、独立nibble契約へ戻した。追加sceneは現対応位置75:4Aだけを授受前に許可し、他位置の原版会話を保持する。B9=D/0の承諾2例は保存検査PASS、側面の通常6歩/原版委譲/石不変は局所成立だが初期画像欠損・診断で保存FAIL。ENTRY_BOUNDS証拠とSIX_NPC confirmedを参照。全方向対応やstable採用の完了にはせず、入口範囲/側面観測/必要回帰を残す。新拒否flag/filter・save変更・Unit10は今回に含めない。
+
+### 2026-10-05：方位別の通常接触へ局所一般化
+
+位置限定を正式採用せず、原版selected/接触方位/隣接XYを使うguardと既存台詞座標供給へ一時候補を一般化した。正面・左・右の通常入力を同じB9=0条件で限定PASS。上側の公式fallbackは静的に保持するが通常到達未確定で未実行のため、4方向完了とはしない。FOUR_DIRECTIONS証拠とSIX_NPC confirmedを参照。主人公自動移動、新RAM/stack/common hook、save/拒否方針変更、stable採用/Unit10は含めない。

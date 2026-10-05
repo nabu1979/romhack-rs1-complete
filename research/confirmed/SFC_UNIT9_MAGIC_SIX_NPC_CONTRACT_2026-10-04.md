@@ -646,3 +646,19 @@ current d14ee70…の実物で、提案gateはB8=1/八石/空き9、船接触と
 setup.pngは258bytesの有効PNG、最初のendFrame後execのPNGは5244bytesで原版fieldを実見。初期WRAM/CPUは元pinと一致した。今回の最初の1206/1204/1205 readはframe0のunwind中、callback報告PCは00893E/008632/0084C7、1A00..02は0084CF。最初のdownはframe9で、これらのreadより後にある。read callbackのPCを命令先頭と同一視せず、旧source候補00895Aを今回の実行PCとして扱わない。
 
 旧2824診断と空setup画像は再現しなかったため、旧診断の発生時点・原因は未確定のまま。上流sourceのstd::endlと同stream markerだけでpinned coreの診断配送順を無条件保証せず、今回診断0を旧全側面caseのclean PASSへ昇格しない。旧証拠/FAILを保持し、追加native再走なし。今回の入力・source・出力hashとportable再現は既存ENTRY_BOUNDS証拠の補助sectionへ記録する。
+
+## 2026-10-05：接触方位guardと原版台詞配置を局所一般化
+
+WSC 0407（0A2512..0A26CD）/0174は主人公の位置正規化を含まない。SFC側にも自動移動を追加せず、原版selected15F9=06・15FA<4・方位ごとのplayer XY一致を提案gateと後段5箇所へ適用した。対応は0→75:4A、1→74:49、2→75:48、3→76:49。SFC01:C1F8..C287とWSC3E4BFE..3E4C48の接触方位算出を照合した。6人の絶対経路は4隣接位置と交差しない。
+
+候補SHA `4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0`。22:C361の30C7だけを同長00FF markerとし、既存private bridgeのexact-source handlerで1293/1294へ30相当値を設定してC363へ戻す。方位0/1/2/3はC7/D8/C7/B8。WSC041F→0421はCE2にも既定配置を使うため上側をC9へ独自補正しない。本文/後続script/6人経路/337・344待機/回収は不変。
+
+private bridgeは23:FDA0、template520bytesは23:F4C0へ移設。gate208bytes、純増code348bytesと定数16bytes、再配置を含む追加所有660bytesは既存FFを確認。旧bridgeは到達不能の履歴として残し、容量/非重複guardを維持した。新RAM、新stack frame/最大push深度、common hook、save形式の変更はない。M16で拒否されるgateをM8の旧no経路へ戻すstubも含め、生成opcodeの1392 guard例、16B9×4方向×5statusの320 layout ABI例、10拒否対照をnormal/-Oで一致確認した。
+
+15FAはnative0F0B/別接触等から再計算され得る。今回のacceptance/0174/6人controllerには0F0Bがなく、scene中のselected・方位・player XY・1805/1806・既存pending/player queueを保護条件とした。Xを方位tableに使った後は既存lookup/outer保存へ復元し、CPU/status/live stackの復帰を確認した。北側の背景cutは追加1tileの静的根拠を確認したが、それだけで北のruntime安全性を主張しない。
+
+runtimeは同じ旧拒否後state bd8cdd63…/RAM11f59034…から各一回、初期10F9の1D→10だけを明示設定し、通常Y/Bで旧描画cacheを更新した。正面は原位置、左/右は松明を避ける対称6歩を全waypointと移動drain付きで実行し、原版actor06/event02D0へ接触。座標/CPU/選択結果の注入は0。正面1586frames、左/右各1722frames、全exit0/診断0。8石消去→96/暗転→337起床→layout handler一回/台詞→344退出→late B8 10→20→原版caller＋field60まで保存checker PASS、normal/-O/親検査一致。全3例でB9=0/接触方位/XY/cameraと既存protected範囲を維持した。
+
+正面台詞PNGは先行版と全pixel一致。左D8と右B8は既存13/0Cの自動上下配置により下側box/上向きtailとなり、両実画像を確認した。これはscene限定の座標供給であり、新しい共通UIではない。上側は74/76:48の松明と近傍壁で短い回り込みが閉じず、中央通路からの別入口側経路も未確定なので実行しなかった。座標注入や長い探索で補わず、方位2のlayout/背景条件はstaticのみとする。
+
+証拠は `UNIT9_MAGIC_FOUR_DIRECTIONS_2026-10-05.json`（SHA `2660d521e3f83aadc486ad38781159cf318893c2321111a6fc39c6b2f4424a2c`）、portable sourceはtools/unit9_magic_four_directions/。旧702frame側面FAIL/2824診断と短26frame未再現は別履歴として残す。新3例のclean PASSは旧原因の解明でも、4方向/自然story/最新候補の全体回帰PASSでもない。stable4f…、拒否flag/filterを追加しない方針、Unit10の別承認を維持する。

@@ -1,0 +1,1133 @@
+{
+  "status": "PASS_BOUNDED_FRONT_LEFT_RIGHT_ACCEPTANCE_NORTH_NOT_RUN",
+  "base_sha256": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c",
+  "candidate_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "scope": "Bounded Unit9 Mage acceptance contact generalization; no full-story, Unit9-wide or Unit10 claim.",
+  "change": {
+    "player_normalization": false,
+    "contact_position_words": [
+      19061,
+      18804,
+      18549,
+      18806
+    ],
+    "direction_order": [
+      "below/front",
+      "left",
+      "above",
+      "right"
+    ],
+    "native_layout_operands": [
+      "C7",
+      "D8",
+      "C7",
+      "B8"
+    ],
+    "layout_source": "22:C361",
+    "layout_continuation": "22:C363",
+    "new_persistent_RAM": 0,
+    "new_stack_bytes": 0,
+    "new_common_hook": false
+  },
+  "allocation": {
+    "controller_bytes": {
+      "old": 3062,
+      "new": 3104,
+      "delta": 42
+    },
+    "gateway_bytes": {
+      "old": 1041,
+      "new": 1083,
+      "delta": 42
+    },
+    "scene_bytes": {
+      "old": 329,
+      "new": 329,
+      "delta": 0
+    },
+    "gate_bytes": {
+      "old": 170,
+      "new": 208,
+      "delta": 38
+    },
+    "prefix_scene_bytes": {
+      "old": 2628,
+      "new": 2712,
+      "delta": 84
+    },
+    "prefix_bridge_bytes": {
+      "old": 256,
+      "new": 398,
+      "delta": 142
+    },
+    "net_code_growth": 348,
+    "new_constant_table": 16,
+    "template_move": {
+      "bytes": 520,
+      "old": "23:F444..F64B",
+      "new": "23:F4C0..F6C7"
+    },
+    "bridge_move": {
+      "old_bytes": 256,
+      "new_bytes": 398,
+      "old": "23:E100..E1FF",
+      "new": "23:FDA0..FF2D",
+      "old_remains_unreachable": true
+    },
+    "verified_FF_growth": 660
+  },
+  "offline": {
+    "status": "PASS_FINITE_EMITTED_GATE_AND_LAYOUT_PATHS",
+    "rom_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+    "gate_cases": 1392,
+    "layout_ABI_cases": 320,
+    "malformed_context_cases": 10,
+    "model": "Finite supported-opcode decoder; no game services, timing, native rendering, source-state reachability or runtime claimed.",
+    "notes": [
+      "M16 contact failures enter explicit M8 rejection stub.",
+      "Four positions, all256 selected/direction byte values, near-coordinate mismatches and camera-busy cases.",
+      "All16 B9 values and five caller-status combinations preserve the actual emitted layout ABI."
+    ]
+  },
+  "prior_failures_preserved": [
+    {
+      "case": "old_side_fallback",
+      "diagnostics": 2824,
+      "initial_png": "empty",
+      "status": "FAIL_NOT_RECLASSIFIED"
+    },
+    {
+      "case": "old_short_side_probe",
+      "frames": 26,
+      "status": "DID_NOT_REPRODUCE"
+    },
+    {
+      "case": "first_offline_four_direction_build",
+      "sha256": "0b31c7c8eddca6c3e49c89c406230b930dd18bf96d3041afd0bdd102b4367633",
+      "status": "REJECTED_BEFORE_RUNTIME",
+      "reason": "Contact rejection could arrive M16 at historical M8 no-path; separate M8 rejection stub added before runtime."
+    }
+  ],
+  "north": {
+    "status": "NOT_RUN_NORMAL_APPROACH_NOT_ESTABLISHED",
+    "reason": "74:48 and76:48 torch obstacles; flanking47..45 wall tiles. Central75:47..44 passage would require a separate proved arrival. No coordinate injection or exploratory runtime."
+  },
+  "runtime": [
+    {
+      "status": "PASS_BOUNDED_PREPARED_ENTRY_ONLY",
+      "case": "front",
+      "rom_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+      "result": {
+        "result": "PASS_PREPARED_ENTRY_CASE",
+        "detail": "",
+        "case": "front",
+        "frames": 1586,
+        "ready_frame": 0,
+        "returned_frame": 1526,
+        "waits": 2,
+        "wake_updates": 337,
+        "departure_updates": 344,
+        "zero_input_waits": 4,
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "common15": 8,
+          "cue_driver": 1,
+          "cue_entries": 1,
+          "cue_returns": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "field_idle": 59,
+          "gate_entries": 1,
+          "glyph_render": 18,
+          "layout_handler": 1,
+          "layout_resumed": 1,
+          "loss_native12_release": 1,
+          "loss_zero_input_waits": 1,
+          "native12_nonzero_input": 1,
+          "non_target_gates": 16,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "proposals": 1,
+          "pulse_dark": 1,
+          "pulse_restored": 1,
+          "setup_writes": 1,
+          "six_empty_positive": 1,
+          "window_select": 1
+        }
+      },
+      "setup_writes": [
+        [
+          4345,
+          29,
+          16
+        ]
+      ],
+      "before": {
+        "B8B9": 16,
+        "AAAB": 45,
+        "index": 2,
+        "counter": 50,
+        "party": 1,
+        "equipment": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "flags": "0010f200010ee0000000000000000000000000000000000000000053000000200000000000000000000000000000000000",
+        "bag": "2601e001e101e201e301e401e601e901ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "after": {
+        "B8B9": 32,
+        "AAAB": 45,
+        "index": 2,
+        "counter": 50,
+        "party": 1,
+        "equipment": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "flags": "0010f200010ee0000000000000000000000000000000000000000053000000200000000000000000000000000000000000",
+        "bag": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "diagnostics": 0,
+      "pulse_frames": 39,
+      "loss_text_wait_frames": 1,
+      "route": {
+        "direction": 0,
+        "position": 19061,
+        "face": "up",
+        "steps": [],
+        "per_step_frame_cap": 64,
+        "final_contact_frame_cap": 128,
+        "no_alternate_route": true
+      },
+      "native_layout": {
+        "operand": "C7",
+        "target": [
+          168,
+          104
+        ],
+        "shape": "00",
+        "actor07_oam": "b86f0023c06f0123b877022bc077032b"
+      },
+      "initial_capture": {
+        "png_bytes": 258,
+        "classification": "Valid258-byte black pre-redraw PNG; not a rendered gameplay image. Separate field_ready captured after native Y/B redraw."
+      },
+      "saved_checker_normal_optimized_identical": true
+    },
+    {
+      "status": "PASS_BOUNDED_PREPARED_ENTRY_ONLY",
+      "case": "left",
+      "rom_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+      "result": {
+        "result": "PASS_PREPARED_ENTRY_CASE",
+        "detail": "",
+        "case": "left",
+        "frames": 1722,
+        "ready_frame": 0,
+        "returned_frame": 1662,
+        "waits": 2,
+        "wake_updates": 337,
+        "departure_updates": 344,
+        "zero_input_waits": 4,
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "common15": 8,
+          "cue_driver": 1,
+          "cue_entries": 1,
+          "cue_returns": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "field_idle": 59,
+          "gate_entries": 1,
+          "glyph_render": 18,
+          "layout_handler": 1,
+          "layout_resumed": 1,
+          "loss_native12_release": 1,
+          "loss_zero_input_waits": 1,
+          "native12_nonzero_input": 1,
+          "non_target_gates": 16,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "proposals": 1,
+          "pulse_dark": 1,
+          "pulse_restored": 1,
+          "route_waypoints": 6,
+          "setup_writes": 1,
+          "six_empty_positive": 1,
+          "window_select": 1
+        }
+      },
+      "setup_writes": [
+        [
+          4345,
+          29,
+          16
+        ]
+      ],
+      "before": {
+        "B8B9": 16,
+        "AAAB": 45,
+        "index": 2,
+        "counter": 50,
+        "party": 1,
+        "equipment": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "flags": "0010f200010ee0000000000000000000000000000000000000000053000000200000000000000000000000000000000000",
+        "bag": "2601e001e101e201e301e401e601e901ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "after": {
+        "B8B9": 32,
+        "AAAB": 45,
+        "index": 2,
+        "counter": 50,
+        "party": 1,
+        "equipment": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "flags": "0010f200010ee0000000000000000000000000000000000000000053000000200000000000000000000000000000000000",
+        "bag": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "diagnostics": 0,
+      "pulse_frames": 39,
+      "loss_text_wait_frames": 1,
+      "route": {
+        "direction": 1,
+        "position": 18804,
+        "face": "right",
+        "steps": [
+          {
+            "index": 1,
+            "key": "down",
+            "word": 19317,
+            "layers": [
+              {
+                "address": 17909,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34293,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "key": "left",
+            "word": 19316,
+            "layers": [
+              {
+                "address": 17908,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34292,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "key": "left",
+            "word": 19315,
+            "layers": [
+              {
+                "address": 17907,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34291,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "key": "up",
+            "word": 19059,
+            "layers": [
+              {
+                "address": 17779,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34163,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "key": "up",
+            "word": 18803,
+            "layers": [
+              {
+                "address": 17651,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34035,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "key": "right",
+            "word": 18804,
+            "layers": [
+              {
+                "address": 17652,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34036,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          }
+        ],
+        "per_step_frame_cap": 64,
+        "final_contact_frame_cap": 128,
+        "no_alternate_route": true
+      },
+      "native_layout": {
+        "operand": "D8",
+        "target": [
+          184,
+          128
+        ],
+        "shape": "40",
+        "actor07_oam": "c87f0023d07f0123c887022bd087032b"
+      },
+      "initial_capture": {
+        "png_bytes": 258,
+        "classification": "Valid258-byte black pre-redraw PNG; not a rendered gameplay image. Separate field_ready captured after native Y/B redraw."
+      },
+      "saved_checker_normal_optimized_identical": true
+    },
+    {
+      "status": "PASS_BOUNDED_PREPARED_ENTRY_ONLY",
+      "case": "right",
+      "rom_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+      "result": {
+        "result": "PASS_PREPARED_ENTRY_CASE",
+        "detail": "",
+        "case": "right",
+        "frames": 1722,
+        "ready_frame": 0,
+        "returned_frame": 1662,
+        "waits": 2,
+        "wake_updates": 337,
+        "departure_updates": 344,
+        "zero_input_waits": 4,
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "common15": 8,
+          "cue_driver": 1,
+          "cue_entries": 1,
+          "cue_returns": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "field_idle": 59,
+          "gate_entries": 1,
+          "glyph_render": 18,
+          "layout_handler": 1,
+          "layout_resumed": 1,
+          "loss_native12_release": 1,
+          "loss_zero_input_waits": 1,
+          "native12_nonzero_input": 1,
+          "non_target_gates": 16,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "proposals": 1,
+          "pulse_dark": 1,
+          "pulse_restored": 1,
+          "route_waypoints": 6,
+          "setup_writes": 1,
+          "six_empty_positive": 1,
+          "window_select": 1
+        }
+      },
+      "setup_writes": [
+        [
+          4345,
+          29,
+          16
+        ]
+      ],
+      "before": {
+        "B8B9": 16,
+        "AAAB": 45,
+        "index": 2,
+        "counter": 50,
+        "party": 1,
+        "equipment": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "flags": "0010f200010ee0000000000000000000000000000000000000000053000000200000000000000000000000000000000000",
+        "bag": "2601e001e101e201e301e401e601e901ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "after": {
+        "B8B9": 32,
+        "AAAB": 45,
+        "index": 2,
+        "counter": 50,
+        "party": 1,
+        "equipment": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "flags": "0010f200010ee0000000000000000000000000000000000000000053000000200000000000000000000000000000000000",
+        "bag": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "diagnostics": 0,
+      "pulse_frames": 39,
+      "loss_text_wait_frames": 1,
+      "route": {
+        "direction": 3,
+        "position": 18806,
+        "face": "left",
+        "steps": [
+          {
+            "index": 1,
+            "key": "down",
+            "word": 19317,
+            "layers": [
+              {
+                "address": 17909,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34293,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "key": "right",
+            "word": 19318,
+            "layers": [
+              {
+                "address": 17910,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34294,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "key": "right",
+            "word": 19319,
+            "layers": [
+              {
+                "address": 17911,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34295,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "key": "up",
+            "word": 19063,
+            "layers": [
+              {
+                "address": 17783,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34167,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "key": "up",
+            "word": 18807,
+            "layers": [
+              {
+                "address": 17655,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34039,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          },
+          {
+            "index": 6,
+            "key": "left",
+            "word": 18806,
+            "layers": [
+              {
+                "address": 17654,
+                "tile": 127,
+                "descriptor_offset": 841726,
+                "property": 0
+              },
+              {
+                "address": 34038,
+                "tile": 21,
+                "descriptor_offset": 841514,
+                "property": 16402
+              }
+            ]
+          }
+        ],
+        "per_step_frame_cap": 64,
+        "final_contact_frame_cap": 128,
+        "no_alternate_route": true
+      },
+      "native_layout": {
+        "operand": "B8",
+        "target": [
+          152,
+          128
+        ],
+        "shape": "40",
+        "actor07_oam": "a87f0023b07f0123a887022bb087032b"
+      },
+      "initial_capture": {
+        "png_bytes": 258,
+        "classification": "Valid258-byte black pre-redraw PNG; not a rendered gameplay image. Separate field_ready captured after native Y/B redraw."
+      },
+      "saved_checker_normal_optimized_identical": true
+    }
+  ],
+  "visual_inspection": {
+    "front": "Drawn field and six standing actors checked. Speech PNG is pixel-identical to historical retry_accept_d speech; current input start differs, so elapsed total frames are not claimed equal.",
+    "left": "Six standing actors and native two-line bubble checked. D8 resolves through original13/0C to target184:128 and shape40, placing the box below with an upward tail near actor07. This is native layout adaptation, not WSC pixel equality.",
+    "right": "Six standing actors and native two-line bubble inspected. B8 operand resolves through original13/0C to target152:128, shape40; box below with upward tail near actor07. No custom UI or WSC pixel-equality claim."
+  },
+  "lifetime": {
+    "observed_fields": [
+      "100B..100C player XY",
+      "15F9 selected actor",
+      "15FA contact direction",
+      "1805..1806 movement/camera offset"
+    ],
+    "new_ROM_predicate": "selected06, direction<4, literal contact-table position, zero1805/1806",
+    "observer": "Actual writes from native NPC_CALL until caller return are checked for value changes; saved scene boundaries also check expected context. Existing pending/player queue/actors00..05 protections retained.",
+    "stack": "Contact predicate and layout handler introduce no pushes/calls. Layout uses the existing bridge PHP+16-bit PHA/PHX/PHY total7bytes and pull sequence. Existing40-byte frames and helper service contracts unchanged."
+  },
+  "validation": {
+    "build_normal_optimized_identical": true,
+    "offline_normal_optimized_identical": true,
+    "checker_selftest_normal_optimized_identical": true,
+    "checker_semantic_negatives": 18,
+    "parent_saved_checker": {
+      "front": {
+        "matches_worker": true,
+        "bytes": 12373,
+        "sha256": "5f9da500c7f9c44c884b281f717a9dfb7e58899249d001035db2cb2d8b1e2674"
+      },
+      "left": {
+        "matches_worker": true,
+        "bytes": 12405,
+        "sha256": "15dfe1c367f346de40cc1a33b637bba60f63dc22ceb126d5af587776dac508e4"
+      },
+      "right": {
+        "matches_worker": true,
+        "bytes": 12407,
+        "sha256": "428b5b2adecbc3ce8a1a1449847a64c75257fc09b84ba55437a09e46ce79335e"
+      }
+    }
+  },
+  "artifact_manifest": {
+    "front/preflight.json": {
+      "bytes": 5257,
+      "sha256": "29712a850641aa689953f4ae9d6e87e4bd8a26bec7cdcc3f2b00ae924ab989e0"
+    },
+    "front/result.json": {
+      "bytes": 743,
+      "sha256": "ee5635e07aa7d77566c299b2788f45851d9b0587dddcb04b35cb50bb35d41da2"
+    },
+    "front/runtime.json": {
+      "bytes": 7902,
+      "sha256": "10e1e1f962236a81ccb68b114e22f327cc28d0fad86a9a5048e33263c97d6fe8"
+    },
+    "front/checked.json": {
+      "bytes": 12373,
+      "sha256": "5f9da500c7f9c44c884b281f717a9dfb7e58899249d001035db2cb2d8b1e2674"
+    },
+    "front/boundaries.tsv": {
+      "bytes": 41216,
+      "sha256": "40ff9410d8fa9468f6522a1f3dbe710c72a6a33a5b6b4a4f372866fa52c6222d"
+    },
+    "front/writes.tsv": {
+      "bytes": 2505,
+      "sha256": "55a23fb7113dfc0c877ae1c50154db9821719e7f4a51c1d3c7cc2c65a5e75482"
+    },
+    "front/setup_writes.tsv": {
+      "bytes": 33,
+      "sha256": "2d579b0b32044437e6c844d0bfa872282192ff69b60b110b0dc681208f4444e4"
+    },
+    "front/waypoints.tsv": {
+      "bytes": 32,
+      "sha256": "5a2fa5a3b591f8c5b0d12b5a721ee623840f8eaddf0bad7d8344cf9c6deb69bc"
+    },
+    "front/route_inputs.tsv": {
+      "bytes": 25,
+      "sha256": "606430cf0064cadd116a49c6ab03f64fb0686c225062ec62718b6519b3205f0a"
+    },
+    "front/departures.tsv": {
+      "bytes": 1005,
+      "sha256": "e5ccc76810211f0882a75a99eff7f6af13528085e7db56f20b5366b75cb2e1ba"
+    },
+    "front/field_ready.png": {
+      "bytes": 5251,
+      "sha256": "3062e2a5b746fe587e27df40d2a53e834adaf48b16becd4645d386a1319b703f"
+    },
+    "front/npc_call.png": {
+      "bytes": 5243,
+      "sha256": "81c50053506eb7c645929d773dd1dedf5cbb8ee46afdbf8188cf637d5ee65484"
+    },
+    "front/speech.png": {
+      "bytes": 4850,
+      "sha256": "3da12d5b1657bc879846de49ecdce10e3f56ec9f1c28b5afee683ec3282340a9"
+    },
+    "front/formation.png": {
+      "bytes": 5319,
+      "sha256": "026409364e1c8f855951939a0547748341ff670ea7d1de0a9d7f9cb2f861e628"
+    },
+    "front/all_hidden.png": {
+      "bytes": 4749,
+      "sha256": "0eabc9ec8fb5b33a61757f306c34a4e68c0e399f211337e409d4849b1ca71a01"
+    },
+    "front/npc_return.png": {
+      "bytes": 4754,
+      "sha256": "389d5af17dff58c5ce63843f613a44e33106185137c836ef86cddf8e5f94b822"
+    },
+    "front/final.png": {
+      "bytes": 4749,
+      "sha256": "0eabc9ec8fb5b33a61757f306c34a4e68c0e399f211337e409d4849b1ca71a01"
+    },
+    "front/setup.ram": {
+      "bytes": 131072,
+      "sha256": "129132493f9b1b87bc5cf0463c982af85a6a676f965dc8debea7b1ee108678a5"
+    },
+    "front/npc_call.ram": {
+      "bytes": 131072,
+      "sha256": "6a90c7499000ca5418e1f8c14b14e254bc96dd4b4f82538b1ffbd29d337a5317"
+    },
+    "front/wake_entry.ram": {
+      "bytes": 131072,
+      "sha256": "6e7fbe608f55910d04ab3d77fb165acb3c39cf7256ed00949a80ea4b68d8d38b"
+    },
+    "front/speech.ram": {
+      "bytes": 131072,
+      "sha256": "15a8301cd1faa580aa86a9ee2197dedbe4c053712ddb54db65120eb8ae5445e7"
+    },
+    "front/all_hidden.ram": {
+      "bytes": 131072,
+      "sha256": "cee89e498d107d9ae404b2da9b1c3b5dff881741618f9e715cd09827a60bb66f"
+    },
+    "front/npc_return.ram": {
+      "bytes": 131072,
+      "sha256": "9469ef3ea95ef9ac25f59b36f15e0bb848488832e700308235a25362fe21eed4"
+    },
+    "front/final.ram": {
+      "bytes": 131072,
+      "sha256": "982c3887b49de3e1d2d370439e3a42b3f879d137f481a8ac5b09af350896b36b"
+    },
+    "left/preflight.json": {
+      "bytes": 7714,
+      "sha256": "85bd0abcc59eff3ba5eb5161c5e867b257f7399583c2758d633de4927ed1a061"
+    },
+    "left/result.json": {
+      "bytes": 762,
+      "sha256": "e9c399f753504f3051fb288f49e7ecd662d40cff9d961625114c00bc459cad67"
+    },
+    "left/runtime.json": {
+      "bytes": 7904,
+      "sha256": "db4a94b41c78a811c28a241903e71f6b845a4abea14277f6e200b41ba1504d1c"
+    },
+    "left/checked.json": {
+      "bytes": 12405,
+      "sha256": "15dfe1c367f346de40cc1a33b637bba60f63dc22ceb126d5af587776dac508e4"
+    },
+    "left/boundaries.tsv": {
+      "bytes": 48350,
+      "sha256": "85fb2b4a2c3a98066c30295d0e60cf89624beda10c2876fd3d76741a04d6fa5f"
+    },
+    "left/writes.tsv": {
+      "bytes": 9225,
+      "sha256": "b9ccd6dac54c54d27abf51a4795b96d553271ed28003a63654748144964dc3af"
+    },
+    "left/setup_writes.tsv": {
+      "bytes": 33,
+      "sha256": "2d579b0b32044437e6c844d0bfa872282192ff69b60b110b0dc681208f4444e4"
+    },
+    "left/waypoints.tsv": {
+      "bytes": 128,
+      "sha256": "18c55af23ce8c929ade0b0144b56191bf88b7e9cdcf3d2af79a1b9c7e32a5679"
+    },
+    "left/route_inputs.tsv": {
+      "bytes": 118,
+      "sha256": "dd856cddceb606e63726ff3be1e585eb9fd6d219d09bf2bb2832ec2ed8dd0f5d"
+    },
+    "left/departures.tsv": {
+      "bytes": 1005,
+      "sha256": "e5ccc76810211f0882a75a99eff7f6af13528085e7db56f20b5366b75cb2e1ba"
+    },
+    "left/field_ready.png": {
+      "bytes": 5251,
+      "sha256": "3062e2a5b746fe587e27df40d2a53e834adaf48b16becd4645d386a1319b703f"
+    },
+    "left/npc_call.png": {
+      "bytes": 5050,
+      "sha256": "9b7da23156613b02c6d4df015d98c2dbd50be4e6230f682675640b97567ad124"
+    },
+    "left/speech.png": {
+      "bytes": 4749,
+      "sha256": "372eef60378ea7f4541032d78c2fabcc48879151af0b3b508f3507198b30c8de"
+    },
+    "left/formation.png": {
+      "bytes": 5173,
+      "sha256": "3729843732010daa4546d9e2c7a1d4320b4e3f85b307f50d4b40c8d11d3e45cc"
+    },
+    "left/all_hidden.png": {
+      "bytes": 4639,
+      "sha256": "272442b6a3e0b4f71352283323d8d9af9fd6ac0a5dd47ce43a9dadd224a611b7"
+    },
+    "left/npc_return.png": {
+      "bytes": 4643,
+      "sha256": "b48d1f401e004c7735c29375025fc07e401bd7bb47fbf808e8dc3cec50247594"
+    },
+    "left/final.png": {
+      "bytes": 4639,
+      "sha256": "272442b6a3e0b4f71352283323d8d9af9fd6ac0a5dd47ce43a9dadd224a611b7"
+    },
+    "left/setup.ram": {
+      "bytes": 131072,
+      "sha256": "129132493f9b1b87bc5cf0463c982af85a6a676f965dc8debea7b1ee108678a5"
+    },
+    "left/npc_call.ram": {
+      "bytes": 131072,
+      "sha256": "981093ba2d63612906c87a4651f84d69201d929e4d40bec5b3f56d7b92d38cb1"
+    },
+    "left/wake_entry.ram": {
+      "bytes": 131072,
+      "sha256": "34d60794021c1aeac5cdd2de2013cbf35ed8d68333bcfaeb152ccab40567c45d"
+    },
+    "left/speech.ram": {
+      "bytes": 131072,
+      "sha256": "4ee0ac48e80400e2e1af12d22ebd44f335eb9f6cd4a129de58909bdb5114080f"
+    },
+    "left/all_hidden.ram": {
+      "bytes": 131072,
+      "sha256": "fd676f184e157c70e66d9e3efe6a0383458f2e9f8d488f4a21193c4895d7626e"
+    },
+    "left/npc_return.ram": {
+      "bytes": 131072,
+      "sha256": "8329db30a5d81c701e75bb5da889cbf4e51dda5ef7e59804705d2c52ee3429a4"
+    },
+    "left/final.ram": {
+      "bytes": 131072,
+      "sha256": "894795fb229146ce17044defa3cd7d485b45cfe20ad4aefb33d3f055e5b4a6bb"
+    },
+    "right/preflight.json": {
+      "bytes": 7715,
+      "sha256": "e9b7ba54e6d3bac9fe5a838bbb8a1ccabcb4700534351e3a1995eeee96296ed1"
+    },
+    "right/result.json": {
+      "bytes": 763,
+      "sha256": "fddb4c2f172a78b9550f5224668e7f0ea44e369ea77229145786cc4cfb9450e8"
+    },
+    "right/runtime.json": {
+      "bytes": 7904,
+      "sha256": "ed1b6603a98a89f86339b59197460028ca15b41b49094648f7ea06ea8c8a69c8"
+    },
+    "right/checked.json": {
+      "bytes": 12407,
+      "sha256": "428b5b2adecbc3ce8a1a1449847a64c75257fc09b84ba55437a09e46ce79335e"
+    },
+    "right/boundaries.tsv": {
+      "bytes": 48350,
+      "sha256": "e89674bb8ed432f0d0d4e54756cbf9866044961a5e503261537ef4b310e573d5"
+    },
+    "right/writes.tsv": {
+      "bytes": 9225,
+      "sha256": "bbd54e750723c2124018375c4696cccb6301d4d34026de1f1a7c4963aa2942fa"
+    },
+    "right/setup_writes.tsv": {
+      "bytes": 33,
+      "sha256": "2d579b0b32044437e6c844d0bfa872282192ff69b60b110b0dc681208f4444e4"
+    },
+    "right/waypoints.tsv": {
+      "bytes": 128,
+      "sha256": "954bbf182d156340ae7e843b92ecad8a512238b6c6fb519bf556b7e7d79ebb16"
+    },
+    "right/route_inputs.tsv": {
+      "bytes": 119,
+      "sha256": "adb56535a69f9dffe16596f84b562f955a153207eaf6b0804d5ca7843f1731c1"
+    },
+    "right/departures.tsv": {
+      "bytes": 1005,
+      "sha256": "e5ccc76810211f0882a75a99eff7f6af13528085e7db56f20b5366b75cb2e1ba"
+    },
+    "right/field_ready.png": {
+      "bytes": 5251,
+      "sha256": "3062e2a5b746fe587e27df40d2a53e834adaf48b16becd4645d386a1319b703f"
+    },
+    "right/npc_call.png": {
+      "bytes": 5001,
+      "sha256": "0d3848971a3479f06bdc50925b6fe33a5c74b3e4134909743293bf935a89b17c"
+    },
+    "right/speech.png": {
+      "bytes": 4772,
+      "sha256": "f69ab4627afe4e699e4d9051485df527a0c5660dba37c24fb79e02c5a9a43acf"
+    },
+    "right/formation.png": {
+      "bytes": 5136,
+      "sha256": "8b8be93c054c9252b9faa3438d4adaea8e1b8a8756103b6f559c3c63b3bfdc1a"
+    },
+    "right/all_hidden.png": {
+      "bytes": 4600,
+      "sha256": "9e844bc320f26fe26b8e0b1e6748b6cbe36bcf3f94bfc561a60cbd8d18e05dbe"
+    },
+    "right/npc_return.png": {
+      "bytes": 4604,
+      "sha256": "67972b0fbe8f8a8cde62cf4ab6974140862541abf9edf6cdff7263716398cc7a"
+    },
+    "right/final.png": {
+      "bytes": 4600,
+      "sha256": "9e844bc320f26fe26b8e0b1e6748b6cbe36bcf3f94bfc561a60cbd8d18e05dbe"
+    },
+    "right/setup.ram": {
+      "bytes": 131072,
+      "sha256": "129132493f9b1b87bc5cf0463c982af85a6a676f965dc8debea7b1ee108678a5"
+    },
+    "right/npc_call.ram": {
+      "bytes": 131072,
+      "sha256": "a216f0e56cdbf851167f3496ef6526279bd438c223e0a5d1fc390c01531b5c90"
+    },
+    "right/wake_entry.ram": {
+      "bytes": 131072,
+      "sha256": "e77e45aca102b81e5baf798d318df7ab20a4103c762b7ff3798f9530daa29619"
+    },
+    "right/speech.ram": {
+      "bytes": 131072,
+      "sha256": "fb2cc643c30b8a217450612285c5eb28a8445f02bf0b66e2d099a52cbba1b1ab"
+    },
+    "right/all_hidden.ram": {
+      "bytes": 131072,
+      "sha256": "3fd2c82f4b10501d1c820275736f859f777c1ac33544393404d862dfe05d400f"
+    },
+    "right/npc_return.ram": {
+      "bytes": 131072,
+      "sha256": "07fc20f0aee4a3f34068e993573767ed5dd94291b7d890019af53caf478ec984"
+    },
+    "right/final.ram": {
+      "bytes": 131072,
+      "sha256": "259f29b5d818cdb6d6f7705e4fd29a786530d06664e6fb0fd7c56ca345c0ccfd"
+    }
+  },
+  "saved_state_lineage": {
+    "old_rom": {
+      "sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+      "bytes": 2097152
+    },
+    "state": {
+      "sha256": "bd8cdd63735087b3e05bba87c85d0f2b4743745f820636a179b55ae18c435d10",
+      "bytes": 113551
+    },
+    "ram": {
+      "sha256": "11f590341e018223beeff83ba2d639b1cd875c2a185da9214be475ed14977962",
+      "bytes": 131072
+    },
+    "core": {
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+      "bytes": 61865984
+    },
+    "runner": {
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+      "bytes": 23544
+    },
+    "capture": {
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "bytes": 800
+    },
+    "procedure": "Each case loads the same old stable4f decline_fixed state; exact CPU/native unwind and all reference WRAM checked, then sole initialization10F9:1D->10. Original Y/B menu redraw precedes all movement/contact; each case starts afresh under its own candidate ROM, never from another case output."
+  },
+  "B9_scope": "All three new runtime cases use B9=0. Historical different-ROM front B9=D/0 evidence is retained as predecessor evidence; five masks and old transaction body remain byte-identical, and all16 B9 layout variants pass finite decoder checks. No claim of new runtime coverage of every B9 value.",
+  "limits": [
+    "North direction is implemented and statically tested with literal WSC CE2 fallback, but normal arrival and runtime are not established.",
+    "Three prepared-field interactions only; not fresh-map, natural-story, all-direction runtime, complete Unit9, save/load, arbitrary interrupt, production adoption, or Unit10.",
+    "Targeted WRAM write journal and retained existing scene guards, not a new all-mirror/whole-game proof.",
+    "Existing unrelated actors may advance through native field services; no all-actors-identical claim.",
+    "Prior side failure2824 diagnostics and empty PNG and earlier26-frame non-reproduction remain failures/limitations, not overwritten by these new clean runs."
+  ],
+  "source_anchors": [
+    {
+      "rom": "WSC",
+      "start": "0AA7F6",
+      "end_exclusive": "0AA803",
+      "sha256": "0a52ec1fe4d9066784f52acbf1d125c5c2e2479af3564edbd5bdace00a76cc99",
+      "meaning": "041F CE3 layout"
+    },
+    {
+      "rom": "WSC",
+      "start": "0BA298",
+      "end_exclusive": "0BA2A5",
+      "sha256": "e1251fb139e00ef16815f6a1dbf0cbc4ee6b7420a5578b896831ff8fad591612",
+      "meaning": "0420 CE1 layout"
+    },
+    {
+      "rom": "WSC",
+      "start": "0BA5C0",
+      "end_exclusive": "0BA5C8",
+      "sha256": "78d92163a0b30942da8415cda34c131e79aa134ee25154476f6ef31cf1850fb4",
+      "meaning": "0421 literal CE0/CE2 fallback"
+    },
+    {
+      "rom": "WSC",
+      "start": "3E4BFE",
+      "end_exclusive": "3E4C48",
+      "sha256": "187d4ef0c16800cb2ad5b7c653ed4b42d22107c28e3c99420b4364d58266c121",
+      "meaning": "NPC relative contact direction CE"
+    },
+    {
+      "rom": "SFC",
+      "start": "00C1F8",
+      "end_exclusive": "00C2A4",
+      "sha256": "2fdbe76928657935a3799185006e5464539083b9047766573cef5b50fdf11df4",
+      "meaning": "Native selected-actor relative15FA setter"
+    },
+    {
+      "rom": "SFC",
+      "start": "00BFF4",
+      "end_exclusive": "00C03C",
+      "sha256": "f19f270521bdab5351da18a224012d9b2cba9fe9cbbb9334867bd0a0c94749f8",
+      "meaning": "0174 invokes0F01; alternative0F0B contact-direction refresh is not in accepted script"
+    },
+    {
+      "rom": "SFC",
+      "start": "001AAA",
+      "end_exclusive": "001BA2",
+      "sha256": "dd3d3ba40a6c8436f0c912917dda33c2a7a478ed8ae0f0e75e5655d8b386b4f3",
+      "meaning": "Existing explicit13/0C native30 coordinate builder"
+    },
+    {
+      "rom": "SFC",
+      "start": "00D850",
+      "end_exclusive": "00D958",
+      "sha256": "3879e90edf0ef94baaf3e4d3a94b6a73321d7649c05d83ec46124725117d44f0",
+      "meaning": "Native player-relative actor projection"
+    }
+  ],
+  "source_semantics": {
+    "WSC_player_normalization": "None in accepted0407;0174 queues playerE2/00 wait only. Six paths remain absolute.",
+    "north_fallback": "CE2 uses0421 just likeCE0:30/22 and tail offset5. The source points two world rows higher for75:48 than75:4A; preserve that literal fallback instead of substitutingC9 actor alignment.",
+    "four_position_binding": "selected06;15FA0/1/2/3 binds75:4A,74:49,75:48,76:49. Player remains at the admitted contact position."
+  },
+  "tools": {
+    "build.py": {
+      "bytes": 5824,
+      "sha256": "d41bd4190d1f3a7e77e89ee78d4d5acf3a223fbba00e4c961a5b4c9edc642c2e"
+    },
+    "prefix_fixture.py": {
+      "bytes": 13727,
+      "sha256": "aaa433f74c8a138e2e9c6a07ee9ca5cb7d630c5ea177c6b5c1c49e32385341b0"
+    },
+    "fixture.py": {
+      "bytes": 9625,
+      "sha256": "7e53a46d63fa6464b9d5d0266c02575a05f25a20bd1d5dbdceaa0f2472e0594a"
+    },
+    "gate_source.py": {
+      "bytes": 1085,
+      "sha256": "f65be3288b6cc900fbe4e244b6069bcfeb43d3bc6cc0e722b20bc36861ed7a91"
+    },
+    "offline.py": {
+      "bytes": 6427,
+      "sha256": "970f597e3341623dbc61f9f3f18ba2e9b86d4bbf1c1d3040055cebd9ad027dce"
+    },
+    "run.py": {
+      "bytes": 11765,
+      "sha256": "e9ed8c2bf45a7b2fe19b0277227b9eb11fd837aeeeff47defd49a793d11ba825"
+    },
+    "check.py": {
+      "bytes": 19766,
+      "sha256": "07edd35fac16b239ad6fd8b24edbfa0c6eed05e56938ecf104d8bed7734c6f19"
+    },
+    "observe.lua": {
+      "bytes": 24605,
+      "sha256": "1ccafd2c5d28a8d2fec0174a6a8a397897beb9869cffe7614eaf4f5448406a6a"
+    },
+    "capture.lua": {
+      "bytes": 800,
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+    }
+  },
+  "unchanged_inputs_verified": {
+    "current_base": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c",
+    "stable": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+    "original_sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "original_wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
+  }
+}

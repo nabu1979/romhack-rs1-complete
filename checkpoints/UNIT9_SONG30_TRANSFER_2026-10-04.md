@@ -351,3 +351,11 @@ ENTRY_BOUNDS証拠と既存SIX_NPC confirmedへ初回の入力待ちobserver FAI
 ### 側面初動の短い診断切り分け
 
 同候補・同stateで最初の下1歩までを一回だけ実行し、26frames/5.45秒・診断0、75:4Bの移動drainへ到達。restore/capture/描画/input前後を同streamへ記録したが、旧2824診断と空PNGは再現しなかった。旧ログ先頭の対象readは今回のframe0復帰中、最初のdown入力はframe9である。これは旧診断の時点・原因の確定ではない。旧側面702frameの保存FAILは維持し、全経路再走・追加runは行わない。ENTRY_BOUNDSの追記へ入力・hash・観測限界を保存。入口全方向対応と正式採用前の必要回帰は残る。
+
+## 2026-10-05：接触方位に合わせた承諾sceneを正面・左右で確認
+
+一時候補4a77a19e…で、提案前と後段5箇所の固定75:4A条件を原版selected06/接触方位15FA/対応XYへ一般化。主人公を自動移動せず、6人経路・本文・待機・回収は維持し、台詞位置だけ既存30形式へ方位別に渡す。新RAM/stack/common hookなし、容量guardとFF確認を保持。
+
+同じ旧state来歴＋B9=0の初期1byte/YB刷新から、正面1586frames、左/右は通常各6歩を含む1722framesで完走。全3例exit0/診断0、337起床/344退出、layout handler一回、遅いB8 10→20、方位/XY/camera保持と原版field帰還。normal/-O/親保存checker一致。台詞の正面C7は従来画像と一致、左右は原版の上下自動配置で下側boxとなる。
+
+上側は近道の松明/壁をsource確認して未実行。WSC CE2 fallbackに沿うC7を静的候補に残すが、4方向全体PASSではない。旧側面2824診断/空PNGのFAILも別履歴として保持。FOUR_DIRECTIONS証拠・既存confirmedへsource前提/再現/限界を保存する。次は上側の通常到達条件と必要な統合回帰を判断し、stable/Unit10採用へは進めない。
