@@ -692,4 +692,8 @@ NATIVE_RETURN_TUNNEL証拠の12区間は現4a77…のfront/finalから連続す�
 
 実ROM21:D353..D563は全actor06..1Cの1400+aと14BA/14F8の残量0を要求し、不成立は21:DA94自己loop。上流resolverはscope/slotを既に変更している。自然mapの現在11体には残量があり、船接触前に停止した。既存ownership開始後のbit40は新しい人物commandと表示を止めるが、原版01:D836→DA0Fは既存補間残量を消化できる。07..0Fを鳥、06を後段話者へ借用し、10..1Cを非表示のまま港map再構築へ進む既存処理と、入口の全静止条件を分ける。取得前に原版停止/残量drainを置く案は未実装で、単純な原版帰港fallbackによる未返却固定は採用しない。
 
-現在の船actor02=1D:30/C0、raw map80F4。過去の人工接触fixtureのA4/90F4と異なり、船が表示/接触可能とは未確認。残る表示条件を原版sourceで照合し、接触・回収・港帰還は未実行のまま保持。保存state、画像、入力来歴はprivate、repoには選択した証拠JSONとcheckerのみ。stable/Unit10境界は不変。
+船actor02=1D:30/C0の原因は原版01:ECB6..ECD1の所属判定。入口1009==1015または資源15E6==11B2の場合だけbit40を解除するが、現056F≠06E5かつED10≠DC67。DC67は元の承諾後stateから全12区間に保持され、途中の破損ではない。map1000差は方向/planeのdescriptorであり、この判定では使われない。6個の関連source spanは原版とbyte/hash一致を親側でも確認した。
+
+原版setter01:BD6E..BD95は乗物BFのlow nibble非0のmap更新で、資源15E6を11AE+2×(vehicle−1)、入口/位置を100D+4×(vehicle−1)へ記録。boat3なら11B2と1015..1018の計6byteが契約となる。旧「17項目endpoint」の実比較keysは16個、boat_recordは4byteのみで11B2を含まず、この不足を今回特定した。正常上陸参照clear_green_landは普通Aで離船したBF0/hero1F:30、boat1D:30/入口06E5/所属ED10だが、元の人工B8=2D設定を保持する。旧ROMのstateを未検証で現ROMへ直接loadしない。
+
+現連鎖の途中修正は行わず、承諾前の全6byte明示setupから別試験を構成する方針。既存source・新入力来歴・drain helper安全性と有限ACを先に閉じる。船接触・回収・港帰還は未実行で、完全自然storyやstable採用へ昇格しない。保存state/画像/入力来歴はprivate、repoは選択証拠とcheckerのみ。Unit10境界は不変。

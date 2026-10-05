@@ -2499,6 +2499,271 @@
     "moving_actors06_1C": 11,
     "no_boat_contact": true,
     "no_return_body": true,
-    "no_more_runtime": true
+    "no_more_runtime": true,
+    "boat_affiliation": "Inherited11B2DC67 does not match actualF4map resourceED10; currententry056F differs savedboatentry06E5. Existing native loader therefore keepsC0.",
+    "not_a_new_walking_bug": true
+  },
+  "native_boat_affiliation": {
+    "status": "READ_ONLY_NATIVE_BOAT_HIDDEN_CONDITIONS_EXPLAINED_NO_RUNTIME",
+    "source_spans": [
+      {
+        "name": "boat_constructor",
+        "snes_start": "01:EC96",
+        "snes_end_exclusive": "01:ECD2",
+        "unchanged_from_original": true,
+        "sha256": "86d1f61b122eefc531e481947a8371e53fc3873806f4ad8d922288f3ab7c0b1d"
+      },
+      {
+        "name": "native_visibility_contact",
+        "snes_start": "01:98A6",
+        "snes_end_exclusive": "01:98CB",
+        "unchanged_from_original": true,
+        "sha256": "b31baad7097fae7270304cf2cc3906eff524e7060639472bb931d0f494d48e31"
+      },
+      {
+        "name": "native_visibility_drawing",
+        "snes_start": "01:D850",
+        "snes_end_exclusive": "01:D878",
+        "unchanged_from_original": true,
+        "sha256": "6aadb93be5b3fe8becac7d1cb0ead18c38fab2f09c0b91783d2c7d4473e61d52"
+      },
+      {
+        "name": "entry_direction_plane",
+        "snes_start": "01:BB3C",
+        "snes_end_exclusive": "01:BB51",
+        "unchanged_from_original": true,
+        "sha256": "587247fad009c73d1260538ec4e94b328184c044ac7141eee69eca6b04c761ad"
+      },
+      {
+        "name": "aboard_location_store",
+        "snes_start": "01:BD6E",
+        "snes_end_exclusive": "01:BD96",
+        "unchanged_from_original": true,
+        "sha256": "8c686d8b3994254b7c082c57fb32fd96f63e12b2d7fd504385dd5e2c3c3d0626"
+      },
+      {
+        "name": "aboard_actor_flags",
+        "snes_start": "01:8267",
+        "snes_end_exclusive": "01:8282",
+        "unchanged_from_original": true,
+        "sha256": "53300c8f46c19e93265528a9772d010bd4bb9254b799fa6b2fb4a87c8abd270c"
+      }
+    ],
+    "native_rule": {
+      "clear_hidden_bit40_if": "word1009==word1015 OR word15E6==word11B2",
+      "otherwise": "Set1167bit40 at01:ECCD..ECD1",
+      "boat_positions": "01:EC96..ECA1 copies1017/1018 into actor02 position112B/112C; matching coordinates alone do not establish boat eligibility",
+      "contact": "01:98C3..98CA rejects actor bit40 before patched01:98CB",
+      "drawing": "01:D858..D85F skips actor bit40 before screen-distance checks"
+    },
+    "current": {
+      "entrance1009": "056F",
+      "stored_boat_entrance1015": "06E5",
+      "map_word15E0": "80F4",
+      "map_resource15E6": "ED10",
+      "boat_map_resource11B2": "DC67",
+      "boat_actor02_flags1167": "C0"
+    },
+    "initial_accepted": {
+      "entrance1009": "06F6",
+      "stored_boat_entrance1015": "06E5",
+      "map_word15E0": "10F9",
+      "map_resource15E6": "EF33",
+      "boat_map_resource11B2": "DC67",
+      "boat_actor02_flags1167": "C0"
+    },
+    "historical_visible_boat": {
+      "entrance1009": "06E5",
+      "stored_boat_entrance1015": "06E5",
+      "map_word15E0": "90F4",
+      "map_resource15E6": "ED10",
+      "boat_map_resource11B2": "ED10",
+      "boat_actor02_flags1167": "A4"
+    },
+    "cache_retained_all_stages": [
+      {
+        "stage": "01_north",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "10F9"
+      },
+      {
+        "stage": "02_east_south",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "10F9"
+      },
+      {
+        "stage": "03_native_drain",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "04_exit_settle",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "05_stairs",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "06_stair_plane",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "07_shore_approach",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "08_escape_menu",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "09_escape_once",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "10_escape_brief",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "11_shore_detour",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      },
+      {
+        "stage": "12_shore_south",
+        "boat_map_resource11B2": "DC67",
+        "raw_map15E0": "80F4"
+      }
+    ],
+    "raw_map1000_difference": {
+      "entry056F_descriptor": "map80F4, arrivalXY2E:25; stored bytesF4802E25",
+      "entry06E5_descriptor": "map90F4, arrivalXY30:56; stored bytesF4903056",
+      "meaning": "01:BB3C..BB50 extracts map descriptor bitsB000 into hero11A0 orientation/plane. Bit1000 is not a boat-eligibility comparison."
+    },
+    "how_native_boat_association_is_recorded": "01:BD6E..BD95, when10FC low nibble is nonzero, writes15E6 to vehicle map-resource table11AE+2*(vehicle-1), and current entry/position to100D+4*(vehicle-1). Boat vehicle3 corresponds11B2/1015..1018.",
+    "C0_vs_A4": "Relevant eligibility difference is bit40. Lower direction/speed bits and plane bit are native actor state;01:8267..8281 copies aboard hero11A0 with bit40 cleared into the active vehicle actor. Exact A4 is not a universal required boat flag.",
+    "conclusion": "Current inherited boat location association is insufficient for visibility from the actual tunnel exit056F. Current entrance and map-resource checks both fail. This is not caused by merely enteringF4 with1000bit clear and cannot be solved by standing closer.",
+    "limits": [
+      "Read-only source and saved-state analysis only. No new walking, hidden-bit clearing, cache replacement, warp, boat contact or ROM edit.",
+      "11B2=DC67 predates this continuation in the accepted source state. A proper native upstream boat-location state must be distinguished from changing current bytes.",
+      "No whole-map route search or claim that no legitimate alternate world route exists.",
+      "Separate private return-body moving-actor/self-loop issue was not executed by this worker."
+    ],
+    "prior_endpoint_contract": {
+      "source_tool": "tools/unit9_magic_endpoint_contract_replay.py",
+      "source_sha256": "23ff5dfccda0d7d8a64032d3caa20deaba14356186d66b577d858f691e86f0a2",
+      "documented_label": "17 component fields",
+      "actual_comparison_key_count": 16,
+      "actual_comparison_keys": [
+        "bag62",
+        "B8",
+        "B9",
+        "BF",
+        "BEBF",
+        "scope",
+        "context",
+        "boat_record",
+        "reserved4",
+        "party_count",
+        "equipment",
+        "AD",
+        "depth",
+        "mode",
+        "request_mode",
+        "request_flags"
+      ],
+      "boat_record_range": "1015..1018",
+      "boat_map_resource11B2_compared": false,
+      "initial_setup_copied11B2": false,
+      "implication": "Previous bounded endpoint equality did not include native boat map affiliation. It never proved map-to-map propagation; this continuation exposed the omitted prerequisite."
+    },
+    "selected_normal_landing_reference": {
+      "logical_state": "landing-reproduction/clear_green_land/final",
+      "mss_sha256": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5",
+      "ram_sha256": "9676ed3afd85eb67e7897e5c6b9ae3889d44f6d9e87a1c43653d1c74e9cdb9ba",
+      "image_sha256": "eb219ab763899501ab126ef2972c072c87c2beb50450217460a8cf273fc5f0a0",
+      "ROM_sha256": "9a925d53b53a8be9a6cab84e6e6a4a5f40561e9944c10bf0c9db264c9392b20e",
+      "hero": "1F:30",
+      "boat_actor02": "1D:30",
+      "map_word": "90F4",
+      "BF": 0,
+      "boat_flags": "A4",
+      "stored_boat_entry1015": "06E5",
+      "parked_xy1017": "1D:30",
+      "boat_map_resource11B2": "ED10",
+      "provenance": "Existing five native-input landing segments from archived south_shore state; last110frame segment includes native A dismount. No setup in those replay segments. Earlier B8=2 is explicitly artificial historical lineage, not accepted story progress.",
+      "new_runtime": false
+    },
+    "minimal_next_input_contract": {
+      "separate_test_required": true,
+      "boundary": "Explicit initialization before a new acceptance run, not a change to the present accepted continuation",
+      "boat_fields_from_one_coherent_reference": {
+        "1015..1018": "E5061D30",
+        "11B2..11B3": "10ED"
+      },
+      "native_reconstruction": "Keep actualMage entrance/map and normal controls. On later native exit056F intoF4,15E6ED10 must equal stored11B2ED10 so originalEC constructor clears hiddenbit40. Do not copyA4, altercurrentmap1000bit, replacecoordinatesmidrun, or clearactorflags.",
+      "remaining_approval_or_work": "Review the separately discovered private return-body moving-actor/self-loop condition before any actual boat-return body; no new run/ROM/input mutation done here."
+    }
+  },
+  "next_separate_pre_acceptance_input": {
+    "status": "SEPARATE_PRE_ACCEPTANCE_INPUT_CONTRACT_ONLY_NOT_APPLIED_NOT_RUN",
+    "logical_state": "magic_four_directions/front/field_ready",
+    "state_sha256": "d4c1f31b87e206b3ba4eed76e4468d2a245c1a7d5812efa4725761333e2aba9e",
+    "ram_sha256": "4c966304ba295459ed5a7975c9679c1b19e3c37fdf06d410b0049f49bcf529af",
+    "image_sha256": "3062e2a5b746fe587e27df40d2a53e834adaf48b16becd4645d386a1319b703f",
+    "ROM_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+    "recorded_cpu": {
+      "k": 1,
+      "pc": 32974,
+      "a": 16,
+      "x": 0,
+      "y": 74,
+      "ps": 34,
+      "d": 6144,
+      "dbr": 1,
+      "sp": 7967
+    },
+    "fields": {
+      "map": "F9",
+      "raw_map": "10F9",
+      "hero": "75:4A",
+      "mage": "75:49",
+      "B8B9": "10",
+      "AAAB": "2D",
+      "bag": "26,E0,E1,E2,E3,E4,E6,E9 each1; all other slotsFF",
+      "scope": "0000",
+      "pending180A": "0000",
+      "pending18F6": "0000",
+      "boat_record": "E5061D30",
+      "boat_map_resource11B2": "DC67"
+    },
+    "lineage": "Produced by the verified current4a77front run after its declared older-field B9initial1D→10 setup and nativeY/B redraw. It is prepared pre-acceptance input, not a natural full-story save.",
+    "six_byte_initial_contract": [
+      {
+        "start": "1015",
+        "length": 4,
+        "before": "E5061D30",
+        "after": "E5061D30",
+        "source": "single landed reference"
+      },
+      {
+        "start": "11B2",
+        "length": 2,
+        "before": "67DC",
+        "after": "10ED",
+        "source": "single landed reference"
+      }
+    ],
+    "changed_bytes": 2,
+    "old_landed_MSS_not_loaded": true,
+    "runtime": 0,
+    "current_chain_unchanged": true
   }
 }
