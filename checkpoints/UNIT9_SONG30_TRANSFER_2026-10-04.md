@@ -307,3 +307,9 @@ ACTIVE_RESET_LOAD JSON、SIX_NPC confirmed、tools/unit9_magic_reset_load/へ再
 SFX96 SOURCE/AUDITION JSON、tools/unit9_magic_sfx96/、SIX_NPC confirmedへ根拠と再現を保存。剥奪SEはこの候補の人間判断が必要。Unit7拒否/再訪判断は別に保留し、候補の技術試聴成功を仕様承認へ変換しない。
 
 同日追記：候補96の試聴にユーザーが「良いね。これで進めて」と回答（Slack1791197190.830809）。剥奪用96/packet01960F2Fを採用し、原版音源を変えず既存明滅との一時PoC接続へ進む。CPU/status・request parameter・BGM復帰をACとする。音の人間選択待ちは解消、Unit7拒否/再訪の判断待ちは別に維持する。
+
+## 2026-10-05：剥奪96/暗転を共存candidateへ限定接続
+
+選択済み01960F2Fを八種消去後・Mage hide前へ一度接続し、39frameのnative暗転とその後の承諾sceneを確認。候補d14ee70a…/無音同暗転controlとも1725frame、337wake/344departure/late B8/caller復帰、exit0/診断0。CPU/P/live stack/音parameter/cacheを保持、BGM10継続、終端SPC8F=0。pair8画像一致、最終WRAM差はinactive ID一byteだけ。旧版との5画像/50byte差は列挙し、原因を全て時間差と断定せず、保護対象一致と区別した。
+
+CONFISCATION_CUE JSON、tools/unit9_magic_confiscation_cue/とSIX_NPC confirmedへ再現情報を保存。normal/-O/親checker一致。これは人工承諾endpointからの限定接続で、WSC白flash完全再現・stable採用・Unit9全体PASSではない。次は未確認右側回収入口/ordinary mapload等の有効な残差を優先し、Unit7拒否/再訪は別回答待ち、Unit10は別承認。回収86/鳥は前段共存版の結果を維持し、今回全matrix再実行はしていない。

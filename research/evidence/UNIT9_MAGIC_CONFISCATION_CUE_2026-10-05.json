@@ -1,0 +1,543 @@
+{
+  "status": "BOUNDED_SINGLE_CONFISCATION_CUE_PASS",
+  "selected_packet_hex": "01960F2F",
+  "native_pulse_script_hex": "0FF114010FF01401",
+  "cue_placement": "After8native removals, before unchanged Mage hide/0174/loss dialogue",
+  "helper_owned_stack_bytes": 12,
+  "cue_entry_SP": "1F03",
+  "driver_call_SP": "1EF7",
+  "new_persistent_RAM": 0,
+  "new_common_hook": false,
+  "original_first_MiB_changes": "checksum4bytes only",
+  "prior_EE_EF_placeholders": "None: existing accepted subset already omitted both requests",
+  "source_after_run_changes": "Only additional FF/nonoverlap/exact-insertion guards and corrected unused continuation metadata; source rebuild matches both executed ROMs. Observer unchanged.",
+  "base_sha256": "2096b6b17a66c508ab5f309811c22620d76ab3a1a39634990dba59f54272a802",
+  "runs": {
+    "candidate": {
+      "rom_sha256": "d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134",
+      "result": {
+        "result": "ACCEPTED_SCENE_CONNECTED_RETURN",
+        "frames": 1725,
+        "wake_updates": 337,
+        "departure_updates": 344,
+        "zero_input_waits": 4,
+        "non_target_gates": 16,
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "cue_verified": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "glyph_render": 18,
+          "native12_nonzero_input": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "op30": 1,
+          "selected_native_return": 1,
+          "six_empty_positive": 1,
+          "window_select": 1
+        }
+      },
+      "audio": {
+        "requests": 1,
+        "accepted": 1,
+        "music_kon": 75,
+        "effect_mask": 192,
+        "effect_events": 17,
+        "last_effect_frame": 979,
+        "cue_frame": 925,
+        "final_frame": 1725,
+        "parameter_pair": 20239,
+        "BGM_cache": 20239,
+        "BGM": 16,
+        "cgram_writes": 0
+      },
+      "marks": {
+        "CUE_ENTRY": 925,
+        "CUE_AUDIO_RESTORED": 925,
+        "CUE_BLACK": 943,
+        "CUE_VISUAL_RESTORED": 964,
+        "WAKE_ENTRY_NATIVE_LOSS_COMPLETE": 1015,
+        "SPEECH_DISPATCH_AFTER_337": 1352,
+        "QUEUES_AFTER_NATIVE15": 1369,
+        "LATE_B8_SETTER_DISPATCH": 1713,
+        "ORIGINAL_CALLER_RETURN": 1725
+      },
+      "SPC_final_effect_mask": 0,
+      "cue_before_restored_pixel_identical": true,
+      "predecessor_pixel_differences": {
+        "wake_entry": {
+          "different_pixels": 40,
+          "bbox": [
+            106,
+            86,
+            150,
+            127
+          ]
+        },
+        "speech": {
+          "different_pixels": 44,
+          "bbox": [
+            106,
+            121,
+            150,
+            131
+          ]
+        },
+        "formation": {
+          "different_pixels": 220,
+          "bbox": [
+            92,
+            91,
+            147,
+            172
+          ]
+        },
+        "all_hidden": {
+          "different_pixels": 56,
+          "bbox": [
+            109,
+            91,
+            147,
+            133
+          ]
+        },
+        "final": {
+          "different_pixels": 56,
+          "bbox": [
+            109,
+            91,
+            147,
+            133
+          ]
+        }
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "gateway_bytes": 254,
+      "helper_bytes": 98,
+      "changed_bytes_from_base": 634
+    },
+    "control": {
+      "rom_sha256": "837d627f8520677122d5215dcb375e37f9a9c598133cf668f56921f9e425b01c",
+      "result": {
+        "result": "ACCEPTED_SCENE_CONNECTED_RETURN",
+        "frames": 1725,
+        "wake_updates": 337,
+        "departure_updates": 344,
+        "zero_input_waits": 4,
+        "non_target_gates": 16,
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "cue_verified": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "glyph_render": 18,
+          "native12_nonzero_input": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "op30": 1,
+          "six_empty_positive": 1,
+          "window_select": 1
+        }
+      },
+      "audio": {
+        "requests": 0,
+        "accepted": 0,
+        "music_kon": 75,
+        "effect_mask": 0,
+        "effect_events": 0,
+        "last_effect_frame": -1,
+        "cue_frame": 925,
+        "final_frame": 1725,
+        "parameter_pair": 20239,
+        "BGM_cache": 20239,
+        "BGM": 16,
+        "cgram_writes": 0
+      },
+      "marks": {
+        "CUE_ENTRY": 925,
+        "CUE_AUDIO_RESTORED": 925,
+        "CUE_BLACK": 943,
+        "CUE_VISUAL_RESTORED": 964,
+        "WAKE_ENTRY_NATIVE_LOSS_COMPLETE": 1015,
+        "SPEECH_DISPATCH_AFTER_337": 1352,
+        "QUEUES_AFTER_NATIVE15": 1369,
+        "LATE_B8_SETTER_DISPATCH": 1713,
+        "ORIGINAL_CALLER_RETURN": 1725
+      },
+      "SPC_final_effect_mask": 0,
+      "cue_before_restored_pixel_identical": true,
+      "predecessor_pixel_differences": {
+        "wake_entry": {
+          "different_pixels": 40,
+          "bbox": [
+            106,
+            86,
+            150,
+            127
+          ]
+        },
+        "speech": {
+          "different_pixels": 44,
+          "bbox": [
+            106,
+            121,
+            150,
+            131
+          ]
+        },
+        "formation": {
+          "different_pixels": 220,
+          "bbox": [
+            92,
+            91,
+            147,
+            172
+          ]
+        },
+        "all_hidden": {
+          "different_pixels": 56,
+          "bbox": [
+            109,
+            91,
+            147,
+            133
+          ]
+        },
+        "final": {
+          "different_pixels": 56,
+          "bbox": [
+            109,
+            91,
+            147,
+            133
+          ]
+        }
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "gateway_bytes": 254,
+      "helper_bytes": 98,
+      "changed_bytes_from_base": 634
+    }
+  },
+  "candidate_control_final_WRAM_differences": [
+    {
+      "offset": 5889,
+      "candidate": 150,
+      "control": 131
+    }
+  ],
+  "candidate_control_ROM_difference_offsets": [
+    32732,
+    32733,
+    32734,
+    32735,
+    1172268,
+    1172269,
+    1172270
+  ],
+  "semantic_negatives_rejected": [
+    "r.frames",
+    "r.wake_updates",
+    "r.departure_updates",
+    "r.non_target_gates",
+    "u.requests",
+    "u.accepted",
+    "u.parameter_pair",
+    "u.BGM_cache",
+    "u.cgram_writes",
+    "u.last_effect_frame"
+  ],
+  "builder_negatives_rejected": [
+    "base",
+    "stable",
+    "original",
+    "wsc"
+  ],
+  "candidate_predecessor_final_WRAM_differences": [
+    {
+      "offset": 4853,
+      "candidate": 248,
+      "predecessor": 22
+    },
+    {
+      "offset": 4854,
+      "candidate": 0,
+      "predecessor": 1
+    },
+    {
+      "offset": 5889,
+      "candidate": 150,
+      "predecessor": 131
+    },
+    {
+      "offset": 6171,
+      "candidate": 186,
+      "predecessor": 195
+    },
+    {
+      "offset": 6172,
+      "candidate": 15,
+      "predecessor": 7
+    },
+    {
+      "offset": 6173,
+      "candidate": 7,
+      "predecessor": 8
+    },
+    {
+      "offset": 6294,
+      "candidate": 12,
+      "predecessor": 14
+    },
+    {
+      "offset": 6810,
+      "candidate": 3,
+      "predecessor": 2
+    },
+    {
+      "offset": 6811,
+      "candidate": 107,
+      "predecessor": 43
+    },
+    {
+      "offset": 6814,
+      "candidate": 2,
+      "predecessor": 3
+    },
+    {
+      "offset": 6815,
+      "candidate": 107,
+      "predecessor": 43
+    },
+    {
+      "offset": 6858,
+      "candidate": 2,
+      "predecessor": 3
+    },
+    {
+      "offset": 6859,
+      "candidate": 43,
+      "predecessor": 107
+    },
+    {
+      "offset": 6862,
+      "candidate": 3,
+      "predecessor": 2
+    },
+    {
+      "offset": 6863,
+      "candidate": 43,
+      "predecessor": 107
+    },
+    {
+      "offset": 7865,
+      "candidate": 152,
+      "predecessor": 30
+    },
+    {
+      "offset": 7910,
+      "candidate": 88,
+      "predecessor": 91
+    },
+    {
+      "offset": 7926,
+      "candidate": 62,
+      "predecessor": 59
+    },
+    {
+      "offset": 46474,
+      "candidate": 40,
+      "predecessor": 41
+    },
+    {
+      "offset": 46475,
+      "candidate": 43,
+      "predecessor": 45
+    },
+    {
+      "offset": 46476,
+      "candidate": 20,
+      "predecessor": 21
+    },
+    {
+      "offset": 46490,
+      "candidate": 2,
+      "predecessor": 6
+    },
+    {
+      "offset": 46491,
+      "candidate": 2,
+      "predecessor": 6
+    },
+    {
+      "offset": 46492,
+      "candidate": 3,
+      "predecessor": 2
+    },
+    {
+      "offset": 46493,
+      "candidate": 3,
+      "predecessor": 2
+    },
+    {
+      "offset": 46506,
+      "candidate": 148,
+      "predecessor": 20
+    },
+    {
+      "offset": 46507,
+      "candidate": 180,
+      "predecessor": 212
+    },
+    {
+      "offset": 46508,
+      "candidate": 168,
+      "predecessor": 40
+    },
+    {
+      "offset": 46522,
+      "candidate": 96,
+      "predecessor": 64
+    },
+    {
+      "offset": 46523,
+      "candidate": 96,
+      "predecessor": 64
+    },
+    {
+      "offset": 46524,
+      "candidate": 64,
+      "predecessor": 192
+    },
+    {
+      "offset": 46525,
+      "candidate": 64,
+      "predecessor": 192
+    },
+    {
+      "offset": 46987,
+      "candidate": 7,
+      "predecessor": 3
+    },
+    {
+      "offset": 46989,
+      "candidate": 3,
+      "predecessor": 0
+    },
+    {
+      "offset": 47002,
+      "candidate": 7,
+      "predecessor": 3
+    },
+    {
+      "offset": 47003,
+      "candidate": 4,
+      "predecessor": 0
+    },
+    {
+      "offset": 47004,
+      "candidate": 3,
+      "predecessor": 0
+    },
+    {
+      "offset": 47005,
+      "candidate": 3,
+      "predecessor": 0
+    },
+    {
+      "offset": 47019,
+      "candidate": 192,
+      "predecessor": 224
+    },
+    {
+      "offset": 47021,
+      "candidate": 0,
+      "predecessor": 192
+    },
+    {
+      "offset": 47034,
+      "candidate": 192,
+      "predecessor": 224
+    },
+    {
+      "offset": 47035,
+      "candidate": 0,
+      "predecessor": 32
+    },
+    {
+      "offset": 47036,
+      "candidate": 0,
+      "predecessor": 192
+    },
+    {
+      "offset": 47037,
+      "candidate": 0,
+      "predecessor": 192
+    },
+    {
+      "offset": 65024,
+      "candidate": 0,
+      "predecessor": 48
+    },
+    {
+      "offset": 65025,
+      "candidate": 0,
+      "predecessor": 224
+    },
+    {
+      "offset": 65026,
+      "candidate": 0,
+      "predecessor": 224
+    },
+    {
+      "offset": 65027,
+      "candidate": 0,
+      "predecessor": 32
+    },
+    {
+      "offset": 65281,
+      "candidate": 0,
+      "predecessor": 2
+    },
+    {
+      "offset": 98338,
+      "candidate": 210,
+      "predecessor": 180
+    }
+  ],
+  "source_sha256": {
+    "prefix_fixture.py": "d8c5e6189a66302bb3a8901e73bee4702c14a405c8d6f4081f2604247336fb89",
+    "capture.lua": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+    "build.py": "82e426f8ac39e02f8a8300a07d00ae2097dd1b23fd8e933e849d814fe1b752b0",
+    "run.py": "86ce758e15ca6296779bb4b85a4f481cbff512c2932ca366faa7392a573ca305",
+    "check.py": "3270ec895c6da01d432cd696abe1a02c7e1fca2e7053cb3b6d5d1222863a36ef",
+    "observer.lua": "3724d76427ed822145637ecc0dd4f6b0555bb04d1c412fdc0744b063cc51eb0e",
+    "fixture.py": "f3938fe45a85ed6bb483b4835212834ec707ca18d417ec774b7193e5d02acc9c"
+  },
+  "limits": [
+    "Temporary Unit9 PoC; stable/Unit10 production adoption not performed.",
+    "Prepared130write endpoint plus nativeY/B graphics reload; not natural story.",
+    "Control keeps the same native dark pulse and skips the selected audio; existing no-fade primitive pair remains historical evidence.",
+    "One native SFC dark pulse, not WSC white-flash timing/pixel parity.",
+    "No PCM/waveform identity or new subjective sound verdict.",
+    "Full scene1725versus predecessor1695frames;5 checkpoint images and50final RAM bytes differ, fully enumerated. Protected equipment/inventory/hero/all actor coordinates/B8 match. The differences are not all causally attributed to elapsed time; no predecessor pixel/device identity claimed.",
+    "Fail self-loops are fail-closed debug stops watched by observer/caps, not safe general fallback; no helper fail reached in the canonical pair.",
+    "Recovery code unchanged except acceptance-end operands; no new nine-bird runtime matrix.",
+    "Final request ID96 and SPC request bytes may remain as inactive residue; command1700 and active effect mask8F are0."
+  ],
+  "full_evidence_sha256": "768cc8a0da71b82c98a89d116fd6a304dc9eee65da8eabb70ba9c7c9e69846ca"
+}

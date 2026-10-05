@@ -552,3 +552,15 @@ canonical callbackの失敗記録はpersist/flushしてからerrorとなり、�
 ### 同日：剥奪用96の人間選択
 
 候補96の上記WAVに対し、ユーザーは「良いね。これで進めて」と返答した（Slack1791197190.830809。直前の質問は原版Dark Web詠唱音96を剥奪に使う試聴評価）。剥奪用は原版packet01 96 0F 2Fで進め、既存の明滅へ限定接続し、CPU/statusと音parameter/BGM復帰を検証する。音源/曲の調整はしない。前節とAUDITION JSONの「未採用」は技術capture作成時点の履歴で、この人間選択が現在の方針。まだsceneへ接続済みとはしない。回収86とUnit7/Unit10境界は不変。
+
+## 2026-10-05：選択済み剥奪96とnative暗転を承諾sceneへ接続
+
+共存candidate2096b6…をsource再buildし、八種のnative消去の直後、既存Mage hide/0174/喪失台詞の前に単一cueを接続した。元subsetにはEE/EF要求が既にないため、旧placeholderとの二重発音ではない。ユーザー選択のpacket01960F2Fとnative0F F1/14 01/0F F0/14 01を使う。公式のEE先行・EF/白背景flashを完全再現するものではなく、採用された簡略演出の一往復暗転である。
+
+一時2 MiB候補SHA `d14ee70ab6bc235af365a2818bd96044af78b58f1bb88a33ae509e39c3e47134`。承諾scriptへ10bytes追加し、後続参照をsource再配置。private gateway254bytesと確認済みFF pocketの98byte helperだけを使い、既存saved frame/5A20/mapF9/B8=1/end guardを保持。helperの12bytesはstack寿命で、原版04:8004呼出し後にrequest parameter pairとCPU/Pを復元する。共通hook/new persistent RAMは0。回収codeへの差は既存承諾end operand2bytesだけで、回収86/鳥のmatrixは再走していない。既存の原版graphics descriptorは保持し、今回baseから原版域への追加差分はchecksum4bytesだけ。guard失敗の自己loopはobserver/capで停止する未到達debug経路で、一般的な安全fallbackとはしない。
+
+候補と同じ暗転を残した無音controlは、ともに1725frames/exit0/診断0。frame925でgame codeから要求・native ack、926でSPC受理を各一回確認し、observerによるaudio writeは0。CPU/P/全live caller stack、1702/1703、1705/1706/1707を復元・保持した。943で全面黒、964で元画面へpixel完全復帰、39frames/CGRAM保持/write0。続く337wake・台詞・344departure/22publication・late B8一回・caller復帰を保持し、自然な非対象委譲16件でABIを確認した。終端までBGM10の継続と75 music KON、効果event最終979/終端1725、SPC8F=0を確認。波形一致や新たな聴感評価ではない。
+
+pairの8画像はbyte一致し、最終128KiB WRAM差は1701のinactive request ID96対83の一byteだけ。1700は0、parameter/cacheは0F4Fである。旧1695frame版との比較では5画像の40/44/220/56/56pixelsと最終WRAM50bytesが異なるため全差を記録し、時間差だけで原因を断定しない。装備・袋・hero・全actor座標・B8は旧版と一致し、旧版とのpixel/device同一は主張しない。
+
+`UNIT9_MAGIC_CONFISCATION_CUE_2026-10-05.json` SHA `23b8448574cd2ad7412a5b2656fdbf0e6ad876467ed7939d81aee42f58b53f1f`、full saved checker SHA `768cc8a0da71b82c98a89d116fd6a304dc9eee65da8eabb70ba9c7c9e69846ca`。normal/-O/親検査一致、10 semantic/4 input negatives拒否。portable source7本はtools/unit9_magic_confiscation_cue/。check.py --work/--base/--stable/--original/--wsc/--reference/--outputで保存検査し、baseは2096b6…、referenceは同base承諾実行。run.pyはさらに既存--acceptance-job/--core/--runner/--out/--sideを指定する。最終guard強化後のsource再buildは実行ROMに一致し、observerは実行時から不変。130write人工endpointとY/B刷新のlineageを維持し、自然story/ordinary mapload/全中断の証拠へ拡張しない。stable4f…、Unit7拒否/再訪判断、Unit10別承認は不変。
