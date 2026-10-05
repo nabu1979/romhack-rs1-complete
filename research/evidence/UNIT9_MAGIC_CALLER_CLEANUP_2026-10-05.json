@@ -1,0 +1,216 @@
+{
+  "status": "PASS_ORIGINAL_NATIVE_CALLER_CLEANUP_ONLY",
+  "rom_sha256": "e3cdbf8f925729f777985035da0491e833179dff7b74b3eaa2278bde1c816108",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "input_state_sha256": "582555a7cd0b6bb09a47d2643cf95f496b97afb5644ea79964c637f7f08ed8da",
+  "input_ram_sha256": "ed7eaac5a467d6d795eddd71821bd7a6eca3080248f054da13e528c5a136fa7c",
+  "final_state_sha256": "b79900a6c7c5a6bbcdc4c8c116f0751e4391b2fd4ed1194710ea5239959248fc",
+  "final_ram_sha256": "c3f2ffb8d4bc9659019ab0f7e006a6ccffa79eb60e414104b20374f923c4995f",
+  "entry_cpu": {
+    "pc": 114906,
+    "a": 65535,
+    "x": 462,
+    "y": 0,
+    "ps": 34,
+    "d": 4608,
+    "dbr": 0,
+    "sp": 7956,
+    "emulation": 0
+  },
+  "final_cpu": {
+    "pc": 114377,
+    "a": 4,
+    "x": 6,
+    "y": 0,
+    "ps": 32,
+    "d": 6144,
+    "dbr": 1,
+    "sp": 7961,
+    "emulation": 0
+  },
+  "executed_instructions": 19,
+  "cpu_cycles": 64,
+  "frames": 0,
+  "input_polls": 0,
+  "setup_writes": 0,
+  "input_calls": 0,
+  "game_update_instructions": 0,
+  "interrupt_instructions": 0,
+  "pending_nmi_or_irq_at_boundaries": 0,
+  "writes": [
+    {
+      "index": 1,
+      "address": 6397,
+      "before": 192,
+      "after": 0,
+      "opcode_pc": 114916,
+      "reported_pc": 114918
+    },
+    {
+      "index": 2,
+      "address": 5188,
+      "before": 4,
+      "after": 4,
+      "opcode_pc": 114935,
+      "reported_pc": 114938
+    },
+    {
+      "index": 3,
+      "address": 6397,
+      "before": 0,
+      "after": 0,
+      "opcode_pc": 114938,
+      "reported_pc": 114940
+    },
+    {
+      "index": 4,
+      "address": 6390,
+      "before": 0,
+      "after": 0,
+      "opcode_pc": 114940,
+      "reported_pc": 114942
+    }
+  ],
+  "full_wram_changes": [
+    {
+      "address": 6397,
+      "before": 192,
+      "after": 0
+    }
+  ],
+  "source_steps": [
+    {
+      "pc": 114906,
+      "operation": "PLD",
+      "size": 1,
+      "cycles": 5
+    },
+    {
+      "pc": 114907,
+      "operation": "PLB",
+      "size": 1,
+      "cycles": 4
+    },
+    {
+      "pc": 114908,
+      "operation": "LDA_DP",
+      "size": 2,
+      "cycles": 3
+    },
+    {
+      "pc": 114910,
+      "operation": "BIT_IMM",
+      "size": 2,
+      "cycles": 2
+    },
+    {
+      "pc": 114912,
+      "operation": "BEQ",
+      "size": 2,
+      "cycles": 2
+    },
+    {
+      "pc": 114914,
+      "operation": "AND_IMM",
+      "size": 2,
+      "cycles": 2
+    },
+    {
+      "pc": 114916,
+      "operation": "STA_DP",
+      "size": 2,
+      "cycles": 3
+    },
+    {
+      "pc": 114918,
+      "operation": "LDA_ABS",
+      "size": 3,
+      "cycles": 4
+    },
+    {
+      "pc": 114921,
+      "operation": "REP",
+      "size": 2,
+      "cycles": 3
+    },
+    {
+      "pc": 114923,
+      "operation": "AND_DP",
+      "size": 2,
+      "cycles": 4
+    },
+    {
+      "pc": 114925,
+      "operation": "TAX",
+      "size": 1,
+      "cycles": 2
+    },
+    {
+      "pc": 114926,
+      "operation": "SEP",
+      "size": 2,
+      "cycles": 3
+    },
+    {
+      "pc": 114928,
+      "operation": "LDA_ABSX",
+      "size": 3,
+      "cycles": 5
+    },
+    {
+      "pc": 114931,
+      "operation": "AND_IMM",
+      "size": 2,
+      "cycles": 2
+    },
+    {
+      "pc": 114933,
+      "operation": "ORA_DP",
+      "size": 2,
+      "cycles": 3
+    },
+    {
+      "pc": 114935,
+      "operation": "STA_ABSX",
+      "size": 3,
+      "cycles": 5
+    },
+    {
+      "pc": 114938,
+      "operation": "STZ_DP",
+      "size": 2,
+      "cycles": 3
+    },
+    {
+      "pc": 114940,
+      "operation": "STZ_DP",
+      "size": 2,
+      "cycles": 3
+    },
+    {
+      "pc": 114942,
+      "operation": "RTS",
+      "size": 1,
+      "cycles": 6
+    }
+  ],
+  "event_id_18f0": 720,
+  "request_valid_18f6": 0,
+  "facing_state_18fd": 0,
+  "actor": 6,
+  "actor_settings_1444_before": 4,
+  "actor_settings_1444_after": 4,
+  "scope_released": true,
+  "b8_b9_packed": 45,
+  "six_departed_unchanged": true,
+  "all_other_wram_unchanged": true,
+  "live_stack_unchanged": true,
+  "limits": [
+    "accepted branch only",
+    "stop before 01:BEC9 executes",
+    "no field loop or whole-field quiescence",
+    "no refusal or revisit",
+    "no Unit7 state/filter changes",
+    "not stable-ROM adoption"
+  ]
+}

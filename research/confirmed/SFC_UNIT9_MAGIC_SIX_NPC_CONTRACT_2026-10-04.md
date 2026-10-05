@@ -370,3 +370,13 @@ normal/-O/親側の保存checker出力が一致。重複/早期B8、337欠落、
 証拠 `UNIT9_MAGIC_ACCEPTANCE_SCENE_2026-10-05.json` SHA `f7ea2f21f5d3b52d20d3fa7c6b4309da14a97ee0ea43dd7be09a887f74b0d5b6`。CONTRACT/OFFLINE/CHECKER_TESTS/PREPARATION JSONとtools8本 `tools/unit9_magic_acceptance_scene/` を併記。check.pyへ --stable/--original/--wsc/--work（private run/target）/--outputを指定する。offline.py/check_tests.pyも明示private入力で再検査可能。ROM/state/RAM/PNG/raw log/TSV/identity/shellはprivate保持し、公開はsourceと数値metadataのみ。
 
 承諾側の接続が成立しても、Unit7のB8意味は変更しない。公式C0=0/1を区別する再訪consumerの判断は別途保留で、state追加/flag流用/filterは未実装。冒頭（07,E1）×8はWSC particle生成で、現SFC対応は未証明。元callerの後続処理、他approach/camera、自然story、refusal/revisit、全scene採用、Unit9全体/Unit10は別の未確認範囲として残す。
+
+## 2026-10-05：元caller後処理の19命令だけを継続
+
+承諾接続の同ROM `e3cdbf8f925729f777985035da0491e833179dff7b74b3eaa2278bde1c816108`、final state `582555a7cd0b6bb09a47d2643cf95f496b97afb5644ea79964c637f7f08ed8da` から、原版01:C0DA..C0FEだけを一回継続した。body/入力/setup/ROM書換え0。19命令・64 CPU cycles・0frame、interrupt経路/境界pending NMI/IRQなしで、01:BEC9を実行する前に停止。process exit0/診断0。PLD/PLBと原版の向き更新/clear/RTSによりSP1F19、DP1800、DB01、A0004、X0006、Y0000、P20となった。
+
+native4writeはopcode C0E4→18FD C0→00、C0F7→1444 04→04、C0FA→18FD 00→00、C0FC→18F6 00→00。全128KiBの実差は18FD一byteだけ。全NPC、player/inventory、B8/B9=2D、scope/context、stack内容は不変。18F0のevent ID02D0は残るが、このinputのrequest-valid18F6は元から0で、未処理の有効requestが残る証明ではない。向き処理状態18FDとID/valid flagを分ける。ID残値だけからfieldの稼働/静止を判定しない。
+
+証拠 `UNIT9_MAGIC_CALLER_CLEANUP_2026-10-05.json` SHA `5fd6343d50f6467056463dae795bc89164a9b210890a3c0f1fb21d9ae6241f13` とCHECKS JSON。tools4本 `tools/unit9_magic_caller_cleanup/`、run.pyは --rom/--state/--ram/--original/--core/--runner/--workを明示し、capture.luaは兄弟file。check.py --work はprivate preflight/runtime/run資料を読む。normal/-O一致・親再検査PASS。公開はsource/数値metadataのみ、private path付きpreflight/runtime、raw trace/ROM/state/RAM/PNGはlocal保持。最終state SHA `b79900a6c7c5a6bbcdc4c8c116f0751e4391b2fd4ed1194710ea5239959248fc`。
+
+同一ROM/stateのこの後処理だけを閉じた。field loop全体、quiescence、拒否/再訪、Unit7の新state/filter、stable採用/Unit10は主張しない。冒頭effectの対応探索と拒否後の状態契約判断は別残件として保持する。

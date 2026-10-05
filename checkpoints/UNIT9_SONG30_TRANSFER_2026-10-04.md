@@ -229,3 +229,7 @@ Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragmen
 人工B8=1/eight-stone endpointからのfresh own-ROM一本で、6人起床336→337機会→2行/通常A/15閉鎖→全6退出344→原版B8=2一回→元caller01:C0DAを確認。1695frames/exit0/診断0、14自然非対象gate対照、normal/-O/親check一致。元pending02D0は保持し、callerのPLD/PLB/18F6後処理前で止めている。全field静止や自然storyは主張しない。stable不変。
 
 正本はMAGIC_SIX_NPC confirmed最終節と `UNIT9_MAGIC_ACCEPTANCE_SCENE_2026-10-05.json`。承諾側接続と、未移植の冒頭particle・拒否/再訪/B8契約判断を分ける。値追加/flag流用/filterは依然未実装・判断待ち。Unit10別承認。
+
+## 2026-10-05：元caller後処理の19命令だけを継続
+
+同じ承諾finalから、原版PLD/PLB・向き更新・flags clear・RTSを19命令/64cycles/0frameで確認し、01:BEC9直前へ到達。全WRAM差18FD C0→0だけ、4native writes、B8/B9と他状態は保持。18F0=02D0はID残値、18F6は既に0だったことを分離して記録。normal/-O/親check PASS、追加body run/ROM変更なし。正本はSIX_NPC confirmed最終節と `UNIT9_MAGIC_CALLER_CLEANUP_2026-10-05.json`。field全体静止/拒否/再訪へ外挿せず、B8契約/冒頭effectの判断待ちは維持。

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "normal_command": "python3 tools/check.py --work \"$PRIVATE_WORK\"",
+  "optimized_command": "python3 -O tools/check.py --work \"$PRIVATE_WORK\"",
+  "normal_exit_code": 0,
+  "optimized_exit_code": 0,
+  "outputs_byte_identical": true,
+  "evidence_sha256": "5fd6343d50f6467056463dae795bc89164a9b210890a3c0f1fb21d9ae6241f13",
+  "native_processes": 1,
+  "native_reruns": 0,
+  "continued_only_accepted_original_caller_epilogue": true,
+  "post_run_change": "CLI path routing only; no native rerun",
+  "capture_helper_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+}
