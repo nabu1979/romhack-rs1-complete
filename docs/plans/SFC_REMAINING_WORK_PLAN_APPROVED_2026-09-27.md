@@ -1023,3 +1023,7 @@ The user listened to the delivered four-voice original-driver Song30 and said: �
 Unit 5 reaches its bounded research exit condition: WSC commands/loop decoded; RS1 format emitted and tested on the actual RS1 SPC driver/BRR/DSP path; final isolated sequence/control size3,564 bytes (532 bytes of music-gap headroom), original driver and sample data untouched. This is not a full-game integration PASS. Remaining original 65816 transfer, selection, runtime co-existence and Sheraha event connection are covered by the later approved research/integration boundaries; Unit10 still requires separate explicit approval. Do not change the accepted sound without new user review.
 
 The next bounded work is Unit6's minimal overlay contract/provenance and ABI closure, using existing PoC evidence. At the Unit6 exit, evaluate the approved exit conditions under the current WORKFLOW and promote or continue based on the recorded evidence; a separate Chat/model review is not a mandatory gate.
+
+### 2026-10-05：通常接触の授受とscene条件を一致させる限定修正
+
+固定B9=Dを承諾後段の条件から外し、独立nibble契約へ戻した。追加sceneは現対応位置75:4Aだけを授受前に許可し、他位置の原版会話を保持する。B9=D/0の承諾2例は保存検査PASS、側面の通常6歩/原版委譲/石不変は局所成立だが初期画像欠損・診断で保存FAIL。ENTRY_BOUNDS証拠とSIX_NPC confirmedを参照。全方向対応やstable採用の完了にはせず、入口範囲/側面観測/必要回帰を残す。新拒否flag/filter・save変更・Unit10は今回に含めない。

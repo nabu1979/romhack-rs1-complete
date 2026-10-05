@@ -624,3 +624,17 @@ current d14ee70…の実物で、提案gateはB8=1/八石/空き9、船接触と
 証拠 `UNIT9_MAGIC_REVISIT_RISK_2026-10-05.json` SHA `b45f914aa975d5ef84878923e336cae01bc5a82c606842af708a90fa5a57a99c`、portable tools4本はtools/unit9_magic_revisit_risk/。run.py prepare/executeはROM/old-ROM/original/state/RAM/core/runner/capture/case/workを明示し、check.py --run/--reference-ram/--outputは保存検査。今回の再開では最新private作業directoryが見つからなかったため、残存pinned入力とmain5965…のsourceから5bf9…→2096…→d14…をoffline再buildし既知SHAへ完全一致させた。過去の欠けたruntime state/evidenceを復旧したとはしない。
 
 二例を一般的な安全保証には広げない。特に追加提案gateはB8 high nibbleを検査する一方、承諾choreographyの後段は固定の全byte1Dとhero75:4Aを要求する。任意B9/接近位置からの承諾は既存PoCの通常入口統合制約として残り、今回の拒否方針で解決したとはしない。自然map間story、必要な最終回帰、stable採用/Unit10も別の未完境界である。
+
+## 2026-10-05：独立B9を保持し、対応外接近の取引開始を防止
+
+旧d14ee70…の提案gateはB8 high nibbleを読む一方、承諾後段5箇所は全byte1Dとhero75:4Aを要求していた。原版00:818Aは10F9を00へ初期化し、B8 setter00:C7BDはB9を保持するため、Dを通常入口の前提にはできない。また原版人物接触01:8930/94CC/943C→01:C0D6は75:4Aだけを入口としない。石消去後の狭いguardに頼ると通常入力の取引とscene条件が食い違う。
+
+限定候補SHA `dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c` は5比較をB8 maskへ変更し、提案前のM8 long X/Y検査でhero75:4A以外を原版へ戻す。旧gate148bytesの先頭4/後続144は不変、22bytes追加。prefix増分4bytesに合わせ520byteのframe素材を23:F440→F444へ移し、13pointerだけ+4。計32bytesの拡張先は全FFを検証し、重複/範囲guardを保持。common hook、新RAM、stack depth、save形式、回収実装は変えず、原版域の追加差はchecksumだけ。normal/-O offline buildはROM/metadata一致。
+
+入力は既存拒否後field MSS bd8cdd63…/RAM11f59034…で、原版codeと復帰frameを照合し通常Y/Bで旧素材cacheを刷新してからA/choices2→1。B9=Dはsetup0、B9=0は初期10F9の1D→10だけ。両1603frames/exit0/診断0、8石消去、96一回、39frame暗転、起床337、台詞、退出344、late B8 setter一回、原版callerとfield60まで到達。終値2D/20、音parameter/cache、live stackと指定保護範囲を確認し、normal/-O保存checker一致。12組の同時点128KiB WRAMは10F9一byteだけが異なり、12組のPNGは完全一致した。全背景人物不変や自然storyを主張しない。
+
+初回Dはpost-loss opcode12の通常Aをobserverが送らず850frameでFAIL。原版00:DD14/22:C2B4の零入力待ちを確認して2frame Aだけ追加し、同ROM/state/上限の一回再試行を行った。旧FAIL/observerは保持。B9=0の保存checkerはsetup前RESTOREDまで0を要求したため一度FAILし、元1Dの来歴とsetup以降の0保持を分けて訂正した。native再走はなく、RESTORED1D、適用後10の126境界/20の8境界を確認。
+
+側面は74:4Aの松明を避け、75:4A→75:4B→74:4B→73:4B→73:4A→73:49→74:49の通常6歩を各移動drain付きで確認。初期write0、actor06/event02D0→choice2→gate拒否→原版03FA→field60、702frames/exit0。追加提案・石授受・B8変更・cue/6人sceneは0。保存checkerはこの局所条件まで成立したが、初期setup.pngが0byteでFAIL。後段画像は非空で実見した。2824件の未初期化read診断はアドレスだけを持ちframe/PCがないため、発生時点や新コードとの因果は未確定。初期RAM/CPUはpin一致、同一exec-only helperによる一度のcaptureであり、空PNGを成功へ読み替えず再走もしていない。
+
+証拠は `UNIT9_MAGIC_ENTRY_BOUNDS_2026-10-05.json`（SHA `89de079589d78a6dec23276ccaece82c130e59f6ac29a6f847a1e58ca37d3205`）、再現sourceはtools/unit9_magic_entry_bounds/。任意B9はsourceで独立maskを示した範囲、runtimeはD/0だけ。側面は安全な原版委譲の局所証拠に留まり、保存FAIL/診断を閉じていない。全方向の追加scene対応は正式採用前残件。stable4f…、既存拒否方針、自然story/必要回帰/Unit10別承認は維持する。

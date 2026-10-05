@@ -339,3 +339,11 @@ LOADは原版kind68/event02A8へ戻してもrestore条件で座標を保持す�
 新拒否flag/filterは作らず0〜3の意味とsave互換を維持する。拒否後に提案を受け直せることと再訪時の人物表示差を既知差として残す。REVISIT_RISK JSON/既存confirmed/portable tools4本へ保存し、normal/-O/親checker一致。fresh-map移動自体は未走行、限定二例を一般化しない。任意B9/接近位置への承諾は固定1D/75:4Aという別のPoC統合制約であり、自然story/最終回帰/Unit10別承認と併せて残す。
 
 最新ROMは残存入力と正本sourceからd14ee70…へoffline再構築できた。欠けた過去private runtime成果まで復旧したものではない。今回の新規2実行の証拠は別に保存した。
+
+## 2026-10-05：通常接触で石だけ失う経路を防ぐ限定修正
+
+候補dffec46b…で、承諾後段5箇所の全byte1D比較をB8 high nibbleへ戻し、独立B9を保持。追加提案の前にhero75:4Aを検査し、対応外の接近は授受前に原版会話へ委譲する。6人frameの520bytesを4bytes移し、追加32bytesは既存FFを確認、common hook/RAM/save形式は不変。
+
+既存拒否後fieldを使うB9=D/0の承諾は各1603frames・exit0/診断0、8石消去→96一回/暗転39→起床337→退出344→late B8→field60まで保存検査PASS。0だけ初期1byteを1D→10とし、終値2D/20を確認した。側面は通常6歩で74:49へ進み、702framesで原版03FAへ委譲、授受/B8変更0・field復帰の局所条件を確認したが、初期PNG0byteと2824診断を残すため保存FAIL。診断はアドレスのみで時点/原因未確定、再実行していない。
+
+ENTRY_BOUNDS証拠と既存SIX_NPC confirmedへ初回の入力待ちobserver FAIL、setup前RESTOREDのchecker訂正を含め保存。今回を全方向対応や統合採用にしない。次は側面観測の欠損を解消する必要性と方法を判断し、正式採用前の入口範囲/必要回帰を閉じる。拒否flag/filterを追加しない決定、stable不変、自然story未完とUnit10別承認を維持する。
