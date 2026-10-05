@@ -1,0 +1,702 @@
+{
+  "status": "NATIVE_LAYOUT_CANDIDATE_CONTROL_SAVED_VERIFIED",
+  "source": {
+    "status": "SOURCE_CHECKED_NO_RUNTIME",
+    "spans": [
+      {
+        "rom": "WSC",
+        "start": "0AA7F6",
+        "end_exclusive": "0AA803",
+        "sha256": "0a52ec1fe4d9066784f52acbf1d125c5c2e2479af3564edbd5bdace00a76cc99"
+      },
+      {
+        "rom": "WSC",
+        "start": "0BA298",
+        "end_exclusive": "0BA2A5",
+        "sha256": "e1251fb139e00ef16815f6a1dbf0cbc4ee6b7420a5578b896831ff8fad591612"
+      },
+      {
+        "rom": "WSC",
+        "start": "0BA5C0",
+        "end_exclusive": "0BA5C8",
+        "sha256": "78d92163a0b30942da8415cda34c131e79aa134ee25154476f6ef31cf1850fb4"
+      },
+      {
+        "rom": "WSC",
+        "start": "0A264C",
+        "end_exclusive": "0A266A",
+        "sha256": "d858b71689a31a0b7ce017865acc2043e8a9e48d8374a1294bd9c9d815f4c7ca"
+      },
+      {
+        "rom": "WSC",
+        "start": "3826D2",
+        "end_exclusive": "3826E0",
+        "sha256": "f585314dec7c43e3946720b7e1d5d4f12213e5b12cdb451478c50ababe583f00"
+      },
+      {
+        "rom": "WSC",
+        "start": "3E4BFE",
+        "end_exclusive": "3E4C48",
+        "sha256": "187d4ef0c16800cb2ad5b7c653ed4b42d22107c28e3c99420b4364d58266c121"
+      },
+      {
+        "rom": "WSC",
+        "start": "383F75",
+        "end_exclusive": "383FA4",
+        "sha256": "c6778fa4d792861da8aae95bc44f6fc7b393b5a5ec09f2a72cb62c725661c4fa"
+      },
+      {
+        "rom": "WSC",
+        "start": "383FF3",
+        "end_exclusive": "38400F",
+        "sha256": "0f37e0d17dabe9bc60a5f11e4a997c4bed8785d8d6041c6beabfb4261d7b2102"
+      },
+      {
+        "rom": "WSC",
+        "start": "383D7A",
+        "end_exclusive": "383D8B",
+        "sha256": "b3389599bc76bf4115a1b352c8c93580e196205dfbd7c4f20d2816b95d79339f"
+      },
+      {
+        "rom": "WSC",
+        "start": "3843C3",
+        "end_exclusive": "384400",
+        "sha256": "7d795f022fed742484c918c940c0bad5663b1ae8decc11ae08cca2f356a59f4b"
+      },
+      {
+        "rom": "WSC",
+        "start": "382C10",
+        "end_exclusive": "382C37",
+        "sha256": "d037e8388fb89036675516f5f77592dbdc6b5f8d622d41991bf080973abac8cf"
+      },
+      {
+        "rom": "WSC",
+        "start": "380768",
+        "end_exclusive": "3807D0",
+        "sha256": "517f3bad3b6a0d08a9029c21e79b13256b026a543dac89ca82b9d8c5e39d1b5a"
+      },
+      {
+        "rom": "WSC",
+        "start": "383C8A",
+        "end_exclusive": "383CBE",
+        "sha256": "97e9832e2b34a4be5aa813daa58dc94de4ef2990257d3cff74f4cceea398f9ca"
+      },
+      {
+        "rom": "WSC",
+        "start": "383CF8",
+        "end_exclusive": "383D52",
+        "sha256": "fd205adb602cdc8b75eedced97696b11c01118ab85506633736a0990337ca1a5"
+      },
+      {
+        "rom": "WSC",
+        "start": "383DEA",
+        "end_exclusive": "383E15",
+        "sha256": "8d2e1b45517ed2623cfa148148a57a7e2021fe67616722fd2dbff82fbeedb02c"
+      },
+      {
+        "rom": "SFC",
+        "start": "00458B",
+        "end_exclusive": "00459D",
+        "sha256": "25a03c8f0b74a904593553a2cbcf8b164fb198c40d586dbd0168d27482ba5f78"
+      },
+      {
+        "rom": "SFC",
+        "start": "004666",
+        "end_exclusive": "004680",
+        "sha256": "d8d5fc017e08fed723aa161eb373b6259f3aa94d87e723c05eabddc5d49e7535"
+      },
+      {
+        "rom": "SFC",
+        "start": "003EA3",
+        "end_exclusive": "003EDC",
+        "sha256": "ccb2748470e6b94ac2e9707498a71f3bfdf751c214ae40b28f020ecc177d9481"
+      },
+      {
+        "rom": "SFC",
+        "start": "002443",
+        "end_exclusive": "0024B9",
+        "sha256": "bc795b19ffddb4ea8b0715af86d220d97480b8a6dfec010aa57667172aba946b"
+      },
+      {
+        "rom": "SFC",
+        "start": "001AAA",
+        "end_exclusive": "001BA2",
+        "sha256": "dd3d3ba40a6c8436f0c912917dda33c2a7a478ed8ae0f0e75e5655d8b386b4f3"
+      },
+      {
+        "rom": "SFC",
+        "start": "0045E0",
+        "end_exclusive": "004634",
+        "sha256": "fc27df5f80bff472e56d8c9161e8d7d078f7a98b1a7687d57205ba8ba04351ad"
+      }
+    ],
+    "contract_sha256": "ec6049cd7c145e17980dfce416c659df41c0167cd42b684c355d152b59ab863b",
+    "text_provenance": "Existing native adaptation at pinned stable fixture1142B0..1142C3; source WSC0A2651..0A2666. Not text found in original1MiB SFC.",
+    "text": "108cf6b7ffaf91a19910949cff8b8d9f8f8db28f",
+    "hero_world": "75:4A",
+    "actor07_world": "79:4A",
+    "actor07_oam_bounds": [
+      184,
+      111,
+      199,
+      126
+    ],
+    "direction": 0,
+    "target": [
+      168,
+      104
+    ],
+    "shape": 0,
+    "tail_spans": [
+      [
+        104,
+        168,
+        181
+      ],
+      [
+        105,
+        169,
+        179
+      ],
+      [
+        106,
+        169,
+        178
+      ],
+      [
+        107,
+        170,
+        178
+      ],
+      [
+        108,
+        170,
+        177
+      ],
+      [
+        109,
+        171,
+        177
+      ],
+      [
+        110,
+        171,
+        177
+      ],
+      [
+        111,
+        172,
+        178
+      ],
+      [
+        112,
+        173,
+        178
+      ],
+      [
+        113,
+        174,
+        179
+      ],
+      [
+        114,
+        176,
+        180
+      ],
+      [
+        115,
+        179,
+        183
+      ]
+    ],
+    "wsc_world_region": "78:4A, immediately left of awake0D mapped to native07",
+    "interpretation": "Native geometry/granularity adaptation, not pixel equality or speaker identity; CE is contact direction.",
+    "stop": "00:DD14 before native12 zero-input BEQ to DCFF, after native display upload and first input-wait pump; never execute15 or fetch leftovertail.",
+    "frame_cap": 128,
+    "runner_seconds": 90,
+    "process_seconds": 110,
+    "cap_basis": "18glyphs at native16BC=0, two line commands and one construction;128 endframes is a fail ceiling, not success or337th interpreter opportunity."
+  },
+  "additional_source_spans": {
+    "A498_clears_explicit_after_generation": {
+      "file_start": "002498",
+      "end_exclusive": "0024B9",
+      "sha256": "4c1ef3a0d8c82d19db6f6aa517c5c8dc63a1ac6bf7e0f7a8a7ed732c15f25a6b"
+    },
+    "native12_sets_blink_and_restores_after_input": {
+      "file_start": "004634",
+      "end_exclusive": "004666",
+      "sha256": "bfe65c7781912ec005930af034ef554009cf94f0de70a28384b58553713caeff"
+    },
+    "tail_clear_blink_and_saved_geometry_redraw": {
+      "file_start": "0019F5",
+      "end_exclusive": "001A5E",
+      "sha256": "9597faa855f8ff0effd8dc43854894ceeadd07e2fa6796537a99c36e8dc676df"
+    },
+    "native13_closes_existing_window": {
+      "file_start": "004666",
+      "end_exclusive": "004680",
+      "sha256": "d8d5fc017e08fed723aa161eb373b6259f3aa94d87e723c05eabddc5d49e7535"
+    },
+    "window_scroll_HDMA_writers": {
+      "file_start": "000B40",
+      "end_exclusive": "000C6D",
+      "sha256": "3361aab317c147a192c664dafc95c3c011eadbc96b1ca1042e7e5c3aa1ad37c9"
+    },
+    "window_body_tail_writers": {
+      "file_start": "0018BC",
+      "end_exclusive": "001DAA",
+      "sha256": "87a7ca52acc38ff3adae22f9df4dc65c37a1ad488e07455f2336fb9f34b5dbc4"
+    },
+    "native_script_increment": {
+      "file_start": "0023D3",
+      "end_exclusive": "0023EF",
+      "sha256": "2a428748771d396b8929e746cde6e5c36cb9129e2a07aa0b10c1a4794bdb528b"
+    },
+    "native_frame_clock": {
+      "file_start": "000560",
+      "end_exclusive": "00057E",
+      "sha256": "974963a71248e702f576b727169a31dca38aeec3011ce7d9f3668a126f462b83"
+    },
+    "native_PRNG_and_stack_return": {
+      "file_start": "014B90",
+      "end_exclusive": "014BDE",
+      "sha256": "0200ff9a1cfd0d5912c06e06658de333e983d9bacf3ef82d4f60c16f2bb7d829"
+    }
+  },
+  "actual_pixels": {
+    "body_bounds": {
+      "candidate": [
+        96,
+        47,
+        241,
+        111
+      ],
+      "control": [
+        17,
+        19,
+        247,
+        95
+      ]
+    },
+    "text_line_translation_matches": [
+      {
+        "line": 1,
+        "dimensions": [
+          64,
+          8
+        ],
+        "translation": [
+          72,
+          32
+        ],
+        "sha256": "9269b036d8b87b39d452fed6f439a7e3d8f98c69f1301e43f9ff6ec3a6340980"
+      },
+      {
+        "line": 2,
+        "dimensions": [
+          80,
+          8
+        ],
+        "translation": [
+          72,
+          32
+        ],
+        "sha256": "b3b96846736f65fea9954ee2942b7c6a40adb7590331d24b4012a1a50bb877f2"
+      }
+    ],
+    "tail": "both off at first native12 waiting pump; not visible-tail evidence"
+  },
+  "cross_ROM_unused_tail_compatibility": true,
+  "own_ROM_prefix_claim": false,
+  "entry_ROM": "4ed5b13720751c0eaac777ca016b6f42d0f2767e6d96d76f7a912f9559156ad9",
+  "entry_state": "bb844447ed3bf5a2351b36bcc4b36ac4b0d52263302367ee6a0b28d8d3220255",
+  "entry_RAM": "f4f5f1ce204525511178736eda24d07f26fa6702f997e3d591149109c5ddad54",
+  "stable_ROM_unchanged": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "runtime": {
+    "candidate": {
+      "rom_sha256": "f03d71166225f59615641b2550bd6f8194bd9fef91cb4eeacc61214d3551b78e",
+      "fragment_bytes": 26,
+      "native12_pointer": "C36C",
+      "runtime": {
+        "result": "HELD_NATIVE12_FULL_TEXT",
+        "frames": 11,
+        "writes": 8470,
+        "pumps": 11,
+        "stop_pc": 56596,
+        "sp": 7941,
+        "counts": {
+          "dispatch": 23,
+          "explicit_construct": 1,
+          "explicit_ready": 1,
+          "glyph_dispatch": 18,
+          "glyph_render": 18,
+          "op10": 2,
+          "op10_clear": 2,
+          "op12": 1,
+          "op13": 1,
+          "op30": 1,
+          "tail_draw": 1,
+          "wait_entry": 1,
+          "wait_zero_branch": 1,
+          "window_select": 1
+        }
+      },
+      "window_geometry": "00000c004000a80068000000000000",
+      "window": "ff28500d0610060a0398d0ad00a86803ffffff0000ff06000000000000000000",
+      "glyphs": "8cf6b7ffaf91a199949cff8b8d9f8f8db28f",
+      "WRAM_reconstructed_bytes": 131072,
+      "protected_domains": 63,
+      "glyph_renderer_calls": 18,
+      "native_window_generation_calls": 1,
+      "tail_draw_calls": 1,
+      "tail_evidence": {
+        "generated_rows": [
+          [
+            168,
+            181
+          ],
+          [
+            169,
+            179
+          ],
+          [
+            169,
+            178
+          ],
+          [
+            170,
+            178
+          ],
+          [
+            170,
+            177
+          ],
+          [
+            171,
+            177
+          ],
+          [
+            171,
+            177
+          ],
+          [
+            172,
+            178
+          ],
+          [
+            173,
+            178
+          ],
+          [
+            174,
+            179
+          ],
+          [
+            176,
+            180
+          ],
+          [
+            179,
+            183
+          ],
+          [
+            169,
+            167
+          ],
+          [
+            169,
+            167
+          ],
+          [
+            169,
+            167
+          ],
+          [
+            169,
+            167
+          ]
+        ],
+        "survives_second10": true,
+        "wait_entry_write_ordinal": 7176,
+        "tail_generation_write_ordinals": [
+          5357,
+          5403
+        ],
+        "blink_clear_write_ordinals": [
+          8295,
+          8356
+        ],
+        "blink_counter": "AC->AD",
+        "capture_phase": "off; native99F5 at postwritePC9A03 wrote FF00 into16 HDMA rows",
+        "visible_tail_claim": false
+      },
+      "native_ABI": "Entry D1200 DB00 SP1F0D; terminal native12 input-wait frame SP1F05. No caller-return/closure claim.",
+      "pixel_scan_rows": [
+        [
+          111,
+          null,
+          null
+        ],
+        [
+          112,
+          null,
+          null
+        ],
+        [
+          113,
+          null,
+          null
+        ],
+        [
+          114,
+          null,
+          null
+        ],
+        [
+          115,
+          null,
+          null
+        ],
+        [
+          116,
+          null,
+          null
+        ],
+        [
+          117,
+          null,
+          null
+        ],
+        [
+          118,
+          null,
+          null
+        ],
+        [
+          119,
+          null,
+          null
+        ],
+        [
+          120,
+          null,
+          null
+        ],
+        [
+          121,
+          null,
+          null
+        ],
+        [
+          122,
+          null,
+          null
+        ]
+      ]
+    },
+    "control": {
+      "rom_sha256": "80be25c1e9b5b534c0a8a870ee22ff5311ee1bc269d8462c3a0442a2dea9f395",
+      "fragment_bytes": 22,
+      "native12_pointer": "C368",
+      "runtime": {
+        "result": "HELD_NATIVE12_FULL_TEXT",
+        "frames": 9,
+        "writes": 8151,
+        "pumps": 9,
+        "stop_pc": 56596,
+        "sp": 7941,
+        "counts": {
+          "automatic_construct": 1,
+          "dispatch": 21,
+          "glyph_dispatch": 18,
+          "glyph_render": 18,
+          "op10": 2,
+          "op10_clear": 2,
+          "op12": 1,
+          "tail_draw": 1,
+          "wait_entry": 1,
+          "wait_zero_branch": 1,
+          "window_select": 1
+        }
+      },
+      "window_geometry": "200001004c00880058000000000000",
+      "window": "ff0c5c040219080a03e0f0ad20885803ffffff0000ff06000000000000000000",
+      "glyphs": "8cf6b7ffaf91a199949cff8b8d9f8f8db28f",
+      "WRAM_reconstructed_bytes": 131072,
+      "protected_domains": 63,
+      "glyph_renderer_calls": 18,
+      "native_window_generation_calls": 1,
+      "tail_draw_calls": 1,
+      "tail_evidence": {
+        "generated_rows": [
+          [
+            138,
+            151
+          ],
+          [
+            140,
+            150
+          ],
+          [
+            141,
+            150
+          ],
+          [
+            141,
+            149
+          ],
+          [
+            142,
+            149
+          ],
+          [
+            142,
+            148
+          ],
+          [
+            142,
+            148
+          ],
+          [
+            141,
+            147
+          ],
+          [
+            141,
+            146
+          ],
+          [
+            140,
+            145
+          ],
+          [
+            139,
+            143
+          ],
+          [
+            136,
+            140
+          ],
+          [
+            137,
+            135
+          ],
+          [
+            137,
+            135
+          ],
+          [
+            137,
+            135
+          ],
+          [
+            137,
+            135
+          ]
+        ],
+        "survives_second10": true,
+        "wait_entry_write_ordinal": 6857,
+        "tail_generation_write_ordinals": [
+          4966,
+          5012
+        ],
+        "blink_clear_write_ordinals": [
+          7976,
+          8037
+        ],
+        "blink_counter": "AC->AD",
+        "capture_phase": "off; native99F5 at postwritePC9A03 wrote FF00 into16 HDMA rows",
+        "visible_tail_claim": false
+      },
+      "native_ABI": "Entry D1200 DB00 SP1F0D; terminal native12 input-wait frame SP1F05. No caller-return/closure claim.",
+      "pixel_scan_rows": [
+        [
+          95,
+          null,
+          null
+        ],
+        [
+          96,
+          null,
+          null
+        ],
+        [
+          97,
+          null,
+          null
+        ],
+        [
+          98,
+          null,
+          null
+        ],
+        [
+          99,
+          null,
+          null
+        ],
+        [
+          100,
+          null,
+          null
+        ],
+        [
+          101,
+          null,
+          null
+        ],
+        [
+          102,
+          null,
+          null
+        ],
+        [
+          103,
+          null,
+          null
+        ],
+        [
+          104,
+          null,
+          null
+        ],
+        [
+          105,
+          null,
+          null
+        ],
+        [
+          106,
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "paired_RAM_differences": 488,
+  "paired_RAM_difference_attribution": {
+    "native_dialogue_workspace": 14,
+    "held_script_pointer_four_byte_layout_delta": 1,
+    "native_frame_clock_two_more_pumps": 1,
+    "native_window_geometry": 11,
+    "dead_native_PRNG_result_stack": 2,
+    "native_window_HDMA_geometry_scroll": 458,
+    "native_PRNG_table_cursor_two_more_pumps": 1
+  },
+  "paired_image_difference": {
+    "changed_pixels": 12319,
+    "bbox": [
+      17,
+      19,
+      247,
+      111
+    ]
+  },
+  "limits": [
+    "Temporary layout-only probe after six wakes. Not missing337, full041F/story integration, departure or B8 completion.",
+    "Native shape/granularity adaptation only; no speaker identity or pixel-equivalence claim.",
+    "No common text hook, native source, new persistent RAM, FF contract, font, Unit10 or stable-ROM edits.",
+    "Stops inside native12. Native15 and caller return are not executed or claimed."
+  ]
+}

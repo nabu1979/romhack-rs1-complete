@@ -332,3 +332,23 @@ Candidate `726d58bb971cc4e991b77acfcf2c6132f5a9245b00d0a7fa5d5d328aaf3a7bcb`、c
 再現：fixture/replay/preflight/checkerは同tool directoryで使用。check.pyへ --stable/--original/--wsc/--reference-ram（既存all-wake final RAM）と、--candidate-prefix/--control-prefix/--candidate/--control/--candidate-close/--control-close/--terminal のprivate保存directory、--outputを指定する。--source-manifest/--render-manifest/--failuresはそれぞれ公開SOURCE/RENDER_RETENTION/FAILURES JSONへ明示指定。Python source checkerは兄弟tool importで、JSON名やprivate配置に依存しない。raw ROM/state/RAM/画像/runtime/ledgerはrepoへ置かない。実画像で途中の隊列と全6人退出、対照の立姿を確認した。
 
 次は041Fに相当する台詞配置の限定native検証。source上041Fは接近方向CEに応じたbox/tail配置であり人物waitではない。既存SFC13/30を最初10の後へ置く案の窓生成と2行目維持を確認する。337 interpreter機会・041F/textから退出への接続、B8=2・再mapload、自然storyとfull scene採用は未完。Unit9全体PASS/Unit10開始へ昇格しない。
+
+## 2026-10-05：native台詞配置・点滅onの可視tail
+
+6人起床後の固定field stateに対し、WSC041Fのbox/tail配置を既存SFC13/30で表す限定pairを確認。041Fは人物waitやspeaker-ID指定ではなく接近方向CEに応じた配置設定。CE0・hero75:4Aの今回stateで、WSCの右上awake actor直左に相当する領域をnative30/C7へ適応した。general camera/他方向を検証済みとはしない。
+
+候補bytecodeは最初10の直後に30 C7 /13 0Cを置き、本文2行を表示してnative12で停止。candidate26bytes（C354..C36D、12はC36C）、control22bytes（12はC368）で37byteの未fetch tail内に収めた。旧all-wake ROM4ed5b137…のfinal stateを、未実行tail＋checksumだけ変更したROMへ復元する明示的cross-ROM互換seam。endC379/12登録/既実行bridgeは不変で、自ROMprefixの主張はしない。候補 `f03d71166225f59615641b2550bd6f8194bd9fef91cb4eeacc61214d3551b78e`、対照 `80be25c1e9b5b534c0a8a870ee22ff5311ee1bc269d8462c3a0442a2dea9f395`。stable4f091f…不変。
+
+本文は「うーん よくねた／さて いえにかえるか」。1142B0..C3の符号列は1MiB原版SFCではなく、安定fixture上の移植済み本文である。WSC原文0A2651以降と照合し、この出典区別を補正する。文字/fontの追加・文言変更はしない。
+
+候補11frames/8470writes、対照9frames/8151writes、両exit0/診断0。各18glyphをnative rendererが処理し、window生成は一回。候補はA443の未生成条件→A498→9AAAへ入り、second10後の再生成0。DD14/SP1F05のゼロ入力12待機で停止し、15 close・caller return・退出・B8へは進まない。全128KiB write再生、6人/pending/player/inventory/flagsの一時書換え0を確認。最終RAM差488bytesはdialogue workspace14/pointer1/frame clock1/window11/HDMA458/nativePRNG cursor1/dead stack2へ実writerで帰属。候補は2pump長いためclock/PRNGの原版時間差を含み、同一時間露出の回帰とはしない。
+
+native30/C7はtarget168:104/shape00となり、9E8Aの既存tail終端179..183/Y115がactor07の左上体（OAM184..199/Y111..126）へ向く。SFC固有形状・指定粒度への適応で、speaker名やWSC全pixel同値の証明ではない。最初の停止PNGは両側ともtail不可視だったが、欠陥ではなくnative12の点滅off相だった。初回A498の戻り自体も128Eをclearし、第二10をまたいで生成tailは保持される。9A19の周期処理は128Eを読まず1600/160B/160C..Eを使う。13再指定は986Dで既存窓を閉じるため不要。
+
+同じ各final stateからbodyを再走せず、点滅counterAD→AE→AF→B0→B1の4pumpだけを補助確認した。両側4NMI/RTI/実帰還・exit0/診断0、tail再描画2、glyph配送/window再生成/進行入力/15への進行0。5frame/30秒上限、単回capture/再入防止を共用。保存shape/XYによる9A40→99CDの再描画と実配送を確認。off→onのpixel差は各95px、原版tail12行だけで本文/body/背景は同一。候補の可視tipは画像Y122/X179..183（nativeY115＋overscan7）、対照はY106/X136..140。両実画像を確認し、off相をtail欠陥と扱わない。
+
+証拠 `UNIT9_MAGIC_SPEECH_LAYOUT_2026-10-05.json` SHA `b141e49910b0b9251fef27da28a24fb7f2b273828983c36e985c5145b9e0b402`、BLINK_ON `9cb0be0b02f98ad111f8d318094907252369b5d72735527651b35b654056a601`、SOURCE `ec6049cd7c145e17980dfce416c659df41c0167cd42b684c355d152b59ab863b`。tools9本 `tools/unit9_magic_speech_layout/`。本文/on両checkerはnormal/-O/親側結果一致。
+
+再現：check.pyへ --base（all-wake candidate ROM）/--stable/--original/--wsc/--contract（公開SOURCE）/--state/--reference-ram（all-wake final）/--candidate/--control（private実行directory）/--outを明示する。on_check.pyは --original/--candidate/--control/--on-candidate/--on-control/--out を明示。--verify-onlyは指定outの保存JSONを照合する。Python依存は兄弟toolとして配置し、binary/state/rawRAM/画像/runtimeをrepoへ置かない。
+
+この成果は固定stateのnative台詞配置と可視tailまで。337 interpreter機会・wake→text→15 close→全退出→B8の一連接続、再mapload/自然storyは未完。別途、公式拒否C0=1と現B8の畳み込みに関わる出現条件consumerが見つかっており、Unit7契約との対応判断を先に整理する。値追加/flag流用/6人filterを独断実装しない。new common text hook/persistent RAM/FF契約/font変更0、full scene採用・Unit9全体PASS・Unit10開始ではない。

@@ -217,3 +217,9 @@ Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragmen
 各自ROMの起床336更新から入った6人時間差退出pairを限定確認。344/344update、公式順のdelay・計60歩・全区間drain・6人の80:80/OAM/NMI、両本体/0frame epilogueはexit0/診断0。全WRAM write再生と99byte差のsource/writer帰属、normal/-O/親側検査一致。18B0と非表示OAM attribute残値は原版renderer寿命で閉じ、scratch/RAM契約は不変。初期observer準備FAIL3件を保持、native pairは一組。
 
 正本と再現は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節、`UNIT9_MAGIC_PROCESSION_2026-10-04.json`。次は既存13/30による台詞配置を最初10後・一度だけwindow生成・2行目維持で限定検証。337/041F/text→退出接続、B8=2/mapreload、自然story/full sceneは未完。stable4f091f…不変、Unit10別承認。
+
+## 2026-10-05：native台詞配置・点滅onの可視tail
+
+最初10後のnative30/C7・13/0Cで、固定6人起床stateの2行18glyph・一回だけ窓生成・second10非再生成を確認。候補11/対照9frames、差488bytesを原版writerと時間差へ帰属。12待機の点滅offを欠陥とせず、同ROM/stateから4pumpのon補助で実tail/NMI配送を確認（各95pxのみ変化、本文保持）。両pair exit0/診断0、normal/-O/親検査一致、stable不変。
+
+詳細・再現は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節とSPEECH_LAYOUT/BLINK_ON/SOURCEの2026-10-05 JSON。337/一連の台詞→退出→B8・再訪は未接続。次は公式拒否C0=1の可視/再訪consumerと既存B8契約の対応を比較し判断へ戻す。値追加/flag流用/出現filterは判断前に実装しない。Unit10別承認を維持。

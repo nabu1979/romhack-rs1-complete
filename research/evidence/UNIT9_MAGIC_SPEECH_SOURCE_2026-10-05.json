@@ -1,0 +1,192 @@
+{
+  "status": "READ_ONLY_SOURCE_CONTRACT_NO_ROM_CHANGE_NO_RUNTIME",
+  "identity": {
+    "original_wsc": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+    "original_sfc": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+  },
+  "layout_contract": [
+    "CE=3 -> 30/24,13/0C,46/13/03/03; CE=1 ->30/24,13/0C,46/13/03/07; otherCE ->30/22,13/0C,46/13/03/05.",
+    "CE is contact-direction context (contact actor relative to player), not speaker identity. left=3,right=1,above=0,below=2.",
+    "041F chain only writes dialogue layout. It does not wait, move an actor, change actor graphics, or specify a speaker actor ID.",
+    "WSC13/0C selects its explicit26x6-tile box; WSC30 supplies player/camera-relative tile offsets;46/13/03 selects below-box tail with signed horizontal offset3,7,5 in8-pixel units.",
+    "For mage-contact contexts CE3/1/0 at player76:49/74:49/75:4A, those choices keep tail composite in the same world-space region immediately left of awake actor0D at79:4A. This is geometric targeting; no dialogue speaker-ID metadata exists in the helper. CE2 follows the literal fallback; equivalence to that same region is not claimed.",
+    "All6 replacement waits finish before041F; source10 preserves that layout;12 waits for input;15 closes the window and yields; only afterward are departure queues constructed.041F adds no new synchronization delay."
+  ],
+  "minimal_native_adaptation": [
+    "Existing SFC13/0C plus30 can express explicit native pointing dialogue; new common text hook is not required by this contract.",
+    "Place explicit setup after the first10, before the first glyph. Example structure only:10,30/XY,13/0C,first-line glyphs,10,second-line glyphs,12,15. XY must be selected in native screen-target coordinates; copying WSC24/22 is not equivalent.",
+    "Native text only constructs a missing window; once the first line constructs it, second10 clearing128E does not rebuild or re-anchor it.",
+    "Use scene-local context branches or existing47 writes if native-coordinate adaptation needs them. Do not copy WSC46/13, because native46 is a different timed/input wait.",
+    "Exact native30 target nibble values remain unselected: the task did not establish SFC actor07 screen-coordinate source for each approach. Existing template/font geometry can be retained; pixel identity is not an added gate."
+  ],
+  "verification_limits": [
+    "Static ROM/code reading only. No emulator/runtime, ROM changes, observer writes, remote publication, font changes or newUI.",
+    "Geometric tail region does not establish a named speaker or protagonist speaker.",
+    "Native adaptation not implemented or runtime-verified."
+  ],
+  "spans": [
+    {
+      "rom": "WSC",
+      "start": "0AA7F6",
+      "end_exclusive": "0AA803",
+      "sha256": "0a52ec1fe4d9066784f52acbf1d125c5c2e2479af3564edbd5bdace00a76cc99",
+      "meaning": "041F: CE=3 fallthrough; otherwise branch0420",
+      "bytes": "28CE3304203024130C46130303"
+    },
+    {
+      "rom": "WSC",
+      "start": "0BA298",
+      "end_exclusive": "0BA2A5",
+      "sha256": "e1251fb139e00ef16815f6a1dbf0cbc4ee6b7420a5578b896831ff8fad591612",
+      "meaning": "0420: CE=1 fallthrough; otherwise branch0421",
+      "bytes": "28CE1104213024130C46130307"
+    },
+    {
+      "rom": "WSC",
+      "start": "0BA5C0",
+      "end_exclusive": "0BA5C8",
+      "sha256": "78d92163a0b30942da8415cda34c131e79aa134ee25154476f6ef31cf1850fb4",
+      "meaning": "0421: fallback layout",
+      "bytes": "3022130C46130305"
+    },
+    {
+      "rom": "WSC",
+      "start": "0A264C",
+      "end_exclusive": "0A266A",
+      "sha256": "d858b71689a31a0b7ce017865acc2043e8a9e48d8374a1294bd9c9d815f4c7ca",
+      "meaning": "Final all-actor wait,041F,wake text,12 input wait,15 close,first departure queue",
+      "bytes": "0F011B041F108CF6B7FEAF91A19910949CFE8B8D9F3FD2B28F12154A1001"
+    },
+    {
+      "rom": "WSC",
+      "start": "3826D2",
+      "end_exclusive": "3826E0",
+      "sha256": "f585314dec7c43e3946720b7e1d5d4f12213e5b12cdb451478c50ababe583f00",
+      "meaning": "CE/F17D shared context setter",
+      "bytes": "6036A27DF1B1CE9A9426008061CB"
+    },
+    {
+      "rom": "WSC",
+      "start": "3E4BFE",
+      "end_exclusive": "3E4C48",
+      "sha256": "187d4ef0c16800cb2ad5b7c653ed4b42d22107c28e3c99420b4364d58266c121",
+      "meaning": "Contacted actor minus player XY chooses CE3/1/0/2"
+    },
+    {
+      "rom": "WSC",
+      "start": "383F75",
+      "end_exclusive": "383FA4",
+      "sha256": "c6778fa4d792861da8aae95bc44f6fc7b393b5a5ec09f2a72cb62c725661c4fa",
+      "meaning": "28 skips next event jump when flag is in range"
+    },
+    {
+      "rom": "WSC",
+      "start": "383FF3",
+      "end_exclusive": "38400F",
+      "sha256": "0f37e0d17dabe9bc60a5f11e4a997c4bed8785d8d6041c6beabfb4261d7b2102",
+      "meaning": "30 sets relative X/Y offsets F259/F25A",
+      "bytes": "268A4F018AE9C0E90480E50F880E59F2882E5AF2830694F102E95509"
+    },
+    {
+      "rom": "WSC",
+      "start": "383D7A",
+      "end_exclusive": "383D8B",
+      "sha256": "b3389599bc76bf4115a1b352c8c93580e196205dfbd7c4f20d2816b95d79339f",
+      "meaning": "13/0C selects F258=1 and default tail82,offset0",
+      "bytes": "C60658F201C60686F182C60687F100EB38"
+    },
+    {
+      "rom": "WSC",
+      "start": "3843C3",
+      "end_exclusive": "384400",
+      "sha256": "7d795f022fed742484c918c940c0bad5663b1ae8decc11ae08cca2f356a59f4b",
+      "meaning": "46/13 direction03 writes tail83 and supplied offset"
+    },
+    {
+      "rom": "WSC",
+      "start": "382C10",
+      "end_exclusive": "382C37",
+      "sha256": "d037e8388fb89036675516f5f77592dbdc6b5f8d622d41991bf080973abac8cf",
+      "meaning": "Explicit window consumes F186/F187, no actor-ID lookup"
+    },
+    {
+      "rom": "WSC",
+      "start": "380768",
+      "end_exclusive": "3807D0",
+      "sha256": "517f3bad3b6a0d08a9029c21e79b13256b026a543dac89ca82b9d8c5e39d1b5a",
+      "meaning": "Tail placement: box midpoint plus signed offset*8; style83 below box, unmirrored X"
+    },
+    {
+      "rom": "WSC",
+      "start": "383C8A",
+      "end_exclusive": "383CBE",
+      "sha256": "97e9832e2b34a4be5aa813daa58dc94de4ef2990257d3cff74f4cceea398f9ca",
+      "meaning": "10 selects dialogue side and advances line; no layout clear"
+    },
+    {
+      "rom": "WSC",
+      "start": "383CF8",
+      "end_exclusive": "383D52",
+      "sha256": "fd205adb602cdc8b75eedced97696b11c01118ab85506633736a0990337ca1a5",
+      "meaning": "12 blocks until input-mask04F0 then advances"
+    },
+    {
+      "rom": "WSC",
+      "start": "383DEA",
+      "end_exclusive": "383E15",
+      "sha256": "8d2e1b45517ed2623cfa148148a57a7e2021fe67616722fd2dbff82fbeedb02c",
+      "meaning": "15 closes selected window and yields interpreter"
+    },
+    {
+      "rom": "SFC",
+      "start": "00458B",
+      "end_exclusive": "00459D",
+      "sha256": "25a03c8f0b74a904593553a2cbcf8b164fb198c40d586dbd0168d27482ba5f78",
+      "meaning": "30 writes explicit-coordinate nibbles1293/1294",
+      "bytes": "FA206BA148290F8D9412684A4A4A4A8D9312"
+    },
+    {
+      "rom": "SFC",
+      "start": "004666",
+      "end_exclusive": "004680",
+      "sha256": "d8d5fc017e08fed723aa161eb373b6259f3aa94d87e723c05eabddc5d49e7535",
+      "meaning": "13 selects explicit mode128E,template1282; closes old window",
+      "bytes": "FA2044C72034A3A901858E206BA18582A58CDA206D98FA4CD2A0"
+    },
+    {
+      "rom": "SFC",
+      "start": "003EA3",
+      "end_exclusive": "003EDC",
+      "sha256": "ccb2748470e6b94ac2e9707498a71f3bfdf751c214ae40b28f020ecc177d9481",
+      "meaning": "10/11 clears128E atBED7"
+    },
+    {
+      "rom": "SFC",
+      "start": "002443",
+      "end_exclusive": "0024B9",
+      "sha256": "bc795b19ffddb4ea8b0715af86d220d97480b8a6dfec010aa57667172aba946b",
+      "meaning": "Text only creates a missing window;A498 chooses explicit9AAA versus automatic98BC"
+    },
+    {
+      "rom": "SFC",
+      "start": "001AAA",
+      "end_exclusive": "001BA2",
+      "sha256": "dd3d3ba40a6c8436f0c912917dda33c2a7a478ed8ae0f0e75e5655d8b386b4f3",
+      "meaning": "Native explicit target/shape generation from30 and existing template"
+    },
+    {
+      "rom": "SFC",
+      "start": "0045E0",
+      "end_exclusive": "004634",
+      "sha256": "fc27df5f80bff472e56d8c9161e8d7d078f7a98b1a7687d57205ba8ba04351ad",
+      "meaning": "Native46 is timed/input wait, not WSC subfunction dispatch"
+    }
+  ],
+  "geometry_derivation": {
+    "basis": "Normal field-mode path382A0D..382A43; box26x6 at382B3B; corners3805A0..3805FB; tail380768..3807D0; frame4 composite08F67A..08F68A.",
+    "variables": "Px/Py are player world tile coordinates; Sx/Sy are display scroll-register coordinates read by box builder; Z=arithmetic_shift_right(wordF2E2,3); H is3/7/5 and V is4/4/2 for CE3/1/other. No actual camera value or existing SFC fixture context was assumed observed.",
+    "formula": "Box top-left before coordinate wrap is Lx=16*Px-88-Sx and Ly=16*Py-64+8*V+8*Z-Sy. Its right/bottom corner is Lx+200,Ly+40. Style83 tail reference X=floor_to_8(Lx+100)+8*H, Y=Ly+64. Frame4 unmirrored-X/vertical-flipped composite occupies referenceX..referenceX+15 and referenceY-16..referenceY-1.",
+    "three_approach_cases": "Mage is75:49. Adjacent contact positions CE3=76:49, CE1=74:49, CE0=75:4A give the same intended world tail region: with tile-aligned Sx and Z=0, X78*16..78*16+15 and Y4A*16..4A*16+15, minus display scroll. This is the region directly left of awake0D at79:4A, mapped to native07. For nonaligned scroll use the formula, not an assumed screen coordinate.",
+    "limits": "Source helper contains no speaker-ID or named-speaker metadata. CE2 uses the fallback but is not claimed to target the same world region. Existing SFC prepared fixture approach/CE and camera equivalence to WSC were not verified."
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "status": "NATIVE12_BLINK_ON_VISIBLE_TAIL_PAIR_VERIFIED",
+  "sides": {
+    "candidate": {
+      "runtime": {
+        "result": "NATIVE12_BLINK_ON_DELIVERED",
+        "frames": 4,
+        "pumps": 4,
+        "nmi": 4,
+        "rti": 4,
+        "after_rti": 4,
+        "tail_redraws": 2,
+        "first_redraw_frame": 2,
+        "writes": 5098,
+        "phase": 177,
+        "glyphs": 0,
+        "window_generations": 0,
+        "input_progress": 0,
+        "stop_pc": 56596,
+        "sp": 7941
+      },
+      "own_ROM_sha256": "f03d71166225f59615641b2550bd6f8194bd9fef91cb4eeacc61214d3551b78e",
+      "parent_state_sha256": "1118666080d556c48315c21ec207df8794020275651ec6f060dc12149ad2c5cd",
+      "full_WRAM_reconstructed": true,
+      "zero_protected_transient_writes": true,
+      "actual_tail_pixel_rows": [
+        [
+          111,
+          168,
+          181
+        ],
+        [
+          112,
+          169,
+          179
+        ],
+        [
+          113,
+          169,
+          178
+        ],
+        [
+          114,
+          170,
+          178
+        ],
+        [
+          115,
+          170,
+          177
+        ],
+        [
+          116,
+          171,
+          177
+        ],
+        [
+          117,
+          171,
+          177
+        ],
+        [
+          118,
+          172,
+          178
+        ],
+        [
+          119,
+          173,
+          178
+        ],
+        [
+          120,
+          174,
+          179
+        ],
+        [
+          121,
+          176,
+          180
+        ],
+        [
+          122,
+          179,
+          183
+        ]
+      ],
+      "off_to_on_changed_pixels": 95,
+      "off_to_on_difference_bbox": [
+        168,
+        111,
+        184,
+        123
+      ],
+      "body_text_world_pixels_unchanged": true,
+      "source_spans": {
+        "original_tail_shapes": {
+          "start": "001E8A",
+          "end_exclusive": "001ECA",
+          "sha256": "bc3be2e7ab46330a1b29a6be4177f3b2a95657886ae456e2eba9c4fc85ce9874"
+        },
+        "native_blink_loop": {
+          "start": "0019F5",
+          "end_exclusive": "001A5E",
+          "sha256": "9597faa855f8ff0effd8dc43854894ceeadd07e2fa6796537a99c36e8dc676df"
+        },
+        "native_NMI_entry_RTI": {
+          "start": "000488",
+          "end_exclusive": "0004AC",
+          "sha256": "321c2666e0c8b71521166a008dfe010d265318dad3115582344c68cc445c3d41"
+        }
+      },
+      "final_png_sha256": "6a7167621c0ceaac1061bc60f23ea31ad8032b6cb5d3dad69eff37b01e9389b0",
+      "native_HDMA": "Channel0 enabled, indirect7F0000 table, indirect bank7F, mode1 toWH0/WH1(2126/2127); tail redrawn beforeNMI3/4, each following NMI and RTI actually completed before screenshot."
+    },
+    "control": {
+      "runtime": {
+        "result": "NATIVE12_BLINK_ON_DELIVERED",
+        "frames": 4,
+        "pumps": 4,
+        "nmi": 4,
+        "rti": 4,
+        "after_rti": 4,
+        "tail_redraws": 2,
+        "first_redraw_frame": 2,
+        "writes": 5098,
+        "phase": 177,
+        "glyphs": 0,
+        "window_generations": 0,
+        "input_progress": 0,
+        "stop_pc": 56596,
+        "sp": 7941
+      },
+      "own_ROM_sha256": "80be25c1e9b5b534c0a8a870ee22ff5311ee1bc269d8462c3a0442a2dea9f395",
+      "parent_state_sha256": "2ecd8c3966c8227a1deea1cfebf68e19cf91b0e82f3520087ce9b1bf1a2fc594",
+      "full_WRAM_reconstructed": true,
+      "zero_protected_transient_writes": true,
+      "actual_tail_pixel_rows": [
+        [
+          95,
+          138,
+          151
+        ],
+        [
+          96,
+          140,
+          150
+        ],
+        [
+          97,
+          141,
+          150
+        ],
+        [
+          98,
+          141,
+          149
+        ],
+        [
+          99,
+          142,
+          149
+        ],
+        [
+          100,
+          142,
+          148
+        ],
+        [
+          101,
+          142,
+          148
+        ],
+        [
+          102,
+          141,
+          147
+        ],
+        [
+          103,
+          141,
+          146
+        ],
+        [
+          104,
+          140,
+          145
+        ],
+        [
+          105,
+          139,
+          143
+        ],
+        [
+          106,
+          136,
+          140
+        ]
+      ],
+      "off_to_on_changed_pixels": 95,
+      "off_to_on_difference_bbox": [
+        136,
+        95,
+        152,
+        107
+      ],
+      "body_text_world_pixels_unchanged": true,
+      "source_spans": {
+        "original_tail_shapes": {
+          "start": "001E8A",
+          "end_exclusive": "001ECA",
+          "sha256": "bc3be2e7ab46330a1b29a6be4177f3b2a95657886ae456e2eba9c4fc85ce9874"
+        },
+        "native_blink_loop": {
+          "start": "0019F5",
+          "end_exclusive": "001A5E",
+          "sha256": "9597faa855f8ff0effd8dc43854894ceeadd07e2fa6796537a99c36e8dc676df"
+        },
+        "native_NMI_entry_RTI": {
+          "start": "000488",
+          "end_exclusive": "0004AC",
+          "sha256": "321c2666e0c8b71521166a008dfe010d265318dad3115582344c68cc445c3d41"
+        }
+      },
+      "final_png_sha256": "55e3d94d4ff66615cbf7f8729253ff4b9138ca140ad8b5803dd51f909cb364f6",
+      "native_HDMA": "Channel0 enabled, indirect7F0000 table, indirect bank7F, mode1 toWH0/WH1(2126/2127); tail redrawn beforeNMI3/4, each following NMI and RTI actually completed before screenshot."
+    }
+  },
+  "limits": [
+    "Own-ROM continuation of each successful layout-only first native12 off-phase saved state; no earlier story/body rerun.",
+    "No dialogue input, close15, B8, departures,337th interpreter opportunity, full041F integration or named-speaker claim.",
+    "Candidate adapts official direction0 geometric region using original native granularity; not pixel-perfect WSC equivalence."
+  ]
+}
