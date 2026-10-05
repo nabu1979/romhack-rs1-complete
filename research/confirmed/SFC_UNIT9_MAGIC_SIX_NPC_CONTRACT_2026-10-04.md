@@ -684,3 +684,12 @@ raw85の青い見た目や高bitを壁の根拠にせず、tile&7Fのdescriptor�
 必要な接点は上段0403なので、この実行から自然取得したchoice_wait MSS fe70b691…/RAM d1360aaa…（PC00:BADA/SP1F00/scope5A01）を互換入口に使った。保存時点まで共有dispatch未通過、00:BADA・native19・rootとlive stackの参照codeが不変と確認し、通常Aを既存wait+22..23に入力。両候補とも22fで22:BA4D/0403→全delegate境界→21:BC00実行前へ停止した。40f/25秒runner/30秒外側上限で各一回。戦闘02:8000・報酬store到達0、全境界frame/CPU/slot/live stackとsetup/entry/final全WRAMがpair一致、診断0。各run内の使用済みstack5bytesは既存4wrapperの7byte push/popに対応する全値を記録し、pair間差0と区別した。
 
 証拠は `UNIT9_SHARED_ENTRY_REGRESSION_2026-10-05.json`（SHA `4a2490419d1d62fe9e7c95b353864bb82c0b5a05e2f087f87afa1ae77ad3c482`）、再現sourceはtools/unit9_shared_entry_regression/。portable整理は実行後のpath引数化とCLI対象限定で、observer/helperは実行版とbyte一致、追加native実行なし。保存checkerと親側比較は両pair一致。原版会話とSheryl phase5A01のこの接点に限る結果で、全戦闘/報酬/すべての状態/Unit9全体の回帰証明ではない。旧2FAILと元入力の人工来歴を保持し、追加case・ROM変更・stable採用・Unit10は行っていない。
+
+
+## 2026-10-05：同じ承諾後状態からの通常帰路と回収入口の未完条件
+
+NATIVE_RETURN_TUNNEL証拠の12区間は現4a77…のfront/finalから連続する。通常up/rightと原版の強制移動・階段でF9からF4地表へ戻り、海岸22:31まで移動。原版逃走2回、次マスへの生きた敵占有による入力前停止2回を含む。各MSS/RAM/実行source/runtime hashと復元CPU一致、追加setup0を保存checkerで確認。B8/B9=20、空袋、船記録とscope0を保持する。07の戦闘検出漏れ、09の逃走後field60待機中の再接触、11の3094診断（最初は方向入力前）、12の診断0を区別し、連続診断0や船回収PASSへ読み替えない。checkerは保存証拠の検査であり、単体の全経路再走器ではない。
+
+実ROM21:D353..D563は全actor06..1Cの1400+aと14BA/14F8の残量0を要求し、不成立は21:DA94自己loop。上流resolverはscope/slotを既に変更している。自然mapの現在11体には残量があり、船接触前に停止した。既存ownership開始後のbit40は新しい人物commandと表示を止めるが、原版01:D836→DA0Fは既存補間残量を消化できる。07..0Fを鳥、06を後段話者へ借用し、10..1Cを非表示のまま港map再構築へ進む既存処理と、入口の全静止条件を分ける。取得前に原版停止/残量drainを置く案は未実装で、単純な原版帰港fallbackによる未返却固定は採用しない。
+
+現在の船actor02=1D:30/C0、raw map80F4。過去の人工接触fixtureのA4/90F4と異なり、船が表示/接触可能とは未確認。残る表示条件を原版sourceで照合し、接触・回収・港帰還は未実行のまま保持。保存state、画像、入力来歴はprivate、repoには選択した証拠JSONとcheckerのみ。stable/Unit10境界は不変。

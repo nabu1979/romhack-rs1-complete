@@ -1,0 +1,2504 @@
+{
+  "schema": "rs1-native-return-chain-v1",
+  "status": "EXACT_ACCEPTED_STATE_CHAIN_TO_NEAR_SHORE_OCCUPANCY_STOP_RETURN_UNPROVEN_DIAGNOSTICS_RETAINED",
+  "rom_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+  "initial_accepted_state_sha256": "9547021871d0039186af178b5b271f32ea4c610086b0de6bc0db3bbf91d24004",
+  "initial_accepted_ram_sha256": "982c3887b49de3e1d2d370439e3a42b3f879d137f481a8ac5b09af350896b36b",
+  "additional_setup_writes": 0,
+  "stages": [
+    {
+      "name": "01_north",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "9547021871d0039186af178b5b271f32ea4c610086b0de6bc0db3bbf91d24004",
+        "ram": "982c3887b49de3e1d2d370439e3a42b3f879d137f481a8ac5b09af350896b36b",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "7e722152d5bfe9218a42f42a9aad71969ea6affb968011fccbdbd7cb5b9f2b3b",
+        "ram": "700c23e2cbc8c2d96af078104fde2b4f0e8918fed092c2c1450656411ffa880c"
+      },
+      "image_sha256": "bf60565a4327b3a2e869da6738643718e5bc80f6f19ac736c032d93f64fa0c31",
+      "observer_sha256": "f8f60b852d8348d2b0077031bbb8f892720d752680aba1b580ed6de6aa79868d",
+      "job_sha256": "173528c056b88af25e52d31e5fd6d6ce3e1be38ef5b93f6b46d065b2a4ebda87",
+      "preflight_sha256": "ea371990a4d8e31d40895e564810b94d52c65f6bbb5f084f13ea05dbbb4729de",
+      "runtime_sha256": "abfab3e503b7deb5fc5af557bf062a91d234993236abfbd4b81bb088ed8780ec",
+      "result": {
+        "result": "PASS_SEGMENT",
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 193,
+        "completed_waypoints": 8,
+        "position": 17013,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 69,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "PASS_VERIFIED_ORDINARY_UP_SEGMENT",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 800,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "4A75"
+        },
+        {
+          "index": 1,
+          "frame": 9,
+          "key": "up",
+          "position": "4A75"
+        },
+        {
+          "index": 1,
+          "frame": 10,
+          "key": "none",
+          "position": "4975"
+        },
+        {
+          "index": 2,
+          "frame": 31,
+          "key": "up",
+          "position": "4975"
+        },
+        {
+          "index": 2,
+          "frame": 32,
+          "key": "none",
+          "position": "4875"
+        },
+        {
+          "index": 3,
+          "frame": 53,
+          "key": "up",
+          "position": "4875"
+        },
+        {
+          "index": 3,
+          "frame": 54,
+          "key": "none",
+          "position": "4775"
+        },
+        {
+          "index": 4,
+          "frame": 75,
+          "key": "up",
+          "position": "4775"
+        },
+        {
+          "index": 4,
+          "frame": 76,
+          "key": "none",
+          "position": "4675"
+        },
+        {
+          "index": 5,
+          "frame": 97,
+          "key": "up",
+          "position": "4675"
+        },
+        {
+          "index": 5,
+          "frame": 98,
+          "key": "none",
+          "position": "4575"
+        },
+        {
+          "index": 6,
+          "frame": 119,
+          "key": "up",
+          "position": "4575"
+        },
+        {
+          "index": 6,
+          "frame": 120,
+          "key": "none",
+          "position": "4475"
+        },
+        {
+          "index": 7,
+          "frame": 142,
+          "key": "up",
+          "position": "4475"
+        },
+        {
+          "index": 7,
+          "frame": 143,
+          "key": "none",
+          "position": "4375"
+        },
+        {
+          "index": 8,
+          "frame": 164,
+          "key": "up",
+          "position": "4375"
+        },
+        {
+          "index": 8,
+          "frame": 165,
+          "key": "none",
+          "position": "4275"
+        }
+      ],
+      "final": {
+        "xy": "75:42",
+        "map": "0F9",
+        "raw11A0": "14",
+        "plane_bit80": false,
+        "mode1804": "C0",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "d28fc89cab1c4650f006b881dd5eea58523705d4098dd1653af14a2096d03168",
+      "input_trace_sha256": "27d6a15e1f45dede71178b0194af57c45cdc85cc778fb2afafddb14f676a3ba5",
+      "saved_findings": {
+        "status": "PASS_VERIFIED_ORDINARY_UP_SEGMENT",
+        "frames": 193,
+        "waypoints": [
+          {
+            "frame": 26,
+            "xy": "75:49",
+            "plane11A0": "14",
+            "mode1804": "80"
+          },
+          {
+            "frame": 48,
+            "xy": "75:48",
+            "plane11A0": "14",
+            "mode1804": "80"
+          },
+          {
+            "frame": 70,
+            "xy": "75:47",
+            "plane11A0": "14",
+            "mode1804": "80"
+          },
+          {
+            "frame": 92,
+            "xy": "75:46",
+            "plane11A0": "14",
+            "mode1804": "80"
+          },
+          {
+            "frame": 114,
+            "xy": "75:45",
+            "plane11A0": "14",
+            "mode1804": "80"
+          },
+          {
+            "frame": 137,
+            "xy": "75:44",
+            "plane11A0": "14",
+            "mode1804": "C0"
+          },
+          {
+            "frame": 159,
+            "xy": "75:43",
+            "plane11A0": "14",
+            "mode1804": "C0"
+          },
+          {
+            "frame": 181,
+            "xy": "75:42",
+            "plane11A0": "14",
+            "mode1804": "C0"
+          }
+        ],
+        "native_input_keys": [
+          "up"
+        ],
+        "setup_writes": 0,
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag": "124 bytes FF",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "scope": "0000",
+        "source_run": "accepted four-directions front final",
+        "state_sha256": "7e722152d5bfe9218a42f42a9aad71969ea6affb968011fccbdbd7cb5b9f2b3b",
+        "ram_sha256": "700c23e2cbc8c2d96af078104fde2b4f0e8918fed092c2c1450656411ffa880c",
+        "limitations": "Upper bend only. Boat/recovery and full natural return not yet exercised."
+      }
+    },
+    {
+      "name": "02_east_south",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "7e722152d5bfe9218a42f42a9aad71969ea6affb968011fccbdbd7cb5b9f2b3b",
+        "ram": "700c23e2cbc8c2d96af078104fde2b4f0e8918fed092c2c1450656411ffa880c",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "728419faae0e00b0165cd072b26bfb33e82e9e77f65322ef117f03cbe54e85e9",
+        "ram": "e05781f6341be8d931bacb2dfd3792cb91c551591d78e6d3d31a903383f12a78"
+      },
+      "image_sha256": "3c8e3b741bc91956eee0a4f34c3a4b94a726b6c2e9f89558837d598f21c8adc9",
+      "observer_sha256": "a6aec67f4bd2118fa61cc6ce6f8836c8c2e78a0fb16237ae19bde36a90470caf",
+      "job_sha256": "7c0f4a16f05fe5bd444b266a451c066a15d9a4c61d09bc830c2de3c0a71d255e",
+      "preflight_sha256": "3b3122e11bba606932e31a91d2cef162a1f5261272e4707b8dd011aeada542fc",
+      "runtime_sha256": "f8c64ad3e69525cdcf8fb62c39dd8ceaf0375cd1832b77f2d0ae0f5a8ad42f9e",
+      "result": {
+        "result": "STOP_OBSERVER_GUARD",
+        "detail": "unexpected movement",
+        "frames": 180,
+        "completed_waypoints": 7,
+        "position": 17787,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 77,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "STOP_PRESERVED_NOT_PASS",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 1800,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "4275"
+        },
+        {
+          "index": 1,
+          "frame": 9,
+          "key": "right",
+          "position": "4275"
+        },
+        {
+          "index": 1,
+          "frame": 10,
+          "key": "none",
+          "position": "4276"
+        },
+        {
+          "index": 2,
+          "frame": 31,
+          "key": "right",
+          "position": "4276"
+        },
+        {
+          "index": 2,
+          "frame": 32,
+          "key": "none",
+          "position": "4277"
+        },
+        {
+          "index": 3,
+          "frame": 53,
+          "key": "right",
+          "position": "4277"
+        },
+        {
+          "index": 3,
+          "frame": 54,
+          "key": "none",
+          "position": "4278"
+        },
+        {
+          "index": 4,
+          "frame": 75,
+          "key": "right",
+          "position": "4278"
+        },
+        {
+          "index": 4,
+          "frame": 76,
+          "key": "none",
+          "position": "4279"
+        },
+        {
+          "index": 5,
+          "frame": 97,
+          "key": "right",
+          "position": "4279"
+        },
+        {
+          "index": 5,
+          "frame": 98,
+          "key": "none",
+          "position": "427A"
+        },
+        {
+          "index": 6,
+          "frame": 119,
+          "key": "right",
+          "position": "427A"
+        },
+        {
+          "index": 6,
+          "frame": 120,
+          "key": "none",
+          "position": "427B"
+        },
+        {
+          "index": 7,
+          "frame": 141,
+          "key": "down",
+          "position": "427B"
+        },
+        {
+          "index": 7,
+          "frame": 142,
+          "key": "none",
+          "position": "437B"
+        },
+        {
+          "index": 8,
+          "frame": 163,
+          "key": "down",
+          "position": "437B"
+        },
+        {
+          "index": 8,
+          "frame": 164,
+          "key": "none",
+          "position": "447B"
+        }
+      ],
+      "final": {
+        "xy": "7B:45",
+        "map": "0F9",
+        "raw11A0": "04",
+        "plane_bit80": false,
+        "mode1804": "C0",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "77b67ab2e6297ca27571a8e8ba3c26be2fd08ec3e0cbfc3ee9a3e74b8c6b63ce",
+      "input_trace_sha256": "a6f46095daba5ddea83bd82c1d5fdf07b616a4f8e49c0c8e74f361dccfc2d245",
+      "saved_findings": {
+        "status": "STOP_PRESERVED_NOT_PASS",
+        "cause": "Observer required every single tile to drain. Native forced tunnel movement continued after input release.",
+        "frames": 180,
+        "position": "7B:45",
+        "camera1805": "0C10",
+        "DP1F": "88",
+        "last_direction_frame": 163,
+        "all_released_from_frame": 164,
+        "retained": {
+          "B8B9": "20",
+          "AAAB": "2D",
+          "bag_empty": true,
+          "scope": "0000",
+          "boat1015": "E5061D30",
+          "boat1099": "FFFFFFFF"
+        },
+        "state_sha256": "728419faae0e00b0165cd072b26bfb33e82e9e77f65322ef117f03cbe54e85e9",
+        "ram_sha256": "e05781f6341be8d931bacb2dfd3792cb91c551591d78e6d3d31a903383f12a78",
+        "setup_writes": 0,
+        "limitations": "Saved in motion. Planned7B:56 not reached; no whole-segment or natural-return PASS."
+      }
+    },
+    {
+      "name": "03_native_drain",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "728419faae0e00b0165cd072b26bfb33e82e9e77f65322ef117f03cbe54e85e9",
+        "ram": "e05781f6341be8d931bacb2dfd3792cb91c551591d78e6d3d31a903383f12a78",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "6d53e2240f079b4e87a0db17201eac1742ae72566e2d82eed443baba7dccdf94",
+        "ram": "fab1bf365d935334c379cc5865cfe8706689614c30712a415560f0b2dbe94339"
+      },
+      "image_sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+      "observer_sha256": "8bac3800b08cb2935114c56829d2dff47757e2cfaca7142d5a0cf3d0ea2614bd",
+      "job_sha256": "9d9c115abfd193df31921a1d5bbeb3e86903cea7c06c3bbdf76506851eeafe5f",
+      "preflight_sha256": "75080b81a1f278419b8b44f2c2442aae10c42b56cf6c94c478366129843afb45",
+      "runtime_sha256": "adfe35757ab4108c77acb87ac8e150bc750d31d37f4557713f7338b3858ecf09",
+      "result": {
+        "result": "STOP_MAP_TRANSITION_SETTLED",
+        "detail": "Native field idle reached after map transition; inspect next route",
+        "frames": 237,
+        "completed_waypoints": 0,
+        "position": 9518,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 26752,
+          "x": 0,
+          "y": 46,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "NATIVE_MAP_TRANSITION_INITIAL_FIELD_IDLE_RENDERING_UNSETTLED",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 800,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "457B"
+        }
+      ],
+      "final": {
+        "xy": "2E:25",
+        "map": "0F4",
+        "raw11A0": "84",
+        "plane_bit80": true,
+        "mode1804": "C0",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "b4e87b39861a9d436e747d44a008ddccaf5d0cc98c813e97c4e6519ffe5f1788",
+      "input_trace_sha256": "03956516d285da8fc30df6530fc9f1a434f250bfe95318eda0dd8bd2a378d7c2",
+      "saved_findings": {
+        "status": "NATIVE_MAP_TRANSITION_INITIAL_FIELD_IDLE_RENDERING_UNSETTLED",
+        "frame": 237,
+        "map_change_frame": 190,
+        "map": "0F4",
+        "position": "2E:25",
+        "camera1805": "0000",
+        "DP1F": "00",
+        "input": "none throughout",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "image": "Black at first new-map field-idle; not visual completion",
+        "state_sha256": "6d53e2240f079b4e87a0db17201eac1742ae72566e2d82eed443baba7dccdf94",
+        "ram_sha256": "fab1bf365d935334c379cc5865cfe8706689614c30712a415560f0b2dbe94339",
+        "native_motion_step_interval_frames": 4,
+        "setup_writes": 0
+      }
+    },
+    {
+      "name": "04_exit_settle",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "6d53e2240f079b4e87a0db17201eac1742ae72566e2d82eed443baba7dccdf94",
+        "ram": "fab1bf365d935334c379cc5865cfe8706689614c30712a415560f0b2dbe94339",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "aaca3126319d7297875a4b74ef322f6414a8d2de51500820eab19da6368e7229",
+        "ram": "f413716b4feb02298fd2343e24967f7fb58a65ad678df960baac41aee82a82ee"
+      },
+      "image_sha256": "194e73bea5a208e79ea422b1b396ccbf32613b17a6ed92209ae77333cda16df2",
+      "observer_sha256": "3e6e822c773f6ce00d2bd4eb739478145e423fc093bec1b1730db901615334f8",
+      "job_sha256": "a099d2c565dc35bbfdb4fb38eb840680cbc6ff8f92c761218c7afea397b392e4",
+      "preflight_sha256": "a95857a9271c9b892d4728fdac97ee4e426db792a3ed7009af4d42751b355d5f",
+      "runtime_sha256": "421b76a1130d8267495f62ecc833229882c4a727401532723f3ee49031428329",
+      "result": {
+        "result": "PASS_NATIVE_SETTLED",
+        "detail": "Released controls throughout; native movement reached stationary field",
+        "frames": 61,
+        "completed_waypoints": 0,
+        "position": 9518,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16400,
+          "x": 0,
+          "y": 55,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "PASS_EXIT_RENDERING_AND_FIELD60",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 120,
+        "runner_seconds": 30,
+        "process_seconds": 40
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "252E"
+        }
+      ],
+      "final": {
+        "xy": "2E:25",
+        "map": "0F4",
+        "raw11A0": "84",
+        "plane_bit80": true,
+        "mode1804": "C0",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "096754e97f541a1348bc1a4e215d996df8b437032321e6ac93e0cd46c0334417",
+      "input_trace_sha256": "fcaaa0bdc390af60ffe040d8bc6f82af409cf881b4e4efd46c73d50e24f1fe97",
+      "saved_findings": {
+        "status": "PASS_EXIT_RENDERING_AND_FIELD60",
+        "frames": 61,
+        "map": "F4",
+        "hero": "2E:25",
+        "position_changes": 0,
+        "input": "all released",
+        "actual_stationary_field_frames": 60,
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "image_inspected": "Small stone chamber and stairs in upper-right opening",
+        "setup_writes": 0,
+        "state_sha256": "aaca3126319d7297875a4b74ef322f6414a8d2de51500820eab19da6368e7229",
+        "ram_sha256": "f413716b4feb02298fd2343e24967f7fb58a65ad678df960baac41aee82a82ee",
+        "limitations": "Exit room reached; boat contact/recovery not yet reached."
+      }
+    },
+    {
+      "name": "05_stairs",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "aaca3126319d7297875a4b74ef322f6414a8d2de51500820eab19da6368e7229",
+        "ram": "f413716b4feb02298fd2343e24967f7fb58a65ad678df960baac41aee82a82ee",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "d6dd49f3471cb54ec1dc7543add92f9255716ab4519355ef3dfa4247e9c69585",
+        "ram": "b69787dbfb939327e69ba460e00a960b43bddb21a2fabaceaa2dab3627a99002"
+      },
+      "image_sha256": "ac67cfe27b9528f08062e25958a26db7c3b78ba23ce1c6f939adfd94e8a0bda5",
+      "observer_sha256": "8935a5ca61c6f29f92d4519f85585dd59e5fed3eacd0338910e444a1c408759b",
+      "job_sha256": "a241d7a76bf9300955f05f3f13526445691734b34150575298198d973cc628e0",
+      "preflight_sha256": "1126d2b1bab0547f75b4b2cd9cbf31239470562877f0f33a9752db49d47630d6",
+      "runtime_sha256": "bd0caa106c328df05a2c710dee405f20f76e543a721c1a773b26aede806e66e2",
+      "result": {
+        "result": "PASS_SEGMENT",
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 170,
+        "completed_waypoints": 7,
+        "position": 8497,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 36,
+          "ps": 35,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "PASS_7_STEP_STAIR_APPROACH",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 600,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "252E"
+        },
+        {
+          "index": 1,
+          "frame": 9,
+          "key": "right",
+          "position": "252E"
+        },
+        {
+          "index": 1,
+          "frame": 10,
+          "key": "none",
+          "position": "252F"
+        },
+        {
+          "index": 2,
+          "frame": 31,
+          "key": "right",
+          "position": "252F"
+        },
+        {
+          "index": 2,
+          "frame": 32,
+          "key": "none",
+          "position": "2530"
+        },
+        {
+          "index": 3,
+          "frame": 53,
+          "key": "right",
+          "position": "2530"
+        },
+        {
+          "index": 3,
+          "frame": 54,
+          "key": "none",
+          "position": "2531"
+        },
+        {
+          "index": 4,
+          "frame": 75,
+          "key": "up",
+          "position": "2531"
+        },
+        {
+          "index": 4,
+          "frame": 76,
+          "key": "none",
+          "position": "2431"
+        },
+        {
+          "index": 5,
+          "frame": 97,
+          "key": "up",
+          "position": "2431"
+        },
+        {
+          "index": 5,
+          "frame": 98,
+          "key": "none",
+          "position": "2331"
+        },
+        {
+          "index": 6,
+          "frame": 119,
+          "key": "up",
+          "position": "2331"
+        },
+        {
+          "index": 6,
+          "frame": 120,
+          "key": "none",
+          "position": "2231"
+        },
+        {
+          "index": 7,
+          "frame": 141,
+          "key": "up",
+          "position": "2231"
+        },
+        {
+          "index": 7,
+          "frame": 142,
+          "key": "none",
+          "position": "2131"
+        }
+      ],
+      "final": {
+        "xy": "31:21",
+        "map": "0F4",
+        "raw11A0": "94",
+        "plane_bit80": true,
+        "mode1804": "C0",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "2f13263508fbdf32c0f2b35d7951c3942ff9d99bb6b7670a38c7096281d1c44d",
+      "input_trace_sha256": "2e6661d6b7f659aab9ddbfce63a89f44d1c75804c6ec7a7d6431f36a164b7a5a",
+      "saved_findings": {
+        "status": "PASS_7_STEP_STAIR_APPROACH",
+        "frames": 170,
+        "map": "F4",
+        "hero": "31:21",
+        "raw11A0": "94",
+        "plane_bit80": true,
+        "mode1804": "C0",
+        "setup_writes": 0,
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "state_sha256": "d6dd49f3471cb54ec1dc7543add92f9255716ab4519355ef3dfa4247e9c69585",
+        "ram_sha256": "b69787dbfb939327e69ba460e00a960b43bddb21a2fabaceaa2dab3627a99002",
+        "limitations": "Stair top in high plane; no boat/return contact yet."
+      }
+    },
+    {
+      "name": "06_stair_plane",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "d6dd49f3471cb54ec1dc7543add92f9255716ab4519355ef3dfa4247e9c69585",
+        "ram": "b69787dbfb939327e69ba460e00a960b43bddb21a2fabaceaa2dab3627a99002",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "1cf7dc3febd1cb4d1c5a47999b8dc1368387dd3011f0d61c64bb14be6752e2d2",
+        "ram": "316230d50449f5178c091f33f13f174530c4207eb9a5000d4eaf173a9a94492d"
+      },
+      "image_sha256": "b755c4a2041d679ed5ec6e0649b5316401b1b27b6f767cbe5f425d86f9de9b68",
+      "observer_sha256": "8935a5ca61c6f29f92d4519f85585dd59e5fed3eacd0338910e444a1c408759b",
+      "job_sha256": "fdb8e1b062c83e6293ec80df59da33fae527bad15b6db66ffd187846e58c070c",
+      "preflight_sha256": "6e455e1040767bc1830a130894a769e4e93ff12ca0dab980dd966d6dc7ca99b7",
+      "runtime_sha256": "4c42fbf6d04588287fbf04e9ac681b09139cacd4bdca45357420dd7e869246f1",
+      "result": {
+        "result": "STOP_FIELD_TRANSITION_SETTLED",
+        "detail": "Post-transition native field remained stationary and idle for required frames; inspect next route",
+        "frames": 87,
+        "completed_waypoints": 0,
+        "position": 8241,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 36,
+          "ps": 35,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "PASS_NATIVE_PLANE_TRANSITION_FIELD60",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 240,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "2131"
+        },
+        {
+          "index": 1,
+          "frame": 9,
+          "key": "up",
+          "position": "2131"
+        },
+        {
+          "index": 1,
+          "frame": 10,
+          "key": "none",
+          "position": "2031"
+        }
+      ],
+      "final": {
+        "xy": "31:20",
+        "map": "0F4",
+        "raw11A0": "14",
+        "plane_bit80": false,
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "09866bc71a18ec904cffb5f7310b199cf6af13f0d33f9140eb551052ec3a07cd",
+      "input_trace_sha256": "aad3dd7c180dddaba9aa7ec354ffb901f7fe5ac0576b11abac32826a86a78d47",
+      "saved_findings": {
+        "status": "PASS_NATIVE_PLANE_TRANSITION_FIELD60",
+        "frame": 87,
+        "map": "F4",
+        "hero": "31:20",
+        "plane_before": "80",
+        "plane_after": "00",
+        "raw11A0": "14",
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "actual_boat_actor02": "1D:30",
+        "state_sha256": "1cf7dc3febd1cb4d1c5a47999b8dc1368387dd3011f0d61c64bb14be6752e2d2",
+        "ram_sha256": "316230d50449f5178c091f33f13f174530c4207eb9a5000d4eaf173a9a94492d",
+        "setup_writes": 0,
+        "limitations": "Normal plane scenery reached; boat contact/recovery not yet observed."
+      }
+    },
+    {
+      "name": "07_shore_approach",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "1cf7dc3febd1cb4d1c5a47999b8dc1368387dd3011f0d61c64bb14be6752e2d2",
+        "ram": "316230d50449f5178c091f33f13f174530c4207eb9a5000d4eaf173a9a94492d",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "128edfa6f71bbc706e2212cc8d5108fe60d7e13bce526e7d6bd12cb02c3d1c4c",
+        "ram": "1273af12920dbf5ea900846fb92a38df23b5f207ce77eaf6836d57b62cd52f8b"
+      },
+      "image_sha256": "eab8f03c343845fc5ef3ec2e5779c1150397cc42167a0af0eadb68536643bfa1",
+      "observer_sha256": "f15a7bdc240b61cc1e205337be2464bcb6340c3e021863f7431d2c548cfe885d",
+      "job_sha256": "d5f74c94a2e9b8b25171188bc95a50d151131bba8b65f801889e9b2a5b476cb1",
+      "preflight_sha256": "e322933af723b2158db2a0283c4a2dac4a95d10e3948dafea0806ea95e52a7ba",
+      "runtime_sha256": "eb1d48d69e1e525e88d06caa54da323f8aa1c083ff883139274c9e74fa0c57f1",
+      "result": {
+        "result": "STOP_FRAME_CAP",
+        "detail": "Bounded segment frame limit",
+        "frames": 2800,
+        "completed_waypoints": 32,
+        "position": 11297,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 227,
+          "y": 7200,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7900
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "STOP_UNEXPECTED_ORIGINAL_BATTLE_FRAME_CAP_NOT_PASS",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 2800,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "2031"
+        },
+        {
+          "index": 1,
+          "frame": 9,
+          "key": "left",
+          "position": "2031"
+        },
+        {
+          "index": 1,
+          "frame": 10,
+          "key": "none",
+          "position": "2030"
+        },
+        {
+          "index": 2,
+          "frame": 31,
+          "key": "left",
+          "position": "2030"
+        },
+        {
+          "index": 2,
+          "frame": 32,
+          "key": "none",
+          "position": "202F"
+        },
+        {
+          "index": 3,
+          "frame": 53,
+          "key": "left",
+          "position": "202F"
+        },
+        {
+          "index": 3,
+          "frame": 54,
+          "key": "none",
+          "position": "202E"
+        },
+        {
+          "index": 4,
+          "frame": 75,
+          "key": "left",
+          "position": "202E"
+        },
+        {
+          "index": 4,
+          "frame": 76,
+          "key": "none",
+          "position": "202D"
+        },
+        {
+          "index": 5,
+          "frame": 97,
+          "key": "left",
+          "position": "202D"
+        },
+        {
+          "index": 5,
+          "frame": 98,
+          "key": "none",
+          "position": "202C"
+        },
+        {
+          "index": 6,
+          "frame": 119,
+          "key": "left",
+          "position": "202C"
+        },
+        {
+          "index": 6,
+          "frame": 120,
+          "key": "none",
+          "position": "202B"
+        },
+        {
+          "index": 7,
+          "frame": 141,
+          "key": "left",
+          "position": "202B"
+        },
+        {
+          "index": 7,
+          "frame": 142,
+          "key": "none",
+          "position": "202A"
+        },
+        {
+          "index": 8,
+          "frame": 163,
+          "key": "left",
+          "position": "202A"
+        },
+        {
+          "index": 8,
+          "frame": 164,
+          "key": "none",
+          "position": "2029"
+        },
+        {
+          "index": 9,
+          "frame": 185,
+          "key": "left",
+          "position": "2029"
+        },
+        {
+          "index": 9,
+          "frame": 186,
+          "key": "none",
+          "position": "2028"
+        },
+        {
+          "index": 10,
+          "frame": 207,
+          "key": "left",
+          "position": "2028"
+        },
+        {
+          "index": 10,
+          "frame": 208,
+          "key": "none",
+          "position": "2027"
+        },
+        {
+          "index": 11,
+          "frame": 229,
+          "key": "left",
+          "position": "2027"
+        },
+        {
+          "index": 11,
+          "frame": 230,
+          "key": "none",
+          "position": "2026"
+        },
+        {
+          "index": 12,
+          "frame": 251,
+          "key": "down",
+          "position": "2026"
+        },
+        {
+          "index": 12,
+          "frame": 252,
+          "key": "none",
+          "position": "2126"
+        },
+        {
+          "index": 13,
+          "frame": 273,
+          "key": "left",
+          "position": "2126"
+        },
+        {
+          "index": 13,
+          "frame": 274,
+          "key": "none",
+          "position": "2125"
+        },
+        {
+          "index": 14,
+          "frame": 295,
+          "key": "down",
+          "position": "2125"
+        },
+        {
+          "index": 14,
+          "frame": 296,
+          "key": "none",
+          "position": "2225"
+        },
+        {
+          "index": 15,
+          "frame": 317,
+          "key": "left",
+          "position": "2225"
+        },
+        {
+          "index": 15,
+          "frame": 318,
+          "key": "none",
+          "position": "2224"
+        },
+        {
+          "index": 16,
+          "frame": 339,
+          "key": "down",
+          "position": "2224"
+        },
+        {
+          "index": 16,
+          "frame": 340,
+          "key": "none",
+          "position": "2324"
+        },
+        {
+          "index": 17,
+          "frame": 361,
+          "key": "left",
+          "position": "2324"
+        },
+        {
+          "index": 17,
+          "frame": 362,
+          "key": "none",
+          "position": "2323"
+        },
+        {
+          "index": 18,
+          "frame": 383,
+          "key": "down",
+          "position": "2323"
+        },
+        {
+          "index": 18,
+          "frame": 384,
+          "key": "none",
+          "position": "2423"
+        },
+        {
+          "index": 19,
+          "frame": 405,
+          "key": "left",
+          "position": "2423"
+        },
+        {
+          "index": 19,
+          "frame": 406,
+          "key": "none",
+          "position": "2422"
+        },
+        {
+          "index": 20,
+          "frame": 427,
+          "key": "down",
+          "position": "2422"
+        },
+        {
+          "index": 20,
+          "frame": 428,
+          "key": "none",
+          "position": "2522"
+        },
+        {
+          "index": 21,
+          "frame": 449,
+          "key": "left",
+          "position": "2522"
+        },
+        {
+          "index": 21,
+          "frame": 450,
+          "key": "none",
+          "position": "2521"
+        },
+        {
+          "index": 22,
+          "frame": 471,
+          "key": "down",
+          "position": "2521"
+        },
+        {
+          "index": 22,
+          "frame": 472,
+          "key": "none",
+          "position": "2621"
+        },
+        {
+          "index": 23,
+          "frame": 493,
+          "key": "left",
+          "position": "2621"
+        },
+        {
+          "index": 23,
+          "frame": 494,
+          "key": "none",
+          "position": "2620"
+        },
+        {
+          "index": 24,
+          "frame": 515,
+          "key": "down",
+          "position": "2620"
+        },
+        {
+          "index": 24,
+          "frame": 516,
+          "key": "none",
+          "position": "2720"
+        },
+        {
+          "index": 25,
+          "frame": 537,
+          "key": "down",
+          "position": "2720"
+        },
+        {
+          "index": 25,
+          "frame": 538,
+          "key": "none",
+          "position": "2820"
+        },
+        {
+          "index": 26,
+          "frame": 559,
+          "key": "left",
+          "position": "2820"
+        },
+        {
+          "index": 26,
+          "frame": 560,
+          "key": "none",
+          "position": "281F"
+        },
+        {
+          "index": 27,
+          "frame": 581,
+          "key": "down",
+          "position": "281F"
+        },
+        {
+          "index": 27,
+          "frame": 582,
+          "key": "none",
+          "position": "291F"
+        },
+        {
+          "index": 28,
+          "frame": 603,
+          "key": "down",
+          "position": "291F"
+        },
+        {
+          "index": 28,
+          "frame": 604,
+          "key": "none",
+          "position": "2A1F"
+        },
+        {
+          "index": 29,
+          "frame": 625,
+          "key": "down",
+          "position": "2A1F"
+        },
+        {
+          "index": 29,
+          "frame": 626,
+          "key": "none",
+          "position": "2B1F"
+        },
+        {
+          "index": 30,
+          "frame": 647,
+          "key": "down",
+          "position": "2B1F"
+        },
+        {
+          "index": 30,
+          "frame": 648,
+          "key": "none",
+          "position": "2C1F"
+        },
+        {
+          "index": 31,
+          "frame": 669,
+          "key": "right",
+          "position": "2C1F"
+        },
+        {
+          "index": 31,
+          "frame": 670,
+          "key": "none",
+          "position": "2C20"
+        },
+        {
+          "index": 32,
+          "frame": 691,
+          "key": "right",
+          "position": "2C20"
+        },
+        {
+          "index": 32,
+          "frame": 692,
+          "key": "none",
+          "position": "2C21"
+        },
+        {
+          "index": 33,
+          "frame": 713,
+          "key": "down",
+          "position": "2C21"
+        },
+        {
+          "index": 33,
+          "frame": 714,
+          "key": "none",
+          "position": "2C21"
+        }
+      ],
+      "final": {
+        "xy": "21:2C",
+        "map": "0F4",
+        "raw11A0": "04",
+        "plane_bit80": false,
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "1918eb1bda783fa34ec908d856c5c233361563134f6526aa2bcaac2006ee6dac",
+      "input_trace_sha256": "8301d681e4fb7f73daa31605ec81db5a19d90328905a52c41fa119c5aa8488b6",
+      "saved_findings": {
+        "status": "STOP_UNEXPECTED_ORIGINAL_BATTLE_FRAME_CAP_NOT_PASS",
+        "frames": 2800,
+        "completed_waypoints": 32,
+        "planned_waypoints": 38,
+        "field_position": "21:2C",
+        "next_target": "21:2D",
+        "actual_current_actor0D": "21:2D",
+        "battle_verified_by": "final.png inspected",
+        "battle_guard_limitation": "1684==0 and1880bit80 clear in original battle; previous guard did not detect original battle entry. No claim of game failure.",
+        "last_input": {
+          "key": "down",
+          "frame": 713
+        },
+        "released_from_frame": 714,
+        "battle_commands_supplied": 0,
+        "native_pending_at714": {
+          "180A": "0004",
+          "18F6": "10C1"
+        },
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "boat_contact": false,
+        "setup_writes": 0,
+        "state_sha256": "128edfa6f71bbc706e2212cc8d5108fe60d7e13bce526e7d6bd12cb02c3d1c4c",
+        "ram_sha256": "1273af12920dbf5ea900846fb92a38df23b5f207ce77eaf6836d57b62cd52f8b",
+        "image_sha256": "eab8f03c343845fc5ef3ec2e5779c1150397cc42167a0af0eadb68536643bfa1",
+        "exact_resume_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 227,
+          "y": 7200,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7900
+        },
+        "limitations": "Route stopped before shore. Current state is battle, not field. No retry/rewind/flee/fight input executed."
+      }
+    },
+    {
+      "name": "08_escape_menu",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "128edfa6f71bbc706e2212cc8d5108fe60d7e13bce526e7d6bd12cb02c3d1c4c",
+        "ram": "1273af12920dbf5ea900846fb92a38df23b5f207ce77eaf6836d57b62cd52f8b",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "e9f9ea1f4b4eff4677c56954fd09506e145894f4c1f3015e67e305fb6b828f83",
+        "ram": "21e8dec0239142489abdf94c41903b99091888f4ca43e9f395c7a337341134d7"
+      },
+      "image_sha256": "3a8c6cabe2a4d0db77d95bf638bc098ca009227173d8bdac6dde27a3f76c938f",
+      "observer_sha256": "dc8130cf7c684cf963c2f65ee5b0d88cb1eb8d8d47aa11ed395a02161a9dacb6",
+      "job_sha256": "8163e23c5b4580812376c00710415f60b306f3043a5376c24a8b8776329ae137",
+      "preflight_sha256": "5e7c945aa2038aee73e36c59f6131edfd3bc039b12d6edb78e27eb095c1afe5a",
+      "runtime_sha256": "c9864528f9c253e8f307c59da679108f720cbad0a9a5f5a3f51345236752ad08",
+      "result": {
+        "result": "MENU_CURSOR43_UNCONFIRMED",
+        "detail": "No A supplied; inspect actual native menu image before confirmation",
+        "frames": 140,
+        "setup_writes": 0,
+        "cursor_word": 67,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 226,
+          "y": 7200,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7897
+        }
+      },
+      "checked_status": "PASS_NATIVE_ESCAPE_MENU_SELECTION_ONLY_UNCONFIRMED",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 180,
+        "runner_seconds": 30,
+        "process_seconds": 40
+      },
+      "inputs_supplied": [
+        {
+          "frame": 1,
+          "key": "none"
+        },
+        {
+          "frame": 30,
+          "key": "right"
+        },
+        {
+          "frame": 32,
+          "key": "none"
+        },
+        {
+          "frame": 90,
+          "key": "down"
+        },
+        {
+          "frame": 92,
+          "key": "none"
+        }
+      ],
+      "final": {
+        "xy": "21:2C",
+        "map": "0F4",
+        "raw11A0": "04",
+        "plane_bit80": false,
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "d1f6b05d788f1e8efeb3f8ba40c06ba20a80fc13a013e9c8c609bea3e13def04",
+      "input_trace_sha256": "8fe7f52f9efc159b83de5758f46e5c08a06a21b36ffbc9d41783ddbacb26f907",
+      "saved_findings": {
+        "status": "PASS_NATIVE_ESCAPE_MENU_SELECTION_ONLY_UNCONFIRMED",
+        "frames": 140,
+        "inputs": "right30..31, down90..91; no A",
+        "native_menu_VM": "1D:D724",
+        "cursor_word": "0043",
+        "action_byte": "FF",
+        "hero_state_word": "0000",
+        "hero_state_raw_bytes": "0000",
+        "hero_HP": 83,
+        "hero_maxHP": 110,
+        "enemy_HP": [
+          49,
+          29
+        ],
+        "enemy_maxHP": [
+          49,
+          29
+        ],
+        "battle_HP_changes_during_this_segment": 0,
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "setup_writes": 0,
+        "image_inspected": "Native four-option menu includes にげる as second row; native cursor0043 matches existing tested selection.",
+        "state_sha256": "e9f9ea1f4b4eff4677c56954fd09506e145894f4c1f3015e67e305fb6b828f83",
+        "ram_sha256": "21e8dec0239142489abdf94c41903b99091888f4ca43e9f395c7a337341134d7",
+        "limitations": "Escape action not confirmed or executed. Previous battle-entry state was not captured, so pre-menu turn/HP effects are not reconstructed beyond current no-action state."
+      }
+    },
+    {
+      "name": "09_escape_once",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "e9f9ea1f4b4eff4677c56954fd09506e145894f4c1f3015e67e305fb6b828f83",
+        "ram": "21e8dec0239142489abdf94c41903b99091888f4ca43e9f395c7a337341134d7",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "d1458e6a0d859e5eed62c2ef034846749b33c1a94e2247874f8387d500589868",
+        "ram": "a80f0eb313468fc967ba85121db4d5d4aa90d78051b09228e9509d2dbd2800ac"
+      },
+      "image_sha256": "928efaf11e965e825eda1179902803ad36bcdc6d65d6bd1039e03e01aa0392d5",
+      "observer_sha256": "2356214e35e0d2d4e0be756f8f9f1a12d2c597f48132b912ccd315d5c518dcfd",
+      "job_sha256": "1d409b0d1e11b90ef78b71cf02ea2086150a49f3afe390509b6b37441ee5ce84",
+      "preflight_sha256": "8fd666c65f1851f602b2028b2d697ebaee3e2a8b5c2617d9320e997ce2ca2792",
+      "runtime_sha256": "178835b1275a9d01155d1b88365437980635f1db1624214b3f41f72fc95dea70",
+      "result": {
+        "result": "STOP_FRAME_CAP",
+        "detail": "Single escape confirmation attempt reached fixed cap",
+        "frames": 1200,
+        "setup_writes": 0,
+        "cursor_word": 67,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 221,
+          "y": 7200,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7904
+        },
+        "native_escape_selections": 1,
+        "escaped_frame": 215,
+        "cleanup_calls": 1,
+        "field_idle_visits": 28
+      },
+      "checked_status": "NATIVE_ESCAPE_ONCE_THEN_AUTOMATIC_REENCOUNTER_STOP_NOT_FIELD60_PASS",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 1200,
+        "runner_seconds": 120,
+        "process_seconds": 140
+      },
+      "inputs_supplied": [
+        {
+          "frame": 1,
+          "key": "none"
+        },
+        {
+          "frame": 10,
+          "key": "a"
+        },
+        {
+          "frame": 12,
+          "key": "none"
+        }
+      ],
+      "final": {
+        "xy": "21:2C",
+        "map": "0F4",
+        "raw11A0": "04",
+        "plane_bit80": false,
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "c9708346c8bfed541799dcbc3741695ee946967fd30c0929062950c0c2326750",
+      "input_trace_sha256": "e085166a9e78b59789536629f160ae9ada91dfec457c2e2d514c3314dae22eff",
+      "saved_findings": {
+        "status": "NATIVE_ESCAPE_ONCE_THEN_AUTOMATIC_REENCOUNTER_STOP_NOT_FIELD60_PASS",
+        "frames": 1200,
+        "input": "A10..11 once; all released thereafter",
+        "selected_action7D_frame": 14,
+        "escape_flag_write_frame": 215,
+        "escape_source_VM": "1D:AF03",
+        "escape_state_word": "0800",
+        "escape_state_raw_bytes": "0008",
+        "cleanup_frame": 416,
+        "cleanup_return_frame": 416,
+        "native_field_restore_frame": 458,
+        "first_field_idle_frame": 493,
+        "field_idle_visits": 28,
+        "field60_completed": false,
+        "current_native_VM": "1D:D724",
+        "current_cursor_word": "0043",
+        "current_action_byte": "FF",
+        "current_hero_state_word": "0000",
+        "current_field_position": "21:2C",
+        "hero_HP": 83,
+        "hero_maxHP": 110,
+        "hero_HP_before": 83,
+        "previous_enemy_HP": [
+          49,
+          29
+        ],
+        "current_enemy_HP": [
+          19,
+          65535
+        ],
+        "current_enemy_maxHP": [
+          19,
+          65535
+        ],
+        "current_image": "Another ordinary battle with one visible enemy; no battle command supplied in this new encounter.",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "setup_writes": 0,
+        "state_sha256": "d1458e6a0d859e5eed62c2ef034846749b33c1a94e2247874f8387d500589868",
+        "ram_sha256": "a80f0eb313468fc967ba85121db4d5d4aa90d78051b09228e9509d2dbd2800ac",
+        "limitations": "One ordinary escape succeeded. Stationary field60wait allowed automatic reencounter; no new-battle entry hook was installed in this executed observer, so cap saved the new battle. Boat approach/return remain incomplete."
+      }
+    },
+    {
+      "name": "10_escape_brief",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "d1458e6a0d859e5eed62c2ef034846749b33c1a94e2247874f8387d500589868",
+        "ram": "a80f0eb313468fc967ba85121db4d5d4aa90d78051b09228e9509d2dbd2800ac",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "2586ff874f41b7459b6e4d407b2616a377e93c8f3409a9c85a6ac9e98b7544d2",
+        "ram": "538f9050a67bc4ec6fa2c999a92b47b37b33d77d0ed4bb451ba900a5f544785e"
+      },
+      "image_sha256": "beb5f224b40194ee5ef84f66962f9b8acd527e0e60676ec7ab4dd8afb78f9fd8",
+      "observer_sha256": "ded6af0716c42ef3adfe6f62a9a749ac19d7f6a66aa5954ba2a8a8f0995048f2",
+      "job_sha256": "1c8ce76eec8cb4bba1e6aae3b8d589e771651576dfe27db0f00a5901c4ecc49b",
+      "preflight_sha256": "d1595277532db40763f98867b5fc91f503ba753b740cf20ef1196501ffdddb75",
+      "runtime_sha256": "fa57e3d5a36c4d4c46da03057c9a6713494f333033f47a60b9552f3d28196ff0",
+      "result": {
+        "result": "PASS_NATIVE_ESCAPE_FIELD_BOUNDARY",
+        "detail": "One native escape confirmation and brief stationary input-ready field boundary; no prolonged wait",
+        "frames": 550,
+        "setup_writes": 0,
+        "cursor_word": 67,
+        "hero_state_word": 2048,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 40,
+          "ps": 35,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "native_escape_selections": 1,
+        "escaped_frame": 271,
+        "cleanup_calls": 1,
+        "field_idle_visits": 3
+      },
+      "checked_status": "PASS_NATIVE_ESCAPE_FIELD_BOUNDARY",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 1200,
+        "runner_seconds": 120,
+        "process_seconds": 140
+      },
+      "inputs_supplied": [
+        {
+          "frame": 1,
+          "key": "none"
+        },
+        {
+          "frame": 10,
+          "key": "right"
+        },
+        {
+          "frame": 12,
+          "key": "none"
+        },
+        {
+          "frame": 70,
+          "key": "a"
+        },
+        {
+          "frame": 72,
+          "key": "none"
+        }
+      ],
+      "final": {
+        "xy": "21:2C",
+        "map": "0F4",
+        "raw11A0": "04",
+        "plane_bit80": false,
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "da0abf63be0eb9e8cbb21b8ae523e13fe3fa8de7780467f68adc58dc120e0bd2",
+      "input_trace_sha256": "b0b181306893c27febbb6cf790620560c09afbcccca51562650d09b2b05704d2",
+      "saved_findings": {
+        "status": "PASS_NATIVE_ESCAPE_FIELD_BOUNDARY",
+        "frames": 550,
+        "result": {
+          "result": "PASS_NATIVE_ESCAPE_FIELD_BOUNDARY",
+          "detail": "One native escape confirmation and brief stationary input-ready field boundary; no prolonged wait",
+          "frames": 550,
+          "setup_writes": 0,
+          "cursor_word": 67,
+          "hero_state_word": 2048,
+          "restore_cpu": {
+            "k": 1,
+            "pc": 32974,
+            "a": 16,
+            "x": 0,
+            "y": 40,
+            "ps": 35,
+            "d": 6144,
+            "dbr": 1,
+            "sp": 7967
+          },
+          "native_escape_selections": 1,
+          "escaped_frame": 271,
+          "cleanup_calls": 1,
+          "field_idle_visits": 3
+        },
+        "exit_code": 0,
+        "diagnostics": 0,
+        "field_position": "21:2C",
+        "map_word": "F480",
+        "raw11A0": "04",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "boat_actor02": {
+          "position": "1D:30",
+          "flag": "C0"
+        },
+        "hero_HP": 83,
+        "hero_maxHP": 110,
+        "setup_writes": 0,
+        "state_sha256": "2586ff874f41b7459b6e4d407b2616a377e93c8f3409a9c85a6ac9e98b7544d2",
+        "ram_sha256": "538f9050a67bc4ec6fa2c999a92b47b37b33d77d0ed4bb451ba900a5f544785e",
+        "boat_contact_executed": false,
+        "return_body_executed": false,
+        "menu_verified_frame": 60,
+        "native_selection7D_frame": 76,
+        "escape_word": "0800",
+        "escape_raw_bytes": "0008",
+        "escape_flag_frame": 271,
+        "cleanup_frame": 471,
+        "field_restore_frame": 513,
+        "first_field_frame": 548,
+        "field_wait_frames": 2,
+        "inputs": "right10..11, A70..71 once after verified window01/cursor43/actionFF/VM1DD724; none thereafter",
+        "limitations": "Brief input-ready field reached; no60framewait or immediate reencounter."
+      }
+    },
+    {
+      "name": "11_shore_detour",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "2586ff874f41b7459b6e4d407b2616a377e93c8f3409a9c85a6ac9e98b7544d2",
+        "ram": "538f9050a67bc4ec6fa2c999a92b47b37b33d77d0ed4bb451ba900a5f544785e",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "f57cbe14ab35adb01110d1071008f28cf67ebcb6d3504e218efdca42191eb0b2",
+        "ram": "d48940e721de332df2a62fb9ba6469e82782a6d5c892d9cb829b2874293becbd"
+      },
+      "image_sha256": "c75ce443b05d74a2b5997e555ed58a70b755c4cc72894d5caa78614be252b635",
+      "observer_sha256": "4c3feac0938b9bc8a407acbce92504b36666b0a78769074960d46737204b362a",
+      "job_sha256": "72056c5f485e7acaa6955c90a9f40418cffd0e7731c8f7524869970c5e076e29",
+      "preflight_sha256": "d1c74e5367a37036f4a18be309a9b9d6fe426b8a53a329f8564b3a1542be209d",
+      "runtime_sha256": "57339e35bbd4973957abdb633033e2dbcf3f73befe2d7c46718c27fd49c1741c",
+      "result": {
+        "result": "STOP_LIVE_ACTOR_OCCUPANCY",
+        "detail": "Actor0D occupies next target3022; directional input withheld",
+        "frames": 116,
+        "completed_waypoints": 6,
+        "position": 12323,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 218,
+          "y": 32,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7954
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "STOP_LIVE_OCCUPANCY_WITH_UNRESOLVED_DIAGNOSTICS",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 3094
+      },
+      "caps": {
+        "frames": 800,
+        "runner_seconds": 90,
+        "process_seconds": 110
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "none",
+          "position": "2C21"
+        },
+        {
+          "index": 1,
+          "frame": 2,
+          "key": "right",
+          "position": "2C21"
+        },
+        {
+          "index": 1,
+          "frame": 3,
+          "key": "none",
+          "position": "2C22"
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "key": "right",
+          "position": "2C22"
+        },
+        {
+          "index": 2,
+          "frame": 22,
+          "key": "none",
+          "position": "2C23"
+        },
+        {
+          "index": 3,
+          "frame": 40,
+          "key": "down",
+          "position": "2C23"
+        },
+        {
+          "index": 3,
+          "frame": 41,
+          "key": "none",
+          "position": "2D23"
+        },
+        {
+          "index": 4,
+          "frame": 59,
+          "key": "down",
+          "position": "2D23"
+        },
+        {
+          "index": 4,
+          "frame": 60,
+          "key": "none",
+          "position": "2E23"
+        },
+        {
+          "index": 5,
+          "frame": 78,
+          "key": "down",
+          "position": "2E23"
+        },
+        {
+          "index": 5,
+          "frame": 79,
+          "key": "none",
+          "position": "2F23"
+        },
+        {
+          "index": 6,
+          "frame": 97,
+          "key": "down",
+          "position": "2F23"
+        },
+        {
+          "index": 6,
+          "frame": 98,
+          "key": "none",
+          "position": "3023"
+        }
+      ],
+      "final": {
+        "xy": "23:30",
+        "map": "0F4",
+        "raw11A0": "04",
+        "plane_bit80": false,
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "a5b426b1ed48afd4144fa2dfb4a334d21a66db1dbceec01576443d76ea2b827a",
+      "input_trace_sha256": "60b0fe0b6079d0eb3f0cc1c88332fd0745a6f75767c37f3432968cfd4c07f813",
+      "saved_findings": {
+        "status": "STOP_LIVE_OCCUPANCY_WITH_UNRESOLVED_DIAGNOSTICS",
+        "frames": 116,
+        "result": {
+          "result": "STOP_LIVE_ACTOR_OCCUPANCY",
+          "detail": "Actor0D occupies next target3022; directional input withheld",
+          "frames": 116,
+          "completed_waypoints": 6,
+          "position": 12323,
+          "restore_cpu": {
+            "k": 0,
+            "pc": 35131,
+            "a": 1,
+            "x": 218,
+            "y": 32,
+            "ps": 32,
+            "d": 4608,
+            "dbr": 0,
+            "sp": 7954
+          },
+          "setup_writes": 0
+        },
+        "exit_code": 0,
+        "diagnostics": 3094,
+        "field_position": "23:30",
+        "map_word": "F480",
+        "raw11A0": "04",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "boat_actor02": {
+          "position": "1D:30",
+          "flag": "C0"
+        },
+        "hero_HP": 83,
+        "hero_maxHP": 110,
+        "setup_writes": 0,
+        "state_sha256": "f57cbe14ab35adb01110d1071008f28cf67ebcb6d3504e218efdca42191eb0b2",
+        "ram_sha256": "d48940e721de332df2a62fb9ba6469e82782a6d5c892d9cb829b2874293becbd",
+        "boat_contact_executed": false,
+        "return_body_executed": false,
+        "next_target": "22:30",
+        "blocking_actor": "0D",
+        "intended_targets": 10,
+        "completed_targets": 6,
+        "diagnostic_first_addresses": [
+          "0111AD",
+          "001808",
+          "001809",
+          "001805",
+          "00181B"
+        ],
+        "diagnostic_timing": "Before first directional input: first diagnostic0111AD matches restoredPC01:80CE JSRB536 then LDA11AD, preceding input atframe2. Diagnostic log has no frame stamps; source/execution order identifies timing, not cause.",
+        "limitations": "3094 uninitialized-read warnings retained, not known-safe and not cleanPASS. No further diagnostic research/run performed."
+      }
+    },
+    {
+      "name": "12_shore_south",
+      "inputs": {
+        "rom": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+        "state": "f57cbe14ab35adb01110d1071008f28cf67ebcb6d3504e218efdca42191eb0b2",
+        "ram": "d48940e721de332df2a62fb9ba6469e82782a6d5c892d9cb829b2874293becbd",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "capture": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "output": {
+        "state": "153e9e986fb724e506b4ac6ff36f52a4f54b03c2c5185d23d87787543128ac71",
+        "ram": "4f46cd5ae0541d4f42859292e445f8b40478c364762b254162a7a240b4c758bd"
+      },
+      "image_sha256": "47e90c30e85f9c657f0fb65d11085033677d0f4e3cbee2d775db551636797728",
+      "observer_sha256": "4c3feac0938b9bc8a407acbce92504b36666b0a78769074960d46737204b362a",
+      "job_sha256": "099b5110ba13f760570029980c28892a90b737d8fbab835bb2f2a0942a9b409a",
+      "preflight_sha256": "3f54abbe3f171d790e80ad27f3f13a1efd2abadbdb065559400d02b83000a67a",
+      "runtime_sha256": "45f5ce0a3d33ce62198575a143b8d0f589026980c9da8e49378889ffdc14b5e9",
+      "result": {
+        "result": "STOP_LIVE_ACTOR_OCCUPANCY",
+        "detail": "Actor08 occupies next target3121; directional input withheld",
+        "frames": 39,
+        "completed_waypoints": 2,
+        "position": 12578,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 218,
+          "y": 32,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7954
+        },
+        "setup_writes": 0
+      },
+      "checked_status": "STOP_LIVE_OCCUPANCY_NO_CONTACT",
+      "runtime_summary": {
+        "exit_code": 0,
+        "process_timeout": false,
+        "diagnostics": 0
+      },
+      "caps": {
+        "frames": 500,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "inputs_supplied": [
+        {
+          "index": 1,
+          "frame": 1,
+          "key": "down",
+          "position": "3023"
+        },
+        {
+          "index": 1,
+          "frame": 2,
+          "key": "none",
+          "position": "3123"
+        },
+        {
+          "index": 2,
+          "frame": 20,
+          "key": "left",
+          "position": "3123"
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "key": "none",
+          "position": "3122"
+        }
+      ],
+      "final": {
+        "xy": "22:31",
+        "map": "0F4",
+        "raw11A0": "34",
+        "plane_bit80": false,
+        "mode1804": "80",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF"
+      },
+      "boundary_trace_sha256": "85dd49e38024d510c854cf6133f77ab03ea3e16486ff8a9853c8193653969439",
+      "input_trace_sha256": "d81de8c6f5386f1fc50cf0681817dc6232289b443efe35909e62809b9f3d1176",
+      "saved_findings": {
+        "status": "STOP_LIVE_OCCUPANCY_NO_CONTACT",
+        "frames": 39,
+        "result": {
+          "result": "STOP_LIVE_ACTOR_OCCUPANCY",
+          "detail": "Actor08 occupies next target3121; directional input withheld",
+          "frames": 39,
+          "completed_waypoints": 2,
+          "position": 12578,
+          "restore_cpu": {
+            "k": 0,
+            "pc": 35131,
+            "a": 1,
+            "x": 218,
+            "y": 32,
+            "ps": 32,
+            "d": 4608,
+            "dbr": 0,
+            "sp": 7954
+          },
+          "setup_writes": 0
+        },
+        "exit_code": 0,
+        "diagnostics": 0,
+        "field_position": "22:31",
+        "map_word": "F480",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "AAAB": "2D",
+        "bag_empty": true,
+        "scope": "0000",
+        "boat1015": "E5061D30",
+        "boat1099": "FFFFFFFF",
+        "boat_actor02": {
+          "position": "1D:30",
+          "flag": "C0"
+        },
+        "hero_HP": 83,
+        "hero_maxHP": 110,
+        "setup_writes": 0,
+        "state_sha256": "153e9e986fb724e506b4ac6ff36f52a4f54b03c2c5185d23d87787543128ac71",
+        "ram_sha256": "4f46cd5ae0541d4f42859292e445f8b40478c364762b254162a7a240b4c758bd",
+        "boat_contact_executed": false,
+        "return_body_executed": false,
+        "next_target": "21:31",
+        "blocking_actor": "08",
+        "intended_targets": 6,
+        "completed_targets": 2,
+        "actor_state": [
+          {
+            "actor": "00",
+            "xy": "00:00",
+            "flags": "C0",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "01",
+            "xy": "00:00",
+            "flags": "C0",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "02",
+            "xy": "1D:30",
+            "flags": "C0",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "03",
+            "xy": "00:00",
+            "flags": "C0",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "04",
+            "xy": "00:00",
+            "flags": "C0",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "05",
+            "xy": "00:00",
+            "flags": "C0",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "06",
+            "xy": "22:2A",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "07",
+            "xy": "2D:39",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 14
+          },
+          {
+            "actor": "08",
+            "xy": "21:31",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 3584,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "09",
+            "xy": "38:2B",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "0A",
+            "xy": "1E:35",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 1280,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "0B",
+            "xy": "1F:37",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "0C",
+            "xy": "38:2A",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "0D",
+            "xy": "24:30",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 1792
+          },
+          {
+            "actor": "0E",
+            "xy": "38:28",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 7
+          },
+          {
+            "actor": "0F",
+            "xy": "34:34",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 1792,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "10",
+            "xy": "39:37",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "11",
+            "xy": "32:34",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "12",
+            "xy": "38:27",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "13",
+            "xy": "21:2B",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "14",
+            "xy": "2F:38",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 2048,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "15",
+            "xy": "39:2D",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 9,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "16",
+            "xy": "38:29",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "17",
+            "xy": "3B:2D",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 256
+          },
+          {
+            "actor": "18",
+            "xy": "39:2B",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "19",
+            "xy": "38:2F",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 2304,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "1A",
+            "xy": "23:32",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 2
+          },
+          {
+            "actor": "1B",
+            "xy": "25:29",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "1C",
+            "xy": "24:2F",
+            "flags": "01",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "1D",
+            "xy": "00:00",
+            "flags": "40",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          },
+          {
+            "actor": "1E",
+            "xy": "00:00",
+            "flags": "40",
+            "command": 0,
+            "remaining14BA": 0,
+            "remaining14F8": 0
+          }
+        ],
+        "limitations": "Near-shore field22:31; intended1F:30 approach not reached. Boat02 remainsC0, no visible boat confirmed. No contact or wait for all actors to stop."
+      }
+    }
+  ],
+  "retained_caveats": [
+    "Initial accepted state retains its previously documented prepared-field lineage; this is not proof of full natural-story entry.",
+    "02 preserved its per-tile observer STOP when native tunnel movement continued after input release.",
+    "03 preserved its black capture at first new-map idle;04 verified60actual field frames and drawn chamber.",
+    "07 ordinary battle entry was missed by1684/1880guards, so fixed2800frame cap ended it. No battle command was supplied in07.",
+    "08 selected the existing escape menu without A.09 confirmed action7D once, native escape word0800/raw0008 occurred, cleanup returned to field, but an automatic reencounter occurred during stationary field60wait. No second battle command was supplied;1200frame cap saved that new battle.",
+    "10 used the existing reopened escape menu and one A confirmation, then saved the first input-ready field plus2frames.11 and12 withheld directional input when a live actor occupied the next tile.",
+    "11 has3094 unresolved uninitialized-read diagnostics beginning before directional input;12 has0, which does not resolve11. No claim of clean overall runtime.",
+    "Current fieldF4/22:31 is before intended shore approach1F:30. Boat02 remainsC0; contact eligibility and actual return entry were not exercised.",
+    "Boat contact, recovery, original port return, B8=3, Unit9-wide completion and Unit10 are unproven."
+  ],
+  "checker_sha256": "58e9b7b1c8db40ec3ba2e48cdd077c42ac08a321c6ab1ee8d794a30a3baba0d4",
+  "source_scope": "Saved-artifact continuation verifier only. Executed observers and native inputs are hash-pinned per stage; this minimal publication does not claim a portable emulator replay.",
+  "initial_state_lineage": "Accepted front final on same4a77ROM. Earlier preparation before that actual acceptance used old declined-field lineage and B9byte1D→10 plus nativeY/B redraw. This continuation adds zero setup, coordinate/flag/boat changes or ROM modifications.",
+  "native_tunnel_source": {
+    "status": "NATIVE_FORCED_MOVEMENT_SOURCE_IDENTIFIED",
+    "spans": [
+      {
+        "file_start": "0x80a0",
+        "file_end_exclusive": "0x80b3",
+        "unchanged_from_original": true,
+        "sha256": "a871bf9b667456ecd36bd1b1dbedd52e9a3d99e05d40ab87259c93f5e82f5fbe"
+      },
+      {
+        "file_start": "0x86b3",
+        "file_end_exclusive": "0x86c4",
+        "unchanged_from_original": true,
+        "sha256": "c27a15eda31a1afa181ff7e8b2b2fa6be67b7f0babc4684610712d369241db0d"
+      },
+      {
+        "file_start": "0x88ec",
+        "file_end_exclusive": "0x8929",
+        "unchanged_from_original": true,
+        "sha256": "83bd805f79e6452eeeb394a69067fcf10377bd9601712b7d510fde9825e26bb0"
+      },
+      {
+        "file_start": "0x92a7",
+        "file_end_exclusive": "0x92e8",
+        "unchanged_from_original": true,
+        "sha256": "5e04ae2e64e5f686709f94dce50a37447aae6e470c08bb27f3a398e6c1d2af5e"
+      },
+      {
+        "file_start": "0xcd710",
+        "file_end_exclusive": "0xcd712",
+        "unchanged_from_original": true,
+        "sha256": "3d73c0c831c942c1996ca667b639970e571d58c6b7b996e4082a6d091be0b956"
+      }
+    ],
+    "descriptor_upper08": "0312",
+    "native_DP1F_rule": "If selected tile property has bit0200 set and bit0400 clear, ((property&01E0)>>5)|80; upper0312 produces88",
+    "current_DP1F": "88",
+    "direction": "low2 bits00 selects down at01:88EC",
+    "current_native_movement_selector": "0a00",
+    "next_source_stop_candidate": "7B:70 upper7F/property0000; lowerAC/property0012. Native evaluator should clear DP1F. Runtime unproven.",
+    "mode1804": "C0",
+    "11A0": "04; bit80 remains clear. Lower bits encode direction/speed; raw14→24→04 is not by itself a plane change.",
+    "last_supplied_direction_frame": 163,
+    "released_frame": 164,
+    "automatic_step_observed_frame": 179,
+    "guard_stop_frame": 180
+  },
+  "escape_source": {
+    "operations": "Known native escape menu; native action7D selected once per escape",
+    "VM_before": "1D:D724",
+    "menu_confirmation_VM": "1D:8377",
+    "escape_state_source_VM": "1D:AF03",
+    "escape_word": "0800",
+    "escape_raw_bytes": "0008",
+    "native_HP_writes_only": true,
+    "unchanged_source_spans": [
+      "1D:8300..83B9",
+      "1D:AEF6..AF0D",
+      "1D:D700..D73F",
+      "02:8004..8007"
+    ]
+  },
+  "current_stop": {
+    "stage": "12_shore_south",
+    "position": "22:31",
+    "map": "0F4",
+    "raw_map_word": "80F4",
+    "next_target": "21:31",
+    "blocking_actor": "08",
+    "boat_actor02_position": "1D:30",
+    "boat_actor02_flag": "C0",
+    "moving_actors06_1C": 11,
+    "no_boat_contact": true,
+    "no_return_body": true,
+    "no_more_runtime": true
+  }
+}
