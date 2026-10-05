@@ -1,0 +1,22 @@
+[
+  {
+    "case": "early_or_duplicate_setter",
+    "rejected_by": "count b8_writes"
+  },
+  {
+    "case": "missing_337",
+    "rejected_by": "bounded connection result"
+  },
+  {
+    "case": "return_not_reached",
+    "rejected_by": "count OUTER_RTL"
+  },
+  {
+    "case": "cleared_pending",
+    "rejected_by": "protected final range 18F0"
+  },
+  {
+    "case": "wrong_rom",
+    "rejected_by": "deterministic exact own ROM"
+  }
+]

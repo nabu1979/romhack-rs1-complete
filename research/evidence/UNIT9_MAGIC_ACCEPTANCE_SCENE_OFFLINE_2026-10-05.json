@@ -1,0 +1,100 @@
+{
+  "status": "OFFLINE_ACCEPTANCE_CONNECTION_CHECKED_NO_RUNTIME",
+  "sha256": "e3cdbf8f925729f777985035da0491e833179dff7b74b3eaa2278bde1c816108",
+  "stable_sha256": "4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "wsc_sha256": "82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412",
+  "script_end": 50125,
+  "layout": {
+    "speech_start": 50006,
+    "speech_wait": 50030,
+    "speech_close": 50031,
+    "queue_start": 50032,
+    "sentinel": 50114,
+    "late_setter": 50116,
+    "final_sentinel": 50123
+  },
+  "registry_rows": 13,
+  "wake_opportunities": 337,
+  "departure_opportunities": 344,
+  "controller_bytes": 3060,
+  "gateway_bytes": 1039,
+  "scene_bytes": 329,
+  "new_persistent_RAM": 0,
+  "artificial_endpoint": true,
+  "unchanged_native_spans": [
+    {
+      "start": 9883,
+      "end": 9898,
+      "sha256": "b58a0882f6e783c55e45a207cee759bbfbdbf70834ccfbf88759c2cd1f8dd291"
+    },
+    {
+      "start": 18365,
+      "end": 18409,
+      "sha256": "13cd67f13e45f9a5f2f6475f4e9e12745d4c4abb6d4f3e89ae52f95c62dddbfc"
+    },
+    {
+      "start": 8592,
+      "end": 8619,
+      "sha256": "16c0c0fa57040bc75b49633de0174e7cc100964f8900f25918f6e0406a7db01b"
+    },
+    {
+      "start": 9158,
+      "end": 9199,
+      "sha256": "8394d227add332dc821f767585358050a624e01eef0176481e2905ebba235858"
+    },
+    {
+      "start": 8529,
+      "end": 8532,
+      "sha256": "c44037d0e5327fecefd1d28c32bbe5759fb9d85ee12c03f35ebe8563bc01c141"
+    },
+    {
+      "start": 8407,
+      "end": 8529,
+      "sha256": "519875251450ada3416dcc5413b1fdd3fb892f6a9b2bd1d1ebb36b7a7f0847ce"
+    },
+    {
+      "start": 8103,
+      "end": 8116,
+      "sha256": "8340ef6476226e32325ae679815509a3edb471aa76ba1801e2bc3d7952f248c2"
+    },
+    {
+      "start": 4933,
+      "end": 4937,
+      "sha256": "81999827c144b9a2ebde25d4b4070490ca4272f7df78dd2a824d088ecfa7bf37"
+    },
+    {
+      "start": 49370,
+      "end": 49407,
+      "sha256": "779fdbc89e5437300068e4f3435a3e59fdecf5f395880bc670d9fe50022f715b"
+    },
+    {
+      "start": 876622,
+      "end": 876623,
+      "sha256": "58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d"
+    },
+    {
+      "start": 927774,
+      "end": 927778,
+      "sha256": "f90c2cab51b15aa52d257aa400285683182a02a72c75cf75f4446be3f2f6359c"
+    }
+  ],
+  "changed_bytes": 8496,
+  "overall_frame_cap": 2100,
+  "phase_caps": {
+    "approach": 1200,
+    "wake": 338,
+    "speech": 96,
+    "departure": 346,
+    "return_": 64
+  },
+  "stop": "01:C0DA before executing original PLD; do not consume pending work at01:C0FC",
+  "not_claimed": [
+    "natural full story",
+    "refusal",
+    "revisit",
+    "Unit7 final state model",
+    "Unit9 whole PASS",
+    "Unit10"
+  ]
+}

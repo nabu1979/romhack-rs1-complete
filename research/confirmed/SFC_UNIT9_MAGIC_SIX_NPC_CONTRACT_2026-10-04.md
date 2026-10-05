@@ -352,3 +352,21 @@ native30/C7はtarget168:104/shape00となり、9E8Aの既存tail終端179..183/Y
 再現：check.pyへ --base（all-wake candidate ROM）/--stable/--original/--wsc/--contract（公開SOURCE）/--state/--reference-ram（all-wake final）/--candidate/--control（private実行directory）/--outを明示する。on_check.pyは --original/--candidate/--control/--on-candidate/--on-control/--out を明示。--verify-onlyは指定outの保存JSONを照合する。Python依存は兄弟toolとして配置し、binary/state/rawRAM/画像/runtimeをrepoへ置かない。
 
 この成果は固定stateのnative台詞配置と可視tailまで。337 interpreter機会・wake→text→15 close→全退出→B8の一連接続、再mapload/自然storyは未完。別途、公式拒否C0=1と現B8の畳み込みに関わる出現条件consumerが見つかっており、Unit7契約との対応判断を先に整理する。値追加/flag流用/6人filterを独断実装しない。new common text hook/persistent RAM/FF契約/font変更0、full scene採用・Unit9全体PASS・Unit10開始ではない。
+
+## 2026-10-05：承諾側wake・台詞・退出・既存B8更新の接続
+
+既存の人工B8=1/eight-stone endpointから、自ROMでnative承諾/stone除去/lossを通し、6人起床→337機会→2行台詞→通常A/native12→15閉鎖→6人時間差退出→既存B8=2 setter→元root/caller復帰点まで一回の実行で接続した。対象は既存PoC prefixからの接続であり、未移植の冒頭WSC particle sequenceや拒否/再訪を完成扱いしない。
+
+Candidate `e3cdbf8f925729f777985035da0491e833179dff7b74b3eaa2278bde1c816108`。新end/registry/順序を変えるため旧終了stateを移植せず、fresh own-ROM runを使用。既存native承諾/loss prefixと最後のB8 tailはbyte同一。C354に13番目の一機会barrier（before336/last337、全6awake、R0・phase1→2）を置き、C356 text、C36E native12、C36F native15、C370 queue準備、C3C2 departure sentinel、C3C4既存setter、C3CB final00FF、endC3CD。既存C400上限内。registryはE220..E2EF、13×40byte templatesはF440..F647、prefix codeはEA00..F43F。candidate controller3060/gateway1039/scene329bytes。new persistent RAM/common hook/FF契約変更0、stable4f091f…不変。
+
+全体上限2100frame/600秒とphase別条件を設け、frame1695/exit0/診断0で終了。6人empty336の後、textは337以降で開始。18glyph/window一回、4回の無入力wait後の通常Aをframe1337で受け、native15が窓を閉じた後だけframe1339で退出controllerへ入る（1600=0）。前段のC7配置/原版点滅方式を再利用し、同じ本文を再試行した別runを繋いだものではない。
+
+各人のreleaseは2/38/74/110/146/182、22 publicationsと全6empty predicatesがdeparture344で成立。その後だけ原版writer00:C7DEがframe1683に$10F9を1D→2Dへ一回更新（B9保持）。final00FFは元の1A:E04E..E04Fをロードし、ROOT1A→RTS→root caller→outer RTL→01:C0DA/SP1F14に到達。元caller自身のPLD/PLBと01:C0FCの18F6処理は未実行なので、field全体の静止完了とは呼ばない。original pending02D0を強制消去せず、そのまま保持した。
+
+14回の自然な非対象gate委譲でCPU/register/live stack/sourceを照合した。人工の別control setupや、全guardの網羅を追加主張しない。playerとnative stone除去後のinventory、context/pendingを宣言境界で検査。背景cutは5captureで不変、原版actor12は60:49→61:49と通常動作を続けた。今回は接続境界/targeted writeのlean観測で、前段の全WRAM write matrixを新runで再演したものではない。既存source/各componentの限定証拠と、この接続証拠を区別する。
+
+normal/-O/親側の保存checker出力が一致。重複/早期B8、337欠落、return欠落、pending消去、ROM変化の5種類の不正証拠を拒否。native runは一回で失敗/再走なし。実行前の連続FF配置案は実base照合で棄却し、JSON tuple/list正規化のchecker訂正はprepare historyに保持。実speech/途中formation/final画像を確認した。speech captureのtail点滅相と、前段で確認したon相は混同しない。
+
+証拠 `UNIT9_MAGIC_ACCEPTANCE_SCENE_2026-10-05.json` SHA `f7ea2f21f5d3b52d20d3fa7c6b4309da14a97ee0ea43dd7be09a887f74b0d5b6`。CONTRACT/OFFLINE/CHECKER_TESTS/PREPARATION JSONとtools8本 `tools/unit9_magic_acceptance_scene/` を併記。check.pyへ --stable/--original/--wsc/--work（private run/target）/--outputを指定する。offline.py/check_tests.pyも明示private入力で再検査可能。ROM/state/RAM/PNG/raw log/TSV/identity/shellはprivate保持し、公開はsourceと数値metadataのみ。
+
+承諾側の接続が成立しても、Unit7のB8意味は変更しない。公式C0=0/1を区別する再訪consumerの判断は別途保留で、state追加/flag流用/filterは未実装。冒頭（07,E1）×8はWSC particle生成で、現SFC対応は未証明。元callerの後続処理、他approach/camera、自然story、refusal/revisit、全scene採用、Unit9全体/Unit10は別の未確認範囲として残す。

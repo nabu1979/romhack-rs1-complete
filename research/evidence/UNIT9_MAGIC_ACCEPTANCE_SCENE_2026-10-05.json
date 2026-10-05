@@ -1,0 +1,131 @@
+{
+  "status": "PASS_BOUNDED_ACCEPTED_SCENE_CONNECTION_ONLY",
+  "rom_sha256": "e3cdbf8f925729f777985035da0491e833179dff7b74b3eaa2278bde1c816108",
+  "result": {
+    "result": "ACCEPTED_SCENE_CONNECTED_RETURN",
+    "frames": 1695,
+    "wake_updates": 337,
+    "departure_updates": 344,
+    "zero_input_waits": 4,
+    "non_target_gates": 14,
+    "counts": {
+      "OUTER_RTL": 1,
+      "ROOT1A": 1,
+      "ROOT_CALLER": 1,
+      "ROOT_RTS": 1,
+      "b8_writes": 1,
+      "departure_publications": 22,
+      "explicit_construct": 1,
+      "glyph_render": 18,
+      "native12_nonzero_input": 1,
+      "op10": 2,
+      "op12": 1,
+      "op13": 1,
+      "op15": 1,
+      "op30": 1,
+      "six_empty_positive": 1,
+      "window_select": 1
+    }
+  },
+  "boundary_order": [
+    "ARTIFICIAL_B8_1_EIGHT_STONE_ENDPOINT",
+    "WAKE_ENTRY_NATIVE_LOSS_COMPLETE",
+    "ALL_SIX_EMPTY_336",
+    "SPEECH_DISPATCH_AFTER_337",
+    "HELD_NATIVE12",
+    "NATIVE12_A_RELEASE",
+    "NATIVE15_DISPATCH",
+    "QUEUES_AFTER_NATIVE15",
+    "DEPARTURE_ENTRY",
+    "MIDDLE_FORMATION",
+    "SIX_EMPTY_PREDICATES",
+    "DEPARTURE_LOCAL_RETURN",
+    "RESUME_EXISTING_LATE_TAIL",
+    "LATE_B8_SETTER_DISPATCH",
+    "EXISTING_FINAL_00FF",
+    "ORIGINAL_ROOT_00FF_LOAD",
+    "ROOT1A",
+    "ROOT_RTS",
+    "ROOT_CALLER",
+    "OUTER_RTL",
+    "ORIGINAL_CALLER_RETURN",
+    "ACCEPTED_SCENE_CONNECTED_RETURN"
+  ],
+  "first_departures": [
+    [
+      "0A",
+      2
+    ],
+    [
+      "08",
+      38
+    ],
+    [
+      "0C",
+      74
+    ],
+    [
+      "09",
+      110
+    ],
+    [
+      "0B",
+      146
+    ],
+    [
+      "07",
+      182
+    ]
+  ],
+  "native_late_B8_write": "010F9\t1D\t2D\t00C7DE\treturn\t1683",
+  "pending02D0_preserved": true,
+  "background_snapshot_continuity": {
+    "actor12_initial": "6049",
+    "actor12_final": "6149",
+    "cut_unchanged_at_all_five_captures": true,
+    "limit": "snapshot/source support; no new whole-runtime background write matrix"
+  },
+  "natural_non_target_gate_controls": 14,
+  "artifacts": {
+    "wake_entry": {
+      "ram": "ff9391364d1e2e239aa28ebb18349e68aa7ec37608b28342cf0ec82493fcf062",
+      "png": "bd450b091c4fb1ab185f3388cbd8e6357f321438d6544e28ca6e2a4443b6d6e8",
+      "mss": "309ae9d9dbf0824be6f68f70c45a055515508b21d6a6b505b7ee73dea32d8c5b"
+    },
+    "speech": {
+      "ram": "610c943f4b37c2b86dcce970f03028a960fabe48683adc0a393185690885f3fb",
+      "png": "3da12d5b1657bc879846de49ecdce10e3f56ec9f1c28b5afee683ec3282340a9",
+      "mss": "ecfb17e94874030c194895f4b6c918a72ead80348fabb832297f64d21618e9c7"
+    },
+    "formation": {
+      "ram": "d333fd320e758a15c9b1fb5c8d2c57b79b1ee66428cfdecde2fcf5296b2191ff",
+      "png": "026409364e1c8f855951939a0547748341ff670ea7d1de0a9d7f9cb2f861e628",
+      "mss": "c628da65590d1383fe8de460570cd8cc751f7307aa19b1d7fc8faa72664f1050"
+    },
+    "all_hidden": {
+      "ram": "b90b8eab9b9916fd72fe42ef23706287508e940dec156d0170dcaf3dcddbcd1a",
+      "png": "0eabc9ec8fb5b33a61757f306c34a4e68c0e399f211337e409d4849b1ca71a01",
+      "mss": "4d95032dbd30e6d5040a6cae6c30c4e6a826ec7c8cc4d63d80331f3a70019423"
+    },
+    "final": {
+      "ram": "ed7eaac5a467d6d795eddd71821bd7a6eca3080248f054da13e528c5a136fa7c",
+      "png": "0eabc9ec8fb5b33a61757f306c34a4e68c0e399f211337e409d4849b1ca71a01",
+      "mss": "582555a7cd0b6bb09a47d2643cf95f496b97afb5644ea79964c637f7f08ed8da"
+    }
+  },
+  "not_claimed": [
+    "whole natural story",
+    "refusal",
+    "revisit",
+    "final Unit7 B8 contract",
+    "Unit9 whole PASS",
+    "Unit10"
+  ],
+  "provenance": "Fresh own-ROM run from established artificial B8=1/eight-stone endpoint, native acceptance/removal, no old endstate compatibility seam",
+  "source_tool_hashes": {
+    "check.py": "ca82ef27fd13f3a84da75688e5e0fc5c0b17017689fd9b42f9975ee05c316402",
+    "fixture.py": "f837518275999e5bb7f710b09f7592a648311c9ee983a80022b89c7cd17c0242",
+    "prefix_fixture.py": "46edc7df87c3a85b0f0eb2ffbb08ef91e3e415298ef7d8753b62ab8a46178d19",
+    "replay.py": "db739c25f4c5df75f81338e72f68a9c5af197b9d974c7fee4a09115a17797f5f"
+  }
+}

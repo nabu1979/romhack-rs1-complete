@@ -223,3 +223,9 @@ Canonical4process診断0、16byte差を全帰属、両serial frame/原版fragmen
 最初10後のnative30/C7・13/0Cで、固定6人起床stateの2行18glyph・一回だけ窓生成・second10非再生成を確認。候補11/対照9frames、差488bytesを原版writerと時間差へ帰属。12待機の点滅offを欠陥とせず、同ROM/stateから4pumpのon補助で実tail/NMI配送を確認（各95pxのみ変化、本文保持）。両pair exit0/診断0、normal/-O/親検査一致、stable不変。
 
 詳細・再現は `research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md` 最終節とSPEECH_LAYOUT/BLINK_ON/SOURCEの2026-10-05 JSON。337/一連の台詞→退出→B8・再訪は未接続。次は公式拒否C0=1の可視/再訪consumerと既存B8契約の対応を比較し判断へ戻す。値追加/flag流用/出現filterは判断前に実装しない。Unit10別承認を維持。
+
+## 2026-10-05：承諾側wake・台詞・退出・既存B8更新の接続
+
+人工B8=1/eight-stone endpointからのfresh own-ROM一本で、6人起床336→337機会→2行/通常A/15閉鎖→全6退出344→原版B8=2一回→元caller01:C0DAを確認。1695frames/exit0/診断0、14自然非対象gate対照、normal/-O/親check一致。元pending02D0は保持し、callerのPLD/PLB/18F6後処理前で止めている。全field静止や自然storyは主張しない。stable不変。
+
+正本はMAGIC_SIX_NPC confirmed最終節と `UNIT9_MAGIC_ACCEPTANCE_SCENE_2026-10-05.json`。承諾側接続と、未移植の冒頭particle・拒否/再訪/B8契約判断を分ける。値追加/flag流用/filterは依然未実装・判断待ち。Unit10別承認。

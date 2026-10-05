@@ -1,0 +1,16 @@
+{
+  "native_target_runs": 1,
+  "native_failures": 0,
+  "offline_corrections": [
+    {
+      "stage": "before runtime",
+      "issue": "Initial contiguous E300 registry/templates proposal overlapped existing stable code; FF-bound check rejected it.",
+      "correction": "Separate registryE220..E2F0 and templatesF440..F648 verified before launch."
+    },
+    {
+      "stage": "after positive runtime, checker only",
+      "issue": "Comparing JSON-decoded metadata with in-memory integer-key/tuple metadata failed despite exact ROM equality.",
+      "correction": "Normalize rebuilt metadata through JSON before equality; normal and optimized checks plus five rejection tests pass."
+    }
+  ]
+}

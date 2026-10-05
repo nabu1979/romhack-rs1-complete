@@ -1,0 +1,102 @@
+{
+  "status": "PASS_BOUNDED_ACCEPTED_SCENE_CONNECTION_ONLY",
+  "scope": "Artificial established B8=1/eight-stone endpoint through native acceptance/loss,337th interpreter opportunity,two-line speech,normal A/native12 then15,six official staggered departures,existing late B8=2 setter,original root/caller return. One fresh own-ROM target run; no reused old endstate.",
+  "rom_sha256": "e3cdbf8f925729f777985035da0491e833179dff7b74b3eaa2278bde1c816108",
+  "accepted_components": [
+    {
+      "sha256": "403c65662951caf0b037236a254d6c93b81632baedd91af82ab139fa6c49dc4c",
+      "component": "six-procession source-manifest"
+    },
+    {
+      "sha256": "ec6049cd7c145e17980dfce416c659df41c0167cd42b684c355d152b59ab863b",
+      "component": "speech-handoff source-contract"
+    },
+    {
+      "sha256": "15bc8cb2f79f7381125f9ecb3c671fa666bbebd603cf048c3e4409e4ae674694",
+      "component": "WSC scene-clock source-contract"
+    }
+  ],
+  "layout": {
+    "speech_start": "22:C356",
+    "speech_wait": "22:C36E",
+    "speech_close": "22:C36F",
+    "queue_start": "22:C370",
+    "sentinel": "22:C3C2",
+    "late_setter": "22:C3C4",
+    "final_sentinel": "22:C3CB",
+    "script_end": "22:C3CD"
+  },
+  "next_opportunity": {
+    "source": "C354",
+    "continuation": "C356",
+    "before": 336,
+    "last": 337,
+    "actor": 7,
+    "mask": 63,
+    "mode": 1,
+    "R_before": 0,
+    "phase_before": 1,
+    "phase_after": 2,
+    "meaning": "One further guarded game-update opportunity after last empty return336; all six native queues stay empty. This is not measured real-time/pixel equality."
+  },
+  "allocation": {
+    "registry": "21:E220..E2EF (13*16)",
+    "templates": "21:F440..F647 (13*40)",
+    "prefix_code": "21:EA00..F43F",
+    "controller_bytes": 3060,
+    "gateway_bytes": 1039,
+    "scene_bytes": 329,
+    "root_body_end": "22:C3CD < C400",
+    "new_persistent_RAM": 0
+  },
+  "stop": {
+    "pc": "01:C0DA",
+    "sp": "1F14",
+    "root_slot": "1A:E04E..E04F",
+    "reason": "First original caller return; before native caller PLD/PLB and before01:C0FC STZ18F6 could consume existing pending work."
+  },
+  "gate_control": "14 naturally encountered non-target bridge delegations in the same fresh run; CPU/register/live-stack/source equality at delegate. No separate perturbed-state control and no claim of exhaustive negative gates.",
+  "runtime": {
+    "result": "ACCEPTED_SCENE_CONNECTED_RETURN",
+    "frames": 1695,
+    "wake_updates": 337,
+    "departure_updates": 344,
+    "zero_input_waits": 4,
+    "non_target_gates": 14,
+    "counts": {
+      "OUTER_RTL": 1,
+      "ROOT1A": 1,
+      "ROOT_CALLER": 1,
+      "ROOT_RTS": 1,
+      "b8_writes": 1,
+      "departure_publications": 22,
+      "explicit_construct": 1,
+      "glyph_render": 18,
+      "native12_nonzero_input": 1,
+      "op10": 2,
+      "op12": 1,
+      "op13": 1,
+      "op15": 1,
+      "op30": 1,
+      "six_empty_positive": 1,
+      "window_select": 1
+    }
+  },
+  "protected": [
+    "native acceptance/loss prefix byte-identical",
+    "player and post-native-loss inventory unchanged at declared boundaries",
+    "original pending02D0 retained and targeted pending writes absent after prefix",
+    "native dialogue1600 allowed; departure starts only after15 makes1600=0",
+    "six empty predicates before late native1D\u21922D write once",
+    "original FF and root/caller cleanup unchanged",
+    "common hooks/font/music/stable ROM untouched"
+  ],
+  "limits": [
+    "whole natural story",
+    "refusal",
+    "revisit",
+    "final Unit7 B8 contract",
+    "Unit9 whole PASS",
+    "Unit10"
+  ]
+}
