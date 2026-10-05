@@ -1,0 +1,849 @@
+{
+  "schema": "rs1-prepared-integrated-return-v1",
+  "status": "EXACT_PREPARED_ACCEPTANCE_TO_FIELD_AFTER_TWO_NATIVE_ESCAPES_RETURN_UNPROVEN",
+  "rom_sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+  "origin": {
+    "preacceptance_state_sha256": "d4c1f31b87e206b3ba4eed76e4468d2a245c1a7d5812efa4725761333e2aba9e",
+    "preacceptance_ram_sha256": "4c966304ba295459ed5a7975c9679c1b19e3c37fdf06d410b0049f49bcf529af",
+    "declared_initial_setup_addresses": [
+      "1015",
+      "1016",
+      "1017",
+      "1018",
+      "11B2",
+      "11B3"
+    ],
+    "changed_initial_bytes": [
+      "11B2:67->10",
+      "11B3:DC->ED"
+    ],
+    "later_setup_writes": 0,
+    "full_natural_story": false
+  },
+  "stages": [
+    {
+      "name": "01_acceptance",
+      "input_hashes": {
+        "state": "d4c1f31b87e206b3ba4eed76e4468d2a245c1a7d5812efa4725761333e2aba9e",
+        "ram": "4c966304ba295459ed5a7975c9679c1b19e3c37fdf06d410b0049f49bcf529af",
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "683a6f638330582804b6c9b9d30f5a6fb09ffe9da4ba49e037aee853a9610ed4",
+        "ram": "cb94d3468f343b126d42d510fa92fac6cff799e073cebe7f42390a3dd68ff24f"
+      },
+      "image_sha256": "389d5af17dff58c5ce63843f613a44e33106185137c836ef86cddf8e5f94b822",
+      "observer_sha256": "d3c8b94dc8bdd249e2a75d718e2c5b6030004440be430a3ae79602ccc68e3c40",
+      "config_sha256": "0577a8f23e256c2dddc02a711a34c9d36da62568d50effae18c4fbc9d6f32d69",
+      "preflight_sha256": "61bf7c62c295973f85079bae781fab000e3a9ad42f1a3324fde736046cf62ac5",
+      "runtime_sha256": "97f458acab827e24923862dc0a78ed2683e10d24c2d964d1f4057d2cbf1cf1fd",
+      "inputs_sha256": "606430cf0064cadd116a49c6ab03f64fb0686c225062ec62718b6519b3205f0a",
+      "inputs": [
+        "index\tframe\tkey\tposition"
+      ],
+      "result": {
+        "result": "PASS_PREPARED_ENTRY_CASE",
+        "detail": "",
+        "case": "front",
+        "frames": 1385,
+        "ready_frame": 0,
+        "returned_frame": 1382,
+        "waits": 2,
+        "wake_updates": 337,
+        "departure_updates": 344,
+        "zero_input_waits": 4,
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "common15": 8,
+          "cue_driver": 1,
+          "cue_entries": 1,
+          "cue_returns": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "field_idle": 3,
+          "gate_entries": 1,
+          "glyph_render": 18,
+          "layout_handler": 1,
+          "layout_resumed": 1,
+          "loss_native12_release": 1,
+          "loss_zero_input_waits": 1,
+          "native12_nonzero_input": 1,
+          "non_target_gates": 10,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "proposals": 1,
+          "pulse_dark": 1,
+          "pulse_restored": 1,
+          "setup_writes": 6,
+          "six_empty_positive": 1,
+          "window_select": 1
+        }
+      },
+      "limits": {
+        "frame_cap": 1700,
+        "runner_seconds": 240,
+        "process_seconds": 260,
+        "post_return_field_frames": 2,
+        "post_return_cap": 16
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "75:4A",
+        "raw_map": "10F9",
+        "raw11A0": "14",
+        "boat02_flag": "C0",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0000",
+          "02D0",
+          "0000"
+        ],
+        "hero_battle_hp": 0
+      }
+    },
+    {
+      "name": "02_upper_tunnel",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "683a6f638330582804b6c9b9d30f5a6fb09ffe9da4ba49e037aee853a9610ed4",
+        "ram": "cb94d3468f343b126d42d510fa92fac6cff799e073cebe7f42390a3dd68ff24f",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "661f04bc7a9a6d2c313536705aca514e17049fd3404b1c44d6a6aedf33dba1b3",
+        "ram": "b5fb4c7698689048f55f49a79ae5278e7301f5cddf97761fe8669636e6f6da14"
+      },
+      "image_sha256": "bf60565a4327b3a2e869da6738643718e5bc80f6f19ac736c032d93f64fa0c31",
+      "observer_sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6",
+      "config_sha256": "e24ee94f907ce2a4a268f2cbf4b0f3048d3ab55ea72ccbe50a9fa03679384037",
+      "preflight_sha256": "250e8c17aa34c70d8a0693025e72e6e74cb5a66ffe6eb9f48525e461c6bb3aaf",
+      "runtime_sha256": "09ebe62af6678e168c5ee0176daa55d1879d3a4060b968bcfc33852787a6b0c9",
+      "inputs_sha256": "cc2ba381b9aa1d4588fea1a2772e74f235071ed4de1ea8dc8008d3bbdf6a4ae3",
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t4A75",
+        "1\t2\tup\t4A75",
+        "1\t3\tnone\t4975",
+        "2\t21\tup\t4975",
+        "2\t22\tnone\t4875",
+        "3\t40\tup\t4875",
+        "3\t41\tnone\t4775",
+        "4\t59\tup\t4775",
+        "4\t60\tnone\t4675",
+        "5\t78\tup\t4675",
+        "5\t79\tnone\t4575",
+        "6\t97\tup\t4575",
+        "6\t98\tnone\t4475",
+        "7\t117\tup\t4475",
+        "7\t118\tnone\t4375",
+        "8\t136\tup\t4375",
+        "8\t137\tnone\t4275"
+      ],
+      "result": {
+        "result": "PASS_SEGMENT",
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 155,
+        "completed_waypoints": 8,
+        "position": 17013,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 73,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 600,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "75:42",
+        "raw_map": "10F9",
+        "raw11A0": "14",
+        "boat02_flag": "C0",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0000",
+          "02D0",
+          "0000"
+        ],
+        "hero_battle_hp": 0
+      }
+    },
+    {
+      "name": "03_east_bend",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "661f04bc7a9a6d2c313536705aca514e17049fd3404b1c44d6a6aedf33dba1b3",
+        "ram": "b5fb4c7698689048f55f49a79ae5278e7301f5cddf97761fe8669636e6f6da14",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "1e4bbf380deea712bc4c7a3cbba65e6f55b77292098f87bcb46cee8d89dfd159",
+        "ram": "3467f10aaa929cb9e2f38aa13d0acc43abea54fd65363ea422ae366ca2ba5f49"
+      },
+      "image_sha256": "147fdd980f493093971d78bc64604cf877074948a1f36ebecf8cce8a6cb523da",
+      "observer_sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6",
+      "config_sha256": "3615eba9dfa03d4ac3e554efd2234f1c8237cb36ae581f5ecd9e68949f6b80e3",
+      "preflight_sha256": "773ccf747d1046c9f2be33f07c1a799202b3b3abc88d8082ed9f68af968c140e",
+      "runtime_sha256": "63dfb9f5e7bd9e5ef812b4fb8777a1b88adb55b2285bc3178c3c41eded3ac812",
+      "inputs_sha256": "201d611242e8d6b865c7113924241401d9f5c25ac1946462d6df08ef239160cc",
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t4275",
+        "1\t2\tright\t4275",
+        "1\t3\tnone\t4276",
+        "2\t21\tright\t4276",
+        "2\t22\tnone\t4277",
+        "3\t40\tright\t4277",
+        "3\t41\tnone\t4278",
+        "4\t59\tright\t4278",
+        "4\t60\tnone\t4279",
+        "5\t78\tright\t4279",
+        "5\t79\tnone\t427A",
+        "6\t97\tright\t427A",
+        "6\t98\tnone\t427B",
+        "7\t116\tdown\t427B",
+        "7\t117\tnone\t437B"
+      ],
+      "result": {
+        "result": "PASS_SEGMENT",
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 135,
+        "completed_waypoints": 7,
+        "position": 17275,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 71,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 600,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "7B:43",
+        "raw_map": "10F9",
+        "raw11A0": "04",
+        "boat02_flag": "C0",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0000",
+          "02D0",
+          "0000"
+        ],
+        "hero_battle_hp": 0
+      }
+    },
+    {
+      "name": "04_native_slide",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "1e4bbf380deea712bc4c7a3cbba65e6f55b77292098f87bcb46cee8d89dfd159",
+        "ram": "3467f10aaa929cb9e2f38aa13d0acc43abea54fd65363ea422ae366ca2ba5f49",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "57a55bd67244c1fc447509d71e80075fc243d502b6c5ba65bdf47f398cd8eb34",
+        "ram": "baf2823a73d9eef59a0ddecc32230598233f859ab9a77c2ae737bb3fbe10e4f3"
+      },
+      "image_sha256": "7ac48a229087f8b170e88faccf3c6897956f617ef690d48b8501cb4768067d8c",
+      "observer_sha256": "ffb2ed4a4bf7eedf040af13361b181f25ad3dbf356aea6b1e025de0c26594bf3",
+      "config_sha256": "decdc04f7f945a4dbeeffa8417135d58e892941b082d2c30bf9029d717f21510",
+      "preflight_sha256": "5890cefcd708de73844ceb17b2e531f65a761dd7cda57f2f1f5cade376f158ae",
+      "runtime_sha256": "cf45fb3ded7d9b485e5827730379c570d98dccb04dacd8c8fd88b6a567df5a2f",
+      "inputs_sha256": "95e05b0346a59d39e024aa18bc91fd1ccd5008bde3acb7fb279ca14199c02d57",
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t437B",
+        "1\t2\tdown\t437B",
+        "1\t4\tnone\t447B"
+      ],
+      "result": {
+        "result": "STOP_NATIVE_PENDING",
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 192,
+        "completed_waypoints": 0,
+        "position": 28795,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 240,
+          "y": 32,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7950
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 800,
+        "runner_seconds": 90,
+        "process_seconds": 110
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "7B:70",
+        "raw_map": "10F9",
+        "raw11A0": "04",
+        "boat02_flag": "C0",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0004",
+          "056F",
+          "0F41"
+        ],
+        "hero_battle_hp": 0
+      }
+    },
+    {
+      "name": "05_exit_drain",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "57a55bd67244c1fc447509d71e80075fc243d502b6c5ba65bdf47f398cd8eb34",
+        "ram": "baf2823a73d9eef59a0ddecc32230598233f859ab9a77c2ae737bb3fbe10e4f3",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "e314681e841aaca2a8b9fd286f52ef4aa773c06a26cfa2d777a8b93f088891e5",
+        "ram": "cc64e0b1d4338479c0a9301b03f9bff6c4e9c07ac8be23035a5b9711c0948ac5"
+      },
+      "image_sha256": "194e73bea5a208e79ea422b1b396ccbf32613b17a6ed92209ae77333cda16df2",
+      "observer_sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5",
+      "config_sha256": "c57285d47981933d49db1c52c34c6c744259b88eb7809926b72ea74a1f48d775",
+      "preflight_sha256": "58594703ecafeb3d5f2e98fac76b5982a8f57f09e5d4e0ac01125554e86a11ba",
+      "runtime_sha256": "7a77242817cb3dfceab6fee4bb1bc5723a28c401c3f0c8e6e3a6584eb958eb1f",
+      "inputs_sha256": "5c69b7f8655ef9c929429e01aa1e1d8d2d7c85e955e6cfcdd10b1084df2295e0",
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t707B"
+      ],
+      "result": {
+        "result": "STOP_FIELD_TRANSITION_SETTLED",
+        "detail": "Post-transition native field remained stationary and idle for required frames; inspect next route",
+        "frames": 82,
+        "completed_waypoints": 0,
+        "position": 9518,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16400,
+          "x": 0,
+          "y": 42,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 240,
+        "runner_seconds": 30,
+        "process_seconds": 40
+      },
+      "diagnostics": 3422,
+      "final": {
+        "hero": "2E:25",
+        "raw_map": "80F4",
+        "raw11A0": "84",
+        "boat02_flag": "80",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0000",
+          "056F",
+          "0000"
+        ],
+        "hero_battle_hp": 0
+      }
+    },
+    {
+      "name": "06_stairs_surface",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "e314681e841aaca2a8b9fd286f52ef4aa773c06a26cfa2d777a8b93f088891e5",
+        "ram": "cc64e0b1d4338479c0a9301b03f9bff6c4e9c07ac8be23035a5b9711c0948ac5",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "baac46fb5aea1b83164c2242e7522646a6d79febc798757301264cab8fa86264",
+        "ram": "cea735559b968a5f16da7c33d7957df446dac6b3d1db3457de68967d1bdfa9f8"
+      },
+      "image_sha256": "8218e77bd477f96f7705df49641ea70c435cf63ebe679a2498ae470d0f49ee57",
+      "observer_sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5",
+      "config_sha256": "5adec3743d87d9577158dad8ae7a554eefa69ebc43d4801fbce61b9ab73c1ee0",
+      "preflight_sha256": "396499a19c3155201d55795f1c10d98fdd279dea40979fd7d4f41a8f29f7dcc6",
+      "runtime_sha256": "31a584dd023a258ca93fc6ba9fb6dd256d3789f69329784f22fe542954ee3c01",
+      "inputs_sha256": "ad987d0379004f8938d6598d8880478e08c0456cf2ad68cf3076eb8f25983d18",
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t252E",
+        "1\t2\tright\t252E",
+        "1\t3\tnone\t252F",
+        "2\t21\tright\t252F",
+        "2\t22\tnone\t2530",
+        "3\t40\tright\t2530",
+        "3\t41\tnone\t2531",
+        "4\t59\tup\t2531",
+        "4\t60\tnone\t2431",
+        "5\t78\tup\t2431",
+        "5\t79\tnone\t2331",
+        "6\t97\tup\t2331",
+        "6\t98\tnone\t2231",
+        "7\t116\tup\t2231",
+        "7\t117\tnone\t2131",
+        "8\t135\tup\t2131",
+        "8\t136\tnone\t2031"
+      ],
+      "result": {
+        "result": "STOP_FIELD_TRANSITION_SETTLED",
+        "detail": "Post-transition native field remained stationary and idle for required frames; inspect next route",
+        "frames": 155,
+        "completed_waypoints": 7,
+        "position": 8241,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 0,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 700,
+        "runner_seconds": 90,
+        "process_seconds": 110
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "31:20",
+        "raw_map": "80F4",
+        "raw11A0": "14",
+        "boat02_flag": "80",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0000",
+          "056F",
+          "0000"
+        ],
+        "hero_battle_hp": 0
+      }
+    },
+    {
+      "name": "07_shore_approach",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "baac46fb5aea1b83164c2242e7522646a6d79febc798757301264cab8fa86264",
+        "ram": "cea735559b968a5f16da7c33d7957df446dac6b3d1db3457de68967d1bdfa9f8",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "74eba08b6d970d8f98318c018350b6fdb1ae274b5b554a1da6e417f558866a0b",
+        "ram": "3e9062cf055aabcd8ee48288749163f8e243e156316b219e7009159328e36ca8"
+      },
+      "image_sha256": "4bb6782fc29ebcb8a32afabc0197a0321d906def9e2462f68ff68054386c93bb",
+      "observer_sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5",
+      "config_sha256": "b91638331855336edaf33923807ba6ce22060383efa401e1489cc508fc66f218",
+      "preflight_sha256": "cae26e6551475b0f88ce91937c9e33d8e0aab403465b7b678cf07198b24f020a",
+      "runtime_sha256": "7f61e577ad8374ca2bf348243c38ca7a3b157a7f225aa2bf13962d91916519c6",
+      "inputs_sha256": "e78250162da1e08997dc56c519557b41a0f0d85b623335f9ee931421b897248b",
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t2031",
+        "1\t2\tleft\t2031",
+        "1\t3\tnone\t2030",
+        "2\t21\tleft\t2030",
+        "2\t22\tnone\t202F",
+        "3\t40\tleft\t202F",
+        "3\t41\tnone\t202E",
+        "4\t59\tleft\t202E",
+        "4\t60\tnone\t202D",
+        "5\t78\tleft\t202D",
+        "5\t79\tnone\t202C",
+        "6\t97\tleft\t202C",
+        "6\t98\tnone\t202B",
+        "7\t116\tleft\t202B",
+        "7\t117\tnone\t202A",
+        "8\t135\tleft\t202A",
+        "8\t136\tnone\t2029",
+        "9\t154\tleft\t2029",
+        "9\t155\tnone\t2028",
+        "10\t173\tleft\t2028",
+        "10\t174\tnone\t2027",
+        "11\t192\tleft\t2027",
+        "11\t193\tnone\t2026",
+        "12\t211\tdown\t2026",
+        "12\t212\tnone\t2126",
+        "13\t230\tleft\t2126",
+        "13\t231\tnone\t2125",
+        "14\t249\tdown\t2125",
+        "14\t250\tnone\t2225",
+        "15\t268\tleft\t2225",
+        "15\t269\tnone\t2224",
+        "16\t287\tdown\t2224",
+        "16\t288\tnone\t2324",
+        "17\t306\tleft\t2324",
+        "17\t307\tnone\t2323",
+        "18\t325\tdown\t2323",
+        "18\t326\tnone\t2423",
+        "19\t344\tleft\t2423",
+        "19\t345\tnone\t2422",
+        "20\t363\tdown\t2422",
+        "20\t364\tnone\t2522",
+        "21\t382\tleft\t2522",
+        "21\t383\tnone\t2521",
+        "22\t401\tdown\t2521",
+        "22\t402\tnone\t2621",
+        "23\t420\tleft\t2621",
+        "23\t421\tnone\t2620",
+        "24\t439\tdown\t2620",
+        "24\t440\tnone\t2720",
+        "25\t458\tdown\t2720",
+        "25\t459\tnone\t2820",
+        "26\t477\tleft\t2820",
+        "26\t478\tnone\t281F",
+        "27\t496\tdown\t281F",
+        "27\t497\tnone\t291F",
+        "28\t515\tdown\t291F",
+        "28\t516\tnone\t2A1F",
+        "29\t534\tdown\t2A1F",
+        "29\t535\tnone\t2B1F",
+        "30\t553\tdown\t2B1F",
+        "30\t554\tnone\t2C1F",
+        "31\t572\tright\t2C1F",
+        "31\t573\tnone\t2C20",
+        "32\t591\tright\t2C20",
+        "32\t592\tnone\t2C21",
+        "33\t610\tdown\t2C21",
+        "33\t611\tnone\t2D21",
+        "34\t629\tdown\t2D21",
+        "34\t630\tnone\t2E21"
+      ],
+      "result": {
+        "result": "STOP_NATIVE_PENDING",
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 646,
+        "completed_waypoints": 33,
+        "position": 11809,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 237,
+          "y": 32,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7954
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 2700,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "21:2E",
+        "raw_map": "80F4",
+        "raw11A0": "04",
+        "boat02_flag": "80",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0004",
+          "0E07",
+          "1081"
+        ],
+        "hero_battle_hp": 0
+      }
+    },
+    {
+      "name": "08_escape_pending",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "74eba08b6d970d8f98318c018350b6fdb1ae274b5b554a1da6e417f558866a0b",
+        "ram": "3e9062cf055aabcd8ee48288749163f8e243e156316b219e7009159328e36ca8",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "7f37d99ab0e7124b4cab6a9d650843e95aa98d772a7a60806382b0abba1f5319",
+        "ram": "e9d53de6c2e6fd649897e43aa52836dc9e31709e8ee3dc7f6b3e62676e3c510f"
+      },
+      "image_sha256": "d922ac923bc864ed008775cb8b10b04dbd765b822d539825de41d2c202695cb8",
+      "observer_sha256": "628893a5c5c952d2cc9609816ad2bc594febd937e1f7631625aeaf185f27323a",
+      "config_sha256": "91ae2de6cd6790ded90dad348d42eb30e73928f3b49478a6d0f26c62ebb24054",
+      "preflight_sha256": "afe2f2f519225afdafd75845eca4c8be3de8e9c87696ac8abed54add09e349be",
+      "runtime_sha256": "9bb264a91b1605eb5920e59ec4df65ec74279a51390cd1ce889800ab0f4ad4a5",
+      "inputs_sha256": "766c01a9414a8a17ba14a91a279f1673a0b83974acabe93955777d4f75bf51d2",
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "170\tright",
+        "172\tnone",
+        "200\tdown",
+        "202\tnone",
+        "230\ta",
+        "232\tnone"
+      ],
+      "result": {
+        "result": "PASS_NATIVE_ESCAPE_FIELD_BOUNDARY",
+        "detail": "One native escape confirmation and brief stationary input-ready field boundary; no prolonged wait",
+        "frames": 722,
+        "setup_writes": 0,
+        "cursor_word": 67,
+        "hero_state_word": 2048,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16400,
+          "x": 0,
+          "y": 38,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "native_escape_selections": 1,
+        "escaped_frame": 442,
+        "cleanup_calls": 1,
+        "field_idle_visits": 3
+      },
+      "limits": {
+        "frames": 1400,
+        "runner_seconds": 150,
+        "process_seconds": 170
+      },
+      "diagnostics": 21535,
+      "final": {
+        "hero": "21:2E",
+        "raw_map": "80F4",
+        "raw11A0": "04",
+        "boat02_flag": "80",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0000",
+          "0E07",
+          "0000"
+        ],
+        "hero_battle_hp": 83
+      }
+    },
+    {
+      "name": "09_shore_detour",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "7f37d99ab0e7124b4cab6a9d650843e95aa98d772a7a60806382b0abba1f5319",
+        "ram": "e9d53de6c2e6fd649897e43aa52836dc9e31709e8ee3dc7f6b3e62676e3c510f",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "f8f6a3bf63f5890e7f39b588ce11254d58a62d3c72d2e5dc7c63521119175dd3",
+        "ram": "5a2f13435f203aff09af88906b60a7876ea738a0391a2aab5485f90b33f72f8c"
+      },
+      "image_sha256": "6523b0a57287d4e67609edb020e900fc12af859e7d16fea8d3b1641707a9f2b2",
+      "observer_sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5",
+      "config_sha256": "81d64850c9c0cc816c75404368e07c6aad38e780d298f382d20632169669e68f",
+      "preflight_sha256": "fb1aa2237b3c48be2876477cafd6de0db8923faf5691745bf3ca57badd12556b",
+      "runtime_sha256": "cd4f68b94a9e6a9c45a1f0288f0ecbe8827343d460e7e4df61cffd20e0fa3136",
+      "inputs_sha256": "0d36afaf3edf755463035c0ec92d852be90956097362469cf2d6f9118e664dc1",
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t2E21",
+        "1\t2\tdown\t2E21",
+        "1\t3\tnone\t2F21",
+        "2\t21\tright\t2F21",
+        "2\t22\tnone\t2F22"
+      ],
+      "result": {
+        "result": "STOP_NATIVE_PENDING",
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 37,
+        "completed_waypoints": 1,
+        "position": 12066,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 233,
+          "y": 32,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7950
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 900,
+        "runner_seconds": 90,
+        "process_seconds": 110
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "22:2F",
+        "raw_map": "80F4",
+        "raw11A0": "24",
+        "boat02_flag": "80",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0004",
+          "0E07",
+          "1081"
+        ],
+        "hero_battle_hp": 83
+      }
+    },
+    {
+      "name": "10_escape_pending",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "f8f6a3bf63f5890e7f39b588ce11254d58a62d3c72d2e5dc7c63521119175dd3",
+        "ram": "5a2f13435f203aff09af88906b60a7876ea738a0391a2aab5485f90b33f72f8c",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "3ce2a529f793ce649a6ae430bd1baa2db8fd388e33c5a0d014204851cc9ba99a",
+        "ram": "a67ddb334a6b24ff4e85b25e829be93f8450fa056c1343018d9a88b5aa0bbb07"
+      },
+      "image_sha256": "d3ece0198e8713d553608b7549e44328fb2ef4aa3b5a8c8ad0cfc719296ba4be",
+      "observer_sha256": "d0b7af03a19f2e1626b4ba61ec1d76e994785170a434e28b6011cb87776b5c97",
+      "config_sha256": "2b699b456922461588f105bf78b08aee158606fd29f682febff6c21479a9abd1",
+      "preflight_sha256": "c7b04d057e34a2618206b215e12e0f7ad9aff0f28f260e31993ebd048f2c740c",
+      "runtime_sha256": "bae9476bdf06a0bace0fe85d06e21d97353f5e2ddecb645987f19835283b6320",
+      "inputs_sha256": "cfae88d17bcd3970be5bcd7f4c79799cb5b413e620b98403e5be1af16355151d",
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "163\tright",
+        "165\tnone",
+        "223\ta",
+        "225\tnone"
+      ],
+      "result": {
+        "result": "PASS_NATIVE_ESCAPE_FIELD_BOUNDARY",
+        "detail": "One native escape confirmation and brief stationary input-ready field boundary; no prolonged wait",
+        "frames": 715,
+        "setup_writes": 0,
+        "cursor_word": 67,
+        "hero_state_word": 2048,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 41,
+          "ps": 35,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "native_escape_selections": 1,
+        "escaped_frame": 436,
+        "cleanup_calls": 1,
+        "field_idle_visits": 3
+      },
+      "limits": {
+        "frames": 1400,
+        "runner_seconds": 150,
+        "process_seconds": 170
+      },
+      "diagnostics": 0,
+      "final": {
+        "hero": "22:2F",
+        "raw_map": "80F4",
+        "raw11A0": "24",
+        "boat02_flag": "80",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat1015": "E5061D30",
+        "boat11B2_word": "ED10",
+        "pending": [
+          "0000",
+          "0E07",
+          "0000"
+        ],
+        "hero_battle_hp": 83
+      }
+    }
+  ],
+  "caveats": [
+    "Separate prepared test, not an extension of the preserved old twelve-stage chain. The pre-acceptance source itself retains its documented artificial field preparation.",
+    "04 STOP on original 056F/0F41 was an overly narrow observer boundary. Its exact saved state continued under released input in05; no rewind.",
+    "05 has3422 and08 has21535 unresolved uninitialized-read diagnostics. Other stages having zero does not resolve these. No clean overall runtime claim.",
+    "07 and09 stopped ordinary enemy0D event0E07 as soon as pending was detected.08 and10 each selected native escape once and stopped at the first input-ready field plus2frames.",
+    "09 live target checks could not prevent a pursuing enemy entering contact from behind. Further movement is held at22:2F after10.",
+    "Boat is visibly drawn and its affiliation is coherent. Boat contact, new drain/helper runtime, recovery, B8=3, original port return, Unit9-wide completion and Unit10 remain unproven."
+  ]
+}

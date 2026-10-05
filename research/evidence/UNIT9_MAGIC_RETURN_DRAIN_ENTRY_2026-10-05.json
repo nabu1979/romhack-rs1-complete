@@ -1,0 +1,256 @@
+{
+  "status": "OFFLINE_ONLY_PORTABLE_RETURN_DRAIN_ENTRY_PREPARATION",
+  "base_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+  "candidate_sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+  "patch_spans": [
+    {
+      "file_start": "10DA96",
+      "file_end_exclusive": "10DBFB",
+      "bytes": 357,
+      "verified_FF_capacity": 362
+    },
+    {
+      "file_start": "10E473",
+      "file_end_exclusive": "10E506",
+      "bytes": 147,
+      "used": 139
+    },
+    {
+      "file_start": "007FDC",
+      "file_end_exclusive": "007FE0",
+      "bytes": 4,
+      "role": "checksum"
+    }
+  ],
+  "contract": {
+    "new_persistent_RAM": 0,
+    "new_common_hooks": 0,
+    "native_region_change_except_checksum": 0,
+    "locals_bytes": 5,
+    "bitmap_bits": 23,
+    "temporary_sum_push_bytes": 2,
+    "budget": "max of four remaining-motion byte sums over actors06..1C;0..1020",
+    "entry_request": {
+      "180A": "0004",
+      "18F6": "0041"
+    },
+    "success": "Only after native remaining motion is zero, retain owned bit40 and execute the existing scope/slot setup.",
+    "abort": "Restore original bit40 through the bitmap and use existing neutral22:C5FE/endC600; no recovery grant or native0072 warp."
+  },
+  "offline": {
+    "status": "PASS_OFFLINE_RETURN_ENTRY_DRAIN_ONLY",
+    "case_count": 94,
+    "normal_optimized_identical": true,
+    "same_results_as_private_source": true,
+    "source_model_only": true,
+    "native_calls_not_executed": true,
+    "result_sha256": "f1c0e76e1fb61979aa4316d384b5f41a1c146dac41ec023fed5b8c672f705ce4",
+    "coverage": [
+      "zero budget",
+      "23 individual bitmap bits",
+      "arbitrary cursor bits on abort",
+      "concurrent four-byte native-drain model",
+      "maximum1020 budget",
+      "finite stall abort",
+      "actor status/vehicle and reserved-motion rejections",
+      "quiet low-byte and unread high-byte cases",
+      "SP/DP/DB/decimal and SEP/carry restoration",
+      "pinned historical native-request RAM input"
+    ]
+  },
+  "native_renderer_source": {
+    "source_span": {
+      "file_start": "00D836",
+      "file_end_exclusive": "00EC1E",
+      "sha256": "200e91c5dd81945d1a7fd3e5b4e13a60d3eb47d2c9f955c32df88ec0465fa4b3"
+    },
+    "adapter_anchors": {
+      "21:E95E": "F414805C36D801",
+      "01:8015": "6B"
+    },
+    "cfg": {
+      "instructions": 2498,
+      "control_stack_states": 2875,
+      "direct_call_sites": 39,
+      "direct_call_targets": [
+        "01:D850",
+        "01:DA41",
+        "01:DB2E",
+        "01:DB38",
+        "01:DB79",
+        "01:DBBA",
+        "01:DBFB",
+        "01:DC3C",
+        "01:DD96",
+        "01:DEF0",
+        "01:DF18",
+        "01:E3E4",
+        "01:E414",
+        "01:E56E",
+        "01:E6C8",
+        "01:E6EB"
+      ],
+      "outside_span_calls": 0,
+      "indirect_calls": 0,
+      "root_return": "M8/X16; balanced RTS; remaining JSL return consumed by native8015 RTL"
+    },
+    "stack": {
+      "maximum_below_helper_idle": 19,
+      "includes": "JSL3 plus PEA2 native RTS/RTL adapter",
+      "peak_pc": "01:DBFB",
+      "ledger": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "path": "adapter; D836 PHX; JSR D850; JSR DA41; DA41 PHX; direction JSR; direction PHX; readiness JSR",
+      "offscreen_including_adapter": 13
+    },
+    "required_preconditions": [
+      "Native-mode entry M8/X16, DB01, DP1800, decimal clear; DP0D word00FF and DP0E word0000",
+      "Renderer scans all actors00..1E, including1D/1E; motion and OAM changes for them are within the audit",
+      "Protected actor00..05/1D..1E motion must initially be zero if unchanged motion is required",
+      "Hidden06..1C cursorbit40 stays set; DA0F decrements one first-nonzero motion byte per actor per call",
+      "D836 does not drain1400 flags; any zero1400 ownership precondition must be checked independently",
+      "Interrupt/NMI/quiet-service guards and noninterference are separate preconditions, not proved by this decoder"
+    ]
+  },
+  "conditional_stack": {
+    "resolver_after_save": 7938,
+    "helper_idle": 7927,
+    "locals": 5,
+    "transient_sum_bytes": 2,
+    "quiet_plus_single_nmi_floor": 7873,
+    "renderer_plus_single_nmi_floor": 7890,
+    "guard_floor": 7848
+  },
+  "quiet_byte_width_proof": "00:88F3 establishesM8 at88FB and retainsM8 for19A0/1686 and JSR9803/9806.9803 jumps9A0C, checking1600 and1620 viaM8 LDA1600,Y;9806 jumps8B00, checking16BD viaM8 LDA16BD. High bytes are not native branch inputs.",
+  "pending_request_source": {
+    "native_entry_RAM_sha256": "beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0",
+    "word180A": "0004",
+    "word18F6": "0041",
+    "bytes10FB10FC": "0000",
+    "source": "Unchanged21:E700 posts request;01:813C..8142 drains delay18F7 before dispatch.01:C0C2..C0D6 and00:9F2A..9FF7 do not clear180A/18F6.01:C0FC clears18F6 after event return;01:814D..815C then clears180A."
+  },
+  "historical_correction": {
+    "old_candidate_sha256": "55a5fc3e31f39d7b70a2bed4913ef1f1bf65cc2d952dced213ef107399ad03fc",
+    "old_model_cases": 93,
+    "old_model_limitation": "180A/18F6 were incorrectly modeled as zero before lookup. The93-case offline pass did not prove valid native-entry admission.",
+    "corrected_input_RAM_sha256": "beccbb20022ce2a3f982674b2e1ff25b762bc9a1b3a0d09bd319c95fc07052d0",
+    "corrected_selected_values": {
+      "1805": "0000",
+      "180A": "0004",
+      "18F6": "0041",
+      "10FB_10FC": "0000"
+    },
+    "old_source_and_artifacts_preserved_privately": true,
+    "native_runs_for_either_helper_version": 0
+  },
+  "observer_preparation": {
+    "entry": {
+      "sha256": "8722a8b23fe97eab2d0c4e569cd8c8a981c9be62c72c4bdbcfbababb42b09087",
+      "syntax_pass": true,
+      "private_source_byte_identical": true,
+      "successful_stop": "21:E4EB/SP1F02/D1200/DB00/A.low1 before CMP and scope writes",
+      "frame_caps": {
+        "preentry": 128,
+        "drain": "M+2",
+        "neutral_return": 128
+      }
+    },
+    "body": {
+      "sha256": "f16ede8c0ed4dfc86cf7d6312933629b8fe58eb3e055d64825fa31a9232140a4",
+      "syntax_pass": true,
+      "private_source_byte_identical": true,
+      "same_saved_drain_boundary_required": true,
+      "ordinary_A": "One acknowledgment only after actual native12 wait at22:CB1F/endCBA7",
+      "frame_caps": {
+        "prefix": 128,
+        "nine_updates": 667,
+        "nine_frames": 669,
+        "tail": 768,
+        "total": 1565
+      }
+    },
+    "capture_helper_sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+    "terminal_capture": "one shared capture in a SNES exec callback",
+    "input_bound": false,
+    "runtime_executed": false,
+    "runtime_receipt_present": false
+  },
+  "dependencies": [
+    {
+      "path": "tools/unit9_magic_return_speaker/run_continuous.py",
+      "git_blob_sha": "098650b939876fb69dcf04614ce275e782fd4c45",
+      "sha256": "85c77e7484c690b306664acb38d47a8d1daa47793dc745e0500f136e237056bd",
+      "verified_url": "https://github.com/nabu1979/rs1-complete/blob/main/tools/unit9_magic_return_speaker/run_continuous.py"
+    },
+    {
+      "path": "tools/unit9_magic_return_speaker/observe_tail.lua",
+      "git_blob_sha": "a005e8f282b101ba598c3c443db3af48e973d1ba",
+      "sha256": "39c2a8fe7de8ab9f8b04e7748886e6e90f51e5c35d739bc2ee30444167dc2292",
+      "verified_url": "https://github.com/nabu1979/rs1-complete/blob/main/tools/unit9_magic_return_speaker/observe_tail.lua"
+    },
+    {
+      "path": "tools/unit9_magic_return_nine/observe.lua",
+      "git_blob_sha": "b4b2f16f39cc89989b7ac41347bbbd8d533f04d0",
+      "sha256": "ff675b9e5400c3950883a6e62cc3ed3e81afa6820c27f115a8e33e5d224bd1a7",
+      "verified_url": "https://github.com/nabu1979/rs1-complete/blob/main/tools/unit9_magic_return_nine/observe.lua"
+    },
+    {
+      "path": "tools/unit9_magic_four_directions/capture.lua",
+      "git_blob_sha": "95c0d2e1d75bedef898348529d99cc8ed7a947d0",
+      "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7",
+      "verified_url": "https://github.com/nabu1979/rs1-complete/blob/main/tools/unit9_magic_four_directions/capture.lua"
+    }
+  ],
+  "portable_changes_only": "Private input locations became explicit CLI paths; body composer now reads verified repository dependencies. Generated ROM,94-case results and both Lua observers are byte-identical to the prepared private versions.",
+  "tools": {
+    "tools/unit9_return_drain_entry/audit_native.py": {
+      "bytes": 10285,
+      "sha256": "abcdf604012f60e59b53499130ec536acf9514ce4128d744dcdfc6eec0a73eb9"
+    },
+    "tools/unit9_return_drain_entry/build.py": {
+      "bytes": 6759,
+      "sha256": "6cca4131183f7acf83d0d12f3c183feda1333970c1346630d665658bd6c2c601"
+    },
+    "tools/unit9_return_drain_entry/check.py": {
+      "bytes": 15029,
+      "sha256": "9fed60228d7406d4fc1fa19602ad521553223060b86cd02b723b34fe9009c115"
+    },
+    "tools/unit9_return_drain_entry/observe_body.lua": {
+      "bytes": 33484,
+      "sha256": "f16ede8c0ed4dfc86cf7d6312933629b8fe58eb3e055d64825fa31a9232140a4"
+    },
+    "tools/unit9_return_drain_entry/observe_entry.lua": {
+      "bytes": 15997,
+      "sha256": "8722a8b23fe97eab2d0c4e569cd8c8a981c9be62c72c4bdbcfbababb42b09087"
+    },
+    "tools/unit9_return_drain_entry/prepare_body.py": {
+      "bytes": 13830,
+      "sha256": "7b91cec5682979031eac62da34919157831228157c1b5efbf22223118a5a62d0"
+    },
+    "tools/unit9_return_drain_entry/prepare_entry.py": {
+      "bytes": 4983,
+      "sha256": "50395585582acbd5a040626881ad0cbab167dcf0bf8b3e90df36c7027e38164f"
+    }
+  },
+  "commands": {
+    "build": "build.py --base BASE_ROM --out BUILD_DIR",
+    "check": "check.py --base BASE_ROM --native-entry-ram PINNED_NPC_CALL_RAM --output CHECK_JSON",
+    "native_source_audit": "audit_native.py --rom CANDIDATE_ROM",
+    "entry_prepare_only": "prepare_entry.py --base BASE_ROM --rom CANDIDATE_ROM --capture CAPTURE_LUA [--state STATE --ram RAM --cpu CPU_JSON --out OUT --state-sha256 SHA --ram-sha256 SHA]",
+    "body_prepare_only": "prepare_body.py --base BASE_ROM --rom CANDIDATE_ROM --capture CAPTURE_LUA --source-root REPOSITORY [--drain-run DRAIN_DIR --out OUT --nine-build NINE_BUILD_JSON --tail-build TAIL_BUILD_JSON]"
+  },
+  "limits": [
+    "No native drain or return-body execution receipt exists. No native PASS or complete-story claim.",
+    "Native calls in the94-case instruction checker are explicit source models. Hardware interrupts, rendering, audio, actual map travel and neutral field restoration require runtime validation.",
+    "Entry and body observers are prepared and syntax-checked; binding requires the actual same-ROM native contact and then successful helper-return capture.",
+    "Existing source contracts and unrelated native delegation remain unchanged. Unit10 and stable adoption are outside this preparation."
+  ]
+}

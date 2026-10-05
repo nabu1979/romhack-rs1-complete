@@ -401,3 +401,18 @@ Unit9の必須ACは承認済み計画の「実入口から会話/条件/flag/戦
 船不可視の原因も原版sourceで確定した。01:ECB6..ECD1は入口1009==船入口1015、またはmap資源15E6==船所属11B2でbit40を解除する。現056F≠06E5、ED10≠DC67の両方が不一致。11B2=DC67は最初の承諾後stateから存在し、全12区間で保持されているため、今回の通常歩行が壊した値ではない。raw map1000差は表示判定の原因ではない。
 
 旧endpoint比較のboat recordは1015..1018の4byteだけで、11B2の2byteを含まなかった。整合参照は既存の通常離船clear_green_landで、原版の乗船中map更新01:BD6E..BD95により船入口/位置と11B2=ED10が揃う。元B8=2Dの人工setup来歴は保持する。現在の連鎖を途中補正せず、この試験は海岸までの伝播確認で停止。次は承諾前に全6byteをこの正常上陸資料へ整合させる明示setup一回の別試験とし、以後は同state通常操作で確認する方針を親へ提示し、継続範囲として確認した。新入力・局所drain helperの安全性と有限ACが揃うまでは実走しない。完全な自然story、回収完了、stable採用とはしない。
+
+
+### 2026-10-05 UTC：整合した別入力で船描画まで確認、追尾敵への対応を変更
+
+局所drain候補ROM `0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393`を用いた別試験を開始。現4a77の承諾前field_readyから、実行中code/slot/live stack不変を確認して復元し、開始時だけ船6byteを通常上陸資料へ整合（実差11B2/B3の2byte）。以後の10区間は同ROM・直前MSS/RAMからの通常操作で、追加setup0。承諾は1385f/診断0、337起床・344退出・八石消去・B8/B9=10→20・scope閉鎖を確認した。トンネル/階段の原版移動で11B2=ED10を保持し、船C0→80、海岸で実際の船描画まで確認。元の12区間は上書きしていない。
+
+05_exit_drainの未初期化読出し3422件、08_escape_pendingの21535件は未解決として保持。04の056F/0F41停止は観測条件がdelay高byteを狭く扱った境界で、同じ保存点から無入力継続した。逃走2回は原版action7D/一回Aとcleanup後field2fで保存し、同じ追尾敵が短い迂回中に再接触した。現在22:2F/HP83、B8/B9=20・空袋・船所属ED10・scope0。船接触/new helper/回収/港帰還はまだ未実行。保存証拠checkerは連鎖と初期差分だけを検査し、全経路replayerや診断0の総合PASSではない。
+
+本人から「敵シンボルはこちらが逃走しても残る」「戦って勝利するほうがいい」「ステータスや武器をMAXにして戦ったら」と回答（Slack1791243343.455959）。以後は元stateを保持した別の明示戦闘強化fixtureを作る方針。必要なHP/物理能力/原版武器の有効範囲をsourceで確認し、最小強化から通常操作で倒す。敵HP/勝利flag/進行/B8B9/DS袋/船を直接変えず、原版の戦闘回数/報酬等の自然変化を記録する。まだ強化書換え/勝利実走は行っていない。無改変自然storyと呼ばず、Unit9全体PASS/Unit10/stable採用は保留。
+
+### 回収drainの局所実装はofflineまで
+
+scope設定前21:E473へcaller139/147byte、既存FF域21:DA96へhelper357/362byteを配置。元bit40の23bit bitmap3byte＋予算2byteをCPU stackへ退避し、新NPC命令を止めて原版D836の補間DECだけを最大M回行う。Mは実入口の各actor4byte合計の最大（0..1020）。失敗時は元cursorを復元してscope未設定の中立00FFへ戻し、未返却の0072帰港へ委譲しない。common hook/恒久RAM/原版code変更0（checksumのみ更新）、旧全静止guardは残す。
+
+生成命令列94例・native描画sourceの有限CFG/stack・normal/-O一致を確認。旧93例のzero-requestモデルは正規lookupの180A=0004/18F6=0041に適合しておらず、未実行履歴として保存して訂正した。native call/割込みはofflineモデルとsource前提であり、実機PASSではない。真正接触→helper_returnの一度capture、そこから同ROMの九鳥/86/一回九石/話者/0072へ継続するobserverを準備済み、実input未bind。正本は `UNIT9_MAGIC_RETURN_DRAIN_ENTRY_2026-10-05.json` と `UNIT9_PREPARED_NATIVE_RETURN_2026-10-05.json`、sourceはtools/unit9_return_drain_entry/と保存checker。

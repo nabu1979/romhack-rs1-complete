@@ -697,3 +697,14 @@ NATIVE_RETURN_TUNNEL証拠の12区間は現4a77…のfront/finalから連続す�
 原版setter01:BD6E..BD95は乗物BFのlow nibble非0のmap更新で、資源15E6を11AE+2×(vehicle−1)、入口/位置を100D+4×(vehicle−1)へ記録。boat3なら11B2と1015..1018の計6byteが契約となる。旧「17項目endpoint」の実比較keysは16個、boat_recordは4byteのみで11B2を含まず、この不足を今回特定した。正常上陸参照clear_green_landは普通Aで離船したBF0/hero1F:30、boat1D:30/入口06E5/所属ED10だが、元の人工B8=2D設定を保持する。旧ROMのstateを未検証で現ROMへ直接loadしない。
 
 現連鎖の途中修正は行わず、承諾前の全6byte明示setupから別試験を構成する方針。既存source・新入力来歴・drain helper安全性と有限ACを先に閉じる。船接触・回収・港帰還は未実行で、完全自然storyやstable採用へ昇格しない。保存state/画像/入力来歴はprivate、repoは選択証拠とcheckerのみ。Unit10境界は不変。
+
+
+## 2026-10-05：scope前の原版補間drain候補と別の承諾後帰路
+
+候補0f11ff96…は既存private領域だけの局所変更。scope/slot設定前にSP1F02/D1200/DB00・quiet/NMI/IRQ前提と正規pending0004/0041を検査し、actor06..1Cのbit40だけを3byte bitmapへ記録してOR40。原版D836のhidden経路で、既に開始した補間の4byteのうち最初の非0を一回ずつDECする。新command C38D/EF27は呼ばず、座標/status/queue等を変えない。最大Mはactor別の4byte合計maxで1020以下。成功時のみ従来scope設定へ、失敗時はcursorを復元して中立00FFへ戻り、石を返さず帰港しない。1400の非0は待って消えるcounterとは扱わず、取得前に拒否する。
+
+実長はhelper357/362、caller139/147。追加局所frame5byte、sum用一時2byteはnative call前にpop。既存quiet source36byte＋単一NMI18byteという条件下のfloorは1EC1、可視boatを含むD836 CFGの最大19byte＋NMIでは1ED2（既存guard1EA8より上）。source closureと観測時の最大値を無条件の全経路保証にしない。94例の実生成命令検査はnative callをsourceモデルへ置換したoffline結果。旧93例の0 pending条件は正規native0072に適合しないため保存/訂正し、旧候補は未実行。
+
+別帰路試験は4a77の承諾前stateをcode/slot/live stack互換確認後に現候補で復元し、最初だけ船6byteを明示設定（実差2byte）。通常承諾1385f・337起床/344退出/八石消去・B8=2・scope0が診断0で完了。後続の通常トンネル/階段/海岸で11B2=ED10と船の実描画を確認した。10保存区間は後続書換え0、05の3422診断/08の21535診断/04の観測STOPを残す。原版逃走2回後の22:2Fで追尾敵への対処を確認し、船接触前で停止。本人の戦闘強化提案を受け、別fixtureで合法範囲のHP/物理能力/武器のみを補って通常勝利へ進む設計を調査中であり、現時点の強化書込/勝利実走0。敵HP/結果flagやDS/進行/船の直接変更は禁止、自然battlecount/報酬は区別して記録する。
+
+公開source7本と単一drain evidenceはprivate pathをCLIへ移したもので、生成ROM/94例結果/entry-body Luaは準備版と一致。新helperとbodyのnative実行receiptはまだ無く、成功した承諾/帰路をhelper検証へ外挿しない。保存帰路checkerはリプレイ本体ではない。stable不変、Unit10別途承認。
