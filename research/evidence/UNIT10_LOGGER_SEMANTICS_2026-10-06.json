@@ -1,0 +1,185 @@
+{
+  "status": "PINNED_LOGGER_SEMANTICS_CURRENT_CAUSE_UNPROVED",
+  "date": "2026-10-06",
+  "scope": "Static inspection of pinned core and saved artifacts only; no new emulator run, core/ROM/state modification, installation or Git write.",
+  "core_sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+  "source_binary_distinction": "Functions and relocations were checked in the pinned ELF. Upstream master source is explanatory corroboration only; no source commit/build provenance or whole-source equivalence is claimed. Program headers remain readable despite the existing out-of-file section-header table.",
+  "static_spans": [
+    {
+      "offset": "0xdb1fb2",
+      "length": 19,
+      "sha256": "9c889a862a19cea712a2c7131dfb0396359c591e0d28693a43fd2a4616ca509e",
+      "meaning": "constructor: unsigned masterClock <=999 enables object+0x890"
+    },
+    {
+      "offset": "0xdb2593",
+      "length": 24,
+      "sha256": "bc7ccd267555bda0d2708a21f7284b6885976fcae5075ec913e758703f126db9",
+      "meaning": "read: enable gate and WriteStamp==0 tests"
+    },
+    {
+      "offset": "0xdb25cd",
+      "length": 27,
+      "sha256": "60ebff0a6e5fd03971cc10bdd2bd97100652e5c32a2be397e929a00ff55697c9",
+      "meaning": "read: ReadStamp==0 selects FirstUninitRead=1; otherwise UninitRead=2"
+    },
+    {
+      "offset": "0xdb25e8",
+      "length": 28,
+      "sha256": "8de95e0a3ac5722423e20f5cdf92bedb9a4fa4319610e06e21ccbcda45f6fbfc",
+      "meaning": "read: record master clock and increment read count"
+    },
+    {
+      "offset": "0xdb2881",
+      "length": 29,
+      "sha256": "eb5eb8a23893d324afdca871d0ca12af5089566fb4aa55e6486a427ebbae995c",
+      "meaning": "write: record WriteStamp and increment write count"
+    },
+    {
+      "offset": "0xbae550",
+      "length": 26,
+      "sha256": "da665a5ea4328163d76176368478bd13635ae98faeda298765a85bd171f789a7",
+      "meaning": "CPU read: only result==1 enters warning construction"
+    },
+    {
+      "offset": "0xdb21a0",
+      "length": 16,
+      "sha256": "609a9b9d9b1a2eba813ae466ebacad62f3bbc545c953761fdb50e4c81177c1c2",
+      "meaning": "reset: memset counter vectors to zero"
+    },
+    {
+      "offset": "0xdb21e5",
+      "length": 19,
+      "sha256": "f37b78759a3fd938bab633a871b4e0ccda4f05847dedddbf6fb73a0c6f031a73",
+      "meaning": "reset: recompute masterClock <=999 gate"
+    },
+    {
+      "offset": "0xda2b08",
+      "length": 9,
+      "sha256": "c418c7b72aa62f4ce8b8849d1cae88c21164cb6e68c22c050577abd0666809e5",
+      "meaning": "logger: in-memory list size >999 triggers oldest-entry removal; stdout still emitted"
+    }
+  ],
+  "resolved_calls": [
+    {
+      "site": "0xdb1f9e",
+      "plt": "0x8ef440",
+      "got": "0x144a420",
+      "symbol": "_ZN8Debugger10GetConsoleEv"
+    },
+    {
+      "site": "0xdb25b4",
+      "plt": "0x8b0070",
+      "got": "0x142aa38",
+      "symbol": "_ZN14DebugUtilities13IsVolatileRamE10MemoryType"
+    },
+    {
+      "site": "0xbae545",
+      "plt": "0x8f48b0",
+      "got": "0x144ce58",
+      "symbol": "_ZN19MemoryAccessCounter17ProcessMemoryReadILh1EEE10ReadResultR11AddressInfom"
+    },
+    {
+      "site": "0xbae615",
+      "plt": "0x8f6950",
+      "got": "0x144dea8",
+      "symbol": "_ZN8Debugger3LogENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+    },
+    {
+      "site": "0xdb9a00",
+      "plt": "0x8f3fc0",
+      "got": "0x144c9e0",
+      "symbol": "_ZN16SaveStateManager9LoadStateERSi"
+    },
+    {
+      "site": "0x10a40a8",
+      "plt": "0x8b9530",
+      "got": "0x142f498",
+      "symbol": "_ZN8Emulator12ProcessEventE9EventTypeSt8optionalI7CpuTypeE"
+    },
+    {
+      "site": "0xda0dcb",
+      "plt": "0x9037d0",
+      "got": "0x14545e8",
+      "symbol": "_ZN19MemoryAccessCounter11ResetCountsEv"
+    },
+    {
+      "site": "0xda5101",
+      "plt": "0x8dd790",
+      "got": "0x14415c8",
+      "symbol": "_ZN12SnesDebugger11ProcessReadEjh19MemoryOperationType"
+    },
+    {
+      "site": "0xda5136",
+      "plt": "0x8c81c0",
+      "got": "0x1436ae0",
+      "symbol": "_ZN8Debugger14ProcessScriptsIL7CpuType0EhEEvjRT0_19MemoryOperationType"
+    }
+  ],
+  "master_clock_vtable": {
+    "slot": "0x13e8b60",
+    "target": "0xbd687e",
+    "symbol": "_ZN11SnesConsole14GetMasterClockEv"
+  },
+  "semantics": [
+    "Counters are indexed by physical AddressInfo memory type and offset. The printed address is the 24-bit CPU-bus address, so aliases share suppression metadata.",
+    "For SNES non-exec reads, enabled gate AND zero WriteStamp AND volatile RAM produces an uninitialized result. Zero prior ReadStamp selects FirstUninitRead; the read always updates ReadStamp/read count.",
+    "Only FirstUninitRead is logged. Repeated reads remain classified uninitialized until a recorded write, but produce no repeated line. Reset/new counter lifetime and the zero-clock stamp sentinel are qualifications to one-warning-per-byte shorthand.",
+    "Warning emission precedes the separate debugger-enabled/BreakOnUninitRead branch. Disabling the break preference alone is not the warning criterion.",
+    "LuaApi::LoadSavestate calls stream LoadState, which restores emulated console state without restoring debugger access-counter history or invoking the filepath StateLoaded counter reset. Existing counter history/gate can therefore survive a Lua load.",
+    "Filepath LoadState sends EventType::StateLoaded. Debugger::ProcessEvent invokes ResetCounts, clearing counts/stamps and recomputing the gate from the restored clock. A late-clock reset disables detection and is not a clean-execution result.",
+    "SnesDebugger read processing occurs before Lua read callbacks in the ordinary SNES path; a counter sampled inside a read callback already includes that read. DMA and dummy reads can use the same warning path; a CPU PC alone does not establish the issuing instruction.",
+    "Debugger::Log retains a bounded in-memory list (1000 entries) but emits every passed warning to stdout. Its list limit does not explain the 8075 stdout lines."
+  ],
+  "current_use": {
+    "observer": "held-A-tail/observe.lua:147",
+    "load_api": "emu.loadSavestate(bytes)",
+    "restore_verification": "The existing observer checks full WRAM and CPU immediately afterward (lines 148-151). No access-counter/gate capture is present there."
+  },
+  "stdout": {
+    "artifact": "held-A-tail/stdout.log",
+    "sha256": "e68b1f0969aa116483172290658c535dba2642fe94795f1542cbea117b8c5e7d",
+    "raw_count": 8075,
+    "unique_bus_addresses": 8075,
+    "other_lines": 0,
+    "limits": "No clock, PC, value, operation type or write provenance in these lines; raw/unique agreement does not establish harmlessness or total read count."
+  },
+  "historical": {
+    "aggregate": "rs1-sheraha-diagnostic/diagnostic_evidence.json",
+    "aggregate_sha256": "cbf83a6ebc3edfbe66e926ea638157a0d16e4133133cd372ce5061986ec6d716",
+    "cases": [
+      "traced_target_2",
+      "traced_predecessor_2"
+    ],
+    "sample_counter_sha256": "0ae4fc8f0f1c1eb267359c89bb29ec77b43f6996f177220ee37bdf61aeee3994",
+    "sample_entries_per_case": 48,
+    "sample_addresses": 12,
+    "counter_kinds": [
+      "readCount",
+      "writeCount",
+      "lastReadClock",
+      "lastWriteClock"
+    ],
+    "all_sampled_values_zero_and_equal_before_after_load": true,
+    "boot_callback_masterClock": 306910,
+    "restored_masterClock": 511746086,
+    "limits": "Historical FF11 mismatch experiment only. These are 12 sampled addresses, not all RAM. The boot callback runs after counter construction; neither constructor/reset clock nor private gate was captured. Historical game-state equality and zero-diagnostic reruns do not prove the cause of the current 8075 warnings."
+  },
+  "distinguishing_measurement": [
+    "For any separately authorized bounded run, capture RAM/CPU/clock and physical read/write counts/stamps immediately before and after Lua load; mark load, phase boundaries and stop request. Preserve stdout and hashes.",
+    "Capture the detector gate at the relevant time using a verified read-only host observation if available. Ordinary Lua counters do not expose object+0x890. A late first callback clock cannot recover construction time; any actual warning shows the gate was enabled for that read.",
+    "Associate first warnings with physical address/value, read/write history, CPU context and actual operation type. Plain Lua read callbacks do not distinguish CPU/dummy/DMA, and their counters are post-read.",
+    "To attribute a particular warning to lost history, establish a native write / nonzero WriteStamp before the source save, then show identical restored bytes with missing stamp and the corresponding read. Zero stamps around load alone do not prove the saved bytes were originally initialized. Continuous versus resumed execution can supply this comparison only with matched state and approved scope."
+  ],
+  "current_cause_proved": false,
+  "all_warnings_harmless": false,
+  "upstream_reference_urls": [
+    "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/MemoryAccessCounter.cpp",
+    "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/SNES/Debugger/SnesDebugger.cpp",
+    "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/LuaApi.cpp",
+    "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Shared/SaveStateManager.cpp",
+    "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Debugger/Debugger.cpp",
+    "https://raw.githubusercontent.com/SourMesen/Mesen2/master/Core/Shared/Emulator.cpp"
+  ],
+  "checker_scope": "Validates pinned core/spans/call relocations/vtable, exact stdout count+unique identity and the saved 48-counter observations. Semantic interpretation is the bounded static review above; the checker is not emulator replay or formal whole-program verification."
+}

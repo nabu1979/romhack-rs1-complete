@@ -1,0 +1,549 @@
+{
+  "diagnostic": {
+    "additional_input_pulses": 0,
+    "counter_timing": "First-read counters are post-SnesDebugger ProcessRead; before/after-load are independent snapshots.",
+    "dma_hdma_enable_events": [
+      {
+        "detail": "register=00420B mask=40 ch=6 mode=00 dest=2104 source=001A00 count_or_indirect=0220 indirect_bank=FF table=FFFF lines=FF",
+        "event": "FIRST_DMA_ENABLE_CONFIG",
+        "master_clock": 3900600786,
+        "observed_pc": "0084CE"
+      },
+      {
+        "detail": "register=00420B mask=80 ch=7 mode=01 dest=2118 source=7F0B48 count_or_indirect=0800 indirect_bank=7F table=3B58 lines=00",
+        "event": "FIRST_DMA_ENABLE_CONFIG",
+        "master_clock": 3900605926,
+        "observed_pc": "00855E"
+      },
+      {
+        "detail": "register=00420C mask=03 ch=0 mode=41 dest=2126 source=7F0000 count_or_indirect=0000 indirect_bank=7F table=0009 lines=00",
+        "event": "FIRST_HDMA_ENABLE_CONFIG",
+        "master_clock": 3900623104,
+        "observed_pc": "008614"
+      },
+      {
+        "detail": "register=00420C mask=03 ch=1 mode=43 dest=2111 source=7F0200 count_or_indirect=0000 indirect_bank=7F table=0208 lines=00",
+        "event": "FIRST_HDMA_ENABLE_CONFIG",
+        "master_clock": 3900623104,
+        "observed_pc": "008614"
+      },
+      {
+        "detail": "register=00420B mask=80 ch=7 mode=01 dest=2118 source=7F1B48 count_or_indirect=0800 indirect_bank=7F table=3B58 lines=00",
+        "event": "FIRST_DMA_ENABLE_CONFIG",
+        "master_clock": 3900963308,
+        "observed_pc": "00855E"
+      },
+      {
+        "detail": "register=00420B mask=80 ch=7 mode=01 dest=2118 source=7F1348 count_or_indirect=0800 indirect_bank=7F table=3B58 lines=00",
+        "event": "FIRST_DMA_ENABLE_CONFIG",
+        "master_clock": 4041765504,
+        "observed_pc": "00855E"
+      },
+      {
+        "detail": "register=00420B mask=80 ch=7 mode=01 dest=2118 source=7F2348 count_or_indirect=0800 indirect_bank=7F table=3B58 lines=00",
+        "event": "FIRST_DMA_ENABLE_CONFIG",
+        "master_clock": 4042122892,
+        "observed_pc": "00855E"
+      }
+    ],
+    "first_reads": [
+      {
+        "A": "0180",
+        "D": "1200",
+        "DB": "00",
+        "P": "A1",
+        "SP": "1F06",
+        "X": "0000",
+        "Y": "0000",
+        "additional_frame": "0",
+        "callback_address": "001F06",
+        "callback_value": "02",
+        "master_clock": "3900252534",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "00DD21",
+        "physical_offset": "01F06",
+        "sequence": "13",
+        "tail_frame": "16"
+      },
+      {
+        "A": "0001",
+        "D": "1200",
+        "DB": "00",
+        "P": "20",
+        "SP": "1EF8",
+        "X": "00D6",
+        "Y": "0020",
+        "additional_frame": "0",
+        "callback_address": "7F0000",
+        "callback_value": "E4",
+        "master_clock": "3900292572",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "00893B",
+        "physical_offset": "10000",
+        "sequence": "22",
+        "tail_frame": "16"
+      },
+      {
+        "A": "0001",
+        "D": "1200",
+        "DB": "00",
+        "P": "20",
+        "SP": "1EF8",
+        "X": "00D6",
+        "Y": "0020",
+        "additional_frame": "0",
+        "callback_address": "7F0200",
+        "callback_value": "E4",
+        "master_clock": "3900292596",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "00893B",
+        "physical_offset": "10200",
+        "sequence": "25",
+        "tail_frame": "16"
+      },
+      {
+        "A": "0001",
+        "D": "1200",
+        "DB": "00",
+        "P": "20",
+        "SP": "1EF8",
+        "X": "00D6",
+        "Y": "0020",
+        "additional_frame": "0",
+        "callback_address": "7F0010",
+        "callback_value": "FF",
+        "master_clock": "3900293652",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "00893B",
+        "physical_offset": "10010",
+        "sequence": "28",
+        "tail_frame": "16"
+      },
+      {
+        "A": "0040",
+        "D": "1200",
+        "DB": "00",
+        "P": "24",
+        "SP": "1EE8",
+        "X": "0220",
+        "Y": "0020",
+        "additional_frame": "1",
+        "callback_address": "001A00",
+        "callback_value": "F0",
+        "master_clock": "3900600820",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "0084CF",
+        "physical_offset": "01A00",
+        "sequence": "32",
+        "tail_frame": "17"
+      },
+      {
+        "A": "0080",
+        "D": "1200",
+        "DB": "00",
+        "P": "A4",
+        "SP": "1EE8",
+        "X": "5000",
+        "Y": "0020",
+        "additional_frame": "1",
+        "callback_address": "7F0B48",
+        "callback_value": "FF",
+        "master_clock": "3900605956",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "00855F",
+        "physical_offset": "10B48",
+        "sequence": "37",
+        "tail_frame": "17"
+      },
+      {
+        "A": "0080",
+        "D": "1200",
+        "DB": "00",
+        "P": "A4",
+        "SP": "1EE8",
+        "X": "5800",
+        "Y": "0020",
+        "additional_frame": "2",
+        "callback_address": "7F1B48",
+        "callback_value": "FF",
+        "master_clock": "3900963340",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "00855F",
+        "physical_offset": "11B48",
+        "sequence": "46",
+        "tail_frame": "18"
+      },
+      {
+        "A": "FF00",
+        "D": "1200",
+        "DB": "00",
+        "P": "22",
+        "SP": "1EFA",
+        "X": "0000",
+        "Y": "0000",
+        "additional_frame": "271",
+        "callback_address": "7FFF00",
+        "callback_value": "00",
+        "master_clock": "3997120422",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "208215",
+        "physical_offset": "1FF00",
+        "sequence": "49",
+        "tail_frame": "287"
+      },
+      {
+        "A": "FF00",
+        "D": "1800",
+        "DB": "01",
+        "P": "A0",
+        "SP": "1EF5",
+        "X": "0800",
+        "Y": "A800",
+        "additional_frame": "301",
+        "callback_address": "7FA800",
+        "callback_value": "00",
+        "master_clock": "4007923272",
+        "metadata_timing": "POST_SNESDEBUGGER_PROCESSREAD",
+        "observed_cpu_pc": "01D17C",
+        "physical_offset": "1A800",
+        "sequence": "61",
+        "tail_frame": "317"
+      }
+    ],
+    "frames": 405,
+    "game_writes": 0,
+    "hashes": {
+      "after_load.state.tsv": "d805bb07169dfb97ec7bf50adf51390d6f72480e3cf11db11f99eab750cfd211",
+      "before_load.state.tsv": "3287f68491d95b3e1334c0b28e02ca82bfb65e8ddef70e7eededfa62b0669245",
+      "before_upload.mss": "85f2a93253b6061d5aff8699a8ec1f32e961e7e77e5d63090c3e7cfd6febfd6d",
+      "before_upload.ram": "db3bbb20e44c263561a4358aeac3f9a26aa6d4c079f5d0d8b9b8cd5f49d8fd0f",
+      "before_upload.state.tsv": "863a16eb712802055c16ac63609d0c745070cb99c64e4015c31238370ea13d90",
+      "counters.tsv": "56d5439f6fc17708b6fce106c27c68298b738a1db689609e71400952d09f3cc6",
+      "diagnostic.lua": "10b8d3e08d2a30b79f4fcb1068b662367d3ae7e0604b82294c0ca451314a6a30",
+      "diagnostic_events.tsv": "8042c1423a29c01389db90f3ee9ca9aeab194b6b457873f46fb35067429e55aa",
+      "final.ram": "81db07b5872c674e78789c2d2447d4cbbc9325346d9386cbc80abc154cd3e98b",
+      "final.state.tsv": "92bd2079deec9cc17b10ba565327b99558bc8c2934cd6f7a0c8c22614fcd1c32",
+      "first_reads.tsv": "302ccab4f9e0c6bd3107f103871b41a742d49a9f7ca3c16a104926fac8f0d588",
+      "job.lua": "81be1d05a330ad67a7670769eb256df393e51806053d58c24d044ca229108836",
+      "observe.lua": "eb7f588059fdb80c7db56c286eda097a11a5d01f25c52314fbd00f95e38fc87a",
+      "preflight.json": "3f417128cd2e830747c9b0e4b503fa8a2d689d5c86e19b54edbfbe07def919a1",
+      "result.json": "c38d5a6828edd7fcc12601f1fc1ffb6a216f3dfed8aa03776f24bd2bc95189a8",
+      "runtime.json": "161b4a6f861ff32c4e14ad6a67604db8702273c0ec849969bdaeda0725954a43"
+    },
+    "inputs": {
+      "capture_helper": {
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "compatibility_receipt": {
+        "sha256": "f5ee732bc250056b3c7276d211cf183ff67c49666cf98d74b3220d3b1c36b69c"
+      },
+      "core": {
+        "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+      },
+      "cpu": {
+        "sha256": "678623744b3eed17a47649379bc78bd2ed87476664b657f7a7be07b133860f35"
+      },
+      "prefix_receipt": {
+        "sha256": "ae81fc4d70c807785f7ecccbc352b7671e44ae601dc8d8f6c2619e356e9fa109"
+      },
+      "ram": {
+        "sha256": "333d670ea2ab5c0d1cff39c5cd71d392e259f8c557e3693138ce00ce05b54427"
+      },
+      "rom": {
+        "sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0"
+      },
+      "runner": {
+        "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "source_job": {
+        "sha256": "231cbbe65ffa466f6f62f49e2ec4a8806f435ea2f4920572163e86efee64107d"
+      },
+      "source_observer": {
+        "sha256": "21949c8f604b8a3b38593049b9a40dafb592c9dcdba9ad3347c3f3da8a9f7026"
+      },
+      "state": {
+        "sha256": "6c8e00da0a34003918b40574b2b7e5d1fb8e6dc81a6d86c30657512e9bd35b99"
+      },
+      "stop_receipt": {
+        "sha256": "fffb5005ba7dd32b3e075060022b6bc72609596328787680e3922b8ea551fa12"
+      }
+    },
+    "limits": {
+      "preceding_prefix_frames": 516,
+      "preceding_tail_frames": 16,
+      "preceding_total_frames": 532,
+      "process_seconds": 190,
+      "remaining_tail_frames": 752,
+      "remaining_total_frames": 1033,
+      "runner_seconds": 180,
+      "tail_total_cap": 768,
+      "total_frame_cap": 1565
+    },
+    "observed_diagnostics": 0,
+    "old_endpoint_ram_equal": true,
+    "old_endpoint_state_oam_three_images_equal": true,
+    "prior_diagnostics": 8075,
+    "result": "FAIL_NATIVE_RECONSTRUCTION_AUDIO"
+  },
+  "limits": [
+    "Only the saved D169 native upload and its observed 1980=08 NMI closure were compared under the two ROM sizes.",
+    "Four bytes had observed positive write history at capture; both fresh-runtime restores preserved game values while the four exposed counter fields remained zero; no counter reset by Lua load is claimed. The private detector-enable flag was not directly sampled; this does not prove the cause or harmlessness of every old warning.",
+    "A800 had no observed prior writes at capture. Its initialization is not proved. Both ROMs read its saved value through the identical native upload.",
+    "The old 8075 diagnostics were not reproduced by the one instrumented continuation or the two short comparisons. Their original logs and observer failures remain; no global diagnostic resolution or zero-warning story is claimed.",
+    "The broader story retains its explicit boat setup, strengthened fixture and local ROM switch. This evidence does not change those limits."
+  ],
+  "metadata_witnesses": {
+    "01A00": {
+      "both_restores": {
+        "lastReadClock": 0,
+        "lastWriteClock": 0,
+        "readCount": 0,
+        "writeCount": 0
+      },
+      "source": {
+        "lastReadClock": 4007453276,
+        "lastWriteClock": 4000335072,
+        "readCount": 300,
+        "writeCount": 22
+      },
+      "value_hex": "F0"
+    },
+    "01F06": {
+      "both_restores": {
+        "lastReadClock": 0,
+        "lastWriteClock": 0,
+        "readCount": 0,
+        "writeCount": 0
+      },
+      "source": {
+        "lastReadClock": 4006388846,
+        "lastWriteClock": 4006400074,
+        "readCount": 286,
+        "writeCount": 286
+      },
+      "value_hex": "20"
+    },
+    "10B48": {
+      "both_restores": {
+        "lastReadClock": 0,
+        "lastWriteClock": 0,
+        "readCount": 0,
+        "writeCount": 0
+      },
+      "source": {
+        "lastReadClock": 3996737436,
+        "lastWriteClock": 3996416890,
+        "readCount": 14,
+        "writeCount": 3
+      },
+      "value_hex": "FF"
+    },
+    "11B48": {
+      "both_restores": {
+        "lastReadClock": 0,
+        "lastWriteClock": 0,
+        "readCount": 0,
+        "writeCount": 0
+      },
+      "source": {
+        "lastReadClock": 3997094788,
+        "lastWriteClock": 3996533704,
+        "readCount": 14,
+        "writeCount": 3
+      },
+      "value_hex": "FF"
+    }
+  },
+  "portable_sources": {
+    "check.py": "0c66b036a9aef32918b21485b5eb705d006d67014a1836b9b4b61ec7400259ce",
+    "diagnostic.lua": "10b8d3e08d2a30b79f4fcb1068b662367d3ae7e0604b82294c0ca451314a6a30",
+    "prepare.py": "dbbe06084a7079051991df5b3e9512e7d0da9df81bf66f097ac26a35e7245f1a",
+    "run.py": "231f0f0e8a4cc6b79ebd6c6e2ae62d5e9cef63184f4f87994041568250467056",
+    "upload_pair.lua": "573b29da79d964f5f1955d4024619c9c7121d066f3f2cf3e61f7720683ec07ef"
+  },
+  "schema": "unit10-return-read-comparison-v1",
+  "short_pair": {
+    "after_load_counter_value_records_equal": true,
+    "cases": {
+      "candidate": {
+        "diagnostics": 0,
+        "hashes": {
+          "after_load.ram": "db3bbb20e44c263561a4358aeac3f9a26aa6d4c079f5d0d8b9b8cd5f49d8fd0f",
+          "after_load.state.tsv": "d7e1b2754df7e5fa895d8dcfc81370ae86963849306a9a036605e7d64f2593bc",
+          "after_load.vram": "60429cc3399f51b24939487586fa624940053e83ce48564013347941732d89da",
+          "before_load.state.tsv": "d8deb40c0e3c79835cc6b99061b3cffe64d82e45c911b8761bee87ee3e1e4508",
+          "counters.tsv": "7e84e743f1d08f5ec976e2e2e1d90fc56ce90a490b21ffca286def9a0b40a778",
+          "events.tsv": "6e606230d7d59ade5f277c62eeb7beaf63573a6c6eb5fdea478a1eea521cc523",
+          "final.ram": "122a628f4efbfd8543bfdf3caad7be276fdfc4a2f226a39b248fd16de1ad42da",
+          "final.state.tsv": "11c54863f4a242e29d081689916202671c8d872727ea2e26ac2cee8b8823bdf3",
+          "final.vram": "23e666489bcde13fd1e011e375712e09e013f646fbd9a04ba4ef643c679eaeff",
+          "job.lua": "3579536662d8e76015279c7bd39744908708a66d4a126dbf88416d9bd4aff053",
+          "preflight.json": "e75554fb9f58abe7d073108926b2778af6e98c44b2bccdd1660b3eebe206c356",
+          "reads.bin": "709354299aba70ae5723a8f3da4302fc10f85227693d7b0b494cf06e8ef8496b",
+          "result.json": "38f72f999a16b2a092eb6d9c194f1b71682113c82c407152a63aee8faa33dd36",
+          "runtime.json": "bf61ea647676ce19feed94a9fa5e7ebef35d29ea10b39b1cd4eded9d6cb806fe"
+        },
+        "inputs": {
+          "capture_helper": {
+            "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+          },
+          "core": {
+            "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+          },
+          "ram": {
+            "sha256": "db3bbb20e44c263561a4358aeac3f9a26aa6d4c079f5d0d8b9b8cd5f49d8fd0f"
+          },
+          "rom": {
+            "bytes": 2097152,
+            "sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0"
+          },
+          "runner": {
+            "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "state": {
+            "sha256": "85f2a93253b6061d5aff8699a8ec1f32e961e7e77e5d63090c3e7cfd6febfd6d"
+          },
+          "state_tsv": {
+            "sha256": "863a16eb712802055c16ac63609d0c745070cb99c64e4015c31238370ea13d90"
+          }
+        },
+        "limits": {
+          "frames": 8,
+          "process_seconds": 30,
+          "runner_seconds": 25
+        },
+        "master_clock_after": 4007689806,
+        "master_clock_before": 306910,
+        "master_clock_final": 4009533468,
+        "result": {
+          "exec_callbacks": 66069,
+          "first_instruction_reads": 8192,
+          "frames": 5,
+          "game_writes": 0,
+          "input_pulses": 0,
+          "min_stack_write": 7908,
+          "nmi": 5,
+          "reads": 16384,
+          "restore_fields_checked": 334,
+          "result": "PASS_BOUNDED_NATIVE_UPLOAD",
+          "resumed": 5,
+          "rti": 5,
+          "second_instruction_reads": 8192
+        }
+      },
+      "original": {
+        "diagnostics": 0,
+        "hashes": {
+          "after_load.ram": "db3bbb20e44c263561a4358aeac3f9a26aa6d4c079f5d0d8b9b8cd5f49d8fd0f",
+          "after_load.state.tsv": "d7e1b2754df7e5fa895d8dcfc81370ae86963849306a9a036605e7d64f2593bc",
+          "after_load.vram": "60429cc3399f51b24939487586fa624940053e83ce48564013347941732d89da",
+          "before_load.state.tsv": "166f62c6e05795108e6f8222173c18ad6d3100ba0963693644d4756c2617b80d",
+          "counters.tsv": "1983c55d613cc5359c384930a3519aa19372628155d8277f40831e8020ba377b",
+          "events.tsv": "6e606230d7d59ade5f277c62eeb7beaf63573a6c6eb5fdea478a1eea521cc523",
+          "final.ram": "122a628f4efbfd8543bfdf3caad7be276fdfc4a2f226a39b248fd16de1ad42da",
+          "final.state.tsv": "11c54863f4a242e29d081689916202671c8d872727ea2e26ac2cee8b8823bdf3",
+          "final.vram": "23e666489bcde13fd1e011e375712e09e013f646fbd9a04ba4ef643c679eaeff",
+          "job.lua": "8119b5fcd2146a0ee0a468fa0ade9042c060c0d5c4ebd1c9ca969122bee7b684",
+          "preflight.json": "0bedf5f6972c5fe8f26e497b70f7577cb34f81be46aca6a59776e286cfa3120f",
+          "reads.bin": "709354299aba70ae5723a8f3da4302fc10f85227693d7b0b494cf06e8ef8496b",
+          "result.json": "38f72f999a16b2a092eb6d9c194f1b71682113c82c407152a63aee8faa33dd36",
+          "runtime.json": "2c2068211ca531b310b3b372731ea4a93803f426fd420fe09dae2e22d6759bc4"
+        },
+        "inputs": {
+          "capture_helper": {
+            "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+          },
+          "core": {
+            "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+          },
+          "ram": {
+            "sha256": "db3bbb20e44c263561a4358aeac3f9a26aa6d4c079f5d0d8b9b8cd5f49d8fd0f"
+          },
+          "rom": {
+            "bytes": 1048576,
+            "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+          },
+          "runner": {
+            "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          },
+          "state": {
+            "sha256": "85f2a93253b6061d5aff8699a8ec1f32e961e7e77e5d63090c3e7cfd6febfd6d"
+          },
+          "state_tsv": {
+            "sha256": "863a16eb712802055c16ac63609d0c745070cb99c64e4015c31238370ea13d90"
+          }
+        },
+        "limits": {
+          "frames": 8,
+          "process_seconds": 30,
+          "runner_seconds": 25
+        },
+        "master_clock_after": 4007689806,
+        "master_clock_before": 306910,
+        "master_clock_final": 4009533468,
+        "result": {
+          "exec_callbacks": 66069,
+          "first_instruction_reads": 8192,
+          "frames": 5,
+          "game_writes": 0,
+          "input_pulses": 0,
+          "min_stack_write": 7908,
+          "nmi": 5,
+          "reads": 16384,
+          "restore_fields_checked": 334,
+          "result": "PASS_BOUNDED_NATIVE_UPLOAD",
+          "resumed": 5,
+          "rti": 5,
+          "second_instruction_reads": 8192
+        }
+      }
+    },
+    "counter_boot_values_may_differ": true,
+    "cpu_reader_opcodes": [
+      "01:D178",
+      "01:D180"
+    ],
+    "equal_outputs": {
+      "after_load.ram": {
+        "equal": true,
+        "sha256": "db3bbb20e44c263561a4358aeac3f9a26aa6d4c079f5d0d8b9b8cd5f49d8fd0f"
+      },
+      "after_load.state.tsv": {
+        "equal": true,
+        "sha256": "d7e1b2754df7e5fa895d8dcfc81370ae86963849306a9a036605e7d64f2593bc"
+      },
+      "after_load.vram": {
+        "equal": true,
+        "sha256": "60429cc3399f51b24939487586fa624940053e83ce48564013347941732d89da"
+      },
+      "events.tsv": {
+        "equal": true,
+        "sha256": "6e606230d7d59ade5f277c62eeb7beaf63573a6c6eb5fdea478a1eea521cc523"
+      },
+      "final.ram": {
+        "equal": true,
+        "sha256": "122a628f4efbfd8543bfdf3caad7be276fdfc4a2f226a39b248fd16de1ad42da"
+      },
+      "final.state.tsv": {
+        "equal": true,
+        "sha256": "11c54863f4a242e29d081689916202671c8d872727ea2e26ac2cee8b8823bdf3"
+      },
+      "final.vram": {
+        "equal": true,
+        "sha256": "23e666489bcde13fd1e011e375712e09e013f646fbd9a04ba4ef643c679eaeff"
+      },
+      "reads.bin": {
+        "equal": true,
+        "sha256": "709354299aba70ae5723a8f3da4302fc10f85227693d7b0b494cf06e8ef8496b"
+      }
+    },
+    "explicit_rom_size_compatibility_test": true,
+    "irq_observed": false,
+    "minimum_stack_write_hex": "1EE4",
+    "nmi_entries_rti_and_actual_returns_each": 5,
+    "read_bytes": 16384,
+    "read_range": "7F:A000..DFFF",
+    "seam": "before 01:D169 through before 01:BD35"
+  },
+  "status": "BOUNDED_NATIVE_UPLOAD_EQUIVALENT_DIAGNOSTIC_NONREPRODUCTION_RETAINED"
+}

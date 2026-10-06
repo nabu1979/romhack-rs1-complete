@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "status": "STATIC_READER_CANDIDATES_NOT_RUNTIME_ATTRIBUTION",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "candidate_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+  "mapping": "Unheadered LoROM: file=(bank*0x8000)+(address&0x7fff).",
+  "spans": [
+    {
+      "name": "native_bank7F_clear",
+      "start": "00818A",
+      "end_exclusive": "0081CB",
+      "size": 65,
+      "sha256": "05eca809687e04b0494dcedaad9139e8619680c21344da9ea1d07d7f0d6c06b7"
+    },
+    {
+      "name": "nmi_handler_and_dma",
+      "start": "008488",
+      "end_exclusive": "008652",
+      "size": 458,
+      "sha256": "daecff25bf3de4633f5dc7589fea3f4c14091a17148b6dae646c5af721de7f5e"
+    },
+    {
+      "name": "nmi_controller_helpers",
+      "start": "0082AC",
+      "end_exclusive": "0082EB",
+      "size": 63,
+      "sha256": "d5f6935fb2d64a9ef6b11b0396b920cd519b6c1b0f8a63fae7aaaae6426f4137"
+    },
+    {
+      "name": "native_nmi_vector",
+      "start": "00FFEA",
+      "end_exclusive": "00FFEC",
+      "size": 2,
+      "sha256": "a0e2dabc545362b2eade5ffa3e6af666b3afe587ea1f3647a0163a709179ceca"
+    },
+    {
+      "name": "HDMA_window_config",
+      "start": "00984C",
+      "end_exclusive": "00986D",
+      "size": 33,
+      "sha256": "f559c3a4a12f16f64aaef99979e7ef2d76bce958ccb21b8e414649dd6dc021f8"
+    },
+    {
+      "name": "HDMA_BG3_scroll_config",
+      "start": "008B1F",
+      "end_exclusive": "008B40",
+      "size": 33,
+      "sha256": "84fe371d534f237295eda2edf6ab88a33d982231ad21cd31a20c5480a1fa7429"
+    },
+    {
+      "name": "window_table_init",
+      "start": "009A5E",
+      "end_exclusive": "009AAA",
+      "size": 76,
+      "sha256": "9fa7a0cc50031f62eeaa096a980d8a71a411e527b7f9c7320e7673bdc97452bd"
+    },
+    {
+      "name": "scroll_table_init",
+      "start": "008C6D",
+      "end_exclusive": "008CB4",
+      "size": 71,
+      "sha256": "d9646e0fad35be67c9510724457c3c0ebc344d74dfd427e1ca192d09854008b1"
+    },
+    {
+      "name": "text_map_pair_DMA_config",
+      "start": "00A334",
+      "end_exclusive": "00A3C6",
+      "size": 146,
+      "sha256": "88bc126994187e94a1184af04cae3596d1b37406feee749061b06bb943713789"
+    },
+    {
+      "name": "harbor_graphics_call_order",
+      "start": "01BD26",
+      "end_exclusive": "01BD35",
+      "size": 15,
+      "sha256": "0bc93c2b515e77b4f0088f0c7e342737488b1fee681da6667e41a02538dcf8bb"
+    },
+    {
+      "name": "graphics_upload",
+      "start": "01D169",
+      "end_exclusive": "01D18E",
+      "size": 37,
+      "sha256": "018dd4683bf9aef18f878c8a699a5092f503c0ea9a0b156b6dd2a002f5d9e974"
+    },
+    {
+      "name": "graphics_copy_AC00_DDFF",
+      "start": "01D18E",
+      "end_exclusive": "01D1EB",
+      "size": 93,
+      "sha256": "209cdb82ac3c4e861cee6f7b7da300cac66db6882444ea33323940a006d6be34"
+    },
+    {
+      "name": "graphics_copy_DE00_DFFF",
+      "start": "01D1EB",
+      "end_exclusive": "01D24C",
+      "size": 97,
+      "sha256": "ba308a35e0354fdce4e67086f465fc662f217a5b2021591abdd2b86406b0059e"
+    },
+    {
+      "name": "graphics_copy_A000_A7FF",
+      "start": "01D24C",
+      "end_exclusive": "01D299",
+      "size": 77,
+      "sha256": "b8241a09dcb2bf077e510e74f2f23fd338103b5e276947c5ef03b4327cfb46d0"
+    },
+    {
+      "name": "native_stop_opcode_not_executed",
+      "start": "01BD35",
+      "end_exclusive": "01BD38",
+      "size": 3,
+      "sha256": "bd2a9dada9974be633dce27996ff2b5c175c4913b1f598bf941d13a8a28f2e2b"
+    }
+  ],
+  "groups": [
+    {
+      "range": "7F0000..7F0587",
+      "count": 1361,
+      "actual_subranges": [
+        "7F0000..7F0008",
+        "7F0010..7F01CF",
+        "7F0200..7F0587"
+      ],
+      "candidate": "Native indirect HDMA window and BG3 scroll tables.",
+      "configuration": [
+        "00984C: channel0 control41,target26,table0000,bank7F,indirect7F",
+        "008B1F: channel1 control43,target11,table0200,bank7F,indirect7F"
+      ],
+      "watch": [
+        "008611",
+        "$4300..430A",
+        "$4310..431A"
+      ]
+    },
+    {
+      "range": "7F0B48..7F1347",
+      "count": 2048,
+      "log_lines": [
+        1941,
+        3988
+      ],
+      "candidate": "Native text tilemap DMA, first 0800-byte source selected when 128C=0.",
+      "watch": [
+        "00A334",
+        "00A37A",
+        "00855B",
+        "$4370..4376",
+        "$16C8..16CA"
+      ]
+    },
+    {
+      "range": "7F1B48..7F2347",
+      "count": 2048,
+      "log_lines": [
+        3992,
+        6039
+      ],
+      "candidate": "Native text tilemap DMA, second 0800-byte source selected when 128C=0 and native branch allows.",
+      "watch": [
+        "00A3C0",
+        "00855B",
+        "$4370..4376",
+        "$16C8..16CA"
+      ]
+    },
+    {
+      "range": "7FA800..7FABFF",
+      "count": 1024,
+      "log_lines": [
+        7002,
+        8025
+      ],
+      "candidate": "Native direct VRAM graphics upload covers this gap between same-loader populated regions.",
+      "reader_candidates": [
+        "01D178: BF00A07F",
+        "01D180: BF00A07F"
+      ],
+      "writers_in_immediately_preceding_calls": [
+        "01D18E fills7F:AC00..DDFF",
+        "01D1EB fills7F:DE00..DFFF",
+        "01D24C fills7F:A000..A7FF"
+      ],
+      "upload": "With DP0E=0000 and A8/X16,01D169 writes7F:A000..DFFF to VRAM startingword6000 through2118/2119.",
+      "snapshot_gap": "Input native-wait-tail/final.ram and held-A-tail/final.ram are allzero in this1024-byte gap; SHA5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef.",
+      "watch": [
+        "01D169",
+        "01D178 whenX0800",
+        "01D180 whenX0801",
+        "01BD35"
+      ]
+    }
+  ],
+  "comparison": {
+    "status": "CANDIDATE_UNTIL_ACTUAL_CAPTURE_VALIDATED",
+    "entry": "01D169 before PHK",
+    "stop": "01BD35 before next opcode",
+    "preserve": "Reuse identical actual native capture including entire WRAM,CPU,PPU,DMA,interrupt state and clocks. No register/RAM/ROM edits.",
+    "required": [
+      "K01/PCD169,D1800,native mode,M8/X16",
+      "$180E..180F=0000",
+      "$SP+1..SP+2=34BD (native JSR01:BD32 return)",
+      "$1980=08 for bounded NMI branch",
+      "Horizontal/vertical IRQ disabled; no pending IRQ",
+      "Pinned source and NMI vector identical to original",
+      "Stop before01BD35 executes; no private overlay continuation"
+    ],
+    "interrupts": "NMI may occur during the 16 KiB upload. With 1980=08, its same-ROM code is bounded by 8488..8651 plus the 82AC/82CF helpers. Preserve the actual NMI enable and pending state; require balanced 8488/84AB entries and RTIs, matching restored registers and no unexpected IRQ/execute path. This is a proposed narrow comparison gate, not a general interrupt-safety claim.",
+    "stack": "PHK/PLB temporarily uses one byte. RTS consumes the two-byte native return. Under the pinned 1980=08 NMI path, the conservative candidate floor is entry SP minus 19. Verify actual interrupt and stack behavior rather than treating this bound as observed.",
+    "limits": [
+      "Existing oldlog has no readerPC/frame; all source matches remain candidates until direct read observation.",
+      "Byte equality and zero contents do not establish harmlessness or initialization-shadow equivalence.",
+      "A native upload seam can isolate the1024-byte gap only; it is not an original full-tail control.",
+      "Original ROM cannot consume private22:CB1E..CBA7 event slot; do not load the earlier private VM state and continue the whole tail on original."
+    ]
+  },
+  "original_size": 1048576,
+  "candidate_size": 2097152
+}

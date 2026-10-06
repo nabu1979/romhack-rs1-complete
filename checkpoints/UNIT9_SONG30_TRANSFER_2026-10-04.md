@@ -1,6 +1,6 @@
 # Unit9 checkpoint — Song0x30 native transfer/selection — 2026-10-04
 
-現在の進行状態：Unit9研究・統合結果を評価用に提出済み。Unit10の計画実行を承認済み。末尾の実行開始記録とUnit10 PLANから再開し、工程1の限定診断調査を進める。正式採用・配布は別判断。
+現在の進行状態：Unit9研究・統合結果を評価用に提出済み。Unit10の計画実行を承認済み。末尾の実行開始記録とUnit10 PLANから再開し、工程1の限定診断結果を提出済みで、次工程は末尾とUnit10 PLANの停止条件を照合して判断する。正式採用・配布は別判断。
 
 **採用済み4声payloadの原版65816転送・明示request seam選曲がbounded PASS。後続の固定payload4声/2loop再生も限定PASS。後続の自然開始/lifecycleも限定確認（診断例外1件）。Unit9継続、Unit10別途明示承認。**
 
@@ -470,3 +470,13 @@ scope設定前21:E473へcaller139/147byte、既存FF域21:DA96へhelper357/362by
 本人はPLANの順序/停止条件と8075件の内訳説明を受け「わかったので進めて」と回答した（Slack1791251456.295419）。計画作成だけの旧待機状態を解除し、Unit10 PLAN工程1の限定診断調査から開始。まず既存ログの大半のread元、loggerの重複抑制/初期化追跡、state復元との関係、互換な原版比較区間を絞る。少数の根拠ある観測に限定し、原因不明・比較不能・未説明差では採用を進めない。条件を満たせば承認された計画内の後続工程へ進める。正式採用・配布は別判断。
 
 開始時点では8075件は同種CPU未初期化readのログ件数、raw address8075個/重複0。PC/frame/原因/同条件原版対照は未確認。旧結果・失敗・人工入力・ROM切替の来歴はそのまま保持する。承認記録自体を技術的PASSとしない。
+
+## Unit10工程1：初期化追跡と原版転送の限定対照 — 2026-10-06
+
+同じ台詞待ちstate/4a77から一回だけ405frame観測し、9代表read・DMA/HDMA・state復元前後のcounterを取得。今回診断0だが旧8075runと最終全RAM/全取得state/OAM/3画像がbyte一致。固定coreは初期化履歴のないphysical byteの初回readだけ警告し、Lua state復元はゲーム値と一緒にaccess-counterを復元しないことをsource/実測で確認した。0件をゲーム修正成功にしない。
+
+大半の領域は原版HDMA表/VRAM tilemap DMA/graphics転送と対応。自然取得D169入口からBD35実行前まで、候補・原版を各一回比較し、両5frames/exit0/診断0。16KiB読列、全WRAM/VRAM/全取得state/NMI履歴が一致し、NMI→RTI→実復帰各5回。保存元でnative writeCount>0の4点は、両復元先で同値保持・counter0となることを実証。A800の保存前writeは未観測と分ける。観測側RAM/CPU書換え/入力0、ROM/core修正0。
+
+正本は `research/confirmed/SFC_UNIT10_RETURN_DIAGNOSTIC_2026-10-06.md`、LOGGER_SEMANTICS/RETURN_DIAGNOSTIC_SOURCE/RETURN_READ_COMPARISON証拠とportable checker。旧8075全件のPC/frame/value・保存前write履歴・検出有効化時点は過去ログから回復不能。原版比較は5frame区間だけで、全件無害/全ゲーム安全とはしない。
+
+工程1の限定結果を提出して区切り、工程2は未着手。次の推奨は、旧観測の遡及完全証明を繰り返す代わりに、この留保を保ち工程2の単一候補構築と工程3/4の前向き検証へ進む扱いを判断すること。新候補では正常boot/実LOADからの初期化writerと必要read、原版保護/保存/中断を検証し、未初期化依存・未説明差なら修正/判断へ戻す。後続着手を旧8075無害認定や正式採用と混同しない。正式採用・配布は別判断。
