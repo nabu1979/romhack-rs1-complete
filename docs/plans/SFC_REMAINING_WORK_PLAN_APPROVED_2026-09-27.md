@@ -60,7 +60,7 @@ Authoritative current progress:
 - Unit 9 speech-layout follow-up (2026-10-05): 固定6人起床stateでnative30/C7・13/0Cを最初10後へ置き、2行18glyph/一回窓生成を限定確認。本文候補11/対照9framesと4pumpの点滅on補助はclean、全RAM差はwriter/原版時間差へ帰属、normal/-O/親検査一致。337/15 close/退出/B8との一連接続は未確認。公式拒否C0=1とB8畳み込みの新consumerをUnit7契約と比較し、値追加/flag流用/再訪filterの前に判断へ戻す。stable/full scene/Unit10境界不変。
 - Unit 9 accepted-scene connection (2026-10-05): 既存人工endpointからfresh一本でwake337機会→台詞/通常A/15→全6退出→既存B8=2→元caller01:C0DAまで限定接続。1695frames clean、14自然非対象gate対照、normal/-O/親検査一致。pending02D0を保ちcaller後処理前で停止、field静止/自然storyではない。冒頭WSC particle、拒否/再訪の新consumerとB8契約判断、他approach/camera/full sceneは残件。state/flag/filter変更は承認前に進めない。
 - Unit 9 prepared return continuity (2026-10-06): 承諾前の船所属6byte整合、本人許可の戦闘能力10byte補助、未実行helper除去時の明示ROM切替という来歴を持つ同state経路で、通常トンネル/階段/3勝利/真正船接触→九鳥・86各9回→九石各1→台詞/一歩→原版帰港/B8=3/context閉鎖を確認。保存checkerによる限定終端確認で、元observer3FAILと最後8075診断を保持。drain helperは未実行/不採用。完全自然story・単一ROM全経路・全体cleanとはしない。既存必須ACとの終了評価を次に行い、Unit9全体PASSやUnit10を先取りしない。詳細は現checkpoint/SIX_NPC confirmedとNATIVE_RETURN_ENDPOINT証拠。
-- Unit 10: separate explicit approval remains required.
+- Unit 10: **PLAN作成・提出のみ承認（2026-10-06）。** `docs/plans/SFC_UNIT10_PLAN_2026-10-06.md` を参照。実装・新規実験・正式採用は未承認で、対象工程と残リスクを示した別途明示承認が必要。
 
 Historical progress notes below are retained for auditability. Where older paragraphs call a later-completed unit "current", "not started", "fixture only" or "still unresolved", this section and the status table supersede that temporal label while preserving the older evidence description.
 
@@ -105,7 +105,7 @@ Every numbered unit retains its own exit condition. Under WORKFLOW updated2026-1
 | 7. RAM / flags / save impact table | temporary-state collision and official-state persistence | candidate layout from 6 + confirmed Phase1 flags | separate persistent official state from transient metadata; test save/reload, initialization and revisit in required states **before final placement** | **PASS / completed 2026-10-03: B8 persistent progress + `7F:FF00..FF11` transient allocation runtime-validated** |
 | 8. Measured capacity / reproducible build | 2 MiB fit and unauthorized original modifications | measured forms from 2,4,5,6,7 | report actual placement, sizes and margin; detect any unapproved original-byte modification; use 2 MiB if sufficient | **PASS / completed 2026-10-03: 33,500-byte conservative reservation, 1,015,076 bytes free, reproducible 2 MiB specimen, unauthorized original-byte changes 0** |
 | 9. Integration PoC / protection / regression report | integration failures invisible in isolated tests | required items from 1–8 | run one path from real entry through dialogue/conditions/flags/battle/result/reward/end/original return, save behavior, relevant interruption and original protection | **評価資料提出可能／本人の次工程判断待ち（2026-10-06）。既存ACの限定機能証拠は揃うが、最新8075診断は原因未解決・同入力の原版対照未実行。船setup/戦闘強化/明示ROM切替/上側未実証を保持。AC対応・比較済み範囲・未解決範囲と次の選択は最新checkpointの終了評価節を参照。無条件PASS/Unit10開始ではない。** |
-| 10. Start final implementation | unresolved-risk acceptance | integration PoC report | present remaining issues and adoption choices; user explicitly authorizes final implementation | **separate explicit approval required** |
+| 10. Start final implementation | unresolved-risk acceptance | integration PoC report | present remaining issues and adoption choices; user explicitly authorizes final implementation | **PLAN作成・提出のみ承認。実装・新実験・正式採用は未承認。SFC_UNIT10_PLAN_2026-10-06.mdを参照** |
 
 Units 2–5 are priority risks capable of forcing method changes.
 
@@ -1036,3 +1036,7 @@ The next bounded work is Unit6's minimal overlay contract/provenance and ABI clo
 ### 2026-10-06：Unit9評価提出と本人判断待ち
 
 既存ACとの対応を `checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md` の「Unit9終了評価の提出状態」へ集約した。限定機能達成、原版対照一致済みのsave/共有入口、未対照・原因未解決の最新8075診断を区別する。本人には、Unit9内の限定診断切り分けを続けるか、留保を明示したUnit10計画判断へ進むかを提示する。後者の計画提出を推奨するが、診断許容・正式採用・Unit10実装開始を承認済みにしない。判断前の新runtimeやproduction変更は開始しない。
+
+### 2026-10-06：Unit10 PLAN作成許可と実行境界
+
+ユーザー回答「進めてね」（Slack1791250725.316089）は、留保を明示したUnit10の計画作成への許可。正本は [Unit10 PLAN](SFC_UNIT10_PLAN_2026-10-06.md)。今回の許可で8075診断の無害性、同条件原版比較、強化/船setup/ROM切替/上側未実証が解決したことにはしない。計画作成は完了、計画内の将来工程は未実行。具体的範囲の調査/実装開始、結果の正式採用、配布はそれぞれ必要な明示判断へ戻す。Unit9の限定達成と既存確定仕様は維持する。

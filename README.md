@@ -15,12 +15,12 @@ G&S 6.5等は技術資料・比較対象として利用し、実装基盤には�
 
 ## 現在の状態
 
-**Unit 9「integration PoC / protection / regression report」を継続中。最終統合は未完成。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
+**Unit9の限定統合結果を評価用に提出済み。Unit10は計画作成のみ承認され、実装・正式採用は未承認。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
 
 - シェリル会話・シェラハ戦・報酬、石定義と装備、魔の島の追加処理、SAVE/LOAD、曲30の再生・選曲は、それぞれ記録されたfixtureと条件の範囲で確認済み。異なる工程の結果を合わせて、最新fixtureの全体回帰PASSとはしない。
-- 継続作業の入口は[Unit 9 checkpoint](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。工程別の入力identity・hash・検証条件・診断・訂正・残件を参照する。
+- 次の判断資料は[Unit10 PLAN](docs/plans/SFC_UNIT10_PLAN_2026-10-06.md)、証拠と終了評価は[Unit9 checkpoint](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。工程別の入力identity・hash・検証条件・診断・訂正・残件を参照する。
 - 安定基準fixtureは[actor06最終退場までの限定成果](research/confirmed/SFC_UNIT9_MAGIC_MAGE_HIDE_2026-10-04.md)（2 MiB、SHA-256 `4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0`）。後続checkpointの更新やprobeのPASSは、このfixtureへの採用を意味しない。
-- 最新の[魔の島の限定probe](research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md)では、6人起床・台詞・退出、採用された剥奪SE/明滅、左右の鳥による回収・帰還を、記録された人工入力から確認。拒否後の再提案と再訪表示には既知差を残す方針。通常入口・自然な連続storyなどの統合は未完で、完成sceneとしては未採用。
+- 最新の[魔の島の限定probe](research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md)では、6人起床・台詞・退出、採用された剥奪SE/明滅、左右の鳥による回収・帰還を、記録された人工入力から確認。拒否後の再提案と再訪表示には既知差を残す方針。準備済み入力から通常帰路・船回収・帰港まで確認したが、診断8,075件の原因/同条件原版比較、途中ROM切替などの留保があり、完成sceneとしては未採用。
 
 Unit 6の接続契約、Unit 7のRAM/flag配置、Unit 8の容量条件を固定入力とする。歴史的PoCの旧RAM機構をproduction配置へ変換・検証済みとは扱わない。残件と終了条件は[承認済み計画](docs/plans/SFC_REMAINING_WORK_PLAN_APPROVED_2026-09-27.md)に従い、**Unit 10の最終実装開始には別途明示承認が必要**。
 
