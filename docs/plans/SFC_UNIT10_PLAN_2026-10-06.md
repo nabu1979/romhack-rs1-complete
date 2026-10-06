@@ -73,7 +73,7 @@ B8=0..3の既存save互換・B9独立・石/装備/船の保持、actual LOADと
 2. 結果と残リスクを見て**正式候補の採用**を判断する。未解決を受け入れるなら対象と影響範囲を具体的に記録する。重大な実行不具合を「既知差」として隠さない。
 3. ROMそのものはrepoへ公開しない。BPS等の配布物の生成/公開先と公開範囲は、その段階で明示指示を確認する。
 
-**現在：同一source候補のMagic承諾→通常戦闘→真正船接触→九石返却→原版港/B8=3を、本人承認の開始前強化入力で確認。帰港後SAVE/reset/実LOADの保存内容は保持されたが25,700診断は未説明。同一新SRAMの原版/候補cold LOADは双方0件。末尾の限定分類と未実行のmatched-reset対照案を参照。正式採用・配布は別判断。**
+**現在：同一候補Magicの帰港に続き、同一新SRAMによる原版/候補の通常SAVE/reset/実LOADを各1940framesで比較し、同じ16診断・保存内容・native ABIを確認。別の46frame描画継続も一致。25,700件全体の遡及説明は未達。上側は限定source領域で通常到達根拠がなくruntime未確認を維持。Sheryl割込み窓は13模擬例/4自然対照/1no-opとsource合成で限定確認した。自然な対象窓hitは0、任意IRQ/全timingの証明ではない。既定の有限検査を終え、本人のMesen最終確認と留保を含む採用判断へ渡す。正式採用・配布は別判断。**
 
 ## 工程1の限定結果と残留判断（2026-10-06）
 
@@ -176,3 +176,15 @@ Sheryl正常起動・実LOADからの会話終了/depth0→scope0→private pend
 次に推奨する最小対照は、同一新SRAMから原版/候補の正常LOAD→通常SAVE→reset→実LOADを各1回、MSS復元なしで揃えるもの。保存・共通境界・選択readのPC/値/履歴を比較し、候補固有差/保存破損/1回のbounded上限で止める。この追加対照は未実行。全story/全Magic再演や過去25,700全件の遡及追跡を新たな条件にしない。
 
 残る採用材料は、この新診断の評価、変更したSheryl publish/consume/clear窓の限定NMI/IRQ・再入確認、上側接触の自然到達性または具体的留保、本人のMesen最終確認。Sherylの現probeと138opcode caseは割込み窓の到達/復帰を網羅した証拠ではない。既定PLANの小さい窓に対象を絞り、全IRQ matrixや任意RAM破壊耐性を追加しない。正式採用・stable昇格・配布は別判断。詳細は[Unit10 checkpoint](../../checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)と[限定証拠](../../research/evidence/UNIT10_STRENGTHENED_MAGIC_ROUTE_2026-10-06.json)を参照する。
+
+## 工程4のmatched保存/reset結果と上側source評価（2026-10-06）
+
+前節の推奨対照を実行。原版/候補は同じ新SRAMから、途中MSS復元なしで正常LOAD→通常SAVE→reset→実LOADを各1940frames、SAVE1/reset1/LOAD14で完了した。29人分のcharacter圧縮/展開、508byte event block、checksum・他slot、共通native ABIと保護対象、新SRAMが一致。診断は同じ16 address・同じphaseで、reset後2件＋最終実LOAD後14件。選択readの値81個は一致したがcallback PC/X文脈8個と累積counter20個は異なり、16警告そのもののinstruction PCは未取得。全読取・全未使用RAMの一致や25,700件全体の無害性へ拡張しない。
+
+黒い終端はoffline MSS/native sourceで、原版VRAM copyの残り91byte、forcedBlank解除/fadeより前と確認した。元の対照を保持し、各終端から別のMSS復元付き無入力追試を各1回実施。46framesでnative copy復帰→full fade→field-service境界→2描画frameを確認し、元の保存内容と全SRAMを保持、原版/候補の港PNGも一致した。追試の診断0は別の検出履歴であり、連続対照16件を代替しない。先行observer capture-context失敗1回と局所修正1回も保持。上限の延長・追加retryは0。
+
+Magic upper rowはsourceに存在するが、現在の承諾前terrain/actor graphではfront87cellとnorth67cellが分断。native coordinate eventsと0500..08FDのF9入口6個にもnorthへの経路がない。限定領域/現在状態に通常到達根拠はなく、runtime未確認を維持する。別のstory/script配置を全否定せず、人工座標・推測移動・4方向PASSでは埋めない。
+
+現在の直接の次工程は、既定Sheryl割込み窓の条件をsourceと現在候補の限定観測で閉じること。自然な観測と別の明示的な模擬fixtureを混同せず、canonicalなMagic経路/製品codeは変えない。IRQ/DMA/復帰条件を確認できないときは具体的なowner/境界で止める。本人のMesen最終確認、留保を含む正式採用、stable昇格・配布は別判断。
+
+根拠：[matched保存/reset・描画proof](../../research/evidence/UNIT10_MATCHED_SAVE_RESET_RENDER_2026-10-06.json)、[upper source到達性](../../research/evidence/UNIT10_UPPER_CONTACT_REACHABILITY_2026-10-06.json)、[checkpoint](../../checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)。

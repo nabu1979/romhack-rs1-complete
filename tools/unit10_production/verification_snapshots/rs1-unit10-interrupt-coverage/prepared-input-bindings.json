@@ -1,0 +1,30 @@
+{
+  "prepare_cleanup_entry_correction": {
+    "recorded_cpu_entry": "208640",
+    "instruction_hex": "22008720",
+    "decoded_first_post_pc": "208700",
+    "cpu_cycles": 8,
+    "pushed_return_frame": "438620",
+    "files": {
+      "final.mss": "4ce15922b101d8820b8fdc0002a1c7af027f96df07cdf63ba2e609b73b22f90b",
+      "final.ram": "f9ae78de5c1b48cf2976b465f4582622fd6ff292b26fdd9b5a8a555304636a5d",
+      "final.state.tsv": "10cd10d6eef3464605c3c1c8bbd6d4b8b89948341342ebb59f0a1067b2ae0e81",
+      "runtime.json": "36688aafe3aa32229959763903850a6b122fabb79467376103517649d70a9b8e"
+    },
+    "method": "Offline current-ROM decode of CPU metadata captured adjacent to immutable MSS; actual restore equality checked separately in each runtime."
+  },
+  "prepare_load": {
+    "recorded_cpu_entry": "208600",
+    "instruction_hex": "2200b821",
+    "decoded_first_post_pc": "21B800",
+    "cpu_cycles": 8,
+    "pushed_return_frame": "038620",
+    "files": {
+      "final.mss": "23dc1efe8763d232d4c10b6d3a8944a9b88377e3164d1ab35554aadf749ccd9f",
+      "final.ram": "96539e413b1db0dfc6d3c36d8c98fa7bc90000d4888df4ee0d5f11e3876a2936",
+      "final.state.tsv": "374c0ca6cd9c7d84fe3e120437cad72428ca6242272271976bd902e695fdcb23",
+      "runtime.json": "cadd70ef4e40dfcf998f65076a9a0852364ba7736ffe790dd2f3d57656e53540"
+    },
+    "method": "Offline current-ROM decode of CPU metadata captured adjacent to immutable MSS; actual restore equality checked separately in each runtime."
+  }
+}

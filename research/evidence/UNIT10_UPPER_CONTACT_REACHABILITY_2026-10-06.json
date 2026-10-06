@@ -1,0 +1,296 @@
+{
+  "status": "BOUNDED_SOURCE_ASSESSMENT_NO_CREDIBLE_ORDINARY_UPPER_ROUTE",
+  "runtime_started": false,
+  "rom_changes": 0,
+  "game_state_writes": 0,
+  "inputs": {
+    "ram": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/final.ram",
+    "ram_sha256": "e5fdbf14532b7400fe8de05ba1e543145e4bcb3c6e08f7f22ef56f6bfacc0b9e",
+    "candidate_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+    "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "weak_cold_load_comparison": [
+      {
+        "region": "native map tile planes",
+        "start": "2000",
+        "end_exclusive": "A000",
+        "matches_original_weak_cold_load": true,
+        "sha256": "599c0b078a968b239909337125176d760efa6333ad4db0dcf490714aaf083eb6"
+      },
+      {
+        "region": "active actor positions",
+        "start": "1127",
+        "end_exclusive": "114D",
+        "matches_original_weak_cold_load": true,
+        "sha256": "b987338506532edb417629afd4156b37cb11897f77bb2a03ac61d548a47244a0"
+      },
+      {
+        "region": "coordinate events",
+        "start": "153A",
+        "end_exclusive": "1586",
+        "matches_original_weak_cold_load": true,
+        "sha256": "a7e81aadc36126798ef566ccd2db49adce93e8f7623561141630478c6de30442"
+      }
+    ]
+  },
+  "contact": {
+    "source": "rs1-unit10-sheryl/factoring/magic_prefix_sources.py:43-48; magic_gate_sources.py",
+    "table_file": "11FD50",
+    "table_hex": "754a744975487649070c080d070c080b",
+    "upper": {
+      "hero": "75:48",
+      "mage": "75:49",
+      "selected_actor": "06",
+      "contact_direction": "02 (down toward mage)",
+      "event": "02D0",
+      "camera1805_1806": "0000",
+      "layout": "C7"
+    },
+    "guard": "contact() checks15F9=06,15FA<04,exact hero coordinate indexed by15FA,1805/1806=0000. Outer jump gate retains mapF9/native script/progress/inventory gates. Upper row emits C7. Contact failure returns0/delegates; a table row is not ordinary reachability or runtime PASS."
+  },
+  "current": {
+    "hero": "75:4A",
+    "mage": "75:49",
+    "map": "0F9",
+    "B8B9": "10",
+    "plane11A0": "14",
+    "DP04": "80",
+    "actor_count": 19
+  },
+  "bounded_geometry": {
+    "bounds_inclusive": [
+      "6E",
+      "7C",
+      "41",
+      "7F"
+    ],
+    "cells": 945,
+    "front_cells": 87,
+    "north_cells": 67,
+    "connected": false,
+    "front_boundary_cells": [],
+    "north_boundary_cells": [],
+    "predicate": "Normal-plane static terrain/active-actor graph. Native terrain rejects targets with bit8000; all blocked perimeter cells here have E000. Does not model native event teleports or story-driven changes.",
+    "local_neighbours": {
+      "75:48": {
+        "raw": [
+          "7F",
+          "15"
+        ],
+        "properties": [
+          "0000",
+          "4012"
+        ],
+        "open": true,
+        "actor": null
+      },
+      "74:48": {
+        "raw": [
+          "0E",
+          "15"
+        ],
+        "properties": [
+          "E000",
+          "4012"
+        ],
+        "open": false,
+        "actor": null
+      },
+      "76:48": {
+        "raw": [
+          "0E",
+          "15"
+        ],
+        "properties": [
+          "E000",
+          "4012"
+        ],
+        "open": false,
+        "actor": null
+      },
+      "75:49": {
+        "raw": [
+          "7F",
+          "15"
+        ],
+        "properties": [
+          "0000",
+          "4012"
+        ],
+        "open": true,
+        "actor": 6
+      },
+      "75:47": {
+        "raw": [
+          "7F",
+          "05"
+        ],
+        "properties": [
+          "0000",
+          "4012"
+        ],
+        "open": true,
+        "actor": null
+      }
+    }
+  },
+  "component_events": {
+    "front": [
+      {
+        "xy": "75:6B",
+        "event": "06F7"
+      }
+    ],
+    "north": [
+      {
+        "xy": "7B:70",
+        "event": "056F"
+      }
+    ]
+  },
+  "transition_destinations": [
+    {
+      "event": "06F7",
+      "file": "0CEFDC",
+      "bytes": "f9005e3e",
+      "map": "0F9",
+      "xy": "5E:3E"
+    },
+    {
+      "event": "056F",
+      "file": "0CE9BC",
+      "bytes": "f4802e25",
+      "map": "0F4",
+      "xy": "2E:25"
+    }
+  ],
+  "native_F9_entries": [
+    {
+      "event": "06F2",
+      "file": "0CEFC8",
+      "bytes": "f9105e6d",
+      "map": "10F9",
+      "xy": "5E:6D",
+      "in_north_component": false
+    },
+    {
+      "event": "06F4",
+      "file": "0CEFD0",
+      "bytes": "f9105e51",
+      "map": "10F9",
+      "xy": "5E:51",
+      "in_north_component": false
+    },
+    {
+      "event": "06F5",
+      "file": "0CEFD4",
+      "bytes": "f9005e61",
+      "map": "00F9",
+      "xy": "5E:61",
+      "in_north_component": false
+    },
+    {
+      "event": "06F6",
+      "file": "0CEFD8",
+      "bytes": "f9107569",
+      "map": "10F9",
+      "xy": "75:69",
+      "in_north_component": false
+    },
+    {
+      "event": "06F7",
+      "file": "0CEFDC",
+      "bytes": "f9005e3e",
+      "map": "00F9",
+      "xy": "5E:3E",
+      "in_north_component": false
+    },
+    {
+      "event": "086E",
+      "file": "0CF5B8",
+      "bytes": "f910754a",
+      "map": "10F9",
+      "xy": "75:4A",
+      "in_north_component": false
+    }
+  ],
+  "forced_east_corridor": {
+    "tile": "7B:44..6F upper raw08/property0312; lower rawAC/property0012",
+    "source": "01:92A7..92E7 derives DP1F=88 from upper0312; historical normal input from7B:43 runs south until056F at7B:70.",
+    "existing_runtime": "rs1-unit10-magic/04_native_slide/trace.tsv and result.json; post-acceptance historical path only, not upper-contact proof"
+  },
+  "conclusion": "No local walking route around present mage. Extended north/front components are closed and disjoint. Their native coordinate events do not enter north, and no native transition-table destination intoF9 lies in north. Do not run a guessed upper route or label four-direction PASS.",
+  "remaining_uncertainty": "A different native script-driven placement, state-dependent map/actor change, or broader story route into the north component is not ruled out by this bounded assessment. No such route has been evidenced, and no current-source ordinary-input upper example is available. Upper remains implemented-source-only/runtime-unverified. Special native08FE/08FF returns restore a previously saved coordinate rather than a fixed destination; none establishes first access to north from this current start.",
+  "runtime_stop_condition": "No runtime justified by this evidence. If a separately evidenced route is later provided, stop on unexpected map/event/actor contact; certify hero75:48,selected06,direction02,event02D0,camera0000 before acceptance. No coordinates/flags/boats injection.",
+  "sources": [
+    {
+      "file_start": "008C6F",
+      "file_end_exclusive": "008C9B",
+      "role": "raw-high-bit display request",
+      "sha256": "57de2cd07089368ad321f85b00037724e329b34d1ac17c60a2f9c5aa90a8512d",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "008CE3",
+      "file_end_exclusive": "008E8C",
+      "role": "native terrain and traversal predicate",
+      "sha256": "da3da557d03a52e06a7e71ce8d1bf352587f6c65fff43d991f62e8a1e6a8ce7e",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "0092A7",
+      "file_end_exclusive": "0092E8",
+      "role": "forced movement terrain selector",
+      "sha256": "5e04ae2e64e5f686709f94dce50a37447aae6e470c08bb27f3a398e6c1d2af5e",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "00943C",
+      "file_end_exclusive": "0094CC",
+      "role": "actor contact dispatch",
+      "sha256": "0708695c792b870e2f041c7a5675f84f9088b286486cbba37b03ab9a63e8a972",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "0095FE",
+      "file_end_exclusive": "009661",
+      "role": "coordinate event dispatch",
+      "sha256": "17ddcbe9a00b47ff3dfcf068becd8e5482ab65ce5473fd33a6936c101aa04470",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "00A20E",
+      "file_end_exclusive": "00A21F",
+      "role": "map index: base + y*128 + x",
+      "sha256": "153b44c2686a901f8e875e0c4980ee13650d6f950a75c890b1562f2008298e0d",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "00BAD6",
+      "file_end_exclusive": "00BB65",
+      "role": "native map transition record selection",
+      "sha256": "378dbcc17b79fd3d8a76a3fd71f3425a2465e027b73cc0a71f006aa4af5c850a",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "00BE8C",
+      "file_end_exclusive": "00BEC9",
+      "role": "event class dispatcher",
+      "sha256": "a4ecb08514f23ecb83242a7101fb9e1b653a0e160b8517af695c51c033465c27",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "0CD700",
+      "file_end_exclusive": "0CD800",
+      "role": "original tile property table",
+      "sha256": "6b0f7dc86a5c2264bd29816932af5c4d33edc35f038eb5071a0b4f2c740d7631",
+      "candidate_matches_original": true
+    },
+    {
+      "file_start": "0CE800",
+      "file_end_exclusive": "0CF7F8",
+      "role": "native transition destination table 0500..08FD",
+      "sha256": "e5a90ad787cd3103096683c9eb03f931aa145b14fc78ac9df6689969ac327758",
+      "candidate_matches_original": true
+    }
+  ]
+}

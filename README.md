@@ -15,7 +15,7 @@ G&S 6.5等は技術資料・比較対象として利用し、実装基盤には�
 
 ## 現在の状態
 
-**Unit10は単一source候補でSheryl同期戦闘と、承諾→通常戦闘→船の九石回収→原版港への帰還を限定確認済み。Magicは承認済みの開始前強化入力を使用。帰港後のSAVE/reset/LOADはデータを保持したが25,700件の診断を残し、同じsaveの原版/候補cold LOADは双方0件。診断の全件説明と上側接触等の留保があり、正式採用・配布は別判断。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
+**Unit10は単一source候補でSheryl同期戦闘と、承認済み開始前強化入力によるMagicの原版港への帰還を限定確認済み。原版/候補の同条件SAVE/reset/LOADと別の描画完了追試は一致し、連続対照の診断は同じ16件ずつ。旧MSS復元付き試験の25,700件全体は未説明。Sheryl割込み窓は13模擬NMI例・4自然対照・1no-opとsource上の非再入性で限定確認済み。Magic上側等の留保と本人の最終確認・正式採用/配布判断を残す。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
 
 - シェリル会話・シェラハ戦・報酬、石定義と装備、魔の島の追加処理、SAVE/LOAD、曲30の再生・選曲は、それぞれ記録されたfixtureと条件の範囲で確認済み。異なる工程の結果を合わせて、最新fixtureの全体回帰PASSとはしない。
 - 現在の候補と限界は[Unit10 source/Sheryl checkpoint](checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)。次の判断資料は[Unit10 PLAN](docs/plans/SFC_UNIT10_PLAN_2026-10-06.md)、証拠と終了評価は[Unit9 checkpoint](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。工程別の入力identity・hash・検証条件・診断・訂正・残件を参照する。

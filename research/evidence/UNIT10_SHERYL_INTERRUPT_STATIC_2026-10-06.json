@@ -1,0 +1,6127 @@
+{
+  "status": "STATIC_INVENTORY_WITH_RUNTIME_GAPS",
+  "candidate_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "nmi_graph": {
+    "states": 243,
+    "unique_pcs": 234,
+    "calls": [
+      {
+        "pc": "0084A0",
+        "target": "0084AC"
+      },
+      {
+        "pc": "0084BC",
+        "target": "00862E"
+      },
+      {
+        "pc": "008616",
+        "target": "0082CF"
+      },
+      {
+        "pc": "008619",
+        "target": "0082AC"
+      }
+    ],
+    "rti_pcs": [
+      "0084AB"
+    ],
+    "instructions": [
+      {
+        "pc": "0082AC",
+        "next": "0082AE",
+        "hex": "a600",
+        "instruction": "LDX dp",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082AE",
+        "next": "0082B0",
+        "hex": "f00f",
+        "instruction": "BEQ",
+        "operand": 15,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082B0",
+        "next": "0082B2",
+        "hex": "e415",
+        "instruction": "CPX dp",
+        "operand": 21,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082B2",
+        "next": "0082B4",
+        "hex": "d012",
+        "instruction": "BNE",
+        "operand": 18,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082B4",
+        "next": "0082B6",
+        "hex": "a517",
+        "instruction": "LDA dp",
+        "operand": 23,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082B6",
+        "next": "0082B8",
+        "hex": "d00b",
+        "instruction": "BNE",
+        "operand": 11,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082B8",
+        "next": "0082BA",
+        "hex": "a908",
+        "instruction": "LDA #",
+        "operand": 8,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082BA",
+        "next": "0082BC",
+        "hex": "8517",
+        "instruction": "STA dp",
+        "operand": 23,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082BC",
+        "next": "0082BE",
+        "hex": "8602",
+        "instruction": "STX dp",
+        "operand": 2,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082BE",
+        "next": "0082BF",
+        "hex": "60",
+        "instruction": "RTS",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082BF",
+        "next": "0082C1",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082C1",
+        "next": "0082C3",
+        "hex": "8005",
+        "instruction": "BRA",
+        "operand": 5,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082C3",
+        "next": "0082C5",
+        "hex": "c617",
+        "instruction": "DEC dp",
+        "operand": 23,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082C5",
+        "next": "0082C6",
+        "hex": "60",
+        "instruction": "RTS",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082C6",
+        "next": "0082C8",
+        "hex": "a930",
+        "instruction": "LDA #",
+        "operand": 48,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082C8",
+        "next": "0082CA",
+        "hex": "8615",
+        "instruction": "STX dp",
+        "operand": 21,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082CA",
+        "next": "0082CC",
+        "hex": "8517",
+        "instruction": "STA dp",
+        "operand": 23,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082CC",
+        "next": "0082CE",
+        "hex": "8602",
+        "instruction": "STX dp",
+        "operand": 2,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082CE",
+        "next": "0082CF",
+        "hex": "60",
+        "instruction": "RTS",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082CF",
+        "next": "0082D2",
+        "hex": "ad1242",
+        "instruction": "LDA abs",
+        "operand": 16914,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082D2",
+        "next": "0082D4",
+        "hex": "8901",
+        "instruction": "BIT #",
+        "operand": 1,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082D4",
+        "next": "0082D6",
+        "hex": "d0f9",
+        "instruction": "BNE",
+        "operand": 249,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082D6",
+        "next": "0082D9",
+        "hex": "ae1842",
+        "instruction": "LDX abs",
+        "operand": 16920,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082D9",
+        "next": "0082DB",
+        "hex": "8600",
+        "instruction": "STX dp",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082DB",
+        "next": "0082DE",
+        "hex": "ae1a42",
+        "instruction": "LDX abs",
+        "operand": 16922,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082DE",
+        "next": "0082E0",
+        "hex": "8613",
+        "instruction": "STX dp",
+        "operand": 19,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082E0",
+        "next": "0082E2",
+        "hex": "a501",
+        "instruction": "LDA dp",
+        "operand": 1,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082E2",
+        "next": "0082E4",
+        "hex": "2500",
+        "instruction": "AND dp",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082E4",
+        "next": "0082E6",
+        "hex": "2930",
+        "instruction": "AND #",
+        "operand": 48,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082E6",
+        "next": "0082E8",
+        "hex": "c930",
+        "instruction": "CMP #",
+        "operand": 48,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082E8",
+        "next": "0082E9",
+        "hex": "ea",
+        "instruction": "NOP",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082E9",
+        "next": "0082EA",
+        "hex": "ea",
+        "instruction": "NOP",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0082EA",
+        "next": "0082EB",
+        "hex": "60",
+        "instruction": "RTS",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008488",
+        "next": "008489",
+        "hex": "08",
+        "instruction": "PHP",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "008488",
+        "next": "008489",
+        "hex": "08",
+        "instruction": "PHP",
+        "operand": 0,
+        "m8": false,
+        "x8": true
+      },
+      {
+        "pc": "008488",
+        "next": "008489",
+        "hex": "08",
+        "instruction": "PHP",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008488",
+        "next": "008489",
+        "hex": "08",
+        "instruction": "PHP",
+        "operand": 0,
+        "m8": true,
+        "x8": true
+      },
+      {
+        "pc": "008489",
+        "next": "00848B",
+        "hex": "c220",
+        "instruction": "REP",
+        "operand": 32,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "008489",
+        "next": "00848B",
+        "hex": "c220",
+        "instruction": "REP",
+        "operand": 32,
+        "m8": false,
+        "x8": true
+      },
+      {
+        "pc": "008489",
+        "next": "00848B",
+        "hex": "c220",
+        "instruction": "REP",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008489",
+        "next": "00848B",
+        "hex": "c220",
+        "instruction": "REP",
+        "operand": 32,
+        "m8": true,
+        "x8": true
+      },
+      {
+        "pc": "00848B",
+        "next": "00848C",
+        "hex": "48",
+        "instruction": "PHA",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "00848B",
+        "next": "00848C",
+        "hex": "48",
+        "instruction": "PHA",
+        "operand": 0,
+        "m8": false,
+        "x8": true
+      },
+      {
+        "pc": "00848C",
+        "next": "00848E",
+        "hex": "e220",
+        "instruction": "SEP",
+        "operand": 32,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "00848C",
+        "next": "00848E",
+        "hex": "e220",
+        "instruction": "SEP",
+        "operand": 32,
+        "m8": false,
+        "x8": true
+      },
+      {
+        "pc": "00848E",
+        "next": "008490",
+        "hex": "c210",
+        "instruction": "REP",
+        "operand": 16,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00848E",
+        "next": "008490",
+        "hex": "c210",
+        "instruction": "REP",
+        "operand": 16,
+        "m8": true,
+        "x8": true
+      },
+      {
+        "pc": "008490",
+        "next": "008491",
+        "hex": "8b",
+        "instruction": "PHB",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008491",
+        "next": "008492",
+        "hex": "0b",
+        "instruction": "PHD",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008492",
+        "next": "008493",
+        "hex": "da",
+        "instruction": "PHX",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008493",
+        "next": "008494",
+        "hex": "5a",
+        "instruction": "PHY",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008494",
+        "next": "008496",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008496",
+        "next": "008497",
+        "hex": "48",
+        "instruction": "PHA",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008497",
+        "next": "008498",
+        "hex": "ab",
+        "instruction": "PLB",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008498",
+        "next": "00849B",
+        "hex": "a20012",
+        "instruction": "LDX #",
+        "operand": 4608,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00849B",
+        "next": "00849C",
+        "hex": "da",
+        "instruction": "PHX",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00849C",
+        "next": "00849D",
+        "hex": "2b",
+        "instruction": "PLD",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00849D",
+        "next": "0084A0",
+        "hex": "ad1042",
+        "instruction": "LDA abs",
+        "operand": 16912,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084A0",
+        "next": "0084A3",
+        "hex": "20ac84",
+        "instruction": "JSR",
+        "operand": 33964,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084A3",
+        "next": "0084A4",
+        "hex": "7a",
+        "instruction": "PLY",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084A4",
+        "next": "0084A5",
+        "hex": "fa",
+        "instruction": "PLX",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084A5",
+        "next": "0084A6",
+        "hex": "2b",
+        "instruction": "PLD",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084A6",
+        "next": "0084A7",
+        "hex": "ab",
+        "instruction": "PLB",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084A7",
+        "next": "0084A9",
+        "hex": "c220",
+        "instruction": "REP",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084A9",
+        "next": "0084AA",
+        "hex": "68",
+        "instruction": "PLA",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0084AA",
+        "next": "0084AB",
+        "hex": "28",
+        "instruction": "PLP",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0084AB",
+        "next": "0084AC",
+        "hex": "40",
+        "instruction": "RTI",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0084AC",
+        "next": "0084AE",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084AE",
+        "next": "0084B1",
+        "hex": "8d0c42",
+        "instruction": "STA abs",
+        "operand": 16908,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084B1",
+        "next": "0084B4",
+        "hex": "8d0b42",
+        "instruction": "STA abs",
+        "operand": 16907,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084B4",
+        "next": "0084B6",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084B6",
+        "next": "0084B9",
+        "hex": "8d0221",
+        "instruction": "STA abs",
+        "operand": 8450,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084B9",
+        "next": "0084BC",
+        "hex": "8d0321",
+        "instruction": "STA abs",
+        "operand": 8451,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084BC",
+        "next": "0084BF",
+        "hex": "202e86",
+        "instruction": "JSR",
+        "operand": 34350,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084BF",
+        "next": "0084C1",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084C1",
+        "next": "0084C3",
+        "hex": "1404",
+        "instruction": "TRB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084C3",
+        "next": "0084C5",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084C5",
+        "next": "0084C7",
+        "hex": "1405",
+        "instruction": "TRB dp",
+        "operand": 5,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084C7",
+        "next": "0084C9",
+        "hex": "a504",
+        "instruction": "LDA dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084C9",
+        "next": "0084CB",
+        "hex": "2947",
+        "instruction": "AND #",
+        "operand": 71,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084CB",
+        "next": "0084CE",
+        "hex": "8d0b42",
+        "instruction": "STA abs",
+        "operand": 16907,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084CE",
+        "next": "0084D0",
+        "hex": "1404",
+        "instruction": "TRB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084D0",
+        "next": "0084D2",
+        "hex": "a504",
+        "instruction": "LDA dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084D2",
+        "next": "0084D4",
+        "hex": "2908",
+        "instruction": "AND #",
+        "operand": 8,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084D4",
+        "next": "0084D6",
+        "hex": "f019",
+        "instruction": "BEQ",
+        "operand": 25,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084D6",
+        "next": "0084D8",
+        "hex": "1404",
+        "instruction": "TRB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084D8",
+        "next": "0084DA",
+        "hex": "a509",
+        "instruction": "LDA dp",
+        "operand": 9,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084DA",
+        "next": "0084DC",
+        "hex": "6409",
+        "instruction": "STZ dp",
+        "operand": 9,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084DC",
+        "next": "0084DE",
+        "hex": "8940",
+        "instruction": "BIT #",
+        "operand": 64,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084DE",
+        "next": "0084E0",
+        "hex": "f00a",
+        "instruction": "BEQ",
+        "operand": 10,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084E0",
+        "next": "0084E2",
+        "hex": "298f",
+        "instruction": "AND #",
+        "operand": 143,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084E2",
+        "next": "0084E5",
+        "hex": "8d1521",
+        "instruction": "STA abs",
+        "operand": 8469,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084E5",
+        "next": "0084E7",
+        "hex": "a60a",
+        "instruction": "LDX dp",
+        "operand": 10,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084E7",
+        "next": "0084EA",
+        "hex": "8e1621",
+        "instruction": "STX abs",
+        "operand": 8470,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084EA",
+        "next": "0084EC",
+        "hex": "a908",
+        "instruction": "LDA #",
+        "operand": 8,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084EC",
+        "next": "0084EF",
+        "hex": "8d0b42",
+        "instruction": "STA abs",
+        "operand": 16907,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084EF",
+        "next": "0084F1",
+        "hex": "a504",
+        "instruction": "LDA dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084F1",
+        "next": "0084F3",
+        "hex": "2910",
+        "instruction": "AND #",
+        "operand": 16,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084F3",
+        "next": "0084F5",
+        "hex": "f019",
+        "instruction": "BEQ",
+        "operand": 25,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084F5",
+        "next": "0084F7",
+        "hex": "1404",
+        "instruction": "TRB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084F7",
+        "next": "0084F9",
+        "hex": "a50c",
+        "instruction": "LDA dp",
+        "operand": 12,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084F9",
+        "next": "0084FB",
+        "hex": "640c",
+        "instruction": "STZ dp",
+        "operand": 12,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084FB",
+        "next": "0084FD",
+        "hex": "8940",
+        "instruction": "BIT #",
+        "operand": 64,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084FD",
+        "next": "0084FF",
+        "hex": "f00a",
+        "instruction": "BEQ",
+        "operand": 10,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0084FF",
+        "next": "008501",
+        "hex": "298f",
+        "instruction": "AND #",
+        "operand": 143,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008501",
+        "next": "008504",
+        "hex": "8d1521",
+        "instruction": "STA abs",
+        "operand": 8469,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008504",
+        "next": "008506",
+        "hex": "a60d",
+        "instruction": "LDX dp",
+        "operand": 13,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008506",
+        "next": "008509",
+        "hex": "8e1621",
+        "instruction": "STX abs",
+        "operand": 8470,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008509",
+        "next": "00850B",
+        "hex": "a910",
+        "instruction": "LDA #",
+        "operand": 16,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00850B",
+        "next": "00850E",
+        "hex": "8d0b42",
+        "instruction": "STA abs",
+        "operand": 16907,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00850E",
+        "next": "008510",
+        "hex": "a504",
+        "instruction": "LDA dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008510",
+        "next": "008512",
+        "hex": "2920",
+        "instruction": "AND #",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008512",
+        "next": "008514",
+        "hex": "f01c",
+        "instruction": "BEQ",
+        "operand": 28,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008514",
+        "next": "008516",
+        "hex": "1404",
+        "instruction": "TRB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008516",
+        "next": "008519",
+        "hex": "adc516",
+        "instruction": "LDA abs",
+        "operand": 5829,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008519",
+        "next": "00851C",
+        "hex": "9cc516",
+        "instruction": "STZ abs",
+        "operand": 5829,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00851C",
+        "next": "00851E",
+        "hex": "8940",
+        "instruction": "BIT #",
+        "operand": 64,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00851E",
+        "next": "008520",
+        "hex": "f00b",
+        "instruction": "BEQ",
+        "operand": 11,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008520",
+        "next": "008522",
+        "hex": "298f",
+        "instruction": "AND #",
+        "operand": 143,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008522",
+        "next": "008525",
+        "hex": "8d1521",
+        "instruction": "STA abs",
+        "operand": 8469,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008525",
+        "next": "008528",
+        "hex": "aec616",
+        "instruction": "LDX abs",
+        "operand": 5830,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008528",
+        "next": "00852B",
+        "hex": "8e1621",
+        "instruction": "STX abs",
+        "operand": 8470,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00852B",
+        "next": "00852D",
+        "hex": "a920",
+        "instruction": "LDA #",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00852D",
+        "next": "008530",
+        "hex": "8d0b42",
+        "instruction": "STA abs",
+        "operand": 16907,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008530",
+        "next": "008532",
+        "hex": "a504",
+        "instruction": "LDA dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008532",
+        "next": "008534",
+        "hex": "2980",
+        "instruction": "AND #",
+        "operand": 128,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008534",
+        "next": "008536",
+        "hex": "f028",
+        "instruction": "BEQ",
+        "operand": 40,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008536",
+        "next": "008538",
+        "hex": "1404",
+        "instruction": "TRB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008538",
+        "next": "00853B",
+        "hex": "adc816",
+        "instruction": "LDA abs",
+        "operand": 5832,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00853B",
+        "next": "00853E",
+        "hex": "9cc816",
+        "instruction": "STZ abs",
+        "operand": 5832,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00853E",
+        "next": "008540",
+        "hex": "8940",
+        "instruction": "BIT #",
+        "operand": 64,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008540",
+        "next": "008542",
+        "hex": "f00d",
+        "instruction": "BEQ",
+        "operand": 13,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008542",
+        "next": "008544",
+        "hex": "298f",
+        "instruction": "AND #",
+        "operand": 143,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008544",
+        "next": "008547",
+        "hex": "8d1521",
+        "instruction": "STA abs",
+        "operand": 8469,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008547",
+        "next": "00854A",
+        "hex": "aec916",
+        "instruction": "LDX abs",
+        "operand": 5833,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00854A",
+        "next": "00854D",
+        "hex": "8e1621",
+        "instruction": "STX abs",
+        "operand": 8470,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00854D",
+        "next": "00854F",
+        "hex": "800a",
+        "instruction": "BRA",
+        "operand": 10,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00854F",
+        "next": "008551",
+        "hex": "8920",
+        "instruction": "BIT #",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008551",
+        "next": "008553",
+        "hex": "f006",
+        "instruction": "BEQ",
+        "operand": 6,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008553",
+        "next": "008556",
+        "hex": "adc916",
+        "instruction": "LDA abs",
+        "operand": 5833,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008556",
+        "next": "008559",
+        "hex": "8d2121",
+        "instruction": "STA abs",
+        "operand": 8481,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008559",
+        "next": "00855B",
+        "hex": "a980",
+        "instruction": "LDA #",
+        "operand": 128,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00855B",
+        "next": "00855E",
+        "hex": "8d0b42",
+        "instruction": "STA abs",
+        "operand": 16907,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00855E",
+        "next": "008560",
+        "hex": "6404",
+        "instruction": "STZ dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008560",
+        "next": "008562",
+        "hex": "6406",
+        "instruction": "STZ dp",
+        "operand": 6,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008562",
+        "next": "008564",
+        "hex": "a6f5",
+        "instruction": "LDX dp",
+        "operand": 245,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008564",
+        "next": "008565",
+        "hex": "ca",
+        "instruction": "DEX",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008565",
+        "next": "008567",
+        "hex": "86f5",
+        "instruction": "STX dp",
+        "operand": 245,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008567",
+        "next": "008569",
+        "hex": "d015",
+        "instruction": "BNE",
+        "operand": 21,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008569",
+        "next": "00856C",
+        "hex": "a2100e",
+        "instruction": "LDX #",
+        "operand": 3600,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00856C",
+        "next": "00856E",
+        "hex": "86f5",
+        "instruction": "STX dp",
+        "operand": 245,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00856E",
+        "next": "008571",
+        "hex": "ad9e11",
+        "instruction": "LDA abs",
+        "operand": 4510,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008571",
+        "next": "008572",
+        "hex": "1a",
+        "instruction": "INC A",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008572",
+        "next": "008574",
+        "hex": "c93c",
+        "instruction": "CMP #",
+        "operand": 60,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008574",
+        "next": "008576",
+        "hex": "d005",
+        "instruction": "BNE",
+        "operand": 5,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008576",
+        "next": "008579",
+        "hex": "ee9f11",
+        "instruction": "INC abs",
+        "operand": 4511,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008579",
+        "next": "00857B",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00857B",
+        "next": "00857E",
+        "hex": "8d9e11",
+        "instruction": "STA abs",
+        "operand": 4510,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00857E",
+        "next": "008581",
+        "hex": "ad8019",
+        "instruction": "LDA abs",
+        "operand": 6528,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008581",
+        "next": "008583",
+        "hex": "c908",
+        "instruction": "CMP #",
+        "operand": 8,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008583",
+        "next": "008585",
+        "hex": "d003",
+        "instruction": "BNE",
+        "operand": 3,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008585",
+        "next": "008588",
+        "hex": "4c0f86",
+        "instruction": "JMP",
+        "operand": 34319,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008588",
+        "next": "00858B",
+        "hex": "ad3721",
+        "instruction": "LDA abs",
+        "operand": 8503,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00858B",
+        "next": "00858E",
+        "hex": "ad3f21",
+        "instruction": "LDA abs",
+        "operand": 8511,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00858E",
+        "next": "008591",
+        "hex": "ad3d21",
+        "instruction": "LDA abs",
+        "operand": 8509,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008591",
+        "next": "008594",
+        "hex": "8dd616",
+        "instruction": "STA abs",
+        "operand": 5846,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008594",
+        "next": "008597",
+        "hex": "ad3d21",
+        "instruction": "LDA abs",
+        "operand": 8509,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008597",
+        "next": "008599",
+        "hex": "2901",
+        "instruction": "AND #",
+        "operand": 1,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008599",
+        "next": "00859C",
+        "hex": "8dd716",
+        "instruction": "STA abs",
+        "operand": 5847,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00859C",
+        "next": "00859E",
+        "hex": "c220",
+        "instruction": "REP",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00859E",
+        "next": "0085A1",
+        "hex": "a90601",
+        "instruction": "LDA #",
+        "operand": 262,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085A1",
+        "next": "0085A2",
+        "hex": "38",
+        "instruction": "SEC",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085A2",
+        "next": "0085A5",
+        "hex": "edd616",
+        "instruction": "SBC abs",
+        "operand": 5846,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085A5",
+        "next": "0085A7",
+        "hex": "9066",
+        "instruction": "BCC",
+        "operand": 102,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085A7",
+        "next": "0085A9",
+        "hex": "f064",
+        "instruction": "BEQ",
+        "operand": 100,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085A9",
+        "next": "0085AC",
+        "hex": "c92600",
+        "instruction": "CMP #",
+        "operand": 38,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085AC",
+        "next": "0085AE",
+        "hex": "b05f",
+        "instruction": "BCS",
+        "operand": 95,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085AE",
+        "next": "0085B0",
+        "hex": "e220",
+        "instruction": "SEP",
+        "operand": 32,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085B0",
+        "next": "0085B3",
+        "hex": "8d0242",
+        "instruction": "STA abs",
+        "operand": 16898,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085B3",
+        "next": "0085B5",
+        "hex": "a996",
+        "instruction": "LDA #",
+        "operand": 150,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085B5",
+        "next": "0085B8",
+        "hex": "8d0342",
+        "instruction": "STA abs",
+        "operand": 16899,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085B8",
+        "next": "0085BA",
+        "hex": "c220",
+        "instruction": "REP",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085BA",
+        "next": "0085BD",
+        "hex": "ad8019",
+        "instruction": "LDA abs",
+        "operand": 6528,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085BD",
+        "next": "0085BE",
+        "hex": "0a",
+        "instruction": "ASL A",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085BE",
+        "next": "0085BF",
+        "hex": "0a",
+        "instruction": "ASL A",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085BF",
+        "next": "0085C0",
+        "hex": "0a",
+        "instruction": "ASL A",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085C0",
+        "next": "0085C1",
+        "hex": "0a",
+        "instruction": "ASL A",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085C1",
+        "next": "0085C4",
+        "hex": "29f000",
+        "instruction": "AND #",
+        "operand": 240,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085C4",
+        "next": "0085C5",
+        "hex": "18",
+        "instruction": "CLC",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085C5",
+        "next": "0085C8",
+        "hex": "690019",
+        "instruction": "ADC #",
+        "operand": 6400,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085C8",
+        "next": "0085C9",
+        "hex": "aa",
+        "instruction": "TAX",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085C9",
+        "next": "0085CC",
+        "hex": "ad1642",
+        "instruction": "LDA abs",
+        "operand": 16918,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085CC",
+        "next": "0085CF",
+        "hex": "dd0500",
+        "instruction": "CMP abs,X",
+        "operand": 5,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085CF",
+        "next": "0085D1",
+        "hex": "903c",
+        "instruction": "BCC",
+        "operand": 60,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085D1",
+        "next": "0085D4",
+        "hex": "bd0000",
+        "instruction": "LDA abs,X",
+        "operand": 0,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085D4",
+        "next": "0085D7",
+        "hex": "8d5043",
+        "instruction": "STA abs",
+        "operand": 17232,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085D7",
+        "next": "0085DA",
+        "hex": "bd0200",
+        "instruction": "LDA abs,X",
+        "operand": 2,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085DA",
+        "next": "0085DD",
+        "hex": "8d5243",
+        "instruction": "STA abs",
+        "operand": 17234,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085DD",
+        "next": "0085E0",
+        "hex": "bd0400",
+        "instruction": "LDA abs,X",
+        "operand": 4,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085E0",
+        "next": "0085E3",
+        "hex": "8d5443",
+        "instruction": "STA abs",
+        "operand": 17236,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085E3",
+        "next": "0085E6",
+        "hex": "bd0600",
+        "instruction": "LDA abs,X",
+        "operand": 6,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085E6",
+        "next": "0085E9",
+        "hex": "8d5643",
+        "instruction": "STA abs",
+        "operand": 17238,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085E9",
+        "next": "0085EC",
+        "hex": "bd0800",
+        "instruction": "LDA abs,X",
+        "operand": 8,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085EC",
+        "next": "0085EF",
+        "hex": "8d5843",
+        "instruction": "STA abs",
+        "operand": 17240,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085EF",
+        "next": "0085F1",
+        "hex": "e220",
+        "instruction": "SEP",
+        "operand": 32,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "0085F1",
+        "next": "0085F4",
+        "hex": "bd0a00",
+        "instruction": "LDA abs,X",
+        "operand": 10,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085F4",
+        "next": "0085F7",
+        "hex": "8d5a43",
+        "instruction": "STA abs",
+        "operand": 17242,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085F7",
+        "next": "0085FA",
+        "hex": "bd0b00",
+        "instruction": "LDA abs,X",
+        "operand": 11,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085FA",
+        "next": "0085FC",
+        "hex": "f021",
+        "instruction": "BEQ",
+        "operand": 33,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085FC",
+        "next": "0085FF",
+        "hex": "8d1521",
+        "instruction": "STA abs",
+        "operand": 8469,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "0085FF",
+        "next": "008602",
+        "hex": "bd0c00",
+        "instruction": "LDA abs,X",
+        "operand": 12,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008602",
+        "next": "008605",
+        "hex": "8d1621",
+        "instruction": "STA abs",
+        "operand": 8470,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008605",
+        "next": "008608",
+        "hex": "bd0d00",
+        "instruction": "LDA abs,X",
+        "operand": 13,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008608",
+        "next": "00860B",
+        "hex": "8d1721",
+        "instruction": "STA abs",
+        "operand": 8471,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00860B",
+        "next": "00860D",
+        "hex": "8016",
+        "instruction": "BRA",
+        "operand": 22,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00860D",
+        "next": "00860F",
+        "hex": "e220",
+        "instruction": "SEP",
+        "operand": 32,
+        "m8": false,
+        "x8": false
+      },
+      {
+        "pc": "00860F",
+        "next": "008611",
+        "hex": "a505",
+        "instruction": "LDA dp",
+        "operand": 5,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008611",
+        "next": "008614",
+        "hex": "8d0c42",
+        "instruction": "STA abs",
+        "operand": 16908,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008614",
+        "next": "008616",
+        "hex": "6405",
+        "instruction": "STZ dp",
+        "operand": 5,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008616",
+        "next": "008619",
+        "hex": "20cf82",
+        "instruction": "JSR",
+        "operand": 33487,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008619",
+        "next": "00861C",
+        "hex": "20ac82",
+        "instruction": "JSR",
+        "operand": 33452,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00861C",
+        "next": "00861D",
+        "hex": "60",
+        "instruction": "RTS",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00861D",
+        "next": "008620",
+        "hex": "bd0c00",
+        "instruction": "LDA abs,X",
+        "operand": 12,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008620",
+        "next": "008623",
+        "hex": "8d2121",
+        "instruction": "STA abs",
+        "operand": 8481,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008623",
+        "next": "008625",
+        "hex": "a920",
+        "instruction": "LDA #",
+        "operand": 32,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008625",
+        "next": "008628",
+        "hex": "8d0b42",
+        "instruction": "STA abs",
+        "operand": 16907,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008628",
+        "next": "00862B",
+        "hex": "ee8019",
+        "instruction": "INC abs",
+        "operand": 6528,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00862B",
+        "next": "00862E",
+        "hex": "4c7e85",
+        "instruction": "JMP",
+        "operand": 34174,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00862E",
+        "next": "008630",
+        "hex": "a940",
+        "instruction": "LDA #",
+        "operand": 64,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008630",
+        "next": "008632",
+        "hex": "1404",
+        "instruction": "TRB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008632",
+        "next": "008634",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008634",
+        "next": "008637",
+        "hex": "8d6043",
+        "instruction": "STA abs",
+        "operand": 17248,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008637",
+        "next": "008639",
+        "hex": "a904",
+        "instruction": "LDA #",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008639",
+        "next": "00863C",
+        "hex": "8d6143",
+        "instruction": "STA abs",
+        "operand": 17249,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00863C",
+        "next": "00863F",
+        "hex": "a2001a",
+        "instruction": "LDX #",
+        "operand": 6656,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00863F",
+        "next": "008642",
+        "hex": "8e6243",
+        "instruction": "STX abs",
+        "operand": 17250,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008642",
+        "next": "008644",
+        "hex": "a900",
+        "instruction": "LDA #",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008644",
+        "next": "008647",
+        "hex": "8d6443",
+        "instruction": "STA abs",
+        "operand": 17252,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008647",
+        "next": "00864A",
+        "hex": "a22002",
+        "instruction": "LDX #",
+        "operand": 544,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00864A",
+        "next": "00864D",
+        "hex": "8e6543",
+        "instruction": "STX abs",
+        "operand": 17253,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00864D",
+        "next": "00864F",
+        "hex": "a940",
+        "instruction": "LDA #",
+        "operand": 64,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "00864F",
+        "next": "008651",
+        "hex": "0404",
+        "instruction": "TSB dp",
+        "operand": 4,
+        "m8": true,
+        "x8": false
+      },
+      {
+        "pc": "008651",
+        "next": "008652",
+        "hex": "60",
+        "instruction": "RTS",
+        "operand": 0,
+        "m8": true,
+        "x8": false
+      }
+    ],
+    "limits": [
+      "Conditional branches explored both ways; no liveness/termination or DMA behavior proof.",
+      "REP/SEP widths tracked. Final PLP is immediately before RTI; original P restoration is a separate stack-layout argument.",
+      "No whole-game IRQ transitive graph is claimed."
+    ]
+  },
+  "emitter_blocks": [
+    {
+      "name": "outer",
+      "start": "21B000",
+      "bytes": 325,
+      "sha256": "51fd67943697429d7dc425b423b02c3a3bf141df00079998b3e3080d6244f178",
+      "instructions": [
+        {
+          "pc": "21B000",
+          "next": "21B001",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B001",
+          "next": "21B003",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B003",
+          "next": "21B004",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B004",
+          "next": "21B005",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B005",
+          "next": "21B006",
+          "hex": "5a",
+          "instruction": "PHY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B006",
+          "next": "21B009",
+          "hex": "e0ff00",
+          "instruction": "CPX #",
+          "operand": 255,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B009",
+          "next": "21B00B",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B00B",
+          "next": "21B00E",
+          "hex": "822d01",
+          "instruction": "BRL",
+          "operand": 301,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B00E",
+          "next": "21B011",
+          "hex": "ade015",
+          "instruction": "LDA abs",
+          "operand": 5600,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B011",
+          "next": "21B014",
+          "hex": "29ff0f",
+          "instruction": "AND #",
+          "operand": 4095,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B014",
+          "next": "21B017",
+          "hex": "c90200",
+          "instruction": "CMP #",
+          "operand": 2,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B017",
+          "next": "21B019",
+          "hex": "d003",
+          "instruction": "BNE",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B019",
+          "next": "21B01C",
+          "hex": "820800",
+          "instruction": "BRL",
+          "operand": 8,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B01C",
+          "next": "21B01F",
+          "hex": "c9aa00",
+          "instruction": "CMP #",
+          "operand": 170,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B01F",
+          "next": "21B021",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B021",
+          "next": "21B024",
+          "hex": "821701",
+          "instruction": "BRL",
+          "operand": 279,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B024",
+          "next": "21B027",
+          "hex": "adf915",
+          "instruction": "LDA abs",
+          "operand": 5625,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B027",
+          "next": "21B02A",
+          "hex": "29ff00",
+          "instruction": "AND #",
+          "operand": 255,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B02A",
+          "next": "21B02B",
+          "hex": "aa",
+          "instruction": "TAX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B02B",
+          "next": "21B02E",
+          "hex": "bd5d14",
+          "instruction": "LDA abs,X",
+          "operand": 5213,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B02E",
+          "next": "21B031",
+          "hex": "29ff00",
+          "instruction": "AND #",
+          "operand": 255,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B031",
+          "next": "21B034",
+          "hex": "c94800",
+          "instruction": "CMP #",
+          "operand": 72,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B034",
+          "next": "21B036",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B036",
+          "next": "21B039",
+          "hex": "820201",
+          "instruction": "BRL",
+          "operand": 258,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B039",
+          "next": "21B03A",
+          "hex": "8a",
+          "instruction": "TXA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B03A",
+          "next": "21B03B",
+          "hex": "0a",
+          "instruction": "ASL A",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B03B",
+          "next": "21B03C",
+          "hex": "aa",
+          "instruction": "TAX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B03C",
+          "next": "21B03F",
+          "hex": "bd7c14",
+          "instruction": "LDA abs,X",
+          "operand": 5244,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B03F",
+          "next": "21B042",
+          "hex": "c9ff00",
+          "instruction": "CMP #",
+          "operand": 255,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B042",
+          "next": "21B044",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B044",
+          "next": "21B047",
+          "hex": "82f400",
+          "instruction": "BRL",
+          "operand": 244,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B047",
+          "next": "21B04B",
+          "hex": "2200c421",
+          "instruction": "JSL",
+          "operand": 2212864,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B04B",
+          "next": "21B04D",
+          "hex": "c901",
+          "instruction": "CMP #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B04D",
+          "next": "21B04F",
+          "hex": "d003",
+          "instruction": "BNE",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B04F",
+          "next": "21B052",
+          "hex": "823100",
+          "instruction": "BRL",
+          "operand": 49,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B052",
+          "next": "21B054",
+          "hex": "c903",
+          "instruction": "CMP #",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B054",
+          "next": "21B056",
+          "hex": "d003",
+          "instruction": "BNE",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B056",
+          "next": "21B059",
+          "hex": "82db00",
+          "instruction": "BRL",
+          "operand": 219,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B059",
+          "next": "21B05B",
+          "hex": "c902",
+          "instruction": "CMP #",
+          "operand": 2,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B05B",
+          "next": "21B05D",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B05D",
+          "next": "21B060",
+          "hex": "82db00",
+          "instruction": "BRL",
+          "operand": 219,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B060",
+          "next": "21B062",
+          "hex": "a95a",
+          "instruction": "LDA #",
+          "operand": 90,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B062",
+          "next": "21B066",
+          "hex": "8f10ff7f",
+          "instruction": "STA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B066",
+          "next": "21B068",
+          "hex": "a909",
+          "instruction": "LDA #",
+          "operand": 9,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B068",
+          "next": "21B06C",
+          "hex": "8f11ff7f",
+          "instruction": "STA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B06C",
+          "next": "21B06E",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B06E",
+          "next": "21B06F",
+          "hex": "7a",
+          "instruction": "PLY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B06F",
+          "next": "21B070",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B070",
+          "next": "21B071",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B071",
+          "next": "21B072",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B072",
+          "next": "21B076",
+          "hex": "220c9800",
+          "instruction": "JSL",
+          "operand": 38924,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B076",
+          "next": "21B077",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B077",
+          "next": "21B079",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B079",
+          "next": "21B07A",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B07A",
+          "next": "21B07B",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B07B",
+          "next": "21B07C",
+          "hex": "5a",
+          "instruction": "PHY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B07C",
+          "next": "21B07D",
+          "hex": "0b",
+          "instruction": "PHD",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B07D",
+          "next": "21B07E",
+          "hex": "8b",
+          "instruction": "PHB",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B07E",
+          "next": "21B080",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B080",
+          "next": "21B083",
+          "hex": "829c00",
+          "instruction": "BRL",
+          "operand": 156,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B083",
+          "next": "21B085",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B085",
+          "next": "21B087",
+          "hex": "a95a",
+          "instruction": "LDA #",
+          "operand": 90,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B087",
+          "next": "21B08B",
+          "hex": "8f10ff7f",
+          "instruction": "STA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B08B",
+          "next": "21B08D",
+          "hex": "a900",
+          "instruction": "LDA #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B08D",
+          "next": "21B091",
+          "hex": "8f11ff7f",
+          "instruction": "STA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B091",
+          "next": "21B093",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B093",
+          "next": "21B094",
+          "hex": "7a",
+          "instruction": "PLY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B094",
+          "next": "21B095",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B095",
+          "next": "21B096",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B096",
+          "next": "21B097",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B097",
+          "next": "21B09B",
+          "hex": "220c9800",
+          "instruction": "JSL",
+          "operand": 38924,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B09B",
+          "next": "21B09C",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B09C",
+          "next": "21B09E",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B09E",
+          "next": "21B09F",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B09F",
+          "next": "21B0A0",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0A0",
+          "next": "21B0A1",
+          "hex": "5a",
+          "instruction": "PHY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0A1",
+          "next": "21B0A2",
+          "hex": "0b",
+          "instruction": "PHD",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0A2",
+          "next": "21B0A3",
+          "hex": "8b",
+          "instruction": "PHB",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0A3",
+          "next": "21B0A5",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0A5",
+          "next": "21B0A9",
+          "hex": "af10ff7f",
+          "instruction": "LDA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0A9",
+          "next": "21B0AB",
+          "hex": "c95a",
+          "instruction": "CMP #",
+          "operand": 90,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0AB",
+          "next": "21B0AD",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0AD",
+          "next": "21B0B0",
+          "hex": "826f00",
+          "instruction": "BRL",
+          "operand": 111,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0B0",
+          "next": "21B0B4",
+          "hex": "af11ff7f",
+          "instruction": "LDA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0B4",
+          "next": "21B0B6",
+          "hex": "c904",
+          "instruction": "CMP #",
+          "operand": 4,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0B6",
+          "next": "21B0B8",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0B8",
+          "next": "21B0BB",
+          "hex": "826400",
+          "instruction": "BRL",
+          "operand": 100,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0BB",
+          "next": "21B0BF",
+          "hex": "af9b127e",
+          "instruction": "LDA long",
+          "operand": 8262299,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0BF",
+          "next": "21B0C1",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0C1",
+          "next": "21B0C4",
+          "hex": "825b00",
+          "instruction": "BRL",
+          "operand": 91,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0C4",
+          "next": "21B0C8",
+          "hex": "af9e127e",
+          "instruction": "LDA long",
+          "operand": 8262302,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0C8",
+          "next": "21B0CA",
+          "hex": "c922",
+          "instruction": "CMP #",
+          "operand": 34,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0CA",
+          "next": "21B0CC",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0CC",
+          "next": "21B0CF",
+          "hex": "825000",
+          "instruction": "BRL",
+          "operand": 80,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0CF",
+          "next": "21B0D1",
+          "hex": "c220",
+          "instruction": "REP",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0D1",
+          "next": "21B0D5",
+          "hex": "af9c127e",
+          "instruction": "LDA long",
+          "operand": 8262300,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0D5",
+          "next": "21B0D8",
+          "hex": "c953ba",
+          "instruction": "CMP #",
+          "operand": 47699,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0D8",
+          "next": "21B0DA",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0DA",
+          "next": "21B0DD",
+          "hex": "824200",
+          "instruction": "BRL",
+          "operand": 66,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0DD",
+          "next": "21B0E1",
+          "hex": "af9f127e",
+          "instruction": "LDA long",
+          "operand": 8262303,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0E1",
+          "next": "21B0E4",
+          "hex": "c953ba",
+          "instruction": "CMP #",
+          "operand": 47699,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0E4",
+          "next": "21B0E6",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0E6",
+          "next": "21B0E9",
+          "hex": "823600",
+          "instruction": "BRL",
+          "operand": 54,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0E9",
+          "next": "21B0EB",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B0EB",
+          "next": "21B0ED",
+          "hex": "a900",
+          "instruction": "LDA #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0ED",
+          "next": "21B0F1",
+          "hex": "8f10ff7f",
+          "instruction": "STA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0F1",
+          "next": "21B0F5",
+          "hex": "8f11ff7f",
+          "instruction": "STA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0F5",
+          "next": "21B0F9",
+          "hex": "22008220",
+          "instruction": "JSL",
+          "operand": 2130432,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0F9",
+          "next": "21B0FD",
+          "hex": "2200c221",
+          "instruction": "JSL",
+          "operand": 2212352,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0FD",
+          "next": "21B0FF",
+          "hex": "c901",
+          "instruction": "CMP #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B0FF",
+          "next": "21B101",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B101",
+          "next": "21B104",
+          "hex": "821b00",
+          "instruction": "BRL",
+          "operand": 27,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B104",
+          "next": "21B106",
+          "hex": "a95a",
+          "instruction": "LDA #",
+          "operand": 90,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B106",
+          "next": "21B10A",
+          "hex": "8f10ff7f",
+          "instruction": "STA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B10A",
+          "next": "21B10C",
+          "hex": "a902",
+          "instruction": "LDA #",
+          "operand": 2,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B10C",
+          "next": "21B110",
+          "hex": "8f11ff7f",
+          "instruction": "STA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B110",
+          "next": "21B112",
+          "hex": "a920",
+          "instruction": "LDA #",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B112",
+          "next": "21B115",
+          "hex": "0c8018",
+          "instruction": "TSB abs",
+          "operand": 6272,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B115",
+          "next": "21B118",
+          "hex": "a2ff00",
+          "instruction": "LDX #",
+          "operand": 255,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B118",
+          "next": "21B11B",
+          "hex": "a00000",
+          "instruction": "LDY #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B11B",
+          "next": "21B11F",
+          "hex": "220c9800",
+          "instruction": "JSL",
+          "operand": 38924,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B11F",
+          "next": "21B121",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B121",
+          "next": "21B123",
+          "hex": "a900",
+          "instruction": "LDA #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B123",
+          "next": "21B127",
+          "hex": "8f10ff7f",
+          "instruction": "STA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B127",
+          "next": "21B12B",
+          "hex": "8f11ff7f",
+          "instruction": "STA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B12B",
+          "next": "21B12C",
+          "hex": "ab",
+          "instruction": "PLB",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B12C",
+          "next": "21B12E",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B12E",
+          "next": "21B12F",
+          "hex": "2b",
+          "instruction": "PLD",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B12F",
+          "next": "21B130",
+          "hex": "7a",
+          "instruction": "PLY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B130",
+          "next": "21B131",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B131",
+          "next": "21B132",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B132",
+          "next": "21B133",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B133",
+          "next": "21B134",
+          "hex": "6b",
+          "instruction": "RTL",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B134",
+          "next": "21B136",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B136",
+          "next": "21B137",
+          "hex": "7a",
+          "instruction": "PLY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B137",
+          "next": "21B138",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B138",
+          "next": "21B139",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B139",
+          "next": "21B13A",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B13A",
+          "next": "21B13B",
+          "hex": "6b",
+          "instruction": "RTL",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B13B",
+          "next": "21B13D",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "21B13D",
+          "next": "21B13E",
+          "hex": "7a",
+          "instruction": "PLY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B13E",
+          "next": "21B13F",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B13F",
+          "next": "21B140",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B140",
+          "next": "21B141",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "21B141",
+          "next": "21B145",
+          "hex": "5c0c9800",
+          "instruction": "JML",
+          "operand": 38924,
+          "m8": true,
+          "x8": false
+        }
+      ]
+    },
+    {
+      "name": "bridge",
+      "start": "208200",
+      "bytes": 109,
+      "sha256": "857d9536d9efdb64f4540d05d9dcb3f5908073d0399689d5145da2402a218af7",
+      "instructions": [
+        {
+          "pc": "208200",
+          "next": "208201",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208201",
+          "next": "208203",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208203",
+          "next": "208204",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208204",
+          "next": "208205",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208205",
+          "next": "208207",
+          "hex": "a306",
+          "instruction": "LDA stack",
+          "operand": 6,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208207",
+          "next": "20820A",
+          "hex": "c9f8b0",
+          "instruction": "CMP #",
+          "operand": 45304,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20820A",
+          "next": "20820C",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20820C",
+          "next": "20820F",
+          "hex": "825500",
+          "instruction": "BRL",
+          "operand": 85,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20820F",
+          "next": "208211",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208211",
+          "next": "208213",
+          "hex": "a308",
+          "instruction": "LDA stack",
+          "operand": 8,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208213",
+          "next": "208215",
+          "hex": "c921",
+          "instruction": "CMP #",
+          "operand": 33,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208215",
+          "next": "208217",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208217",
+          "next": "20821A",
+          "hex": "824a00",
+          "instruction": "BRL",
+          "operand": 74,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20821A",
+          "next": "20821E",
+          "hex": "af10ff7f",
+          "instruction": "LDA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20821E",
+          "next": "208222",
+          "hex": "0f11ff7f",
+          "instruction": "ORA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208222",
+          "next": "208224",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208224",
+          "next": "208227",
+          "hex": "823d00",
+          "instruction": "BRL",
+          "operand": 61,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208227",
+          "next": "20822B",
+          "hex": "af9b127e",
+          "instruction": "LDA long",
+          "operand": 8262299,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20822B",
+          "next": "20822D",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20822D",
+          "next": "208230",
+          "hex": "823400",
+          "instruction": "BRL",
+          "operand": 52,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208230",
+          "next": "208234",
+          "hex": "22008720",
+          "instruction": "JSL",
+          "operand": 2131712,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208234",
+          "next": "208236",
+          "hex": "a901",
+          "instruction": "LDA #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208236",
+          "next": "20823A",
+          "hex": "8f00ff7f",
+          "instruction": "STA long",
+          "operand": 8388352,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20823A",
+          "next": "20823C",
+          "hex": "a909",
+          "instruction": "LDA #",
+          "operand": 9,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20823C",
+          "next": "208240",
+          "hex": "8f03ff7f",
+          "instruction": "STA long",
+          "operand": 8388355,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208240",
+          "next": "208244",
+          "hex": "8ff0157e",
+          "instruction": "STA long",
+          "operand": 8263152,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208244",
+          "next": "208246",
+          "hex": "a90e",
+          "instruction": "LDA #",
+          "operand": 14,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208246",
+          "next": "20824A",
+          "hex": "8ff1157e",
+          "instruction": "STA long",
+          "operand": 8263153,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20824A",
+          "next": "20824C",
+          "hex": "a9c7",
+          "instruction": "LDA #",
+          "operand": 199,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20824C",
+          "next": "208250",
+          "hex": "8f02ff7f",
+          "instruction": "STA long",
+          "operand": 8388354,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208250",
+          "next": "208252",
+          "hex": "a901",
+          "instruction": "LDA #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208252",
+          "next": "208256",
+          "hex": "8f07ff7f",
+          "instruction": "STA long",
+          "operand": 8388359,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208256",
+          "next": "208258",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208258",
+          "next": "208259",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208259",
+          "next": "20825A",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20825A",
+          "next": "20825B",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20825B",
+          "next": "20825F",
+          "hex": "22058001",
+          "instruction": "JSL",
+          "operand": 98309,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20825F",
+          "next": "208263",
+          "hex": "22008720",
+          "instruction": "JSL",
+          "operand": 2131712,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208263",
+          "next": "208264",
+          "hex": "6b",
+          "instruction": "RTL",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208264",
+          "next": "208266",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208266",
+          "next": "208267",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208267",
+          "next": "208268",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208268",
+          "next": "208269",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208269",
+          "next": "20826D",
+          "hex": "5c058001",
+          "instruction": "JML",
+          "operand": 98309,
+          "m8": true,
+          "x8": false
+        }
+      ]
+    },
+    {
+      "name": "startup",
+      "start": "208400",
+      "bytes": 149,
+      "sha256": "1f790a480548fe687e4c3a7ee2b7941becd1c19c3931ecf0b26080dc9d08f5e5",
+      "instructions": [
+        {
+          "pc": "208400",
+          "next": "208401",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208401",
+          "next": "208403",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208403",
+          "next": "208404",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208404",
+          "next": "208405",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208405",
+          "next": "208407",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208407",
+          "next": "20840B",
+          "hex": "af07ff7f",
+          "instruction": "LDA long",
+          "operand": 8388359,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20840B",
+          "next": "20840C",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20840C",
+          "next": "208410",
+          "hex": "22408720",
+          "instruction": "JSL",
+          "operand": 2131776,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208410",
+          "next": "208411",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208411",
+          "next": "208413",
+          "hex": "c901",
+          "instruction": "CMP #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208413",
+          "next": "208415",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208415",
+          "next": "208418",
+          "hex": "826d00",
+          "instruction": "BRL",
+          "operand": 109,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208418",
+          "next": "20841C",
+          "hex": "af02ff7f",
+          "instruction": "LDA long",
+          "operand": 8388354,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20841C",
+          "next": "20841E",
+          "hex": "c9c7",
+          "instruction": "CMP #",
+          "operand": 199,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20841E",
+          "next": "208420",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208420",
+          "next": "208423",
+          "hex": "826200",
+          "instruction": "BRL",
+          "operand": 98,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208423",
+          "next": "208427",
+          "hex": "af00ff7f",
+          "instruction": "LDA long",
+          "operand": 8388352,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208427",
+          "next": "208429",
+          "hex": "c901",
+          "instruction": "CMP #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208429",
+          "next": "20842B",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20842B",
+          "next": "20842E",
+          "hex": "825700",
+          "instruction": "BRL",
+          "operand": 87,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20842E",
+          "next": "208432",
+          "hex": "af03ff7f",
+          "instruction": "LDA long",
+          "operand": 8388355,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208432",
+          "next": "208434",
+          "hex": "c909",
+          "instruction": "CMP #",
+          "operand": 9,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208434",
+          "next": "208436",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208436",
+          "next": "208439",
+          "hex": "824c00",
+          "instruction": "BRL",
+          "operand": 76,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208439",
+          "next": "20843D",
+          "hex": "aff0157e",
+          "instruction": "LDA long",
+          "operand": 8263152,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20843D",
+          "next": "20843F",
+          "hex": "c909",
+          "instruction": "CMP #",
+          "operand": 9,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20843F",
+          "next": "208441",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208441",
+          "next": "208444",
+          "hex": "824100",
+          "instruction": "BRL",
+          "operand": 65,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208444",
+          "next": "208448",
+          "hex": "aff1157e",
+          "instruction": "LDA long",
+          "operand": 8263153,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208448",
+          "next": "20844A",
+          "hex": "c90e",
+          "instruction": "CMP #",
+          "operand": 14,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20844A",
+          "next": "20844C",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20844C",
+          "next": "20844F",
+          "hex": "823600",
+          "instruction": "BRL",
+          "operand": 54,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20844F",
+          "next": "208453",
+          "hex": "af10ff7f",
+          "instruction": "LDA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208453",
+          "next": "208457",
+          "hex": "0f11ff7f",
+          "instruction": "ORA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208457",
+          "next": "208459",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208459",
+          "next": "20845C",
+          "hex": "822900",
+          "instruction": "BRL",
+          "operand": 41,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20845C",
+          "next": "20845E",
+          "hex": "a571",
+          "instruction": "LDA dp",
+          "operand": 113,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20845E",
+          "next": "208460",
+          "hex": "c91d",
+          "instruction": "CMP #",
+          "operand": 29,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208460",
+          "next": "208462",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208462",
+          "next": "208465",
+          "hex": "822000",
+          "instruction": "BRL",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208465",
+          "next": "208467",
+          "hex": "c220",
+          "instruction": "REP",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208467",
+          "next": "208469",
+          "hex": "a56f",
+          "instruction": "LDA dp",
+          "operand": 111,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208469",
+          "next": "20846C",
+          "hex": "c9e280",
+          "instruction": "CMP #",
+          "operand": 32994,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20846C",
+          "next": "20846E",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20846E",
+          "next": "208470",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208470",
+          "next": "208473",
+          "hex": "821200",
+          "instruction": "BRL",
+          "operand": 18,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208473",
+          "next": "208477",
+          "hex": "22008421",
+          "instruction": "JSL",
+          "operand": 2196480,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208477",
+          "next": "208478",
+          "hex": "ea",
+          "instruction": "NOP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208478",
+          "next": "208479",
+          "hex": "ea",
+          "instruction": "NOP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208479",
+          "next": "20847B",
+          "hex": "a901",
+          "instruction": "LDA #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20847B",
+          "next": "20847F",
+          "hex": "8f05ff7f",
+          "instruction": "STA long",
+          "operand": 8388357,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20847F",
+          "next": "208481",
+          "hex": "a909",
+          "instruction": "LDA #",
+          "operand": 9,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208481",
+          "next": "208485",
+          "hex": "8f06ff7f",
+          "instruction": "STA long",
+          "operand": 8388358,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208485",
+          "next": "208487",
+          "hex": "a900",
+          "instruction": "LDA #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208487",
+          "next": "20848B",
+          "hex": "8f02ff7f",
+          "instruction": "STA long",
+          "operand": 8388354,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20848B",
+          "next": "20848D",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20848D",
+          "next": "20848E",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20848E",
+          "next": "20848F",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "20848F",
+          "next": "208490",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208490",
+          "next": "208494",
+          "hex": "22008002",
+          "instruction": "JSL",
+          "operand": 163840,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208494",
+          "next": "208495",
+          "hex": "6b",
+          "instruction": "RTL",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        }
+      ]
+    },
+    {
+      "name": "clear16",
+      "start": "208700",
+      "bytes": 25,
+      "sha256": "6f51b2269941a4050e395b39e29bf74428ab6a2c01b4e07396b890ea54b3559f",
+      "instructions": [
+        {
+          "pc": "208700",
+          "next": "208701",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208701",
+          "next": "208703",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208703",
+          "next": "208704",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208704",
+          "next": "208705",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208705",
+          "next": "208707",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208707",
+          "next": "208709",
+          "hex": "a900",
+          "instruction": "LDA #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208709",
+          "next": "20870C",
+          "hex": "a20f00",
+          "instruction": "LDX #",
+          "operand": 15,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20870C",
+          "next": "208710",
+          "hex": "9f00ff7f",
+          "instruction": "STA long,X",
+          "operand": 8388352,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208710",
+          "next": "208711",
+          "hex": "ca",
+          "instruction": "DEX",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208711",
+          "next": "208713",
+          "hex": "10f9",
+          "instruction": "BPL",
+          "operand": 249,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208713",
+          "next": "208715",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208715",
+          "next": "208716",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208716",
+          "next": "208717",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208717",
+          "next": "208718",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208718",
+          "next": "208719",
+          "hex": "6b",
+          "instruction": "RTL",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        }
+      ]
+    },
+    {
+      "name": "clear_active12",
+      "start": "208740",
+      "bytes": 25,
+      "sha256": "2873f3d8e007155e2bfa7145991fe2adeb8fa12172c3af166dcf4d70277ae525",
+      "instructions": [
+        {
+          "pc": "208740",
+          "next": "208741",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208741",
+          "next": "208743",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208743",
+          "next": "208744",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208744",
+          "next": "208745",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208745",
+          "next": "208747",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208747",
+          "next": "208749",
+          "hex": "a900",
+          "instruction": "LDA #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208749",
+          "next": "20874C",
+          "hex": "a20b00",
+          "instruction": "LDX #",
+          "operand": 11,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "20874C",
+          "next": "208750",
+          "hex": "9f04ff7f",
+          "instruction": "STA long,X",
+          "operand": 8388356,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208750",
+          "next": "208751",
+          "hex": "ca",
+          "instruction": "DEX",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208751",
+          "next": "208753",
+          "hex": "10f9",
+          "instruction": "BPL",
+          "operand": 249,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208753",
+          "next": "208755",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "208755",
+          "next": "208756",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208756",
+          "next": "208757",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208757",
+          "next": "208758",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "208758",
+          "next": "208759",
+          "hex": "6b",
+          "instruction": "RTL",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        }
+      ]
+    },
+    {
+      "name": "music",
+      "start": "248004",
+      "bytes": 219,
+      "sha256": "9ba4515921bfe42b4989ab5495c24269204658db3e36277e21a6dbcb709ec91a",
+      "instructions": [
+        {
+          "pc": "248004",
+          "next": "248005",
+          "hex": "08",
+          "instruction": "PHP",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248005",
+          "next": "248007",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248007",
+          "next": "248008",
+          "hex": "48",
+          "instruction": "PHA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248008",
+          "next": "248009",
+          "hex": "da",
+          "instruction": "PHX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248009",
+          "next": "24800A",
+          "hex": "5a",
+          "instruction": "PHY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "24800A",
+          "next": "24800C",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "24800C",
+          "next": "248010",
+          "hex": "af00ff7f",
+          "instruction": "LDA long",
+          "operand": 8388352,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248010",
+          "next": "248012",
+          "hex": "c901",
+          "instruction": "CMP #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248012",
+          "next": "248014",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248014",
+          "next": "248017",
+          "hex": "82be00",
+          "instruction": "BRL",
+          "operand": 190,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248017",
+          "next": "24801B",
+          "hex": "af02ff7f",
+          "instruction": "LDA long",
+          "operand": 8388354,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24801B",
+          "next": "24801D",
+          "hex": "c9c7",
+          "instruction": "CMP #",
+          "operand": 199,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24801D",
+          "next": "24801F",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24801F",
+          "next": "248022",
+          "hex": "82b300",
+          "instruction": "BRL",
+          "operand": 179,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248022",
+          "next": "248026",
+          "hex": "af03ff7f",
+          "instruction": "LDA long",
+          "operand": 8388355,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248026",
+          "next": "248028",
+          "hex": "c909",
+          "instruction": "CMP #",
+          "operand": 9,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248028",
+          "next": "24802A",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24802A",
+          "next": "24802D",
+          "hex": "82a800",
+          "instruction": "BRL",
+          "operand": 168,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24802D",
+          "next": "248031",
+          "hex": "af07ff7f",
+          "instruction": "LDA long",
+          "operand": 8388359,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248031",
+          "next": "248033",
+          "hex": "c901",
+          "instruction": "CMP #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248033",
+          "next": "248035",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248035",
+          "next": "248038",
+          "hex": "829d00",
+          "instruction": "BRL",
+          "operand": 157,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248038",
+          "next": "24803C",
+          "hex": "af10ff7f",
+          "instruction": "LDA long",
+          "operand": 8388368,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24803C",
+          "next": "24803E",
+          "hex": "c900",
+          "instruction": "CMP #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24803E",
+          "next": "248040",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248040",
+          "next": "248043",
+          "hex": "829200",
+          "instruction": "BRL",
+          "operand": 146,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248043",
+          "next": "248047",
+          "hex": "af11ff7f",
+          "instruction": "LDA long",
+          "operand": 8388369,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248047",
+          "next": "248049",
+          "hex": "c900",
+          "instruction": "CMP #",
+          "operand": 0,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248049",
+          "next": "24804B",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24804B",
+          "next": "24804E",
+          "hex": "828700",
+          "instruction": "BRL",
+          "operand": 135,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24804E",
+          "next": "248050",
+          "hex": "c220",
+          "instruction": "REP",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248050",
+          "next": "248054",
+          "hex": "aff0157e",
+          "instruction": "LDA long",
+          "operand": 8263152,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248054",
+          "next": "248057",
+          "hex": "c9090e",
+          "instruction": "CMP #",
+          "operand": 3593,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248057",
+          "next": "248059",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248059",
+          "next": "24805C",
+          "hex": "827900",
+          "instruction": "BRL",
+          "operand": 121,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "24805C",
+          "next": "248060",
+          "hex": "af6f127e",
+          "instruction": "LDA long",
+          "operand": 8262255,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248060",
+          "next": "248063",
+          "hex": "c9a0d3",
+          "instruction": "CMP #",
+          "operand": 54176,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248063",
+          "next": "248065",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248065",
+          "next": "248068",
+          "hex": "826d00",
+          "instruction": "BRL",
+          "operand": 109,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "248068",
+          "next": "24806A",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "24806A",
+          "next": "24806E",
+          "hex": "af71127e",
+          "instruction": "LDA long",
+          "operand": 8262257,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24806E",
+          "next": "248070",
+          "hex": "c91d",
+          "instruction": "CMP #",
+          "operand": 29,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248070",
+          "next": "248072",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248072",
+          "next": "248075",
+          "hex": "826000",
+          "instruction": "BRL",
+          "operand": 96,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248075",
+          "next": "248079",
+          "hex": "af00177e",
+          "instruction": "LDA long",
+          "operand": 8263424,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248079",
+          "next": "24807B",
+          "hex": "c901",
+          "instruction": "CMP #",
+          "operand": 1,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24807B",
+          "next": "24807D",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24807D",
+          "next": "248080",
+          "hex": "825500",
+          "instruction": "BRL",
+          "operand": 85,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248080",
+          "next": "248084",
+          "hex": "af01177e",
+          "instruction": "LDA long",
+          "operand": 8263425,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248084",
+          "next": "248086",
+          "hex": "c902",
+          "instruction": "CMP #",
+          "operand": 2,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248086",
+          "next": "248088",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248088",
+          "next": "24808B",
+          "hex": "824a00",
+          "instruction": "BRL",
+          "operand": 74,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24808B",
+          "next": "24808F",
+          "hex": "af02177e",
+          "instruction": "LDA long",
+          "operand": 8263426,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24808F",
+          "next": "248091",
+          "hex": "c90f",
+          "instruction": "CMP #",
+          "operand": 15,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248091",
+          "next": "248093",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248093",
+          "next": "248096",
+          "hex": "823f00",
+          "instruction": "BRL",
+          "operand": 63,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "248096",
+          "next": "24809A",
+          "hex": "aff6137e",
+          "instruction": "LDA long",
+          "operand": 8262646,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24809A",
+          "next": "24809C",
+          "hex": "c902",
+          "instruction": "CMP #",
+          "operand": 2,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24809C",
+          "next": "24809E",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "24809E",
+          "next": "2480A1",
+          "hex": "823400",
+          "instruction": "BRL",
+          "operand": 52,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "2480A1",
+          "next": "2480A3",
+          "hex": "c220",
+          "instruction": "REP",
+          "operand": 32,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "2480A3",
+          "next": "2480A7",
+          "hex": "af58167e",
+          "instruction": "LDA long",
+          "operand": 8263256,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480A7",
+          "next": "2480AA",
+          "hex": "c95c16",
+          "instruction": "CMP #",
+          "operand": 5724,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480AA",
+          "next": "2480AC",
+          "hex": "b003",
+          "instruction": "BCS",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480AC",
+          "next": "2480AF",
+          "hex": "822600",
+          "instruction": "BRL",
+          "operand": 38,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480AF",
+          "next": "2480B2",
+          "hex": "c9b316",
+          "instruction": "CMP #",
+          "operand": 5811,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480B2",
+          "next": "2480B4",
+          "hex": "9003",
+          "instruction": "BCC",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480B4",
+          "next": "2480B7",
+          "hex": "821e00",
+          "instruction": "BRL",
+          "operand": 30,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480B7",
+          "next": "2480B8",
+          "hex": "4a",
+          "instruction": "LSR A",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480B8",
+          "next": "2480BA",
+          "hex": "9003",
+          "instruction": "BCC",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480BA",
+          "next": "2480BD",
+          "hex": "821800",
+          "instruction": "BRL",
+          "operand": 24,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480BD",
+          "next": "2480BE",
+          "hex": "0a",
+          "instruction": "ASL A",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480BE",
+          "next": "2480BF",
+          "hex": "3a",
+          "instruction": "DEC A",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480BF",
+          "next": "2480C0",
+          "hex": "3a",
+          "instruction": "DEC A",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480C0",
+          "next": "2480C1",
+          "hex": "aa",
+          "instruction": "TAX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480C1",
+          "next": "2480C5",
+          "hex": "bf00007e",
+          "instruction": "LDA long,X",
+          "operand": 8257536,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480C5",
+          "next": "2480C8",
+          "hex": "c9bc80",
+          "instruction": "CMP #",
+          "operand": 32956,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480C8",
+          "next": "2480CA",
+          "hex": "f003",
+          "instruction": "BEQ",
+          "operand": 3,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480CA",
+          "next": "2480CD",
+          "hex": "820800",
+          "instruction": "BRL",
+          "operand": 8,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480CD",
+          "next": "2480CF",
+          "hex": "e220",
+          "instruction": "SEP",
+          "operand": 32,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480CF",
+          "next": "2480D1",
+          "hex": "a930",
+          "instruction": "LDA #",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "2480D1",
+          "next": "2480D5",
+          "hex": "8f01177e",
+          "instruction": "STA long",
+          "operand": 8263425,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "2480D5",
+          "next": "2480D7",
+          "hex": "c230",
+          "instruction": "REP",
+          "operand": 48,
+          "m8": true,
+          "x8": false
+        },
+        {
+          "pc": "2480D7",
+          "next": "2480D8",
+          "hex": "7a",
+          "instruction": "PLY",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480D8",
+          "next": "2480D9",
+          "hex": "fa",
+          "instruction": "PLX",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480D9",
+          "next": "2480DA",
+          "hex": "68",
+          "instruction": "PLA",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480DA",
+          "next": "2480DB",
+          "hex": "28",
+          "instruction": "PLP",
+          "operand": 0,
+          "m8": false,
+          "x8": false
+        },
+        {
+          "pc": "2480DB",
+          "next": "2480DF",
+          "hex": "5c048004",
+          "instruction": "JML",
+          "operand": 294916,
+          "m8": true,
+          "x8": false
+        }
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "name": "native_nmi_vector",
+      "pc": "00FFEA",
+      "hex": "8884",
+      "sha256": "a0e2dabc545362b2eade5ffa3e6af666b3afe587ea1f3647a0163a709179ceca",
+      "matches_original": true
+    },
+    {
+      "name": "native_irq_vector",
+      "pc": "00FFEE",
+      "hex": "8f89",
+      "sha256": "d7291158c4533acd8b07c3ea9bf0c2947bc83cab6f1d507138db35f0b11a6985",
+      "matches_original": true
+    },
+    {
+      "name": "native_irq_jml",
+      "pc": "00898F",
+      "hex": "5c0c8002",
+      "sha256": "1a933fca8ed091360e2af2162eddbc6abe904bade92ba3666bc06aee2cbcbc9f",
+      "matches_original": true
+    },
+    {
+      "name": "native_irq_entry",
+      "pc": "02800C",
+      "hex": "20c0bc40",
+      "sha256": "8e6a0f2ba7689309669127417d70f5cfc0ddf88f95827769825e9635ade9d79b",
+      "matches_original": true
+    },
+    {
+      "name": "native_irq_body",
+      "pc": "02BCC0",
+      "hex": "0b08c220483b1a1a5b68e2208b48a97f48ab68c22048da5ae220ad2880d00620f8aa20f8c3ee248020a5bc2090c320fdaaaf114200c2207afa68ab282b60",
+      "sha256": "eb1953d0b1df71a8dd520377f5aa307ae1f6e401484dd6ec24814e5e23716027",
+      "matches_original": true
+    },
+    {
+      "name": "cleanup",
+      "pc": "208640",
+      "hex": "220087200b08c220485c06c002",
+      "sha256": "80d3224be28c8a30c500002d28bdbc51e20c1fb7fcf805b3cb9476cd00628cca",
+      "matches_original": false
+    },
+    {
+      "name": "load",
+      "pc": "208600",
+      "hex": "2200b821c2202903005c9c8700",
+      "sha256": "eb1bee4af148ee75bfb7afd1d07484e3db18cbac9eaad6126f5d5f5ec03bdeb5",
+      "matches_original": false
+    },
+    {
+      "name": "load_scope",
+      "pc": "21B800",
+      "hex": "2200872008c22048e220a9008f10ff7f8f11ff7fc22068286b",
+      "sha256": "b366e5756384c0874431913de0deed3ca01d374ce8cedf311e449584545dcc7a",
+      "matches_original": false
+    },
+    {
+      "name": "seed",
+      "pc": "218400",
+      "hex": "08c22048e220af1012008f08ff7faf111200290f8f09ff7fc2206828a9a58f04ff7f6b",
+      "sha256": "a4e2e001289b943fcd3ef540ec753760b34977f697df8efc52a3bee4542597a7",
+      "matches_original": false
+    }
+  ],
+  "transition_states": {
+    "scope": "Metadata predicates only; all native command/cursor/stack/song guards remain required. The RNG bytes are a representative legitimate seed, not a new fixture write.",
+    "sequences": [
+      {
+        "name": "publish",
+        "states": [
+          {
+            "step": "before",
+            "context": "000000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "208236",
+            "index": "FF00",
+            "value": 1,
+            "context": "010000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20823C",
+            "index": "FF03",
+            "value": 9,
+            "context": "010000090000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20824C",
+            "index": "FF02",
+            "value": 199,
+            "context": "0100c7090000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "208252",
+            "index": "FF07",
+            "value": 1,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          }
+        ]
+      },
+      {
+        "name": "startup_clear_and_promote",
+        "states": [
+          {
+            "step": "before",
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X000B",
+            "index": "FF0F",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X000A",
+            "index": "FF0E",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0009",
+            "index": "FF0D",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0008",
+            "index": "FF0C",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0007",
+            "index": "FF0B",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0006",
+            "index": "FF0A",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0005",
+            "index": "FF09",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0004",
+            "index": "FF08",
+            "value": 0,
+            "context": "0100c7090000000100000000000000000000",
+            "pending_music_metadata": true,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0003",
+            "index": "FF07",
+            "value": 0,
+            "context": "0100c7090000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0002",
+            "index": "FF06",
+            "value": 0,
+            "context": "0100c7090000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0001",
+            "index": "FF05",
+            "value": 0,
+            "context": "0100c7090000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20874C/X0000",
+            "index": "FF04",
+            "value": 0,
+            "context": "0100c7090000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "21840A",
+            "index": "FF08",
+            "value": 156,
+            "context": "0100c709000000009c000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "218414",
+            "index": "FF09",
+            "value": 6,
+            "context": "0100c709000000009c060000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "21841E",
+            "index": "FF04",
+            "value": 165,
+            "context": "0100c709a50000009c060000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20847B",
+            "index": "FF05",
+            "value": 1,
+            "context": "0100c709a50100009c060000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "208481",
+            "index": "FF06",
+            "value": 9,
+            "context": "0100c709a50109009c060000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "208487",
+            "index": "FF02",
+            "value": 0,
+            "context": "01000009a50109009c060000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          }
+        ]
+      },
+      {
+        "name": "cleanup_clear16",
+        "states": [
+          {
+            "step": "before",
+            "context": "01000009a501090001020304050607080000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X000F",
+            "index": "FF0F",
+            "value": 0,
+            "context": "01000009a501090001020304050607000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X000E",
+            "index": "FF0E",
+            "value": 0,
+            "context": "01000009a501090001020304050600000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X000D",
+            "index": "FF0D",
+            "value": 0,
+            "context": "01000009a501090001020304050000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X000C",
+            "index": "FF0C",
+            "value": 0,
+            "context": "01000009a501090001020304000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X000B",
+            "index": "FF0B",
+            "value": 0,
+            "context": "01000009a501090001020300000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X000A",
+            "index": "FF0A",
+            "value": 0,
+            "context": "01000009a501090001020000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0009",
+            "index": "FF09",
+            "value": 0,
+            "context": "01000009a501090001000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0008",
+            "index": "FF08",
+            "value": 0,
+            "context": "01000009a501090000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0007",
+            "index": "FF07",
+            "value": 0,
+            "context": "01000009a501090000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": true,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0006",
+            "index": "FF06",
+            "value": 0,
+            "context": "01000009a501000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0005",
+            "index": "FF05",
+            "value": 0,
+            "context": "01000009a500000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0004",
+            "index": "FF04",
+            "value": 0,
+            "context": "010000090000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0003",
+            "index": "FF03",
+            "value": 0,
+            "context": "010000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0002",
+            "index": "FF02",
+            "value": 0,
+            "context": "010000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0001",
+            "index": "FF01",
+            "value": 0,
+            "context": "010000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "20870C/X0000",
+            "index": "FF00",
+            "value": 0,
+            "context": "000000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          }
+        ]
+      },
+      {
+        "name": "accepted_scope_clear",
+        "states": [
+          {
+            "step": "before",
+            "context": "000000000000000000000000000000005a04",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "21B0ED",
+            "index": "FF10",
+            "value": 0,
+            "context": "000000000000000000000000000000000004",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "21B0F1",
+            "index": "FF11",
+            "value": 0,
+            "context": "000000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          }
+        ]
+      },
+      {
+        "name": "post_scope_republish",
+        "states": [
+          {
+            "step": "before",
+            "context": "000000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "21B106",
+            "index": "FF10",
+            "value": 90,
+            "context": "000000000000000000000000000000005a00",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": true
+          },
+          {
+            "step": "21B10C",
+            "index": "FF11",
+            "value": 2,
+            "context": "000000000000000000000000000000005a02",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": true
+          }
+        ]
+      },
+      {
+        "name": "finish_scope_clear",
+        "states": [
+          {
+            "step": "before",
+            "context": "000000000000000000000000000000005a03",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "21B123",
+            "index": "FF10",
+            "value": 0,
+            "context": "000000000000000000000000000000000003",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          },
+          {
+            "step": "21B127",
+            "index": "FF11",
+            "value": 0,
+            "context": "000000000000000000000000000000000000",
+            "pending_music_metadata": false,
+            "active_metadata": false,
+            "resolver_metadata": false
+          }
+        ]
+      }
+    ]
+  },
+  "runtime_executions": 0,
+  "window_interrupt_hits": "NOT_OBSERVED_BY_THIS_TASK",
+  "composition_invariant": "If an interrupt restores the full interrupted CPU/live stack, has no protected-state access or event/VM/lifecycle reentry, and DMA cannot target the protected state, every helper instruction-boundary interleaving is equivalent on that protected projection. Native timer/input side effects are outside that projection."
+}

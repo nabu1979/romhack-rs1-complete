@@ -1,6 +1,6 @@
 # Unit10 — source build / Sheryl synchronous battle checkpoint
 
-2026-10-06。工程2のsource再生成とSheryl局所変換、工程3/4の限定結果を時系列で記録。最新は末尾の承認済み開始前強化入力による同一候補Magic帰港と保存対照。経路は接続できたが、帰港後SAVE/reset/LOADの25,700診断は全件未説明。正式採用・配布、Unit10全体PASSではない。
+2026-10-06。工程2のsource再生成とSheryl局所変換、工程3/4の限定結果を時系列で記録。最新は末尾の原版/候補matched SAVE/reset対照、別の描画完了追試、上側到達性、Sherylの限定中断検査と採用前整理。連続対照は同じ16診断ずつで一致したが、旧MSS復元付き走行の25,700件全体は未説明。有限の技術検査は下記範囲で完了し、本人のMesen最終確認・残留判断へ渡す。正式採用・配布、Unit10全体PASSではない。
 
 ## 再開の根拠と入力
 
@@ -181,3 +181,88 @@ PLAN工程1へ戻る分類を、次の範囲で区切った。
 - `magic_recovery_observer.lua` は実行した読取/入力observer。`prepare_magic_recovery_snapshot.py` は当時のprivate source/入力配置を必要とするbinder snapshotで、配布用runnerではない。ROM/raw RAM/MSSはrepoへ追加していない。
 
 継続推奨：GPT-6.1 Sol / High。次は上記のmatched-reset対照を最小範囲で組み、結果と残るACを採用判断へ渡す。モデル変更そのものを自動実施したという意味ではない。
+
+## matched SAVE/reset対照・描画完了・上側到達性（2026-10-06）
+
+前節で提案した対照を実施した。同一native SRAM `80ddd73d…` から、原版Rev.1と候補ed4365c6…をそれぞれ正常起動し、実LOAD→通常menu SAVE→reset→実LOADまで**途中MSS復元なし**で接続。両方1940frames、SAVE1、reset1、LOAD14（最初のpreview3＋実LOAD1、menu preview6、reset後preview3＋実LOAD1）で完了した。
+
+共通native entry/return境界のfull ABI、保護対象、29人分のnative character圧縮/展開、508byte event block、checksum・他slot不変、再LOADを検査した。両側の新SRAMは `3392e4d702599665f7738a47faf963bc58fc3f3a714f65f7135e5ab3c2514938` で一致。対応するcold field/SAVE復帰/reset前/終端の4画像も一致した。
+
+### 診断の差と同一性
+
+完走した原版と候補は、**同じ16 address・同じphaseで診断**を出した。001760/1761の2件はreset後の再起動、7EA462..7EA46Fの14件は最終実LOAD復帰後。完走2例ではreset前の診断は0。今回の通常保存/再起動経路に、候補固有の保存・native ABI差や診断増加は観測されなかった。旧MSS復元付き保存走行の25,700件を16件に置換せず、全件の原因/無害性も確定しない。
+
+81個の選択read値は全て同じだが、10010/10208の8個のcallback PC/X文脈と20個の累積counter値は異なる。callback時のCPU PCは命令開始位置やCPU/DMAの帰属とは限らないため、同じ読取実行と主張しない。16警告address自体は今回の選択read集合外で、警告の正確なinstruction PCは未取得。reset-clearでは16観測address中15個のread/write counterが0、019A0だけは両側ともnative write1回であった。
+
+最初の原版試行はendFrame中のcreateSavestateが復帰しない観測上の問題で、reset前に既存menu capへ達した。失敗を残し、transition captureを次のinstruction callbackへ移す1回の修正後に完走した。入力・上限は変えていない。最初のcallbackのpublic masterClockは失敗試行186、修正後原版306910と異なり、同じrunner/core/ROM/SRAMでも観測開始時期が異なることを確認した。固定coreのenable gateとの関連に注意するが、private enable値/生成時点は直接観測していない。
+
+### 黒い終端を保存したまま、別の短い描画継続を確認
+
+1940frame終端は保存データとmap0015/hero4E42を保持していたが、画像が黒かった。MSSをoffline解析すると、PC00:8488のNMI中で、native return先01:B0A5/X3FA5は原版16KiB VRAM copyの残り91byte地点だった。forcedBlank1/brightness0で、原版のforced-blank解除とfade-inより前である。入力待ちや候補だけの停止とは扱わない。
+
+この元の対照を変更せず、各ROMの**そのままの終端MSS**から無入力の描画継続を各1回実施した。別の120frame/60秒上限内で両側46frames、copy return01:BD58→frame43のnative field/fade条件成立→2つの完全な描画frameを経て01:80CEで停止。forcedBlank0/brightness15、D1800/DB01/SP1F1F、map0015/hero4E42、context・保存対象・全SRAMを確認した。原版/候補の最終港PNGはbyte一致（SHA256 `23e8d9a049a5b25f0c15c72f22dd059f5972585dee16b0fdbd69840050f329da`）、実画素も確認した。
+
+この2例はMSS復元を伴う**別の検出履歴**で、それぞれ診断0。元の連続対照16件へ足したり代替したりしない。全VRAM一致も主張しない。9800..9FFFの差は最初の描画済みcold fieldから各ROM内で保持された既存差である。描画とnative field-service準備完了の確認であり、無入力の追試だけから実際の移動/menu反応を新たに実行済みとはしない。計5launch（保持した失敗1＋連続対照2＋描画継続2）、追加retry/上限延長0。
+
+### Magic上側はboundedなsource到達性を評価し、runtime未確認を維持
+
+upper rowはhero75:48、mage/actor06=75:49、direction02、event02D0、camera0000でlayoutC7を選ぶsourceとして実装されている。しかし現在の承諾前stateのterrain/active actor graphでは、front87cellとnorth67cellが分断され、上側tileの東西は壁、南はmageで塞がる。範囲x6E..7C/y41..7F内の両componentは閉じている。
+
+frontの75:6B/event06F7はF9/5E:3Eへ移動する。northの東側7B:44以降は原版の強制南下地形で、7B:70/event056FはF4/2E:25へ出る。native0500..08FD transition tableのF9入口6個はいずれもnorth外。関連原版code/tableは候補と一致し、map plane/actor位置/座標eventは元の無強化cold stateとも一致した。
+
+この限定領域・現在状態から通常入力で上側へ行ける根拠は見つからなかった。広いstory/scriptによる位置指定やstate-dependentな変化まで不可能と証明したわけではない。上側はsource実装あり/runtime未確認として残し、座標注入、推測した移動、4方向PASS、位置制限の正式採用で埋めない。別の通常到達根拠が得られた場合だけ、その短い経路へ限定して確認する。
+
+### 現在の残件
+
+同条件の通常SAVE/reset/LOADと描画完了では候補固有の差を観測せず、保存走行の比較は前節の未実行提案から前進した。25,700件全体の遡及説明・検出enableの直接観測は未達として残す。次は既定のSheryl公開/消去窓のNMI/IRQ・再入条件であり、現在進行中の自然/模擬観測をこの記録から完了扱いにしない。
+
+上側接触、人工初期入力/歴史的boat alignment、旧診断等の留保をまとめて、本人のMesen最終確認と正式採用判断へ渡す。新しいROM変更、stable昇格、配布は行っていない。
+
+- [matched保存/resetと別描画継続のcompact proof](../research/evidence/UNIT10_MATCHED_SAVE_RESET_RENDER_2026-10-06.json)
+- [upper source到達性](../research/evidence/UNIT10_UPPER_CONTACT_REACHABILITY_2026-10-06.json)
+- `tools/unit10_production/verification_snapshots/`：実際の観測・保存形式検査・offline MSS解析source。private入力を必要とし、raw binaryは含めない。
+- `tools/unit10_production/check_upper_contact_source.py`：source/dataを再計算し、弱い入力との一致を検査。通常Pythonと`-O`で同じ結果となる明示checkを使う。
+
+
+## Sheryl公開/消去窓：有限の中断確認と採用前整理（2026-10-06）
+
+候補は引き続き `ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b`。製品source/ROM、canonicalなMagic連鎖/SRAMは変更していない。既存のcurrent-candidate stateを分けたfixtureで、4自然対照、13模擬NMI例、1no-opの**18観測**を完了した。cleanup/LOADの入口準備2件と、保存したobserver失敗2件を含めて計22launch。全22件の診断は0。
+
+### 実測とsource上の根拠
+
+13模擬例はそれぞれ指定命令の直前に `cpu.needNmi` をfalse→trueへ1回だけ変更した。変更前後の全WRAMと公開machine-stateを照合し、他のfield変更0を検査。CPU/PC/P/I、IRQ enable/timer、敵/結果/報酬/進行は注入していない。指定命令の後のstacked PCをnative vectorで確認し、13件とも正しい窓で1回だけ中断した。**自然対照での対象窓hitは0**であり、模擬例を自然発生とは呼ばない。
+
+全18観測で1,075組のNMI→RTIを対応付け、full A（上位byte含む）/X/Y/P/DP/DB/SP、live stackと保護対象の復帰を検査。対象helperの3,693命令sampleではhorizontal/vertical IRQが無効、pending source0で、4200へのwrite0。実IRQを発生させた試験ではなく、この窓・fixtureでの除外証拠である。
+
+原版NMIの234 PC/243 entry-width状態をsourceで追跡し、全命令byteが原版Rev.1と一致。VM/event/resolver/award/追加helperへの再入や、保護対象へのCPUアクセスがないことを確認。runtimeはそのうち124 PCを実行した。未実行branchや他のstore-prefixはこの静的根拠と保存/復帰条件を組み合わせて扱い、全命令位置で中断したとはしない。
+
+実OAM source readは584,800件、各NMI544件でDMA callbackの正例も検査。選択MDMAの方向/範囲/B-bus、実CPU/DMA保護アクセス、HDMAの方向/B-busを確認した。将来の全HDMA table、任意nesting、全gameのIRQ安全性へ拡張しない。
+
+### 最終差分・補正・限界
+
+各模擬例の終端CPUは経過cycleCount以外が自然対照と一致し、live stackと保護対象も一致した。prefixは同じbattle-start、postは一回のE4/count1報酬とfield復帰、cleanup/LOADは指定native callerへ戻った。no-opは全131,072byte WRAMと公開machine-state全体が自然対照と一致。
+
+模擬NMIの正当な追加効果として、全13件で12F5のnative countdownが1減り（実writer00:8565）、cleanup2件では1217のinput-repeat countdownも30→2F（実writer00:82C3）。残り129個の終端byte差は等しいSP以下のpop済み/free stackに位置し、SPより上のlive stackは全一致した。**この129個はlifetimeによる分類で、最後のmainline writerを全件traceした証明ではない。** 全WRAM一致や全writer attributionとは呼ばない。
+
+入口準備はcleanup990frames、最初のnative preview LOAD307framesで、既存fixture以外の戦闘/進行書換え0。保持したframe0失敗2件は復元後最初の命令callbackのmodel不足によるものだった。PHP完了状態、およびnative LDAと直後の実NMI/RTIをそれぞれ正しくbindする1回ずつのobserver補正後に完了した。入力・中断target・上限・製品codeを変えていない。古いobserver3版とraw bus-address記録は保持し、DMAの7E/7F address正規化は後のoffline検査として明示した。
+
+全408個の保存済みrun artifactをhash/byte数で再照合した。18例のcheckerは通常Pythonと `-O` で同一結果。独立した読取専用レビューでも、全例・差分台帳・原版NMI graphを照合し、上記のboundedな結論に追加blockerは見つからなかった。再確認は既存ファイルを読む検査で、新しいemulator走行ではない。
+
+### 既定PLANの到達点と残る本人判断
+
+- 工程2：原版＋識別sourceからの単一candidate build、容量/原版差分/18byte RAM契約とSheryl局所変換を確認。
+- 工程3：承認済み開始前強化入力から、同じ候補で承諾→通常帰路/通常敵勝利→真正船接触→九石一回回収→原版港/B8=3まで接続。途中game値注入/ROM切替0。非強化完走や自然な船生成の全story実証とはしない。
+- 工程4：Sheryl勝利/通常逃走/敗北/再訪/reset、B8=0..3の保存代表例、非対象NPC原版対照、今回の通常SAVE/reset/LOAD原版対照と描画完了、限定NMI/IRQ・非再入を確認。未実行の全matrixへ拡張しない。
+- 残留：上側接触はsource実装あり/通常到達の根拠なし/runtime未確認。Sheryl勝利の人工戦闘条件、Magic開始前強化と歴史的boat alignment、先行observer/equipment capture欠損、旧8,075件および25,700件全体の遡及原因未確定を保持する。最新matched通常resetの双方16件は候補固有の増加がない証拠で、過去全件を無害へ変更しない。
+
+この有限scopeで追加の製品修正を要する不具合は確認されていない。次は本人が実際のこのcandidateをMesenで確認し、Sherylの会話/人物/戦闘曲/一回報酬、Magicの剥奪/鳥回収/台詞/帰港、通常操作の見え方を確認したうえで、具体的留保を受け入れるかを判断する段階。既定PLAN外の長時間story踏破、balance再調整、一般RAM破壊/IRQ matrixは追加しない。
+
+候補の正式採用、stable昇格、私的検証用BPS等を含む配布物生成/送付先と範囲は別途明示判断。ROM/raw RAM/MSS/runtimeをrepoへ追加しない。採用未判断のまま「正式版」「無条件PASS」へ名称変更しない。
+
+- [限定interrupt結果と限界](../research/confirmed/SFC_UNIT10_SHERYL_INTERRUPTS_2026-10-06.md)
+- [18例の集計と全終端差分](../research/evidence/UNIT10_SHERYL_INTERRUPTS_2026-10-06.json)
+- [原版NMI graphとstore-prefix](../research/evidence/UNIT10_SHERYL_INTERRUPT_STATIC_2026-10-06.json)
+- [source/全launchのidentity](../research/evidence/UNIT10_SHERYL_INTERRUPT_PROVENANCE_2026-10-06.json)
+- `tools/unit10_production/verification_snapshots/rs1-unit10-interrupt-coverage/`：原layoutのcheckerとobserver source。過去launchの再実行指示ではない。
+
+継続推奨：GPT-6.1 Sol / High。次の作業は本人確認/採用判断と、その判断で必要になった最小変更に限定する。モデル変更は自動実施していない。

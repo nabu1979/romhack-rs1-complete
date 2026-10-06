@@ -1,0 +1,284 @@
+{
+  "status": "PREPARED_PLAN_NOT_EXECUTED",
+  "candidate": {
+    "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+    "bytes": 2097152,
+    "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+  },
+  "emulator_launches": 0,
+  "current_rom_window_interrupt_hits": 0,
+  "fixtures": {
+    "prefix": {
+      "status": "EXISTING_BYTES_VERIFIED_RESTORE_NOT_RUN",
+      "state": {
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/accept_v4/CONVERSATION_RETURN.mss",
+        "bytes": 134865,
+        "sha256": "295f8ec24e05991305e5d5f67503eeef37b72400b392a6d9b802da5a01baccc5"
+      },
+      "ram": {
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/accept_v4/CONVERSATION_RETURN.ram",
+        "bytes": 131072,
+        "sha256": "23a588bc697a47d43db2f0b25892a033e4e7a74f999c87d250832af28a503516"
+      },
+      "expected_entry": "21B09B",
+      "frame_cap": 64,
+      "stop_before_pc": "028000",
+      "input_policy": "No input; native prestartup proceeds to stop."
+    },
+    "post": {
+      "status": "EXISTING_BYTES_VERIFIED_RESTORE_NOT_RUN",
+      "state": {
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/victory_v4/PRIVATE_RETURN.mss",
+        "bytes": 136494,
+        "sha256": "610ea59e043501097e408a5db593a44944a9bdb3d67ba7c359be3b8eac1daec9"
+      },
+      "ram": {
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/victory_v4/PRIVATE_RETURN.ram",
+        "bytes": 131072,
+        "sha256": "156bd5657adca5bbf3f233519133eb3e89f075ff001f1cc7189ac591314b651b"
+      },
+      "expected_entry": "21B0F9",
+      "frame_cap": 256,
+      "stop_before_pc": "01C0DA",
+      "input_policy": "Original published controller phase: restored absolute frame2092, battle846, A when (absolute frame - battle846) modulo45 is0 or1. Stop before field return."
+    },
+    "cleanup": {
+      "status": "NOT_CAPTURED",
+      "prepare": {
+        "status": "EXISTING_BYTES_VERIFIED_RESTORE_NOT_RUN",
+        "state": {
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/victory_v4/after_combat_fixture.mss",
+          "bytes": 129262,
+          "sha256": "1a1e609965c065ddfee0ecbc2c95a2e02c062e30aeeb71da4fd24afa2b9839a2"
+        },
+        "ram": {
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/victory_v4/after_combat_fixture.ram",
+          "bytes": 131072,
+          "sha256": "e91f1f87177699a12d0a66043949bfac13b288380d888d6d19a81ff2030a67ef"
+        },
+        "expected_entry": "MUST_VERIFY_CPU_AT_RESTORE",
+        "frame_cap": 1200,
+        "stop_before_pc": "208640"
+      },
+      "expected_entry": "208640",
+      "frame_cap": 2,
+      "stop_before_pc": "02C006",
+      "input_policy": "Preparation only: original victory controller phase, restored absolute frame1026 / battle846; no fixture writes. Local witness: no input."
+    },
+    "load": {
+      "status": "NOT_CAPTURED",
+      "prepare": {
+        "cold_boot_sram": {
+          "path": "/workspace/shared/rs1-song30-reset-load/target/final.sram",
+          "bytes": 8192,
+          "sha256": "130f59429e83052c02eb10e7f6ef0192eddce77df59f2b5807b4784c5065b1f1"
+        },
+        "frame_cap": 340,
+        "stop_before_pc": "208600",
+        "input_policy": "Existing title LOAD controller recipe, stop at first preview before invalidation."
+      },
+      "expected_entry": "208600",
+      "frame_cap": 2,
+      "stop_before_pc": "00879C"
+    }
+  },
+  "simulated_cases": [
+    {
+      "name": "accepted_scope_first_clear",
+      "fixture": "prefix",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "21B0ED",
+      "instruction_hex": "8f10ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "21B0F1",
+      "purpose": "scope0004; fresh resolver rejected"
+    },
+    {
+      "name": "pending_before_armed",
+      "fixture": "prefix",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "20824C",
+      "instruction_hex": "8f02ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "208250",
+      "purpose": "pendingC7, armed0; pending music metadata rejected"
+    },
+    {
+      "name": "armed_commit",
+      "fixture": "prefix",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "208252",
+      "instruction_hex": "8f07ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "208256",
+      "purpose": "fully published pending metadata; native reader guards still required"
+    },
+    {
+      "name": "reader_m16_compare",
+      "fixture": "prefix",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "2480C5",
+      "instruction_hex": "c9bc80",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "2480C8",
+      "purpose": "successful final VM-return compare, M16/P must survive before BEQ"
+    },
+    {
+      "name": "startup_armed_clear",
+      "fixture": "prefix",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "20874C",
+      "instruction_hex": "9f04ff7f",
+      "required_x": 3,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "208750",
+      "purpose": "FF07 becomes0 while saved armed1 remains on live stack"
+    },
+    {
+      "name": "active_before_consume",
+      "fixture": "prefix",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "208481",
+      "instruction_hex": "8f06ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "208485",
+      "purpose": "active identity complete but pendingC7 keeps consumers closed"
+    },
+    {
+      "name": "active_consume_commit",
+      "fixture": "prefix",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "208487",
+      "instruction_hex": "8f02ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "20848B",
+      "purpose": "pending becomes0, active metadata valid"
+    },
+    {
+      "name": "cleanup_early_scratch",
+      "fixture": "cleanup",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "20870C",
+      "instruction_hex": "9f00ff7f",
+      "required_x": 15,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "208710",
+      "purpose": "first scratch byte cleared while active metadata remains valid"
+    },
+    {
+      "name": "cleanup_identity_invalidate",
+      "fixture": "cleanup",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "20870C",
+      "instruction_hex": "9f00ff7f",
+      "required_x": 6,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "208710",
+      "purpose": "FF06 becomes0; active metadata first invalidated"
+    },
+    {
+      "name": "post_scope_partial_publish",
+      "fixture": "post",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "21B106",
+      "instruction_hex": "8f10ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "21B10A",
+      "purpose": "scope5A00 could authorize wrong root if resolver reentered"
+    },
+    {
+      "name": "post_scope_first_clear",
+      "fixture": "post",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "21B123",
+      "instruction_hex": "8f10ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "21B127",
+      "purpose": "scope0003 rejects new resolver"
+    },
+    {
+      "name": "load_clear16_entry_abi",
+      "fixture": "load",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "20870C",
+      "instruction_hex": "9f00ff7f",
+      "required_x": 15,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "208710",
+      "purpose": "actual LOAD caller ABI; naturally zero context, no injected transient values"
+    },
+    {
+      "name": "load_scope_first_clear",
+      "fixture": "load",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "force_before_pc": "21B80C",
+      "instruction_hex": "8f10ff7f",
+      "required_x": null,
+      "required_occurrence": 1,
+      "expected_stacked_return_pc": "21B810",
+      "purpose": "actual LOAD scope-clear ABI; naturally zero context"
+    }
+  ],
+  "natural_controls": [
+    {
+      "name": "prefix_natural",
+      "fixture": "prefix",
+      "kind": "NATURAL_NO_STATE_WRITES"
+    },
+    {
+      "name": "post_natural",
+      "fixture": "post",
+      "kind": "NATURAL_NO_STATE_WRITES"
+    },
+    {
+      "name": "cleanup_natural",
+      "fixture": "cleanup",
+      "kind": "NATURAL_NO_STATE_WRITES"
+    },
+    {
+      "name": "load_natural",
+      "fixture": "load",
+      "kind": "NATURAL_NO_STATE_WRITES"
+    }
+  ],
+  "noop_control": {
+    "name": "prefix_noop_pending",
+    "fixture": "prefix",
+    "kind": "NOOP_PENDING_FLAG_FALSE_TO_FALSE",
+    "force_before_pc": "21B0ED",
+    "instruction_hex": "8f10ff7f",
+    "required_x": null,
+    "required_occurrence": 1,
+    "expected_stacked_return_pc": "21B0F1",
+    "purpose": "scope0004; fresh resolver rejected"
+  },
+  "total_planned_local_observations": 18,
+  "required_prepare_passes": 2,
+  "only_simulated_field_change": {
+    "cpu.needNmi": "false -> true, once, exactly before planned instruction"
+  },
+  "preconditions": [
+    "Parent confirms matched-reset pair finished before any launch.",
+    "Current pinned core/runner identity checked; source MSS/paired RAM/current ROM identity and restored CPU verified.",
+    "Native NMI hardware enable must be true; no pending NMI and nmiFlagCounter=0. Missing state fields or disabled NMI are blockers for this proposed witness, not permission to override hardware.",
+    "No ROM/game RAM/PC/P/I/IRQ timer/IRQ enable modifications.",
+    "Cleanup/load source snapshots do not yet exist; capture and verify them, never synthesize a PC or frame."
+  ],
+  "evidence": [
+    "Actual hardware vector read and post-instruction stacked return PC; exactly one planned forced hit.",
+    "Full A/X/Y/P/DP/DB/SP and live stack restored at actual post-RTI instruction.",
+    "No protected CPU/DMA access or VM/event/lifecycle/award reentry during interrupt.",
+    "Current H/V IRQ enable, pending source, I and all-mirror4200 writes across exact windows.",
+    "Natural semantic continuation and expected legitimate input/countdown differences, with raw diagnostics retained."
+  ],
+  "stop_policy": "One bounded pass per listed case. Stop at first mismatch, pending collision, unexpected IRQ-window ownership, unsupported field, return mismatch, observer failure, or cap. Zero/outside-window hits are INCONCLUSIVE, not coverage. No automatic retries, target shifts, hardware changes, or cap extension.",
+  "coverage_limit": "13 representatives of distinct transition/ABI classes, not all instruction-boundary runtime coverage. Static NMI composition and all store-prefix metadata enumeration are separate evidence."
+}

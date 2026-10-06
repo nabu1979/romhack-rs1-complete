@@ -1,0 +1,130 @@
+{
+  "status": "CONTINUOUS_SAVE_RESET_MATCHED_AND_SEPARATE_RENDER_COMPLETION_VERIFIED",
+  "continuous_pair": {
+    "frames_each": 1940,
+    "state_restores": 0,
+    "normal_SAVEs_each": 1,
+    "console_RESETs_each": 1,
+    "native_LOADs_each": 14,
+    "diagnostics_each": 16,
+    "diagnostic_addresses": [
+      "001760",
+      "001761",
+      "7EA462",
+      "7EA463",
+      "7EA464",
+      "7EA465",
+      "7EA466",
+      "7EA467",
+      "7EA468",
+      "7EA469",
+      "7EA46A",
+      "7EA46B",
+      "7EA46C",
+      "7EA46D",
+      "7EA46E",
+      "7EA46F"
+    ],
+    "diagnostic_phase": "2 after native reset-clear,14 after final actualLOAD return;0 before console reset in the completed pair",
+    "protected_fields_equal": true,
+    "native_ABI_equal": true,
+    "native_characters_save_and_load_checked": 29,
+    "event_block508_checked": true,
+    "SRAM_equal": true,
+    "saved_SRAM_sha256": "3392e4d702599665f7738a47faf963bc58fc3f3a714f65f7135e5ab3c2514938",
+    "endpoint": "Native VRAM reconstruction under forced blank, preceding fade-in. Preserved unchanged."
+  },
+  "separate_render_pair": {
+    "frames_each": 46,
+    "state_restores_each": 1,
+    "inputs": "all released",
+    "native_copy_return_frame": 0,
+    "full_field_fade_ready_frame": 43,
+    "complete_rendered_frames": 2,
+    "PPU_forcedBlank": 0,
+    "PPU_brightness": 15,
+    "SRAM_unchanged": true,
+    "protected_fields_unchanged": true,
+    "paired_PNG_equal": true,
+    "PNG_sha256": "23e8d9a049a5b25f0c15c72f22dd059f5972585dee16b0fdbd69840050f329da",
+    "diagnostics_each": 0,
+    "history": "Separate MSS restore/debugger history; not added to or substituted for continuous diagnostics."
+  },
+  "execution_accounting": {
+    "total_processes": 5,
+    "continuous_completed": 2,
+    "failed_original_observer_attempts": 1,
+    "single_causal_observer_correction": "Deferred endFrame snapshots into exec callbacks; failure retained. No input/cap change.",
+    "separate_render_followups": 2,
+    "cap_extensions": 0,
+    "game_value_writes": 0,
+    "Git_actions": 0
+  },
+  "selected_read_evidence": {
+    "samples_each": 81,
+    "all_sampled_values_equal": true,
+    "callback_context_differences": 8,
+    "count_differences": 20,
+    "native_reset_count_samples": "15 addresses read/write counts0;019A0 writeCount1 in both",
+    "warning_PC_limit": "16 warning addresses outside selected read set; exact warning instruction-start PCs not captured.",
+    "private_detector_enable_sampled": false
+  },
+  "VRAM_qualification": "Only9800:9FFF differs between endpoints; it already differed and remained unchanged per ROM from the rendered cold field. No full random/unused memory equality claim.",
+  "inputs": {
+    "core": {
+      "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+      "bytes": 61865984
+    },
+    "runner": {
+      "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+      "bytes": 23544
+    },
+    "sram": {
+      "sha256": "80ddd73d546f3c3215c32c611c12ee5c30d49a94f69e66f0c2b852f7b71e3985",
+      "bytes": 8192
+    },
+    "original": {
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "bytes": 1048576
+    },
+    "candidate": {
+      "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "bytes": 2097152
+    }
+  },
+  "reports": {
+    "rs1-unit10-matched-reset/summary.json": "ddea7c21e016a70d015a54cf9085334cb34be65f06fd405f1cccb951fab14a10",
+    "rs1-unit10-matched-reset/evidence.json": "4c71d5614e891f0b569fea5830ad8b3da8a6c1756c537fe587e106efc4a7cc61",
+    "rs1-unit10-matched-reset/observer_correction.json": "cae8f72cd341ac99df29f4917603d277dd7b5bf8c0e61596ac4507404d312a1b",
+    "rs1-unit10-matched-reset/observer_correction.diff": "f239c9990d76373f0dcc9d587cb1d1726bde5cf072d46216363636af59c870c4",
+    "rs1-unit10-matched-reset/read_metadata.json": "7f81e650eff472ca1e2c2b71adad2d9b1e7abf5e773afc7032b786407bcafcda",
+    "rs1-unit10-matched-reset/endpoint_state.json": "c4fa57593e8a4a052a99afbc860a2fd9967ba3ecc768a606d9e23b78700949e7",
+    "rs1-unit10-matched-reset/source_audit.json": "b921cf4975b0285ae63533dc16e37937e8af89f9f38c851003674224f047472a",
+    "rs1-unit10-matched-reset/visual_review.json": "499a70b5da268987af8b3bee4bec4de1fc33abfa6b4ce867a0d8f3f19030a522",
+    "rs1-unit10-matched-render/summary.json": "6241eb9be235e0ea9c7bfd0cd1023025c0c5fd98351ac1f0d907c611409661eb",
+    "rs1-unit10-matched-render/evidence.json": "b0615475d2dd594406d828fcb63e58a4b997da817a595658003d626e00bc73be",
+    "rs1-unit10-matched-render/visual_review.json": "45c039d330f0f0d1aef185a454d636fffb30e96fa1247cbbbbeac323edcb1d72",
+    "rs1-unit10-matched-reset/README.md": "24c15d451bd1d71a7b23dd7952d95c5cab7f7e6a00447dd03c1b4e0272f62b4b",
+    "rs1-unit10-matched-render/README.md": "9e60f21b86baef385cb7f613567931c53946eb390d1390804f9e64659ad99a58"
+  },
+  "source_artifacts": {
+    "rs1-unit10-matched-reset/source/check.py": "8a1ce51ce14e2de53746bef3e4f83fffcab58ad6f4c6836532181db5925eb354",
+    "rs1-unit10-matched-reset/source/compare_read_metadata.py": "b04e1bc2890295232ad651f7e2da071899feff45183e5c053c469335bd575044",
+    "rs1-unit10-matched-reset/source/inspect_endpoints.py": "ede0e55c1f731586f21cae8ef50e5b790cbbd6209f2ee770df5a08d239d2a949",
+    "rs1-unit10-matched-reset/source/observer.lua": "25b7018d815b74e4d64d6b011ad7150f89fefffa33be46fe03917251f9d76ec3",
+    "rs1-unit10-matched-reset/source/prepare.py": "04b0380bd11f73ca753da7fd4842bd4b89c1807de39924a170c426c6a28fe2c4",
+    "rs1-unit10-matched-reset/source/prior_check_control.py": "547e3c8adbddc4081fd61ced416a2eb67c77cd47f35d3517304653893a89cb17",
+    "rs1-unit10-matched-reset/source/prior_cold_load_observer.lua": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608",
+    "rs1-unit10-matched-reset/source/prior_menu_save_observer.lua": "874959f5af1627faa7d444693d9d361b414d306750b1445ea081de06b0efd5b6",
+    "rs1-unit10-matched-reset/source/run.py": "d417fb4d6f0128f57d4d02d6f51ea9f6d723ffbf99bfb6567aaae2d8bdc8c11f",
+    "rs1-unit10-matched-render/source/check.py": "d43840b84cecf03da8e4faf40ada73360303a56f7136f4d2f2973e8b3260499a",
+    "rs1-unit10-matched-render/source/observer.lua": "c7807e72abb2b013ea9f60ee0ac0a7141a2f389c70539b04937a57421312d6d4",
+    "rs1-unit10-matched-render/source/prepare.py": "2ca963b2ef133ce75a39938627e0233ffc40328c46d6e0d081d0b76b976b72f6",
+    "rs1-unit10-matched-render/source/run.py": "d234ef7570f9929680ad92d970f01a4ba0df6fc6f136ecae6d3a7ba2bf94a224"
+  },
+  "limits": [
+    "No claim that all earlier25700MSS-restored warnings are explained or harmless.",
+    "Native render/field-service readiness verified; direct player-input response not tested in released-input followups.",
+    "No formal adoption or user emulator acceptance claim."
+  ]
+}

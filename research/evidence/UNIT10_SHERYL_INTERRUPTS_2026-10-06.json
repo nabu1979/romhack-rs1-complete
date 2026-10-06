@@ -1,0 +1,2689 @@
+{
+  "status": "PASS_BOUNDED_CURRENT_CANDIDATE_REPRESENTATIVE_NMI_WITH_STATIC_COMPOSITION",
+  "cases": [
+    {
+      "case": "prefix_natural_observer_correction",
+      "kind": "NATURAL_NO_STATE_WRITES",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 52,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 0,
+      "forced_hits": 0,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 28288,
+      "selected_mdma_transfers": 52,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01ED6",
+      "intervention_state_changes": [],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "cleanup_natural",
+      "kind": "NATURAL_NO_STATE_WRITES",
+      "fixture": "cleanup",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 0,
+      "nmi_pairs": 0,
+      "window_instruction_samples": 65,
+      "window_nmi_hits": 0,
+      "forced_hits": 0,
+      "nmi_unique_pcs": 0,
+      "dma_positive_oam_reads": 0,
+      "selected_mdma_transfers": 0,
+      "hdma_enable_channel_records": 0,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "00000",
+      "intervention_state_changes": [],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "post_natural",
+      "kind": "NATURAL_NO_STATE_WRITES",
+      "fixture": "post",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 198,
+      "nmi_pairs": 198,
+      "window_instruction_samples": 23,
+      "window_nmi_hits": 0,
+      "forced_hits": 0,
+      "nmi_unique_pcs": 124,
+      "dma_positive_oam_reads": 107712,
+      "selected_mdma_transfers": 244,
+      "hdma_enable_channel_records": 394,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "12B47",
+      "intervention_state_changes": [],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "load_natural",
+      "kind": "NATURAL_NO_STATE_WRITES",
+      "fixture": "load",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 0,
+      "nmi_pairs": 0,
+      "window_instruction_samples": 75,
+      "window_nmi_hits": 0,
+      "forced_hits": 0,
+      "nmi_unique_pcs": 0,
+      "dma_positive_oam_reads": 0,
+      "selected_mdma_transfers": 0,
+      "hdma_enable_channel_records": 0,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "00000",
+      "intervention_state_changes": [],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "prefix_noop_pending",
+      "kind": "NOOP_PENDING_FLAG_FALSE_TO_FALSE",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 52,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 0,
+      "forced_hits": 0,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 28288,
+      "selected_mdma_transfers": 52,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01ED6",
+      "intervention_state_changes": [],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "accepted_scope_first_clear",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 53,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 111,
+      "dma_positive_oam_reads": 28832,
+      "selected_mdma_transfers": 53,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01F07",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "pending_before_armed",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 53,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 111,
+      "dma_positive_oam_reads": 28832,
+      "selected_mdma_transfers": 53,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01EFF",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "armed_commit",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 53,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 111,
+      "dma_positive_oam_reads": 28832,
+      "selected_mdma_transfers": 53,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01EFF",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "reader_m16_compare",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 53,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 28832,
+      "selected_mdma_transfers": 53,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "1020B",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "startup_armed_clear",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 53,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 28832,
+      "selected_mdma_transfers": 53,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01ED6",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "active_before_consume",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 53,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 28832,
+      "selected_mdma_transfers": 53,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01EDD",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "active_consume_commit",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "prefix",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 52,
+      "nmi_pairs": 53,
+      "window_instruction_samples": 356,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 28832,
+      "selected_mdma_transfers": 53,
+      "hdma_enable_channel_records": 64,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01EDD",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "cleanup_early_scratch",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "cleanup",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 0,
+      "nmi_pairs": 1,
+      "window_instruction_samples": 65,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 544,
+      "selected_mdma_transfers": 1,
+      "hdma_enable_channel_records": 0,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "10243",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "cleanup_identity_invalidate",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "cleanup",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 0,
+      "nmi_pairs": 1,
+      "window_instruction_samples": 65,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 544,
+      "selected_mdma_transfers": 1,
+      "hdma_enable_channel_records": 0,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01ED8",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "post_scope_partial_publish",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "post",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 198,
+      "nmi_pairs": 199,
+      "window_instruction_samples": 23,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 124,
+      "dma_positive_oam_reads": 108256,
+      "selected_mdma_transfers": 245,
+      "hdma_enable_channel_records": 394,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "12B47",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "post_scope_first_clear",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "post",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 198,
+      "nmi_pairs": 199,
+      "window_instruction_samples": 23,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 124,
+      "dma_positive_oam_reads": 108256,
+      "selected_mdma_transfers": 245,
+      "hdma_enable_channel_records": 394,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "12B47",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "load_clear16_entry_abi",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "load",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 0,
+      "nmi_pairs": 1,
+      "window_instruction_samples": 75,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 544,
+      "selected_mdma_transfers": 1,
+      "hdma_enable_channel_records": 0,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01F0A",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    },
+    {
+      "case": "load_scope_first_clear",
+      "kind": "SIMULATED_PENDING_NMI_NOT_NATURAL",
+      "fixture": "load",
+      "status": "SAVED_OBSERVATION_CHECKED",
+      "frames": 0,
+      "nmi_pairs": 1,
+      "window_instruction_samples": 75,
+      "window_nmi_hits": 1,
+      "forced_hits": 1,
+      "nmi_unique_pcs": 105,
+      "dma_positive_oam_reads": 544,
+      "selected_mdma_transfers": 1,
+      "hdma_enable_channel_records": 0,
+      "writes4200": 0,
+      "diagnostics": 0,
+      "max_observed_interrupt_wram_address": "01F0F",
+      "intervention_state_changes": [
+        "cpu.needNmi"
+      ],
+      "limits": [
+        "HDMA register direction/B-bus target checked; a general future table-source bound is not inferred from register snapshots.",
+        "Only saved finite observations, not all instruction timing or global IRQ proof."
+      ]
+    }
+  ],
+  "total_cases": 18,
+  "simulated_cases": 13,
+  "natural_controls": 4,
+  "noop_controls": 1,
+  "actual_emulator_launches": 22,
+  "completed_observation_runs": 18,
+  "successful_preparation_runs": 2,
+  "retained_failed_observer_attempts": 2,
+  "total_diagnostics_all22_launches": 0,
+  "actual_forced_window_hits": 13,
+  "natural_window_hits": 0,
+  "total_matched_nmi_returns": 1075,
+  "total_window_instruction_samples": 3693,
+  "diagnostics": 0,
+  "irq_entries": 0,
+  "all_observed_changed_windows_irq_disabled_and_not_pending": true,
+  "all_candidate_instructions_match_source_and_native_NMI_original": true,
+  "native_nmi_runtime_unique_pcs": 124,
+  "native_nmi_runtime_pcs": [
+    "0082AC",
+    "0082AE",
+    "0082B0",
+    "0082B2",
+    "0082B4",
+    "0082B6",
+    "0082BF",
+    "0082C1",
+    "0082C3",
+    "0082C5",
+    "0082C6",
+    "0082C8",
+    "0082CA",
+    "0082CC",
+    "0082CE",
+    "0082CF",
+    "0082D2",
+    "0082D4",
+    "0082D6",
+    "0082D9",
+    "0082DB",
+    "0082DE",
+    "0082E0",
+    "0082E2",
+    "0082E4",
+    "0082E6",
+    "0082E8",
+    "0082E9",
+    "0082EA",
+    "008488",
+    "008489",
+    "00848B",
+    "00848C",
+    "00848E",
+    "008490",
+    "008491",
+    "008492",
+    "008493",
+    "008494",
+    "008496",
+    "008497",
+    "008498",
+    "00849B",
+    "00849C",
+    "00849D",
+    "0084A0",
+    "0084A3",
+    "0084A4",
+    "0084A5",
+    "0084A6",
+    "0084A7",
+    "0084A9",
+    "0084AA",
+    "0084AB",
+    "0084AC",
+    "0084AE",
+    "0084B1",
+    "0084B4",
+    "0084B6",
+    "0084B9",
+    "0084BC",
+    "0084BF",
+    "0084C1",
+    "0084C3",
+    "0084C5",
+    "0084C7",
+    "0084C9",
+    "0084CB",
+    "0084CE",
+    "0084D0",
+    "0084D2",
+    "0084D4",
+    "0084EF",
+    "0084F1",
+    "0084F3",
+    "00850E",
+    "008510",
+    "008512",
+    "008530",
+    "008532",
+    "008534",
+    "008536",
+    "008538",
+    "00853B",
+    "00853E",
+    "008540",
+    "008542",
+    "008544",
+    "008547",
+    "00854A",
+    "00854D",
+    "008559",
+    "00855B",
+    "00855E",
+    "008560",
+    "008562",
+    "008564",
+    "008565",
+    "008567",
+    "00857E",
+    "008581",
+    "008583",
+    "008585",
+    "00860F",
+    "008611",
+    "008614",
+    "008616",
+    "008619",
+    "00861C",
+    "00862E",
+    "008630",
+    "008632",
+    "008634",
+    "008637",
+    "008639",
+    "00863C",
+    "00863F",
+    "008642",
+    "008644",
+    "008647",
+    "00864A",
+    "00864D",
+    "00864F",
+    "008651"
+  ],
+  "vector_read_to_post_RTI_master_clock_range": [
+    7408,
+    24662
+  ],
+  "observed_selected_mdma_source_banks": [
+    "00",
+    "7F"
+  ],
+  "noop_full_wram_and_exposed_machine_state_equal": true,
+  "terminal_comparisons": [
+    {
+      "case": "accepted_scope_first_clear",
+      "natural_control": "prefix_natural_observer_correction",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "CC",
+          "simulated": "CB",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "CB",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        }
+      ]
+    },
+    {
+      "case": "pending_before_armed",
+      "natural_control": "prefix_natural_observer_correction",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "CC",
+          "simulated": "CB",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "CB",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01ECB",
+          "control": "18",
+          "simulated": "1C",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "1C",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "0D",
+          "simulated": "0F",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "0F",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "E4",
+          "simulated": "65",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "65",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "E0",
+          "simulated": "61",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "14",
+          "simulated": "09",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "armed_commit",
+      "natural_control": "prefix_natural_observer_correction",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "CC",
+          "simulated": "CB",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "CB",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01ECB",
+          "control": "18",
+          "simulated": "1C",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "1C",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "0D",
+          "simulated": "0F",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "0F",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "E4",
+          "simulated": "65",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "65",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "E0",
+          "simulated": "61",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "14",
+          "simulated": "09",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "reader_m16_compare",
+      "natural_control": "prefix_natural_observer_correction",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "CC",
+          "simulated": "CB",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "CB",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01ECB",
+          "control": "18",
+          "simulated": "1A",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "1A",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "0D",
+          "simulated": "0E",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "0E",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "E4",
+          "simulated": "65",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "65",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "E0",
+          "simulated": "61",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": false
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "14",
+          "simulated": "09",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008490",
+            "value": "00",
+            "matches_final_value": false
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "startup_armed_clear",
+      "natural_control": "prefix_natural_observer_correction",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "CC",
+          "simulated": "CB",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "CB",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01EC3",
+          "control": "12",
+          "simulated": "1B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "1B",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC4",
+          "control": "00",
+          "simulated": "86",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "86",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC5",
+          "control": "1B",
+          "simulated": "A2",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "A2",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC6",
+          "control": "86",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC7",
+          "control": "A2",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC8",
+          "control": "84",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC9",
+          "control": "00",
+          "simulated": "03",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "03",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECB",
+          "control": "18",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECC",
+          "control": "00",
+          "simulated": "12",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECE",
+          "control": "1F",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECF",
+          "control": "04",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "0D",
+          "simulated": "24",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "24",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED1",
+          "control": "00",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": false
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "E4",
+          "simulated": "50",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "E4",
+            "matches_final_value": false
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "E0",
+          "simulated": "87",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "14",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "active_before_consume",
+      "natural_control": "prefix_natural_observer_correction",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "CC",
+          "simulated": "CB",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "CB",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01ECC",
+          "control": "00",
+          "simulated": "1B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "1B",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECD",
+          "control": "00",
+          "simulated": "86",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "86",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECE",
+          "control": "1F",
+          "simulated": "A2",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "A2",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECF",
+          "control": "04",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "0D",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "E4",
+          "simulated": "06",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "06",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "E0",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "14",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED5",
+          "control": "06",
+          "simulated": "12",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED7",
+          "control": "01",
+          "simulated": "09",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "09",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED8",
+          "control": "E2",
+          "simulated": "80",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "80",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED9",
+          "control": "80",
+          "simulated": "25",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "25",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EDA",
+          "control": "23",
+          "simulated": "21",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EDB",
+          "control": "76",
+          "simulated": "85",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "active_consume_commit",
+      "natural_control": "prefix_natural_observer_correction",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "CC",
+          "simulated": "CB",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "CB",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01ECC",
+          "control": "00",
+          "simulated": "1B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "1B",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECD",
+          "control": "00",
+          "simulated": "86",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "86",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECE",
+          "control": "1F",
+          "simulated": "A2",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "A2",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECF",
+          "control": "04",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "0D",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "E4",
+          "simulated": "06",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "06",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "E0",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "14",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED5",
+          "control": "06",
+          "simulated": "12",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED7",
+          "control": "01",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED8",
+          "control": "E2",
+          "simulated": "80",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "80",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED9",
+          "control": "80",
+          "simulated": "27",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "27",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EDB",
+          "control": "76",
+          "simulated": "8B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "cleanup_early_scratch",
+      "natural_control": "cleanup_natural",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "01217",
+          "control": "30",
+          "simulated": "2F",
+          "classification": "one_extra_native_input_repeat_countdown_decrement",
+          "observed_nmi_writer": "0082C3",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "0082C3",
+            "value": "2F",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "012F5",
+          "control": "4A",
+          "simulated": "49",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "49",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01EC7",
+          "control": "00",
+          "simulated": "1B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "1B",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC8",
+          "control": "00",
+          "simulated": "86",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "86",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC9",
+          "control": "00",
+          "simulated": "A2",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "A2",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECA",
+          "control": "00",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECB",
+          "control": "00",
+          "simulated": "81",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "81",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECC",
+          "control": "00",
+          "simulated": "18",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "18",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECD",
+          "control": "00",
+          "simulated": "0F",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "0F",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECE",
+          "control": "12",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "23",
+          "simulated": "12",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED1",
+          "control": "5E",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008490",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "80",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "00",
+          "simulated": "80",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "80",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "00",
+          "simulated": "24",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "24",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED5",
+          "control": "00",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED6",
+          "control": "4A",
+          "simulated": "10",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED7",
+          "control": "98",
+          "simulated": "87",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED8",
+          "control": "4F",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "cleanup_identity_invalidate",
+      "natural_control": "cleanup_natural",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "01217",
+          "control": "30",
+          "simulated": "2F",
+          "classification": "one_extra_native_input_repeat_countdown_decrement",
+          "observed_nmi_writer": "0082C3",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "0082C3",
+            "value": "2F",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "012F5",
+          "control": "4A",
+          "simulated": "49",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "49",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01EC7",
+          "control": "00",
+          "simulated": "1B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "1B",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC8",
+          "control": "00",
+          "simulated": "86",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "86",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EC9",
+          "control": "00",
+          "simulated": "A2",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "A2",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECA",
+          "control": "00",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECB",
+          "control": "00",
+          "simulated": "81",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "81",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECC",
+          "control": "00",
+          "simulated": "18",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "18",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECD",
+          "control": "00",
+          "simulated": "06",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "06",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ECE",
+          "control": "12",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED0",
+          "control": "23",
+          "simulated": "12",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED1",
+          "control": "5E",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008490",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED2",
+          "control": "80",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED3",
+          "control": "00",
+          "simulated": "80",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "80",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED4",
+          "control": "00",
+          "simulated": "24",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "24",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED5",
+          "control": "00",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED6",
+          "control": "4A",
+          "simulated": "10",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED7",
+          "control": "98",
+          "simulated": "87",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01ED8",
+          "control": "4F",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "post_scope_partial_publish",
+      "natural_control": "post_natural",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "38",
+          "simulated": "37",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "37",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        }
+      ]
+    },
+    {
+      "case": "post_scope_first_clear",
+      "natural_control": "post_natural",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "38",
+          "simulated": "37",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "37",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01EF6",
+          "control": "5E",
+          "simulated": "1B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "1B",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EF7",
+          "control": "DD",
+          "simulated": "86",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "86",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EF8",
+          "control": "00",
+          "simulated": "A2",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "A2",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EF9",
+          "control": "C2",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EFC",
+          "control": "00",
+          "simulated": "CE",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "CE",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EFD",
+          "control": "4A",
+          "simulated": "01",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "01",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EFE",
+          "control": "98",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EFF",
+          "control": "4F",
+          "simulated": "12",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F00",
+          "control": "A1",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008490",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F01",
+          "control": "AF",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F02",
+          "control": "9F",
+          "simulated": "FF",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "FF",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F03",
+          "control": "47",
+          "simulated": "27",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "27",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F04",
+          "control": "93",
+          "simulated": "23",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F05",
+          "control": "1E",
+          "simulated": "27",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "load_clear16_entry_abi",
+      "natural_control": "load_natural",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "E8",
+          "simulated": "E7",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "E7",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01EFD",
+          "control": "20",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EFF",
+          "control": "00",
+          "simulated": "0F",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "0F",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F04",
+          "control": "01",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F06",
+          "control": "12",
+          "simulated": "24",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "24",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F07",
+          "control": "48",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F08",
+          "control": "0B",
+          "simulated": "10",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F09",
+          "control": "00",
+          "simulated": "87",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F0A",
+          "control": "08",
+          "simulated": "20",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    },
+    {
+      "case": "load_scope_first_clear",
+      "natural_control": "load_natural",
+      "terminal_cpu_equal_excluding_elapsed_cycles": true,
+      "terminal_live_stack_equal": true,
+      "terminal_protected_projection_equal": true,
+      "all_terminal_wram_differences": [
+        {
+          "address": "012F5",
+          "control": "E8",
+          "simulated": "E7",
+          "classification": "one_extra_native_time_countdown_decrement",
+          "observed_nmi_writer": "008565",
+          "exact_last_writer": "not asserted from a global write trace; the named native NMI write was observed and matches the terminal value",
+          "observed_interrupt_write": {
+            "pc": "008565",
+            "value": "E7",
+            "matches_final_value": true
+          },
+          "reason": "Exactly one additional native decrement; source instruction and actual access log agree with the terminal byte."
+        },
+        {
+          "address": "01EFE",
+          "control": "00",
+          "simulated": "1B",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "1B",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01EFF",
+          "control": "00",
+          "simulated": "86",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008619",
+            "value": "86",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F00",
+          "control": "00",
+          "simulated": "A2",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "A2",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F01",
+          "control": "00",
+          "simulated": "84",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "0084A0",
+            "value": "84",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F02",
+          "control": "12",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008493",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F04",
+          "control": "01",
+          "simulated": "10",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008492",
+            "value": "10",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F06",
+          "control": "12",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F07",
+          "control": "48",
+          "simulated": "12",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008491",
+            "value": "12",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F08",
+          "control": "0B",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008490",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F0A",
+          "control": "08",
+          "simulated": "00",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "00848B",
+            "value": "00",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F0B",
+          "control": "10",
+          "simulated": "26",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": {
+            "pc": "008488",
+            "value": "26",
+            "matches_final_value": true
+          },
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F0C",
+          "control": "00",
+          "simulated": "22",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F0D",
+          "control": "00",
+          "simulated": "10",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F0E",
+          "control": "00",
+          "simulated": "B8",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        },
+        {
+          "address": "01F0F",
+          "control": "22",
+          "simulated": "21",
+          "classification": "popped_or_free_stack_at_or_below_terminal_SP",
+          "observed_nmi_writer": null,
+          "exact_last_writer": "unobserved; mainline stack writes were not exhaustively traced",
+          "observed_interrupt_write": null,
+          "reason": "Address is at or below equal terminal SP and outside the validated live stack/protected projection; no full-WRAM equality or complete last-writer claim."
+        }
+      ]
+    }
+  ],
+  "terminal_difference_accounting": {
+    "unclassified_address_count": 0,
+    "unexplained_protected_difference_count": 0,
+    "nonlive_stack_exact_last_writers": "not exhaustively observed",
+    "claim": "Bounded protected-projection equivalence with classified non-live stack residue, not complete whole-WRAM last-writer attribution."
+  },
+  "observer_versions": {
+    "prefix_natural_observer_correction": "3f332eae09024be2f57e8a12160b3b546eb1a01f128da34de50a4a5ac022011e",
+    "cleanup_natural": "dd5662a2b405c5c98ec9573624f99b306dadc48cedfe94b4cd6e2c65b834b924",
+    "post_natural": "3f332eae09024be2f57e8a12160b3b546eb1a01f128da34de50a4a5ac022011e",
+    "load_natural": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "prefix_noop_pending": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "accepted_scope_first_clear": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "pending_before_armed": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "armed_commit": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "reader_m16_compare": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "startup_armed_clear": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "active_before_consume": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "active_consume_commit": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "cleanup_early_scratch": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "cleanup_identity_invalidate": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "post_scope_partial_publish": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "post_scope_first_clear": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "load_clear16_entry_abi": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439",
+    "load_scope_first_clear": "97144eb27ad240d578c63cac3166733124707eba7cdd2596a49a6d3415355439"
+  },
+  "retained_observer_failures": [
+    {
+      "case": "prefix_natural",
+      "status": "FAIL_FIRST_EXEC_PC",
+      "frames": 0,
+      "correction": "Approved exact restored PHP postcondition; no CPU repair."
+    },
+    {
+      "case": "prepare_cleanup",
+      "status": "FAIL_UNSUPPORTED_RESTORE_ENTRY_OPCODE",
+      "frames": 0,
+      "correction": "Approved native LDA/real-NMI/RTI entry model; same existing input and bounds."
+    }
+  ],
+  "preparations": [
+    {
+      "case": "prepare_cleanup_entry_correction",
+      "frames": 990,
+      "diagnostics": 0,
+      "extra_setup_RAM_or_CPU_writes": 0
+    },
+    {
+      "case": "prepare_load",
+      "frames": 307,
+      "diagnostics": 0,
+      "extra_setup_RAM_or_CPU_writes": 0
+    }
+  ],
+  "scope_limits": [
+    "13 simulated pending-NMI witnesses, not naturally timed window hits. Natural window hits remain0.",
+    "Source composition covers CPU-side nonaccess/non-reentry at remaining instruction boundaries; actual hardware conditions are bounded to these fixtures.",
+    "No general IRQ handler matrix or global free-RAM/interrupt-safety proof. IRQ was excluded at observed changed windows; not forced.",
+    "LOAD starts with naturally zero transient state; no forged active LOAD context was introduced.",
+    "Old run observer snapshots remain immutable. Saved raw DMA callback addresses in7E/7F were normalized offline; subsequent observers logged both normalized offsets and raw addresses.",
+    "Hardware bus-write callback PC can be post-operand CPU state; interrupt access PC is separately cached from instruction-start callbacks.",
+    "MDMA source bounds, real OAM DMA callback positive controls and protected accesses were checked. HDMA direction/B-bus target was checked; this does not establish all future HDMA table source bounds.",
+    "No product/canonical ROM/SRAM edits, no formal adoption/release or Unit10-wide PASS."
+  ]
+}
