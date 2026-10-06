@@ -486,3 +486,11 @@ scope設定前21:E473へcaller139/147byte、既存FF域21:DA96へhelper357/362by
 本人が「その方針で進めて」（Slack1791254960.483539）と回答し、旧8075件の回復不能な過去観測を留保したまま、単一の正式版候補を組み立て正常boot/実LOADから前向きに検証する方針を承認した。工程2を開始し、条件を満たせばPLAN工程3/4を継続する。正式採用・配布は別判断。
 
 最初の局所作業は、現在4a77の到達可能な旧RAM/parent backup依存とsource build入力の整理。Unit6の原版slot/ABI/lifetime、Unit7のB8/B9/FF00..FF11、2MiB/原版差分許可表を固定する。新ROMの実装・build・正常起動確認はこの着手記録時点では未実行。失われた過去のPC等を取り戻す同条件反復は行わず、新候補の未初期化依存・未説明差を前向きに判定する。
+
+## Unit10工程2の現在地：source入力とbattle復帰案の判断待ち
+
+読取専用棚卸しで45個のrepo source identity、原版92変更byte/31範囲、識別済み素材のbyte一致を確認。新ROM/build/runtimeは0。9/23 builder入りcheckpointはLibraryに存在するがHTTP502、repo ZIPのfallbackもdecode/空contentで取得できず、再添付を依頼済み。正確なfilename/hashと再開条件はUnit10 PLANおよびPRODUCTION_INPUT_INVENTORY証拠に保存した。
+
+FF20..FF41は通常event親の保存だけでなく、Sheryl battleメッセージが原版slot0を上書きする間の33byte保存に実依存する。既存固定18byteへ機械的に置換しない。案は承諾会話の通常root終了後に、外側の登録private callerから同期battleを開始し、正規復帰後に報酬/fresh会話へ進む内容限定adapter。新RAMは提案しないが、battle所有根拠・NPC保持・報酬資格の三責務を変更するため、Unit6の一般call/native結論とは分けた設計判断が必要。具体案/対象block/停止条件はPLAN末尾へ集約。
+
+現在は必要sourceの取得と、この局所責務移動案の判断待ち。旧8075の遡及再走、契約の無断変更、新adapter実装、正式採用/配布はしていない。入力が届けばhash確認から再開し、原版＋source/素材のbuildを行う前に採用案の境界を確認する。

@@ -73,7 +73,7 @@ B8=0..3の既存save互換・B9独立・石/装備/船の保持、actual LOADと
 2. 結果と残リスクを見て**正式候補の採用**を判断する。未解決を受け入れるなら対象と影響範囲を具体的に記録する。重大な実行不具合を「既知差」として隠さない。
 3. ROMそのものはrepoへ公開しない。BPS等の配布物の生成/公開先と公開範囲は、その段階で明示指示を確認する。
 
-**現在の次の一手：本人が留保を維持した工程2への進行を承認済み。単一候補のsource buildと固定契約への変換から開始し、正常boot/実LOADに基づく前向き検証へ進む。旧8075全件無害・正式採用/配布は未承認。**
+**現在の次の一手：工程2の棚卸し済み。末尾に記載した9/23 sourceの再取得とSheryl限定battle adapter案の判断から再開する。新build/runtimeは未実施。旧8075全件無害・正式採用/配布は未承認。**
 
 ## 工程1の限定結果と残留判断（2026-10-06）
 
@@ -86,3 +86,51 @@ B8=0..3の既存save互換・B9独立・石/装備/船の保持、actual LOADと
 本人は「過去ログの追跡を区切り、工程2の正式版候補を組み立て、正常起動・実際のロードから検証する。旧診断と正式採用の保留を残す」という質問に「その方針で進めて」と回答した（Slack1791254960.483539、質問1791253933.077779）。上記の提案を採用し、工程2と、進行条件成立後の工程3/4を進める。旧8075全件の遡及証明を反復せず、履歴の限界を保持する。
 
 着手時は、現在4a77候補の到達codeとFF20..FF41依存をUnit6/7契約へ対応付け、原版＋source/識別済み変換素材のbuild入力、原版差分、使用領域を確定する。旧opaque PoC ROMをproductionの唯一のsourceにしない。新候補の未初期化依存/未説明差は切り分け、必要な判断へ戻す。正式採用・配布は別判断。
+
+## 工程2のsource棚卸しとSheryl battle lifetime案（2026-10-06）
+
+**状態：読取専用の棚卸しと設計候補まで。新ROM/build/runtimeは0。source再取得と下記の局所責務変更の判断を待つ。**
+
+### 確認済みの入力・差分
+
+current4a77は原版領域に92変更byte/31論理範囲を持つ。これは現比較候補の棚卸しでありproduction許可表ではない。45個のrepo textをmain5984e4fのblobへ照合し、WSCからの画像5376byte・palette32byte・敵定義30byte・spell cost80byte、採用SPCからの曲30 sequence3564byteが現候補に一致した。これらの素材にopaque PoC ROMを使う必要はない。
+
+一方、現在の復旧buildはstable/return-nine等のprebuilt ROMに依存し、Sheryl/battle基層は9/23のconnection PoCを引き継ぐ。正規sourceを回復してfinal emitterを原版Rev.1＋FF拡張へ直接適用する。歴史的ROMのコピーをsource buildと呼ばず、占有non-FF byte数を最終予約容量へ代用しない。
+
+選択証拠：[UNIT10_PRODUCTION_INPUT_INVENTORY_2026-10-06.json](../../research/evidence/UNIT10_PRODUCTION_INPUT_INVENTORY_2026-10-06.json)。
+
+### source取得の障害
+
+必要な既存artifactは `SFC_Sheryl_field_battle_connection_checkpoint_2026-09-23.zip`、13,078,045bytes、SHA256 `9c082ca0ba97583344e93785adf6942f096573c8081766352358fccc36baf3ac`。Library ID `libfile_290c3157c3c481919166cc58e5a31488`。中の `analysis/work/sheryl_event/build_connection_probe.py`、README/verify_connection.py、同梱9/22 display checkpointの依存builderが必要。
+
+Libraryは原本/一回retry/新しい複製でHTTP502。repoのarchived ZIPはUTF-8 decode不可、base64指定でも空内容となりbytesを取得できなかった。アクセス拒否ではなく転送/形式の障害であり、追加retryを止めた。本人へ同じartifactの再添付を依頼済み。読めるコピーが届けばhash/manifestと必要sourceを確認して再開する。ROMだけを抽出して欠けたsourceの代用にはしない。
+
+### なぜ旧parent backupを機械的に削除できないか
+
+4a77にFF20..FF41へのliteral命令13箇所が残る。主なpayloadは21:B400のdepth1byte＋原版slot32byteの保存/復元。残りはstartup、NPC保持、LOAD、reward、musicのvalid判定で、Magicの追加helperには直接legacy operandがない。間接アクセスを全ROMで網羅したという意味ではない。
+
+現21:BC00は承諾後root0を22:B012..B015へ置換し、`1B 08 00` の後に親cursor/endはいずれもB015となる。親の残scriptはない。現方式はnative battle開始時にdepthを0へ戻すため、battleメッセージがslot0を再利用する。既存737e6f世代の実stateではdepth0/slot0=1A:E537..E538、backupにはdepth1/22:B015..B015が残る。この関連codeは4a77にも保持されている。Unit6の通常一段callの原版slot生存だけでは、このbattle excursionを処理できない。
+
+固定18byte内にもpending/active/selector/RNG/scopeの生存用途があり、33byteを単純移設できる根拠はない。別RAM、CPU stack、任意の原版slotへbackupを移す案は採らない。
+
+### 一本化した設計候補：会話終了後の内容限定・同期battle
+
+1. 承諾先をbattle子callから既存の通常root終了tailへ変更する（22:BA52/endBA53が候補）。窓の閉鎖と原版root終了を実証する。
+2. 最初の原版会話から戻った外側21:B000だけが既存phase04を一度消費し、overlay scope FF10..11を0にする。新choice tokenは作らない。
+3. 登録されたprivate callsiteから20:8200→原版01:8005を同期呼出し。既存FF00/02/03/07のowner/pending/selector/liveを使い、架空のevent slotをFF01へ入れない。
+4. startupのpending一回消費、active昇格、cleanup/LOAD/reset時の16byte clearを維持する。
+5. 正規のprivate復帰点だけで原版結果とB8一回性を判定する。勝利時の既存storageと新しいpostbattle会話は維持し、新scopeで会話を開始してroot終了時に消去する。
+
+責務移動は三点：battle開始の所有根拠をslotから登録callerへ、帰還時NPC保持をFF41から正確なnative return-stack位置へ、報酬資格を旧phase04→05→06/07→08から有効startup/cleanupを経た同期復帰の制御フローへ移す。単なるmarker置換ではない。
+
+書換え対象候補は21:BC00/B000、20:8200/8400、21:B600/B700、既存01:C139 gate、24:8000 music wrapper、21:C000/C100/C200/BD00、B400 backup/旧0800登録、A184のSheryl専用hook、B800のFF41 clear。新しい共通hook/RAMを追加する提案ではない。具体的配置は未採用。
+
+外側の入口DP1800/DB01と、最初の原版会話復帰後DP1200/DB00を区別し、旧native callのX/Y/DP/DB/Pとfull Aの保存責務を新adapterへ明示する。C139のprovenanceは任意stack探索ではなく、原版固定callchainの6,S..8,Sと9,S..11,Sを候補とする。新配置の実証前に安全と断定しない。
+
+### 契約差と必須の判定
+
+Unit6の通常一段call・原版A154/A168 unwind、および§6の試験済みnative0800 excursionの結論は変更しない。本案は一般native opcodeを再定義せず、Sheryl専用battleをlive overlay parentの外へ移す追加adapterの提案。Unit7の18byte/正常root終了のscope消去/cleanup・LOAD無効化は維持するが、上記三責務の新しい根拠は既存証拠から自動的にPASSにならない。ここが実装前の局所設計判断である。
+
+承諾→root終了/scope0/depth0→pending→native startup、拒否/idle/対象外の非起動、caller不一致fallbackとABI、勝利/通常逃走/敗北reset、NPCと元位置復帰、Song30、実LOAD/中断、legacy実アクセス0を変更した経路で確認する。startup未成立・native早期return・古い勝利結果から報酬可能なら案は未成立として止める。原版C11Aの結果zero初期化があるだけで、全てのprivate復帰が有効startup/cleanupを通ると推定しない。変更する短い公開/消去windowのNMI/再入だけを対象とし、全matrixを再演しない。
+
+**再開条件：必要sourceを取得し、このSheryl限定の責務移動案を採るか判断する。現時点は提案のみで、契約変更・新adapter実装・runtimeは未実施。旧8075留保と正式採用/配布の別判断は維持する。**
