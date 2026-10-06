@@ -1,6 +1,6 @@
 # Unit9 checkpoint — Song0x30 native transfer/selection — 2026-10-04
 
-現在の進行状態：Unit9研究・統合結果を評価用に提出済み。Unit10の計画実行を承認済み。末尾の実行開始記録とUnit10 PLANから再開し、工程1の限定診断結果を提出済みで、次工程は末尾とUnit10 PLANの停止条件を照合して判断する。正式採用・配布は別判断。
+現在の進行状態：Unit9研究・統合結果を評価用に提出済み。Unit10の計画実行を承認済み。末尾の実行開始記録とUnit10 PLANから再開し、工程1の留保を維持した工程2への進行を本人が承認済み。末尾とUnit10 PLANから再開する。正式採用・配布は別判断。
 
 **採用済み4声payloadの原版65816転送・明示request seam選曲がbounded PASS。後続の固定payload4声/2loop再生も限定PASS。後続の自然開始/lifecycleも限定確認（診断例外1件）。Unit9継続、Unit10別途明示承認。**
 
@@ -480,3 +480,9 @@ scope設定前21:E473へcaller139/147byte、既存FF域21:DA96へhelper357/362by
 正本は `research/confirmed/SFC_UNIT10_RETURN_DIAGNOSTIC_2026-10-06.md`、LOGGER_SEMANTICS/RETURN_DIAGNOSTIC_SOURCE/RETURN_READ_COMPARISON証拠とportable checker。旧8075全件のPC/frame/value・保存前write履歴・検出有効化時点は過去ログから回復不能。原版比較は5frame区間だけで、全件無害/全ゲーム安全とはしない。
 
 工程1の限定結果を提出して区切り、工程2は未着手。次の推奨は、旧観測の遡及完全証明を繰り返す代わりに、この留保を保ち工程2の単一候補構築と工程3/4の前向き検証へ進む扱いを判断すること。新候補では正常boot/実LOADからの初期化writerと必要read、原版保護/保存/中断を検証し、未初期化依存・未説明差なら修正/判断へ戻す。後続着手を旧8075無害認定や正式採用と混同しない。正式採用・配布は別判断。
+
+## Unit10工程2へ進行 — 2026-10-06
+
+本人が「その方針で進めて」（Slack1791254960.483539）と回答し、旧8075件の回復不能な過去観測を留保したまま、単一の正式版候補を組み立て正常boot/実LOADから前向きに検証する方針を承認した。工程2を開始し、条件を満たせばPLAN工程3/4を継続する。正式採用・配布は別判断。
+
+最初の局所作業は、現在4a77の到達可能な旧RAM/parent backup依存とsource build入力の整理。Unit6の原版slot/ABI/lifetime、Unit7のB8/B9/FF00..FF11、2MiB/原版差分許可表を固定する。新ROMの実装・build・正常起動確認はこの着手記録時点では未実行。失われた過去のPC等を取り戻す同条件反復は行わず、新候補の未初期化依存・未説明差を前向きに判定する。
