@@ -1,6 +1,6 @@
 # Unit10 — source build / Sheryl synchronous battle checkpoint
 
-2026-10-06。工程2のsource再生成とSheryl局所変換の限定結果。正式採用・配布、Unit10全体PASSではない。
+2026-10-06。工程2のsource再生成とSheryl局所変換、および末尾に工程3/4のMagic前半・保存・非対象NPC保護の限定結果を記録。現在は海岸の原版敵に接触した無強化入力を保持し、継続入力の判断待ち。正式採用・配布、Unit10全体PASSではない。
 
 ## 再開の根拠と入力
 
@@ -73,3 +73,56 @@
 - `tools/unit10_production/`：直接source builder、native graph/opcode checker、入力observer、portable runner、保存evidence checker。
 
 推奨継続：GPT-6.1 Sol / High。同一候補の残るACへ絞り、確認済みsourceとprivate入力identityから進める。
+
+## 工程3/4：同一候補Magic前半と保存・原版保護（2026-10-06）
+
+後続の全candidate実行もSHA256 `ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b`。コード・製品ROMは変更していない。Magic前半と下記代表例の限定結果であり、Magic回収・帰港またはUnit10全体の完了ではない。
+
+### 初期入力とboatの来歴
+
+既存の承諾前aligned fixture `f18dc4e2c979da72c586db3e7d95753ec0699f5f7d6a27077c0eae586e9f7dbd` を再利用した。初期HP83/max110、武器record8個は全FF、B8B9=10、8石。船6byteは `E5 06 1D 30 / 10 ED`。歴史的alignmentでは11B2/11B3の2byteを67/DC→10/EDへ変更している。今回新たに船値を注入した入力ではないが、人工準備の履歴は消さない。
+
+6byteは歴史的native上陸結果と一致し、原版setterの01:846F/8475、01:BD88/BD8E（warp/XY）、01:BD7F（map affiliation）、移動時の01:8C33/8A94をsource/ROMで照合した。候補の該当原版範囲は不変。歴史的出航には別の準備操作とobserver本文欠損がある。現在候補によるfreshな乗船→上陸で6byte全てを生成した証拠とはしない。
+
+このstateを**そのstate自身のROM** `0f11ff96…` で開き、通常menu SAVEだけを実行した（730frames、診断0、追加の値変更0）。得たSRAM `ee8777f7b0aa06a0ba23c00ea476ebf20ea725faa1bc5a9a1c8d5e2b7bc1b3e9` を変更せず、新候補の正常起動・タイトル実LOADから開始した。前準備とcandidate走行を分け、途中のROM切替・船値/座標/進行/石/結果注入は0。
+
+### 同一候補の連続実行
+
+1. 正常起動→実LOAD：638frames、B8B9=10、8石、船6byte、context18byte=0を確認。
+2. Magic承諾：1390frames。通常二択、8石剥奪、SE96・暗転/復元各1回、6人の起床/退場、B8B9=10→20の変更1回、原版root復帰・scope0。船6byteと装備保持。
+3. 通常帰路：上側通路155、東曲り135、native移動193、出口drain81、階段155、海岸接近604frames。途中MSSは直前の同候補出力へhash連結し、復元RAM/CPUを実行前に照合した。
+4. 海岸接近31/38waypointで原版敵event0E06に接触。原版戦闘入口を1回確認し、右入力でmenuだけを開いて221+70frames観測。主人公HP83/max110、見えている敵のcurrentHP65、field/battleの武器8recordは全FF。画面は防御・逃走・前後移動のみで、Aによる行動確定はしていない。現在はこの保存済み境界で停止。
+
+新候補11区間は合計3642frames、全て診断0。これは通過した前半だけの値で、回収・港/B8=3は未到達。通常戦闘勝利の証拠や無強化入力での完走ではない。逃走/再接触の反復は行わなかった。
+
+出口の最初のdrain観測は、以前のcountdown 0F41を固定したobserverが現在の0E41を拒否してframe0停止した。失敗を保持し、同じ保存stateのevent056F/mode4/low41/既存countdown範囲を確認して、**observer期待値だけ**を現在値へbindした1回の修正で先へ進んだ。ゲームRAM・PCは変更していない。初期source照合にも未採用paddingまで比較した静的失敗を残し、実行された42個のMagic所有範囲を4a77と照合して一致した後に実行した。
+
+先へ進む入力の判断待ち。既存の強化recipeを承諾前の別入力として用いるか、原版で成立する装備済みsaveを使うかを切り分ける。現在の無強化連鎖は保持している。強化の追加操作・強化入力からの再走行は、この記録時点で未実施。
+
+### 保存互換の追加代表例
+
+- B8B9=1D：今回候補の勝利後再会話stateから通常menu SAVE→reset→タイトル実LOAD。1302frames、SAVE1回、LOAD10回（preview含む）、タイトルLOAD4回。E4/count1、bag、装備、船6byte、B8/B9保持、context18byte=0。slot1のchecksum/終端を検査。新SRAMは `bc753830d5335d87916996934387405bbc3b6384b3560d88eb3517c641a7d521`。
+- 上の入力は既存combat fixture由来でfield HP522/max110。原版で通常育成したparty入力とはしない。診断16件を残す。先のreset2例の16件に加わる別の観測であり、同条件の原版resetとの対応比較は未実施。
+- B8B9=2D/3D：既存native SAVE出力を無変更で新候補からcold boot・実LOAD。各638frames、診断0。保存中のbag/船6byte/B8B9と一致、context18byte=0。この2例では新しいSAVEは実行していない。歴史的source側にはidentity/結果/SRAM/RAMがある一方runtime.jsonは欠損しており、過去の全出力hash記録まで回復したとはしない。今回のcold LOADのruntime記録とは区別する。
+- Driveから取得した原版slot1（SHA256 `0207b02f1a2a18809b2f2a24a2399b9247186ca42ddd45aa7b75ddfa53dd0f9a`）も新候補でcold LOAD。639frames、B8B9=00、診断0。slot1は正しいchecksum/終端、slot2/3は無効。Magic到達済み入力ではなく、部屋の通常画面までの確認。
+- これらと先の0Dを合わせたB8=0..3/B9保持の代表例であり、全slot matrixの再演ではない。
+
+### 非対象NPCの原版対照
+
+歴史的native before-call state `cb20737d0b9382602a1df254643d2a62ac3c7caf6ca25282b42f912cb7166882` のcode/live PC/stack/mapper互換性を照合してから、原版Rev.1と新候補を各5frames実行した。これは独立の移植済み保護fixtureであり、上のMagic走行の一部ではない。元の入力にはwarp/石準備の履歴がある。
+
+候補は実際に21:B000→00:980C、21:E400→21:B200→00:A01Fを通過。5つの共通log行でCPU（full A/P/DP/DB/Sを含む）とlive stackが一致し、保護RAMは一致。全WRAM差は以下の既にpopされたstackのみで、各byteの値とwriterを証拠へ列挙した。
+
+- native dialogue：1F0C..1F11の6byte。外側adapterのfull A/X/Y/P保存後の残骸。
+- resolver継続点：1F03..1F06の4byte。resolverのX/Y保存後の残骸。
+
+最初の原版観測はobserverの20,000命令capでframe2停止した。失敗を残し、同じROM/state/inputのままglobal traceを固定境界・対象write観測へ置換した1回の修正後、原版/候補がともに診断0。8frame/60秒の既存上限は維持。終点は00:A01Fを実行する直前であり、通常会話全体やSRAM一致の証拠とはしない。
+
+### この追加記録の残件
+
+Magicの真正船接触→九石一回返却→港/B8=3を同一候補でまだ閉じていない。上側接触の到達条件、必要な中断/audioの未閉鎖部分はPLANに従って限定評価する。無強化完走、診断全件無害、正式採用・配布へ読み替えない。
+
+- [Magic前半の保存証拠](../research/evidence/UNIT10_MAGIC_PREFIX_2026-10-06.json)
+- [初期入力と原版boat setterの照合](../research/evidence/UNIT10_MAGIC_INPUT_LINEAGE_2026-10-06.json)
+- [保存と非対象NPC保護](../research/evidence/UNIT10_SAVE_PROTECTION_2026-10-06.json)
+- `tools/unit10_production/check_continuation_evidence.py`：既存のprivate出力を読む検査のみ。新しいemulator実行やゲーム値変更は行わない。

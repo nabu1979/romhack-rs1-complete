@@ -15,7 +15,7 @@ G&S 6.5等は技術資料・比較対象として利用し、実装基盤には�
 
 ## 現在の状態
 
-**Unit9の限定統合結果を評価用に提出済み。Unit10は原版＋source/assetsから単一候補を再生成し、Sherylの会話終了→同期戦闘→復帰を限定検証済み。正式採用・配布は別判断。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
+**Unit9の限定統合結果を評価用に提出済み。Unit10は単一source候補のSheryl同期戦闘と保存・原版NPCの代表例を限定検証済み。同候補のMagicは承諾から通常帰路まで進み、武器のない初期partyが海岸の原版敵に接触した境界で、継続入力の判断待ち。回収・帰港は未完了。正式採用・配布は別判断。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
 
 - シェリル会話・シェラハ戦・報酬、石定義と装備、魔の島の追加処理、SAVE/LOAD、曲30の再生・選曲は、それぞれ記録されたfixtureと条件の範囲で確認済み。異なる工程の結果を合わせて、最新fixtureの全体回帰PASSとはしない。
 - 現在の候補と限界は[Unit10 source/Sheryl checkpoint](checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)。次の判断資料は[Unit10 PLAN](docs/plans/SFC_UNIT10_PLAN_2026-10-06.md)、証拠と終了評価は[Unit9 checkpoint](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。工程別の入力identity・hash・検証条件・診断・訂正・残件を参照する。
@@ -36,4 +36,3 @@ Unit 6の接続契約、Unit 7のRAM/flag配置、Unit 8の容量条件を固定
 - [旧Workレビュー台帳](docs/review/REVIEWED_SOURCES.md)／[一次ログ](archive/source-logs/README.md) — 過去成果の採否・訂正・provenance。一次ログ自体は確定仕様ではない
 
 仕様判断はユーザーの最新の明示指示と正本に従う。WSC固有イベントは公式資料へ照合し、採用済みのSFC固有差を無断で変更しない。詳しい操作・実行手順と工程履歴は、上記の各資料に記録する。
-

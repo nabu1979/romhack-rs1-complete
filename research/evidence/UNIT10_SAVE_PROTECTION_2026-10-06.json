@@ -1,0 +1,1268 @@
+{
+  "candidate_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+  "checked_saves_identity": {
+    "bytes": 2296,
+    "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/checked-saves.json",
+    "sha256": "e8cbdbdc2031e1862579d6f33bb7aaa369466b56e06b83dbd7e828c47351113f"
+  },
+  "checker_identity": {
+    "bytes": 30408,
+    "path": "tools/unit10_production/check_continuation_evidence.py",
+    "sha256": "71dc28cd5dd8dd790aa17b38c9bcfe295f8254c5b7d8937b060947b204a2cb7b"
+  },
+  "npc_protection": {
+    "CPU_full_A_P_DP_DB_S_and_live_stack_equal": true,
+    "SRAM_comparison": "Not measured: stopped in native dialogue, no SAVE/LOAD operation in scope.",
+    "checker_stdout_sha256": "150ecb4555e521b533377dcafec9b4095f6bd7cb9c90d5344c86940f22c38f8e",
+    "claim": "Bounded original protection evidence only. No whole dialogue return, Magic trajectory, battle, save compatibility or release-adoption claim.",
+    "common_boundary_rows_without_raw_stack": [
+      {
+        "a": "0001",
+        "d": "1800",
+        "db": "01",
+        "e": "false",
+        "frame": "0",
+        "live_stack_bytes": 235,
+        "live_stack_sha256": "5ed21fcfb6d2c23e9de9bce61d335da675ca144767a14dd08d3453bcc78c257c",
+        "p": "20",
+        "pc": "01C0D6",
+        "sp": "1F14",
+        "tag": "RESTORED",
+        "x": "0206",
+        "y": "0000"
+      },
+      {
+        "a": "0001",
+        "d": "1800",
+        "db": "01",
+        "e": "false",
+        "frame": "0",
+        "live_stack_bytes": 238,
+        "live_stack_sha256": "21c2e4998ee08e23448d30c8e77133f7f2141da45ece25c2af1e696bb12800e0",
+        "p": "20",
+        "pc": "00980C",
+        "sp": "1F11",
+        "tag": "NATIVE_DIALOGUE",
+        "x": "0206",
+        "y": "0000"
+      },
+      {
+        "a": "FF00",
+        "d": "1200",
+        "db": "00",
+        "e": "false",
+        "frame": "5",
+        "live_stack_bytes": 246,
+        "live_stack_sha256": "d52154aa1c411c30e4e73c82b67595831126b26f63a4b5b300bbcaf731dcc00e",
+        "p": "20",
+        "pc": "00A01A",
+        "sp": "1F09",
+        "tag": "RESOLVER_HOOK",
+        "x": "0206",
+        "y": "0000"
+      },
+      {
+        "a": "FF6A",
+        "d": "1200",
+        "db": "00",
+        "e": "false",
+        "frame": "5",
+        "live_stack_bytes": 248,
+        "live_stack_sha256": "527ac31a1d45f9ece84c46f1ec3c5f5a2d8c142aa5a6a34a232b55ced057218a",
+        "p": "20",
+        "pc": "00A01F",
+        "sp": "1F07",
+        "tag": "NATIVE_RESOLVER_DELEGATE",
+        "x": "0206",
+        "y": "0000"
+      },
+      {
+        "a": "FF6A",
+        "d": "1200",
+        "db": "00",
+        "e": "false",
+        "frame": "5",
+        "live_stack_bytes": 248,
+        "live_stack_sha256": "527ac31a1d45f9ece84c46f1ec3c5f5a2d8c142aa5a6a34a232b55ced057218a",
+        "p": "20",
+        "pc": "00A01F",
+        "sp": "1F07",
+        "tag": "PASS",
+        "x": "0206",
+        "y": "0000"
+      }
+    ],
+    "compatibility": {
+      "bytes": 7590,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/compatibility.json",
+      "sha256": "211341f0c4e939199293bf4347f9654cab3874515ed83a8db158e27dcf65c79b"
+    },
+    "compatibility_input_identities": [
+      {
+        "bytes": 2097152,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+        "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+      },
+      {
+        "bytes": 1048576,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/private/original.sfc",
+        "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+      },
+      {
+        "bytes": 2097152,
+        "path": "/workspace/shared/rs1-shared-entry-regression/run/native_nearest_parent/probe.sfc",
+        "sha256": "dffec46b679344bf0a3c170e2daa4213f462f54567e65da5461ad7047e0b876c"
+      },
+      {
+        "bytes": 132531,
+        "path": "/workspace/shared/rs1-shared-entry-regression/run/native_nearest_parent/npc_call.mss",
+        "sha256": "cb20737d0b9382602a1df254643d2a62ac3c7caf6ca25282b42f912cb7166882"
+      },
+      {
+        "bytes": 131072,
+        "path": "/workspace/shared/rs1-shared-entry-regression/run/native_nearest_parent/npc_call.ram",
+        "sha256": "48b4069c980e0f2ecb7cddaf9b3e7a6e548989e43f6e45fb0bb9a9ef485f9f7b"
+      },
+      {
+        "bytes": 61865984,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+        "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+      },
+      {
+        "bytes": 23544,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+        "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      {
+        "bytes": 800,
+        "path": "/workspace/shared/rs1-shared-entry-regression/run/native_nearest_parent/capture.lua",
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      {
+        "bytes": 4106,
+        "path": "/workspace/shared/rs1-shared-entry-regression/run/native_nearest_parent/runtime.json",
+        "sha256": "7f6e60e55d04efb8d3b8418d10abff11ca31c611efce680f066671a83717693a"
+      },
+      {
+        "bytes": 800,
+        "path": "/workspace/shared/rs1-shared-entry-regression/run/native_nearest_parent/capture.lua",
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      }
+    ],
+    "compatible_ROM_spans_checked": 12,
+    "explained_dead_stack_differences": {
+      "final": [
+        {
+          "address": "7E:1F03",
+          "candidate": 0,
+          "candidate_writer_frame": 5,
+          "candidate_writer_observed_next_pc": "21E406",
+          "offset": 7939,
+          "original": 94,
+          "original_writer_frame": 4,
+          "original_writer_observed_next_pc": "00DD5F",
+          "reason": "21:E400 PHY saved Y; consumed before delegation through 21:B200 and original PHX/LDA."
+        },
+        {
+          "address": "7E:1F04",
+          "candidate": 0,
+          "candidate_writer_frame": 5,
+          "candidate_writer_observed_next_pc": "21E406",
+          "offset": 7940,
+          "original": 221,
+          "original_writer_frame": 4,
+          "original_writer_observed_next_pc": "00DD5F",
+          "reason": "21:E400 PHY saved Y; consumed before delegation through 21:B200 and original PHX/LDA."
+        },
+        {
+          "address": "7E:1F05",
+          "candidate": 6,
+          "candidate_writer_frame": 5,
+          "candidate_writer_observed_next_pc": "21E405",
+          "offset": 7941,
+          "original": 0,
+          "original_writer_frame": 4,
+          "original_writer_observed_next_pc": "00DD5E",
+          "reason": "21:E400 PHX saved X; consumed before delegation through 21:B200 and original PHX/LDA."
+        },
+        {
+          "address": "7E:1F06",
+          "candidate": 2,
+          "candidate_writer_frame": 5,
+          "candidate_writer_observed_next_pc": "21E405",
+          "offset": 7942,
+          "original": 194,
+          "original_writer_frame": 4,
+          "original_writer_observed_next_pc": "00A3C3",
+          "reason": "21:E400 PHX saved X; consumed before delegation through 21:B200 and original PHX/LDA."
+        }
+      ],
+      "native_dialogue": [
+        {
+          "address": "7E:1F0C",
+          "candidate": 0,
+          "candidate_writer_frame": 0,
+          "candidate_writer_observed_next_pc": "21B006",
+          "offset": 7948,
+          "original": 1,
+          "original_value_provenance": "Unchanged from identical starting WRAM; no original write to this byte before 00:980C.",
+          "reason": "21:B000 PHY saved Y high byte; consumed by fallback PLY/PLX/PLA/PLP before native JML."
+        },
+        {
+          "address": "7E:1F0D",
+          "candidate": 6,
+          "candidate_writer_frame": 0,
+          "candidate_writer_observed_next_pc": "21B005",
+          "offset": 7949,
+          "original": 0,
+          "original_value_provenance": "Unchanged from identical starting WRAM; no original write to this byte before 00:980C.",
+          "reason": "21:B000 PHX saved X low byte; consumed by fallback PLY/PLX/PLA/PLP before native JML."
+        },
+        {
+          "address": "7E:1F0E",
+          "candidate": 2,
+          "candidate_writer_frame": 0,
+          "candidate_writer_observed_next_pc": "21B005",
+          "offset": 7950,
+          "original": 36,
+          "original_value_provenance": "Unchanged from identical starting WRAM; no original write to this byte before 00:980C.",
+          "reason": "21:B000 PHX saved X high byte; consumed by fallback PLY/PLX/PLA/PLP before native JML."
+        },
+        {
+          "address": "7E:1F0F",
+          "candidate": 1,
+          "candidate_writer_frame": 0,
+          "candidate_writer_observed_next_pc": "21B004",
+          "offset": 7951,
+          "original": 32,
+          "original_value_provenance": "Unchanged from identical starting WRAM; no original write to this byte before 00:980C.",
+          "reason": "21:B000 PHA saved full A low byte; consumed by fallback PLY/PLX/PLA/PLP before native JML."
+        },
+        {
+          "address": "7E:1F10",
+          "candidate": 0,
+          "candidate_writer_frame": 0,
+          "candidate_writer_observed_next_pc": "21B004",
+          "offset": 7952,
+          "original": 53,
+          "original_value_provenance": "Unchanged from identical starting WRAM; no original write to this byte before 00:980C.",
+          "reason": "21:B000 PHA saved full A high byte; consumed by fallback PLY/PLX/PLA/PLP before native JML."
+        },
+        {
+          "address": "7E:1F11",
+          "candidate": 32,
+          "candidate_writer_frame": 0,
+          "candidate_writer_observed_next_pc": "21B001",
+          "offset": 7953,
+          "original": 223,
+          "original_value_provenance": "Unchanged from identical starting WRAM; no original write to this byte before 00:980C.",
+          "reason": "21:B000 PHP saved P; consumed by fallback PLY/PLX/PLA/PLP before native JML."
+        }
+      ],
+      "setup": []
+    },
+    "instruction_count_limit": "Not instrumented in corrected pair; result instructions=0 is an unused counter, not zero execution.",
+    "limits": [
+      "Not an original-generated or candidate-generated starting state.",
+      "Historical preparation includes warp and seeded seven-stone inventory.",
+      "Not a candidate Magic trajectory, natural-story access, full dialogue, battle or old full-matrix regression.",
+      "ROM size/checksum and added code differ intentionally; only unchanged low-ROM caller closure is claimed."
+    ],
+    "non_stack_WRAM_equal": true,
+    "normal_and_optimized_identical": true,
+    "prior_failure": {
+      "artifact_count_verified": 18,
+      "causal_correction_identity": {
+        "bytes": 464,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/correction.json",
+        "sha256": "a12ee8eb65b493cecd8c1790a2dadb7433d923493bc7673eb7c74f263ae100db"
+      },
+      "identity": {
+        "bytes": 1010,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/retained_failure.json",
+        "sha256": "821664a199b0ef93487134d0e18c423389b9440985c5bdf069ede4223e6b67bc"
+      },
+      "result": {
+        "counts": {
+          "NATIVE_DIALOGUE": 1
+        },
+        "detail": "instruction cap",
+        "frames": 2,
+        "instructions": 20001,
+        "observer_RAM_CPU_writes": 0,
+        "result": "FAIL"
+      },
+      "runtime_identity": {
+        "bytes": 4310,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/original/runtime.json",
+        "sha256": "c8ddae25ad7dbf67a15f68acee2bd18c1912b7657ea18457b2506c74f0d50cc8"
+      }
+    },
+    "protected_WRAM_equal": true,
+    "runs": [
+      {
+        "all_recorded_runtime_artifact_hashes_verified": true,
+        "diagnostics": 0,
+        "endpoint": {
+          "B8": 0,
+          "B8B9_hex": "0D",
+          "B9": 13,
+          "bag124_sha256": "80d02f3df0a1fb9170a5313914fc00daee427b839a82a4c29592ad91b439e2fa",
+          "bag_empty": false,
+          "boat6_hex": "05082b1767dc",
+          "context18_zero": true,
+          "context_and_legacy66_zero": true,
+          "depth": 0,
+          "field_equipment30_all_FF": true,
+          "field_hp": 83,
+          "field_max_hp": 110,
+          "map_word_hex": "10AA",
+          "mode": 0,
+          "party_count": 1,
+          "position_word_hex": "0562",
+          "scope_zero": true
+        },
+        "exit_code": 0,
+        "final_mss": {
+          "bytes": 132286,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original/final.mss",
+          "sha256": "a050daa5fce8282c2a76437fb05a21e0b3a7e2126fd97b1d218683c6a4568be0"
+        },
+        "final_ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original/final.ram",
+          "sha256": "689095172a71ee507fc9851e73c9378721f6c0a28e255d89641a523b697d0d4e"
+        },
+        "inputs": {
+          "job": {
+            "bytes": 757,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original/job.lua",
+            "sha256": "79c62c1b500e29b05dee3d07ab1d48675a71fbdb00c724a124d832f74a61ed38"
+          },
+          "observer": {
+            "bytes": 5399,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/observe.lua",
+            "sha256": "5c76b4f5cb2f9cf3fd3d146160d1f5c774f2f6a7818dd8862252eb4dc4073771"
+          },
+          "rom": {
+            "bytes": 1048576,
+            "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/private/original.sfc",
+            "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+          }
+        },
+        "observer_review": {
+          "CPU_setState_calls": 0,
+          "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+          "emulator_API_calls": [
+            "addEventCallback",
+            "addMemoryCallback",
+            "getState",
+            "loadSavestate",
+            "read",
+            "removeMemoryCallback",
+            "setInput"
+          ],
+          "job": {
+            "bytes": 757,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original/job.lua",
+            "sha256": "79c62c1b500e29b05dee3d07ab1d48675a71fbdb00c724a124d832f74a61ed38"
+          },
+          "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+          "observer": {
+            "bytes": 5399,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/observe.lua",
+            "sha256": "5c76b4f5cb2f9cf3fd3d146160d1f5c774f2f6a7818dd8862252eb4dc4073771"
+          },
+          "source_contains_dormant_fixture_writer": false
+        },
+        "preflight": {
+          "bytes": 2051,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original/preflight.json",
+          "sha256": "2b4a59a9695d5ffd654f29429410ca1773c1d4433e2f04c5429e2a8a3a1624e3"
+        },
+        "result": {
+          "counts": {
+            "NATIVE_DIALOGUE": 1,
+            "NATIVE_RESOLVER_DELEGATE": 1,
+            "RESOLVER_HOOK": 1
+          },
+          "detail": "Stop before native resolver continuation executes; migrated protection fixture, no Magic trajectory claim.",
+          "frames": 5,
+          "instructions": 0,
+          "observer_RAM_CPU_writes": 0,
+          "result": "PASS_BOUNDED_NPC_DELEGATION"
+        },
+        "result_identity": {
+          "bytes": 293,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original/result.json",
+          "sha256": "e0f913473f88f60e531ebe81ba9e4082c54c11abf3595a0bc41b259cb4ba058d"
+        },
+        "runtime": {
+          "bytes": 4235,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original/runtime.json",
+          "sha256": "2e78e2843fe22de882854cb426e2b3d90929faf53c665a7cbe0a3a92114dd472"
+        },
+        "runtime_artifact_count": 17,
+        "runtime_artifact_manifest_sha256": "a8e7b48241f33b1f05891ecc96dc4829f699dbb2a83dbfd6e5e5e36dab334ead",
+        "source": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/original",
+        "timeout_recorded": false
+      },
+      {
+        "all_recorded_runtime_artifact_hashes_verified": true,
+        "diagnostics": 0,
+        "endpoint": {
+          "B8": 0,
+          "B8B9_hex": "0D",
+          "B9": 13,
+          "bag124_sha256": "80d02f3df0a1fb9170a5313914fc00daee427b839a82a4c29592ad91b439e2fa",
+          "bag_empty": false,
+          "boat6_hex": "05082b1767dc",
+          "context18_zero": true,
+          "context_and_legacy66_zero": true,
+          "depth": 0,
+          "field_equipment30_all_FF": true,
+          "field_hp": 83,
+          "field_max_hp": 110,
+          "map_word_hex": "10AA",
+          "mode": 0,
+          "party_count": 1,
+          "position_word_hex": "0562",
+          "scope_zero": true
+        },
+        "exit_code": 0,
+        "final_mss": {
+          "bytes": 132291,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate/final.mss",
+          "sha256": "c4808ed23f07748a3ae774c0e83bd08cf51b65e884c3f934fb321cb442eaf860"
+        },
+        "final_ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate/final.ram",
+          "sha256": "96e39c663e8039ee36a61481cae725e8c46825c4e91088385e5dcada01260674"
+        },
+        "inputs": {
+          "job": {
+            "bytes": 759,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate/job.lua",
+            "sha256": "dd072d4ae7f85e4f5658b2188eaad9218d0868bc4dbe58d24ae1a832779d560a"
+          },
+          "observer": {
+            "bytes": 5399,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/observe.lua",
+            "sha256": "5c76b4f5cb2f9cf3fd3d146160d1f5c774f2f6a7818dd8862252eb4dc4073771"
+          },
+          "rom": {
+            "bytes": 2097152,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+            "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+          }
+        },
+        "observer_review": {
+          "CPU_setState_calls": 0,
+          "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+          "emulator_API_calls": [
+            "addEventCallback",
+            "addMemoryCallback",
+            "getState",
+            "loadSavestate",
+            "read",
+            "removeMemoryCallback",
+            "setInput"
+          ],
+          "job": {
+            "bytes": 759,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate/job.lua",
+            "sha256": "dd072d4ae7f85e4f5658b2188eaad9218d0868bc4dbe58d24ae1a832779d560a"
+          },
+          "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+          "observer": {
+            "bytes": 5399,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/observe.lua",
+            "sha256": "5c76b4f5cb2f9cf3fd3d146160d1f5c774f2f6a7818dd8862252eb4dc4073771"
+          },
+          "source_contains_dormant_fixture_writer": false
+        },
+        "preflight": {
+          "bytes": 2027,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate/preflight.json",
+          "sha256": "9afa5c756e8cfb0c07fc5cb33184baad39fae83bcc4003b8b3750326e4922e82"
+        },
+        "result": {
+          "counts": {
+            "MAGIC_RESOLVER": 1,
+            "NATIVE_DIALOGUE": 1,
+            "NATIVE_RESOLVER_DELEGATE": 1,
+            "OUTER_B000": 1,
+            "OUTER_FALLBACK": 1,
+            "RESOLVER_FALLBACK": 1,
+            "RESOLVER_HOOK": 1,
+            "SHERYL_RESOLVER": 1
+          },
+          "detail": "Stop before native resolver continuation executes; migrated protection fixture, no Magic trajectory claim.",
+          "frames": 5,
+          "instructions": 0,
+          "observer_RAM_CPU_writes": 0,
+          "result": "PASS_BOUNDED_NPC_DELEGATION"
+        },
+        "result_identity": {
+          "bytes": 388,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate/result.json",
+          "sha256": "52034f755b8534a61249960e698130ab4b5360a7de36dc51040a6aefd45b90e0"
+        },
+        "runtime": {
+          "bytes": 4252,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate/runtime.json",
+          "sha256": "dd7681496420ff87491f1240953e3e57910a7fbe76b2858f4db198383fed2bde"
+        },
+        "runtime_artifact_count": 17,
+        "runtime_artifact_manifest_sha256": "a206dcc669ad07a6ab99547519ea10f47bd8b9b670b95d554ea357a0f93403dc",
+        "source": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/corrected/candidate",
+        "timeout_recorded": false
+      }
+    ],
+    "saved_checker": {
+      "bytes": 6747,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/check_pair.py",
+      "sha256": "d348c8ee0761ed3d653bc77a4edf6662c3385ea0cb47fde776f51381f5ce4f5c"
+    },
+    "saved_pair_report": {
+      "bytes": 10114,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/npc_pair/pair.json",
+      "sha256": "f1be5a46e41fdca100558af2100b68efadec22711f085b42094c1dd04d918a16"
+    },
+    "scope": "Non-target ordinary actor0B/kind45/event0206: before native contact JSL through B000 fallback to 00:980C and first non-target event resolver fallback to 00:A01F. Stops before resolver continuation.",
+    "snapshot_usage": "Exact source copy. To execute separately, place it alongside private corrected/ and original/ evidence directories; recorded private input paths must exist. It launches no emulator. The continuation checker executes the matching private original and checks this snapshot has the same pinned hash.",
+    "status": "PASS_PAIRED_ORIGINAL_NPC_PROTECTION",
+    "unchanged_published_checker_snapshot": {
+      "bytes": 6747,
+      "path": "tools/unit10_production/check_npc_pair_snapshot.py",
+      "sha256": "d348c8ee0761ed3d653bc77a4edf6662c3385ea0cb47fde776f51381f5ce4f5c"
+    }
+  },
+  "recheck_scope": {
+    "Git_actions": 0,
+    "binary_publications": 0,
+    "emulator_launches": 0,
+    "game_artifact_mutations": 0,
+    "not_a_full_trajectory_or_release_PASS": true,
+    "private_sources_required": true
+  },
+  "save_cases": [
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "case": "stage1_native_save",
+      "diagnostics": 16,
+      "endpoint": {
+        "B8": 1,
+        "B8B9_hex": "1D",
+        "B9": 13,
+        "bag124_sha256": "b787b3dec2e33fe9c66e09885d613c84d112c134468c101602678e6deefc2cbd",
+        "bag_empty": false,
+        "boat6_hex": "05082b1767dc",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": false,
+        "field_hp": 522,
+        "field_max_hp": 110,
+        "map_word_hex": "1002",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "5642",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "field_equipment_preservation": {
+        "WRAM_span": "0045..0062 inclusive",
+        "bytes": 30,
+        "sha256": "1fcd2e72e75ca1c6fcc1eaf1335afe1ab1eaf57b36d0f2170c5cf6e086540d59",
+        "source_and_final_equal": true
+      },
+      "final_mss": {
+        "bytes": 126136,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/final.mss",
+        "sha256": "cb57cf6002cdb1c7f69e4910ba78a1c5e1919a34446007b3974482ac06b246da"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/final.ram",
+        "sha256": "33ddcb4a6747da9e57d62063d684745e6a2ca8bf2586227c1b4150107971e44a"
+      },
+      "inputs": {
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 372,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/job.lua",
+          "sha256": "54fe0130525b9e4f391d695c2a9e9b5098469f6faff9ea128ed49dd450c5541b"
+        },
+        "observer": {
+          "bytes": 5703,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/observer.lua",
+          "sha256": "d2cc9638bbd8abdce9a8e995a509ec5b6221ed15bb2ed8ee00f6f2036a407bf8"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/revisit_v4/final.ram",
+          "sha256": "623d324890f192e81cf0077960f600c58475a21871d221d9db1f913e36c587ed"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 136623,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/runs/revisit_v4/final.mss",
+          "sha256": "26d4cdfd9b2391fb300e058305338f628790e3b16832f4ef88bf1fe5366f46ac"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "createSavestate",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "reset",
+          "setInput",
+          "stop",
+          "takeScreenshot"
+        ],
+        "job": {
+          "bytes": 372,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/job.lua",
+          "sha256": "54fe0130525b9e4f391d695c2a9e9b5098469f6faff9ea128ed49dd450c5541b"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 5703,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/observer.lua",
+          "sha256": "d2cc9638bbd8abdce9a8e995a509ec5b6221ed15bb2ed8ee00f6f2036a407bf8"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 1844,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/preflight.json",
+        "sha256": "d1fb615614ff577525aa0519d3cfb8c78effe99ea943289b832bae761a12a3a7"
+      },
+      "preservation": {
+        "B8B9_bag124_boat6_preserved": true,
+        "checksum_hex": "B84A",
+        "checksum_valid": true,
+        "comparison_scope": "B8/B9, 124 bag bytes and six boat bytes only; not whole SRAM equality.",
+        "layout": "WRAM1000..11FB maps to slot+0800..09FB; checksum at 09FC, CDCD at 09FE.",
+        "slot": 1,
+        "source_sram": {
+          "bytes": 8192,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/final.sram",
+          "sha256": "bc753830d5335d87916996934387405bbc3b6384b3560d88eb3517c641a7d521"
+        }
+      },
+      "result": {
+        "awards": 0,
+        "depth": 0,
+        "flagbyte": 29,
+        "frames": 1302,
+        "loads": 10,
+        "mode": 0,
+        "reset_requested": true,
+        "save_returns": 1,
+        "saves": 1,
+        "scope": "0000",
+        "stores": 0,
+        "title_loads": 4
+      },
+      "result_identity": {
+        "bytes": 163,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/result.json",
+        "sha256": "a998894d7c405785fc05c4fbd4773301124febfca87da75d416735d8777343e5"
+      },
+      "runtime": {
+        "bytes": 11499,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/runtime.json",
+        "sha256": "b48c9aa9657f862b8962562ead840cc308c79bf46029bb2ed265096206b49012"
+      },
+      "runtime_artifact_count": 125,
+      "runtime_artifact_manifest_sha256": "3ec990d109ad3dbbb64c6756c8bd70d1d9b29adab9b085ca54f8bc8a7bc89686",
+      "same_native_SAVE_SRAM_through_final_LOAD": true,
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "case": "stage2_cold_load",
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "2D",
+        "B9": 13,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "f400305667dc",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 116932,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/final.mss",
+        "sha256": "f05e72cb949b2764762a75fa1a09c1dbf09dff5bee7520d4afba182806a36677"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/final.ram",
+        "sha256": "d771f5ea4934cd69ad136dec0a63f1f4a13392e36e74b3a28801274a636d8d23"
+      },
+      "historical_native_save": {
+        "identity": {
+          "bytes": 985,
+          "path": "/workspace/shared/rs1-magic-persistence/stage2_slot1_target/identity.json",
+          "sha256": "fdfba6f7353171861cf396e8560aaba37b22696ad4e6e9b5317fb5fdd1068782"
+        },
+        "inputs": [
+          {
+            "bytes": 2097152,
+            "path": "/workspace/shared/rs1-native-detour/native-suite-v1/target.sfc",
+            "sha256": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7"
+          },
+          {
+            "bytes": 5703,
+            "path": "/workspace/shared/rs1-magic-persistence/tools/unit9_native_menu_save_probe.lua",
+            "sha256": "d2cc9638bbd8abdce9a8e995a509ec5b6221ed15bb2ed8ee00f6f2036a407bf8"
+          },
+          {
+            "bytes": 364,
+            "path": "/workspace/shared/rs1-magic-persistence/stage2_slot1_target/job.lua",
+            "sha256": "1eb19e1c9024da7eef9d074a2631d78d6facc8cb5507d30b857afd61050a5561"
+          },
+          {
+            "bytes": 113235,
+            "path": "/workspace/shared/rs1-magic-persistence/stage2_close_known_choice/final.mss",
+            "sha256": "0981735086c80ab98f54641d4c495c0c82fc976770ed95a788a1f1da3f5badc9"
+          },
+          {
+            "bytes": 61865984,
+            "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+            "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+          },
+          {
+            "bytes": 23544,
+            "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+            "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          }
+        ],
+        "limit": "Source native-SAVE folder has no runtime.json artifact journal; identity inputs and actual source SRAM/RAM verified.",
+        "result": {
+          "bytes": 163,
+          "path": "/workspace/shared/rs1-magic-persistence/stage2_slot1_target/result.json",
+          "sha256": "da78514f9a4f275a253e40b1acbc4fadf6699a60fb600364c4af03f76dee1437"
+        },
+        "runtime_json_present": false,
+        "source_ram": {
+          "bytes": 131072,
+          "path": "/workspace/shared/rs1-magic-persistence/stage2_slot1_target/final.ram",
+          "sha256": "8a0322645b65aefe9507c5ada611a08350777ced287e0f1c48e73d1fa9aeba52"
+        }
+      },
+      "inputs": {
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 107,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/job.lua",
+          "sha256": "d4678ac22983993cb12b3298f0ad65632a62397e1fb0dd9b8488e45abfef91dd"
+        },
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "sram": {
+          "bytes": 8192,
+          "path": "/workspace/shared/rs1-magic-persistence/stage2_slot1_target/final.sram",
+          "sha256": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "claim": "Legacy fixture writer branches disabled for this exact load-only job. Native CPU writes are observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "createSavestate",
+          "getAccessCounters",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "reset",
+          "setInput",
+          "stop",
+          "takeScreenshot",
+          "write"
+        ],
+        "fixture_and_state_absent_from_job": true,
+        "fixture_write_log_rows": 0,
+        "job": {
+          "bytes": 107,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/job.lua",
+          "sha256": "d4678ac22983993cb12b3298f0ad65632a62397e1fb0dd9b8488e45abfef91dd"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "native_result_write_observation_rows": 4,
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        },
+        "source_contains_dormant_fixture_writer": true
+      },
+      "preflight": {
+        "bytes": 1508,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/preflight.json",
+        "sha256": "e4e0d77ea0346b9f4125288b75aafd631b314343f2ce98899bc06baaad51e4b4"
+      },
+      "preservation": {
+        "B8B9_bag124_boat6_preserved": true,
+        "checksum_hex": "392C",
+        "checksum_valid": true,
+        "comparison_scope": "B8/B9, 124 bag bytes and six boat bytes only; not whole SRAM equality.",
+        "layout": "WRAM1000..11FB maps to slot+0800..09FB; checksum at 09FC, CDCD at 09FE.",
+        "slot": 1,
+        "source_sram": {
+          "bytes": 8192,
+          "path": "/workspace/shared/rs1-magic-persistence/stage2_slot1_target/final.sram",
+          "sha256": "c229ae82cca90d1d7d170bcdba8c3ab9d282c28aadad0259619ea1676a663cff"
+        }
+      },
+      "result": {
+        "B8B9": 45,
+        "counts": {
+          "LOAD": 4,
+          "MUSIC": 1,
+          "RESET": 1
+        },
+        "frames": 638,
+        "loads": 4,
+        "result": "COLD_LOAD_FIELD",
+        "scope": "0000"
+      },
+      "result_identity": {
+        "bytes": 117,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/result.json",
+        "sha256": "3ee823245138c16f194393bb1f0fcce5ffe984b4cd180be75e2e69d53571e706"
+      },
+      "runtime": {
+        "bytes": 1639,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load/runtime.json",
+        "sha256": "f05c02d3db1a2b5b83959904534212ab73f731ece6da15ce7ec3cfc48a03d786"
+      },
+      "runtime_artifact_count": 18,
+      "runtime_artifact_manifest_sha256": "a4c49bc5984676f3f072335254666c17d618a96c852093986efa82f70cd45190",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage2_cold_load",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "case": "stage3_cold_load",
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 3,
+        "B8B9_hex": "3D",
+        "B9": 13,
+        "bag124_sha256": "666960940852bbf7580518d8c9c574af039fcb87c8dc31e6671d6bd755e74632",
+        "bag_empty": false,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "0015",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4E42",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 130401,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/final.mss",
+        "sha256": "24761069db75a446571872856e709b485260b4c5d7762142418bade835cf5008"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/final.ram",
+        "sha256": "513ff2ab55d94334936da08d4089ab068e1255e8c1f3dd5ddb808306b02df324"
+      },
+      "historical_native_save": {
+        "identity": {
+          "bytes": 979,
+          "path": "/workspace/shared/rs1-magic-persistence/stage3_slot1_target/identity.json",
+          "sha256": "db4749673d76bbbc1e2c807ba4fc22e9084cc4e24d08bb61e4f19c6fe4c8f1eb"
+        },
+        "inputs": [
+          {
+            "bytes": 2097152,
+            "path": "/workspace/shared/rs1-native-detour/native-suite-v1/target.sfc",
+            "sha256": "2cc40a6fd8980f741e12eb9ec14dd7611d3faa8b2d3e04791e0c148a7e52aaf7"
+          },
+          {
+            "bytes": 5703,
+            "path": "/workspace/shared/rs1-magic-persistence/tools/unit9_native_menu_save_probe.lua",
+            "sha256": "d2cc9638bbd8abdce9a8e995a509ec5b6221ed15bb2ed8ee00f6f2036a407bf8"
+          },
+          {
+            "bytes": 358,
+            "path": "/workspace/shared/rs1-magic-persistence/stage3_slot1_target/job.lua",
+            "sha256": "eb4df490b169bb3fcc0a80883aba993a2e6f6ef557ce253b59a2f61ae43a2716"
+          },
+          {
+            "bytes": 127681,
+            "path": "/workspace/shared/rs1-native-detour/native-suite-v1/return9/final.mss",
+            "sha256": "32225d10a182429006be63ac849ed53b3e52b81afade01360148acc05e6b2951"
+          },
+          {
+            "bytes": 61865984,
+            "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+            "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+          },
+          {
+            "bytes": 23544,
+            "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+            "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+          }
+        ],
+        "limit": "Source native-SAVE folder has no runtime.json artifact journal; identity inputs and actual source SRAM/RAM verified.",
+        "result": {
+          "bytes": 163,
+          "path": "/workspace/shared/rs1-magic-persistence/stage3_slot1_target/result.json",
+          "sha256": "f3a1473b1a9e8cf638417e6b3c91df322e551bb1ef2f4c2a6201aea6a2ecc8fb"
+        },
+        "runtime_json_present": false,
+        "source_ram": {
+          "bytes": 131072,
+          "path": "/workspace/shared/rs1-magic-persistence/stage3_slot1_target/final.ram",
+          "sha256": "f3dae1a9e51e7f8a0f2c4e68d865a7809c9f03d06ffeb60eb79f19e57c9955ab"
+        }
+      },
+      "inputs": {
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 107,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/job.lua",
+          "sha256": "f12572065297743bf7f62f07781774474d4655e06a88856c02c7407102b506e2"
+        },
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "sram": {
+          "bytes": 8192,
+          "path": "/workspace/shared/rs1-magic-persistence/stage3_slot1_target/final.sram",
+          "sha256": "be50012db118ede6b9a10e53752675fa8a2275d4491b254b06303e8ebab7c8ff"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "claim": "Legacy fixture writer branches disabled for this exact load-only job. Native CPU writes are observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "createSavestate",
+          "getAccessCounters",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "reset",
+          "setInput",
+          "stop",
+          "takeScreenshot",
+          "write"
+        ],
+        "fixture_and_state_absent_from_job": true,
+        "fixture_write_log_rows": 0,
+        "job": {
+          "bytes": 107,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/job.lua",
+          "sha256": "f12572065297743bf7f62f07781774474d4655e06a88856c02c7407102b506e2"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "native_result_write_observation_rows": 4,
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        },
+        "source_contains_dormant_fixture_writer": true
+      },
+      "preflight": {
+        "bytes": 1508,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/preflight.json",
+        "sha256": "2df81d87a051e7385253f3e046c1da2ba50736349569da784a2898a8e54a4d49"
+      },
+      "preservation": {
+        "B8B9_bag124_boat6_preserved": true,
+        "checksum_hex": "01DF",
+        "checksum_valid": true,
+        "comparison_scope": "B8/B9, 124 bag bytes and six boat bytes only; not whole SRAM equality.",
+        "layout": "WRAM1000..11FB maps to slot+0800..09FB; checksum at 09FC, CDCD at 09FE.",
+        "slot": 1,
+        "source_sram": {
+          "bytes": 8192,
+          "path": "/workspace/shared/rs1-magic-persistence/stage3_slot1_target/final.sram",
+          "sha256": "be50012db118ede6b9a10e53752675fa8a2275d4491b254b06303e8ebab7c8ff"
+        }
+      },
+      "result": {
+        "B8B9": 61,
+        "counts": {
+          "LOAD": 4,
+          "MUSIC": 1,
+          "RESET": 1
+        },
+        "frames": 638,
+        "loads": 4,
+        "result": "COLD_LOAD_FIELD",
+        "scope": "0000"
+      },
+      "result_identity": {
+        "bytes": 117,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/result.json",
+        "sha256": "d705724a978a75efaff3b2e73bfbffb5ebccbf59178ef1f57d96e1831307fcbc"
+      },
+      "runtime": {
+        "bytes": 1639,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load/runtime.json",
+        "sha256": "6b669d7e7cc35eca9277a5f2d07b684ebf64b87862be417a94dea58cb3bc03ad"
+      },
+      "runtime_artifact_count": 18,
+      "runtime_artifact_manifest_sha256": "a80535b0529c6275c347b457f48e57a08a0478d814bd818c9c5e23c8ef385b6c",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage3_cold_load",
+      "timeout_recorded": false
+    }
+  ],
+  "save_limits": [
+    "B8=1 roundtrip uses existing combat-fixture fieldHP522/max110; not normalparty input.",
+    "B8=2/3 cases cold LOAD existing nativeSAVE artifacts without new saves.",
+    "Slot1 only; no full slotmatrix repeated.",
+    "Stage1 roundtrip emitted16diagnostics; stage2/3 emitted0; not universaldiagnosticcleanliness."
+  ],
+  "save_script_identities": [
+    {
+      "bytes": 1855,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/run_cold_load.py",
+      "sha256": "a7a708829c9311cbf684476e5981565832e5634fd66dae4efa816332e36045e4"
+    },
+    {
+      "bytes": 1794,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/run_saved_case.py",
+      "sha256": "11e8316e320c6b99066480077a9dcf2944b94162507d4bfa8991738d89893b61"
+    },
+    {
+      "bytes": 5703,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/source/menu_save.lua",
+      "sha256": "d2cc9638bbd8abdce9a8e995a509ec5b6221ed15bb2ed8ee00f6f2036a407bf8"
+    }
+  ],
+  "schema": "unit10-compact-continuation-evidence-v1",
+  "status": "VERIFIED_BOUNDED_SLOT1_SAVE_AND_NPC_PROTECTION",
+  "untouched_Drive_cold_load": {
+    "all_recorded_runtime_artifact_hashes_verified": true,
+    "diagnostics": 0,
+    "endpoint": {
+      "B8": 0,
+      "B8B9_hex": "00",
+      "B9": 0,
+      "bag124_sha256": "ceb0c42aa815f3622dd77df789516a0ea08735608f359cbaa39751dddca70bfb",
+      "bag_empty": false,
+      "boat6_hex": "000000000000",
+      "context18_zero": true,
+      "context_and_legacy66_zero": true,
+      "depth": 0,
+      "field_equipment30_all_FF": false,
+      "field_hp": 60,
+      "field_max_hp": 60,
+      "map_word_hex": "000A",
+      "mode": 0,
+      "party_count": 1,
+      "position_word_hex": "0D14",
+      "scope_zero": true
+    },
+    "exit_code": 0,
+    "final_mss": {
+      "bytes": 121839,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/final.mss",
+      "sha256": "07c16545233f737e6617c97a2246d1d78e08d4a22ac08c431291f772a6cdb570"
+    },
+    "final_ram": {
+      "bytes": 131072,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/final.ram",
+      "sha256": "167eabecc7eb35b77a3aea8b50e369f6cb365916849c762cf2cf0d8663797362"
+    },
+    "inputs": {
+      "core": {
+        "bytes": 61865984,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+        "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+      },
+      "job": {
+        "bytes": 111,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/job.lua",
+        "sha256": "484ccd9a34ff9e7920a9597b07e50f4f6318f987a2e5876c25897d93bd2cf7a9"
+      },
+      "observer": {
+        "bytes": 10471,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/observer.lua",
+        "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+      },
+      "rom": {
+        "bytes": 2097152,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+        "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+      },
+      "runner": {
+        "bytes": 23544,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+        "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "sram": {
+        "bytes": 8192,
+        "path": "/workspace/scratch/879b949cdddc/attachments/697d9be3-c11b-4cc6-9bf5-de0862696557/Romancing Sa-Ga (Japan) (Rev 1).srm.bin",
+        "sha256": "0207b02f1a2a18809b2f2a24a2399b9247186ca42ddd45aa7b75ddfa53dd0f9a"
+      }
+    },
+    "observer_review": {
+      "CPU_setState_calls": 0,
+      "claim": "Legacy fixture writer branches disabled for this exact load-only job. Native CPU writes are observations.",
+      "emulator_API_calls": [
+        "addEventCallback",
+        "addMemoryCallback",
+        "createSavestate",
+        "getAccessCounters",
+        "getState",
+        "loadSavestate",
+        "read",
+        "removeMemoryCallback",
+        "reset",
+        "setInput",
+        "stop",
+        "takeScreenshot",
+        "write"
+      ],
+      "fixture_and_state_absent_from_job": true,
+      "fixture_write_log_rows": 0,
+      "job": {
+        "bytes": 111,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/job.lua",
+        "sha256": "484ccd9a34ff9e7920a9597b07e50f4f6318f987a2e5876c25897d93bd2cf7a9"
+      },
+      "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+      "native_result_write_observation_rows": 4,
+      "observer": {
+        "bytes": 10471,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/observer.lua",
+        "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+      },
+      "source_contains_dormant_fixture_writer": true
+    },
+    "preflight": {
+      "bytes": 1527,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/preflight.json",
+      "sha256": "2764844c6e24612c1c88b2c9e9a90ecb7c8cd2da1f6b164b0e7a11065201ff63"
+    },
+    "preservation": {
+      "B8B9_bag124_boat6_preserved": true,
+      "checksum_hex": "493A",
+      "checksum_valid": true,
+      "comparison_scope": "B8/B9, 124 bag bytes and six boat bytes only; not whole SRAM equality.",
+      "layout": "WRAM1000..11FB maps to slot+0800..09FB; checksum at 09FC, CDCD at 09FE.",
+      "slot": 1,
+      "source_sram": {
+        "bytes": 8192,
+        "path": "/workspace/scratch/879b949cdddc/attachments/697d9be3-c11b-4cc6-9bf5-de0862696557/Romancing Sa-Ga (Japan) (Rev 1).srm.bin",
+        "sha256": "0207b02f1a2a18809b2f2a24a2399b9247186ca42ddd45aa7b75ddfa53dd0f9a"
+      }
+    },
+    "result": {
+      "B8B9": 0,
+      "counts": {
+        "LOAD": 4,
+        "MUSIC": 1,
+        "RESET": 1
+      },
+      "frames": 639,
+      "loads": 4,
+      "result": "COLD_LOAD_FIELD",
+      "scope": "0000"
+    },
+    "result_identity": {
+      "bytes": 116,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/result.json",
+      "sha256": "42686df537fbc81bd05b530b492a55b22abd637a02a2eb427c3214d47e5e687b"
+    },
+    "runtime": {
+      "bytes": 1619,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load/runtime.json",
+      "sha256": "4d1d618e85fa2186726a3d100c1cf7635166c6f017f585530ac34cd52dd8ad6e"
+    },
+    "runtime_artifact_count": 18,
+    "runtime_artifact_manifest_sha256": "236886c781c08023af59f49b592f5105aa613f14b005b6986ca08486ec3b4d53",
+    "scope_limit": "Untouched early Drive save; no immediate Magic preacceptance or reached-state claim. Runtime timeout field absent.",
+    "source": "/workspace/scratch/879b949cdddc/rs1-unit10-protection/drive_cold_load",
+    "timeout_recorded": null
+  }
+}

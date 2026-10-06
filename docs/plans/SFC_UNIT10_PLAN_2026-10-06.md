@@ -73,7 +73,7 @@ B8=0..3の既存save互換・B9独立・石/装備/船の保持、actual LOADと
 2. 結果と残リスクを見て**正式候補の採用**を判断する。未解決を受け入れるなら対象と影響範囲を具体的に記録する。重大な実行不具合を「既知差」として隠さない。
 3. ROMそのものはrepoへ公開しない。BPS等の配布物の生成/公開先と公開範囲は、その段階で明示指示を確認する。
 
-**現在の次の一手：工程2で単一source候補を再生成し、Sherylの局所変換を限定確認。末尾とUnit10 checkpointから、同一候補Magic経路および必要な保護/保存代表例へ進む。旧8075全件無害・正式採用/配布は未承認。**
+**現在の次の一手：工程2の単一source候補を用い、Magic承諾→通常帰路の前半、B8=0..3保存互換と非対象NPCの必要代表例を限定確認。Magicは武器のない初期partyで原版敵に接触した境界を保持し、継続入力の判断待ち。回収・帰港は未完了。末尾とUnit10 checkpointを参照。旧8075全件無害・正式採用/配布は未承認。**
 
 ## 工程1の限定結果と残留判断（2026-10-06）
 
@@ -150,3 +150,15 @@ Sheryl正常起動・実LOADからの会話終了/depth0→scope0→private pend
 留保：古いobserver本文/即時equipment captureの欠損、v3入力待ちFRAME_LIMIT、原版no-entry control、人工勝利、reset2例の16診断。他の主要v4走行は診断0だが、全初期化や全件無害ではない。旧8075・Magic上側等の留保も維持。
 
 次は同一候補Magicの通常boat生成/承諾→帰路→回収と、移行に接する必要な原版委譲・保存/中断代表例。まだ全工程PASS、stable昇格、正式採用・配布ではない。既存matrixの全面再演や自然story長時間踏破を追加要件にしない。
+
+## 工程3/4の限定追記：Magic前半・保存・非対象NPC（2026-10-06）
+
+同じ候補ed4365c6…を継続。既存の承諾前aligned fixtureについて、船6byteと歴史的native上陸・原版setterを照合した。そのstate自身のROMで通常SAVEし、得たSRAMを無変更で候補へcold LOADしてから、承諾・8石剥奪/SE96・6人退場・通常map帰路を接続した。初期alignmentの人工性と歴史的出航observer欠損は保持。現在候補によるfreshな乗船→上陸の実証ではない。
+
+候補開始後は11区間/3642frames、途中ROM切替・ゲーム値注入0、診断0。海岸接近31/38waypointで原版敵event0E06へ接触。HP83/max110、武器8record全FFのため行動確定をせず、保存済みmenuで停止した。原版敵HP65は確認したが戦闘勝利・回収・港/B8=3は未達。既存の強化recipeを開始前だけに用いる別入力、または装備済み通常saveのどちらで続けるか判断待ち。追加強化を未実行のまま記録し、現在の無強化連鎖を保持する。
+
+独立の保存代表例はB8B9=1Dの通常SAVE→reset→実LOAD（1302frames、診断16、既存combat-fixture由来）、既存2D/3D saveのcold LOAD（各638frames、診断0）、Driveからの原版00 saveのcold LOAD（639frames、診断0）。bag/船/B8B9/contextを確認し、1DではE4・装備・slot1 checksumも確認。2D/3Dの新SAVEや全slot matrixではない。16診断の同条件原版reset比較は未実施。
+
+非対象NPCは互換性を先に証明した歴史的native入口から、原版/候補各5frames。5共通境界行のCPU/live stack・保護RAM一致。full WRAM差はpop済みstackの6byte/4byteだけでwriterを特定。1回のobserver命令cap失敗を保持し、固定境界観測へ局所修正後は両側診断0。通常会話全体やSRAM比較ではない。
+
+詳細・入力hash・失敗・診断・到達済み/未実行の区別は[Unit10 checkpoint末尾](../../checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)を正本とする。工程3の残り、上側接触や必要な中断/audioの未閉鎖範囲は既定PLANに従う。正式採用・配布の保留は変わらない。

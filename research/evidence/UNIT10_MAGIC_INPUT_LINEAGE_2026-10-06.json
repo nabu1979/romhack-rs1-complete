@@ -1,0 +1,307 @@
+{
+  "aligned_endpoint": {
+    "B8": 1,
+    "B8B9_hex": "10",
+    "B9": 0,
+    "bag124_sha256": "c31bf48c45c76920d7cb17675478c43ad7db2df352c72271f00af10c67101cfd",
+    "bag_empty": false,
+    "boat6_hex": "e5061d3010ed",
+    "context18_zero": true,
+    "context_and_legacy66_zero": true,
+    "depth": 0,
+    "field_equipment30_all_FF": true,
+    "field_hp": 83,
+    "field_max_hp": 110,
+    "map_word_hex": "10F9",
+    "mode": 0,
+    "party_count": 1,
+    "position_word_hex": "4A75",
+    "scope_zero": true
+  },
+  "audit_identity": {
+    "bytes": 14454,
+    "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/input_audit.json",
+    "sha256": "6ea6023674925052a4a192d87b51a3096195e779ee2e3e1761a5b8d0577c3a8b"
+  },
+  "checker_identity": {
+    "bytes": 30408,
+    "path": "tools/unit10_production/check_continuation_evidence.py",
+    "sha256": "71dc28cd5dd8dd790aa17b38c9bcfe295f8254c5b7d8937b060947b204a2cb7b"
+  },
+  "drive_saved_input": {
+    "assessment": "Valid early input, not an immediate preacceptance Magic start. No additional standalone saves were found in these two folder listings; archive completeness is not claimed.",
+    "identity": {
+      "bytes": 8192,
+      "path": "/workspace/scratch/879b949cdddc/attachments/697d9be3-c11b-4cc6-9bf5-de0862696557/Romancing Sa-Ga (Japan) (Rev 1).srm.bin",
+      "sha256": "0207b02f1a2a18809b2f2a24a2399b9247186ca42ddd45aa7b75ddfa53dd0f9a"
+    },
+    "limit": "Historical Drive inventory is reported by the pinned audit; no live Drive re-query in this checker.",
+    "slots": [
+      {
+        "calculated": "493A",
+        "slot": 1,
+        "stored": "493A",
+        "terminator": "CDCD",
+        "valid": true
+      },
+      {
+        "calculated": "1F40",
+        "slot": 2,
+        "stored": "6060",
+        "terminator": "6060",
+        "valid": false
+      },
+      {
+        "calculated": "1F40",
+        "slot": 3,
+        "stored": "6060",
+        "terminator": "6060",
+        "valid": false
+      }
+    ]
+  },
+  "historical_boat_provenance_limits": [
+    "Departure itself starts with prepared 03F7 event request/B8=2, not proved native ship access from an ordinary preceding story route.",
+    "The departure observer body is missing; historical output and source correspondence are not a complete six-address runtime writer journal.",
+    "Historical native-reference generation and initial copying are distinct from fresh same-candidate native generation. No new such runtime is claimed."
+  ],
+  "initial_alignment": {
+    "actual_changed_bytes": [
+      {
+        "address": "11B2",
+        "after": "10",
+        "before": "67"
+      },
+      {
+        "address": "11B3",
+        "after": "ED",
+        "before": "DC"
+      }
+    ],
+    "all_other_wram_equal": true,
+    "declared_addresses": [
+      "1015",
+      "1016",
+      "1017",
+      "1018",
+      "11B2",
+      "11B3"
+    ],
+    "initial_caveat": "Reuses the previously prepared Unit9 preacceptance fixture. Not full-story arrival or natural stone acquisition; the initial alignment must remain declared.",
+    "six_byte_native_reference": [
+      {
+        "address": "1015",
+        "equal": true,
+        "native_landing": "E5",
+        "prepared": "E5"
+      },
+      {
+        "address": "1016",
+        "equal": true,
+        "native_landing": "06",
+        "prepared": "06"
+      },
+      {
+        "address": "1017",
+        "equal": true,
+        "native_landing": "1D",
+        "prepared": "1D"
+      },
+      {
+        "address": "1018",
+        "equal": true,
+        "native_landing": "30",
+        "prepared": "30"
+      },
+      {
+        "address": "11B2",
+        "equal": true,
+        "native_landing": "10",
+        "prepared": "10"
+      },
+      {
+        "address": "11B3",
+        "equal": true,
+        "native_landing": "ED",
+        "prepared": "ED"
+      }
+    ]
+  },
+  "missing_historical_departure_observer": {
+    "body_available": false,
+    "consequence": "Cannot independently audit the historical departure observer or establish a complete six-address runtime writer journal.",
+    "present_at_recorded_path": false,
+    "recorded_private_source_path": "/workspace/scratch/d7e80ec9c7b5/repo/tools/unit9_magic_island_probe.lua",
+    "recorded_sha256_only": "aed7e564bacc02b3dfcd03820ce0f7959938aa4165bdc8805475c430c970c62e"
+  },
+  "native_setter_comparisons": [
+    {
+      "bytes": 49,
+      "candidate_sha256": "08792ee081be4ef6dbe578afb3132d3e9ed0465ac9d00dc8b091da3744de1f4b",
+      "cpu_range_end_exclusive": "01:844A..01:847B",
+      "equal": true,
+      "file_end_exclusive": "00847B",
+      "file_start": "00844A",
+      "meaning": "01:846F and 01:8475, vehicle 3 X=8: 1009/100B to 1015..1018",
+      "name": "vehicle_activation_warp_xy",
+      "original_sha256": "08792ee081be4ef6dbe578afb3132d3e9ed0465ac9d00dc8b091da3744de1f4b"
+    },
+    {
+      "bytes": 20,
+      "candidate_sha256": "ba324b7b768ca5b49d5afce97c3f7ccbe1fd9c5811abc36b9d6fedc8cba270c9",
+      "cpu_range_end_exclusive": "01:BB21..01:BB35",
+      "equal": true,
+      "file_end_exclusive": "00BB35",
+      "file_start": "00BB21",
+      "meaning": "15F0 to1009; descriptor from19:E800+4*(warp-0500) to 15E0",
+      "name": "map_descriptor_lookup",
+      "original_sha256": "ba324b7b768ca5b49d5afce97c3f7ccbe1fd9c5811abc36b9d6fedc8cba270c9"
+    },
+    {
+      "bytes": 37,
+      "candidate_sha256": "5e3bf8825a1377bab7647394a86a04514f1e61c927b8cad5dd1ceb6d81956472",
+      "cpu_range_end_exclusive": "01:BD6E..01:BD93",
+      "equal": true,
+      "file_end_exclusive": "00BD93",
+      "file_start": "00BD6E",
+      "meaning": "01:BD7F, vehicle 3 X=4: 15E6 to 11B2..11B3;01:BD88/BD8E X=8: 1009/100B to 1015..1018",
+      "name": "vehicle_map_rebuild",
+      "original_sha256": "5e3bf8825a1377bab7647394a86a04514f1e61c927b8cad5dd1ceb6d81956472"
+    },
+    {
+      "bytes": 669,
+      "candidate_sha256": "5b8d7da84a76807359c77de991577915b202a4e7ab2e93080f4fe57042353920",
+      "cpu_range_end_exclusive": "01:89FE..01:8C9B",
+      "equal": true,
+      "file_end_exclusive": "008C9B",
+      "file_start": "0089FE",
+      "meaning": "Examples: north 01:8A94 decrements 1018; east 01:8BA8 increments 1017; west 01:8C33 decrements 1017 for vehicle 3",
+      "name": "vehicle_riding_movement",
+      "original_sha256": "5b8d7da84a76807359c77de991577915b202a4e7ab2e93080f4fe57042353920"
+    },
+    {
+      "bytes": 72,
+      "candidate_sha256": "e0b3569a4a03ca85869acd94670fbe887072fef39f107fddd846a197d75f2ff2",
+      "cpu_range_end_exclusive": "01:8C9B..01:8CE3",
+      "equal": true,
+      "file_end_exclusive": "008CE3",
+      "file_start": "008C9B",
+      "meaning": "Ordinary A departure from vehicle routes through 01:8C9B and 01:C056",
+      "name": "vehicle_landing_action",
+      "original_sha256": "e0b3569a4a03ca85869acd94670fbe887072fef39f107fddd846a197d75f2ff2"
+    },
+    {
+      "bytes": 188,
+      "candidate_sha256": "7f89776e5d0759a37b74db9a47fbaa1c2a6a5f8f1ed420d2d0c39a8cde24c0a1",
+      "cpu_range_end_exclusive": "01:EC1E..01:ECDA",
+      "equal": true,
+      "file_end_exclusive": "00ECDA",
+      "file_start": "00EC1E",
+      "meaning": "Boat runtime coordinates/visibility use saved 1015..1018 and 11B2..11B3",
+      "name": "vehicle_reconstruction",
+      "original_sha256": "7f89776e5d0759a37b74db9a47fbaa1c2a6a5f8f1ed420d2d0c39a8cde24c0a1"
+    },
+    {
+      "bytes": 103,
+      "candidate_sha256": "97b7be7abd72e16ca8dbe99b342a93f08211eee56c47a96442fe9045ab778ab7",
+      "cpu_range_end_exclusive": "1C:A4A8..1C:A50F",
+      "equal": true,
+      "file_end_exclusive": "0E250F",
+      "file_start": "0E24A8",
+      "meaning": "Original03F7 script range from retained runtime trace",
+      "name": "historical_departure_event03F7",
+      "original_sha256": "97b7be7abd72e16ca8dbe99b342a93f08211eee56c47a96442fe9045ab778ab7"
+    }
+  ],
+  "native_setter_ranges_verified": 7,
+  "no_natural_story_or_fresh_same_candidate_boat_generation_claim": true,
+  "recheck_scope": {
+    "Git_actions": 0,
+    "binary_publications": 0,
+    "emulator_launches": 0,
+    "game_artifact_mutations": 0,
+    "not_a_full_trajectory_or_release_PASS": true,
+    "private_sources_required": true
+  },
+  "schema": "unit10-compact-continuation-evidence-v1",
+  "source_audit_status": "EXISTING_ALIGNED_INITIAL_FIXTURE_AVAILABLE_NATIVE_SAVE_PREPARATION_NOT_EXECUTED_BY_AUDITOR",
+  "source_status_time_note": "Audit predates the separately retained native-save preparation; it is not the current trajectory status.",
+  "status": "VERIFIED_EXISTING_INPUT_LINEAGE_WITH_HISTORICAL_GAPS",
+  "verified_private_identities": [
+    {
+      "bytes": 110654,
+      "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.mss",
+      "sha256": "f18dc4e2c979da72c586db3e7d95753ec0699f5f7d6a27077c0eae586e9f7dbd"
+    },
+    {
+      "bytes": 131072,
+      "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.ram",
+      "sha256": "b29b33677a48f9e8f589a32ad1d3ed9bdcf88957f0c659c9cea5e79fa2a2aa91"
+    },
+    {
+      "bytes": 2097152,
+      "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/probe.sfc",
+      "sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393"
+    },
+    {
+      "bytes": 114558,
+      "path": "/workspace/shared/rs1-magic-four-directions/run/front/field_ready.mss",
+      "sha256": "d4c1f31b87e206b3ba4eed76e4468d2a245c1a7d5812efa4725761333e2aba9e"
+    },
+    {
+      "bytes": 131072,
+      "path": "/workspace/shared/rs1-magic-four-directions/run/front/field_ready.ram",
+      "sha256": "4c966304ba295459ed5a7975c9679c1b19e3c37fdf06d410b0049f49bcf529af"
+    },
+    {
+      "bytes": 127480,
+      "path": "/workspace/shared/rs1-native-detour/clear_green_land/final.mss",
+      "sha256": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5"
+    },
+    {
+      "bytes": 131072,
+      "path": "/workspace/shared/rs1-native-detour/clear_green_land/final.ram",
+      "sha256": "9676ed3afd85eb67e7897e5c6b9ae3889d44f6d9e87a1c43653d1c74e9cdb9ba"
+    },
+    {
+      "bytes": 1048576,
+      "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/private/original.sfc",
+      "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+    },
+    {
+      "bytes": 2097152,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+      "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+    },
+    {
+      "bytes": 8192,
+      "path": "/workspace/scratch/879b949cdddc/attachments/697d9be3-c11b-4cc6-9bf5-de0862696557/Romancing Sa-Ga (Japan) (Rev 1).srm.bin",
+      "sha256": "0207b02f1a2a18809b2f2a24a2399b9247186ca42ddd45aa7b75ddfa53dd0f9a"
+    },
+    {
+      "bytes": 844,
+      "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/identity.json",
+      "sha256": "28b4614954bcdb8a52def28ce96b0574239aa6c4d6daea2246dee08ed9e715c6"
+    },
+    {
+      "bytes": 228,
+      "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/job.lua",
+      "sha256": "ddae3c49f306e37fff2e21de99c09bcb4dabb402ee0973501fe46ed31fa5ba7b"
+    },
+    {
+      "bytes": 131072,
+      "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/setup.ram",
+      "sha256": "062fe56e28a3b47a484fab9a66935462bc4541e0d913c4b3258bada90477c229"
+    },
+    {
+      "bytes": 131072,
+      "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/final.ram",
+      "sha256": "d51798b6aa37077aba6c33d511c5a85fb0bff6e45eb6cd819a54ee1caf71ca5e"
+    },
+    {
+      "bytes": 1297,
+      "path": "/workspace/shared/rs1-native-detour/clear_green_land/trace.tsv",
+      "sha256": "5c4e7cf153f1311ea89a6072fac82b769298c6affb2e3dd0d2fc61d6f27f5a93"
+    }
+  ]
+}

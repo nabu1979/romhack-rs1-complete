@@ -1,0 +1,1836 @@
+{
+  "acceptance_owned_ROM_ranges_checked": 42,
+  "candidate_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+  "checker_identity": {
+    "bytes": 30408,
+    "path": "tools/unit10_production/check_continuation_evidence.py",
+    "sha256": "71dc28cd5dd8dd790aa17b38c9bcfe295f8254c5b7d8937b060947b204a2cb7b"
+  },
+  "chronological_order": [
+    "prepare_native_save",
+    "candidate_cold_load",
+    "01_acceptance",
+    "02_upper_tunnel",
+    "03_east_bend",
+    "04_native_slide",
+    "05_exit_drain",
+    "05_exit_drain_bound",
+    "06_stairs_surface",
+    "07_shore_approach",
+    "08_normal_battle_menu",
+    "09_weapon_check"
+  ],
+  "initial_SRAM_load_preservation": {
+    "B8B9_bag124_boat6_preserved": true,
+    "checksum_hex": "5C0E",
+    "checksum_valid": true,
+    "comparison_scope": "B8/B9, 124 bag bytes and six boat bytes only; not whole SRAM equality.",
+    "layout": "WRAM1000..11FB maps to slot+0800..09FB; checksum at 09FC, CDCD at 09FE.",
+    "slot": 1,
+    "source_sram": {
+      "bytes": 8192,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/final.sram",
+      "sha256": "ee8777f7b0aa06a0ba23c00ea476ebf20ea725faa1bc5a9a1c8d5e2b7bc1b3e9"
+    }
+  },
+  "limits": [
+    "Recovery, port arrival and B8=3 were not reached in this prefix.",
+    "No ordinary battle outcome is established; this is a command/weapon-menu stop.",
+    "Pre-start strengthening approval remains pending; none is implemented here.",
+    "Existing prepared input includes prior boat alignment; no fresh natural-story or stone-acquisition proof.",
+    "Preparation used its own recorded 0f11 ROM; only cold LOAD onward uses candidate ed4365.",
+    "STOP_NATIVE_PENDING and the zero-frame STOP_OBSERVER_GUARD are retained, not relabeled passes.",
+    "candidate_cold_load runtime omits a timeout field; exit code 0 is recorded, timeout=false is not invented.",
+    "No emulator run, new gameplay or release-readiness claim is made by this checker."
+  ],
+  "preparation_ROM_is_separate": true,
+  "preparation_and_route_script_identities": [
+    {
+      "bytes": 3430,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_walk.py",
+      "sha256": "9e1fab76279f4511b2e33ff726a068912794fab27f20c1acdf17cf211fd71b31"
+    },
+    {
+      "bytes": 1994,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/run_case.py",
+      "sha256": "2a9a993be41095972ffc26e90841d56a267b96b851ae524560a3b8347f3decdb"
+    },
+    {
+      "bytes": 3225,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/battle_watch.lua",
+      "sha256": "ec2a9d22499b875e56682aeb7bcda4bd8bcae1aa67a1e462ab09c7375675570b"
+    }
+  ],
+  "recheck_scope": {
+    "Git_actions": 0,
+    "binary_publications": 0,
+    "emulator_launches": 0,
+    "game_artifact_mutations": 0,
+    "not_a_full_trajectory_or_release_PASS": true,
+    "private_sources_required": true
+  },
+  "same_candidate_MSS_links_verified": 10,
+  "same_candidate_from": "candidate_cold_load",
+  "schema": "unit10-compact-continuation-evidence-v1",
+  "segments": [
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 1,
+        "B8B9_hex": "10",
+        "B9": 0,
+        "bag124_sha256": "c31bf48c45c76920d7cb17675478c43ad7db2df352c72271f00af10c67101cfd",
+        "bag_empty": false,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 115962,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/final.mss",
+        "sha256": "33f5ba114bc4b65ab03f58a397f5a7565978a68111efcdc206084ac7e55fa03b"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/final.ram",
+        "sha256": "f6f81ab6cad85e193cd72603348face0b26a0d7215a2a7182c3a8fd8368fc340"
+      },
+      "inputs": {
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 352,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/job.lua",
+          "sha256": "adb7758efb0cc9fd009077a31e6f1fa185f35a9e7d392f0bb196491c768987fb"
+        },
+        "observer": {
+          "bytes": 5703,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/observer.lua",
+          "sha256": "d2cc9638bbd8abdce9a8e995a509ec5b6221ed15bb2ed8ee00f6f2036a407bf8"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.ram",
+          "sha256": "b29b33677a48f9e8f589a32ad1d3ed9bdcf88957f0c659c9cea5e79fa2a2aa91"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/probe.sfc",
+          "sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 110654,
+          "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.mss",
+          "sha256": "f18dc4e2c979da72c586db3e7d95753ec0699f5f7d6a27077c0eae586e9f7dbd"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "createSavestate",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "reset",
+          "setInput",
+          "stop",
+          "takeScreenshot"
+        ],
+        "job": {
+          "bytes": 352,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/job.lua",
+          "sha256": "adb7758efb0cc9fd009077a31e6f1fa185f35a9e7d392f0bb196491c768987fb"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 5703,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/observer.lua",
+          "sha256": "d2cc9638bbd8abdce9a8e995a509ec5b6221ed15bb2ed8ee00f6f2036a407bf8"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 1912,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/preflight.json",
+        "sha256": "7ce4cbb1d842c621fcc3d30fcb4d5b06998a0752ff9c0de749c6851245d7df55"
+      },
+      "result": {
+        "awards": 0,
+        "depth": 0,
+        "flagbyte": 16,
+        "frames": 730,
+        "loads": 6,
+        "mode": 0,
+        "reset_requested": false,
+        "save_returns": 1,
+        "saves": 1,
+        "scope": "0000",
+        "stores": 0,
+        "title_loads": 0
+      },
+      "result_identity": {
+        "bytes": 162,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/result.json",
+        "sha256": "fbc0f829c753364f5cd743599047043bb7a79cbaebffee2a9ca7f46043a2e985"
+      },
+      "runtime": {
+        "bytes": 8522,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/runtime.json",
+        "sha256": "b39784f34c128bd7aef3433b12854277a6697e85a224077641213fc1e98052f5"
+      },
+      "runtime_artifact_count": 93,
+      "runtime_artifact_manifest_sha256": "f65b04e16448a9eaf1922a56b702bdec4a432398b638ea4d4571f397fa742871",
+      "segment": "prepare_native_save",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 1,
+        "B8B9_hex": "10",
+        "B9": 0,
+        "bag124_sha256": "c31bf48c45c76920d7cb17675478c43ad7db2df352c72271f00af10c67101cfd",
+        "bag_empty": false,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 117191,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/final.mss",
+        "sha256": "636a5e2ab4d80610add14c580a5f0abe56e4465f810a82f151dfce560d522e71"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/final.ram",
+        "sha256": "27f48079ade4cda4aa189884f908e457f2342f3796b315927f0fae2c72f95b0d"
+      },
+      "inputs": {
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 110,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/job.lua",
+          "sha256": "0ccd7ba9ebb5299a2b0fa9a4ea3e1591ed225f154f21f002acd52e8224575b8a"
+        },
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "sram": {
+          "bytes": 8192,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/prepare_native_save/final.sram",
+          "sha256": "ee8777f7b0aa06a0ba23c00ea476ebf20ea725faa1bc5a9a1c8d5e2b7bc1b3e9"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "claim": "Legacy fixture writer branches disabled for this exact load-only job. Native CPU writes are observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "createSavestate",
+          "getAccessCounters",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "reset",
+          "setInput",
+          "stop",
+          "takeScreenshot",
+          "write"
+        ],
+        "fixture_and_state_absent_from_job": true,
+        "fixture_write_log_rows": 0,
+        "job": {
+          "bytes": 110,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/job.lua",
+          "sha256": "0ccd7ba9ebb5299a2b0fa9a4ea3e1591ed225f154f21f002acd52e8224575b8a"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "native_result_write_observation_rows": 4,
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        },
+        "source_contains_dormant_fixture_writer": true
+      },
+      "preflight": {
+        "bytes": 1551,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/preflight.json",
+        "sha256": "4085e25318b4b91068bb08b8a86d0691b33cef342f890d34130cfe241561bd29"
+      },
+      "result": {
+        "B8B9": 16,
+        "counts": {
+          "LOAD": 4,
+          "MUSIC": 1,
+          "RESET": 1
+        },
+        "frames": 638,
+        "loads": 4,
+        "result": "COLD_LOAD_FIELD",
+        "scope": "0000"
+      },
+      "result_identity": {
+        "bytes": 117,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/result.json",
+        "sha256": "39c47de7bcc1b84dfed8e1dfe7d6c54ace92b3beec1ae220f0fac6be0c28eea4"
+      },
+      "runtime": {
+        "bytes": 1619,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/runtime.json",
+        "sha256": "aadde078d6d288c82888ecc17db2a9492a2f996c58367b2e72d1e5de5897f842"
+      },
+      "runtime_artifact_count": 18,
+      "runtime_artifact_manifest_sha256": "3d7b4bff180980a91388d5858951813ef7fc12f7988824d9b349f4019d5aea29",
+      "segment": "candidate_cold_load",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load",
+      "timeout_recorded": null
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 116879,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/final.mss",
+        "sha256": "4a945bf9e2e557d8e0500aaadab7a729c05b368047b053d7b1ee68284a4c5cca"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/final.ram",
+        "sha256": "8ffd6104a3f390aa17788d92fb2ba28a022282dbe7bccf0db6ed88d502eeb4b3"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 9713,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/job.lua",
+          "sha256": "6e1a8e627090b591b2887ef1fbfa6847855c86eb2a9b20469021f1f6fa9c8c74"
+        },
+        "observer": {
+          "bytes": 25220,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/observer.lua",
+          "sha256": "5eebe8bfdbf4a2ea057884eb6bd35e078b0bc2a7f85e08db82823e6b22f5bbee"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/final.ram",
+          "sha256": "27f48079ade4cda4aa189884f908e457f2342f3796b315927f0fae2c72f95b0d"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 117191,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/candidate_cold_load/final.mss",
+          "sha256": "636a5e2ab4d80610add14c580a5f0abe56e4465f810a82f151dfce560d522e71"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 9713,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/job.lua",
+          "sha256": "6e1a8e627090b591b2887ef1fbfa6847855c86eb2a9b20469021f1f6fa9c8c74"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 25220,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/observer.lua",
+          "sha256": "5eebe8bfdbf4a2ea057884eb6bd35e078b0bc2a7f85e08db82823e6b22f5bbee"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 10093,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/preflight.json",
+        "sha256": "4d73e61eac5bc80b439839fb032adbbe00c00f92112ea0d63da526b8aa5c98eb"
+      },
+      "result": {
+        "case": "front",
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "common15": 8,
+          "cue_driver": 1,
+          "cue_entries": 1,
+          "cue_returns": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "field_idle": 3,
+          "gate_entries": 1,
+          "glyph_render": 18,
+          "layout_handler": 1,
+          "layout_resumed": 1,
+          "loss_native12_release": 1,
+          "loss_zero_input_waits": 1,
+          "native12_nonzero_input": 1,
+          "non_target_gates": 10,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "proposals": 1,
+          "pulse_dark": 1,
+          "pulse_restored": 1,
+          "six_empty_positive": 1,
+          "window_select": 1
+        },
+        "departure_updates": 344,
+        "detail": "",
+        "frames": 1390,
+        "ready_frame": 0,
+        "result": "PASS_PREPARED_ENTRY_CASE",
+        "returned_frame": 1387,
+        "waits": 2,
+        "wake_updates": 337,
+        "zero_input_waits": 4
+      },
+      "result_identity": {
+        "bytes": 725,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/result.json",
+        "sha256": "dcc37c9d2bebbab396964ab3655ac1a28bb4d88886c6a03be5848e774582a610"
+      },
+      "runtime": {
+        "bytes": 4581,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/runtime.json",
+        "sha256": "d3c353fb4f87af11820a94fac1089aeb692c23d24abdcef04c12f7607fb131f7"
+      },
+      "runtime_artifact_count": 51,
+      "runtime_artifact_manifest_sha256": "3b63275bfa274c369dea38151bbb6e8686b27bdb88dc3114602b667e1cfd7c9a",
+      "segment": "01_acceptance",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4275",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 114960,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/final.mss",
+        "sha256": "469bb0dfd21410a71958cba8cf1e892d393060dc8ef5e9dbe52eb451701f67dc"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/final.ram",
+        "sha256": "2629f74fa2df3b92e7fa3180cf928dda5fae478ac9be94cb7eed60cc7ae43b11"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 829,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/job.lua",
+          "sha256": "e3c41c7d7d64036d0e34d4c5c23732afd1d40ca401cd205a4b8121d6dd092967"
+        },
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/final.ram",
+          "sha256": "8ffd6104a3f390aa17788d92fb2ba28a022282dbe7bccf0db6ed88d502eeb4b3"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 116879,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/final.mss",
+          "sha256": "4a945bf9e2e557d8e0500aaadab7a729c05b368047b053d7b1ee68284a4c5cca"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 829,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/job.lua",
+          "sha256": "e3c41c7d7d64036d0e34d4c5c23732afd1d40ca401cd205a4b8121d6dd092967"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 1987,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/preflight.json",
+        "sha256": "c7aeacd526749d334c1bcddd2dd44a642d3279d6cb9e52d6c41c5be4de835d81"
+      },
+      "result": {
+        "completed_waypoints": 8,
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 155,
+        "position": 17013,
+        "restore_cpu": {
+          "a": 16,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 34,
+          "sp": 7967,
+          "x": 0,
+          "y": 69
+        },
+        "result": "PASS_SEGMENT",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 259,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/result.json",
+        "sha256": "7661bbd0dfe762e1eaea3021143956aa2b2e7bb8ed1fdaa81c1f1f90cfbf3d3c"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/runtime.json",
+        "sha256": "59cb5c3df0dee92a96a3c1679863f078ed5fba4a085bd51a21019cea434a09e4"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "10b44215ad803c80fac8266ebf574c0615f9ede8fc7e48ec19a25390a83d5dc6",
+      "segment": "02_upper_tunnel",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "437B",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 114902,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/final.mss",
+        "sha256": "95746575aa6cf67ffa38ebbf6bf5821edca23f6c7fef3adfe6607141b1b4ec16"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/final.ram",
+        "sha256": "cb6c9e978ccf4945a5815eb8296188941c8eb8eca0b9e2f1480c719628485768"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 837,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/job.lua",
+          "sha256": "37f2340d47339b8c77165a632e12b58afbd3d6cf4668dae2326acd45240a3343"
+        },
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/final.ram",
+          "sha256": "2629f74fa2df3b92e7fa3180cf928dda5fae478ac9be94cb7eed60cc7ae43b11"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 114960,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/02_upper_tunnel/final.mss",
+          "sha256": "469bb0dfd21410a71958cba8cf1e892d393060dc8ef5e9dbe52eb451701f67dc"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 837,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/job.lua",
+          "sha256": "37f2340d47339b8c77165a632e12b58afbd3d6cf4668dae2326acd45240a3343"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 1970,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/preflight.json",
+        "sha256": "319b89994634f38ba3f8891b6bca9315a567f2cde57c8228efb8cf2dd907aac0"
+      },
+      "result": {
+        "completed_waypoints": 7,
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 135,
+        "position": 17275,
+        "restore_cpu": {
+          "a": 16,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 35,
+          "sp": 7967,
+          "x": 0,
+          "y": 99
+        },
+        "result": "PASS_SEGMENT",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 259,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/result.json",
+        "sha256": "321258fce665ffe00ac87178e66d810b9269428eba1198fbba28f14298787eb2"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/runtime.json",
+        "sha256": "a9d28963666f40263e053b4f1326bf3a577e73b895c47561eb86ba7ad22e7b9b"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "dd5ae21ace320cd3240a74f6057eb96349d5fcec8d913ee8793f0d1edd0a8fd2",
+      "segment": "03_east_bend",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "707B",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 113083,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/final.mss",
+        "sha256": "918ac87b5d825009abfea101da226fba3dd470735bc2d2a0a5de390d988a379d"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/final.ram",
+        "sha256": "56371e9cf73833e7f833c8634b0bd9eba5e183a8647b86f7925738887279b893"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 925,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/job.lua",
+          "sha256": "acfb549475abe94ffd00635581e6135647a68ccf2a42a14c3c9b4c727e3189d9"
+        },
+        "observer": {
+          "bytes": 11084,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/observer.lua",
+          "sha256": "8a12fa0efd93f515e842747e9de34df0dc1113a9db3639a382090a2bf6a67f93"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/final.ram",
+          "sha256": "cb6c9e978ccf4945a5815eb8296188941c8eb8eca0b9e2f1480c719628485768"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 114902,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/03_east_bend/final.mss",
+          "sha256": "95746575aa6cf67ffa38ebbf6bf5821edca23f6c7fef3adfe6607141b1b4ec16"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 925,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/job.lua",
+          "sha256": "acfb549475abe94ffd00635581e6135647a68ccf2a42a14c3c9b4c727e3189d9"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 11084,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/observer.lua",
+          "sha256": "8a12fa0efd93f515e842747e9de34df0dc1113a9db3639a382090a2bf6a67f93"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 2093,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/preflight.json",
+        "sha256": "baae1512b6f20f924ef22d748b4a3ee40fd7e864da87d9e025665a0bed243723"
+      },
+      "result": {
+        "completed_waypoints": 0,
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 193,
+        "position": 28795,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 33928,
+          "ps": 36,
+          "sp": 7950,
+          "x": 248,
+          "y": 32
+        },
+        "result": "STOP_NATIVE_PENDING",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 262,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/result.json",
+        "sha256": "1d459185f15498fe3f6fcb3d3731185b493faffb482e356bd561ed35bf2337be"
+      },
+      "runtime": {
+        "bytes": 1467,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/runtime.json",
+        "sha256": "03a60ae3f074d337457927e69b9ef3186d202da34bb23d01c6f0691bfd64209b"
+      },
+      "runtime_artifact_count": 16,
+      "runtime_artifact_manifest_sha256": "e6b95081d9f31a0f778e8f360bf19db1ace5f80f5e3f9d61f7ff0fc129ba3bcb",
+      "segment": "04_native_slide",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "707B",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 112382,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/final.mss",
+        "sha256": "7f1aaeded9819a176ae71d264940a6598a3b65a443de1635828fd67e22d1c3b8"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/final.ram",
+        "sha256": "56371e9cf73833e7f833c8634b0bd9eba5e183a8647b86f7925738887279b893"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 990,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/job.lua",
+          "sha256": "7985af758f2d5aa27c91d982d76f9646353d5b39f87a36d6ad8c515743a45f78"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/final.ram",
+          "sha256": "56371e9cf73833e7f833c8634b0bd9eba5e183a8647b86f7925738887279b893"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 113083,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/04_native_slide/final.mss",
+          "sha256": "918ac87b5d825009abfea101da226fba3dd470735bc2d2a0a5de390d988a379d"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 990,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/job.lua",
+          "sha256": "7985af758f2d5aa27c91d982d76f9646353d5b39f87a36d6ad8c515743a45f78"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 1895,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/preflight.json",
+        "sha256": "8383ee0cc4d74d5f32f886ad86023e29eab2e2bfd6b91164569a1339af3c151b"
+      },
+      "result": {
+        "completed_waypoints": 0,
+        "detail": "pending event at restore",
+        "frames": 0,
+        "position": 28795,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 33928,
+          "ps": 36,
+          "sp": 7950,
+          "x": 248,
+          "y": 32
+        },
+        "result": "STOP_OBSERVER_GUARD",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 227,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/result.json",
+        "sha256": "33afe3a959098f94e5c2408a7e7a3da05c29dc115adb2e6801ed88deab274bc3"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/runtime.json",
+        "sha256": "9209d4192e8c3294a3af05cf4c9d179013ead0dfd5a9044f1b02730ed6fba85a"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "3ab80da8680301473227ac2766e4fc55907da8916238c5e8d8ce4ac4d3c09009",
+      "segment": "05_exit_drain",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "252E",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 126751,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/final.mss",
+        "sha256": "1b65c2ad8561f4c2a071354f6f815d966b16b6cade71dbb8496481078884f93b"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/final.ram",
+        "sha256": "f41ada693da4282489a74c72b7eb77d3af1c26caea7a97f218518a4c95beb938"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 998,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/job.lua",
+          "sha256": "64ffe8669a2e6c6baec2cb6ab5d58c871b61683ad96006952df662468b836820"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/final.ram",
+          "sha256": "56371e9cf73833e7f833c8634b0bd9eba5e183a8647b86f7925738887279b893"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 112382,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain/final.mss",
+          "sha256": "7f1aaeded9819a176ae71d264940a6598a3b65a443de1635828fd67e22d1c3b8"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 998,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/job.lua",
+          "sha256": "64ffe8669a2e6c6baec2cb6ab5d58c871b61683ad96006952df662468b836820"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 2140,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/preflight.json",
+        "sha256": "826498dee8110f329db10932611a67159c365fe989d1e754ce285009231dd280"
+      },
+      "result": {
+        "completed_waypoints": 0,
+        "detail": "Post-transition native field remained stationary and idle for required frames; inspect next route",
+        "frames": 81,
+        "position": 9518,
+        "restore_cpu": {
+          "a": 16400,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 34,
+          "sp": 7967,
+          "x": 0,
+          "y": 44
+        },
+        "result": "STOP_FIELD_TRANSITION_SETTLED",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 312,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/result.json",
+        "sha256": "ad814d82c16e2f129ab18576135f0b65529854a0fae33196195b676b439b1668"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/runtime.json",
+        "sha256": "5aca4d4344a87739fe5d86474ca3f5f0255a1129a385e57f57f5ffe4d1992fcd"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "19eff09a1f5614518e573a7990487ceb31e916175d080f6d0372a7d462f2a4ab",
+      "segment": "05_exit_drain_bound",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2031",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 132569,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/final.mss",
+        "sha256": "e1f943a37c74f8a0dd4609925da125c75199fc77e5b1ad986a1d0855f21f20cf"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/final.ram",
+        "sha256": "23203640d60c95fec51c31596febcb69e0eae6fdf5c78f529b1419139ceb5c52"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 907,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/job.lua",
+          "sha256": "f6fbf3be1aa529e9d5827cedd4dcad459e7fb4d079a4a337590ec297f0087f7b"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/final.ram",
+          "sha256": "f41ada693da4282489a74c72b7eb77d3af1c26caea7a97f218518a4c95beb938"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 126751,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/05_exit_drain_bound/final.mss",
+          "sha256": "1b65c2ad8561f4c2a071354f6f815d966b16b6cade71dbb8496481078884f93b"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 907,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/job.lua",
+          "sha256": "f6fbf3be1aa529e9d5827cedd4dcad459e7fb4d079a4a337590ec297f0087f7b"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 2005,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/preflight.json",
+        "sha256": "aa96d8527f31ab1ae5beed5a9727e3dbe1209b9b6ffe071bd274198a72d3ce2a"
+      },
+      "result": {
+        "completed_waypoints": 7,
+        "detail": "Post-transition native field remained stationary and idle for required frames; inspect next route",
+        "frames": 155,
+        "position": 8241,
+        "restore_cpu": {
+          "a": 16,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 34,
+          "sp": 7967,
+          "x": 0,
+          "y": 51
+        },
+        "result": "STOP_FIELD_TRANSITION_SETTLED",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 310,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/result.json",
+        "sha256": "e1ca7628b014ea52053a6e526d9a11554bd04cfdebc940143244476ed168efaa"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/runtime.json",
+        "sha256": "27034d6f4ba0171eb074c3b6a2483310456749d62df6d455e86ce07581d7bf12"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "418a864ba94187dc0a99fac33fbe336dd4060fc68dd60b2dceba4c866c3b5cab",
+      "segment": "06_stairs_surface",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2C21",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 131883,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/final.mss",
+        "sha256": "59e9a866436ae26f6c4aa58ff4867c2728066289d470fe8d13e0b132da584f32"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/final.ram",
+        "sha256": "62907c2189cc6a8179ee429a35f5bcebf71d622b3ecea61c61b9f4928da159de"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 1227,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/job.lua",
+          "sha256": "11d75400fbf6a2cce03f473b293d937ba1d2a742acbd19d65c4a60a9f3db4a4d"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/final.ram",
+          "sha256": "23203640d60c95fec51c31596febcb69e0eae6fdf5c78f529b1419139ceb5c52"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 132569,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/06_stairs_surface/final.mss",
+          "sha256": "e1f943a37c74f8a0dd4609925da125c75199fc77e5b1ad986a1d0855f21f20cf"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 1227,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/job.lua",
+          "sha256": "11d75400fbf6a2cce03f473b293d937ba1d2a742acbd19d65c4a60a9f3db4a4d"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 2314,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/preflight.json",
+        "sha256": "7ba0a0ff47b6fd093f0c79afc2dde93fb5537bb6101e0d4ac11eaaa17d17a1b3"
+      },
+      "result": {
+        "completed_waypoints": 31,
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 604,
+        "position": 11297,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 35131,
+          "ps": 32,
+          "sp": 7954,
+          "x": 245,
+          "y": 32
+        },
+        "result": "STOP_NATIVE_PENDING",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 263,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/result.json",
+        "sha256": "650e52052c8527eb43f7d4bb35338c5db912816f071ce71bdef24222fff1c659"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/runtime.json",
+        "sha256": "75bf31ef09575886e7f24dcee09a745545bb15860553ad011fca0b3307dd1e3e"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "f3e63383cd46dd7b1ad91759b592f601fe6ddaa644cb91369d447b5ab044aa94",
+      "segment": "07_shore_approach",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2C21",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 130670,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/final.mss",
+        "sha256": "5227d982d400ad25362dd359300589261d19add5674991b797f3b731389c2271"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/final.ram",
+        "sha256": "dda371a216f21b4adfa4b1904290305b5a801a0d388623b0eca04cc3c73bb653"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 510,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/job.lua",
+          "sha256": "6034628ccec607236cff88dc918c3bcf3b64217fd13c6c770998184318fa6fd1"
+        },
+        "observer": {
+          "bytes": 3225,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/observer.lua",
+          "sha256": "ec2a9d22499b875e56682aeb7bcda4bd8bcae1aa67a1e462ab09c7375675570b"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/final.ram",
+          "sha256": "62907c2189cc6a8179ee429a35f5bcebf71d622b3ecea61c61b9f4928da159de"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 131883,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/07_shore_approach/final.mss",
+          "sha256": "59e9a866436ae26f6c4aa58ff4867c2728066289d470fe8d13e0b132da584f32"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 510,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/job.lua",
+          "sha256": "6034628ccec607236cff88dc918c3bcf3b64217fd13c6c770998184318fa6fd1"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 3225,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/observer.lua",
+          "sha256": "ec2a9d22499b875e56682aeb7bcda4bd8bcae1aa67a1e462ab09c7375675570b"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 1851,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/preflight.json",
+        "sha256": "8250d046e1421077958c77ddff88e54d8199acd8bc9a3e43d6ea28e2558544ba"
+      },
+      "result": {
+        "battle_entries": 1,
+        "frames": 221,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 35131,
+          "ps": 32,
+          "sp": 7897,
+          "x": 244,
+          "y": 7200
+        },
+        "result": "NATIVE_COMMAND_MENU_INSPECT",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 181,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/result.json",
+        "sha256": "7e979057116095622c520b9fac03a89661b813090ab76d1f1d6dca1f8102ea14"
+      },
+      "runtime": {
+        "bytes": 1196,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/runtime.json",
+        "sha256": "21f3227e3bb71640e419bfe7fd838675291b7e8768f4bce3abb2d9d889d62049"
+      },
+      "runtime_artifact_count": 13,
+      "runtime_artifact_manifest_sha256": "c92d6ac8909429f01685f5f27787b5b0cd5ca7ed72b1f5f0a0cb4a9da6a0117e",
+      "segment": "08_normal_battle_menu",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu",
+      "timeout_recorded": false
+    },
+    {
+      "all_recorded_runtime_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "field_equipment30_all_FF": true,
+        "field_hp": 83,
+        "field_max_hp": 110,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2C21",
+        "scope_zero": true
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 130930,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/final.mss",
+        "sha256": "2864f46e39019cf84eeecf4f42faaaf3b34bb1c8f747e4b9e978456eede5be20"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/final.ram",
+        "sha256": "68bd91793c3a1c68cd9dbbdbaa0590330aeb620aed032fb685ac6f0871c0c5d9"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 508,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/job.lua",
+          "sha256": "b91e5e97f7a8fff0554ba3027eeebc038d003d6c0ea36aa5e3ca1e97714bd09f"
+        },
+        "observer": {
+          "bytes": 3213,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/observer.lua",
+          "sha256": "1110e4a45800330c45099fc9418ca3f18592ef70a1ad035958d358bc5a0c03d4"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/final.ram",
+          "sha256": "dda371a216f21b4adfa4b1904290305b5a801a0d388623b0eca04cc3c73bb653"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 130670,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/08_normal_battle_menu/final.mss",
+          "sha256": "5227d982d400ad25362dd359300589261d19add5674991b797f3b731389c2271"
+        }
+      },
+      "observer_review": {
+        "CPU_setState_calls": 0,
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "No direct RAM/CPU write API in pinned observer; state restore and native inputs are disclosed.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 508,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/job.lua",
+          "sha256": "b91e5e97f7a8fff0554ba3027eeebc038d003d6c0ea36aa5e3ca1e97714bd09f"
+        },
+        "method": "Pinned source inspection plus exact job and retained setup logs; no Lua execution.",
+        "observer": {
+          "bytes": 3213,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/observer.lua",
+          "sha256": "1110e4a45800330c45099fc9418ca3f18592ef70a1ad035958d358bc5a0c03d4"
+        },
+        "source_contains_dormant_fixture_writer": false
+      },
+      "preflight": {
+        "bytes": 1849,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/preflight.json",
+        "sha256": "e353ca6ea8400eacaac824ded3403c6fcbfbba3619c17b8dca5aff7ab1363ba0"
+      },
+      "result": {
+        "battle_entries": 0,
+        "frames": 70,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 33928,
+          "ps": 36,
+          "sp": 7893,
+          "x": 244,
+          "y": 7200
+        },
+        "result": "NATIVE_WEAPON_MENU_INSPECT",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 179,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/result.json",
+        "sha256": "fcea754e6869fdf2ab83ba54611835336e515c66e8499c49fcef9cbe91c9923c"
+      },
+      "runtime": {
+        "bytes": 1196,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check/runtime.json",
+        "sha256": "1d1a0acaaf507d779667a570623b962e48db0725305401d383f982a09233e62c"
+      },
+      "runtime_artifact_count": 13,
+      "runtime_artifact_manifest_sha256": "c70e509a12f3a589ba1d1114e48991571d06426b123a438bdbe0b3eb3e407017",
+      "segment": "09_weapon_check",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/09_weapon_check",
+      "timeout_recorded": false
+    }
+  ],
+  "status": "VERIFIED_RETAINED_UNBOOSTED_PREFIX_ONLY",
+  "terminal": {
+    "B8": 2,
+    "B9": 0,
+    "all_weapon_records_FF": true,
+    "bag_empty": true,
+    "context18_zero": true,
+    "field_and_battle_hp": 83,
+    "field_and_battle_max_hp": 110,
+    "native_action_confirmed_by_observer": false,
+    "native_battle_entry_observed_in_segment08": 1,
+    "native_enemy0_hp": 65,
+    "segment": "09_weapon_check",
+    "weapon_record_bytes": 2,
+    "weapon_records": 8
+  },
+  "trajectory_status_identity": {
+    "bytes": 6269,
+    "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/trajectory-status.json",
+    "sha256": "e26046d4c3d1e80f1d0db4e55435cefd34f053415bcaada71a7373adda573450"
+  }
+}
