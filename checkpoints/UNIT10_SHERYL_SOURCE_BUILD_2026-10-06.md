@@ -1,6 +1,6 @@
 # Unit10 — source build / Sheryl synchronous battle checkpoint
 
-2026-10-06。工程2のsource再生成とSheryl局所変換、および末尾に工程3/4のMagic前半・保存・非対象NPC保護の限定結果を記録。現在は海岸の原版敵に接触した無強化入力を保持し、継続入力の判断待ち。正式採用・配布、Unit10全体PASSではない。
+2026-10-06。工程2のsource再生成とSheryl局所変換、工程3/4の限定結果を時系列で記録。最新は末尾の承認済み開始前強化入力による同一候補Magic帰港と保存対照。経路は接続できたが、帰港後SAVE/reset/LOADの25,700診断は全件未説明。正式採用・配布、Unit10全体PASSではない。
 
 ## 再開の根拠と入力
 
@@ -126,3 +126,58 @@ Magicの真正船接触→九石一回返却→港/B8=3を同一候補でまだ�
 - [初期入力と原版boat setterの照合](../research/evidence/UNIT10_MAGIC_INPUT_LINEAGE_2026-10-06.json)
 - [保存と非対象NPC保護](../research/evidence/UNIT10_SAVE_PROTECTION_2026-10-06.json)
 - `tools/unit10_production/check_continuation_evidence.py`：既存のprivate出力を読む検査のみ。新しいemulator実行やゲーム値変更は行わない。
+
+## 承認済み開始前強化入力：同一候補の帰港と保存対照（2026-10-06）
+
+前節の入力判断は、本人の「やり直してよいよ」（Slack1791263529.588589、質問1791262275.941279）で解消。許可されたのは、前回と同じHP999・腕力/器用さ99・アイアンソード/熟練度15を承諾前の別入力へ入れ、途中では値を変えず同じ候補で帰港を確認すること。通常能力の完走や製品balance変更の承認ではない。無強化の既存連鎖は変更せず保持した。
+
+### 入力と一つの候補
+
+既存aligned state f18dc4e2…を自身の0f11ff96…ROMで復元し、0000E/0F、00010/11、00016/18、0001E/20、00053/54の**10byteだけ**を既存recipeと同じ前値/後値へ変更した。全WRAM差分で他の変更0、CPU変更0を確認。通常menu SAVE1回でSRAM `5002e7b6466dfcbcaeb23e4c2c5f0a157ed6f010e1a707bec94cfcd695db2baf` を作り、そのまま候補ed4365c6…を正常起動・タイトル実LOADした。HP/能力/装備、8石、船6byteとB8B9=10を確認。
+
+ここから帰港までの採用連鎖は**同じ候補13区間・5289frames**。各MSS/対応RAMを直前の出力hashへ連結し、原版への途中切替、boat/座標/石/結果/RNG/敵HPの注入、追加強化は0。前準備とcandidate開始を分ける。MSSで区間分割した試験であり、単一emulator processの連続プレイという意味ではない。
+
+### 実際の経路
+
+- Magic承諾は1390frames。8石剥奪、SE96・暗転/復元、6人退場、B8=1→2、通常root/field復帰を確認。
+- 同じ通常帰路を歩き、海岸2C21の原版敵0E06へ接触。装備とHP999は原版のparty record転送でbattle側へ入り、通常のアイアンソードaction04を1回選択した。敵currentHP65→0、原版勝利result1、13金を取得。敵/結果を書き換えていない。
+- 原版cleanup→同じ海岸へ復帰後、Down4/Left3と通常Aで船へ接触。01:C0D6/X0072、event0072、native船record一致を実測した。旧drain helperを採用・実行せず、ROM切替もない。
+- 船接触から帰港までは927frames（nine prefix516＋tail411）。9本の鳥route、9回のlogical08/SE86 request/native driver return/SPC acceptance、全9actor終了後のinventory18writeを確認。26/E0/E1/E2/E3/E4/E6/E8/E9を各1個だけ返した。
+- 回収本文のnative12は22:CB1E。4回の無入力wait後に通常Aを1回送り、実際にはDD16側でacknowledgeしてCB1Fへ進んだ。後の人物表示・台詞・通常退出を経て、原版port loader/OAM clear/motion initialization各1回と26drawを確認した。
+- 原版callerへ戻る01:C0DAでmap0015/hero4E42、B8B9=30、BF0、context18byte=0。九石は維持。6F0Fのaudio parameter/cacheを各9効果の復帰で検査し、帰港時も一致。この帰港では追加BGM送信branchは呼出0で、実行済みとはしない。
+
+帰港までの各区間は診断0。回収本文、鳥の受渡し、後の台詞、港の4画像を実画素で確認した。runtimeの `VISUAL_REVIEW_PENDING` は原記録として残し、別の確認記録を追加した。本人によるMesen最終確認・試聴とは区別する。
+
+### 保持した観測失敗
+
+初回承諾観測は1375frameで停止した。JSONからLuaへ変換したcountsのkeyが文字列となり、numeric actor indexの比較相手がnilだった。保存RAMの6人全てのdrain値は旧PASS境界と一致した。source/ROM/入力stateを変えず、jobのkey型だけを直した1回の再観測が上記1390frameのPASS。失敗側の1375framesを採用連鎖に足さない。
+
+初回戦闘観測は2回Rightの観測上限で202frame停止し、武器04/熟練度0Fを保持した通常general menuにいた。現在の画面/VMを確認し、既存の「general menuからRight1回」のhelperで**その同じstateから**続行した。1回のnative攻撃と勝利を確認。上限停止をPASSに書換えず、無駄な逃走/接触loopや能力再注入は行っていない。
+
+### 帰港後の通常SAVE/reset/実LOAD
+
+新しく到達した候補のport stateから通常menuを操作し、SAVE1回→reset→タイトル実LOADを実行した（1302frames、LOAD10回中タイトル4回）。九石/個数、装備、HP/能力、船6byte、B8B9=30を保持し、context18byte=0、追加報酬0。SRAMは `80ddd73d546f3c3215c32c611c12ee5c30d49a94f69e66f0c2b852f7b71e3985`。
+
+**この保存走行は25,700件の未初期化read診断を出した。** 全て異なるbus addressで、00bank5190、01bank203、7Ebank17580、7Fbank2727。帰港までの0件とは別の観測であり、古い16件や8075件と混ぜない。保存内容が一致しただけで全件無害、save回帰clean、Unit10全体PASSとはしない。
+
+PLAN工程1へ戻る分類を、次の範囲で区切った。
+
+1. 同じ新SRAMを原版Rev.1と候補へそれぞれ正常起動からLOAD。各638frames、preview3回＋実LOAD1回、診断は双方0。SRAMは不変で、508byteの保存event block、九石/個数、装備/能力、flags/船/位置を保持。対応するLOAD復帰画像と港画像はbyte一致し、港画像も確認した。これは保存互換の対照であり、原版の同条件SAVE/reset対照ではない。
+2. 元のport MSSから5frameだけ無入力で観測。選択した16箇所ではゲーム値が復元された一方、read/write counterは0のまま。うち12箇所の最初のnative readをwriteCount0で観測し、25,700のaddress集合に含まれた。観測した1209個のinstruction-start4byteと最初の01:C0DAは原版と一致。この短い観測は診断0だった。0件は初期化の証明ではない。
+3. 固定coreにはmasterClockに依存する診断enable gateがあり、state値と検出履歴の区別は前のUnit10調査でも確認済み。しかし今回のprivate enable値/有効化時点は直接取得していない。25,700全件の発生PC・各writer・安全性をこのsampleから確定せず、未説明範囲を残す。追加の全経路再演や際限のない旧log追跡はしなかった。
+
+### 残る判断と次の小さい確認
+
+単一source build、Sherylの限定経路、強化入力での同一候補Magic帰港、保存互換の代表例は成立した。未完了は、新しい保存走行の診断評価、変更したSheryl公開/消去窓のNMI/IRQ・再入の限定確認、Magic上側接触の自然到達性/留保、本人のMesen最終確認と正式採用判断。旧8075全件の遡及限界、歴史的boat alignment、人工入力等も消さない。
+
+割込みの残件は既定PLANの条件であり、新ACではない。native graphはNMI安全性を主張せず、138opcode caseもinterrupt timingを対象外とする。現在のSheryl probeにはNMI/IRQ境界hookがなく、通常走行・reset/LOAD成功だけでこの窓を完了扱いにしない。対象は21:B000のscope clear/republication、20:8200のowner/selector/pending/armed公開、20:8400のactive化/pending消費、20:8700/8740のclear loopとcleanup/LOAD callsite、および24:8000の読む側guardに限定する。各書込境界の有効/無効な見え方とnative割込みのP/full A/X/Y/DP/DB/SP・live stack復帰、予期しないVM/event/award再入がないことをsourceと短い観測で対応付ける。一般RAM破壊、全IRQ matrixや新しいstate機構を対象にしない。割込みが窓に入った証拠がなければ、それだけで網羅済みとはしない。
+
+次の推奨は、同じ新SRAMから原版と候補の**正常LOAD→通常SAVE→reset→実LOAD**を各1回、途中MSS復元なしで揃える短い対照。これなら元の物語やMagic全経路を再演せず、通常の保存/再起動経路にも診断が出るか、候補固有差かを区別できる。共通SAVE/LOAD境界、保存内容、選択readのPC/値/書込履歴と診断条件を比較する。未説明の候補差・保存破損・1回のbounded上限到達で止め、条件変更/上限継ぎ足しを反復しない。この対照は本記録時点で**未実行**で、結果が同じでも過去25,700全件の無害証明へ拡張しない。
+
+その後、上側接触はPLAN通り短いsource/通常入力の調査で到達性を分類し、決められなければ4方向完了とせず留保を判断材料へ残す。新しいbalance調整・全story踏破・全旧matrixを足さない。正式採用、stable昇格、ROM/BPS等の配布は引き続き別判断。
+
+- [強化入力の同一候補経路・保存・限定分類](../research/evidence/UNIT10_STRENGTHENED_MAGIC_ROUTE_2026-10-06.json)
+- `tools/unit10_production/check_strengthened_magic_evidence.py`：保存されたprivate evidenceのみを再検査。通常Python/`-O`で同じ結果。必要private入力の欠損をskip-PASSしない。
+- `magic_recovery_observer.lua` は実行した読取/入力observer。`prepare_magic_recovery_snapshot.py` は当時のprivate source/入力配置を必要とするbinder snapshotで、配布用runnerではない。ROM/raw RAM/MSSはrepoへ追加していない。
+
+継続推奨：GPT-6.1 Sol / High。次は上記のmatched-reset対照を最小範囲で組み、結果と残るACを採用判断へ渡す。モデル変更そのものを自動実施したという意味ではない。

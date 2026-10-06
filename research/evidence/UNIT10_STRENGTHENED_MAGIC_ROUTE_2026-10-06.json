@@ -1,0 +1,3711 @@
+{
+  "acceptance_owned_ROM_ranges_checked": 42,
+  "battle_and_boat": {
+    "attack_input_journal": {
+      "bytes": 62,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/inputs.tsv",
+      "sha256": "1b685cd1b3a8a4d2ccc742ea813152a5bc12e3159a39b54aafad018281d4a877"
+    },
+    "battle_count_before_after": [
+      51,
+      51
+    ],
+    "boat_native_call": {
+      "CPU": {
+        "a": 3,
+        "d": 6144,
+        "dbr": 1,
+        "k": 1,
+        "pc": 49366,
+        "ps": 32,
+        "sp": 7956,
+        "x": 114,
+        "y": 0
+      },
+      "hero_hex": "301E",
+      "map_hex": "80F4",
+      "pending_actor_hex": "0072",
+      "pending_event_hex": "0004",
+      "pending_slot_hex": "0041"
+    },
+    "continuation": "09 restores exact08 endpoint; existing one-right helper, two native A confirmations, no new setup writes",
+    "enemy0_HP_before_after": [
+      65,
+      0
+    ],
+    "field_restored": true,
+    "gold_before_after": [
+      105,
+      118
+    ],
+    "hero_HP_before_after": [
+      999,
+      999
+    ],
+    "native_basic_actions04": 1,
+    "native_battle_entries": 1,
+    "native_cleanup_calls": 1,
+    "native_result_word": 1,
+    "no_forced_outcome_claim_basis": "All post-start observer/capture bodies pinned and scanned for emulator write APIs; exact controller journals and native writer observations retained.",
+    "retained_menu_guard": "STOP_GUARD: at most two isolated right pulses did not satisfy weapon-screen observer",
+    "selected_observed_writer_rows": [
+      "NATIVE_BASIC_ACTION04_SELECTED\tframe=75\tpc=00:E0E4\tvm=1D:8377\tcursor=0041\taction=FF\thero_state_word=0000\theroHP=999\tenemy0HP=65\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_WRITE_1700E_00\tframe=272\tpc=00:E0E4\tvm=1D:C6EE\tcursor=0041\taction=04\thero_state_word=0000\theroHP=999\tenemy0HP=65\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_WRITE_1700E_00\tframe=371\tpc=00:E0E4\tvm=1D:D022\tcursor=0041\taction=04\thero_state_word=0000\theroHP=999\tenemy0HP=0\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_WRITE_1700E_00\tframe=371\tpc=00:E0E4\tvm=1D:D022\tcursor=0041\taction=04\thero_state_word=0000\theroHP=999\tenemy0HP=0\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_WRITE_1700E_00\tframe=409\tpc=09:F405\tvm=1D:D034\tcursor=0041\taction=04\thero_state_word=0000\theroHP=999\tenemy0HP=0\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_WRITE_015F2_01\tframe=417\tpc=00:E0E4\tvm=1D:8CB8\tcursor=0041\taction=04\thero_state_word=0000\theroHP=999\tenemy0HP=0\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_WRITE_01006_76\tframe=10\tpc=00:E0E4\tvm=1D:D6D0\tcursor=0041\taction=00\thero_state_word=0000\theroHP=999\tenemy0HP=0\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_VICTORY_CLEANUP\tframe=10\tpc=02:C001\tvm=1D:95BE\tcursor=0041\taction=00\thero_state_word=0000\theroHP=999\tenemy0HP=0\tenemy1HP=65535\tB8B9=20",
+      "NATIVE_FIELD_RESTORE_AFTER_VICTORY\tframe=52\tpc=01:C139\tvm=1D:807B\tcursor=0041\taction=00\thero_state_word=0000\theroHP=999\tenemy0HP=0\tenemy1HP=65535\tB8B9=20"
+    ],
+    "weapon_id": 4,
+    "weapon_proficiency": 15
+  },
+  "candidate_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+  "checker_identity": {
+    "bytes": 51863,
+    "path": "tools/unit10_production/check_strengthened_magic_evidence.py",
+    "sha256": "9ca9cd2dd10773b81ef6e80463bdeb93b69504dd210d1b91fb5c097963c1f9bc"
+  },
+  "chronological_order": [
+    "prepare_native_save",
+    "candidate_cold_load",
+    "01_acceptance_bound",
+    "02_upper_tunnel",
+    "03_east_bend",
+    "04_native_slide",
+    "05_exit_drain",
+    "06_stairs_surface",
+    "07_shore_approach",
+    "08_native_battle",
+    "09_basic_attack",
+    "10_reward",
+    "11_boat_approach",
+    "12_recovery_port",
+    "13_post_return_save"
+  ],
+  "diagnostic_classification": {
+    "conclusion": "Same native SRAM loads successfully in fresh candidate and original cold boots. A five-frame current-port restore has12 selected native reads with writeCount0 and original-identical observed opcode windows. Neither establishes the cause or harmlessness of all25700 warnings. No matched original SAVE/reset-after-restore control or normalLOAD-to-SAVE/reset pair is established.",
+    "native_read_metadata_sample": {
+      "all_selected_in_prior_diagnostics": true,
+      "classification": {
+        "bytes": 10036,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-history/classification.json",
+        "sha256": "89d8d84ac6643e5eea6e1df0962b6ec91a8e3ee2becfb61beb448f4cf320f3cd"
+      },
+      "diagnostics": 0,
+      "entry_PC_checked_separately": "01C0DA",
+      "events": {
+        "bytes": 2089,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-history/candidate/events.tsv",
+        "sha256": "25cccba7a2863ff839b2f7c87ada1d48115a08410ec143f5e5caa7449db28b9e"
+      },
+      "executed_PC_inventory": {
+        "bytes": 8214,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-history/candidate/executed_pcs.json",
+        "sha256": "a0f0a133f49d4a38ea91c34de3403d528f23551412b03d949fdc7bde55b6b630"
+      },
+      "frames": 5,
+      "input_pulses": 0,
+      "limits": [
+        "Five released-input frames, not the SAVE/reset transaction or all25700 reads.",
+        "No direct sample of detector private enable gate; masterClock-dependent gate is known from pinned binary analysis but its state/timing here is not proved.",
+        "First2data-read callbacks occur inside the restored initial instruction before a new exec callback; callbackCPU PC is recorded, not relabeled as instruction start.",
+        "No universal harmlessness/cause attribution, no original-state runtime migration comparison, no formal adoption."
+      ],
+      "observed_PC_opcode4_windows_equal_original": 1209,
+      "observer": {
+        "bytes": 3159,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-history/observe.lua",
+        "sha256": "e12f159af98145e5814b906b5d04aabb48f6fd7245d6b8885059c0b6c94890b1"
+      },
+      "observer_game_value_writes": 0,
+      "private_detector_enable_gate_sampled": false,
+      "result": {
+        "bytes": 145,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-history/candidate/result.json",
+        "sha256": "65da4f8a7a3ffb1cb31a822087b99dc00c634ac4a296d7bc542192529eb0e519"
+      },
+      "runtime": {
+        "bytes": 776,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-history/candidate/runtime.json",
+        "sha256": "d50405087db8c6392b92737f5a0175cc45efcf10b6f5eebde9b0b422e84bc9e9"
+      },
+      "selected_WC0_first_reads": 12,
+      "selected_offsets": [
+        "01F15",
+        "01F16",
+        "01F17",
+        "018FD",
+        "01F18",
+        "01804",
+        "10010",
+        "10208",
+        "019A0",
+        "01686",
+        "016C0",
+        "01600"
+      ]
+    },
+    "same_SRAM_cold_LOAD_control": {
+      "limits": [
+        "Cold boot comparison only; not a matched original native SAVE or original reset-after-savestate control.",
+        "No fixture, state restore, memory injection, or game-value mutation. Original source observer retains inactive fixture/state branches; exact jobs omit them and mode=load disables conversation/combat input.",
+        "Protected initialized game state and SRAM are compared. Whole random/uninitialized WRAM equality is neither required nor asserted.",
+        "Diagnostic 0 does not establish all first reads initialized or explain all 25700 prior diagnostic events. No final adoption claim.",
+        "Visual screenshot review is recorded separately; this check does not assert human emulator acceptance."
+      ],
+      "method": "Required hashes, runtime journals, actual508-byte LOAD and protected saved spans, native LOAD traces and paired PNG bytes independently rechecked without executing the source report writer.",
+      "paired_harbor_images_identical": true,
+      "runs": [
+        {
+          "LOAD_slots": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "SRAM_unchanged": true,
+          "diagnostics": 0,
+          "endpoint": {
+            "B8": 3,
+            "B8B9_hex": "30",
+            "B9": 0,
+            "bag124_sha256": "73c2d2d0c2e0c712bf97dbb35f3f3346c7f39ac30d6fd5c0266f755be9b0cbf4",
+            "bag_empty": false,
+            "battle_count": 51,
+            "boat6_hex": "e5061b3010ed",
+            "context18_zero": true,
+            "context_and_legacy66_zero": true,
+            "depth": 0,
+            "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+            "field_hp": 999,
+            "field_max_hp": 999,
+            "four_stats": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "gold": 118,
+            "map_word_hex": "0015",
+            "mode": 0,
+            "party_count": 1,
+            "position_word_hex": "4E42",
+            "weapon_id": 4,
+            "weapon_proficiency": 15
+          },
+          "frames": 638,
+          "native_event508_restored": true,
+          "protected_saved_spans_equal": true,
+          "result": {
+            "bytes": 117,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/candidate/result.json",
+            "sha256": "d21bd98f636211b0ee8e5c066d267e442dbe7fee3af7a1b3dccd137878b9b751"
+          },
+          "rom": {
+            "bytes": 2097152,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+            "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+          },
+          "runtime": {
+            "bytes": 1932,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/candidate/runtime.json",
+            "sha256": "99b4607480dbee280087c8cc0fa1f94a66bb2e985c65e0653429a11bdd9c032e"
+          },
+          "runtime_artifacts_verified": 18,
+          "variant": "candidate"
+        },
+        {
+          "LOAD_slots": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "SRAM_unchanged": true,
+          "diagnostics": 0,
+          "endpoint": {
+            "B8": 3,
+            "B8B9_hex": "30",
+            "B9": 0,
+            "bag124_sha256": "73c2d2d0c2e0c712bf97dbb35f3f3346c7f39ac30d6fd5c0266f755be9b0cbf4",
+            "bag_empty": false,
+            "battle_count": 51,
+            "boat6_hex": "e5061b3010ed",
+            "context18_zero": true,
+            "context_and_legacy66_zero": true,
+            "depth": 0,
+            "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+            "field_hp": 999,
+            "field_max_hp": 999,
+            "four_stats": [
+              99,
+              99,
+              99,
+              99
+            ],
+            "gold": 118,
+            "map_word_hex": "0015",
+            "mode": 0,
+            "party_count": 1,
+            "position_word_hex": "4E42",
+            "weapon_id": 4,
+            "weapon_proficiency": 15
+          },
+          "frames": 638,
+          "native_event508_restored": true,
+          "protected_saved_spans_equal": true,
+          "result": {
+            "bytes": 107,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/original/result.json",
+            "sha256": "b52bda06f78dce07eb8a0acbf62e42488c9d88c29a1927f94b96718285acd6c0"
+          },
+          "rom": {
+            "bytes": 1048576,
+            "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/private/original.sfc",
+            "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+          },
+          "runtime": {
+            "bytes": 1933,
+            "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/original/runtime.json",
+            "sha256": "46c7863a171bf0c5d43fa3a7de62390fd742753715711499500882d6e7b7f4ad"
+          },
+          "runtime_artifacts_verified": 18,
+          "variant": "original"
+        }
+      ],
+      "same_native_SRAM": {
+        "bytes": 8192,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/final.sram",
+        "sha256": "80ddd73d546f3c3215c32c611c12ee5c30d49a94f69e66f0c2b852f7b71e3985"
+      },
+      "saved_verifier_evidence": {
+        "bytes": 28043,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/control_evidence.json",
+        "sha256": "7d0a7ac586207584ec468403a292bb564b86ea295aea57a968874f4612744908"
+      },
+      "saved_verifier_output": {
+        "bytes": 4708,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/checked_summary.json",
+        "sha256": "38723884947dd0a1bf177072192270be2fa72be68923ff9559fa55a789d2eda8"
+      },
+      "saved_verifier_source": {
+        "bytes": 8600,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/source/check_control.py",
+        "sha256": "547e3c8adbddc4081fd61ced416a2eb67c77cd47f35d3517304653893a89cb17"
+      },
+      "source_verifier_execution_in_this_recheck": false,
+      "static_prelaunch_failure": {
+        "bytes": 331,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/prelaunch_failure.json",
+        "sha256": "833cb7e091f62f7611f8ec8a70aa4604bf6805ec6dd5a99bfcc5eab8d11f7bb3"
+      },
+      "summary": {
+        "bytes": 6708,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-save-control/control_summary.json",
+        "sha256": "61344651802af5c72414f5cfa498d5f3a915bcc9bd1e1b67bbc84330529388a9"
+      }
+    },
+    "status": "BOUNDED_CLASSIFICATION_ONLY_25700_DIAGNOSTICS_UNRESOLVED"
+  },
+  "diagnostic_summary": {
+    "combined_runtime_clean": false,
+    "post_return_cause": "Unresolved; retained logs do not establish per-event/frame attribution.",
+    "preparation_and_Magic_through_port": 0,
+    "separate_post_return_SAVE_reset_LOAD": 25700
+  },
+  "initial_input": {
+    "approval_record": {
+      "answer": "やり直してよいよ",
+      "answer_slack": "1791263529.588589",
+      "question_slack": "1791262275.941279"
+    },
+    "approval_scope": "Ten pre-start player bytes only. Historical two-byte boat alignment was inherited, not repeated or added midrun.",
+    "cold_LOAD_count_including_previews": 4,
+    "historical_recipe_journal": {
+      "bytes": 141,
+      "path": "/workspace/shared/rs1-natural-return-strengthened/01_weapon_menu/setup_writes.tsv",
+      "sha256": "85375a5d95bb9e0c433eabe41dc8890077da595bae71e1253e722864df1d39ee"
+    },
+    "native_SAVE_count": 1,
+    "no_other_initial_WRAM_changes": true,
+    "preparation_ROM_is_separate": true,
+    "previous_checks": [
+      {
+        "bytes": 462,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/checked.json",
+        "sha256": "f153015b845a5eb817425f25c260415fad5dd1d205edd072f63cfaca4984a4bd"
+      },
+      {
+        "bytes": 532,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/initial_input_checked.json",
+        "sha256": "6ed34a7d608f257798964028a761adb421b04aef73a7263d3e60be9876b4d0eb"
+      }
+    ],
+    "recipe": [
+      {
+        "address_hex": "0000E",
+        "after": 231,
+        "before": 83
+      },
+      {
+        "address_hex": "0000F",
+        "after": 3,
+        "before": 0
+      },
+      {
+        "address_hex": "00010",
+        "after": 231,
+        "before": 110
+      },
+      {
+        "address_hex": "00011",
+        "after": 3,
+        "before": 0
+      },
+      {
+        "address_hex": "00016",
+        "after": 99,
+        "before": 9
+      },
+      {
+        "address_hex": "00018",
+        "after": 99,
+        "before": 6
+      },
+      {
+        "address_hex": "0001E",
+        "after": 99,
+        "before": 9
+      },
+      {
+        "address_hex": "00020",
+        "after": 99,
+        "before": 6
+      },
+      {
+        "address_hex": "00053",
+        "after": 4,
+        "before": 255
+      },
+      {
+        "address_hex": "00054",
+        "after": 15,
+        "before": 255
+      }
+    ],
+    "recipe_bag_boat_B8B9_survive_native_SAVE_and_LOAD": true,
+    "saved_SRAM": {
+      "bytes": 8192,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/final.sram",
+      "sha256": "5002e7b6466dfcbcaeb23e4c2c5f0a157ed6f010e1a707bec94cfcd695db2baf"
+    },
+    "setup_ram": {
+      "bytes": 131072,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/setup.ram",
+      "sha256": "1a2c41026966d9c2d196d28ee0ded57d564933eb24d29d8768e57e4628750a65"
+    },
+    "setup_write_journal": {
+      "bytes": 141,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/setup_writes.tsv",
+      "sha256": "85375a5d95bb9e0c433eabe41dc8890077da595bae71e1253e722864df1d39ee"
+    },
+    "slot1_checksum_hex": "72D7",
+    "status": "EXACT_PRESTART_TEN_BYTE_RECIPE_NATIVE_SAVE_COLD_LOAD_VERIFIED"
+  },
+  "input_lineage": {
+    "audit": {
+      "bytes": 14454,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/input_audit.json",
+      "sha256": "6ea6023674925052a4a192d87b51a3096195e779ee2e3e1761a5b8d0577c3a8b"
+    },
+    "fresh_natural_story_or_initial_boat_generation_proved": false,
+    "historical_boat_provenance_limits": [
+      "Departure itself starts with prepared 03F7 event request/B8=2, not proved native ship access from an ordinary preceding story route.",
+      "The departure observer body is missing; historical output and source correspondence are not a complete six-address runtime writer journal.",
+      "Historical native-reference generation and initial copying are distinct from fresh same-candidate native generation. No new such runtime is claimed."
+    ],
+    "inherited_alignment": {
+      "actual_changed_bytes": [
+        {
+          "address": "11B2",
+          "after": "10",
+          "before": "67"
+        },
+        {
+          "address": "11B3",
+          "after": "ED",
+          "before": "DC"
+        }
+      ],
+      "all_other_wram_equal": true,
+      "declared_addresses": [
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "11B2",
+        "11B3"
+      ],
+      "initial_caveat": "Reuses the previously prepared Unit9 preacceptance fixture. Not full-story arrival or natural stone acquisition; the initial alignment must remain declared.",
+      "six_byte_native_reference": [
+        {
+          "address": "1015",
+          "equal": true,
+          "native_landing": "E5",
+          "prepared": "E5"
+        },
+        {
+          "address": "1016",
+          "equal": true,
+          "native_landing": "06",
+          "prepared": "06"
+        },
+        {
+          "address": "1017",
+          "equal": true,
+          "native_landing": "1D",
+          "prepared": "1D"
+        },
+        {
+          "address": "1018",
+          "equal": true,
+          "native_landing": "30",
+          "prepared": "30"
+        },
+        {
+          "address": "11B2",
+          "equal": true,
+          "native_landing": "10",
+          "prepared": "10"
+        },
+        {
+          "address": "11B3",
+          "equal": true,
+          "native_landing": "ED",
+          "prepared": "ED"
+        }
+      ]
+    },
+    "missing_departure_observer_body": {
+      "path": "/workspace/scratch/d7e80ec9c7b5/repo/tools/unit9_magic_island_probe.lua",
+      "present": false,
+      "recorded_sha256_only": "aed7e564bacc02b3dfcd03820ce0f7959938aa4165bdc8805475c430c970c62e"
+    },
+    "old_weak_prefix_report_unchanged": {
+      "bytes": 74608,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-continuation-publish/research/evidence/UNIT10_MAGIC_PREFIX_2026-10-06.json",
+      "sha256": "dda8a8641b42455d76bea9ed0c48c31c5ff502f7d5a5d3d3c2be4865af7f8833"
+    },
+    "old_weak_private_identities_verified": 187,
+    "old_weak_runtime_artifacts_verified": 294,
+    "old_weak_terminal": {
+      "B8": 2,
+      "B9": 0,
+      "all_weapon_records_FF": true,
+      "bag_empty": true,
+      "context18_zero": true,
+      "field_and_battle_hp": 83,
+      "field_and_battle_max_hp": 110,
+      "native_action_confirmed_by_observer": false,
+      "native_battle_entry_observed_in_segment08": 1,
+      "native_enemy0_hp": 65,
+      "segment": "09_weapon_check",
+      "weapon_record_bytes": 2,
+      "weapon_records": 8
+    },
+    "verified_private_identities": [
+      {
+        "bytes": 110654,
+        "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.mss",
+        "sha256": "f18dc4e2c979da72c586db3e7d95753ec0699f5f7d6a27077c0eae586e9f7dbd"
+      },
+      {
+        "bytes": 131072,
+        "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.ram",
+        "sha256": "b29b33677a48f9e8f589a32ad1d3ed9bdcf88957f0c659c9cea5e79fa2a2aa91"
+      },
+      {
+        "bytes": 2097152,
+        "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/probe.sfc",
+        "sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393"
+      },
+      {
+        "bytes": 114558,
+        "path": "/workspace/shared/rs1-magic-four-directions/run/front/field_ready.mss",
+        "sha256": "d4c1f31b87e206b3ba4eed76e4468d2a245c1a7d5812efa4725761333e2aba9e"
+      },
+      {
+        "bytes": 131072,
+        "path": "/workspace/shared/rs1-magic-four-directions/run/front/field_ready.ram",
+        "sha256": "4c966304ba295459ed5a7975c9679c1b19e3c37fdf06d410b0049f49bcf529af"
+      },
+      {
+        "bytes": 127480,
+        "path": "/workspace/shared/rs1-native-detour/clear_green_land/final.mss",
+        "sha256": "7164eedc8f7280707d232022a2bcd4e0f56a03132ed60cb6a0e32a9b4db889c5"
+      },
+      {
+        "bytes": 131072,
+        "path": "/workspace/shared/rs1-native-detour/clear_green_land/final.ram",
+        "sha256": "9676ed3afd85eb67e7897e5c6b9ae3889d44f6d9e87a1c43653d1c74e9cdb9ba"
+      },
+      {
+        "bytes": 1048576,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/private/original.sfc",
+        "sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
+      },
+      {
+        "bytes": 2097152,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+        "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+      },
+      {
+        "bytes": 8192,
+        "path": "/workspace/scratch/879b949cdddc/attachments/697d9be3-c11b-4cc6-9bf5-de0862696557/Romancing Sa-Ga (Japan) (Rev 1).srm.bin",
+        "sha256": "0207b02f1a2a18809b2f2a24a2399b9247186ca42ddd45aa7b75ddfa53dd0f9a"
+      },
+      {
+        "bytes": 844,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/identity.json",
+        "sha256": "28b4614954bcdb8a52def28ce96b0574239aa6c4d6daea2246dee08ed9e715c6"
+      },
+      {
+        "bytes": 228,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/job.lua",
+        "sha256": "ddae3c49f306e37fff2e21de99c09bcb4dabb402ee0973501fe46ed31fa5ba7b"
+      },
+      {
+        "bytes": 131072,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/setup.ram",
+        "sha256": "062fe56e28a3b47a484fab9a66935462bc4541e0d913c4b3258bada90477c229"
+      },
+      {
+        "bytes": 131072,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/research/boat_departure_yes/final.ram",
+        "sha256": "d51798b6aa37077aba6c33d511c5a85fb0bff6e45eb6cd819a54ee1caf71ca5e"
+      },
+      {
+        "bytes": 1297,
+        "path": "/workspace/shared/rs1-native-detour/clear_green_land/trace.tsv",
+        "sha256": "5c4e7cf153f1311ea89a6072fac82b769298c6affb2e3dd0d2fc61d6f27f5a93"
+      }
+    ]
+  },
+  "limits": [
+    "Prepared historical story/inventory/boat input; no fresh natural-story, stone acquisition or initial same-candidate boat-generation proof.",
+    "Preparation ROM0f11 is separate; unchanged candidate ed4365 begins at cold boot/actual LOAD.",
+    "Retained observer failures and native-pending review stops are not relabeled as gameplay passes.",
+    "Source inspection, exact retained input/artifact hashes and native write observations support the bounded no-injection claim; no invented complete hardware write log.",
+    "Private input artifacts at recorded paths are mandatory; this checker launches no emulator and grants no release-readiness PASS.",
+    "One west-side strengthened route only; no four-direction or ordinary-strength completion claim.",
+    "Runtime visual-review label remains pending; parent image inspection is not human Mesen final acceptance.",
+    "Separate reached-state SAVE/reset/LOAD has25,700 uninitialized-read diagnostics; state preservation is verified but this runtime is not clean and diagnostic cause remains unresolved."
+  ],
+  "post_return_save": {
+    "all_recorded_artifact_hashes_verified": true,
+    "current_route_reached_B8_3_and_nine_qty1_items_preserved": true,
+    "diagnostic_scope": "This separate post-return SAVE/reset/LOAD case. Do not add its diagnostics to the preceding Magic route or describe the combined suite as clean.",
+    "diagnostic_summary": {
+      "all_log_lines_preserved_privately": true,
+      "bank_counts": {
+        "00": 5190,
+        "01": 203,
+        "7E": 17580,
+        "7F": 2727
+      },
+      "cause": "Unresolved; no per-event/frame attribution established by these logs.",
+      "first_16_addresses": [
+        "001F15",
+        "001F16",
+        "001F17",
+        "0018FD",
+        "001F18",
+        "001F19",
+        "001F1A",
+        "001F1B",
+        "001F1C",
+        "001F1D",
+        "001F1E",
+        "001F1F",
+        "001804",
+        "7F0010",
+        "7F0011",
+        "7F0208"
+      ],
+      "last_8_addresses": [
+        "7EA468",
+        "7EA469",
+        "7EA46A",
+        "7EA46B",
+        "7EA46C",
+        "7EA46D",
+        "7EA46E",
+        "7EA46F"
+      ],
+      "stderr": {
+        "bytes": 0,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1053700,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/stdout.log",
+        "sha256": "1eb520f8b9f4a75cb6ec9a984784bd91e4f2cb90d1d2252815c9c13788f767e7"
+      },
+      "total": 25700,
+      "unique_addresses": 25700
+    },
+    "diagnostics": 25700,
+    "endpoint": {
+      "B8": 3,
+      "B8B9_hex": "30",
+      "B9": 0,
+      "bag124_sha256": "73c2d2d0c2e0c712bf97dbb35f3f3346c7f39ac30d6fd5c0266f755be9b0cbf4",
+      "bag_empty": false,
+      "battle_count": 51,
+      "boat6_hex": "e5061b3010ed",
+      "context18_zero": true,
+      "context_and_legacy66_zero": true,
+      "depth": 0,
+      "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+      "field_hp": 999,
+      "field_max_hp": 999,
+      "four_stats": [
+        99,
+        99,
+        99,
+        99
+      ],
+      "gold": 118,
+      "map_word_hex": "0015",
+      "mode": 0,
+      "party_count": 1,
+      "position_word_hex": "4E42",
+      "weapon_id": 4,
+      "weapon_proficiency": 15
+    },
+    "exit_code": 0,
+    "final_mss": {
+      "bytes": 122887,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/final.mss",
+      "sha256": "d8a3352fb6dc658c52bb5de7ac3cdd01d6384c4c211d591ff99b22bbf0021fe2"
+    },
+    "final_ram": {
+      "bytes": 131072,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/final.ram",
+      "sha256": "5b71e5b1e9d3b929887b82c05301554eda380d8becbd338c67ba96a7e578e34d"
+    },
+    "full_source_setup_WRAM_equal": true,
+    "inputs": {
+      "core": {
+        "bytes": 61865984,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+        "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+      },
+      "cpu_state": {
+        "bytes": 19820,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/final.state.tsv",
+        "sha256": "96e3cc80f5448a731bc6ddd0aa42d03879518a080d9d01caeb88cef4037b757e"
+      },
+      "job": {
+        "bytes": 576,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/job.lua",
+        "sha256": "6ace5cd0d49481910ecfb655ee43e84052d2c5dc52ef719eb60ba142948978a9"
+      },
+      "observer": {
+        "bytes": 6041,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/observer.lua",
+        "sha256": "874959f5af1627faa7d444693d9d361b414d306750b1445ea081de06b0efd5b6"
+      },
+      "ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/final.ram",
+        "sha256": "a16706b377c7c3e245cf76cd9652e69324da6747305a17bb279c8a242679197b"
+      },
+      "rom": {
+        "bytes": 2097152,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+        "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+      },
+      "runner": {
+        "bytes": 23544,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+        "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "state": {
+        "bytes": 135500,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/final.mss",
+        "sha256": "c1990732a1cc7d5b285060c8c34505e921f5a3fc08ea684c758d92b3cd36ed2b"
+      }
+    },
+    "native_SAVE_SRAM_unchanged_through_actual_LOAD": true,
+    "normal_menu_reference": {
+      "bytes": 372,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-saves/stage1_native_save/job.lua",
+      "sha256": "54fe0130525b9e4f391d695c2a9e9b5098469f6faff9ea128ed49dd450c5541b"
+    },
+    "observer_review": {
+      "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+      "emulator_API_calls": [
+        "addEventCallback",
+        "addMemoryCallback",
+        "createSavestate",
+        "getState",
+        "loadSavestate",
+        "read",
+        "removeMemoryCallback",
+        "reset",
+        "setInput",
+        "stop",
+        "takeScreenshot"
+      ],
+      "job": {
+        "bytes": 576,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/job.lua",
+        "sha256": "6ace5cd0d49481910ecfb655ee43e84052d2c5dc52ef719eb60ba142948978a9"
+      },
+      "observer": {
+        "bytes": 6041,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/observer.lua",
+        "sha256": "874959f5af1627faa7d444693d9d361b414d306750b1445ea081de06b0efd5b6"
+      }
+    },
+    "outcome": "STATE_PRESERVATION_VERIFIED_RUNTIME_DIAGNOSTICS_UNRESOLVED",
+    "parent_checked_identity": {
+      "bytes": 708,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/checked.json",
+      "sha256": "7386318dc238c3882694839ab712d40ec072a7d8f0f68217ee766f37565a6ab4"
+    },
+    "player_equipment_and_boat6_preserved": true,
+    "preflight": {
+      "bytes": 2376,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/preflight.json",
+      "sha256": "3a39b8d6d7e5888bf8ce1d5b0dd4f9e075b49e03f0c86b56b2cbe492de9c5136"
+    },
+    "result": {
+      "awards": 0,
+      "depth": 0,
+      "flagbyte": 48,
+      "frames": 1302,
+      "loads": 10,
+      "mode": 0,
+      "reset_requested": true,
+      "save_returns": 1,
+      "saves": 1,
+      "scope": "0000",
+      "stores": 0,
+      "title_loads": 4
+    },
+    "result_identity": {
+      "bytes": 163,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/result.json",
+      "sha256": "a362066d31c02579f6cae2fcd60d860764f4126e02694bef50624128bc38f350"
+    },
+    "runtime": {
+      "bytes": 11502,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/runtime.json",
+      "sha256": "5396f43965095a8bf6cf3ceefbde324e3c4e0f7089d8d16da18a7f1534a95848"
+    },
+    "runtime_artifact_count": 125,
+    "runtime_artifact_manifest_sha256": "eaee32e6382587dbb281c8462c0b4fb0ed787af04f167e681581f02a58c16ca3",
+    "saved_SRAM": {
+      "bytes": 8192,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/final.sram",
+      "sha256": "80ddd73d546f3c3215c32c611c12ee5c30d49a94f69e66f0c2b852f7b71e3985"
+    },
+    "segment": "13_post_return_save",
+    "setup_ram": {
+      "bytes": 131072,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save/setup.ram",
+      "sha256": "a16706b377c7c3e245cf76cd9652e69324da6747305a17bb279c8a242679197b"
+    },
+    "slot1_checksum_hex": "CE90",
+    "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/13_post_return_save",
+    "timeout": false
+  },
+  "predecessor_MSS_and_RAM_links_verified": 13,
+  "preparation_sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+  "recheck_scope": {
+    "Git_actions": 0,
+    "binary_publications": 0,
+    "emulator_launches": 0,
+    "game_artifact_mutations": 0,
+    "private_sources_required": true,
+    "whole_release_PASS": false
+  },
+  "recovery": {
+    "actor_routes": [
+      {
+        "actor": 7,
+        "cap": 282,
+        "completion_update": 143,
+        "native_tile_writes": 17,
+        "publication_count": 5
+      },
+      {
+        "actor": 8,
+        "cap": 285,
+        "completion_update": 143,
+        "native_tile_writes": 17,
+        "publication_count": 8
+      },
+      {
+        "actor": 9,
+        "cap": 493,
+        "completion_update": 296,
+        "native_tile_writes": 24,
+        "publication_count": 5
+      },
+      {
+        "actor": 10,
+        "cap": 431,
+        "completion_update": 264,
+        "native_tile_writes": 20,
+        "publication_count": 7
+      },
+      {
+        "actor": 11,
+        "cap": 391,
+        "completion_update": 251,
+        "native_tile_writes": 17,
+        "publication_count": 6
+      },
+      {
+        "actor": 12,
+        "cap": 448,
+        "completion_update": 315,
+        "native_tile_writes": 16,
+        "publication_count": 7
+      },
+      {
+        "actor": 13,
+        "cap": 558,
+        "completion_update": 371,
+        "native_tile_writes": 23,
+        "publication_count": 5
+      },
+      {
+        "actor": 14,
+        "cap": 587,
+        "completion_update": 439,
+        "native_tile_writes": 18,
+        "publication_count": 6
+      },
+      {
+        "actor": 15,
+        "cap": 667,
+        "completion_update": 480,
+        "native_tile_writes": 23,
+        "publication_count": 6
+      }
+    ],
+    "all_recorded_artifact_hashes_verified": true,
+    "audio": {
+      "SPC_acceptances": 9,
+      "exit_native_BGM_send_calls": 0,
+      "exit_send_cache_branch_exercised": false,
+      "final_cache_hex": "6F0F",
+      "final_pair_hex": "6F0F",
+      "incoming_cache_hex": "6F0F",
+      "incoming_pair_hex": "6F0F",
+      "logical08": 9,
+      "lower_music_KON": 46,
+      "native86_requests": 9,
+      "native_driver_returns": 9,
+      "per_effect_pair_and_cache_restoration": "Pinned executed observer checks both captured per-effect values at each of nine native driver returns; no separate per-effect value journal retained.",
+      "upper_voice_KON": 47
+    },
+    "diagnostics": 0,
+    "endpoint": {
+      "B8": 3,
+      "B8B9_hex": "30",
+      "B9": 0,
+      "bag124_sha256": "73c2d2d0c2e0c712bf97dbb35f3f3346c7f39ac30d6fd5c0266f755be9b0cbf4",
+      "bag_empty": false,
+      "battle_count": 51,
+      "boat6_hex": "e5061b3010ed",
+      "context18_zero": true,
+      "context_and_legacy66_zero": true,
+      "depth": 0,
+      "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+      "field_hp": 999,
+      "field_max_hp": 999,
+      "four_stats": [
+        99,
+        99,
+        99,
+        99
+      ],
+      "gold": 118,
+      "map_word_hex": "0015",
+      "mode": 0,
+      "party_count": 1,
+      "position_word_hex": "4E42",
+      "weapon_id": 4,
+      "weapon_proficiency": 15
+    },
+    "exit_code": 0,
+    "final_mss": {
+      "bytes": 135500,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/final.mss",
+      "sha256": "c1990732a1cc7d5b285060c8c34505e921f5a3fc08ea684c758d92b3cd36ed2b"
+    },
+    "final_ram": {
+      "bytes": 131072,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/final.ram",
+      "sha256": "a16706b377c7c3e245cf76cd9652e69324da6747305a17bb279c8a242679197b"
+    },
+    "grant": {
+      "bag_unchanged_through_tail": true,
+      "events": 1,
+      "final_bag124_sha256": "73c2d2d0c2e0c712bf97dbb35f3f3346c7f39ac30d6fd5c0266f755be9b0cbf4",
+      "items": [
+        {
+          "id_hex": "26",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E0",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E1",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E2",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E3",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E4",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E6",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E8",
+          "quantity": 1
+        },
+        {
+          "id_hex": "E9",
+          "quantity": 1
+        }
+      ],
+      "native_byte_writes": 18,
+      "outside_grant_inventory_writes_rejected_by_observer": true
+    },
+    "input_lineage": {
+      "bytes": 516,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/input-lineage.json",
+      "sha256": "e8fa51ab375bddebfda412d89c88a80d8a3aea52f9b428af90d5666596b0e244"
+    },
+    "inputs": {
+      "build": {
+        "bytes": 93355,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/build.json",
+        "sha256": "d2aa35f270c52517ff45a63820b6a51de006f06a0b9e03d37e8a3e771d9bdb21"
+      },
+      "capture": {
+        "bytes": 800,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/capture.lua",
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "core": {
+        "bytes": 61865984,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+        "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+      },
+      "cpu": {
+        "bytes": 137,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/input_cpu.json",
+        "sha256": "f23eb6557e0f6f0f55cb1868e27284f7d99edd03c3a575d8bc4d06830467f6e9"
+      },
+      "job": {
+        "bytes": 18629,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/job.lua",
+        "sha256": "2e4c0fd0ae93eb8fe9fd13197a06a3ca6abebb84a7e1616d6eaaec287117dc8a"
+      },
+      "observer": {
+        "bytes": 36427,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/observer.lua",
+        "sha256": "192b183f7fe4c200d4e3a88c1507052932fe86a1c36ee3b6c7beaab0bdb9fd60"
+      },
+      "producer_preflight": {
+        "bytes": 2114,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/preflight.json",
+        "sha256": "e9f18949ad54b7d22c4edd31502d7a2da534b1dfd87eaf9e54e3e0daca2f9cd8"
+      },
+      "producer_result": {
+        "bytes": 293,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/result.json",
+        "sha256": "2c5cb25cfd4df69107aa426c35388c6c455ff60c2f49e9f48dd7b2152ff2df0f"
+      },
+      "producer_runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/runtime.json",
+        "sha256": "48bd4ef784daa1119abe6ac14ebbb684bbdef8587d242412f5228cdb2c998433"
+      },
+      "ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/final.ram",
+        "sha256": "ae611c3439fe472fc4c59bfb0292c744d9de2164d741300b94954b8f1b021b51"
+      },
+      "reference": {
+        "bytes": 27627,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/route_reference.json",
+        "sha256": "1bc9acf8abc976146bc807b94d434a2f7dfe691bd0024d6bdbe8b8415718ef9b"
+      },
+      "rom": {
+        "bytes": 2097152,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+        "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+      },
+      "runner": {
+        "bytes": 23544,
+        "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+        "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "state": {
+        "bytes": 137051,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/final.mss",
+        "sha256": "1dc86e8db0298efbf0e08147dd696a37d38d6d3c64d4b37b0d6a4719235be19a"
+      }
+    },
+    "observer_review": {
+      "capture": {
+        "bytes": 800,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/capture.lua",
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+      "emulator_API_calls": [
+        "addEventCallback",
+        "addMemoryCallback",
+        "getState",
+        "loadSavestate",
+        "read",
+        "removeMemoryCallback",
+        "setInput",
+        "takeScreenshot"
+      ],
+      "job": {
+        "bytes": 18629,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/job.lua",
+        "sha256": "2e4c0fd0ae93eb8fe9fd13197a06a3ca6abebb84a7e1616d6eaaec287117dc8a"
+      },
+      "observer": {
+        "bytes": 36427,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/observer.lua",
+        "sha256": "192b183f7fe4c200d4e3a88c1507052932fe86a1c36ee3b6c7beaab0bdb9fd60"
+      }
+    },
+    "parent_visual_annotation": {
+      "identity": {
+        "bytes": 1295,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/visual_review.json",
+        "sha256": "ddb90b259bd40180246029f2b1dec16a8f19121686477ba5e5890a4bc2fc4d48"
+      },
+      "limit": "Still images, not a user audio/control approval or whole pixel comparison",
+      "observed": [
+        "Blue bird transfer over original sea/coast map",
+        "Recovery dialogue visible",
+        "Later west-facing speaker dialogue visible",
+        "Original port graphics and actors visible"
+      ],
+      "status": "ASSISTANT_PIXEL_REVIEW_COMPLETED_NOT_HUMAN_MESEN_ACCEPTANCE"
+    },
+    "port_state": {
+      "B8B9_hex": "30",
+      "BF": 0,
+      "VM_bank129E_hex": "1A",
+      "VM_end129F_hex": "E04F",
+      "VM_note": "Actual native caller continuation retained; no claim that all VM memory is zero.",
+      "VM_slot129C_hex": "E04E",
+      "actor06_hex": "43481112ff00",
+      "boat6_after_hex": "e5061b3010ed",
+      "boat6_before_hex": "e5061d3010ed",
+      "current18_context_zero": true,
+      "depth": 0,
+      "destination_actor_count": 14,
+      "hero_hex": "4E42",
+      "map_hex": "0015",
+      "pending180A_hex": "0000",
+      "pending18F6_hex": "0000"
+    },
+    "prefix_counts": {
+      "B8B9": 32,
+      "SPC_acceptances": 9,
+      "boarding_calls": 1,
+      "destination_draws": 0,
+      "driver_returns": 9,
+      "frames": 516,
+      "grant_writes": 18,
+      "hero": 12316,
+      "irq": 0,
+      "later_actor06_staged": false,
+      "logical08": 9,
+      "lower_music_KON": 46,
+      "map": 33012,
+      "min_observed_sp": 7868,
+      "motion_initializations": 0,
+      "native47": 108,
+      "native4a": 9,
+      "nmi": 480,
+      "oam_clears": 0,
+      "player_coordinate_writes": 2,
+      "pre_move_calls": 1,
+      "pumps": 480,
+      "record_loads": 0,
+      "result": "PASS_CONTINUOUS_NINE_PREFIX",
+      "rti": 480,
+      "scope": 8538,
+      "setup_game_writes": 0,
+      "sound_requests": 9,
+      "sweeps": 480,
+      "terminal_phase": "tail",
+      "terrain_suffix_calls": 1,
+      "upper_voice_KON": 47
+    },
+    "prefix_result": {
+      "bytes": 1787,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/prefix-result.json",
+      "sha256": "0ef424da29215005be3375f94e3c0a619f37e29c0d31af4d5cf8812de9f2c74d"
+    },
+    "preflight": {
+      "bytes": 4021,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/preflight.json",
+      "sha256": "d9118c0a4f6108eb406fb2c025bbdcbdcde6b657e23b783be0829265453f0613"
+    },
+    "result": {
+      "B8B9": 48,
+      "EF_and_flash_adopted": false,
+      "actor_updates": 13,
+      "compatibility_switch": false,
+      "continuous": true,
+      "destination_draws": 26,
+      "dialogue_image_captured": true,
+      "expected_destination_actor_count": 14,
+      "final_audio_cache": 28431,
+      "final_audio_pair": 28431,
+      "frames": 411,
+      "helper_adopted": false,
+      "helper_executed": false,
+      "hero": 20034,
+      "input_native_contact_state_sha256": "1dc86e8db0298efbf0e08147dd696a37d38d6d3c64d4b37b0d6a4719235be19a",
+      "map": 21,
+      "motion_initializations": 1,
+      "native47": 12,
+      "native4a": 1,
+      "native_BGM_calls": 0,
+      "new86_requests": 0,
+      "nmi": 13,
+      "normal_A_acknowledgments": 1,
+      "oam_clears": 1,
+      "ordinary_A_pulses": 1,
+      "original_audio_cache": 28431,
+      "original_audio_pair": 28431,
+      "outward_calls": 1,
+      "player_coordinate_writes": 1,
+      "record_loads": 1,
+      "result": "PASS_CONTINUOUS_RETURN_VISUAL_REVIEW_PENDING",
+      "rti": 13,
+      "runtime_side": "west",
+      "same_candidate": true,
+      "scope": 0,
+      "setup_game_writes": 0,
+      "source_rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "sweeps": 13,
+      "target_rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "terminal_phase": "exit",
+      "total_frames": 927,
+      "visual_review": "pending",
+      "wait_advanced": true
+    },
+    "result_identity": {
+      "bytes": 1142,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/result.json",
+      "sha256": "66527f1a73fef369ae2aec80d3bba0159cc7f7afa54af6dfe01174693c3cbf86"
+    },
+    "retained_images": [
+      {
+        "bytes": 5723,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/birds_first_transfer.png",
+        "sha256": "944853e71ef4e979f6c4835bd95f145dd83e7776bb12f972b0d55ceaece63705"
+      },
+      {
+        "bytes": 5314,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/recovery_dialogue.png",
+        "sha256": "436f9c406949b29496da315f53d8cb675581acb45f1773b20917b66e99e484f2"
+      },
+      {
+        "bytes": 5566,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/actor_ready.png",
+        "sha256": "d5ce6f2fb55c1a3cdf63c8bead65a134893b52783ddcc1c2177e4bd1cbc0c295"
+      },
+      {
+        "bytes": 5669,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/later_dialogue.png",
+        "sha256": "5482ae8998ec1225a90a3f264acdad590002ffabc286da7a63417e66608d1c1e"
+      },
+      {
+        "bytes": 4603,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/final.png",
+        "sha256": "13ea95bfd2415641ed46d92f70dbc53f64ad519e8c126bc8a6efa119fd08ecef"
+      }
+    ],
+    "runtime": {
+      "bytes": 2216,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port/runtime.json",
+      "sha256": "44f683c29a695295412b482db37649422a7712270ff6d4213d0bcfa0fe07bfae"
+    },
+    "runtime_artifact_count": 24,
+    "runtime_artifact_manifest_sha256": "54d0e8841a4f6c522510178fafbdf69919a0e67ce9c776871adedf57ce48649c",
+    "scope": "One continuous west-side strengthened prepared-input trajectory. No four-direction or ordinary-strength coverage claim.",
+    "segment": "12_recovery_port",
+    "selected_native_trace_rows": [
+      "0\t0\tACTUAL_SAME_CANDIDATE_NATIVE_CONTACT\t01:C0D6\tSP=1F14\txy=301E\tmap=80F4\tBF=00\tB8B9=20",
+      "0\t0\tCURRENT_OUTER_NATIVE_DELEGATION\t00:980C\tSP=1F11\txy=301E\tmap=80F4\tBF=00\tB8B9=20",
+      "516\t480\tNINE_HIDDEN_EMPTY_BEFORE_GRANT\t21:D843\tSP=1F06\txy=301C\tmap=80F4\tBF=03\tB8B9=20",
+      "516\t480\tGRANT_BEGIN\t21:D9E8\tSP=1F06\txy=301C\tmap=80F4\tBF=03\tB8B9=20",
+      "516\t480\tCONTINUOUS_PREFIX_HANDOFF\t00:A0A5\tSP=1F0D\txy=301C\tmap=80F4\tBF=03\tB8B9=20",
+      "15\t0\tONE_NATIVE_A_PULSE_BEGIN\t00:893F\tSP=1EF6\thero=301C\tactor06=3028/41/18/42\tmap=80F4\tslot=22:CB1E/CBA7",
+      "15\t0\tRETURN_NATIVE12_ACK_HELD\t00:DD16\tSP=1F05\thero=301C\tactor06=3028/41/18/42\tmap=80F4\tslot=22:CB1E/CBA7",
+      "15\t0\tNATIVE12_ADVANCED_TO_CLOSE\t00:A0A5\tSP=1F0D\thero=301C\tactor06=3028/41/18/42\tmap=80F4\tslot=22:CB1F/CBA7",
+      "313\t13\tORIGINAL_HARBOR_RECORD_CONDITIONS\t01:CF0D\tSP=1EFB\thero=4E42\tactor06=301E/05/06/14\tmap=0015\tslot=22:CB9E/CBA7",
+      "313\t13\tORIGINAL_HARBOR_RECORDS_LOADED\t01:BCDE\tSP=1EFD\thero=4E42\tactor06=4843/00/11/12\tmap=0015\tslot=22:CB9E/CBA7",
+      "411\t13\tPASS_CONTINUOUS_RETURN_VISUAL_REVIEW_PENDING\t01:C0DA\tSP=1F14\thero=4E42\tactor06=4843/80/11/12\tmap=0015\tslot=1A:E04E/E04F"
+    ],
+    "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/12_recovery_port",
+    "source_identities": [
+      {
+        "bytes": 19338,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/source/prepare_recovery.py",
+        "sha256": "89c574c9f1057afc4e7227f02f1df1c911d0839f231d5b38fd5048564423881e"
+      },
+      {
+        "bytes": 36427,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/source/observe_recovery.lua",
+        "sha256": "192b183f7fe4c200d4e3a88c1507052932fe86a1c36ee3b6c7beaab0bdb9fd60"
+      },
+      {
+        "bytes": 4021,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/source/prepared_source.json",
+        "sha256": "d9118c0a4f6108eb406fb2c025bbdcbdcde6b657e23b783be0829265453f0613"
+      }
+    ],
+    "timeout": false,
+    "transfer_events": {
+      "1": {
+        "actor": 7,
+        "frame": 104,
+        "update": 68
+      },
+      "2": {
+        "actor": 8,
+        "frame": 136,
+        "update": 100
+      },
+      "3": {
+        "actor": 11,
+        "frame": 196,
+        "update": 160
+      },
+      "4": {
+        "actor": 10,
+        "frame": 233,
+        "update": 197
+      },
+      "5": {
+        "actor": 9,
+        "frame": 265,
+        "update": 229
+      },
+      "6": {
+        "actor": 12,
+        "frame": 308,
+        "update": 272
+      },
+      "7": {
+        "actor": 13,
+        "frame": 340,
+        "update": 304
+      },
+      "8": {
+        "actor": 14,
+        "frame": 408,
+        "update": 372
+      },
+      "9": {
+        "actor": 15,
+        "frame": 433,
+        "update": 397
+      }
+    },
+    "visual_review": {
+      "human_Mesen_final_acceptance": false,
+      "parent_agent_inspected": [
+        "birds_first_transfer.png",
+        "recovery_dialogue.png",
+        "later_dialogue.png",
+        "final.png"
+      ],
+      "parent_reported_later_dialogue": "わしのエメラルドをかえせ！！",
+      "runtime_label_unchanged": "pending"
+    }
+  },
+  "retained_failures": {
+    "acceptance_failure": {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 1,
+        "B8B9_hex": "10",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": false,
+        "context_and_legacy66_zero": false,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 116625,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/failure.mss",
+        "sha256": "58ae9c541a6285d8a2f009576f3e4ec1b977af8800656d4366ecde1d90dc629a"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/failure.ram",
+        "sha256": "977086bfe084981e351ecf69dccf7f34788a34b32af0939f119d1429ae8a3b51"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 9777,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/job.lua",
+          "sha256": "399f26c11d33fb2483cc75dc4eb9c8826c8b9383b993126a4fd9ae1e9c112dd3"
+        },
+        "observer": {
+          "bytes": 25220,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/observer.lua",
+          "sha256": "5eebe8bfdbf4a2ea057884eb6bd35e078b0bc2a7f85e08db82823e6b22f5bbee"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/final.ram",
+          "sha256": "e5fdbf14532b7400fe8de05ba1e543145e4bcb3c6e08f7f22ef56f6bfacc0b9e"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 117226,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/final.mss",
+          "sha256": "e776dca9b53361d2f33fad806d30bea280ce7159970396b049393c3f7d83ca45"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 9777,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/job.lua",
+          "sha256": "399f26c11d33fb2483cc75dc4eb9c8826c8b9383b993126a4fd9ae1e9c112dd3"
+        },
+        "observer": {
+          "bytes": 25220,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/observer.lua",
+          "sha256": "5eebe8bfdbf4a2ea057884eb6bd35e078b0bc2a7f85e08db82823e6b22f5bbee"
+        }
+      },
+      "preflight": {
+        "bytes": 10253,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/preflight.json",
+        "sha256": "5faee6a17874458ed01fe04cd0b4d4acac9dc2d1a797743b7b67fbb9c3412c3c"
+      },
+      "result": {
+        "case": "front",
+        "counts": {
+          "common15": 8,
+          "cue_driver": 1,
+          "cue_entries": 1,
+          "cue_returns": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "gate_entries": 1,
+          "glyph_render": 18,
+          "layout_handler": 1,
+          "layout_resumed": 1,
+          "loss_native12_release": 1,
+          "loss_zero_input_waits": 1,
+          "native12_nonzero_input": 1,
+          "non_target_gates": 9,
+          "npc_calls": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "proposals": 1,
+          "pulse_dark": 1,
+          "pulse_restored": 1,
+          "window_select": 1
+        },
+        "departure_updates": 344,
+        "detail": "drained actor 7",
+        "frames": 1375,
+        "ready_frame": 0,
+        "result": "FAIL",
+        "returned_frame": -1,
+        "waits": 2,
+        "wake_updates": 337,
+        "zero_input_waits": 4
+      },
+      "result_identity": {
+        "bytes": 595,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/result.json",
+        "sha256": "062d0b9725ef0f3997d6019f53e2945db73273a9e1ec528949372f77392425ee"
+      },
+      "runtime": {
+        "bytes": 4135,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance/runtime.json",
+        "sha256": "e2abf88753270ad7f6b79700a1a76722ef17dcf954511d43a84c5eb10f84fe71"
+      },
+      "runtime_artifact_count": 46,
+      "runtime_artifact_manifest_sha256": "cb6f4ae656074498e36e089bcd0aacc3509ae5580d1ab055cca2b95dc290bf56",
+      "segment": "01_acceptance",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance",
+      "timeout": false
+    },
+    "actual_actor_predicates_recomputed": [
+      {
+        "actor": 7,
+        "actual": [
+          0,
+          0,
+          0,
+          32896,
+          8
+        ],
+        "prior_pass": [
+          0,
+          0,
+          0,
+          32896,
+          8
+        ]
+      },
+      {
+        "actor": 8,
+        "actual": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ],
+        "prior_pass": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ]
+      },
+      {
+        "actor": 9,
+        "actual": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ],
+        "prior_pass": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ]
+      },
+      {
+        "actor": 10,
+        "actual": [
+          0,
+          0,
+          0,
+          32896,
+          8
+        ],
+        "prior_pass": [
+          0,
+          0,
+          0,
+          32896,
+          8
+        ]
+      },
+      {
+        "actor": 11,
+        "actual": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ],
+        "prior_pass": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ]
+      },
+      {
+        "actor": 12,
+        "actual": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ],
+        "prior_pass": [
+          0,
+          0,
+          0,
+          32896,
+          6
+        ]
+      }
+    ],
+    "classification": {
+      "bytes": 1851,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/acceptance_observer_failure_classification.json",
+      "sha256": "4159238f12e52f3bd1b97880732b9ffb3ac4d398176aeee646dcc6d43f331017"
+    },
+    "cold_prelaunch_static_guard": {
+      "identity": {
+        "bytes": 280,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/prelaunch_failure.json",
+        "sha256": "b187d6270863feb1392eab036f35b1bee865d705bf37b695cbccc835180b2b74"
+      },
+      "result": {
+        "cause": "Runner expects mode=\"load\" spelling; serializer emitted [\"mode\"]=\"load\"",
+        "correction": "Use exact existing validated cold-load job spelling; same config values",
+        "emulator_launched": false,
+        "error": "Cold LOAD only",
+        "status": "STATIC_RUNNER_GUARD"
+      }
+    },
+    "correction": "Lua numeric c.counts keys; unchanged observer, ROM, input state and RAM. Failed run remains retained.",
+    "weak_passing_capture": {
+      "bytes": 131072,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic/01_acceptance/all_hidden.ram",
+      "sha256": "edef46f6c2a7b189e39678eaf9d2bcc5577b3f3122082fdb5ce33d22f8de3631"
+    }
+  },
+  "same_candidate_from": "candidate_cold_load",
+  "schema": "unit10-compact-strengthened-magic-evidence-v1",
+  "scripts": [
+    {
+      "bytes": 2053,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/run_preparation.py",
+      "sha256": "8bd500ce431a6c96d79cf96dbf3826ea6fbac72cb6f295666ce732812d1e45b7"
+    },
+    {
+      "bytes": 1843,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/run_cold_load.py",
+      "sha256": "caac173ca7292369ff630b7fe0d188f603f08ca5bc57df4fdf7f8066257ef9aa"
+    },
+    {
+      "bytes": 1994,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/run_case.py",
+      "sha256": "2a9a993be41095972ffc26e90841d56a267b96b851ae524560a3b8347f3decdb"
+    },
+    {
+      "bytes": 3484,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_walk.py",
+      "sha256": "32f8ffa62a17ac0825753b5d7b233120de63d75e4723ecbd77988916153362ce"
+    },
+    {
+      "bytes": 1456,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/run_prefix.py",
+      "sha256": "1a76830cb9512e6983f806aec02f848d63b26410e67714727c6a43643516f9f1"
+    },
+    {
+      "bytes": 6713,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_battle.py",
+      "sha256": "d8d066f7fc63b2de7f7671263c38fe6c533d4e4a7f6f31927eb183b3791126ad"
+    },
+    {
+      "bytes": 4427,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_following.py",
+      "sha256": "12d5a2887e394e78cbad77353cef89b9c32fc9661faa676868032768c80398ee"
+    },
+    {
+      "bytes": 2544,
+      "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_boat_suffix.py",
+      "sha256": "6f32c72669af675bf9b7498d33e9a497a286be915d35d3b53d8a7753966324c3"
+    }
+  ],
+  "segments": [
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 1,
+        "B8B9_hex": "10",
+        "B9": 0,
+        "bag124_sha256": "c31bf48c45c76920d7cb17675478c43ad7db2df352c72271f00af10c67101cfd",
+        "bag_empty": false,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 115982,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/final.mss",
+        "sha256": "ab5d980bf26ffa37da9e2db415786a8cc040de6d6306f97c13bd4692afab4a96"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/final.ram",
+        "sha256": "4f8b152428e1e9b794af9f46064caaa4d88f218b5861640b93bbb7baf082dbde"
+      },
+      "inputs": {
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 663,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/job.lua",
+          "sha256": "23b9827e06fc4d6a673473d61b68ecc8e1e68979a4553ef964ab8ec7b5e7c2ed"
+        },
+        "observer": {
+          "bytes": 6856,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/observer.lua",
+          "sha256": "407a0e3c5f46d6fdd3b54657f322b9aabe05d6f65530e883a7d2c331fe4c7041"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.ram",
+          "sha256": "b29b33677a48f9e8f589a32ad1d3ed9bdcf88957f0c659c9cea5e79fa2a2aa91"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/probe.sfc",
+          "sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 110654,
+          "path": "/workspace/shared/rs1-natural-return-integrated/01_acceptance/setup.mss",
+          "sha256": "f18dc4e2c979da72c586db3e7d95753ec0699f5f7d6a27077c0eae586e9f7dbd"
+        }
+      },
+      "observer_review": {
+        "claim": "Exactly ten initial approved player WRAM writes, before preparation SAVE; no later observer writes.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "createSavestate",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "reset",
+          "setInput",
+          "stop",
+          "takeScreenshot",
+          "write"
+        ],
+        "job": {
+          "bytes": 663,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/job.lua",
+          "sha256": "23b9827e06fc4d6a673473d61b68ecc8e1e68979a4553ef964ab8ec7b5e7c2ed"
+        },
+        "observer": {
+          "bytes": 6856,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/observer.lua",
+          "sha256": "407a0e3c5f46d6fdd3b54657f322b9aabe05d6f65530e883a7d2c331fe4c7041"
+        }
+      },
+      "preflight": {
+        "bytes": 3007,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/preflight.json",
+        "sha256": "4f9596bb9c5e237550f1cb9a9a4c4a509044da64f4ae61a07cd16b2cae952939"
+      },
+      "result": {
+        "awards": 0,
+        "depth": 0,
+        "flagbyte": 16,
+        "frames": 730,
+        "loads": 6,
+        "mode": 0,
+        "reset_requested": false,
+        "save_returns": 1,
+        "saves": 1,
+        "scope": "0000",
+        "stores": 0,
+        "title_loads": 0
+      },
+      "result_identity": {
+        "bytes": 162,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/result.json",
+        "sha256": "fbc0f829c753364f5cd743599047043bb7a79cbaebffee2a9ca7f46043a2e985"
+      },
+      "runtime": {
+        "bytes": 8614,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/runtime.json",
+        "sha256": "119d6e266e82274f5f01e1f580005748bf5f98c68f93abecce52c09642da2587"
+      },
+      "runtime_artifact_count": 94,
+      "runtime_artifact_manifest_sha256": "1ddb598be9370c74f7fdb674a7db66ed197b023159cda79aba401fafccc3daa3",
+      "segment": "prepare_native_save",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 1,
+        "B8B9_hex": "10",
+        "B9": 0,
+        "bag124_sha256": "c31bf48c45c76920d7cb17675478c43ad7db2df352c72271f00af10c67101cfd",
+        "bag_empty": false,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 117226,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/final.mss",
+        "sha256": "e776dca9b53361d2f33fad806d30bea280ce7159970396b049393c3f7d83ca45"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/final.ram",
+        "sha256": "e5fdbf14532b7400fe8de05ba1e543145e4bcb3c6e08f7f22ef56f6bfacc0b9e"
+      },
+      "inputs": {
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 123,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/job.lua",
+          "sha256": "49aa7c55be06baf011b8a75d633566c2a3f9993a8dfecde4cfcf718602602924"
+        },
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "sram": {
+          "bytes": 8192,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/prepare_native_save/final.sram",
+          "sha256": "5002e7b6466dfcbcaeb23e4c2c5f0a157ed6f010e1a707bec94cfcd695db2baf"
+        }
+      },
+      "observer_review": {
+        "claim": "Legacy writer exists in source, but fixture/state branches disabled by exact load-only job; retained rows are native CPU observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "createSavestate",
+          "getAccessCounters",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "reset",
+          "setInput",
+          "stop",
+          "takeScreenshot",
+          "write"
+        ],
+        "job": {
+          "bytes": 123,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/job.lua",
+          "sha256": "49aa7c55be06baf011b8a75d633566c2a3f9993a8dfecde4cfcf718602602924"
+        },
+        "observer": {
+          "bytes": 10471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/observer.lua",
+          "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+        }
+      },
+      "preflight": {
+        "bytes": 1576,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/preflight.json",
+        "sha256": "c3e576309071cc6170375dbe1b17a33a387b33ffa86c8d624642ff937d38fc54"
+      },
+      "result": {
+        "B8B9": 16,
+        "counts": {
+          "LOAD": 4,
+          "MUSIC": 1,
+          "RESET": 1
+        },
+        "frames": 638,
+        "loads": 4,
+        "result": "COLD_LOAD_FIELD",
+        "scope": "0000"
+      },
+      "result_identity": {
+        "bytes": 117,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/result.json",
+        "sha256": "39c47de7bcc1b84dfed8e1dfe7d6c54ace92b3beec1ae220f0fac6be0c28eea4"
+      },
+      "runtime": {
+        "bytes": 1737,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/runtime.json",
+        "sha256": "60689e74b1421cf20f73237508ead85eaaa30162b17e98fb26ecdda3e7dfb32d"
+      },
+      "runtime_artifact_count": 19,
+      "runtime_artifact_manifest_sha256": "7c5af010452b388dff39dc86dcbaabda3ee0b6f2d3d9f1e0af902d1e61f3723a",
+      "segment": "candidate_cold_load",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4A75",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 116891,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/final.mss",
+        "sha256": "ddd662fcae1f5f84ed0920e38f1b234cb51f095e820d589cb135d1c65e5c3c20"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/final.ram",
+        "sha256": "98ffe4db92d9efbd3dec8128ef05d2630070b96aea885958790990fb7ad52147"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 9777,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/job.lua",
+          "sha256": "d0021a2163ebeb015d977316a6f1ff3beec41deb2903c46d4fded1d821ca03a1"
+        },
+        "observer": {
+          "bytes": 25220,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/observer.lua",
+          "sha256": "5eebe8bfdbf4a2ea057884eb6bd35e078b0bc2a7f85e08db82823e6b22f5bbee"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/final.ram",
+          "sha256": "e5fdbf14532b7400fe8de05ba1e543145e4bcb3c6e08f7f22ef56f6bfacc0b9e"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 117226,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/candidate_cold_load/final.mss",
+          "sha256": "e776dca9b53361d2f33fad806d30bea280ce7159970396b049393c3f7d83ca45"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 9777,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/job.lua",
+          "sha256": "d0021a2163ebeb015d977316a6f1ff3beec41deb2903c46d4fded1d821ca03a1"
+        },
+        "observer": {
+          "bytes": 25220,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/observer.lua",
+          "sha256": "5eebe8bfdbf4a2ea057884eb6bd35e078b0bc2a7f85e08db82823e6b22f5bbee"
+        }
+      },
+      "preflight": {
+        "bytes": 10559,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/preflight.json",
+        "sha256": "d6b9230763dac08621a8ccd5f624491306adefbf6bc906caab9236be5d7079b6"
+      },
+      "result": {
+        "case": "front",
+        "counts": {
+          "OUTER_RTL": 1,
+          "ROOT1A": 1,
+          "ROOT_CALLER": 1,
+          "ROOT_RTS": 1,
+          "b8_writes": 1,
+          "common15": 8,
+          "cue_driver": 1,
+          "cue_entries": 1,
+          "cue_returns": 1,
+          "departure_publications": 22,
+          "explicit_construct": 1,
+          "field_idle": 3,
+          "gate_entries": 1,
+          "glyph_render": 18,
+          "layout_handler": 1,
+          "layout_resumed": 1,
+          "loss_native12_release": 1,
+          "loss_zero_input_waits": 1,
+          "native12_nonzero_input": 1,
+          "non_target_gates": 10,
+          "npc_calls": 1,
+          "npc_returns": 1,
+          "op10": 2,
+          "op12": 1,
+          "op13": 1,
+          "op15": 1,
+          "proposals": 1,
+          "pulse_dark": 1,
+          "pulse_restored": 1,
+          "six_empty_positive": 1,
+          "window_select": 1
+        },
+        "departure_updates": 344,
+        "detail": "",
+        "frames": 1390,
+        "ready_frame": 0,
+        "result": "PASS_PREPARED_ENTRY_CASE",
+        "returned_frame": 1387,
+        "waits": 2,
+        "wake_updates": 337,
+        "zero_input_waits": 4
+      },
+      "result_identity": {
+        "bytes": 725,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/result.json",
+        "sha256": "dcc37c9d2bebbab396964ab3655ac1a28bb4d88886c6a03be5848e774582a610"
+      },
+      "runtime": {
+        "bytes": 4581,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/runtime.json",
+        "sha256": "9ce55879ca32b66608c9adad804b71f3b8e86d58d36bd34dfd5c3e304e629bf4"
+      },
+      "runtime_artifact_count": 51,
+      "runtime_artifact_manifest_sha256": "a1296e457991d66264000171f0f8dd55660c1acc1dcca815942c67764c9e3fea",
+      "segment": "01_acceptance_bound",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "4275",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 114956,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/final.mss",
+        "sha256": "76af684f65322703ab6c79cae8b4a964a6dde957f0fac054f651d6298be35723"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/final.ram",
+        "sha256": "0f36df2e67da33c6ac727daff66c1121b94168ab494e7852101f225e09da7328"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 893,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/job.lua",
+          "sha256": "4a466857686b13c104054dae68ec436c89443bdcc776b220ef4f7b9631683d96"
+        },
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/final.ram",
+          "sha256": "98ffe4db92d9efbd3dec8128ef05d2630070b96aea885958790990fb7ad52147"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 116891,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/01_acceptance_bound/final.mss",
+          "sha256": "ddd662fcae1f5f84ed0920e38f1b234cb51f095e820d589cb135d1c65e5c3c20"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 893,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/job.lua",
+          "sha256": "4a466857686b13c104054dae68ec436c89443bdcc776b220ef4f7b9631683d96"
+        },
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        }
+      },
+      "preflight": {
+        "bytes": 2071,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/preflight.json",
+        "sha256": "5bf19c0fa38f669044c49c75772579b3fe6263b86779d6b3c030b0080174aa3d"
+      },
+      "result": {
+        "completed_waypoints": 8,
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 155,
+        "position": 17013,
+        "restore_cpu": {
+          "a": 16,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 34,
+          "sp": 7967,
+          "x": 0,
+          "y": 69
+        },
+        "result": "PASS_SEGMENT",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 259,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/result.json",
+        "sha256": "7661bbd0dfe762e1eaea3021143956aa2b2e7bb8ed1fdaa81c1f1f90cfbf3d3c"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/runtime.json",
+        "sha256": "7898776b471277f3aebd75b5148ab6bb6020f2a7391b5615c22078b24e49215d"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "5b832d4dc51cef3ee1dec02e32b9a77dc4c3919bc75bf511dc2e9554e56a4089",
+      "segment": "02_upper_tunnel",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "437B",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 114873,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/final.mss",
+        "sha256": "b37c6431e3eeca9f637c365a16f87e721b83b7d99433df10c9baa0dfc145810a"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/final.ram",
+        "sha256": "469ddd0ccbc33ba5a1056b37c8783963c8a01bca10d5efe46cea2def80c44854"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 889,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/job.lua",
+          "sha256": "1f71e85a3ba9c1d799b68f9d26db6e0787e3ad0e547afd330ef37f598baeffbc"
+        },
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/final.ram",
+          "sha256": "0f36df2e67da33c6ac727daff66c1121b94168ab494e7852101f225e09da7328"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 114956,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/02_upper_tunnel/final.mss",
+          "sha256": "76af684f65322703ab6c79cae8b4a964a6dde957f0fac054f651d6298be35723"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 889,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/job.lua",
+          "sha256": "1f71e85a3ba9c1d799b68f9d26db6e0787e3ad0e547afd330ef37f598baeffbc"
+        },
+        "observer": {
+          "bytes": 10461,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/observer.lua",
+          "sha256": "17fad68f2f970b61203943cdce6430912253cbfb7e48f67852bc7cf09a6605c6"
+        }
+      },
+      "preflight": {
+        "bytes": 2036,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/preflight.json",
+        "sha256": "94ea17161b88a38c24ad7402103ec7076139ae504e13520ae61701595b7e0da1"
+      },
+      "result": {
+        "completed_waypoints": 7,
+        "detail": "All planned waypoints reached using ordinary controller inputs",
+        "frames": 135,
+        "position": 17275,
+        "restore_cpu": {
+          "a": 16,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 35,
+          "sp": 7967,
+          "x": 0,
+          "y": 99
+        },
+        "result": "PASS_SEGMENT",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 259,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/result.json",
+        "sha256": "321258fce665ffe00ac87178e66d810b9269428eba1198fbba28f14298787eb2"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/runtime.json",
+        "sha256": "4479cf7c51fe2f0b1b3e89199eed247838afff1fad96c6b41adf4c1720037475"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "123cde87271d9ec9996027918090d0061685e41f9e6bf88a24e46d651d2e0fc4",
+      "segment": "03_east_bend",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "10F9",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "707B",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 113053,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/final.mss",
+        "sha256": "2051e742d39ca924676a4230355ff9baa0533d22decae992bdd7a4bf1c44f282"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/final.ram",
+        "sha256": "10c41ac7c8cbd2336b755eeca61be58032ec730769734457de51978572faf858"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 977,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/job.lua",
+          "sha256": "b1a5bcbf8988136d8ffbca184dc2523edeff7761fefa95587be8902f29a86fcd"
+        },
+        "observer": {
+          "bytes": 11084,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/observer.lua",
+          "sha256": "8a12fa0efd93f515e842747e9de34df0dc1113a9db3639a382090a2bf6a67f93"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/final.ram",
+          "sha256": "469ddd0ccbc33ba5a1056b37c8783963c8a01bca10d5efe46cea2def80c44854"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 114873,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/03_east_bend/final.mss",
+          "sha256": "b37c6431e3eeca9f637c365a16f87e721b83b7d99433df10c9baa0dfc145810a"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 977,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/job.lua",
+          "sha256": "b1a5bcbf8988136d8ffbca184dc2523edeff7761fefa95587be8902f29a86fcd"
+        },
+        "observer": {
+          "bytes": 11084,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/observer.lua",
+          "sha256": "8a12fa0efd93f515e842747e9de34df0dc1113a9db3639a382090a2bf6a67f93"
+        }
+      },
+      "preflight": {
+        "bytes": 1960,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/preflight.json",
+        "sha256": "e78e79035784de24f131a525f03d2f9204b59175d7315cd805d900dc78dcf22a"
+      },
+      "result": {
+        "completed_waypoints": 0,
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 193,
+        "position": 28795,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 33928,
+          "ps": 36,
+          "sp": 7950,
+          "x": 248,
+          "y": 32
+        },
+        "result": "STOP_NATIVE_PENDING",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 262,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/result.json",
+        "sha256": "1d459185f15498fe3f6fcb3d3731185b493faffb482e356bd561ed35bf2337be"
+      },
+      "runtime": {
+        "bytes": 1467,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/runtime.json",
+        "sha256": "d0d164f2cb27316aa1b65c5aa102c18582ef214c60abf6f4147a1cd21061aac4"
+      },
+      "runtime_artifact_count": 16,
+      "runtime_artifact_manifest_sha256": "481dfcec224ca64ae02d2e8fc88a0fbb1d03906663d52e30f3905543939ca559",
+      "segment": "04_native_slide",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "252E",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 126698,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/final.mss",
+        "sha256": "4988f900f9a62b0d44cb0c49263b606bdfd96ae02dc248b219b746e63428295d"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/final.ram",
+        "sha256": "ac81ade9257e19f8f2ae129766d700429ebfb13b8b05862661c5977ac2a3c462"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 1042,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/job.lua",
+          "sha256": "56a27e99679809b68d33495051b467adfa189a51552d14ca5cf235847db74969"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/final.ram",
+          "sha256": "10c41ac7c8cbd2336b755eeca61be58032ec730769734457de51978572faf858"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 113053,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/04_native_slide/final.mss",
+          "sha256": "2051e742d39ca924676a4230355ff9baa0533d22decae992bdd7a4bf1c44f282"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 1042,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/job.lua",
+          "sha256": "56a27e99679809b68d33495051b467adfa189a51552d14ca5cf235847db74969"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        }
+      },
+      "preflight": {
+        "bytes": 1967,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/preflight.json",
+        "sha256": "987b9e90c60c9d4b885df194e48f87c3a7b687c79bbc12a0212b1d4ecbb14ec8"
+      },
+      "result": {
+        "completed_waypoints": 0,
+        "detail": "Post-transition native field remained stationary and idle for required frames; inspect next route",
+        "frames": 81,
+        "position": 9518,
+        "restore_cpu": {
+          "a": 16400,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 34,
+          "sp": 7967,
+          "x": 0,
+          "y": 44
+        },
+        "result": "STOP_FIELD_TRANSITION_SETTLED",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 312,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/result.json",
+        "sha256": "ad814d82c16e2f129ab18576135f0b65529854a0fae33196195b676b439b1668"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/runtime.json",
+        "sha256": "984966f5d8cdd9c8f9cdbefc74e5c574a434fbca85f2beeafed4ed8129993953"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "bf0befd1e3d18cc7f76a01ca966f14746d4d9358057a7c32345dc701d77e4531",
+      "segment": "05_exit_drain",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2031",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 132576,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/final.mss",
+        "sha256": "128509945466f50d190a0cd843442d705023f0b85a73737e4503a4485ba67644"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/final.ram",
+        "sha256": "61542c7631b4716501550a0368fb5d62d8c06797570285c910c1b09f499dbc86"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 947,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/job.lua",
+          "sha256": "0c1bf1cdb9673e0bb5ec3e25b3ed45e91637b6741dc4b01cc412a88e65eac0f9"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/final.ram",
+          "sha256": "ac81ade9257e19f8f2ae129766d700429ebfb13b8b05862661c5977ac2a3c462"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 126698,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/05_exit_drain/final.mss",
+          "sha256": "4988f900f9a62b0d44cb0c49263b606bdfd96ae02dc248b219b746e63428295d"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 947,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/job.lua",
+          "sha256": "0c1bf1cdb9673e0bb5ec3e25b3ed45e91637b6741dc4b01cc412a88e65eac0f9"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        }
+      },
+      "preflight": {
+        "bytes": 2053,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/preflight.json",
+        "sha256": "e36094d7a9254ca732b7509534438435181df82b23c65cd7836459d7be54a336"
+      },
+      "result": {
+        "completed_waypoints": 7,
+        "detail": "Post-transition native field remained stationary and idle for required frames; inspect next route",
+        "frames": 155,
+        "position": 8241,
+        "restore_cpu": {
+          "a": 16,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 34,
+          "sp": 7967,
+          "x": 0,
+          "y": 51
+        },
+        "result": "STOP_FIELD_TRANSITION_SETTLED",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 310,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/result.json",
+        "sha256": "e1ca7628b014ea52053a6e526d9a11554bd04cfdebc940143244476ed168efaa"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/runtime.json",
+        "sha256": "c7f97401f0622b3644a486304910c318c68749e93e3a838810ae7bd9749dd1a1"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "8e3f4f8fb8bb62311f2f3f33ed8fbc21e650f4229c9738199f63d3101c5e0816",
+      "segment": "06_stairs_surface",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 50,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2C21",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 131896,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/final.mss",
+        "sha256": "22ff46b915d08704272ba1b5f9e27c040b6c1fdd804fa251bf5199e98fb8ad1f"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/final.ram",
+        "sha256": "2296f3170ea9e3573c532fbd1972b5f497d0ae0d355bc0d4170f2681db12e778"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 1279,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/job.lua",
+          "sha256": "7674cefe654329516f04bdf6784fe10de637e5c2e58b66ebc301dfa6d4c30fe2"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/final.ram",
+          "sha256": "61542c7631b4716501550a0368fb5d62d8c06797570285c910c1b09f499dbc86"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 132576,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/06_stairs_surface/final.mss",
+          "sha256": "128509945466f50d190a0cd843442d705023f0b85a73737e4503a4485ba67644"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 1279,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/job.lua",
+          "sha256": "7674cefe654329516f04bdf6784fe10de637e5c2e58b66ebc301dfa6d4c30fe2"
+        },
+        "observer": {
+          "bytes": 10610,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/observer.lua",
+          "sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5"
+        }
+      },
+      "preflight": {
+        "bytes": 2380,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/preflight.json",
+        "sha256": "0faf39aeea570db9debb3ea3a45135fd6cb3ee51707590b8f7b8efdf50b45777"
+      },
+      "result": {
+        "completed_waypoints": 31,
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 604,
+        "position": 11297,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 35131,
+          "ps": 32,
+          "sp": 7954,
+          "x": 245,
+          "y": 32
+        },
+        "result": "STOP_NATIVE_PENDING",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 263,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/result.json",
+        "sha256": "650e52052c8527eb43f7d4bb35338c5db912816f071ce71bdef24222fff1c659"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/runtime.json",
+        "sha256": "ab88b3be2a19f3e517de147ad1b38b9a8a57cdc37fa427b8d2304fec4eb5bba5"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "4a47dd8b0c9e3706bf32de171c6ae878a07793e678356d727b76b05bf3c7f4c6",
+      "segment": "07_shore_approach",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 51,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2C21",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 130736,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/final.mss",
+        "sha256": "df1ab56fa7c1d99ef234fb7e64c9738e3edb2bc32496169870b729190a51abfa"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/final.ram",
+        "sha256": "f6c16cddfed302aa63ecf76ef3ae9709655bba0bb87f0d9addc0e699635e31ff"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 641,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/job.lua",
+          "sha256": "2ba837927cfa2bb3c61fe8c07b490a281c1e558068048311f70989ca70c9dc40"
+        },
+        "observer": {
+          "bytes": 12295,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/observer.lua",
+          "sha256": "2a6eae052a5be1d1e208ac433e56515ce7281784a1231de18c9a0cdae0d90e3b"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/final.ram",
+          "sha256": "2296f3170ea9e3573c532fbd1972b5f497d0ae0d355bc0d4170f2681db12e778"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 131896,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/07_shore_approach/final.mss",
+          "sha256": "22ff46b915d08704272ba1b5f9e27c040b6c1fdd804fa251bf5199e98fb8ad1f"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 641,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/job.lua",
+          "sha256": "2ba837927cfa2bb3c61fe8c07b490a281c1e558068048311f70989ca70c9dc40"
+        },
+        "observer": {
+          "bytes": 12295,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/observer.lua",
+          "sha256": "2a6eae052a5be1d1e208ac433e56515ce7281784a1231de18c9a0cdae0d90e3b"
+        }
+      },
+      "preflight": {
+        "bytes": 2342,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/preflight.json",
+        "sha256": "0fb005dab72fba32d0b46fe56b4102de6a97bd0c56198c6bf244e99cf8c766af"
+      },
+      "result": {
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "battle_count": 51,
+        "battle_entries": 1,
+        "battle_result_word": 256,
+        "cleanup_calls": 0,
+        "cursor_word": 65,
+        "detail": "known menu did not reach weapon after at most two isolated rightpulses",
+        "enemy0D_flag": 1,
+        "enemy0_hp": 65,
+        "frames": 202,
+        "gold": 105,
+        "hero_hp": 999,
+        "hero_state_word": 0,
+        "native_basic_attacks": 0,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 33928,
+          "ps": 36,
+          "sp": 7893,
+          "x": 244,
+          "y": 7200
+        },
+        "result": "STOP_GUARD",
+        "setup_writes": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "result_identity": {
+        "bytes": 725,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/result.json",
+        "sha256": "73cbd09488f98ec36f39dd2d85105a89b77be964b6be5456c83ec7dc284d44eb"
+      },
+      "runtime": {
+        "bytes": 1282,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/runtime.json",
+        "sha256": "f545be850502e216cdb3cef69edd358ccc323a6a6b19165e39cf7c1567828d17"
+      },
+      "runtime_artifact_count": 14,
+      "runtime_artifact_manifest_sha256": "e813c325400bc49db00ef10345966cfe38463b22fc698b66601a6a907f1bf9bc",
+      "segment": "08_native_battle",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 51,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 105,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2C21",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 128917,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/final.mss",
+        "sha256": "e956473827808e9723c5d409d3469038a7d87d0fbbc03d3817d9ff58156ce1e4"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/final.ram",
+        "sha256": "828bd1351519e3bdba5028c6eaac4ead8d1549a9845dfa216a80c6776b9c6607"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 567,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/job.lua",
+          "sha256": "02237c18802f645b80df8c83430505ee3d2157223250ea38e221a8cfa951f5f2"
+        },
+        "observer": {
+          "bytes": 10723,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/observer.lua",
+          "sha256": "84c933ac313549b2b30881458f648265489e93904ff6f9636c11d3d56e2ada5d"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/final.ram",
+          "sha256": "f6c16cddfed302aa63ecf76ef3ae9709655bba0bb87f0d9addc0e699635e31ff"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 130736,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/08_native_battle/final.mss",
+          "sha256": "df1ab56fa7c1d99ef234fb7e64c9738e3edb2bc32496169870b729190a51abfa"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 567,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/job.lua",
+          "sha256": "02237c18802f645b80df8c83430505ee3d2157223250ea38e221a8cfa951f5f2"
+        },
+        "observer": {
+          "bytes": 10723,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/observer.lua",
+          "sha256": "84c933ac313549b2b30881458f648265489e93904ff6f9636c11d3d56e2ada5d"
+        }
+      },
+      "preflight": {
+        "bytes": 2318,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/preflight.json",
+        "sha256": "12fd25843acb57d72b4f6463b5a11b9ee072c05f741a593d83793fb14c6d67ea"
+      },
+      "result": {
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "battle_count": 51,
+        "battle_entries": 0,
+        "battle_result_word": 1,
+        "cleanup_calls": 0,
+        "cursor_word": 65,
+        "detail": "Native victory established; capture actual result text before acknowledgement",
+        "enemy0D_flag": 1,
+        "enemy0_hp": 0,
+        "frames": 567,
+        "gold": 105,
+        "hero_hp": 999,
+        "hero_state_word": 0,
+        "native_basic_attacks": 1,
+        "restore_cpu": {
+          "a": 1,
+          "d": 4608,
+          "dbr": 0,
+          "k": 0,
+          "pc": 35134,
+          "ps": 32,
+          "sp": 7905,
+          "x": 242,
+          "y": 7200
+        },
+        "result": "STOP_NATIVE_VICTORY_RESULT_TEXT",
+        "setup_writes": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "result_identity": {
+        "bytes": 750,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/result.json",
+        "sha256": "c0b172e4846d552c4c7a6c5d9da509a15572973bc2c40fd78106e896f9ee9a43"
+      },
+      "runtime": {
+        "bytes": 1798,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/runtime.json",
+        "sha256": "5bf4ccc34e9716df4330e6b02e9dc1dd996451102387bc85ab8061e6d8916075"
+      },
+      "runtime_artifact_count": 20,
+      "runtime_artifact_manifest_sha256": "96dcea4fd2ddd401786b34b3e7e687e0d435817c3fb3d1dbd2b3a3c54d4ef928",
+      "segment": "09_basic_attack",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 51,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 118,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "2C21",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 136471,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/final.mss",
+        "sha256": "b52b437269c2e6fbb15fd549b85edfe3aabba7b9a75f5747e7595ecd6953edcc"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/final.ram",
+        "sha256": "54fb241149a3db09033417957e440d1aedbae0b16159b2d6939ca8025ae0b8f8"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 536,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/job.lua",
+          "sha256": "68a9e8d599366a1596b9b0f8568718148ba91e896bdf5c7267a73dc4d35db359"
+        },
+        "observer": {
+          "bytes": 8453,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/observer.lua",
+          "sha256": "f51198c1ca27fd96cc720aff44238d7b62f84106a0294252a3a06a99025b58a2"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/final.ram",
+          "sha256": "828bd1351519e3bdba5028c6eaac4ead8d1549a9845dfa216a80c6776b9c6607"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 128917,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/09_basic_attack/final.mss",
+          "sha256": "e956473827808e9723c5d409d3469038a7d87d0fbbc03d3817d9ff58156ce1e4"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 536,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/job.lua",
+          "sha256": "68a9e8d599366a1596b9b0f8568718148ba91e896bdf5c7267a73dc4d35db359"
+        },
+        "observer": {
+          "bytes": 8453,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/observer.lua",
+          "sha256": "f51198c1ca27fd96cc720aff44238d7b62f84106a0294252a3a06a99025b58a2"
+        }
+      },
+      "preflight": {
+        "bytes": 2149,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/preflight.json",
+        "sha256": "a8e3c177db925a170cc393e2f06e5910d24b3267f58954e06d10b7133b834a1a"
+      },
+      "result": {
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "battle_count": 51,
+        "battle_entries": 0,
+        "battle_result_word": 1,
+        "cleanup_calls": 1,
+        "cursor_word": 65,
+        "detail": "Previously observed native basic victory; one result-text confirmation, original cleanup and first stable field plus2frames",
+        "enemy0A_flag": 1,
+        "enemy0_hp": 0,
+        "frames": 89,
+        "gold": 118,
+        "hero_hp": 999,
+        "hero_state_word": 0,
+        "native_basic_attacks": 0,
+        "restore_cpu": {
+          "a": 16400,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 32974,
+          "ps": 34,
+          "sp": 7967,
+          "x": 0,
+          "y": 40
+        },
+        "result": "PASS_NATIVE_VICTORY_REWARD_FIELD",
+        "setup_writes": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "result_identity": {
+        "bytes": 796,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/result.json",
+        "sha256": "33ceb2bd5b83eb7107be73457619d1f8ebb56e8f25747ea699d4d7901ba432a5"
+      },
+      "runtime": {
+        "bytes": 1282,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/runtime.json",
+        "sha256": "91a81a1cd28abb41c2dc39cf775aefc0a603d5848f3bd012586c80afb0f00c64"
+      },
+      "runtime_artifact_count": 14,
+      "runtime_artifact_manifest_sha256": "a0fdeb55ae350dcf63eaf7cd4b09b9dd361050ca664ce54ed3ffcd3ed4f411e3",
+      "segment": "10_reward",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward",
+      "timeout": false
+    },
+    {
+      "all_recorded_artifact_hashes_verified": true,
+      "diagnostics": 0,
+      "endpoint": {
+        "B8": 2,
+        "B8B9_hex": "20",
+        "B9": 0,
+        "bag124_sha256": "49400dd2502410d5b6c7222a4261c8dbfa17c8b96b1faf91df4f586761841d76",
+        "bag_empty": true,
+        "battle_count": 51,
+        "boat6_hex": "e5061d3010ed",
+        "context18_zero": true,
+        "context_and_legacy66_zero": true,
+        "depth": 0,
+        "equipment30_sha256": "8bb06aba53243af3484ff1d2d316a3f1cda0e11ee3ba8b1ed06abe36a485f77e",
+        "field_hp": 999,
+        "field_max_hp": 999,
+        "four_stats": [
+          99,
+          99,
+          99,
+          99
+        ],
+        "gold": 118,
+        "map_word_hex": "80F4",
+        "mode": 0,
+        "party_count": 1,
+        "position_word_hex": "301E",
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "exit_code": 0,
+      "final_mss": {
+        "bytes": 137051,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/final.mss",
+        "sha256": "1dc86e8db0298efbf0e08147dd696a37d38d6d3c64d4b37b0d6a4719235be19a"
+      },
+      "final_ram": {
+        "bytes": 131072,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/final.ram",
+        "sha256": "ae611c3439fe472fc4c59bfb0292c744d9de2164d741300b94954b8f1b021b51"
+      },
+      "inputs": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "core": {
+          "bytes": 61865984,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/MesenCore.so",
+          "sha256": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7"
+        },
+        "job": {
+          "bytes": 904,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/job.lua",
+          "sha256": "2373ebddbda346f722d079c7f4d62cf81703eca10cd8e9157d5df2bc44857d18"
+        },
+        "observer": {
+          "bytes": 11681,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/observer.lua",
+          "sha256": "2c5f2847997b687fb77cb0cd465b686b7d311a9a9051b32749f562d686065824"
+        },
+        "ram": {
+          "bytes": 131072,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/final.ram",
+          "sha256": "54fb241149a3db09033417957e440d1aedbae0b16159b2d6939ca8025ae0b8f8"
+        },
+        "rom": {
+          "bytes": 2097152,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-sheryl/build-v4/candidate.sfc",
+          "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+        },
+        "runner": {
+          "bytes": 23544,
+          "path": "/workspace/shared/rs1-private-continuation/RS1_PRIVATE_HANDOFF_DOTS_2026-10-04/runtime/mesen_sfc_input_runner",
+          "sha256": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+        },
+        "state": {
+          "bytes": 136471,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/10_reward/final.mss",
+          "sha256": "b52b437269c2e6fbb15fd549b85edfe3aabba7b9a75f5747e7595ecd6953edcc"
+        }
+      },
+      "observer_review": {
+        "capture": {
+          "bytes": 800,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/capture.lua",
+          "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+        },
+        "claim": "Pinned observer has no RAM/ROM/CPU write API; exact state restore followed by ordinary input and observations.",
+        "emulator_API_calls": [
+          "addEventCallback",
+          "addMemoryCallback",
+          "getState",
+          "loadSavestate",
+          "read",
+          "removeMemoryCallback",
+          "setInput"
+        ],
+        "job": {
+          "bytes": 904,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/job.lua",
+          "sha256": "2373ebddbda346f722d079c7f4d62cf81703eca10cd8e9157d5df2bc44857d18"
+        },
+        "observer": {
+          "bytes": 11681,
+          "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/observer.lua",
+          "sha256": "2c5f2847997b687fb77cb0cd465b686b7d311a9a9051b32749f562d686065824"
+        }
+      },
+      "preflight": {
+        "bytes": 2114,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/preflight.json",
+        "sha256": "e9f18949ad54b7d22c4edd31502d7a2da534b1dfd87eaf9e54e3e0daca2f9cd8"
+      },
+      "result": {
+        "completed_waypoints": 7,
+        "detail": "Genuine native 01:C0D6/X0072, before prototype return lookup/body; no further input",
+        "frames": 153,
+        "position": 12318,
+        "restore_cpu": {
+          "a": 3,
+          "d": 6144,
+          "dbr": 1,
+          "k": 1,
+          "pc": 49366,
+          "ps": 32,
+          "sp": 7956,
+          "x": 114,
+          "y": 0
+        },
+        "result": "PASS_NATIVE_BOAT_NPC_CALL",
+        "setup_writes": 0
+      },
+      "result_identity": {
+        "bytes": 293,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/result.json",
+        "sha256": "2c5cb25cfd4df69107aa426c35388c6c455ff60c2f49e9f48dd7b2152ff2df0f"
+      },
+      "runtime": {
+        "bytes": 1371,
+        "path": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach/runtime.json",
+        "sha256": "48bd4ef784daa1119abe6ac14ebbb684bbdef8587d242412f5228cdb2c998433"
+      },
+      "runtime_artifact_count": 15,
+      "runtime_artifact_manifest_sha256": "c275ec5aa1993662093d106dfa53e50dbfe86d4ef8d523432e9f69276913a91e",
+      "segment": "11_boat_approach",
+      "source": "/workspace/scratch/879b949cdddc/rs1-unit10-magic-strengthened/11_boat_approach",
+      "timeout": false
+    }
+  ],
+  "status": "VERIFIED_ROUTE_STATE_EVIDENCE_WITH_SAVE_RUNTIME_DIAGNOSTICS"
+}

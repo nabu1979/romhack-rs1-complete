@@ -73,7 +73,7 @@ B8=0..3の既存save互換・B9独立・石/装備/船の保持、actual LOADと
 2. 結果と残リスクを見て**正式候補の採用**を判断する。未解決を受け入れるなら対象と影響範囲を具体的に記録する。重大な実行不具合を「既知差」として隠さない。
 3. ROMそのものはrepoへ公開しない。BPS等の配布物の生成/公開先と公開範囲は、その段階で明示指示を確認する。
 
-**現在の次の一手：工程2の単一source候補を用い、Magic承諾→通常帰路の前半、B8=0..3保存互換と非対象NPCの必要代表例を限定確認。Magicは武器のない初期partyで原版敵に接触した境界を保持し、継続入力の判断待ち。回収・帰港は未完了。末尾とUnit10 checkpointを参照。旧8075全件無害・正式採用/配布は未承認。**
+**現在：同一source候補のMagic承諾→通常戦闘→真正船接触→九石返却→原版港/B8=3を、本人承認の開始前強化入力で確認。帰港後SAVE/reset/実LOADの保存内容は保持されたが25,700診断は未説明。同一新SRAMの原版/候補cold LOADは双方0件。末尾の限定分類と未実行のmatched-reset対照案を参照。正式採用・配布は別判断。**
 
 ## 工程1の限定結果と残留判断（2026-10-06）
 
@@ -162,3 +162,17 @@ Sheryl正常起動・実LOADからの会話終了/depth0→scope0→private pend
 非対象NPCは互換性を先に証明した歴史的native入口から、原版/候補各5frames。5共通境界行のCPU/live stack・保護RAM一致。full WRAM差はpop済みstackの6byte/4byteだけでwriterを特定。1回のobserver命令cap失敗を保持し、固定境界観測へ局所修正後は両側診断0。通常会話全体やSRAM比較ではない。
 
 詳細・入力hash・失敗・診断・到達済み/未実行の区別は[Unit10 checkpoint末尾](../../checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)を正本とする。工程3の残り、上側接触や必要な中断/audioの未閉鎖範囲は既定PLANに従う。正式採用・配布の保留は変わらない。
+
+## 工程3/4の限定追記：承認済み強化入力での同一候補帰港（2026-10-06）
+
+本人は開始前だけの既存HP999/能力99/アイアンソード熟練度15の別入力による再走行を承認した（Slack1791263529.588589、質問1791262275.941279）。実際の変更は既存recipeと同じ10byteだけ。元の無強化連鎖は保持。自身のROMで通常SAVEした後、候補ed4365c6…を正常起動・実LOADし、以後のboat/座標/石/結果/RNG/敵HP変更やROM切替は0。
+
+同一候補13区間/5289framesでMagic承諾、6人退場、通常map帰路、原版敵への通常アイアンソード勝利、真正船接触、九石一回返却、後の人物/台詞、原版港map0015/hero4E42/B8B9=30/context0へ接続した。各区間診断0。帰港部分927frames、9回SE86 acceptance、inventory18write、九石各1、各効果後のaudio parameter/cache復元を確認。初期boat alignmentと強化入力の留保は維持し、通常能力の証明にはしない。
+
+初回承諾のLua key型誤り1375frame停止を保持し、jobだけの1回修正で再確認した。通常戦闘の2Right observer cap202frameも保持し、画面/VMが一致する既存の1Right helperでその同じstateからnative勝利へ続行した。失敗をPASSに書換えたり途中の値注入で通したりしていない。
+
+新portから通常SAVE→reset→実LOAD（1302frames）は九石/装備/能力/船/B8=3を保存しcontext0へ戻ったが、**25,700診断**を出した。同じ新SRAMを候補と原版で正常起動・実LOADした対照は各638frames/診断0、保存508byte等と港画像が一致。元port MSSの5frame sampleでは12readのwrite history0と原版同一命令を観測したが診断0。検出履歴/enable条件の差を示す限定材料であり、25,700全件の原因・無害性は未確定。旧16/8075の留保と分けて記録する。
+
+次に推奨する最小対照は、同一新SRAMから原版/候補の正常LOAD→通常SAVE→reset→実LOADを各1回、MSS復元なしで揃えるもの。保存・共通境界・選択readのPC/値/履歴を比較し、候補固有差/保存破損/1回のbounded上限で止める。この追加対照は未実行。全story/全Magic再演や過去25,700全件の遡及追跡を新たな条件にしない。
+
+残る採用材料は、この新診断の評価、変更したSheryl publish/consume/clear窓の限定NMI/IRQ・再入確認、上側接触の自然到達性または具体的留保、本人のMesen最終確認。Sherylの現probeと138opcode caseは割込み窓の到達/復帰を網羅した証拠ではない。既定PLANの小さい窓に対象を絞り、全IRQ matrixや任意RAM破壊耐性を追加しない。正式採用・stable昇格・配布は別判断。詳細は[Unit10 checkpoint](../../checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)と[限定証拠](../../research/evidence/UNIT10_STRENGTHENED_MAGIC_ROUTE_2026-10-06.json)を参照する。
