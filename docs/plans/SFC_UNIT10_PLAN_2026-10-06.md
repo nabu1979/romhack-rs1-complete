@@ -73,7 +73,7 @@ B8=0..3の既存save互換・B9独立・石/装備/船の保持、actual LOADと
 2. 結果と残リスクを見て**正式候補の採用**を判断する。未解決を受け入れるなら対象と影響範囲を具体的に記録する。重大な実行不具合を「既知差」として隠さない。
 3. ROMそのものはrepoへ公開しない。BPS等の配布物の生成/公開先と公開範囲は、その段階で明示指示を確認する。
 
-**現在の次の一手：工程2の棚卸し済み。末尾に記載した9/23 sourceの再取得とSheryl限定battle adapter案の判断から再開する。新build/runtimeは未実施。旧8075全件無害・正式採用/配布は未承認。**
+**現在の次の一手：工程2で単一source候補を再生成し、Sherylの局所変換を限定確認。末尾とUnit10 checkpointから、同一候補Magic経路および必要な保護/保存代表例へ進む。旧8075全件無害・正式採用/配布は未承認。**
 
 ## 工程1の限定結果と残留判断（2026-10-06）
 
@@ -134,3 +134,19 @@ Unit6の通常一段call・原版A154/A168 unwind、および§6の試験済みn
 承諾→root終了/scope0/depth0→pending→native startup、拒否/idle/対象外の非起動、caller不一致fallbackとABI、勝利/通常逃走/敗北reset、NPCと元位置復帰、Song30、実LOAD/中断、legacy実アクセス0を変更した経路で確認する。startup未成立・native早期return・古い勝利結果から報酬可能なら案は未成立として止める。原版C11Aの結果zero初期化があるだけで、全てのprivate復帰が有効startup/cleanupを通ると推定しない。変更する短い公開/消去windowのNMI/再入だけを対象とし、全matrixを再演しない。
 
 **再開条件：必要sourceを取得し、このSheryl限定の責務移動案を採るか判断する。現時点は提案のみで、契約変更・新adapter実装・runtimeは未実施。旧8075留保と正式採用/配布の別判断は維持する。**
+
+
+
+## 工程2：source回復とSheryl局所変換の限定結果（2026-10-06）
+
+本人のsource再添付と「シェリルとの会話について進めて」（Slack1791256685.251629、提案1791256404.931729）を受け、上記の同期battle案を限定実装した。[Unit10 checkpoint](../../checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)を現在の再開点とする。source待ち/設計判断待ちは解消。
+
+候補 `ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b` は原版SFC/WSC・採用SPC・sourceのみで2MiBへ再生成。独立build2回、最適化実行、公開folder構成がbyte一致、103非重複範囲/拡張35,972bytes/原版変更89bytes。旧backup依存を生成codeから外し、A184を原版へ復元。
+
+Sheryl正常起動・実LOADからの会話終了/depth0→scope0→private pending/startup、既存人工fixtureによる勝利一回E4/新会話/元の位置、通常逃走非報酬、自然敗北、pending/battle reset→再実LOAD、同候補state連結の再会話非重複を確認。新RAM0。138opcode caseと保存evidence1,614検査の限定結果を記録。
+
+正常private09経路と通常caller委譲を対象にし、途中pendingを人工破壊した任意RAM破壊耐性を新ACにしない。原版bit40早期skipは結果を0にし、reset/LOADはprivate continuationを破棄した。未到達のstartup異常を実行済みPASSへ変えず、現実の新経路があれば再評価する。
+
+留保：古いobserver本文/即時equipment captureの欠損、v3入力待ちFRAME_LIMIT、原版no-entry control、人工勝利、reset2例の16診断。他の主要v4走行は診断0だが、全初期化や全件無害ではない。旧8075・Magic上側等の留保も維持。
+
+次は同一候補Magicの通常boat生成/承諾→帰路→回収と、移行に接する必要な原版委譲・保存/中断代表例。まだ全工程PASS、stable昇格、正式採用・配布ではない。既存matrixの全面再演や自然story長時間踏破を追加要件にしない。

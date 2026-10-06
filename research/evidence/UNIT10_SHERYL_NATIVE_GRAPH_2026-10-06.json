@@ -1,0 +1,277 @@
+{
+  "status": "BOUNDED_STATIC_CONTROL_FLOW_PASS_WITH_EXPLICIT_RUNTIME_GAPS",
+  "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+  "graph": {
+    "states": 687,
+    "unique_pcs": 325,
+    "max_vm_stack_depth": 3,
+    "early_ends": [],
+    "mandatory_cleanup_call_sites": [
+      "1D:95BA"
+    ],
+    "opaque_native_calls": [
+      {
+        "call": "1D:8FB3",
+        "target": "02:8034"
+      },
+      {
+        "call": "1D:8FDB",
+        "target": "02:8034"
+      },
+      {
+        "call": "1D:95BA",
+        "target": "02:8004"
+      },
+      {
+        "call": "1D:D6B7",
+        "target": "02:8034"
+      },
+      {
+        "call": "1D:D720",
+        "target": "00:9818"
+      }
+    ],
+    "reachable_pc_sha256": "0bc745d185df988aeea9457c37efc9476641f864267f9b6f70cbf8e5ded7788f",
+    "conditional_assumptions": {
+      "1D:8CC4": "13F7 != FE",
+      "1D:9531": "13F7 != FE"
+    }
+  },
+  "candidate_graph": {
+    "states": 687,
+    "unique_pcs": 325,
+    "max_vm_stack_depth": 3,
+    "early_ends": [],
+    "mandatory_cleanup_call_sites": [
+      "1D:95BA"
+    ],
+    "opaque_native_calls": [
+      {
+        "call": "1D:8FB3",
+        "target": "02:8034"
+      },
+      {
+        "call": "1D:8FDB",
+        "target": "02:8034"
+      },
+      {
+        "call": "1D:95BA",
+        "target": "02:8004"
+      },
+      {
+        "call": "1D:D6B7",
+        "target": "02:8034"
+      },
+      {
+        "call": "1D:D720",
+        "target": "00:9818"
+      }
+    ],
+    "reachable_pc_sha256": "0bc745d185df988aeea9457c37efc9476641f864267f9b6f70cbf8e5ded7788f",
+    "conditional_assumptions": {
+      "1D:8CC4": "13F7 != FE",
+      "1D:9531": "13F7 != FE"
+    }
+  },
+  "candidate": {
+    "candidate_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+    "checked_literals": 15,
+    "inherited_rng_seed_call_present": true,
+    "source_migration_findings": [],
+    "private_call": "21:B0F5",
+    "private_return": "21:B0F9",
+    "native_call": "20:825B",
+    "native_return": "20:825F",
+    "c139_frame_before_hook": {
+      "1..2": "BEC8",
+      "3..4": "1200",
+      "5": "00",
+      "6..8": "20:825E",
+      "9..11": "21:B0F8"
+    },
+    "hook_saved_bytes": 3,
+    "bridge_saved_bytes": 5,
+    "note": "Literal/frame checks only. No execution or NMI-safety claim."
+  },
+  "anchors": [
+    {
+      "cpu": "01:8005",
+      "file_offset": "008005",
+      "bytes": 3,
+      "hex": "82a43e",
+      "sha256": "781aa230ac4183261917e00afc58174cf1e8684e5cb48cf93c616a282c41315f",
+      "purpose": "BRL01:BEAC native command entry"
+    },
+    {
+      "cpu": "01:BE8C",
+      "file_offset": "00BE8C",
+      "bytes": 32,
+      "hex": "c4c0c4c0c4c0c4c0f7bed6bad6bad6bad6baffc0ffc0aac0ffc0ccbe1ac1fcbe",
+      "sha256": "d4e2d7834d5d75440db78f7d4b85cecf729cdbbae256115d86609927bacee52d",
+      "purpose": "Native command jump table: index0E givesC11A"
+    },
+    {
+      "cpu": "01:BEAC",
+      "file_offset": "00BEAC",
+      "bytes": 32,
+      "hex": "8b4bab0bc220a90018482ba50c852eadf015eb290f000aaae220fc8cbe2bab6b",
+      "sha256": "e0e3f70f182048f3129df863a5fb9cd4428fa42af8fb03eaa5929377fed4ec88",
+      "purpose": "PHB/PHD; DP1800 DB01; indexed JSR returnBEC8; PLD/PLB/RTL"
+    },
+    {
+      "cpu": "01:C11A",
+      "file_offset": "00C11A",
+      "bytes": 37,
+      "hex": "a9301480c2209cf215a580894000d00dadf0152900ffebe22022218000e220adf2158901f0",
+      "sha256": "d8641017d48d07b61c4ddb4d5519c51244856931749ed31a164c9e3a84683d64",
+      "purpose": "Clear15F2 word before optional1880 bit40 skip; native event call"
+    },
+    {
+      "cpu": "01:C139",
+      "file_offset": "00C139",
+      "bytes": 43,
+      "hex": "adf2158901f01eadf915c220250daae220a9401d65119d6511c2208a0aaaa50c9d2711e2202064c164f660",
+      "sha256": "e93cf5d3732a5c6d94a7e1c207a361c04a4d536ec443ede4df7d0ec518ba55d6",
+      "purpose": "Native victory actor removal and field restoration"
+    },
+    {
+      "cpu": "00:8964",
+      "file_offset": "000964",
+      "bytes": 23,
+      "hex": "8b0b48a90048ab68da5aa20012da2b201b987afa2bab6b",
+      "sha256": "babea05552639ad039391ee0b8c219cb5a6aecb60dcd3031cc2bdccae40a2a49",
+      "purpose": "Native VM entry preserves X/Y/DP/DB and installsDP1200 DB00"
+    },
+    {
+      "cpu": "00:DFF5",
+      "file_offset": "005FF5",
+      "bytes": 18,
+      "hex": "088b0b48da5a20b2167afa682bab284c07e0",
+      "sha256": "4eb72b1965aec06b303950287fabb459f9d45003c13e0e7a48c0998a1536e592",
+      "purpose": "Native VM CPU call frame and register restore"
+    },
+    {
+      "cpu": "02:8004",
+      "file_offset": "010004",
+      "bytes": 4,
+      "hex": "2001c06b",
+      "sha256": "105fb0fad0f4469f313ec40d80f0eb352cd5358bdffe2f4d0e78d187b9f362b6",
+      "purpose": "Native cleanup entry JSR C001; RTL"
+    },
+    {
+      "cpu": "02:C001",
+      "file_offset": "014001",
+      "bytes": 35,
+      "hex": "0b08c220483b1a1a5b68e2208b48a97f48ab68a9008fcd16002051bc9c2080ab282b60",
+      "sha256": "5a714a1e22cb710bfec31ed04652c13d8732732d3cf332dfba9b82a402ff7faf",
+      "purpose": "Native cleanup prologue/body/return"
+    },
+    {
+      "cpu": "1D:801C",
+      "file_offset": "0E801C",
+      "bytes": 2,
+      "hex": "5080",
+      "sha256": "1655cdb4800790f592e4e7a96d0790f4a4a1aa9db4a47c830e50c3dabdf246ed",
+      "purpose": "Event0E table pointer8050"
+    },
+    {
+      "cpu": "1D:8050",
+      "file_offset": "0E8050",
+      "bytes": 146,
+      "hex": "a0b510cc001fa0bb10cc001f00f6cc021f20f733f0151f05a9d101b6d0801f0267bd057c8005dad70590d31fa00117cc8c1f0590d3c0f015ecfe0f1f03058001c0f0152cf71fa08018138018c5df1f041dc02311332311c3011fc02511332511c3011fa001170cf61f0590d301f7cdfe1f02de8000b613cb10c50f1f01b6cc011fa0f015ccff1f0350800202e28003008002",
+      "sha256": "7bcaeac26ff15f462af6d061d7eae8be8b2372c49f4af2823b5eed885ded5f9c",
+      "purpose": "Exact original event prestartup prefix"
+    },
+    {
+      "cpu": "1D:D1A9",
+      "file_offset": "0ED1A9",
+      "bytes": 7,
+      "hex": "00b613f0151f06",
+      "sha256": "ccb857f2de9d49c5c732dbba628c342201f32308f6348c2a22178c11cc593219",
+      "purpose": "B6 = low selector15F0; VM return"
+    },
+    {
+      "cpu": "1D:D390",
+      "file_offset": "0ED390",
+      "bytes": 17,
+      "hex": "a00017cc011fa00217cc0f1f0304800406",
+      "sha256": "4ff6612ebba7fdd59bdb137ce5f81db80d783663da917d228c7c061ff4b39a30",
+      "purpose": "Set audio command01/parameter0F; native04:8004; return"
+    },
+    {
+      "cpu": "1D:8CB2",
+      "file_offset": "0E8CB2",
+      "bytes": 27,
+      "hex": "a0f215cc011fc10313bc101fa0f215cc001f01f7cdfe1f02a88f05",
+      "sha256": "1ccfe43ecd0b6fe1ef2b43edc5974352eb0041f3934ada12f45622f8aeb0ab64",
+      "purpose": "Victory writer; conditional nonvictory override; join8FA8"
+    },
+    {
+      "cpu": "1D:9531",
+      "file_offset": "0E9531",
+      "bytes": 148,
+      "hex": "01f7cdfe1f026095a00017cc811fa00117cc001f03048004a08018138018c6201f03048002c09019ec91001f0520d70000cc101f20b4cc001f2096ec0a601f0507cd20967496e340f71f00b66c961f20b412b603b623b41f070001000daec3101f026a95c09019ec04011f0520d720d733061023b41f05bed6a001171321111fa08018138018c6201f03048002a0bb10cc001f06",
+      "sha256": "a4cbd74e0a1f3f3cacc00421b6866fd77db88f9d7270c164ed3f6e0e34da95de",
+      "purpose": "Cleanup alternatives and final VM return95C4"
+    },
+    {
+      "cpu": "01:BA3C",
+      "file_offset": "00BA3C",
+      "bytes": 77,
+      "hex": "480ba20018da2b22038000a90f8d2c21a9008d2d21a9108dea158deb158dec15a9008ded158dee158def15a9838d3121a9008d3021a90048220380008d06212203800009038d0621aded150920",
+      "sha256": "a28d50de0f6b0e2af7e3c28e5de1422b09f5906e0a6212838526a3b2f17a024e",
+      "purpose": "Field fade native entry; explicit NMI/frame waits"
+    },
+    {
+      "cpu": "00:E821",
+      "file_offset": "006821",
+      "bytes": 21,
+      "hex": "bf522b7f8df015bf532b7f8df115a9018df2158035",
+      "sha256": "c304c5df24c47974b966c560887185bebd9c461b18711f3f1b545e9d51b6dff6",
+      "purpose": "Other native15F2=1 writer; not claimed globally absent"
+    },
+    {
+      "cpu": "00:E858",
+      "file_offset": "006858",
+      "bytes": 19,
+      "hex": "af10547f8df015af11547f8df115a9018df215",
+      "sha256": "64fecc6709add251edccc53e49c44959b6a17997ccece00e6067a030257875ed",
+      "purpose": "Other native15F2=1 writer; not claimed globally absent"
+    },
+    {
+      "cpu": "00:E058",
+      "file_offset": "006058",
+      "bytes": 291,
+      "hex": "20cee4ad4d16f05bc91ef051a25516866ca24e168669a900856b856e20dee4f00f9029ad4d16c90ef01fc910f01b8027ad4d16c90cf012c913f00ec914f00ac90ff006c910f002800e4ca2ddad4d16c90df0f6c90ff0f22006e14ca2dda97f856b8005ad4b16856bae49168669ad4c16c903900cc905b00538e903800338e9051a8522a24e16bd0000e88769a469c88469c622f014bd0000e88769a469c88469c622f005bd00008769646b4ca2dda76f8522291fc91ff02e0a851c641da61c7c42e1a76f8522291fc91ff01aa522291fc913f03cc914f03ba5222a2a2a2a2907c907f02c802d20cee4605ce124e174e174e177e174e13ee177e177e177e15ce177e177e1a76f2a2a2a2a2907c905900320cee420cee420cee44c1ae120cee420cee44c",
+      "sha256": "813a5781b9aa872654b508e7aa74fe150dc197068de0fb80bf2f8519656ab619",
+      "purpose": "Native comparison/false-command-skip implementation"
+    },
+    {
+      "cpu": "00:E42A",
+      "file_offset": "00642A",
+      "bytes": 164,
+      "hex": "a76f20cee42a2a2a2a29078522c905d0034cb8e4c906d0034ca9e4c907f050a76f20cee48569a913856aad4816856ba522c903900ec622c622c622c220a7698569e220e6229c53169c5216a7698d5116c220e669e220c622f014a7698d5216c220e669e220c622f005a7698d531660c220a76f8d5116e22020d5e49c531660a76f20cee48d51169c52169c531660a76f20cee485086407201b808d51169c52169c531660",
+      "sha256": "299399644b8488206d3dcc84171a8bf5d11c41d540185cbef60c53698deb85cc",
+      "purpose": "Native expression operand-width implementation"
+    }
+  ],
+  "startup_proof": [
+    "Private bridge publishes selector0E09 and pending only after exact private caller, scope0/depth0 checks.",
+    "C11A clears all15F2 before1880 bit40 early skip, so that early return cannot retain stale victory.",
+    "VM event0E starts8050;8061 saves0E09 in13F7;D1A9 setsB6=09.",
+    "806A B6>=80 is false, excludingBD67;8072 calls807C.",
+    "8085 temporarily uses15F0=0FFE;8090 restores it from13F7.",
+    "80BC F7!=FE is true, selecting80DE and excluding alternate startup80D7.",
+    "Literal03 at80DE consumes its operands before calling20:8400, yielding VM cursor1D:80E2.",
+    "After active-clear preserves existingFF07 on its ordinary short CPU frame, valid pending/owner/selector/command/VM guards promoteA5/01/09 and consume pending."
+  ],
+  "gaps": [
+    "Transitive prestartup audio04:8004 and fade01:BA3C/frame-wait callee writers have not been exhaustively modeled here. Pending and13F7 invariance must be observed on this candidate.",
+    "Native calls in the victory graph are modeled as returning normally or abandoning their caller. Their entire CPU implementations are not modeled.",
+    "Other native15F2=1 writers exist at00:E831/E868. The victory-path model does not make a global uniqueness claim; runtime write provenance must exclude unrelated native paths.",
+    "Bounded NMI/IRQ observations must cover the new clear/publish/consume windows and establish no lifecycle/event reentry.",
+    "Actual reset/LOAD/interruption must show that an invalidated private owner cannot later reach award with a stale winning result.",
+    "Forced invalid startup provenance followed by an ordinary winning battle would not be rejected by the result-only award helper. This model excludes that state only by the documented uninterrupted-private09 preconditions; it does not claim a generic invalid-startup authorization guard.",
+    "The parser is a bounded native-VM analysis. It is not a replacement for runtime ABI/live-stack, victory/escape/defeat, NPC preservation, save/load, or global indirect-writer checks."
+  ]
+}

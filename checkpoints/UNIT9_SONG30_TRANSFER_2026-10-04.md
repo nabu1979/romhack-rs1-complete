@@ -494,3 +494,11 @@ scope設定前21:E473へcaller139/147byte、既存FF域21:DA96へhelper357/362by
 FF20..FF41は通常event親の保存だけでなく、Sheryl battleメッセージが原版slot0を上書きする間の33byte保存に実依存する。既存固定18byteへ機械的に置換しない。案は承諾会話の通常root終了後に、外側の登録private callerから同期battleを開始し、正規復帰後に報酬/fresh会話へ進む内容限定adapter。新RAMは提案しないが、battle所有根拠・NPC保持・報酬資格の三責務を変更するため、Unit6の一般call/native結論とは分けた設計判断が必要。具体案/対象block/停止条件はPLAN末尾へ集約。
 
 現在は必要sourceの取得と、この局所責務移動案の判断待ち。旧8075の遡及再走、契約の無断変更、新adapter実装、正式採用/配布はしていない。入力が届けばhash確認から再開し、原版＋source/素材のbuildを行う前に採用案の境界を確認する。
+
+
+## 後続：Unit10 source候補とSheryl局所変換（2026-10-06）
+
+9/23 source ZIPを同一hashで回復し、原版＋source/assetsから単一2MiB候補 `ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b` を再生成した。Sheryl承諾会話の正常終了→外側同期battle→勝利一回報酬/新会話、通常逃走/敗北非報酬、pending/battle reset→実LOAD、同候補勝利後再会話を限定検証。旧FF20..41依存は生成codeから外した。詳細と人工fixture・観測欠損・0/16診断の留保は [Unit10 checkpoint](UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)。
+
+Unit9の履歴やstableを上書きしない。次はUnit10 PLANの同一候補Magic経路と、移行の影響を受ける必要な保護/保存代表例。正式採用・配布は未承認。
+

@@ -1,0 +1,634 @@
+{
+  "schema": "rs1-unit10-evidence-summary/v1",
+  "scope": "Existing evidence only; no ROM edits, source execution, runtime reruns, or release/adoption decision.",
+  "checker_sha256": "e908ebe618b6342a45698e25c186d2d470b341e629db7c00ca4dda2a9c579ac4",
+  "checks": {
+    "count": 1614,
+    "errors": [],
+    "status": "BOUNDED_CHECKS_PASS_WITH_REPORTED_GAPS"
+  },
+  "candidate": {
+    "sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+    "bytes": 2097152,
+    "expansion_reserved_bytes": 35972,
+    "owned_range_count": 103,
+    "legacy_literal_scan_hits": 0,
+    "rng_seed_source": "$001210 low byte; $001211 & 0x0F high byte",
+    "repeated_candidate_hashes": {
+      "build-v4-repeat": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "build-v4-optimized": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b"
+    },
+    "original_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+    "original_changed_bytes": 89,
+    "original_preimages_verified": true,
+    "original_A184_restored": true,
+    "diagnostic_and_cold_clear_pcs_unchanged": [
+      "00:81B0",
+      "01:D105",
+      "01:D10D",
+      "01:D115",
+      "01:D11D",
+      "01:D125",
+      "01:D12D",
+      "01:D135",
+      "04:8024"
+    ]
+  },
+  "source_tree_manifest_sha256": "b4aecca142835ac6181959293ce144194a65c14df14820fa9e992c15274481e3",
+  "recipe_provenance": {
+    "verified": true,
+    "source_sha256": {
+      "target_prepare_job.lua": "ec36b955966e7439b08cec3ebdb1109f759bcb55b1dce0aeae0d3f5f317f70b2",
+      "target_victory_observer.lua": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503",
+      "target_escape_fast_observer.lua": "1a5026ae04c841eca4dcdd6aa2cbb45cce342d174d75b9f0f48422ac8fb5f503"
+    },
+    "scope": "Archived historical mutation recipes agree with the explicit address/value whitelist; historical state-restoration procedure is not reused or asserted here."
+  },
+  "runs": {
+    "accept_v3": {
+      "classification": "INCOMPLETE_OLD_OBSERVER_ACCEPT_ATTEMPT",
+      "rom_sha256": "42cbf423fbc964d2205874e666bb949f654dbcb6d53d12f1cc18dd0a7749bba7",
+      "native_result_word": "0000",
+      "observer_snapshot_verified": false,
+      "boundary_checks": {},
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 136,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Historical observer source snapshot missing; preflight hash retained, current observer is not substituted.",
+        "No sampled first_reads.tsv; diagnostic PCs/values cannot be attributed independently for this run.",
+        "FRAME_LIMIT is not successful battle acceptance. Supplied historical explanation: the old observer stopped A after choice; missing historical source prevents this checker from independently verifying that cause."
+      ],
+      "result": "FRAME_LIMIT",
+      "frames": 1700,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 16,
+      "sampled_first_reads": 0,
+      "key_evidence_sha256": {
+        "trace.tsv": "2a0f0603848e0fb74f31d6f61a15a89db8e64a9697e579fea73d634e6fb78213",
+        "preflight.json": "e9c9490dc90dd3a22cdc66eef5817cf15a17853ddfedeff06622f2ab93dd0fa6",
+        "final.ram": "f53b7f465dde5f42f8e56fceeb85269b3c0dcd5b418d3eb7a643483f0adfb7b9",
+        "result.json": "c701168a0921cd24fb93bb1c51e819f153892724d6ad0db650a1214dc06e8481",
+        "runtime.json": "f3b19df1b71e51b08fb70fbe94d988ce05940ccb2196cc58c4106d6121315d34"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "accept_v4": {
+      "classification": "OWNED_NATIVE_BATTLE_START_ONLY",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0100",
+      "observer_snapshot_verified": false,
+      "boundary_checks": {
+        "root_finished_before_private_call": true,
+        "rng_native_1210_1211": "9C06",
+        "rng_private_ff08_ff09": "9C06",
+        "scope_zero_before_native_battle": true,
+        "pending_consumed": true,
+        "song30_at_startup": true
+      },
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 136,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Historical observer source snapshot missing; preflight hash retained, current observer is not substituted."
+      ],
+      "result": "OWNED_BATTLE_STARTED",
+      "frames": 1027,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 0,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "8a066b8fa329cec74ca92afc370bfa05113a2d4ce8115c185f7ff9fc7d702fb5",
+        "trace.tsv": "eedde9a3b2bdff931585974ab8df0f6ae3221c5cdf980a5e985f5db6b26d1626",
+        "preflight.json": "0f3eb13d8e7b688b1d4ae4b69385331942b0d13ee6face55ef9ad9764a053611",
+        "final.ram": "228603dea12ea0bb96aab47f598d18e983e8bc8664ee5675dda40f5930097b9a",
+        "result.json": "2ccfd57fb553366ad65be39b7b0293ad8e419e0de19263b61ea54f8db453eb45",
+        "runtime.json": "5c9d4fbe67e908bedc145ec6292c055518995c7e760dd3c83c41e6a5aa260e80"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "cold_load": {
+      "classification": "COLD_NATIVE_LOAD_FIELD_ONLY",
+      "rom_sha256": "d7766a49c7e19f64d17a18956deb8dc44f61a8aa63560446417bf35c99eb1bf1",
+      "native_result_word": "0000",
+      "observer_snapshot_verified": false,
+      "boundary_checks": {},
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 136,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Historical observer source snapshot missing; preflight hash retained, current observer is not substituted.",
+        "No sampled first_reads.tsv; diagnostic PCs/values cannot be attributed independently for this run."
+      ],
+      "result": "COLD_LOAD_FIELD",
+      "frames": 638,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 0,
+      "sampled_first_reads": 0,
+      "key_evidence_sha256": {
+        "trace.tsv": "2731d008b25170e9a4cc6e91b6a8c237e33ee47a4f5248309921f972df2fd6e4",
+        "preflight.json": "f13c9493fb1abedde9d51698c6306ca218efd7bf1b2552a99db12eb6e40488ae",
+        "final.ram": "cb772fc44ea4f2f56d9ab3a178f4b017d589d97fe0e94f7d240d2a401594fb15",
+        "result.json": "420ac2d01b7019941c7d9de05d0ac3ec770388021e3ab06d28eb07c5ac99b6ef",
+        "runtime.json": "dc6114b93ed9c19a25a51569e75cacd86574055e91e566dd812d21fb378699f4"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "decline_v4": {
+      "classification": "DECLINE_RETURN",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0000",
+      "observer_snapshot_verified": false,
+      "boundary_checks": {},
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 136,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Historical observer source snapshot missing; preflight hash retained, current observer is not substituted."
+      ],
+      "result": "FIELD_RETURN",
+      "frames": 827,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 0,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "f1d7ce8db75ee6957a7cc9e4e776eb930feef32900f1a88596d80ddfa4612cce",
+        "trace.tsv": "3c1894ef6b2cdb3a5fe76f091ce0e232449b620c34d2370cd29be6ac1c2108d5",
+        "preflight.json": "ad7a48a9809bedeec323c271f1750340e2e71f18b96897a43dcf17781052ea80",
+        "final.ram": "223d2f160895c25572d23ac79961d13cb5e3907bb82882695c6d7664cbcc31d1",
+        "result.json": "5eef66fa2ae714a54da3834eecdca9c7915558979fb8501819e0286225813007",
+        "runtime.json": "5e95686bea4f81fd071808728022d85ac84da523e7d73454bc7b63db057bd287"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "escape_fixture_v4": {
+      "classification": "FIXTURE_ASSISTED_ESCAPE_RETURN",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0100",
+      "observer_snapshot_verified": true,
+      "boundary_checks": {
+        "root_finished_before_private_call": true,
+        "rng_native_1210_1211": "9C06",
+        "rng_private_ff08_ff09": "9C06",
+        "scope_zero_before_native_battle": true,
+        "pending_consumed": true,
+        "song30_at_startup": true
+      },
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 136,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [],
+      "result": "FIELD_RETURN",
+      "frames": 1915,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 0,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "66bf85ed58fc53fb3726c03b0c39162f34e421d4c3893fdedf8d56433798f4b9",
+        "trace.tsv": "c12f72d1df14c64766054f297450862126fb1865b681818624fcf809a0e8736d",
+        "observer.lua": "3948440fa4439547e7b7cb91012c90305d6ab09bf0c8b4a7a69fbf43857c9581",
+        "preflight.json": "f53d8d22f8999fc9687df331691bc2143069ce26eb2c0a4dd73c928e875950e8",
+        "final.ram": "bd6b49da6a8de886d23aa577dd42b104a37f0455721aa4c95a119912aa4d017e",
+        "result.json": "c14b32c683f2358a25d8e02023767309dc94731f6831ed6d8ab8372a9b87b805",
+        "setup.tsv": "1ca5d4b94058b7c4d26b3d06af7ad01789204904757dbba3e469e1729bc73d58",
+        "runtime.json": "d665b5b0ea75c9900e324ddb0252cefd1d03ab1b9298287563ee1ae8b387e3cc"
+      },
+      "fixture": {
+        "declared": true,
+        "name": "legacy_escape",
+        "recorded_fixture_writes": 55,
+        "equipment_writes": 30,
+        "combat_writes": 25,
+        "snapshot_checks": {
+          "equipment": {
+            "immediate_diff_verified": false,
+            "limitation": "Missing after snapshot; write whitelist/log alone is not an exact RAM-diff proof."
+          },
+          "combat_fixture": {
+            "immediate_diff_verified": true,
+            "changed_bytes": 22,
+            "changed_addresses": [
+              "1600E",
+              "1600F",
+              "16010",
+              "16011",
+              "16016",
+              "16017",
+              "16018",
+              "16019",
+              "1601A",
+              "1601B",
+              "1601C",
+              "1601D",
+              "1601E",
+              "1601F",
+              "16020",
+              "16021",
+              "16022",
+              "16023",
+              "16024",
+              "16025",
+              "1FF08",
+              "1FF09"
+            ]
+          }
+        },
+        "enemy_before_current_max": [
+          40000,
+          40000
+        ],
+        "enemy_after_current_max": [
+          40000,
+          40000
+        ]
+      }
+    },
+    "escape_v4": {
+      "classification": "NATURAL_DEFEAT_RESET",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0000",
+      "observer_snapshot_verified": false,
+      "boundary_checks": {
+        "root_finished_before_private_call": true,
+        "rng_native_1210_1211": "9C06",
+        "rng_private_ff08_ff09": "9C06",
+        "scope_zero_before_native_battle": true,
+        "pending_consumed": true,
+        "song30_at_startup": true
+      },
+      "B8B9_before": "0D",
+      "B8B9_after": "00",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 204,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Historical observer source snapshot missing; preflight hash retained, current observer is not substituted.",
+        "Run was named escape but reached defeat/reset. Post-reset B8B9/bag are volatile reset RAM, not persistent-save or escape evidence."
+      ],
+      "result": "DEFEAT_RESET",
+      "frames": 1596,
+      "bag_changed_records": 62,
+      "reward_bag_change": "Volatile reset RAM; see full report.",
+      "diagnostic_count": 0,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "491261d39b61fc534fb62bd68691be0f7fd5cf3c11495a36b879f3d76baa5f35",
+        "trace.tsv": "e8356c2c5d3196acd1eddb34a8d9ea02c3b1a92f1a1a8f7c3e740df32cc1b90d",
+        "preflight.json": "75aeb3861cd96f1136b510445b4403930912077907adfce2324034329d79f14b",
+        "final.ram": "694a67840f79a463af9225ccae28f85cddb4067f16ccf3ab393d03024894f875",
+        "result.json": "d4569b0b4ccdb3c78e64062251e18dac00a0a8027fa05f3a44e5b29ab1aa814c",
+        "runtime.json": "93c9e26700fd17561748103f7a36813d09e2d2135ac9edb7d471dd92ffbbe8d2"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "original_talk": {
+      "classification": "ORIGINAL_NO_ENTRY_CONTROL_ONLY",
+      "rom_sha256": "c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b",
+      "native_result_word": "0000",
+      "observer_snapshot_verified": false,
+      "boundary_checks": {},
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 136,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Historical observer source snapshot missing; preflight hash retained, current observer is not substituted.",
+        "No NPC event entry observed; this does not prove original Sheryl conversation compatibility."
+      ],
+      "result": "FRAME_LIMIT",
+      "frames": 1600,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 0,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "1ed6ce562186ec591ec837c065169b39c0ce20449ef4eb1d917842b36f00d8e3",
+        "trace.tsv": "a07811d4ec21961d14e9827fe773c6ee3ff6e3db87d1b7e30568c648c1c2f096",
+        "preflight.json": "a928152ae049f7efc8ffe3ba8ad32aa28d19273fca98737f0a34064d01ea4945",
+        "final.ram": "6cbc67aafa2a406738945f09b169ddfa18b3b38acdc07739e01088bac469f0b5",
+        "result.json": "565648184c316347db52a9abd32964a67e22a2621bbba523e491861e2cde9d31",
+        "runtime.json": "7fe73042bf4d3fef79fb4a0222df55b4aa953e16e07a472e2e5e24beec0e6e72"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "reset_battle_v4": {
+      "classification": "RESET_AND_NATIVE_RELOAD",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0000",
+      "observer_snapshot_verified": true,
+      "boundary_checks": {
+        "root_finished_before_private_call": true,
+        "rng_native_1210_1211": "9C06",
+        "rng_private_ff08_ff09": "9C06",
+        "scope_zero_before_native_battle": true,
+        "pending_consumed": true,
+        "song30_at_startup": true
+      },
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 272,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [],
+      "result": "INTERRUPTED_COLD_LOAD_FIELD",
+      "frames": 1663,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 16,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "3741807744a0c75d4dd6cad5e9dc2e35edfeef21c5a22c35896a1b687ff94f83",
+        "trace.tsv": "340b31676f3d5879da6183c298794cf97bc3dfa6ad1d7ae199e46f62674aa643",
+        "observer.lua": "3948440fa4439547e7b7cb91012c90305d6ab09bf0c8b4a7a69fbf43857c9581",
+        "preflight.json": "0394ce1e14eecbb8a55b1a63ad280b159ef4148f1d8bcc3ce4c6aac817e1403a",
+        "final.ram": "75b57892830e927b68268c4d2a9bcb5ef397ffc50bda99c497fef8006bce09a1",
+        "result.json": "f4a3c4ab1d69ad71a66161bbdead9d631f6711703a0cb9f9230d1de9bdab4f68",
+        "setup.tsv": "871e06e8c96f4db4df7e710a1099345b66845a8b95adce95b130730cf19906f4",
+        "runtime.json": "89007123ecb3707d204b54137d2e9bb4eb6b712262e8cff7f4051cd8b6df0fdd"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "reset_pending_v4": {
+      "classification": "RESET_AND_NATIVE_RELOAD",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0000",
+      "observer_snapshot_verified": false,
+      "boundary_checks": {
+        "root_finished_before_private_call": true
+      },
+      "B8B9_before": "0D",
+      "B8B9_after": "0D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 272,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Historical observer source snapshot missing; preflight hash retained, current observer is not substituted."
+      ],
+      "result": "INTERRUPTED_COLD_LOAD_FIELD",
+      "frames": 1433,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 16,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "a906b1373e807d11c498c2d96827d14889db120d545bb3439477984afe840574",
+        "trace.tsv": "e98b0824be47e0d281dad4b35760edaeb6ede26595dbe2a340579833cb6e2f61",
+        "preflight.json": "603d2c9876d66a465e92e6b85506bd4e2eaaccd3b6655adeb41f3b448a4ee1d9",
+        "final.ram": "2960fde3601de64751d65964baa19f8565138b2262357d1bc18d09f9d83d25ff",
+        "result.json": "a1655505f510657362c9279fe7b16b74b2e23c678669be9582bcd69a3e9852ce",
+        "runtime.json": "aa42c1591d8487e879962d91b2a589bc030544d50b87f491e27475017a5203e9"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "revisit_v4": {
+      "classification": "SAME_ROM_POST_VICTORY_REVISIT",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0001",
+      "observer_snapshot_verified": true,
+      "boundary_checks": {},
+      "B8B9_before": "1D",
+      "B8B9_after": "1D",
+      "cold_boot": false,
+      "state_restore": true,
+      "continuation_ram_matches_source": true,
+      "legacy": {
+        "observed_accesses": 0,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [
+        "Same-ROM continuation from the fixture-assisted victory snapshot, not an independent cold/SRAM-load revisit."
+      ],
+      "result": "FIELD_RETURN",
+      "frames": 462,
+      "bag_changed_records": 0,
+      "reward_bag_change": [],
+      "diagnostic_count": 0,
+      "sampled_first_reads": 0,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "trace.tsv": "ab37a1008a3b74db3614516f9e07aad6853029d0d911306e1db994c8c5bf3040",
+        "observer.lua": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608",
+        "preflight.json": "9b855368135cd2a7e6606642df8812b749b80e3d38980c99af243adb33d1950c",
+        "final.ram": "623d324890f192e81cf0077960f600c58475a21871d221d9db1f913e36c587ed",
+        "result.json": "b95cc2b4df55bb2359061b6f579ac990b843e1a0d8102f47e886d6db9c455925",
+        "setup.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime.json": "119095f1f980257d0506a4fbfc84d02f8227f0a8ba3cc3f623081817f8770ad2"
+      },
+      "fixture": {
+        "declared": false,
+        "recorded_fixture_writes": 0
+      }
+    },
+    "victory_v4": {
+      "classification": "FIXTURE_ASSISTED_VICTORY_RETURN",
+      "rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+      "native_result_word": "0001",
+      "observer_snapshot_verified": true,
+      "boundary_checks": {
+        "root_finished_before_private_call": true,
+        "rng_native_1210_1211": "9C06",
+        "rng_private_ff08_ff09": "9C06",
+        "scope_zero_before_native_battle": true,
+        "pending_consumed": true,
+        "song30_at_startup": true
+      },
+      "B8B9_before": "0D",
+      "B8B9_after": "1D",
+      "cold_boot": true,
+      "state_restore": false,
+      "continuation_ram_matches_source": null,
+      "legacy": {
+        "observed_accesses": 136,
+        "allowed_original_clear_pc": "00:81B0",
+        "added_or_unattributed_accesses": 0
+      },
+      "limitations": [],
+      "result": "FIELD_RETURN",
+      "frames": 2350,
+      "bag_changed_records": 1,
+      "reward_bag_change": [
+        {
+          "slot": 7,
+          "before": "FFFF",
+          "after": "E401"
+        }
+      ],
+      "diagnostic_count": 0,
+      "sampled_first_reads": 16,
+      "key_evidence_sha256": {
+        "first_reads.tsv": "c4c9d522dbf64bb65785360d0b5dbb5c25a4524a7ea3b22c2f6eca15bda5de35",
+        "trace.tsv": "6aa4665dc070bb4a184a968fec0591ce2ae1acc4400ec1159e4cf2f395c5095f",
+        "observer.lua": "a22c0fbebf29ddee380ff4b00bf3067ce955cbaec630f371efe7b6a48efabf87",
+        "preflight.json": "23f04930d1586dbb2398edc2b0f76dda40006e0ba579a1ecf62cfcce7150b443",
+        "final.ram": "def72af2a6bd3f6a3dc7795906e16f59d62bafa631644c7d5351e6df15778e55",
+        "result.json": "3d39fcff281ec4705b5f43e144b7da0ba31d9aed12369e1da34990c9fa473608",
+        "setup.tsv": "1f5318fa788da1f9f3c5d5744dec2c6d20d7141ec29ae3e0eceed7d0a13d997b",
+        "runtime.json": "8b6129180a823c294d41cd69a202f5dc8ef4400884a6e44fab6e09afa2b4207d"
+      },
+      "fixture": {
+        "declared": true,
+        "name": "legacy_victory",
+        "recorded_fixture_writes": 55,
+        "equipment_writes": 30,
+        "combat_writes": 25,
+        "snapshot_checks": {
+          "equipment": {
+            "immediate_diff_verified": false,
+            "limitation": "Missing after snapshot; write whitelist/log alone is not an exact RAM-diff proof."
+          },
+          "combat_fixture": {
+            "immediate_diff_verified": true,
+            "changed_bytes": 24,
+            "changed_addresses": [
+              "1600E",
+              "1600F",
+              "16010",
+              "16011",
+              "16016",
+              "16017",
+              "16018",
+              "16019",
+              "1601A",
+              "1601B",
+              "1601C",
+              "1601D",
+              "1601E",
+              "1601F",
+              "16020",
+              "16021",
+              "16022",
+              "16023",
+              "16024",
+              "16025",
+              "1700E",
+              "1700F",
+              "1FF08",
+              "1FF09"
+            ]
+          }
+        },
+        "enemy_before_current_max": [
+          40000,
+          40000
+        ],
+        "enemy_after_current_max": [
+          50,
+          40000
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Only recorded paths and watched WRAM ranges are verified; absence of global regression, unrelated native-battle safety, complete source reconstruction, and natural full-strength victory are not claimed.",
+    "Some historical observers were not archived. Their preflight hashes cannot reconstruct their exact historical source.",
+    "Fixture equipment after-snapshots may be missing; the report distinguishes exact combat snapshot diffs from log-only equipment checks.",
+    "Song30 byte/request evidence is not an audio/SPC-transfer equivalence test.",
+    "Diagnostic counts of 0 or 16 and varying cold RAM do not justify dismissing uninitialized reads as universally harmless."
+  ],
+  "cross_run_diagnostics": {
+    "counts": {
+      "accept_v3": 16,
+      "accept_v4": 0,
+      "cold_load": 0,
+      "decline_v4": 0,
+      "escape_fixture_v4": 0,
+      "escape_v4": 0,
+      "original_talk": 0,
+      "reset_battle_v4": 16,
+      "reset_pending_v4": 16,
+      "revisit_v4": 0,
+      "victory_v4": 0
+    },
+    "observed_counts": [
+      0,
+      16
+    ],
+    "same_instrumented_addresses_vary_in_cold_ram": true
+  }
+}

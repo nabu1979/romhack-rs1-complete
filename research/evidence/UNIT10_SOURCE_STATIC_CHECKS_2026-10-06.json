@@ -1,0 +1,815 @@
+{
+  "opcode": {
+    "status": "passed",
+    "test_methods": 12,
+    "failures": 0,
+    "errors": 0,
+    "opcode_cases": 138,
+    "case_families": {
+      "bridge": 26,
+      "music": 63,
+      "npc": 49
+    },
+    "music_accepted": 20,
+    "npc_native_replay": 45,
+    "source_files_unchanged": true,
+    "source_sha256": {
+      "unit10_sheryl_adapter.py": "48841dd5430adddc18d3e13495f5d1354de452b09c953aeac96ce07037ce5608",
+      "unit10_sheryl_music.py": "493960a635e29ad5cf01e0388cf10a9e500608fd0905115bea7f7a4f84d481f3",
+      "unit9_sheraha_music_fixture.py": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b"
+    },
+    "test_source_sha256": "fd6bc400ccd4fddcf98cf1a904cb833b06ff660bbdaa23bceab7b24c21ead87a",
+    "boundary": "Native E=0 opcode semantics only. No ROM read, build, emulator, accepted bridge callee, live route, audible output, or release proof."
+  },
+  "opcode_optimized": {
+    "status": "passed",
+    "test_methods": 12,
+    "failures": 0,
+    "errors": 0,
+    "opcode_cases": 138,
+    "case_families": {
+      "bridge": 26,
+      "music": 63,
+      "npc": 49
+    },
+    "music_accepted": 20,
+    "npc_native_replay": 45,
+    "source_files_unchanged": true,
+    "source_sha256": {
+      "unit10_sheryl_adapter.py": "48841dd5430adddc18d3e13495f5d1354de452b09c953aeac96ce07037ce5608",
+      "unit10_sheryl_music.py": "493960a635e29ad5cf01e0388cf10a9e500608fd0905115bea7f7a4f84d481f3",
+      "unit9_sheraha_music_fixture.py": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b"
+    },
+    "test_source_sha256": "fd6bc400ccd4fddcf98cf1a904cb833b06ff660bbdaa23bceab7b24c21ead87a",
+    "boundary": "Native E=0 opcode semantics only. No ROM read, build, emulator, accepted bridge callee, live route, audible output, or release proof."
+  },
+  "source_factoring": {
+    "status": "PASS_STATIC_NAMED_SOURCE_EMISSION",
+    "rom_constructed": false,
+    "runtime_executed": false,
+    "range_count": 74,
+    "allocated_bytes": 33752,
+    "expansion_allocated_bytes": 33690,
+    "original_declared_bytes": 62,
+    "source_emission_digest": "c2f1cd692edfc09b27f10cd9ae0ff1530b54f00b5a9c1ef064eec97bda7743f4",
+    "independent_process_digests": [
+      "c2f1cd692edfc09b27f10cd9ae0ff1530b54f00b5a9c1ef064eec97bda7743f4",
+      "c2f1cd692edfc09b27f10cd9ae0ff1530b54f00b5a9c1ef064eec97bda7743f4"
+    ],
+    "negative_guards": [
+      "original_mutation",
+      "wsc_mutation",
+      "spc_mutation",
+      "overlap"
+    ],
+    "legacy_literal_operand_scan": [],
+    "legacy_scan_limit": "Literal common long addressing opcodes only; not complete reachability or indirect access proof",
+    "patches": [
+      {
+        "offset": 8218,
+        "end": 8223,
+        "bytes": 5,
+        "owner": "Magic event resolver hook",
+        "source": "Unit6 original resolver chaining to Sheryl B200",
+        "sha256": "57ee905fe2bbfb84322a257c4d05ec1bf2e895ad8869251737ec935da19c2ada",
+        "expected_hex": "daaf1ea61c",
+        "expected_expansion": null
+      },
+      {
+        "offset": 8562,
+        "end": 8566,
+        "bytes": 4,
+        "owner": "Magic jump dispatch hook",
+        "source": "Unit6 original jump chaining to Sheryl BC00",
+        "sha256": "59194d47d55f736cc6adab7c464cfab3dc69ee2eea48c5d475b5167bda5f6359",
+        "expected_hex": "c904901a",
+        "expected_expansion": null
+      },
+      {
+        "offset": 39115,
+        "end": 39120,
+        "bytes": 5,
+        "owner": "Magic boat hook",
+        "source": "unit9_magic_boat_fixture.py",
+        "sha256": "534c562202790436ac613d4dc5c54199a24caefb4639c9c5467c6ae08290af9d",
+        "expected_hex": "8a1a290f00",
+        "expected_expansion": null
+      },
+      {
+        "offset": 80014,
+        "end": 80018,
+        "bytes": 4,
+        "owner": "spawn hook",
+        "source": "display checkpoint: consolidated definition, base_stats, armor_mapping, sheraha_display loaders",
+        "sha256": "6f1bfff6146f383486911d5e4de3ed74afec0372a0c933969272aa206906a75d",
+        "expected_hex": "0b08c220",
+        "expected_expansion": null
+      },
+      {
+        "offset": 86930,
+        "end": 86935,
+        "bytes": 5,
+        "owner": "bitmap builder entry",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "35a356d51b991b352a84cdc2569cc28b420200ec0b120d795b45bb606eb0e651",
+        "expected_hex": "0b08c22048",
+        "expected_expansion": null
+      },
+      {
+        "offset": 87660,
+        "end": 87664,
+        "bytes": 4,
+        "owner": "palette source hook",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "05e203fb198300e0538077a56c641448b7d0709522b95af9a4fb0dc4e8b280f1",
+        "expected_hex": "e220a915",
+        "expected_expansion": null
+      },
+      {
+        "offset": 90963,
+        "end": 90968,
+        "bytes": 5,
+        "owner": "dimensions entry",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "f270eee8c182422ded88fe96ccf49ed648d181471e3b03d7e009a0a27c3d8040",
+        "expected_hex": "0b08c22048",
+        "expected_expansion": null
+      },
+      {
+        "offset": 149648,
+        "end": 149651,
+        "bytes": 3,
+        "owner": "Song30 stored native pointer",
+        "source": "unit9_song30_transfer_fixture.py: accepted SPC RAM 2000..2DEC, original native transfer",
+        "sha256": "9394f521bd9d02a11ba533f46b3b09539c27f8989399fd9702215eae9408c5d7",
+        "expected_hex": "000000",
+        "expected_expansion": null
+      },
+      {
+        "offset": 151424,
+        "end": 151428,
+        "bytes": 4,
+        "owner": "Song30 original sample IDs",
+        "source": "unit9_song30_transfer_fixture.py: accepted SPC RAM 2000..2DEC, original native transfer",
+        "sha256": "3ae95dd4fee75ea4fc56378db6b5e89c6cbfb0c52dda3a0f109301d28470e47a",
+        "expected_hex": "00000000",
+        "expected_expansion": null
+      },
+      {
+        "offset": 324536,
+        "end": 324541,
+        "bytes": 5,
+        "owner": "post-allocation-join actor hook",
+        "source": "display checkpoint: consolidated definition, base_stats, armor_mapping, sheraha_display loaders",
+        "sha256": "862b7b5bfa7e347a4b8b7f6b1cd6d32f267a1e14d73b0f4caf045de0060e07a5",
+        "expected_hex": "3b18690600",
+        "expected_expansion": null
+      },
+      {
+        "offset": 851092,
+        "end": 851094,
+        "bytes": 2,
+        "owner": "Magic official standing descriptor",
+        "source": "WSC:050494; existing SFC graphics unchanged",
+        "sha256": "1c9de05a373e30a4866d9851afa9dae69ea901ba30718afb0810d9e447925863",
+        "expected_hex": "0000",
+        "expected_expansion": null
+      },
+      {
+        "offset": 951377,
+        "end": 951385,
+        "bytes": 8,
+        "owner": "scoped action VM entry",
+        "source": "display checkpoint: sfc_battle_dispatch/build_probe.py",
+        "sha256": "73894b6b512568da606f3fa9d48c346540bd0ef474ff13e2346aaaa0daf80ac6",
+        "expected_hex": "20960cb1e360f41f",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975072,
+        "end": 975073,
+        "bytes": 1,
+        "owner": "official stone E0 control bit",
+        "source": "WSC:1D5070; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd",
+        "expected_hex": "0d",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975082,
+        "end": 975083,
+        "bytes": 1,
+        "owner": "official stone E2 control bit",
+        "source": "WSC:1D507A; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "bd4fc42a21f1f860a1030e6eba23d53ecab71bd19297ab6c074381d4ecee0018",
+        "expected_hex": "0c",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975087,
+        "end": 975088,
+        "bytes": 1,
+        "owner": "official stone E3 control bit",
+        "source": "WSC:1D507F; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f",
+        "expected_hex": "08",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975092,
+        "end": 975093,
+        "bytes": 1,
+        "owner": "official stone E4 control bit",
+        "source": "WSC:1D5084; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd",
+        "expected_hex": "0d",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975097,
+        "end": 975098,
+        "bytes": 1,
+        "owner": "official stone E5 control bit",
+        "source": "WSC:1D5089; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd",
+        "expected_hex": "0d",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975102,
+        "end": 975103,
+        "bytes": 1,
+        "owner": "official stone E6 control bit",
+        "source": "WSC:1D508E; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d",
+        "expected_hex": "0a",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975107,
+        "end": 975108,
+        "bytes": 1,
+        "owner": "official stone E7 control bit",
+        "source": "WSC:1D5093; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f",
+        "expected_hex": "08",
+        "expected_expansion": null
+      },
+      {
+        "offset": 975112,
+        "end": 975113,
+        "bytes": 1,
+        "owner": "official stone E8 control bit",
+        "source": "WSC:1D5098; unit9 diamond_definition/emerald_e8/remaining_stones",
+        "sha256": "452ba1ddef80246c48be7690193c76c1d61185906be9401014fe14f1be64b74f",
+        "expected_hex": "08",
+        "expected_expansion": null
+      },
+      {
+        "offset": 1050624,
+        "end": 1050733,
+        "bytes": 109,
+        "owner": "replace test action with WSC selector",
+        "source": "display checkpoint: sfc_wsc_ai/build_probe.py",
+        "sha256": "028f7dcd23db4b560ee946e5810f58c7e84624c18c8a0e7f6679c9c4d16382cc",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1051008,
+        "end": 1051031,
+        "bytes": 23,
+        "owner": "native action continuation",
+        "source": "display checkpoint: sfc_battle_dispatch/build_probe.py",
+        "sha256": "43713e87470e59c3f62e49488f02c00bfcaf9f10117acc70cd0b34877a663940",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1051136,
+        "end": 1051148,
+        "bytes": 12,
+        "owner": "native action thunk with original VM bytes",
+        "source": "display checkpoint: sfc_battle_dispatch/build_probe.py",
+        "sha256": "7943a9ab65e05a2f0416a844f2d63f265a473069bbf42e0ebe1707e6eb54ba17",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1081344,
+        "end": 1081692,
+        "bytes": 348,
+        "owner": "WSC normal Sheraha selection; input SFC actor work RAM",
+        "source": "display checkpoint: sfc_wsc_ai/build_probe.py",
+        "sha256": "430a23cca7f321e1eef3ae165af19db589230a02dbad5dadefbb51c8e393aa88",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1082112,
+        "end": 1082168,
+        "bytes": 56,
+        "owner": "private WSC R(n); only n=9 or255 used",
+        "source": "display checkpoint: sfc_wsc_ai/build_probe.py",
+        "sha256": "bd8ef1fdb6e7158b0a3fc909f3e6aeabd48affaf8683462a0a9f6e13de8fb4ee",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1082368,
+        "end": 1082403,
+        "bytes": 35,
+        "owner": "private RNG seed",
+        "source": "display checkpoint: sfc_wsc_ai/build_probe.py",
+        "sha256": "a4e2e001289b943fcd3ef540ec753760b34977f697df8efc52a3bee4542597a7",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1082880,
+        "end": 1082960,
+        "bytes": 80,
+        "owner": "official WSC spell costs",
+        "source": "display checkpoint: sfc_wsc_ai/build_probe.py",
+        "sha256": "7825e218dacc408b6c674dd88b887eb17b9f717481ca0e8e04677ca6849622da",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1085440,
+        "end": 1086070,
+        "bytes": 630,
+        "owner": "scoped complete actor definition loader",
+        "source": "display checkpoint: consolidated definition, base_stats, armor_mapping, sheraha_display loaders",
+        "sha256": "0c70ca5f3e9ed7f9214d471c5cb25663a95a114de27e3bf01fff58523d7f73f1",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1087488,
+        "end": 1087588,
+        "bytes": 100,
+        "owner": "scoped native spawn",
+        "source": "display checkpoint: consolidated definition, base_stats, armor_mapping, sheraha_display loaders",
+        "sha256": "db62fcd58358413f60f2b970014fa1e2f00108328551ba2a242dfec501a2d961",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1089536,
+        "end": 1089624,
+        "bytes": 88,
+        "owner": "21:A000 scoped dimensions",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "1cafd2199855db0c61db68d06f8baa0648a3e1ad9f87b981e9dcea6201687b75",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1089792,
+        "end": 1089921,
+        "bytes": 129,
+        "owner": "21:A100 scoped bitmap copy",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "4f80f2c44238cc3653b379d0a510e72dd441e35ad75b327586e4a7ce549fd0ff",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1090048,
+        "end": 1090133,
+        "bytes": 85,
+        "owner": "21:A200 scoped palette source",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "2d13062db0b626b7bd34d9db437c91d6cc22287a1f405af6cd31397c794e5cd2",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1102336,
+        "end": 1104534,
+        "bytes": 2198,
+        "owner": "Magic return nine_gateway",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "77587c964e5e6169ff2f1b871d52a4de9c2f5c7d26de6081bf20b40e377e7d50",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1104896,
+        "end": 1104927,
+        "bytes": 31,
+        "owner": "Magic return terrain_wrapper",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "28e5c83a2105c19541abe0f269e58522301b640e4e2e4e7cadb9a6ebcff18cec",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1104944,
+        "end": 1104951,
+        "bytes": 7,
+        "owner": "Magic return terrain_thunk",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "f0402344cfa0aef68daff9259c9649298175ca5fe201a6d132701890dfea8f72",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1104960,
+        "end": 1105021,
+        "bytes": 61,
+        "owner": "Magic return return_audio",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "adbc3dbacc5a7accea07a8212839ba72a1dbe07da1d03c78c2ea4226584ff09c",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1105152,
+        "end": 1105833,
+        "bytes": 681,
+        "owner": "Magic return speaker_gateway",
+        "source": "unit9_magic_return_speaker/tail_fixture.py",
+        "sha256": "066845fc5b6e3999c4833bb64dce43deee777c5d7a868ff3f4d6eb32d8b07fa5",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1105920,
+        "end": 1106128,
+        "bytes": 208,
+        "owner": "Magic four-contact proposal gate",
+        "source": "unit9_magic_four_directions/gate_source.py",
+        "sha256": "d540dc89bf16741cbf91178df79bf7cd71cca8b6a011bd08d5be845294559ab9",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1106176,
+        "end": 1106180,
+        "bytes": 4,
+        "owner": "Magic final private gateway",
+        "source": "final bank23 wake bridge entry",
+        "sha256": "2eedd546146150a0a39ae4f280c6db47d601a3ae39db4652b6108e00349c74e3",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1106944,
+        "end": 1107288,
+        "bytes": 344,
+        "owner": "Magic guarded return resolver, early grant disabled",
+        "source": "unit9_magic_connection_fixture.py:return_resolver; nine completion owns grant",
+        "sha256": "5f6b239664cae3371824f6996e286f920748fa1c52bd81f38fb5aaf84abce727",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1107712,
+        "end": 1107913,
+        "bytes": 201,
+        "owner": "Magic native boat entry",
+        "source": "unit9_magic_boat_fixture.py:code",
+        "sha256": "be7b4c04a28333070f3031383c6dcffbb7eddf52f01512f6aa615ea2952ee816",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1107968,
+        "end": 1108251,
+        "bytes": 283,
+        "owner": "Magic source dispatch and final cleanup",
+        "source": "unit9_magic_connection_fixture.py:jump with final acceptance and return lengths",
+        "sha256": "df2223c5eb42e75d2e2dcf54aa95ada486e3d3e297fdb7533a9bc82bcc482ed4",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1108304,
+        "end": 1108346,
+        "bytes": 42,
+        "owner": "Magic return native_thunks",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "e333e0e03c1bf0d249a9fc972ae007172eb179fd22c12234284d66f139ff1dc7",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1108352,
+        "end": 1108972,
+        "bytes": 620,
+        "owner": "Magic return nine_scene",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "d1353df17178ff2fd21dfe24ddb79ed96dc829acc5edf9de17790ee2d4f7de82",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1108992,
+        "end": 1109851,
+        "bytes": 859,
+        "owner": "Magic return bird_11",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "4c4546e0920241a47f360a74b7b2acbba8d558ccf3860e2dc558ddb361bb48d6",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1109851,
+        "end": 1110792,
+        "bytes": 941,
+        "owner": "Magic return bird_12",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "ee3ce11b0ddef8f4d3429df7efa903dc135a481e221b4f360243b231e0d48162",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1110792,
+        "end": 1111569,
+        "bytes": 777,
+        "owner": "Magic return bird_13",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "9d8600daf987f55f25ebc9db77fcbd704216d079c273bea0e0edb69f80dfe178",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1111569,
+        "end": 1112428,
+        "bytes": 859,
+        "owner": "Magic return bird_14",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "975a07ef0647b04691122e24631499f299e61d0349b4c806a4031e51f1826a88",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1112428,
+        "end": 1113287,
+        "bytes": 859,
+        "owner": "Magic return bird_15",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "ea1c86f45258f416cde8b569d6db60fdc5605186e67075f65672dcacfda6f9a5",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1113344,
+        "end": 1113900,
+        "bytes": 556,
+        "owner": "Magic return speaker_controller",
+        "source": "unit9_magic_return_speaker/tail_fixture.py",
+        "sha256": "8fac633dd59cc5842c623a3b97fc8bdeb48837a96aa702b33a59d834ce053952",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1114368,
+        "end": 1114398,
+        "bytes": 30,
+        "owner": "official Sheraha ROM definition",
+        "source": "display checkpoint: consolidated definition, base_stats, armor_mapping, sheraha_display loaders",
+        "sha256": "89a955768d272a8ebea5a66960effb7a74f37f67a6334429ec5cb62ccedeee78",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1118208,
+        "end": 1123584,
+        "bytes": 5376,
+        "owner": "lossless WSC Sheraha image, 12 by 14 tiles",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "32df3826d2beb63dd6886bb129c1f59c38a4ce8ba4f7d6b1bc5b94ee4aaf7cdc",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1123584,
+        "end": 1123616,
+        "bytes": 32,
+        "owner": "converted WSC Sheraha palette",
+        "source": "display checkpoint: sheraha_display/build_probe.py and extract_assets.py",
+        "sha256": "31141828bf2ebf61268c43d5f567ec7c1e59d2afa4b37e9a4d3d2f7acf7ad3de",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1130496,
+        "end": 1130643,
+        "bytes": 147,
+        "owner": "Magic proposal dialogue",
+        "source": "unit9_magic_connection_fixture.py:scripts(WSC)",
+        "sha256": "9805ebac0a20bf06d083548cd3e1fcc91520356a161ca691f9cc1bd34740b7e0",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1131008,
+        "end": 1131479,
+        "bytes": 471,
+        "owner": "Magic final six-wake and departure script",
+        "source": "WSC scripts; native hide/sync; final cue/wake/departure source",
+        "sha256": "b9d5210f6b89f5384455c5a9571164400b765dc73d563f5f26d49d9619c98e51",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1131520,
+        "end": 1131522,
+        "bytes": 2,
+        "owner": "Magic initial return sentinel",
+        "source": "registered nine-return entry C400",
+        "sha256": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1132030,
+        "end": 1132032,
+        "bytes": 2,
+        "owner": "Magic full-bag silent return sentinel",
+        "source": "unit9_magic_connection_fixture.py:return_resolver",
+        "sha256": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1132544,
+        "end": 1133187,
+        "bytes": 643,
+        "owner": "Magic return nine_script",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "a933340e3a53bda8ad800ae0cc26e48ae9ec305fa89da6fb7c627ba75bcf18b3",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1133312,
+        "end": 1133479,
+        "bytes": 167,
+        "owner": "Magic return later_script",
+        "source": "unit9_magic_return_speaker/tail_fixture.py",
+        "sha256": "5284088401594cafb3f38e0d985a3a858551b60089ddd8aa8285c7939ca451a3",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1134592,
+        "end": 1135369,
+        "bytes": 777,
+        "owner": "Magic return bird_7",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "422a441df318e8c19f41e56db5b1eab4d619ef50a077f0cf12d4e1cea0c8277d",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1135369,
+        "end": 1136392,
+        "bytes": 1023,
+        "owner": "Magic return bird_8",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "df68542f021c120bdb8c2f1f2da0a75cb8fee88f0faf5f122c3912f25217fe53",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1136392,
+        "end": 1137169,
+        "bytes": 777,
+        "owner": "Magic return bird_9",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "1d5212f6d7d0e34ed3cb0f321a2daf04b6702b4d8f4d2cfc7e094e8ae6478fa6",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1137169,
+        "end": 1138110,
+        "bytes": 941,
+        "owner": "Magic return bird_10",
+        "source": "unit9_magic_return_nine/fixture.py",
+        "sha256": "326dc5478e9e0b9c75a43ba07186660906dbe27bf3487238f706a01783db1f2e",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1146880,
+        "end": 1150446,
+        "bytes": 3566,
+        "owner": "Song30 length and accepted sequence",
+        "source": "unit9_song30_transfer_fixture.py: accepted SPC RAM 2000..2DEC, original native transfer",
+        "sha256": "069195b505d010adb3633424219bebc1590a03f286d5dd958bc32b698042dab0",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1167872,
+        "end": 1170976,
+        "bytes": 3104,
+        "owner": "Magic acceptance departure_controller",
+        "source": "unit9_magic_four_directions/fixture.py",
+        "sha256": "97ce79eb4d7299c86582883da4fa741880066ed16f4acb6b3e713072b28a39b9",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1172000,
+        "end": 1172208,
+        "bytes": 208,
+        "owner": "Magic acceptance wake_registration",
+        "source": "unit9_magic_four_directions/prefix_fixture.py",
+        "sha256": "c15e8c324973f02861255c412c907a3798ba846861190b1288c3558ef4d3ece2",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1172224,
+        "end": 1172322,
+        "bytes": 98,
+        "owner": "Magic96 cue helper",
+        "source": "unit9_magic_confiscation_cue/build.py",
+        "sha256": "ff85c62182dbc3dc2306fe01190ae88a28c4aeaa103b66724d322a9a09e5cb88",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1173888,
+        "end": 1173930,
+        "bytes": 42,
+        "owner": "Magic acceptance native_thunks",
+        "source": "unit9_magic_four_directions/prefix_fixture.py",
+        "sha256": "e333e0e03c1bf0d249a9fc972ae007172eb179fd22c12234284d66f139ff1dc7",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1174016,
+        "end": 1176728,
+        "bytes": 2712,
+        "owner": "Magic acceptance wake_scene",
+        "source": "unit9_magic_four_directions/prefix_fixture.py",
+        "sha256": "bc4d347f7f63a21ebd2e16ce0b4798ea99cba1639e83de6ab232c79feddf0d25",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1176768,
+        "end": 1177288,
+        "bytes": 520,
+        "owner": "Magic acceptance wake_templates",
+        "source": "unit9_magic_four_directions/prefix_fixture.py",
+        "sha256": "ae61533e28e1c8f6545e6e7b0031a1e724458bb377b32db43f89a23ee43f38ab",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1177312,
+        "end": 1178395,
+        "bytes": 1083,
+        "owner": "Magic acceptance departure_gateway",
+        "source": "unit9_magic_four_directions/fixture.py",
+        "sha256": "3c1ea28c61a5bc90ffe43652c4915adbed8a8b3f46c9be4c4574affad28a2094",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1178624,
+        "end": 1178953,
+        "bytes": 329,
+        "owner": "Magic acceptance departure_scene",
+        "source": "unit9_magic_four_directions/fixture.py",
+        "sha256": "b3f6c7f06cd122399bd94be1bd31a407f12f5a59c10351e8d73e6e0bac3cb4bd",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1178960,
+        "end": 1178976,
+        "bytes": 16,
+        "owner": "Magic acceptance contact_table",
+        "source": "unit9_magic_four_directions/prefix_fixture.py",
+        "sha256": "aa23b53097ea156444d67db6295dec35d5d1cd0901c4dbb3a18043c729396083",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      },
+      {
+        "offset": 1179040,
+        "end": 1179438,
+        "bytes": 398,
+        "owner": "Magic acceptance wake_bridge",
+        "source": "unit9_magic_four_directions/prefix_fixture.py",
+        "sha256": "9f4286da68f939dcabaf428f896e804ede6d999fc49a4802ec6df38311cd0745",
+        "expected_hex": null,
+        "expected_expansion": "FF"
+      }
+    ],
+    "comparison_only": {
+      "sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+      "matching_ranges": 74,
+      "mismatching_ranges": []
+    }
+  }
+}
