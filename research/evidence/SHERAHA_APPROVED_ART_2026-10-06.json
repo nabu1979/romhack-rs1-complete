@@ -1,0 +1,1273 @@
+{
+  "status": "PASS_FOCUSED_APPROVED_SHERAHA_ART",
+  "scope": "Approved image integration and initial battle render; no whole-regression or whole-ROM release claim",
+  "base_commit": "49963ac5d812d04563ad8d2b08561e96af86a42c",
+  "build": {
+    "status": "PASS_FOCUSED_ART_BUILD",
+    "baseline_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+    "candidate_sha256": "13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772",
+    "build_count": 3,
+    "optimized_build_match": true,
+    "changed_bytes": 4722,
+    "opcode_operand_changes": [
+      {
+        "offset": "10A045",
+        "before": "0E",
+        "after": "10",
+        "owner": "21:A000 scoped dimensions"
+      },
+      {
+        "offset": "10A163",
+        "before": "15",
+        "after": "18",
+        "owner": "21:A100 scoped bitmap copy"
+      },
+      {
+        "offset": "10A23F",
+        "before": "A5",
+        "after": "A8",
+        "owner": "21:A200 scoped palette source"
+      }
+    ],
+    "protected_owner_count": 98,
+    "protected_owners": [
+      "native_load_hook",
+      "Magic event resolver hook",
+      "Magic jump dispatch hook",
+      "rom_size",
+      "counter_contact_hook",
+      "Magic boat hook",
+      "sheryl_conversation_hook",
+      "sheryl_actor_preservation_hook",
+      "spawn hook",
+      "native_cleanup_hook",
+      "bitmap builder entry",
+      "palette source hook",
+      "dimensions entry",
+      "Song30 stored native pointer",
+      "Song30 original sample IDs",
+      "post-allocation-join actor hook",
+      "Magic official standing descriptor",
+      "alternate_vm_hook",
+      "startup_vm_hook",
+      "scoped action VM entry",
+      "music_vm_hook",
+      "official stone E0 control bit",
+      "official stone E2 control bit",
+      "official stone E3 control bit",
+      "official stone E4 control bit",
+      "official stone E5 control bit",
+      "official stone E6 control bit",
+      "official stone E7 control bit",
+      "official stone E8 control bit",
+      "private_battle_bridge",
+      "native_startup",
+      "alternate_start_clear",
+      "load_invalidate",
+      "cleanup_invalidate",
+      "clear_battle",
+      "clear_active",
+      "replace test action with WSC selector",
+      "native action continuation",
+      "native action thunk with original VM bytes",
+      "WSC normal Sheraha selection; input SFC actor work RAM",
+      "private WSC R(n); only n=9 or255 used",
+      "private RNG seed",
+      "official WSC spell costs",
+      "scoped complete actor definition loader",
+      "scoped native spawn",
+      "sheryl_outer",
+      "sheryl_resolver",
+      "retain_sheryl_actor",
+      "load_scope_clear",
+      "choice_close",
+      "gate_and_storage",
+      "private_award",
+      "sheryl_classifier",
+      "counter_contact",
+      "Magic return nine_gateway",
+      "Magic return terrain_wrapper",
+      "Magic return terrain_thunk",
+      "Magic return return_audio",
+      "Magic return speaker_gateway",
+      "Magic four-contact proposal gate",
+      "Magic final private gateway",
+      "Magic guarded return resolver, early grant disabled",
+      "Magic native boat entry",
+      "Magic source dispatch and final cleanup",
+      "Magic return native_thunks",
+      "Magic return nine_scene",
+      "Magic return bird_11",
+      "Magic return bird_12",
+      "Magic return bird_13",
+      "Magic return bird_14",
+      "Magic return bird_15",
+      "Magic return speaker_controller",
+      "official Sheraha ROM definition",
+      "post_script",
+      "choice_script",
+      "revisit_script",
+      "Magic proposal dialogue",
+      "Magic final six-wake and departure script",
+      "Magic initial return sentinel",
+      "Magic full-bag silent return sentinel",
+      "Magic return nine_script",
+      "Magic return later_script",
+      "Magic return bird_7",
+      "Magic return bird_8",
+      "Magic return bird_9",
+      "Magic return bird_10",
+      "Song30 length and accepted sequence",
+      "Magic acceptance departure_controller",
+      "Magic acceptance wake_registration",
+      "Magic96 cue helper",
+      "Magic acceptance native_thunks",
+      "Magic acceptance wake_scene",
+      "Magic acceptance wake_templates",
+      "Magic acceptance departure_gateway",
+      "Magic acceptance departure_scene",
+      "Magic acceptance contact_table",
+      "Magic acceptance wake_bridge",
+      "pending_private_music"
+    ],
+    "original_region_changes_from_baseline": [
+      "007FDC",
+      "007FDD",
+      "007FDE",
+      "007FDF"
+    ],
+    "palette_unchanged": true,
+    "image_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+    "allocated_ranges": 103,
+    "expansion_bytes": 36740,
+    "additional_reserved_bytes": 768,
+    "next_asset_offset": "113100",
+    "gap_after_palette": 2272,
+    "checksum": [
+      39112,
+      26423
+    ],
+    "whole_regression": false
+  },
+  "conversion": {
+    "status": "PASS_APPROVED_PNG_CONVERSION",
+    "approved_png_sha256": "34ae0ac96e8854646a51e87d6d37651bd479da222446be6c39d6351212c9f774",
+    "crop": [
+      0,
+      16,
+      1048,
+      1485
+    ],
+    "reduced_size": [
+      87,
+      122
+    ],
+    "canvas": [
+      96,
+      128
+    ],
+    "padding_top": 6,
+    "alpha_min": 128,
+    "palette": "unchanged WSC-derived SNES BGR555",
+    "reduction": "integer pixel-center nearest; squared RGB distance; lowest-index ties",
+    "image_offset": 1118208,
+    "palette_offset": 1124352,
+    "width_tiles": 11,
+    "height_tiles": 16,
+    "image_bytes": 6144,
+    "image_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc"
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "tests": 5,
+    "normal": true,
+    "optimized": true,
+    "coverage": [
+      "canonical hash and size",
+      "independent SNES planar decode of all 12288 pixels",
+      "visible bbox and padding",
+      "integer reduction geometry and storage separation",
+      "four invalid source variants rejected"
+    ]
+  },
+  "runs": [
+    {
+      "name": "baseline_mss",
+      "input_sha256": {
+        "rom": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+        "sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "observer": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "job": "44766c94717a61c6bb7b7264b025ea33c937674a88ad52c7b3d59d33b98b743c",
+        "pre_conversation_state": "02231cf8faa6ad228ad72dfaa1be3c98fc5d4c952c5b93d92db4abec34731c05"
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "result": {
+        "result": "OWNED_BATTLE_STARTED",
+        "frames": 378,
+        "loads": 0,
+        "scope": "0000",
+        "B8B9": 13,
+        "counts": {
+          "BATTLE": 1,
+          "CONVERSATION_RETURN": 1,
+          "MUSIC": 2,
+          "NPC_CONTACT": 1,
+          "PRIVATE_CALL": 1,
+          "SHERYL": 1,
+          "STARTUP": 1
+        }
+      },
+      "sprite_counts": {
+        "hooks": {
+          "BITMAP_ENTRY": 1,
+          "BITMAP_RETURN": 1,
+          "DIMENSIONS_ENTRY": 1,
+          "DIMENSIONS_RETURN": 1,
+          "IMAGE_COPY_FIRST": 1,
+          "PALETTE_ENTRY": 1
+        },
+        "copy_loop_count": 2688,
+        "source_read_count": 5376,
+        "source_unique": 5376,
+        "source_min": 2265088,
+        "source_max": 2270463,
+        "copy_destination": 48128,
+        "copy_write_count": 5376,
+        "copy_write_unique": 5376,
+        "copy_write_min": 8371200,
+        "copy_write_max": 8376575
+      },
+      "image_copy": {
+        "bytes": 5376,
+        "source_bus_range_inclusive": [
+          "0x229000",
+          "0x22a4ff"
+        ],
+        "destination_bus_range_inclusive": [
+          "0x7fbc00",
+          "0x7fd0ff"
+        ],
+        "source_sha256": "32df3826d2beb63dd6886bb129c1f59c38a4ce8ba4f7d6b1bc5b94ee4aaf7cdc",
+        "copied_sha256": "32df3826d2beb63dd6886bb129c1f59c38a4ce8ba4f7d6b1bc5b94ee4aaf7cdc",
+        "final_staging_buffer_still_matches": false,
+        "staging_note": "Copy-return bytes are authoritative; native game reuses the WRAM staging buffer after VRAM upload.",
+        "native_dimensions_hex": "0E0B"
+      },
+      "vram": {
+        "base_byte_offset": "0x1000",
+        "row_stride_bytes": 512,
+        "source_width_tiles": 12,
+        "source_height_tiles": 14,
+        "exact_tiles_matched": 168
+      },
+      "gameplay_comparison": {
+        "persistent_party_records": {
+          "equal": true,
+          "start": "0x0",
+          "end_exclusive": "0x1000",
+          "baseline_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "candidate_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476"
+        },
+        "party_battle_records": {
+          "equal": true,
+          "start": "0x16000",
+          "end_exclusive": "0x17000",
+          "baseline_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "candidate_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2"
+        },
+        "sheraha_battle_record": {
+          "equal": true,
+          "start": "0x17000",
+          "end_exclusive": "0x17100",
+          "baseline_sha256": "e0bb0452b9d6c39debb5d5d39a12d83fc89320fd4a574adbf9be5acdaf2ae943",
+          "candidate_sha256": "e0bb0452b9d6c39debb5d5d39a12d83fc89320fd4a574adbf9be5acdaf2ae943"
+        },
+        "battle_context": {
+          "equal": true,
+          "start": "0x1ff00",
+          "end_exclusive": "0x1ff10",
+          "baseline_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "candidate_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1"
+        },
+        "music_state": {
+          "equal": true,
+          "start": "0x1700",
+          "end_exclusive": "0x170c",
+          "baseline_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "candidate_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219"
+        }
+      },
+      "artifact_sha256": {
+        "after_bitmap_copy.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "capture_transform.json": "a5d4ce8cb9168f9089b0dd175a3dc27d4e82f3a5ddef4a6dbdcdbf91334015d9",
+        "lifetime.tsv": "ad3c452cc79d066aa64189452205f5360080b135154eae2699fc3a03e27a4ad4",
+        "sprite_trace.tsv": "4d6b9ca9a3f1d3523ffb6bff5c94f08d26145cd7d459cde71b8f57475e3ca9fa",
+        "first_reads.tsv": "efdc8c3171ad8bc3c429e4d018929c8a4c1fbb9d010668bc1ca48f1347360bfc",
+        "final.state.txt": "399fd405a7084d5f7f5e3e83892fb4de755da06751b9b25e6a8435f6ba1f9b35",
+        "continuation.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.cgram": "ca0185e172fee470aa4c03dd88ad00894257dabfe43d6b76ae8f674d029e11a0",
+        "sprite_counts.json": "d33d4f1dc8b4bd929eb37b927f33fba30fd9aa5a76b7d27eda8c3546cae11ed0",
+        "trace.tsv": "14ab7d39b4346740518b8fc76e86dc868693217686dbb8f1a497774bd3546c7e",
+        "continuation.oam": "997cec047d55c4be811855ce391d06940a27a7d169a0c07e1837fe56246179dd",
+        "BATTLE.mss": "6fc0b70d42937508be4ca52563153acf83281150b8f2b6ca62a30ae571d9baff",
+        "CONVERSATION_RETURN.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "observer.lua": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "BATTLE.vram": "3fb1962c5100f1f331010924be7eed5b26d90cff9881df2bac6704ded8da6f14",
+        "choice.ram": "7b3e78b13c6e6144513d46fd5cafc33a36663ecdc7ef61fcb94f1349a713b64b",
+        "PRIVATE_CALL.state.txt": "280ceae3c9a4ef26811901d5a45972055307672e57a0f2a2a2239e57f8f9997d",
+        "PRIVATE_CALL.ram": "e0151c14e9dda7dd6570a60efefef7197a7b4e1554d209bbfcdb296d127e9f26",
+        "after_bitmap_copy.state.txt": "1ac4f57c1f59d565597cb973eb4664022929fceb6e4369caebed7d17023b7c3d",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CONVERSATION_RETURN.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "PRIVATE_CALL.mss": "864c999fd2ca032e2043ce8c44bba1802238f52c16c4d38bc60d6b12fcac949a",
+        "legacy.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "job.lua": "44766c94717a61c6bb7b7264b025ea33c937674a88ad52c7b3d59d33b98b743c",
+        "continuation.state.txt": "032cf35cae720aa52aaf787fa1be9f1dd941a11cdaa3f4e4a43723a9ba80cdda",
+        "PRIVATE_CALL.vram": "3fb1962c5100f1f331010924be7eed5b26d90cff9881df2bac6704ded8da6f14",
+        "choice.state.txt": "e42e765e83cc6aa8e5f66ccb8e0fb4c2e65d563d4c734c2b383d448547891d39",
+        "CONVERSATION_RETURN.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "final.png": "c157ef8d59668db1bba59340574e71c7c23e51a296b5ced9c358ee4ca96eab85",
+        "BATTLE.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+        "preflight.json": "bf8127b1c0e30da87586bba2e238a177ab063770402f3443e61610a63cf58451",
+        "choice.mss": "c4b5fc2bb14bd7bd46866998c510c1ba3d3ee2561a91ef11391447545f9bcdb6",
+        "continuation.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+        "final.ram": "36a2f8d8a21d2832691dcb35cedf71f6f01db95768280c61e7373049d53ec3c2",
+        "choice.png": "2fd07c28d9ce06d90793848fa685446f43c11f0fd21db1d4f9cac4881adb1bf9",
+        "result.json": "027c3425de68dfbcdf5a4b1b1734932697f4495cc1ad0cd52aa2668cb98fcef9",
+        "CONVERSATION_RETURN.ram": "b4805ed3bcfa2a277d08020faecdf86969f9b3105742133cebeffff33c165b69",
+        "choice.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "continuation.mss": "025d2b6e698893ae59d06692dca8621ba793356841733388522dc35932f77a19",
+        "copied_image.bin": "32df3826d2beb63dd6886bb129c1f59c38a4ce8ba4f7d6b1bc5b94ee4aaf7cdc",
+        "CONVERSATION_RETURN.mss": "5c41a8b5c51e2cf4207fa5e54a7e22aa04ad97122d11a590669f8e6d102cab12",
+        "setup.tsv": "584bdb4ad3c8855fc3a8da805c97a788e90918101dc0fc55e4a1cd0eec8fb0c8",
+        "memory_types.txt": "60df5b30c4426dad2728cf1df568d9737d7462a21ea3b8167fce9d747db95229",
+        "continuation.ram": "d61d442b64a3c301a1b096110783a95e0b44cc10e2cfc1510131a474124b90a4",
+        "CONVERSATION_RETURN.vram": "3fb1962c5100f1f331010924be7eed5b26d90cff9881df2bac6704ded8da6f14",
+        "BATTLE.ram": "2698cf55957e87fc63f29cdcc4eefb7305bc7ff15656bef8ce0de123377c4c81",
+        "PRIVATE_CALL.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "BATTLE.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "PRIVATE_CALL.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "battle_native_256x224.png": "48a372c6c8c6d9f063752d770939cef203d94a00c4fd4f46e781f26cfc649923",
+        "final.vram": "69c1ab92c6852afbd7c8f7f320afb113d419ac2c409ad91eca6d6707ca071d53",
+        "after_bitmap_copy.vram": "cd9f4447f7b332aad4c6e31e7a02fdd67a2702a59a666d331fe0b11ac40bba98",
+        "choice.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "battle_4x3_896x672.png": "a070d275f7931d97693ee25f3926553cd60a69bf01adad9b9e3270f3d93b9158",
+        "final.mss": "367f3b6de66b6569fb30d3763128eab0f093fbfee6b699f41622b843637e2efc",
+        "BATTLE.state.txt": "8cfdd4af076d4ca8ae8a7f03f6880814998e17208bbc142b8893e4f71eaa2159",
+        "choice.vram": "3a62bba4539ee59902d4be849097698dd8a78465d23592fa0bff1018cccb3aa2",
+        "after_bitmap_copy.cgram": "9bf15d39e384d5bff7b96a8bbf393518e1fedeabfe8b3639a7a5750cf7bb29f4",
+        "CONVERSATION_RETURN.state.txt": "f9d3d6af05289a12c89c32db5b007e7da4fba1728ae24553362a14eb9afc98e4",
+        "continuation.vram": "8e5034cd0fdb9692cca286b719bb48e161a5efff6e6f5f0b26639ef49e43651c",
+        "PRIVATE_CALL.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.oam": "456dd694ff26c90ab1a533c0fa0c07c04ce90f7b627708afe13ed46b93e41cc0",
+        "BATTLE.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "pixel_match": null,
+      "validation_sha256": "60fea94e90ad2750ca880674d87ac23357e0c93883bc8539208aa7c78a9a667e"
+    },
+    {
+      "name": "approved_art_v1_mss",
+      "input_sha256": {
+        "rom": "13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772",
+        "sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "observer": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "job": "e0eaec536e14c0ce9438f2a0ed881bad89c97ce117ac23989c4c92f3e49d7910",
+        "pre_conversation_state": "02231cf8faa6ad228ad72dfaa1be3c98fc5d4c952c5b93d92db4abec34731c05"
+      },
+      "exit_code": 0,
+      "diagnostics": 3846,
+      "result": {
+        "result": "OWNED_BATTLE_STARTED",
+        "frames": 378,
+        "loads": 0,
+        "scope": "0000",
+        "B8B9": 13,
+        "counts": {
+          "BATTLE": 1,
+          "CONVERSATION_RETURN": 1,
+          "MUSIC": 2,
+          "NPC_CONTACT": 1,
+          "PRIVATE_CALL": 1,
+          "SHERYL": 1,
+          "STARTUP": 1
+        }
+      },
+      "sprite_counts": {
+        "hooks": {
+          "BITMAP_ENTRY": 1,
+          "BITMAP_RETURN": 1,
+          "DIMENSIONS_ENTRY": 1,
+          "DIMENSIONS_RETURN": 1,
+          "IMAGE_COPY_FIRST": 1,
+          "PALETTE_ENTRY": 1
+        },
+        "copy_loop_count": 3072,
+        "source_read_count": 6144,
+        "source_unique": 6144,
+        "source_min": 2265088,
+        "source_max": 2271231,
+        "copy_destination": 48128,
+        "copy_write_count": 6144,
+        "copy_write_unique": 6144,
+        "copy_write_min": 8371200,
+        "copy_write_max": 8377343
+      },
+      "image_copy": {
+        "bytes": 6144,
+        "source_bus_range_inclusive": [
+          "0x229000",
+          "0x22a7ff"
+        ],
+        "destination_bus_range_inclusive": [
+          "0x7fbc00",
+          "0x7fd3ff"
+        ],
+        "source_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "copied_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "final_staging_buffer_still_matches": false,
+        "staging_note": "Copy-return bytes are authoritative; native game reuses the WRAM staging buffer after VRAM upload.",
+        "native_dimensions_hex": "100B"
+      },
+      "vram": {
+        "base_byte_offset": "0x1000",
+        "row_stride_bytes": 512,
+        "source_width_tiles": 12,
+        "source_height_tiles": 16,
+        "exact_tiles_matched": 192
+      },
+      "gameplay_comparison": {
+        "persistent_party_records": {
+          "equal": true,
+          "start": "0x0",
+          "end_exclusive": "0x1000",
+          "baseline_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "candidate_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "changed_offsets": []
+        },
+        "party_battle_records": {
+          "equal": true,
+          "start": "0x16000",
+          "end_exclusive": "0x17000",
+          "baseline_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "candidate_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "changed_offsets": []
+        },
+        "sheraha_battle_record": {
+          "equal": false,
+          "start": "0x17000",
+          "end_exclusive": "0x17100",
+          "baseline_sha256": "e0bb0452b9d6c39debb5d5d39a12d83fc89320fd4a574adbf9be5acdaf2ae943",
+          "candidate_sha256": "b5dd55fb1c23063466933fcbfa7fad1108bd72bcc4508a0e66e8b27d560a5c36",
+          "changed_offsets": [
+            "0x1706d",
+            "0x1706f"
+          ]
+        },
+        "battle_context": {
+          "equal": true,
+          "start": "0x1ff00",
+          "end_exclusive": "0x1ff10",
+          "baseline_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "candidate_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "changed_offsets": []
+        },
+        "music_state": {
+          "equal": true,
+          "start": "0x1700",
+          "end_exclusive": "0x170c",
+          "baseline_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "candidate_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "changed_offsets": []
+        }
+      },
+      "artifact_sha256": {
+        "after_bitmap_copy.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "capture_transform.json": "d51533d4272eab4448ce9f03ef0966201aa4de5505e0c70f241888b47bb65270",
+        "lifetime.tsv": "ad3c452cc79d066aa64189452205f5360080b135154eae2699fc3a03e27a4ad4",
+        "sprite_trace.tsv": "bd3990366171c3145e4b3f7c2519383c9bce622cfe3af9bc6666655cd35e7c9b",
+        "first_reads.tsv": "efdc8c3171ad8bc3c429e4d018929c8a4c1fbb9d010668bc1ca48f1347360bfc",
+        "final.state.txt": "ae0b42d70cdc74a7a3a72606f655780ad3d89f94bd909426c6ca7e78531317c6",
+        "continuation.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.cgram": "ca0185e172fee470aa4c03dd88ad00894257dabfe43d6b76ae8f674d029e11a0",
+        "sprite_counts.json": "bc2851c1e671574e03490181b9be1fc856ae75019e688fa847e312a619aecc43",
+        "trace.tsv": "14ab7d39b4346740518b8fc76e86dc868693217686dbb8f1a497774bd3546c7e",
+        "continuation.oam": "997cec047d55c4be811855ce391d06940a27a7d169a0c07e1837fe56246179dd",
+        "BATTLE.mss": "6fc0b70d42937508be4ca52563153acf83281150b8f2b6ca62a30ae571d9baff",
+        "CONVERSATION_RETURN.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "observer.lua": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "BATTLE.vram": "3fb1962c5100f1f331010924be7eed5b26d90cff9881df2bac6704ded8da6f14",
+        "choice.ram": "7b3e78b13c6e6144513d46fd5cafc33a36663ecdc7ef61fcb94f1349a713b64b",
+        "PRIVATE_CALL.state.txt": "280ceae3c9a4ef26811901d5a45972055307672e57a0f2a2a2239e57f8f9997d",
+        "PRIVATE_CALL.ram": "e0151c14e9dda7dd6570a60efefef7197a7b4e1554d209bbfcdb296d127e9f26",
+        "after_bitmap_copy.state.txt": "21dd666530061206a1e6607261ce4a5a4f79de1b8b1b7c92b4df37bce7a661f6",
+        "stdout.log": "9a26c05a5da43abc952fe54fbc40e2bbf4817ff7d38b57c2b6e7b421196090e5",
+        "CONVERSATION_RETURN.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "PRIVATE_CALL.mss": "864c999fd2ca032e2043ce8c44bba1802238f52c16c4d38bc60d6b12fcac949a",
+        "legacy.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "job.lua": "e0eaec536e14c0ce9438f2a0ed881bad89c97ce117ac23989c4c92f3e49d7910",
+        "continuation.state.txt": "032cf35cae720aa52aaf787fa1be9f1dd941a11cdaa3f4e4a43723a9ba80cdda",
+        "PRIVATE_CALL.vram": "3fb1962c5100f1f331010924be7eed5b26d90cff9881df2bac6704ded8da6f14",
+        "choice.state.txt": "e42e765e83cc6aa8e5f66ccb8e0fb4c2e65d563d4c734c2b383d448547891d39",
+        "CONVERSATION_RETURN.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "final.png": "e93d31af68a8fc8d6c8e6235658de80d5b51e8257b412ae633e684cda7633461",
+        "BATTLE.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+        "preflight.json": "3383a5ee82f5901619a3afdd9e5b6debf88ea1918ec0729e883b21f031e14307",
+        "choice.mss": "c4b5fc2bb14bd7bd46866998c510c1ba3d3ee2561a91ef11391447545f9bcdb6",
+        "continuation.png": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "final.ram": "3fda3beffb550758b47d76e1506057d4d47c18ba04ebc162828030a172d45e53",
+        "choice.png": "2fd07c28d9ce06d90793848fa685446f43c11f0fd21db1d4f9cac4881adb1bf9",
+        "result.json": "027c3425de68dfbcdf5a4b1b1734932697f4495cc1ad0cd52aa2668cb98fcef9",
+        "CONVERSATION_RETURN.ram": "b4805ed3bcfa2a277d08020faecdf86969f9b3105742133cebeffff33c165b69",
+        "choice.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "continuation.mss": "025d2b6e698893ae59d06692dca8621ba793356841733388522dc35932f77a19",
+        "copied_image.bin": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "CONVERSATION_RETURN.mss": "5c41a8b5c51e2cf4207fa5e54a7e22aa04ad97122d11a590669f8e6d102cab12",
+        "setup.tsv": "e173fe407062f9a9b16b30c8f7d134461d49bc67b674c2114c36cb07dc2d2058",
+        "memory_types.txt": "60df5b30c4426dad2728cf1df568d9737d7462a21ea3b8167fce9d747db95229",
+        "continuation.ram": "d61d442b64a3c301a1b096110783a95e0b44cc10e2cfc1510131a474124b90a4",
+        "CONVERSATION_RETURN.vram": "3fb1962c5100f1f331010924be7eed5b26d90cff9881df2bac6704ded8da6f14",
+        "BATTLE.ram": "2698cf55957e87fc63f29cdcc4eefb7305bc7ff15656bef8ce0de123377c4c81",
+        "PRIVATE_CALL.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "BATTLE.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "PRIVATE_CALL.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "battle_native_256x224.png": "bbe5356c8e3af8dbb0cdebe172bf9a98cd28bd4541557f107f83d95d53f89f75",
+        "final.vram": "b7263e368f28294b3980602d7ca9a13153da48bf52971d0365ff20228884e9df",
+        "after_bitmap_copy.vram": "cd9f4447f7b332aad4c6e31e7a02fdd67a2702a59a666d331fe0b11ac40bba98",
+        "choice.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "battle_4x3_896x672.png": "0a42bc6a8c619a9320e4a9e492ad7a4c8dc9545124e4d373d025829ed6f079e8",
+        "final.mss": "79a75d334e849947c4b7d8495177a0fbe4331f222a88f61e3d183a01877a3a0a",
+        "BATTLE.state.txt": "8cfdd4af076d4ca8ae8a7f03f6880814998e17208bbc142b8893e4f71eaa2159",
+        "choice.vram": "3a62bba4539ee59902d4be849097698dd8a78465d23592fa0bff1018cccb3aa2",
+        "after_bitmap_copy.cgram": "9bf15d39e384d5bff7b96a8bbf393518e1fedeabfe8b3639a7a5750cf7bb29f4",
+        "CONVERSATION_RETURN.state.txt": "f9d3d6af05289a12c89c32db5b007e7da4fba1728ae24553362a14eb9afc98e4",
+        "continuation.vram": "8e5034cd0fdb9692cca286b719bb48e161a5efff6e6f5f0b26639ef49e43651c",
+        "PRIVATE_CALL.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.oam": "456dd694ff26c90ab1a533c0fa0c07c04ce90f7b627708afe13ed46b93e41cc0",
+        "BATTLE.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "pixel_match": {
+        "canvas_origin": [
+          56,
+          47
+        ],
+        "opaque_pixels_exactly_matched": 7582,
+        "total_opaque_source_pixels": 7582,
+        "visible_bounds_exclusive": [
+          59,
+          53,
+          143,
+          174
+        ],
+        "palette": "live CGRAM bytes128..159, RGB5 expanded by bit replication"
+      },
+      "validation_sha256": "2dc0911060caf8597c44776e07670dcb1c5e31073494ce4327495bfee822379d"
+    },
+    {
+      "name": "baseline_cold",
+      "input_sha256": {
+        "rom": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+        "sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "observer": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "job": "14e01c67846567f2afca135817f25093fdf4931664979563d21cffc3e37a880a"
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "result": {
+        "result": "OWNED_BATTLE_STARTED",
+        "frames": 1026,
+        "loads": 4,
+        "scope": "0000",
+        "B8B9": 13,
+        "counts": {
+          "BATTLE": 1,
+          "CONVERSATION_RETURN": 1,
+          "LOAD": 4,
+          "MUSIC": 3,
+          "NPC_CONTACT": 1,
+          "PRIVATE_CALL": 1,
+          "RESET": 1,
+          "SHERYL": 1,
+          "STARTUP": 1
+        }
+      },
+      "sprite_counts": {
+        "hooks": {
+          "BITMAP_ENTRY": 1,
+          "BITMAP_RETURN": 1,
+          "DIMENSIONS_ENTRY": 1,
+          "DIMENSIONS_RETURN": 1,
+          "IMAGE_COPY_FIRST": 1,
+          "PALETTE_ENTRY": 1
+        },
+        "copy_loop_count": 2688,
+        "source_read_count": 5376,
+        "source_unique": 5376,
+        "source_min": 2265088,
+        "source_max": 2270463,
+        "copy_destination": 48128,
+        "copy_write_count": 5376,
+        "copy_write_unique": 5376,
+        "copy_write_min": 8371200,
+        "copy_write_max": 8376575
+      },
+      "image_copy": {
+        "bytes": 5376,
+        "source_bus_range_inclusive": [
+          "0x229000",
+          "0x22a4ff"
+        ],
+        "destination_bus_range_inclusive": [
+          "0x7fbc00",
+          "0x7fd0ff"
+        ],
+        "source_sha256": "32df3826d2beb63dd6886bb129c1f59c38a4ce8ba4f7d6b1bc5b94ee4aaf7cdc",
+        "copied_sha256": "32df3826d2beb63dd6886bb129c1f59c38a4ce8ba4f7d6b1bc5b94ee4aaf7cdc",
+        "final_staging_buffer_still_matches": false,
+        "staging_note": "Copy-return bytes are authoritative; native game reuses the WRAM staging buffer after VRAM upload.",
+        "native_dimensions_hex": "0E0B"
+      },
+      "vram": {
+        "base_byte_offset": "0x1000",
+        "row_stride_bytes": 512,
+        "source_width_tiles": 12,
+        "source_height_tiles": 14,
+        "exact_tiles_matched": 168
+      },
+      "gameplay_comparison": {
+        "persistent_party_records": {
+          "equal": true,
+          "start": "0x0",
+          "end_exclusive": "0x1000",
+          "baseline_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "candidate_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476"
+        },
+        "party_battle_records": {
+          "equal": true,
+          "start": "0x16000",
+          "end_exclusive": "0x17000",
+          "baseline_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "candidate_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2"
+        },
+        "sheraha_battle_record": {
+          "equal": true,
+          "start": "0x17000",
+          "end_exclusive": "0x17100",
+          "baseline_sha256": "e0bb0452b9d6c39debb5d5d39a12d83fc89320fd4a574adbf9be5acdaf2ae943",
+          "candidate_sha256": "e0bb0452b9d6c39debb5d5d39a12d83fc89320fd4a574adbf9be5acdaf2ae943"
+        },
+        "battle_context": {
+          "equal": true,
+          "start": "0x1ff00",
+          "end_exclusive": "0x1ff10",
+          "baseline_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "candidate_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1"
+        },
+        "music_state": {
+          "equal": true,
+          "start": "0x1700",
+          "end_exclusive": "0x170c",
+          "baseline_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "candidate_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219"
+        }
+      },
+      "artifact_sha256": {
+        "loaded_4.state.txt": "2dbb71b9b999746cac4b9a54f486b1de72e8e39eb0462a76447a04df3c461332",
+        "after_bitmap_copy.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "capture_transform.json": "d51533d4272eab4448ce9f03ef0966201aa4de5505e0c70f241888b47bb65270",
+        "lifetime.tsv": "86823c913e0727912fdc9c6d6c54ff9989755a6093d294fb95b5bf4827ca5b66",
+        "sprite_trace.tsv": "ccf0527b95100f8da607620fcb71e1a558f6b7effd859581ceb7198eb96bc066",
+        "first_reads.tsv": "b4af2d087551adf7a157c818ed38dec26cf43d214dfcb952f70ba6ccb5adeee1",
+        "final.state.txt": "85db9729660e90fcf7f4922389105c78b40345f8bef81d4f56d353c3ff12b740",
+        "final.cgram": "ca0185e172fee470aa4c03dd88ad00894257dabfe43d6b76ae8f674d029e11a0",
+        "sprite_counts.json": "d33d4f1dc8b4bd929eb37b927f33fba30fd9aa5a76b7d27eda8c3546cae11ed0",
+        "trace.tsv": "7a84de29f00655b3f628f1e3ac20218680505bec7b0e3270d0f6bd8efbda96dd",
+        "BATTLE.mss": "48dc32eb8c571c45557d1b66124b11201b91f33bf5fa9d3a2c4069f6d6a9fbd0",
+        "loaded_4.cgram": "77c3644623210502bb09d8ffaddd9bb3b7aa3059a9907000f7b3519beb8bbafa",
+        "CONVERSATION_RETURN.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "observer.lua": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "BATTLE.vram": "41a67fe241dc26ddac62e3c0a1f8d5e4aca72dfb1884d79379fc0400e2036f20",
+        "choice.ram": "8dd23844796ab76ecb5b76972baaeaba359eaf5beab99e6c5905cbf8c3f08eb4",
+        "PRIVATE_CALL.state.txt": "1128c5a1d4ed083890596f9e7fd8830bcb9c353e290f33e8aa08bed1dc88ee0e",
+        "PRIVATE_CALL.ram": "acba11e9d18d19ac29b046558700f31ab5b15c94d4319c18cf741735c3e95ccb",
+        "before_conversation.state.txt": "2178708d9d0e0ffca33e299a8394f014715efd5621cdf56243e3084ad4d62439",
+        "after_bitmap_copy.state.txt": "86c723a0502f5cd866152fb5e62b9f3b8df882c33d8417566ea720226a3550a7",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CONVERSATION_RETURN.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "PRIVATE_CALL.mss": "ba4d18055f84e934dbb6589aeb11a5bba7ff081c69a20b81f2e7e64034bc4611",
+        "legacy.tsv": "7756da0476a8b6a25831b9bffefbba984f7ca8f537afe7addd9f7538ec6f00fa",
+        "loaded_4.png": "77879e07264ce94e77a76cf43e3ea8a109581fd7f80e67ad1934f8f488957cca",
+        "job.lua": "14e01c67846567f2afca135817f25093fdf4931664979563d21cffc3e37a880a",
+        "loaded_4.oam": "438a62b074873d7396f639071037ba60f534eeb3b74196facb2a8d87c1291939",
+        "PRIVATE_CALL.vram": "41a67fe241dc26ddac62e3c0a1f8d5e4aca72dfb1884d79379fc0400e2036f20",
+        "before_conversation.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "choice.state.txt": "212e8541a1a15ef1bbbbebc2bbea9f8c8175c54dc180f9a6aa9626cca1a57d35",
+        "CONVERSATION_RETURN.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "final.png": "c157ef8d59668db1bba59340574e71c7c23e51a296b5ced9c358ee4ca96eab85",
+        "BATTLE.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+        "preflight.json": "0455f1d9448ed2ad0e128e94eb50da2e71a9bf56b846f25fa8d6252f06260ffd",
+        "choice.mss": "102e89ab14909f6021024544f9a778b29bae77f0a5668ec8ba185c3bdfa61620",
+        "final.ram": "cc55bca64d4285dcf06578e7cf5739d0c6de615ee6c0fde3d3c01f2f9444ac46",
+        "choice.png": "2fd07c28d9ce06d90793848fa685446f43c11f0fd21db1d4f9cac4881adb1bf9",
+        "result.json": "203992552aa510d38ff367b2fc9f18339c45d8e44e5a43abdc39f32bb5fac025",
+        "CONVERSATION_RETURN.ram": "abe5e99c010f75cfc254c4972bf9d9e1057828615d1e198f26f35474d8b05d82",
+        "choice.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "copied_image.bin": "32df3826d2beb63dd6886bb129c1f59c38a4ce8ba4f7d6b1bc5b94ee4aaf7cdc",
+        "CONVERSATION_RETURN.mss": "214b0fddcea8df0567bf65d739b5dcba1f32d875ca1229870ad1079e474225f1",
+        "setup.tsv": "167ae05210627196a600220c2089bc00c714300b0437971e47f0e5db0bded84b",
+        "loaded_4.vram": "23aa68c052601998384878c3c7f03e147ba67749ccacca7ab350d819ba2ce8e9",
+        "memory_types.txt": "60df5b30c4426dad2728cf1df568d9737d7462a21ea3b8167fce9d747db95229",
+        "CONVERSATION_RETURN.vram": "41a67fe241dc26ddac62e3c0a1f8d5e4aca72dfb1884d79379fc0400e2036f20",
+        "BATTLE.ram": "dcb7835832e751bfd5c176239bc0a34fda9a28072832332be27007c9715d59a0",
+        "PRIVATE_CALL.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "BATTLE.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "PRIVATE_CALL.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "battle_native_256x224.png": "48a372c6c8c6d9f063752d770939cef203d94a00c4fd4f46e781f26cfc649923",
+        "before_conversation.oam": "997cec047d55c4be811855ce391d06940a27a7d169a0c07e1837fe56246179dd",
+        "final.vram": "69c1ab92c6852afbd7c8f7f320afb113d419ac2c409ad91eca6d6707ca071d53",
+        "after_bitmap_copy.vram": "cd9f4447f7b332aad4c6e31e7a02fdd67a2702a59a666d331fe0b11ac40bba98",
+        "choice.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "battle_4x3_896x672.png": "a070d275f7931d97693ee25f3926553cd60a69bf01adad9b9e3270f3d93b9158",
+        "loaded_4.ram": "57e8889bafb4ccac0613fce1eb29ac1cd9dd5f0e7f97423e4602937260b0dfb8",
+        "final.mss": "58aa146f9bb8e05ba071c6e308fb83ba5abe2df049415c6c2adc08cf3392c210",
+        "before_conversation.ram": "bc9fc6e355b61c3f904bb9415241c9abc19c872a80ca32511458961c410b2d21",
+        "BATTLE.state.txt": "2dfd48b7f70bd00226deca853da24bfbcfedb92092bcf063c1fae25f49e8915a",
+        "choice.vram": "4c6fd55ca7b98ee9ef61b9a7da5cb41619da1b79cebcc5c01dace259c9cef0d1",
+        "before_conversation.mss": "7438d8d53371e0cf2132dc89aab014bc0a8b1f9ca372a95221bdd3df6284e1fb",
+        "before_conversation.png": "a9a0314448fb361118de76445c731b996add7f0c5831645d5ee142a29276400e",
+        "after_bitmap_copy.cgram": "9bf15d39e384d5bff7b96a8bbf393518e1fedeabfe8b3639a7a5750cf7bb29f4",
+        "CONVERSATION_RETURN.state.txt": "13caa3fde02b5bab8b96cf1176bdb320cf633882b347a833c1b7d57ce5d71ea0",
+        "loaded_4.mss": "7145b6262cbb048ed292d184e5f55ae28b38ec656ccab5e92d966bf9d2a552c9",
+        "before_conversation.vram": "6faa8ddde895ab80a381b24ff3465e9a646e37286eab085e861390b11736cfb1",
+        "PRIVATE_CALL.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.oam": "456dd694ff26c90ab1a533c0fa0c07c04ce90f7b627708afe13ed46b93e41cc0",
+        "BATTLE.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "pixel_match": null,
+      "validation_sha256": "80bc37e047d8b15ea1e6353e97f27c77e632b67b00f9fe7ccf8d8570c0a413b7"
+    },
+    {
+      "name": "approved_art_v1_cold",
+      "input_sha256": {
+        "rom": "13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772",
+        "sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "observer": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "job": "987bd8755d4f5e6e6b58c92944da2b3804ec1ae00df23bc841b7170bc4930655"
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "result": {
+        "result": "OWNED_BATTLE_STARTED",
+        "frames": 1026,
+        "loads": 4,
+        "scope": "0000",
+        "B8B9": 13,
+        "counts": {
+          "BATTLE": 1,
+          "CONVERSATION_RETURN": 1,
+          "LOAD": 4,
+          "MUSIC": 3,
+          "NPC_CONTACT": 1,
+          "PRIVATE_CALL": 1,
+          "RESET": 1,
+          "SHERYL": 1,
+          "STARTUP": 1
+        }
+      },
+      "sprite_counts": {
+        "hooks": {
+          "BITMAP_ENTRY": 1,
+          "BITMAP_RETURN": 1,
+          "DIMENSIONS_ENTRY": 1,
+          "DIMENSIONS_RETURN": 1,
+          "IMAGE_COPY_FIRST": 1,
+          "PALETTE_ENTRY": 1
+        },
+        "copy_loop_count": 3072,
+        "source_read_count": 6144,
+        "source_unique": 6144,
+        "source_min": 2265088,
+        "source_max": 2271231,
+        "copy_destination": 48128,
+        "copy_write_count": 6144,
+        "copy_write_unique": 6144,
+        "copy_write_min": 8371200,
+        "copy_write_max": 8377343
+      },
+      "image_copy": {
+        "bytes": 6144,
+        "source_bus_range_inclusive": [
+          "0x229000",
+          "0x22a7ff"
+        ],
+        "destination_bus_range_inclusive": [
+          "0x7fbc00",
+          "0x7fd3ff"
+        ],
+        "source_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "copied_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "final_staging_buffer_still_matches": false,
+        "staging_note": "Copy-return bytes are authoritative; native game reuses the WRAM staging buffer after VRAM upload.",
+        "native_dimensions_hex": "100B"
+      },
+      "vram": {
+        "base_byte_offset": "0x1000",
+        "row_stride_bytes": 512,
+        "source_width_tiles": 12,
+        "source_height_tiles": 16,
+        "exact_tiles_matched": 192
+      },
+      "gameplay_comparison": {
+        "persistent_party_records": {
+          "equal": true,
+          "start": "0x0",
+          "end_exclusive": "0x1000",
+          "baseline_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "candidate_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "changed_offsets": []
+        },
+        "party_battle_records": {
+          "equal": true,
+          "start": "0x16000",
+          "end_exclusive": "0x17000",
+          "baseline_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "candidate_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "changed_offsets": []
+        },
+        "sheraha_battle_record": {
+          "equal": false,
+          "start": "0x17000",
+          "end_exclusive": "0x17100",
+          "baseline_sha256": "e0bb0452b9d6c39debb5d5d39a12d83fc89320fd4a574adbf9be5acdaf2ae943",
+          "candidate_sha256": "b5dd55fb1c23063466933fcbfa7fad1108bd72bcc4508a0e66e8b27d560a5c36",
+          "changed_offsets": [
+            "0x1706d",
+            "0x1706f"
+          ]
+        },
+        "battle_context": {
+          "equal": true,
+          "start": "0x1ff00",
+          "end_exclusive": "0x1ff10",
+          "baseline_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "candidate_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "changed_offsets": []
+        },
+        "music_state": {
+          "equal": true,
+          "start": "0x1700",
+          "end_exclusive": "0x170c",
+          "baseline_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "candidate_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "changed_offsets": []
+        }
+      },
+      "artifact_sha256": {
+        "loaded_4.state.txt": "0654913c3443471c06ea8b686f702443dad5dc2fb335f5fa11360133504640e3",
+        "after_bitmap_copy.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "capture_transform.json": "d51533d4272eab4448ce9f03ef0966201aa4de5505e0c70f241888b47bb65270",
+        "lifetime.tsv": "86823c913e0727912fdc9c6d6c54ff9989755a6093d294fb95b5bf4827ca5b66",
+        "sprite_trace.tsv": "2e86b923fbe311719cf8622f17ca1069a9c9562d3895fd214a94980258e78998",
+        "first_reads.tsv": "36c078b7f576dfbe460b29e8c939284e6fb5c28e6ea0f1cc9a5d410438a242a1",
+        "final.state.txt": "854ac89b9abda384456a9f9f2764c0d4dff2a6ce7abd49a801f02cabe440a6f9",
+        "final.cgram": "ca0185e172fee470aa4c03dd88ad00894257dabfe43d6b76ae8f674d029e11a0",
+        "sprite_counts.json": "bc2851c1e671574e03490181b9be1fc856ae75019e688fa847e312a619aecc43",
+        "trace.tsv": "7a84de29f00655b3f628f1e3ac20218680505bec7b0e3270d0f6bd8efbda96dd",
+        "BATTLE.mss": "befc9726c0d644a77b73dcb082a30920b85e47e24aeeb3ed238063e8c5b52065",
+        "loaded_4.cgram": "e726e2ffc12cb2e8f3807fcc453cfd866a697e436c31ca7992d995673b36b905",
+        "CONVERSATION_RETURN.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "observer.lua": "584d62624270643d66f307a03db9fe84066e93771f18fb6cbd42325c018f790f",
+        "BATTLE.vram": "078636c016e4c41188637b70c2c398469ecfc8fbefea0fd3f46f5b58e02bbd8f",
+        "choice.ram": "f2dd4e1351fc5bff4dbc63d7d6220e30b5ce190b1360e6fc6708fa4446212bbd",
+        "PRIVATE_CALL.state.txt": "8dc5d72c154c2e2892f3be915d50593fa14aad6738de42b3ad2dbbafd8d1cc98",
+        "PRIVATE_CALL.ram": "532a9cae91a86ecc646fd4daa3202ffe877096d0c9856cc8c5d1ae098806c41c",
+        "before_conversation.state.txt": "7c7a4eed98dff5c4dfb9f757c771708730b3d7a1096d0761f0c6fa2ba49e50fa",
+        "after_bitmap_copy.state.txt": "30023d18d03149ad16e73940b46ccd4741ada3911cc77c622a6f3b5a2b10432e",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CONVERSATION_RETURN.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "PRIVATE_CALL.mss": "c275965f55a951d50bb36cdebb7bcae132ca847b72ba22d8ec1253076967b052",
+        "legacy.tsv": "7756da0476a8b6a25831b9bffefbba984f7ca8f537afe7addd9f7538ec6f00fa",
+        "loaded_4.png": "77879e07264ce94e77a76cf43e3ea8a109581fd7f80e67ad1934f8f488957cca",
+        "job.lua": "987bd8755d4f5e6e6b58c92944da2b3804ec1ae00df23bc841b7170bc4930655",
+        "loaded_4.oam": "438a62b074873d7396f639071037ba60f534eeb3b74196facb2a8d87c1291939",
+        "PRIVATE_CALL.vram": "078636c016e4c41188637b70c2c398469ecfc8fbefea0fd3f46f5b58e02bbd8f",
+        "before_conversation.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "choice.state.txt": "6f62da7e57e7df21fd228bcb52a599e57aae8b7259bc59d28cfd4d39494d9b54",
+        "CONVERSATION_RETURN.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "final.png": "e93d31af68a8fc8d6c8e6235658de80d5b51e8257b412ae633e684cda7633461",
+        "BATTLE.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+        "preflight.json": "8c4d68739579023ef3a9499f109e22bcbf2e9377e75740974ff8dbee7e2479b3",
+        "choice.mss": "4467bc7fcdb2c7563f62808ff79782c2c53afe86bc0fbd426a1ce3330db79af5",
+        "final.ram": "07a7f5e1a6bb71826d1dfd6c6e003e97e500d2f93d7e995bc1c289ef7425eaa0",
+        "choice.png": "2fd07c28d9ce06d90793848fa685446f43c11f0fd21db1d4f9cac4881adb1bf9",
+        "result.json": "203992552aa510d38ff367b2fc9f18339c45d8e44e5a43abdc39f32bb5fac025",
+        "CONVERSATION_RETURN.ram": "c0dbc658f04aa06bc419af102e6473fa612b745b50712cf8b3d1ac7e128b69ed",
+        "choice.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "copied_image.bin": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "CONVERSATION_RETURN.mss": "b726ef1a7d313802b53f0fb646428306fe48cee07bf08ed61ed6a11489f968d0",
+        "setup.tsv": "29c77e7f9e1f1a95223bb5603cc8350df840e121dead65587316b6065fb147a9",
+        "loaded_4.vram": "e9959e512d03aec8481faa3adc78434412d387b7cd619097ffaca9eb3855dea4",
+        "memory_types.txt": "60df5b30c4426dad2728cf1df568d9737d7462a21ea3b8167fce9d747db95229",
+        "CONVERSATION_RETURN.vram": "078636c016e4c41188637b70c2c398469ecfc8fbefea0fd3f46f5b58e02bbd8f",
+        "BATTLE.ram": "6a267a2444772ceef27d58bc3fd773c17031a51ea3b3cf082de9eacfc94e2748",
+        "PRIVATE_CALL.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "BATTLE.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "PRIVATE_CALL.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "battle_native_256x224.png": "bbe5356c8e3af8dbb0cdebe172bf9a98cd28bd4541557f107f83d95d53f89f75",
+        "before_conversation.oam": "997cec047d55c4be811855ce391d06940a27a7d169a0c07e1837fe56246179dd",
+        "final.vram": "b7263e368f28294b3980602d7ca9a13153da48bf52971d0365ff20228884e9df",
+        "after_bitmap_copy.vram": "cd9f4447f7b332aad4c6e31e7a02fdd67a2702a59a666d331fe0b11ac40bba98",
+        "choice.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "battle_4x3_896x672.png": "0a42bc6a8c619a9320e4a9e492ad7a4c8dc9545124e4d373d025829ed6f079e8",
+        "loaded_4.ram": "036a6721d65bf1c01745bafc0589274d15cc6ce5363688069609092fd3661ab1",
+        "final.mss": "356a57a267a412189e12adf69bacf943c83ed4c46660ccbaaf7a46ba8663833d",
+        "before_conversation.ram": "fd485a409620e60e6790f6b822af592c8e3a99800bb3dc43c8695b1c905a76de",
+        "BATTLE.state.txt": "3c68587e0109d57c2db5c46c484d9d884d041723c919120d7181bae90431c53d",
+        "choice.vram": "3edf1954a852abedb16428a8a22c884d901fb76e5fd151390af1c426ef8258cc",
+        "before_conversation.mss": "498d8a8a2c75b368408280d32f610421abf6527062ebbb7ecf71450bf3269c3e",
+        "before_conversation.png": "a9a0314448fb361118de76445c731b996add7f0c5831645d5ee142a29276400e",
+        "after_bitmap_copy.cgram": "9bf15d39e384d5bff7b96a8bbf393518e1fedeabfe8b3639a7a5750cf7bb29f4",
+        "CONVERSATION_RETURN.state.txt": "1d70645061a60d2069341ac18ccbc155e0af47b2d341ed5d84c69d15109cc72d",
+        "loaded_4.mss": "dcdb57f5e2299caeb5b741909c8fb3e5c8906d63adb29f07babfa0e14a15fc0b",
+        "before_conversation.vram": "6674dd44844b0c538af86d88221f7c7496028e21827b72bda9f9dc15e4d489f1",
+        "PRIVATE_CALL.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.oam": "456dd694ff26c90ab1a533c0fa0c07c04ce90f7b627708afe13ed46b93e41cc0",
+        "BATTLE.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "pixel_match": {
+        "canvas_origin": [
+          56,
+          47
+        ],
+        "opaque_pixels_exactly_matched": 7582,
+        "total_opaque_source_pixels": 7582,
+        "visible_bounds_exclusive": [
+          59,
+          53,
+          143,
+          174
+        ],
+        "palette": "live CGRAM bytes128..159, RGB5 expanded by bit replication"
+      },
+      "validation_sha256": "674766a6e397293f75ea59c2ee7648f741a1cbec13cf29cf9b48e5a042d63c79"
+    },
+    {
+      "name": "approved_art_v1_same_rom_restore",
+      "input_sha256": {
+        "rom": "13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772",
+        "sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "observer": "dd26251bbf23faf3a946499bc4ef5303fdcb97cf1d117bd7a49eb2327707089b",
+        "job": "7a71dd4e5ad33ad5e9bb225671e30db7ede5ad040be1eac712aef9fb1043d66c",
+        "pre_conversation_state": "498d8a8a2c75b368408280d32f610421abf6527062ebbb7ecf71450bf3269c3e"
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "result": {
+        "result": "OWNED_BATTLE_STARTED",
+        "frames": 378,
+        "loads": 0,
+        "scope": "0000",
+        "B8B9": 13,
+        "counts": {
+          "BATTLE": 1,
+          "CONVERSATION_RETURN": 1,
+          "MUSIC": 2,
+          "NPC_CONTACT": 1,
+          "PRIVATE_CALL": 1,
+          "SHERYL": 1,
+          "STARTUP": 1
+        }
+      },
+      "sprite_counts": {
+        "hooks": {
+          "BITMAP_ENTRY": 1,
+          "BITMAP_RETURN": 1,
+          "DIMENSIONS_ENTRY": 1,
+          "DIMENSIONS_RETURN": 1,
+          "IMAGE_COPY_FIRST": 1,
+          "PALETTE_ENTRY": 1
+        },
+        "copy_loop_count": 3072,
+        "source_read_count": 6144,
+        "source_unique": 6144,
+        "source_min": 2265088,
+        "source_max": 2271231,
+        "copy_destination": 48128,
+        "copy_write_count": 6144,
+        "copy_write_unique": 6144,
+        "copy_write_min": 8371200,
+        "copy_write_max": 8377343
+      },
+      "image_copy": {
+        "bytes": 6144,
+        "source_bus_range_inclusive": [
+          "0x229000",
+          "0x22a7ff"
+        ],
+        "destination_bus_range_inclusive": [
+          "0x7fbc00",
+          "0x7fd3ff"
+        ],
+        "source_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "copied_sha256": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "final_staging_buffer_still_matches": false,
+        "staging_note": "Copy-return bytes are authoritative; native game reuses the WRAM staging buffer after VRAM upload.",
+        "native_dimensions_hex": "100B"
+      },
+      "vram": {
+        "base_byte_offset": "0x1000",
+        "row_stride_bytes": 512,
+        "source_width_tiles": 12,
+        "source_height_tiles": 16,
+        "exact_tiles_matched": 192
+      },
+      "gameplay_comparison": {
+        "persistent_party_records": {
+          "equal": true,
+          "start": "0x0",
+          "end_exclusive": "0x1000",
+          "baseline_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "candidate_sha256": "9d01e698e5720cf3a8c29491586a9d618fe1d3892ba3b1dbaba1fe2475e4f476",
+          "changed_offsets": []
+        },
+        "party_battle_records": {
+          "equal": true,
+          "start": "0x16000",
+          "end_exclusive": "0x17000",
+          "baseline_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "candidate_sha256": "d5bc3ae83d6ef35d21fedf005c85b6a3e362bbacc63c5407c7f11156afe778c2",
+          "changed_offsets": []
+        },
+        "sheraha_battle_record": {
+          "equal": false,
+          "start": "0x17000",
+          "end_exclusive": "0x17100",
+          "baseline_sha256": "e0bb0452b9d6c39debb5d5d39a12d83fc89320fd4a574adbf9be5acdaf2ae943",
+          "candidate_sha256": "b5dd55fb1c23063466933fcbfa7fad1108bd72bcc4508a0e66e8b27d560a5c36",
+          "changed_offsets": [
+            "0x1706d",
+            "0x1706f"
+          ]
+        },
+        "battle_context": {
+          "equal": true,
+          "start": "0x1ff00",
+          "end_exclusive": "0x1ff10",
+          "baseline_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "candidate_sha256": "69a5118a170e847e16ebaeaa8ed51428d93306f06c3aeba17992798b81c5ccb1",
+          "changed_offsets": []
+        },
+        "music_state": {
+          "equal": true,
+          "start": "0x1700",
+          "end_exclusive": "0x170c",
+          "baseline_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "candidate_sha256": "595c4a3376823b95d2ed854bd329659b01728cb95db78c979b966975f3937219",
+          "changed_offsets": []
+        }
+      },
+      "artifact_sha256": {
+        "after_bitmap_copy.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "capture_transform.json": "d51533d4272eab4448ce9f03ef0966201aa4de5505e0c70f241888b47bb65270",
+        "lifetime.tsv": "ad3c452cc79d066aa64189452205f5360080b135154eae2699fc3a03e27a4ad4",
+        "sprite_trace.tsv": "bd3990366171c3145e4b3f7c2519383c9bce622cfe3af9bc6666655cd35e7c9b",
+        "first_reads.tsv": "16c6574bc1c5b267db020140d9055ea5cf485ffc8b7c53991ecb7718277a044f",
+        "final.state.txt": "854ac89b9abda384456a9f9f2764c0d4dff2a6ce7abd49a801f02cabe440a6f9",
+        "continuation.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.cgram": "ca0185e172fee470aa4c03dd88ad00894257dabfe43d6b76ae8f674d029e11a0",
+        "continuation.sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "sprite_counts.json": "bc2851c1e671574e03490181b9be1fc856ae75019e688fa847e312a619aecc43",
+        "trace.tsv": "14ab7d39b4346740518b8fc76e86dc868693217686dbb8f1a497774bd3546c7e",
+        "continuation.oam": "997cec047d55c4be811855ce391d06940a27a7d169a0c07e1837fe56246179dd",
+        "BATTLE.mss": "befc9726c0d644a77b73dcb082a30920b85e47e24aeeb3ed238063e8c5b52065",
+        "CONVERSATION_RETURN.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "observer.lua": "dd26251bbf23faf3a946499bc4ef5303fdcb97cf1d117bd7a49eb2327707089b",
+        "BATTLE.vram": "078636c016e4c41188637b70c2c398469ecfc8fbefea0fd3f46f5b58e02bbd8f",
+        "choice.ram": "f2dd4e1351fc5bff4dbc63d7d6220e30b5ce190b1360e6fc6708fa4446212bbd",
+        "PRIVATE_CALL.state.txt": "8dc5d72c154c2e2892f3be915d50593fa14aad6738de42b3ad2dbbafd8d1cc98",
+        "PRIVATE_CALL.ram": "532a9cae91a86ecc646fd4daa3202ffe877096d0c9856cc8c5d1ae098806c41c",
+        "after_bitmap_copy.state.txt": "30023d18d03149ad16e73940b46ccd4741ada3911cc77c622a6f3b5a2b10432e",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "CONVERSATION_RETURN.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "PRIVATE_CALL.mss": "c275965f55a951d50bb36cdebb7bcae132ca847b72ba22d8ec1253076967b052",
+        "legacy.tsv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "job.lua": "7a71dd4e5ad33ad5e9bb225671e30db7ede5ad040be1eac712aef9fb1043d66c",
+        "CONVERSATION_RETURN.sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "continuation.state.txt": "7c7a4eed98dff5c4dfb9f757c771708730b3d7a1096d0761f0c6fa2ba49e50fa",
+        "PRIVATE_CALL.vram": "078636c016e4c41188637b70c2c398469ecfc8fbefea0fd3f46f5b58e02bbd8f",
+        "choice.sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "choice.state.txt": "6f62da7e57e7df21fd228bcb52a599e57aae8b7259bc59d28cfd4d39494d9b54",
+        "CONVERSATION_RETURN.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "final.png": "e93d31af68a8fc8d6c8e6235658de80d5b51e8257b412ae633e684cda7633461",
+        "BATTLE.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+        "preflight.json": "863adef2b8c8a8208eab75a34f0025f0150a2d2da29659ea25ce478ffc2b4907",
+        "choice.mss": "4467bc7fcdb2c7563f62808ff79782c2c53afe86bc0fbd426a1ce3330db79af5",
+        "continuation.png": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+        "final.ram": "07a7f5e1a6bb71826d1dfd6c6e003e97e500d2f93d7e995bc1c289ef7425eaa0",
+        "choice.png": "2fd07c28d9ce06d90793848fa685446f43c11f0fd21db1d4f9cac4881adb1bf9",
+        "result.json": "027c3425de68dfbcdf5a4b1b1734932697f4495cc1ad0cd52aa2668cb98fcef9",
+        "CONVERSATION_RETURN.ram": "c0dbc658f04aa06bc419af102e6473fa612b745b50712cf8b3d1ac7e128b69ed",
+        "choice.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "continuation.mss": "72ae65e1e96845139b0080a09fa3f79f15d718b54c4653981630069a6d6bdd84",
+        "copied_image.bin": "980b4619b21fa753a99f0ba47dca2f18f9174f34ce0463c30a2cc7d9a88812bc",
+        "CONVERSATION_RETURN.mss": "b726ef1a7d313802b53f0fb646428306fe48cee07bf08ed61ed6a11489f968d0",
+        "setup.tsv": "e173fe407062f9a9b16b30c8f7d134461d49bc67b674c2114c36cb07dc2d2058",
+        "BATTLE.sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "memory_types.txt": "60df5b30c4426dad2728cf1df568d9737d7462a21ea3b8167fce9d747db95229",
+        "continuation.ram": "fd485a409620e60e6790f6b822af592c8e3a99800bb3dc43c8695b1c905a76de",
+        "CONVERSATION_RETURN.vram": "078636c016e4c41188637b70c2c398469ecfc8fbefea0fd3f46f5b58e02bbd8f",
+        "BATTLE.ram": "6a267a2444772ceef27d58bc3fd773c17031a51ea3b3cf082de9eacfc94e2748",
+        "PRIVATE_CALL.png": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1",
+        "BATTLE.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "PRIVATE_CALL.oam": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2",
+        "battle_native_256x224.png": "bbe5356c8e3af8dbb0cdebe172bf9a98cd28bd4541557f107f83d95d53f89f75",
+        "final.vram": "b7263e368f28294b3980602d7ca9a13153da48bf52971d0365ff20228884e9df",
+        "after_bitmap_copy.vram": "cd9f4447f7b332aad4c6e31e7a02fdd67a2702a59a666d331fe0b11ac40bba98",
+        "choice.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "battle_4x3_896x672.png": "0a42bc6a8c619a9320e4a9e492ad7a4c8dc9545124e4d373d025829ed6f079e8",
+        "final.mss": "356a57a267a412189e12adf69bacf943c83ed4c46660ccbaaf7a46ba8663833d",
+        "BATTLE.state.txt": "3c68587e0109d57c2db5c46c484d9d884d041723c919120d7181bae90431c53d",
+        "choice.vram": "3edf1954a852abedb16428a8a22c884d901fb76e5fd151390af1c426ef8258cc",
+        "final.sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "PRIVATE_CALL.sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "after_bitmap_copy.cgram": "9bf15d39e384d5bff7b96a8bbf393518e1fedeabfe8b3639a7a5750cf7bb29f4",
+        "CONVERSATION_RETURN.state.txt": "1d70645061a60d2069341ac18ccbc155e0af47b2d341ed5d84c69d15109cc72d",
+        "continuation.vram": "6674dd44844b0c538af86d88221f7c7496028e21827b72bda9f9dc15e4d489f1",
+        "after_bitmap_copy.sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "PRIVATE_CALL.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15",
+        "final.oam": "456dd694ff26c90ab1a533c0fa0c07c04ce90f7b627708afe13ed46b93e41cc0",
+        "BATTLE.cgram": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "pixel_match": {
+        "canvas_origin": [
+          56,
+          47
+        ],
+        "opaque_pixels_exactly_matched": 7582,
+        "total_opaque_source_pixels": 7582,
+        "visible_bounds_exclusive": [
+          59,
+          53,
+          143,
+          174
+        ],
+        "palette": "live CGRAM bytes128..159, RGB5 expanded by bit replication"
+      },
+      "validation_sha256": "feca83d1482e01fee3715a9b0226a6f58fcbc6a65b36f9d5599db708ceb7d953"
+    }
+  ],
+  "paired_state": {
+    "status": "PASS_NEW_ROM_PAIRED_PRE_CONVERSATION_STATE",
+    "rom": {
+      "sha256": "13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772"
+    },
+    "state": {
+      "sha256": "498d8a8a2c75b368408280d32f610421abf6527062ebbb7ecf71450bf3269c3e"
+    },
+    "sram_sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+    "checks": {
+      "same_rom_restore_all_wram_exact": true,
+      "persistent_party_and_save_region_0000_11FB_equal_v2": true,
+      "native_field_vm_1200_16FF_equal_v2": true,
+      "private_event_region_1FF00_1FF41_equal_v2": true,
+      "sram_at_state_restore_exact_v2": true,
+      "sram_at_battle_exact_v2": true,
+      "cold_and_restored_sprite_render_equal": true,
+      "before_conversation_pub_render_equal_v2": true
+    },
+    "cold_diagnostics": 0,
+    "same_rom_restore_diagnostics": 0,
+    "old_rom_state_cross_rom_diagnostics": 3846,
+    "caveat": "Old-ROM MSS cross-ROM run renders correctly but emits diagnostics; use this new-ROM paired state or cold SRAM instead. No unsupported claim that those diagnostics are harmless. Full unsaved scratch WRAM is not identical across cold boots; all checked persistent party/save, field/VM, private-event bytes and SRAM match delivered v2."
+  },
+  "limits": [
+    "Old-ROM MSS -> new-ROM test emitted 3846 uninitialized-read diagnostics; not declared harmless. Cold and new-ROM paired-state tests are distinct zero-diagnostic runs.",
+    "Native placement gives visible bounds (59,53)-(143,174), 8px lower bottom than old sprite; original on-screen foot baseline is not preserved.",
+    "No new full combat/victory/reward/Magic regression or whole-ROM release acceptance.",
+    "Runtime source is a snapshot requiring existing private inputs and compatible Mesen runtime; ROM/state/runtime bytes are not included in the repository."
+  ],
+  "source_emission_check": {
+    "status": "PASS_STATIC_NAMED_SOURCE_EMISSION",
+    "rom_constructed": false,
+    "runtime_executed": false,
+    "range_count": 74,
+    "allocated_bytes": 34520,
+    "expansion_allocated_bytes": 34458,
+    "original_declared_bytes": 62,
+    "source_emission_digest": "df7c4654de5f103ab85a819bde91e9e74ca84eb75d8ac5e54dd5dca99ff3134d",
+    "independent_process_digests": [
+      "df7c4654de5f103ab85a819bde91e9e74ca84eb75d8ac5e54dd5dca99ff3134d",
+      "df7c4654de5f103ab85a819bde91e9e74ca84eb75d8ac5e54dd5dca99ff3134d"
+    ],
+    "negative_guards": [
+      "original_mutation",
+      "wsc_mutation",
+      "spc_mutation",
+      "overlap"
+    ],
+    "legacy_literal_operand_scan": [],
+    "legacy_scan_limit": "Literal common long addressing opcodes only; not complete reachability or indirect access proof"
+  },
+  "opcode_checks": [
+    {
+      "status": "passed",
+      "test_methods": 12,
+      "failures": 0,
+      "errors": 0,
+      "opcode_cases": 138,
+      "case_families": {
+        "bridge": 26,
+        "music": 63,
+        "npc": 49
+      },
+      "music_accepted": 20,
+      "npc_native_replay": 45,
+      "source_files_unchanged": true,
+      "source_sha256": {
+        "unit10_sheryl_adapter.py": "55553779dbb9ce38f178a724b0307c8fae03f0f422d9ec2f95445a5cd4420350",
+        "unit10_sheryl_music.py": "88da99ad06bcee6b7e23acd659cf2488f112818da4f8da42c5378b971a25dbdc",
+        "unit9_sheraha_music_fixture.py": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b"
+      },
+      "test_source_sha256": "bbaec7274d2406bd8d8ca1fbb6d9d988e56a6b33105534f1ba9b733ca3f85694",
+      "boundary": "Native E=0 opcode semantics only. No ROM read, build, emulator, accepted bridge callee, live route, audible output, or release proof."
+    },
+    {
+      "status": "passed",
+      "test_methods": 12,
+      "failures": 0,
+      "errors": 0,
+      "opcode_cases": 138,
+      "case_families": {
+        "bridge": 26,
+        "music": 63,
+        "npc": 49
+      },
+      "music_accepted": 20,
+      "npc_native_replay": 45,
+      "source_files_unchanged": true,
+      "source_sha256": {
+        "unit10_sheryl_adapter.py": "55553779dbb9ce38f178a724b0307c8fae03f0f422d9ec2f95445a5cd4420350",
+        "unit10_sheryl_music.py": "88da99ad06bcee6b7e23acd659cf2488f112818da4f8da42c5378b971a25dbdc",
+        "unit9_sheraha_music_fixture.py": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b"
+      },
+      "test_source_sha256": "bbaec7274d2406bd8d8ca1fbb6d9d988e56a6b33105534f1ba9b733ca3f85694",
+      "boundary": "Native E=0 opcode semantics only. No ROM read, build, emulator, accepted bridge callee, live route, audible output, or release proof."
+    }
+  ],
+  "harness_setup_note": "Two initial opcode command invocations used an unsupported external report-root and were rejected before tests ran. Reissued under the supported default runs directory; normal and optimized 138-case suites both passed. No ROM or test case was changed."
+}

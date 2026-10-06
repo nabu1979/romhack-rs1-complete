@@ -1,6 +1,7 @@
 # Unit10 source-built candidate
 
-This is a reproducible, unadopted candidate with bounded Sheryl evidence. See
+This is a reproducible candidate with bounded Sheryl evidence and the
+2026-10-06 approved Sheraha artwork. Whole-ROM release adoption remains separate. See
 `checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md` for scope and remaining work.
 No ROM, SPC, savestate, raw RAM or emulator binary is stored here.
 
@@ -32,8 +33,10 @@ python tools/unit10_production/check_native_battle_graph.py --help
 The opcode model is native-E=0, limited instruction semantics. It does not
 simulate a full core, interrupts or accepted native callees. The graph checker
 models a bounded original VM route and explicitly lists opaque-call limits.
-`check_sources.py --compare` optionally compares with the pinned4a77 ROM; that
-comparison is read-only and never supplies emission bytes.
+`check_sources.py --compare` is a historical pinned4a77 comparison. After the
+approved artwork replacement it is expected to reject the changed display
+ranges; it is not the current artwork regression check. It remains read-only
+and never supplies emission bytes. Use the focused checker below for this art.
 
 ## Bounded runtime
 
@@ -70,6 +73,33 @@ missing and synthetic evidence. It checks the named v4 tree, including archived
 recipe provenance under its verification directory; it is not a generic claim
 that any future run has passed. Its output is constrained to WORKROOT/verification.
 
-The recorded build identity is
+The historical Unit10 build identity is
 `ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b`.
-No formal adoption, distribution or global compatibility claim is made.
+The current approved-art build identity is
+`13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772`.
+No whole-ROM formal adoption or global compatibility claim is made.
+
+
+## Approved artwork and focused checks
+
+See `research/confirmed/SFC_SHERAHA_APPROVED_ART_2026-10-06.md` for scope.
+`sheraha_approved_sprite.py` holds the canonical 4-bit indexed source. Ordinary
+builds use only the Python standard library; the high-resolution PNG/Pillow are
+not required. `convert_sheraha_approved_png.py` is an optional provenance audit
+when the exact approved PNG and unchanged 32-byte palette are available.
+
+```sh
+python -B -m unittest discover -s tools/unit10_production -p test_sheraha_approved_sprite.py -v
+python -O -B -m unittest discover -s tools/unit10_production -p test_sheraha_approved_sprite.py -v
+python tools/unit10_production/check_sheraha_art_build.py --baseline /private/previous-candidate.sfc --candidate /private/new-candidate/candidate.sfc --manifest /private/new-candidate/build.json
+```
+
+The focused checker verifies the exact three display operand changes, every
+other ROM byte, canonical image, relocated unchanged palette, allocation
+separation, checksum, and owner hashes. It does not run the game. The runtime
+snapshot in `verification_snapshots/sheraha_art_20261006/` requires the recorded
+private inputs/Mesen runtime and verifies fresh conversation-to-battle loading.
+
+Use a pre-conversation state made under the new ROM, or cold-load the ordinary
+SRAM. The old-ROM MSS cross-ROM test produced 3,846 diagnostics; its successful
+render is not a zero-diagnostic pass or proof that those warnings are harmless.

@@ -15,10 +15,12 @@ G&S 6.5等は技術資料・比較対象として利用し、実装基盤には�
 
 ## 現在の状態
 
-**Unit10は単一source候補でSheryl同期戦闘と、承認済み開始前強化入力によるMagicの原版港への帰還を限定確認済み。原版/候補の同条件SAVE/reset/LOADと別の描画完了追試は一致し、連続対照の診断は同じ16件ずつ。旧MSS復元付き試験の25,700件全体は未説明。Sheryl割込み窓は13模擬NMI例・4自然対照・1no-opとsource上の非再入性で限定確認済み。Magic上側等の留保と本人の最終確認・正式採用/配布判断を残す。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
+本人がシェラハの生成画像案を採用し、ROMへの反映を指示したため、画像反映後の個人試遊候補をsourceから生成した。**現在の画像反映候補は2 MiB、SHA256 `13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772`。正常起動・新ROM用stateからの通常会話→戦闘開始、全192tile/7582不透明画素を限定確認済み。** [画像反映の記録](research/confirmed/SFC_SHERAHA_APPROVED_ART_2026-10-06.md)と[checkpoint末尾](checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md#採用済みシェラハ画像の反映と個人試遊候補2026-10-06-utc)を参照。これは画像の採用・限定表示検証であり、以下の旧候補の回帰結果を新ROMで全面再実行したという意味ではない。全体の正式採用・公開配布の判断は引き続き別とする。
+
+**画像変更前のUnit10基点候補 `ed4365c6…` ではSheryl同期戦闘と、承認済み開始前強化入力によるMagicの原版港への帰還を限定確認済み。原版/候補の同条件SAVE/reset/LOADと別の描画完了追試は一致し、連続対照の診断は同じ16件ずつ。旧MSS復元付き試験の25,700件全体は未説明。Sheryl割込み窓は13模擬NMI例・4自然対照・1no-opとsource上の非再入性で限定確認済み。Magic上側等の留保と本人の最終確認・正式採用/配布判断を残す。** Unit 0〜8は各承認範囲でPASSしている。ROMサイズ方針は2 MiB。
 
 - シェリル会話・シェラハ戦・報酬、石定義と装備、魔の島の追加処理、SAVE/LOAD、曲30の再生・選曲は、それぞれ記録されたfixtureと条件の範囲で確認済み。異なる工程の結果を合わせて、最新fixtureの全体回帰PASSとはしない。
-- 現在の候補と限界は[Unit10 source/Sheryl checkpoint](checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)。次の判断資料は[Unit10 PLAN](docs/plans/SFC_UNIT10_PLAN_2026-10-06.md)、証拠と終了評価は[Unit9 checkpoint](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。工程別の入力identity・hash・検証条件・診断・訂正・残件を参照する。
+- 画像反映後の候補、画像変更前の各検証identity、現在の限界は[Unit10 source/Sheryl checkpoint](checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md)。次の判断資料は[Unit10 PLAN](docs/plans/SFC_UNIT10_PLAN_2026-10-06.md)、証拠と終了評価は[Unit9 checkpoint](checkpoints/UNIT9_SONG30_TRANSFER_2026-10-04.md)。工程別の入力identity・hash・検証条件・診断・訂正・残件を参照する。
 - 安定基準fixtureは[actor06最終退場までの限定成果](research/confirmed/SFC_UNIT9_MAGIC_MAGE_HIDE_2026-10-04.md)（2 MiB、SHA-256 `4f091ffeee17e7cd0031374bcd098741bdf1bdcbce2c1b5581ca4a7787a190e0`）。後続checkpointの更新やprobeのPASSは、このfixtureへの採用を意味しない。
 - 最新の[魔の島の限定probe](research/confirmed/SFC_UNIT9_MAGIC_SIX_NPC_CONTRACT_2026-10-04.md)では、6人起床・台詞・退出、採用された剥奪SE/明滅、左右の鳥による回収・帰還を、記録された人工入力から確認。拒否後の再提案と再訪表示には既知差を残す方針。準備済み入力から通常帰路・船回収・帰港まで確認したが、診断8,075件全体の原因、途中ROM切替などの留保があり、完成sceneとしては未採用。
 
@@ -36,3 +38,4 @@ Unit 6の接続契約、Unit 7のRAM/flag配置、Unit 8の容量条件を固定
 - [旧Workレビュー台帳](docs/review/REVIEWED_SOURCES.md)／[一次ログ](archive/source-logs/README.md) — 過去成果の採否・訂正・provenance。一次ログ自体は確定仕様ではない
 
 仕様判断はユーザーの最新の明示指示と正本に従う。WSC固有イベントは公式資料へ照合し、採用済みのSFC固有差を無断で変更しない。詳しい操作・実行手順と工程履歴は、上記の各資料に記録する。
+

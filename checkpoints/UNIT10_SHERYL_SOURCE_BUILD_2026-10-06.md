@@ -266,3 +266,43 @@ frontの75:6B/event06F7はF9/5E:3Eへ移動する。northの東側7B:44以降は
 - `tools/unit10_production/verification_snapshots/rs1-unit10-interrupt-coverage/`：原layoutのcheckerとobserver source。過去launchの再実行指示ではない。
 
 継続推奨：GPT-6.1 Sol / High。次の作業は本人確認/採用判断と、その判断で必要になった最小変更に限定する。モデル変更は自動実施していない。
+
+
+
+## 採用済みシェラハ画像の反映と個人試遊候補（2026-10-06 UTC）
+
+本人は比較済みの生成案に「よし。今回案を採用する。ロムに反映せよ」と指示した。これに従って、画像・転送寸法・移動が必要なpalette配置だけを更新した。原版SFC/WSCと採用SPC・sourceから生成した新しい個人試遊候補は2MiB、SHA256 `13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772`。
+
+**この節以前の `ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b` のbuild・Magic・Sheryl・保存・割込み試験は当時の候補の記録として保持する。新画像候補でその全体を再実行済みとはしない。** 本人の今回の採用対象は画像案であり、旧診断等の留保を含むUnit10全体の正式採用判断を代替しない。
+
+### source・差分と配置
+
+- 採用PNGは87×122の比率維持標本化枠へ決定的な最近傍変換を行い、既存SNES paletteの15不透明色を用いた。最終不透明bboxは84×121、転送枠96×128。新しい画像生成・paletteの再設計は行っていない。
+- `sheraha_approved_sprite.py` に全indexed画素を保存。通常buildは高解像度PNG/Pillowに依存しない。任意の原画再audit用converterと、全4bpp decode・幾何・異常入力guardのtestを追加した。
+- ROM画像は `111000..1127FF` の6144byte、同一32byte paletteを `112800..11281F` へ移動。次の既存event `113100` まで2272byte空き。103ownerの非重複、拡張予約36740byte（+768）を確認。
+- 画像/再配置palette/checksumを除くcode差分は既存helperの即値3byteだけ。その他98owner blockは旧候補と全byte一致し、原版1MiB領域での旧候補との差はchecksum4byteのみ。能力/HP/AI/会話/石/Magic/音楽は変更していない。
+- 独立3build（うちPython -O 1）が全byte一致。新しい5testとbuild比較checkerは通常/-O一致。既存source emission検査と138opcode caseもPASS。
+
+### 新しい戦闘画面の確認
+
+SaveFix v2の通常SRAMを無変更で用い、旧ROM/新ROMを各々正常起動→タイトルLOAD→シェリル会話→戦闘開始。両走行の診断0。新候補は1026framesで到達し、6144byteのROM読取とWRAM書込、全192tilesのVRAM一致、不透明7582画素の実画面一致を確認した。4:3画像を実画素で確認し、欠損/切れ/味方列との重なりはない。
+
+native配置は背の高いtile枠を中心寄せするため、新不透明bbox `(59,53)-(143,174)` は旧 `(56,55)-(143,166)` より下端が8px下がる。旧画面足元が不変とは主張しない。形状・比率は採用案の決定的縮小で保持した。
+
+### 新ROM用stateと診断の区別
+
+旧ROMの会話前MSSを新ROMへ直接復元した初回走行は、画像は表示されたが3846件の未初期化read診断を出した。この走行は原記録として保持し、無害・0件へ変更しない。
+
+正常LOAD後の新ROM自身から会話前MSSを作成し、同じ新ROMへ再読込して会話→戦闘を確認した。診断0、復元直後の全WRAM一致、旧v2のparty/save・field/VM・private event各領域と酒場画面の一致、復元時/戦闘時のSRAM全byte不変、cold/再読込の戦闘画面全pixel一致を確認。私的試遊はこのpaired stateまたは通常SRAMを使う。
+
+- 新ROM用会話前MSS: SHA256 `498d8a8a2c75b368408280d32f610421abf6527062ebbb7ecf71450bf3269c3e`
+- 既存v2と同一SRAM: SHA256 `035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292`
+- 5launchの診断: 旧ROM/MSS=0、旧MSS→新ROM=3846、旧ROM/cold=0、新ROM/cold=0、新ROM/paired-MSS=0
+
+新画像ROM・paired state・同一SRAM・README/checksumsの私的試遊ZIPはSHA256 `831c3419d5558618f28d5a1df709a4059f95a881776b2c15b9bc61f4759d01db`。原ROM、旧候補、旧stateは保持し、ROM/MSS/SRAM/runtime binaryをrepoへ追加しない。
+
+今回の確認範囲は画像変換・転送・配置・通常LOADからの会話/初期戦闘表示とstate保持。戦闘勝利/報酬/Magic全経路/全SAVE・LOAD/全編回帰は今回の新候補で再実行していない。前節までの人工入力・上側到達性・旧診断の限界、全体正式採用の留保を維持する。
+
+- [画像反映・限定検証の詳細](../research/confirmed/SFC_SHERAHA_APPROVED_ART_2026-10-06.md)
+- [build・5走行・paired stateの証拠](../research/evidence/SHERAHA_APPROVED_ART_2026-10-06.json)
+- [再生成とfocused checkの手順](../tools/unit10_production/README.md)

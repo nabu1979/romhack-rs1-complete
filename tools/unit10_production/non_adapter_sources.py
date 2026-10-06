@@ -6,6 +6,7 @@ lifetime are intentionally supplied by the separate Unit10 adapter.
 """
 from dataclasses import dataclass
 import hashlib
+import sheraha_approved_sprite as approved_sprite
 
 ORIGINAL_SHA="c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
 WSC_SHA="82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
@@ -80,6 +81,9 @@ def asset_data(original,wsc):
 
 def battle_patches(original,wsc):
     definition,image,palette,costs=asset_data(original,wsc)
+    # Latest explicit artwork adoption. Definition, AI, stats and palette stay
+    # WSC-derived. Only the image and its existing scoped transfer change.
+    image=approved_sprite.encode()
     base=original; patches=[]
     source="display checkpoint: sfc_wsc_ai/build_probe.py"
     def put(a,data,owner,expected=None):
@@ -158,7 +162,7 @@ def battle_patches(original,wsc):
     c.mark('original'); c.p('C220 68 28 0B08C220 5C92B802')
     put(0x109800,c.done(),'scoped native spawn')
     put(0x1388e,'5C009821','spawn hook','0b08c220')
-    source='display checkpoint: sheraha_display/build_probe.py and extract_assets.py'
+    source='sheraha_approved_sprite.py; existing scoped display loader'
     def context(q):
      q.p('E220')
      for a,v in [(4,0xa5),(5,1),(6,9),(3,9)]:
@@ -167,7 +171,7 @@ def battle_patches(original,wsc):
      q.p('BF02007F C9F5');q.br('D0','native')
     # At E353, return native dimensions Y=(height<<8)|width and origin X=0.
     q=Code();q.p('08 C230 48');context(q);resource(q)
-    q.p('C230 68 A20000 A00B0E 28 5CF5E302')
+    q.p(f'C230 68 A20000 A0{approved_sprite.WIDTH_TILES:02X}{approved_sprite.HEIGHT_TILES:02X} 28 5CF5E302')
     q.mark('native');q.p('C230 68 28 0B08C22048 5C58E302')
     put(0x10a000,q.done(),'21:A000 scoped dimensions')
     put(0x16353,'5C00A021EA','dimensions entry','0B08C22048')
@@ -176,7 +180,7 @@ def battle_patches(original,wsc):
     q.p('C230 BF0E007F AA A00000')
     # LDA long,Y does not exist: source uses X, destination uses Y with DB=7F.
     q.p('9B 8B E220 A97F 48 AB C220 A20000')
-    q.mark('pixels');q.p('BF009022 990000 E8 E8 C8 C8 E00015');q.br('90','pixels')
+    q.mark('pixels');q.p('BF'+approved_sprite.IMAGE_BUS.to_bytes(3,'little').hex()+' 990000 E8 E8 C8 C8 E0'+len(image).to_bytes(2,'little').hex());q.br('90','pixels')
     q.p('AB 7A FA 68 28 5C3FD402')
     q.mark('native');q.p('C230 7A FA 68 28 0B08C22048 5C97D302')
     put(0x10a100,q.done(),'21:A100 scoped bitmap copy')
@@ -184,12 +188,12 @@ def battle_patches(original,wsc):
     # The original palette routine has already made its stack copy arguments.
     # Replace only its source pointer/bank for palette F5 in the active addition.
     q=Code();q.p('08 C230 48');context(q);q.p('E0A09E');q.br('D0','native')
-    q.p('C230 68 A200A5 28 E220 A922 5C70D602')
+    q.p('C230 68 A2'+(approved_sprite.PALETTE_BUS&65535).to_bytes(2,'little').hex()+f' 28 E220 A9{approved_sprite.PALETTE_BUS>>16:02X} 5C70D602')
     q.mark('native');q.p('C230 68 28 E220 A915 5C70D602')
     put(0x10a200,q.done(),'21:A200 scoped palette source')
     put(0x1566c,'5C00A221','palette source hook','E220A915')
-    put(0x111000,image,'lossless WSC Sheraha image, 12 by 14 tiles')
-    put(0x112500,palette,'converted WSC Sheraha palette')
+    put(approved_sprite.IMAGE_OFFSET,image,'approved Sheraha image, 12 by 16 transfer tiles')
+    put(approved_sprite.PALETTE_OFFSET,palette,'converted WSC Sheraha palette, unchanged colors')
     return patches
 
 def stone_patches(original,wsc):

@@ -4,6 +4,7 @@ import argparse,hashlib,json,struct
 import non_adapter_sources as source
 import unit10_sheryl_adapter as adapter
 import unit10_sheryl_music as music
+import sheraha_approved_sprite as approved_sprite
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def clear(start,n):return bytes.fromhex(f'08c23048dae220a900a2{n-1:02x}009f{start:02x}ff7fca10f9c230fa68286b')
@@ -51,7 +52,7 @@ def build(original,wsc,spc):
                 start=0
                 while (pos:=p.data.find(needle,start))!=-1:forbidden.append(dict(owner=p.owner,offset=p.offset+pos,address=f'7F:{a:04X}'));start=pos+1
     if forbidden:raise ValueError('Legacy literal in emitted executable: '+repr(forbidden))
-    return bytes(b),dict(status='SOURCE_BUILT_UNADOPTED_RUNTIME_PENDING',sha256=sha(b),bytes=len(b),original_sha256=sha(original),wsc_sha256=sha(wsc),spc_sha256=sha(spc),owned_ranges=owners,labels=labels,magic=magic_meta,original_changed_bytes=len(diff),original_changed_offsets=[f'{i:06X}'for i in diff],expansion_reserved_bytes=sum(len(p.data)for p in patches if p.offset>=0x100000),legacy_literal_count=0,checksum=cs,retired=['20:8000 numeric0800 resolver','22:8000 native battle child','21:B400 parent backup','21:B600 depth reset','21:C000/C100 legacy qualification','21:BD00 old wrapper','21:C500/C800 duplicate entry/resolver'],original_A184_restored=bytes(b[0x2184:0x2188])==original[0x2184:0x2188])
+    return bytes(b),dict(status='SOURCE_BUILT_APPROVED_ART_FOCUSED_RUNTIME_PENDING',sha256=sha(b),bytes=len(b),original_sha256=sha(original),wsc_sha256=sha(wsc),spc_sha256=sha(spc),approved_sheraha_art=approved_sprite.metadata(),owned_ranges=owners,labels=labels,magic=magic_meta,original_changed_bytes=len(diff),original_changed_offsets=[f'{i:06X}'for i in diff],expansion_reserved_bytes=sum(len(p.data)for p in patches if p.offset>=0x100000),legacy_literal_count=0,checksum=cs,retired=['20:8000 numeric0800 resolver','22:8000 native battle child','21:B400 parent backup','21:B600 depth reset','21:C000/C100 legacy qualification','21:BD00 old wrapper','21:C500/C800 duplicate entry/resolver'],original_A184_restored=bytes(b[0x2184:0x2188])==original[0x2184:0x2188])
 
 def main():
     ap=argparse.ArgumentParser()
