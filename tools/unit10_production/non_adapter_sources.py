@@ -6,7 +6,7 @@ lifetime are intentionally supplied by the separate Unit10 adapter.
 """
 from dataclasses import dataclass
 import hashlib
-import sheraha_approved_sprite as approved_sprite
+import sheraha_wsc_b_sprite as approved_sprite
 
 ORIGINAL_SHA="c4f6339bc8ca41874cfb2922018da5ff695e9208e00c94e3abfdd7907fa04c8b"
 WSC_SHA="82d050720dbc52a510dca1fb8cf16d84ea5dd0d19936cac2b15b36f86c309412"
@@ -83,7 +83,7 @@ def battle_patches(original,wsc):
     definition,image,palette,costs=asset_data(original,wsc)
     # Latest explicit artwork adoption. Definition, AI, stats and palette stay
     # WSC-derived. Only the image and its existing scoped transfer change.
-    image=approved_sprite.encode()
+    image=approved_sprite.encode(wsc)
     base=original; patches=[]
     source="display checkpoint: sfc_wsc_ai/build_probe.py"
     def put(a,data,owner,expected=None):
@@ -162,7 +162,7 @@ def battle_patches(original,wsc):
     c.mark('original'); c.p('C220 68 28 0B08C220 5C92B802')
     put(0x109800,c.done(),'scoped native spawn')
     put(0x1388e,'5C009821','spawn hook','0b08c220')
-    source='sheraha_approved_sprite.py; existing scoped display loader'
+    source='sheraha_wsc_b_sprite.py; existing scoped display loader'
     def context(q):
      q.p('E220')
      for a,v in [(4,0xa5),(5,1),(6,9),(3,9)]:
@@ -192,7 +192,7 @@ def battle_patches(original,wsc):
     q.mark('native');q.p('C230 68 28 E220 A915 5C70D602')
     put(0x10a200,q.done(),'21:A200 scoped palette source')
     put(0x1566c,'5C00A221','palette source hook','E220A915')
-    put(approved_sprite.IMAGE_OFFSET,image,'approved Sheraha image, 12 by 16 transfer tiles')
+    put(approved_sprite.IMAGE_OFFSET,image,'approved B WSC Sheraha image, 12 by 18 transfer tiles')
     put(approved_sprite.PALETTE_OFFSET,palette,'converted WSC Sheraha palette, unchanged colors')
     return patches
 

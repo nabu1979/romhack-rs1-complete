@@ -306,3 +306,25 @@ native配置は背の高いtile枠を中心寄せするため、新不透明bbox
 - [画像反映・限定検証の詳細](../research/confirmed/SFC_SHERAHA_APPROVED_ART_2026-10-06.md)
 - [build・5走行・paired stateの証拠](../research/evidence/SHERAHA_APPROVED_ART_2026-10-06.json)
 - [再生成とfocused checkの手順](../tools/unit10_production/README.md)
+
+
+
+## シェラハ画像をWSC全画素保持B案へ変更（2026-10-07 JST）
+
+本人は前節の生成画像ROMを試した後、顔・脚周辺の変更を退け、「4:3表示でWSC版と同じ見え方にしたい」と指示した。WSC原画に基づくA/B比較の後、「縮めると欠損だからBを採用する。ロムに反映してくれるかな」とBを採用した。前節の生成画像案は現行採用版ではない。前節までの試験identity・結果は歴史的な記録として保持する。
+
+Bの新候補は2MiB、SHA256 `3e31f5e979e6630f45d581f888cfb4ea63a66f7c3ca64ffb42f4d943ca674e8b`。原版WSCから87×111の全色番号を直接取得し、xは変更せず19行を複製した87×130を使う。承認済みBと全11310byte一致し、元の9657画素は全数復元できる。生成画素、顔/衣装の描き直し、新色、横方向の間引きは0。strict 4:3の横7/6に対し高さ129.5を130へ丸めるため、元比率との差は約0.38%残る。全体寸法まで同じという意味ではない。
+
+12×18tile/96×144の転送枠にBを(0,13)へ配置。6912byte画像は `111000..112AFF`、不変paletteは `112B00..112B1F`、次event `113100` まで1504byte空き。前の生成画像ROMからの変更は画像/palette配置、既存display即値3byte、checksumだけで、他98ownerは全byte一致。原版1MiB領域ではchecksum4byte以外に前候補との差はない。独立3build、B専用6test/比較checkerの通常/-O、既存source emission/138opcodeを確認した。
+
+同一SaveFix v2 SRAMからのcold起動→会話→戦闘、およびそのB-ROM自身で作った会話前MSSの同ROM再読込→戦闘が診断0。全216VRAM tileと8588不透明画素を実画面に照合した。実不透明bbox `(56,52)-(143,182)`、画面外への切れなし。味方OAM左端x152との空きは9pxで、x152以右のparty/UI画素、party/save・戦闘records・context・musicは旧候補対照と一致。冷起動と再読込の戦闘画面も全pixel一致。
+
+新paired MSSのSHA256は `7f0cb473451f256a1fad17662b457b8b6049845dc5c996161929a2f234122972`。通常SRAMは従来v2と同じ `035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292`。酒場修正とparty/save/field VM/private event各領域を保持し、復元直後WRAM全byte一致とSRAM不変を確認した。B-ROM用stateまたは通常SRAMを使用し、旧ROM用MSSのcross-ROM互換を新たに保証しない。
+
+私的試遊ZIP `RS1_Complete_Sheraha_WSC_B_2026-10-07.zip` はSHA256 `180db45cd4c22c022ffdbaf1ac183d1e6dc110512f65bfbf75f30f4d057129cd`。旧ZIP/ROM/stateを上書きせず、ROM/MSS/SRAM/runtime binaryをrepoへ置かない。今回の有限scopeはBの変換・転送・初期戦闘表示で、全戦闘/勝利・報酬・Magic全経路の再回帰やUnit10全体正式採用を意味しない。前節までの旧診断・人工fixture・上側接触等の留保は不変。
+
+- [B案の実装・限定検証](../research/confirmed/SFC_SHERAHA_WSC_B_4TO3_2026-10-07.md)
+- [元画素・build・runtimeの証拠](../research/evidence/SHERAHA_WSC_B_4TO3_2026-10-07.json)
+- [再生成と検査手順](../tools/unit10_production/README.md)
+
+Bの追加read-only DMA追試も診断0。native buffer BC00..D6FF（Y=D700の1B00byte）を18回×384byteでVRAM1000..337Fの行stride200hへ転送し、全216tilesと一致。frame211..214の転送後、staging再利用はframe215から。BG tilemap4000や味方OAMとの境界に食い込みはない。製品codeを変えず、同一ROMの同ROM復元を1走行追加した限定証拠。

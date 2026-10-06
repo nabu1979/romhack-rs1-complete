@@ -1,7 +1,7 @@
 # Unit10 source-built candidate
 
 This is a reproducible candidate with bounded Sheryl evidence and the
-2026-10-06 approved Sheraha artwork. Whole-ROM release adoption remains separate. See
+2026-10-07 selected WSC-original B artwork. Whole-ROM release adoption remains separate. See
 `checkpoints/UNIT10_SHERYL_SOURCE_BUILD_2026-10-06.md` for scope and remaining work.
 No ROM, SPC, savestate, raw RAM or emulator binary is stored here.
 
@@ -75,31 +75,37 @@ that any future run has passed. Its output is constrained to WORKROOT/verificati
 
 The historical Unit10 build identity is
 `ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b`.
-The current approved-art build identity is
+The superseded generated-art identity is
 `13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772`.
+The current WSC B build identity is
+`3e31f5e979e6630f45d581f888cfb4ea63a66f7c3ca64ffb42f4d943ca674e8b`.
 No whole-ROM formal adoption or global compatibility claim is made.
 
 
-## Approved artwork and focused checks
+## Current WSC-original B artwork
 
-See `research/confirmed/SFC_SHERAHA_APPROVED_ART_2026-10-06.md` for scope.
-`sheraha_approved_sprite.py` holds the canonical 4-bit indexed source. Ordinary
-builds use only the Python standard library; the high-resolution PNG/Pillow are
-not required. `convert_sheraha_approved_png.py` is an optional provenance audit
-when the exact approved PNG and unchanged 32-byte palette are available.
+See `research/confirmed/SFC_SHERAHA_WSC_B_4TO3_2026-10-07.md`.
+The generated drawing was rejected after user testing. Current production uses
+`sheraha_wsc_b_sprite.py` to decode the already-required original WSC input and
+repeat 19 rows, preserving all 87x111 original indices in the approved 87x130 B.
+No generated art, PNG, resizer, quantizer, Pillow, or predecessor ROM is needed.
+The old `sheraha_approved_sprite.py` and its tests/audit remain historical only;
+the production builder no longer imports that generated-art module.
 
 ```sh
-python -B -m unittest discover -s tools/unit10_production -p test_sheraha_approved_sprite.py -v
-python -O -B -m unittest discover -s tools/unit10_production -p test_sheraha_approved_sprite.py -v
-python tools/unit10_production/check_sheraha_art_build.py --baseline /private/previous-candidate.sfc --candidate /private/new-candidate/candidate.sfc --manifest /private/new-candidate/build.json
+python tools/unit10_production/test_sheraha_wsc_b_sprite.py --wsc /private/original.wsc -v
+python -O tools/unit10_production/test_sheraha_wsc_b_sprite.py --wsc /private/original.wsc -v
+python tools/unit10_production/check_sheraha_wsc_b_build.py --baseline /private/generated-art-candidate.sfc --candidate /private/new-candidate/candidate.sfc --manifest /private/new-candidate/build.json --wsc /private/original.wsc
 ```
 
-The focused checker verifies the exact three display operand changes, every
-other ROM byte, canonical image, relocated unchanged palette, allocation
-separation, checksum, and owner hashes. It does not run the game. The runtime
-snapshot in `verification_snapshots/sheraha_art_20261006/` requires the recorded
-private inputs/Mesen runtime and verifies fresh conversation-to-battle loading.
+The B checker verifies the exact three display operand changes, every other ROM
+byte, canonical image, relocated unchanged palette, allocation separation,
+checksum, and owner hashes. It is not an emulator test. Prior generated-art
+checkers are historical comparisons and are not the current B acceptance check.
+The runtime snapshot under `verification_snapshots/sheraha_wsc_b_20261007/`
+requires the recorded private inputs and Mesen runtime.
 
-Use a pre-conversation state made under the new ROM, or cold-load the ordinary
-SRAM. The old-ROM MSS cross-ROM test produced 3,846 diagnostics; its successful
-render is not a zero-diagnostic pass or proof that those warnings are harmless.
+Use the B ROM's newly created before-conversation state or cold-load the ordinary
+SaveFix v2 SRAM. Other-ROM MSS files are not certified for cross-ROM restoration.
+The historical generated-art experiment emitted 3,846 diagnostics when restoring
+an old-ROM MSS. Its successful image render was not a clean-diagnostic pass.

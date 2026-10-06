@@ -1,5 +1,7 @@
 # 採用済みシェラハ画像のROM反映 — 2026-10-06
 
+> 現行画像としては不採用・B案へ置換済み（2026-10-07 JST）。本人のROM試遊後、生成版の顔・脚周辺の変更を退け、WSC原画の全画素を残すB案を採用した。[現在のB案](SFC_SHERAHA_WSC_B_4TO3_2026-10-07.md)を参照。この文書の採用・検証表現は当時の履歴であり、現在の選択を示さない。
+
 ## 採用範囲
 
 本人の「よし。今回案を採用する。ロムに反映せよ」に基づき、確認済みの生成案を既存Unit10候補へ組み込んだ。新たな画像生成・体型の再設計は行っていない。正式版全体の採用、全体回帰、公開配布の許可とは区別する。
@@ -61,3 +63,4 @@
 再現source: `tools/unit10_production/sheraha_approved_sprite.py`、`convert_sheraha_approved_png.py`、`test_sheraha_approved_sprite.py`、`check_sheraha_art_build.py`。実行snapshot: `tools/unit10_production/verification_snapshots/sheraha_art_20261006/`。
 
 [入力・build・5走行の証拠](../evidence/SHERAHA_APPROVED_ART_2026-10-06.json)。
+
