@@ -1,5 +1,7 @@
 # Unit9 checkpoint — Song0x30 native transfer/selection — 2026-10-04
 
+現在の進行状態：Unit9研究・統合結果を評価用に提出可能。末尾「Unit9終了評価の提出状態」が最新で、本人の次工程判断待ち。
+
 **採用済み4声payloadの原版65816転送・明示request seam選曲がbounded PASS。後続の固定payload4声/2loop再生も限定PASS。後続の自然開始/lifecycleも限定確認（診断例外1件）。Unit9継続、Unit10別途明示承認。**
 
 - transfer段階fixtureは2MiB、SHA-256 `8d2bb18cca42647b594d35b271e44e54649d623f07dc5c3e369d45b0e00fad77`。
@@ -428,3 +430,31 @@ scope設定前21:E473へcaller139/147byte、既存FF域21:DA96へhelper357/362by
 最後の8075診断、途中帰路の3422/21535、戦闘準備の2858などは未解決で残す。結果は `GAMEPLAY_ENDPOINT_CONFIRMED_RUNTIME_DIAGNOSTICS_UNRESOLVED` であり、実行FAILの書換えや全体clean/Unit9全体PASSを意味しない。最終MSS SHA `cd196cf770c7b7ba86680b2d38844280ef91377aa005c3802659afe0e8451b9a`、RAM SHA `81db07b5872c674e78789c2d2447d4cbbc9325346d9386cbc80abc154cd3e98b`。画像も実見した。
 
 正本はSIX_NPC confirmed、`UNIT9_STRENGTHENED_NATIVE_BOAT_ENTRY_2026-10-06.json` と `UNIT9_NATIVE_RETURN_ENDPOINT_2026-10-06.json`、対応する保存checker。次は既存の必須ACと残る留保を照合してUnit9終了評価の可否を判断する。同じ経路や既存componentの総再演は行わず、上側接触の通常到達・未解決診断・人工入力とROM切替の限界を維持。stable4f…不変、Unit10の正式配置/統合採用/BPSは別承認。
+
+## Unit9終了評価の提出状態 — 2026-10-06
+
+**研究・統合結果は評価に提出可能。限定機能の達成と未解決リスクを分け、次は本人の進行判断を待つ。Unit9無条件完了・診断許容・Unit10承認済みとはしない。**
+
+承認計画Unit9の出口に対する対応は次のとおり。別fixtureの成功を単一ROM全経路の証拠へ合成せず、各資料の入力条件と比較範囲を引き継ぐ。
+
+| 既存AC | 実証と正本 | 判定の限界 |
+|---|---|---|
+| 実入口→会話/条件/flag/戦闘/結果/報酬/終了/原版復帰 | SHERYL_REWARD_CONNECTION、SHERYL_COUNTER_A、SHERYL_MAPAA、SHERAHA_MUSIC_ROUTINGのconfirmed。原版の承諾・勝利/敗北・一回報酬・field復帰、通常入力到達、採用曲30を限定確認 | 準備済み戦闘条件。全HP消耗・バランス・全party/mapの証明ではない |
+| Magic承諾後の通常map伝播と回収終了 | SIX_NPC confirmedとNATIVE_RETURN_ENDPOINT証拠。承諾→通常トンネル/階段→通常3勝→真正船接触→九鳥/86→九石各1→台詞/一歩→港/B8=3/context閉鎖 | 船所属の承諾前setup、戦闘能力10byte補助、互換確認済み0f11→4a77切替、区間保存を明示。無改変story/全経路単一ROMではない |
+| save behavior | NATIVE_MENU_SAVE、MAGIC_MENU_SAVEのconfirmed、および実退出後ACCEPTED_SAVE証拠 | 原版対照でSAVE/LOAD境界・保存内容一致済み。全slot×全状態、破損LOAD/power-cut SAVEは未実証 |
+| 関連中断 | SHERAHA_MUSIC_ROUTINGのreset→LOAD追記、MAGIC_ACTIVE_RESET_LOAD証拠。戦闘中/active人物frameから保存fieldへ復帰し旧context非復活・無報酬 | 実到達した中断境界の限定検査。全命令での中断ではない |
+| 原版保護/今回差分の回帰 | SHARED_ENTRY_REGRESSION証拠とSIX_NPC confirmed。原版NPC0206・Sheryl0403の変更chainでCPU/live stack/全WRAM比較一致、診断0。従前のoriginal対照も各正本へ保持 | Sherylは既存handler実行前までの接点比較。全ゲーム/戦闘を最新候補で再演した証明ではない |
+
+### 未解決診断と実行障害を分けた評価
+
+今回の回収3区間はprocess exit0・timeoutなし・Lua例外なしで、最終港/九石/B8=3/context閉鎖へ到達した。元の3FAILは待ちopcode位置・通常Aの分岐・旧fixtureの音parameter固定期待という観測条件の誤りをsource/保存stateで照合できる。元FAIL自体は改変しない。
+
+最終8075件は未初期化readのaddressだけを持ち、PC/frameが記録されていない。**同じ今回入力での原版対照は未実行であり、原因・無害性・新コードとの因果は未解決。** 原版対照が一致したSAVE境界や共有入口の結果を、この8075件へ外挿しない。従前の原版/候補両側診断、件数非対称、単一候補例外も各資料の未解決記録を維持する。限定機能の達成は認められるが、メモリ初期化安全性/診断cleanの保証ではない。
+
+上側接触はsource fallbackのみで通常到達/runtime未実証。拒否後再提案/再訪表示、particle省略、採用96/86、通常逃走と4声曲30は決定済みの仕様/既知差で、追加の全story・全方向・全party網羅を新しい必須ACにはしない。drain helperは未実行・不採用。
+
+### 次の本人判断と停止境界
+
+選択肢は、(1) Unit9内で8075診断の最初の発生境界と原版対照可否を限定切り分けする、または (2) 診断・入力来歴・上側未実証を残リスクとして明示したUnit10計画の検討へ進むこと。推奨は(2)の計画判断へ資料を提出し、必要な追加切り分けを採用判断と併せて決めること。これは残リスクの許容を本人に代わって確定するものではない。
+
+判断までは新runtime、production RAM/hook変換、stable採用、統合production ROM/BPSを開始しない。Unit10の実装開始は具体的変更範囲・残リスクを示した別途明示承認が必要。現stable4f…は不変。

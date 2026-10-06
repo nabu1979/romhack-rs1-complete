@@ -726,3 +726,7 @@ helper未実行の01:C0D6/slot1A:E1A2/SP1F14で候補0f11…から4a77…へ明�
 最後の実行結果は `FAIL_NATIVE_RECONSTRUCTION_AUDIO` のまま保存する。旧fixture由来4F0F固定期待に対し、実入力・三つの終端RAMの1702/1706は一貫して6F0Fだった。原版04:81B8..81BEのA6028E42218606（LDX $02; STX $2142; STX $06）は入力16bit parameterを送信/cacheする。各9SE後の復元もprefix観測で確認した。保存checkerが確認するのは入力値保持であり、PCM同一ではない。最後の8075診断は未解決。元3FAIL・hash・937frames・来歴を保持したread-only評価 `GAMEPLAY_ENDPOINT_CONFIRMED_RUNTIME_DIAGNOSTICS_UNRESOLVED` と区別する。
 
 再現の選択証拠は `research/evidence/UNIT9_NATIVE_RETURN_ENDPOINT_2026-10-06.json`、保存検査は `tools/unit9_native_return_endpoint/`。ROM切替準備receiptは歴史的時点の内容を保持し、実行の成立は後段receiptから照合する。これで準備済み承諾から通常map遷移/通常戦闘/真正船接触/一度の返却/原版帰港への接続を限定確認した。人工船setup・戦闘強化・ROM切替・診断を伴うため、無改変自然story/全入口/全体clean/Unit9全体PASSではない。stable/Unit10境界は変えない。
+
+### Unit9評価への引継ぎ（2026-10-06）
+
+最新の機能終端確認はUnit9研究・統合報告へ提出可能な証拠として扱う。既存ACへの対応表と本人の次工程判断は現checkpoint末尾へ集約。8075診断には同入力の原版対照がなく、原因/無害性は未解決。過去のSAVE境界・共有入口の比較一致で代用しない。明示船setup/戦闘強化/ROM切替・上側未実証を保持し、Unit9無条件完了/診断許容/Unit10承認には昇格しない。
