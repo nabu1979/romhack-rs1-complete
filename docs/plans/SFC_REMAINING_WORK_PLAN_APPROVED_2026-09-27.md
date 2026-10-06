@@ -15,7 +15,7 @@ Status:
 This is not approval to start final implementation.
 
 
-## Current consolidated status — updated through 2026-10-05
+## Current consolidated status — updated through 2026-10-06
 
 The chronological migration/review of the original Work sequence is complete.
 
@@ -59,6 +59,7 @@ Authoritative current progress:
 - Unit 9 six-departure follow-up: 公式6人の時間差退出を344update候補/holding対照で限定確認。各自ROMのfresh336wake prefix、actor別busy、計60歩、全6hide/OAM/NMI、99byte差の原版source/writer帰属、両側caller復帰まで検査。normal/-O/親検査一致。observer準備FAIL3件保持、stable/newRAM/commonhook/FF契約不変。次は既存13/30で最初10後の台詞配置と2行目維持を限定確認。337/041F/text接続・B8/mapreload・自然story/full scene/Unit10は未完。
 - Unit 9 speech-layout follow-up (2026-10-05): 固定6人起床stateでnative30/C7・13/0Cを最初10後へ置き、2行18glyph/一回窓生成を限定確認。本文候補11/対照9framesと4pumpの点滅on補助はclean、全RAM差はwriter/原版時間差へ帰属、normal/-O/親検査一致。337/15 close/退出/B8との一連接続は未確認。公式拒否C0=1とB8畳み込みの新consumerをUnit7契約と比較し、値追加/flag流用/再訪filterの前に判断へ戻す。stable/full scene/Unit10境界不変。
 - Unit 9 accepted-scene connection (2026-10-05): 既存人工endpointからfresh一本でwake337機会→台詞/通常A/15→全6退出→既存B8=2→元caller01:C0DAまで限定接続。1695frames clean、14自然非対象gate対照、normal/-O/親検査一致。pending02D0を保ちcaller後処理前で停止、field静止/自然storyではない。冒頭WSC particle、拒否/再訪の新consumerとB8契約判断、他approach/camera/full sceneは残件。state/flag/filter変更は承認前に進めない。
+- Unit 9 prepared return continuity (2026-10-06): 承諾前の船所属6byte整合、本人許可の戦闘能力10byte補助、未実行helper除去時の明示ROM切替という来歴を持つ同state経路で、通常トンネル/階段/3勝利/真正船接触→九鳥・86各9回→九石各1→台詞/一歩→原版帰港/B8=3/context閉鎖を確認。保存checkerによる限定終端確認で、元observer3FAILと最後8075診断を保持。drain helperは未実行/不採用。完全自然story・単一ROM全経路・全体cleanとはしない。既存必須ACとの終了評価を次に行い、Unit9全体PASSやUnit10を先取りしない。詳細は現checkpoint/SIX_NPC confirmedとNATIVE_RETURN_ENDPOINT証拠。
 - Unit 10: separate explicit approval remains required.
 
 Historical progress notes below are retained for auditability. Where older paragraphs call a later-completed unit "current", "not started", "fixture only" or "still unresolved", this section and the status table supersede that temporal label while preserving the older evidence description.

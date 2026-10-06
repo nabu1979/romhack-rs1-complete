@@ -699,7 +699,7 @@ NATIVE_RETURN_TUNNEL証拠の12区間は現4a77…のfront/finalから連続す�
 現連鎖の途中修正は行わず、承諾前の全6byte明示setupから別試験を構成する方針。既存source・新入力来歴・drain helper安全性と有限ACを先に閉じる。船接触・回収・港帰還は未実行で、完全自然storyやstable採用へ昇格しない。保存state/画像/入力来歴はprivate、repoは選択証拠とcheckerのみ。Unit10境界は不変。
 
 
-## 2026-10-05：scope前の原版補間drain候補と別の承諾後帰路
+## 2026-10-05：scope前の原版補間drain候補と別の承諾後帰路（履歴：後続で不採用）
 
 候補0f11ff96…は既存private領域だけの局所変更。scope/slot設定前にSP1F02/D1200/DB00・quiet/NMI/IRQ前提と正規pending0004/0041を検査し、actor06..1Cのbit40だけを3byte bitmapへ記録してOR40。原版D836のhidden経路で、既に開始した補間の4byteのうち最初の非0を一回ずつDECする。新command C38D/EF27は呼ばず、座標/status/queue等を変えない。最大Mはactor別の4byte合計maxで1020以下。成功時のみ従来scope設定へ、失敗時はcursorを復元して中立00FFへ戻り、石を返さず帰港しない。1400の非0は待って消えるcounterとは扱わず、取得前に拒否する。
 
@@ -708,3 +708,21 @@ NATIVE_RETURN_TUNNEL証拠の12区間は現4a77…のfront/finalから連続す�
 別帰路試験は4a77の承諾前stateをcode/slot/live stack互換確認後に現候補で復元し、最初だけ船6byteを明示設定（実差2byte）。通常承諾1385f・337起床/344退出/八石消去・B8=2・scope0が診断0で完了。後続の通常トンネル/階段/海岸で11B2=ED10と船の実描画を確認した。10保存区間は後続書換え0、05の3422診断/08の21535診断/04の観測STOPを残す。原版逃走2回後の22:2Fで追尾敵への対処を確認し、船接触前で停止。本人の戦闘強化提案を受け、別fixtureで合法範囲のHP/物理能力/武器のみを補って通常勝利へ進む設計を調査中であり、現時点の強化書込/勝利実走0。敵HP/結果flagやDS/進行/船の直接変更は禁止、自然battlecount/報酬は区別して記録する。
 
 公開source7本と単一drain evidenceはprivate pathをCLIへ移したもので、生成ROM/94例結果/entry-body Luaは準備版と一致。新helperとbodyのnative実行receiptはまだ無く、成功した承諾/帰路をhelper検証へ外挿しない。保存帰路checkerはリプレイ本体ではない。stable不変、Unit10別途承認。
+
+## 2026-10-06：通常帰路の真正接触から九石回収・原版帰港を接続
+
+本人の戦闘強化提案（Slack1791243343.455959）に従い、船所属を承諾前に整合した帰路10区間の終端から別fixtureを作った。fieldの現在/最大HPを999、力と器用さのbase/currentを99、装備枠1をIron Sword04/熟練度0Fとする計10byteだけを一度変更。HP上限は1D:90BC..90F0、能力上限は1D:D7C8..D7D8/947C..949F、熟練度は1D:9307..9326に基づく。94EEのEC0F13は上限0Fの証拠ではなくpointer130Fである。原版actor転送と通常物理action04を使用し、敵HP/結果/進行/石袋/船は注入しない。
+
+14区間の実入力では3体の原版勝利とfield非表示を確認し、金銭105→113→120→135。B8/B9=20・空袋・船所属ED10を保持して原版01:C0D6/event0072へ達した。詳細hash、自然戦闘変化、旧observer STOP/FAILと2858診断はSTRENGTHENED_NATIVE_BOAT_ENTRY証拠とtools/unit9_strengthened_return/check_chain.pyへ保存した。前段帰路の3422/21535診断も解決したとはしない。
+
+**訂正：通常帰路ではdrain helperが必要という推定は成立しなかった。** 通常field01:80CA..8100はD836→D2DC→C384（C38D×4）で新しいactor commandを進めるが、pending4の01:8121..815CはC384を呼ばず、D836/D2DCを続けながら18F7を減らす。delay10hexでは通常17描画passを経てNPC_CALLへ進む。海岸でのM14と異なり、真正接触では全対象のM=0だった。残量最大値や全speed/軸を普遍的に閉じた証明ではないが、このrequired pathで追加helperを実行する必要はなかった。以前の海岸観測から入口loop発生を一般化した記述はこの訂正で置き換える。
+
+helper未実行の01:C0D6/slot1A:E1A2/SP1F14で候補0f11…から4a77…へ明示的に戻した。差分494byteはchecksum4、未実行helper351、未実行caller139のみ。その他全ROM、active code/slot、live return先01:BEC9/814Dは同一。RAM書換え0で実復元を検証し、以後の三つのreturn区間は同4a77…を使用。前段承諾/帰路から単一ROMを使ったという主張はしない。offline94例のhelper資料は歴史として保持し、native採用/成功へ昇格しない。
+
+乗船prefix516framesは480更新、native47=108/4A=9、鳥9体完了後に18record byte writeで九石各1を挿入、SE86のrequest/driver return/SPC受付は各9。NMI/RTI480、IRQ0、追加setup0。prefix後の11frameでCB1F固定期待により停止したが、実待ちはCB1Eのopcode12。原版A3C6のfetchとA3D3のincrementを区別して、その同じstateから4回の零入力待ちと通常A一回を入力した。5frame後のDD14ではA0180/Zclearであり、DD16へ進む原版held-input経路を旧observerが誤拒否した。fresh-edgeのDD1Bだけを正常とする条件を撤回し、保存済みDD14から追加Aなしで405frame継続した。授受/prefix/Aを再走していない。
+
+後段actor06は13更新、native47=12/4A=1、後段台詞・外向き一歩・原版0072・港record再構築へ進んだ。実CF0D評価とBCDE直後の人物数は14。最終AD=8で再filterすると13になるため、後のflagから過去のloader条件を再計算しない。港map0015/hero42:4E、B8/B9=30、scope/context66byte/pending0、九石各1と強化10byteを保持。最終native boundaryは01:C0DA/SP1F14。実台詞/港画像を確認済み。
+
+最後の実行結果は `FAIL_NATIVE_RECONSTRUCTION_AUDIO` のまま保存する。旧fixture由来4F0F固定期待に対し、実入力・三つの終端RAMの1702/1706は一貫して6F0Fだった。原版04:81B8..81BEのA6028E42218606（LDX $02; STX $2142; STX $06）は入力16bit parameterを送信/cacheする。各9SE後の復元もprefix観測で確認した。保存checkerが確認するのは入力値保持であり、PCM同一ではない。最後の8075診断は未解決。元3FAIL・hash・937frames・来歴を保持したread-only評価 `GAMEPLAY_ENDPOINT_CONFIRMED_RUNTIME_DIAGNOSTICS_UNRESOLVED` と区別する。
+
+再現の選択証拠は `research/evidence/UNIT9_NATIVE_RETURN_ENDPOINT_2026-10-06.json`、保存検査は `tools/unit9_native_return_endpoint/`。ROM切替準備receiptは歴史的時点の内容を保持し、実行の成立は後段receiptから照合する。これで準備済み承諾から通常map遷移/通常戦闘/真正船接触/一度の返却/原版帰港への接続を限定確認した。人工船setup・戦闘強化・ROM切替・診断を伴うため、無改変自然story/全入口/全体clean/Unit9全体PASSではない。stable/Unit10境界は変えない。

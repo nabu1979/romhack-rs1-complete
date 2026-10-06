@@ -411,8 +411,20 @@ Unit9の必須ACは承認済み計画の「実入口から会話/条件/flag/戦
 
 本人から「敵シンボルはこちらが逃走しても残る」「戦って勝利するほうがいい」「ステータスや武器をMAXにして戦ったら」と回答（Slack1791243343.455959）。以後は元stateを保持した別の明示戦闘強化fixtureを作る方針。必要なHP/物理能力/原版武器の有効範囲をsourceで確認し、最小強化から通常操作で倒す。敵HP/勝利flag/進行/B8B9/DS袋/船を直接変えず、原版の戦闘回数/報酬等の自然変化を記録する。まだ強化書換え/勝利実走は行っていない。無改変自然storyと呼ばず、Unit9全体PASS/Unit10/stable採用は保留。
 
-### 回収drainの局所実装はofflineまで
+### 回収drainの局所実装はofflineまで（履歴：2026-10-06に不採用）
 
 scope設定前21:E473へcaller139/147byte、既存FF域21:DA96へhelper357/362byteを配置。元bit40の23bit bitmap3byte＋予算2byteをCPU stackへ退避し、新NPC命令を止めて原版D836の補間DECだけを最大M回行う。Mは実入口の各actor4byte合計の最大（0..1020）。失敗時は元cursorを復元してscope未設定の中立00FFへ戻し、未返却の0072帰港へ委譲しない。common hook/恒久RAM/原版code変更0（checksumのみ更新）、旧全静止guardは残す。
 
 生成命令列94例・native描画sourceの有限CFG/stack・normal/-O一致を確認。旧93例のzero-requestモデルは正規lookupの180A=0004/18F6=0041に適合しておらず、未実行履歴として保存して訂正した。native call/割込みはofflineモデルとsource前提であり、実機PASSではない。真正接触→helper_returnの一度capture、そこから同ROMの九鳥/86/一回九石/話者/0072へ継続するobserverを準備済み、実input未bind。正本は `UNIT9_MAGIC_RETURN_DRAIN_ENTRY_2026-10-05.json` と `UNIT9_PREPARED_NATIVE_RETURN_2026-10-05.json`、sourceはtools/unit9_return_drain_entry/と保存checker。
+
+## 最新 2026-10-06：準備済み承諾から通常帰路・九石返却・原版帰港まで確認
+
+船所属6byteを承諾前に整合させた別試験を継続し、本人の提案に沿う戦闘強化10byteを一度だけ設定した。原版の上限を確認したHP999、力/器用さ99、Iron Sword04/熟練度0Fで通常攻撃を行い、追尾する3体に勝利。敵HP・勝利flag・B8/B9・石袋・船記録の直接変更は0。自然報酬8/7/15金、合計105→135を保持し、真正な船event0072入口へ到達した。STR/DEXはbase/currentの両方を整合し、武器はactor装備内だけを変更した。無改変storyではない。
+
+船接触前の敵の移動残量から入口自己loopを予測した旧説明は撤回する。実際の原版pending待機後の接触入口では残量M=0だった。新drain helperは一度も実行せず不採用とし、変更2領域＋checksum以外の同一性、実行PC/slot/live stackの互換性を確認して、その入口で0f11…から前候補4a77…へ戻した。帰路全体が単一ROMとは呼ばない。原版待機のsourceと未実証の普遍条件はSIX_NPC confirmedへ記録する。
+
+その同じstateから乗船→九鳥/SE86各9回→全退場後の九石各1→台詞への通常A一回→actor06/後段台詞→船の一歩→原版0072の港再構築を計937framesで確認。港0015/42:4E、B8/B9=30、scope/context/pendingは0、強化10byteは保持。途中の3観測器FAILを保存し、本文待ち位置CB1E、通常AのDD16経路、実入力音parameter6F0Fを原版sourceと照合した。音parameter/cacheは真正船入口から帰港まで6F0Fのまま。九石授受や入力を再実行せず、保存証拠checkerで終端を確認した。
+
+最後の8075診断、途中帰路の3422/21535、戦闘準備の2858などは未解決で残す。結果は `GAMEPLAY_ENDPOINT_CONFIRMED_RUNTIME_DIAGNOSTICS_UNRESOLVED` であり、実行FAILの書換えや全体clean/Unit9全体PASSを意味しない。最終MSS SHA `cd196cf770c7b7ba86680b2d38844280ef91377aa005c3802659afe0e8451b9a`、RAM SHA `81db07b5872c674e78789c2d2447d4cbbc9325346d9386cbc80abc154cd3e98b`。画像も実見した。
+
+正本はSIX_NPC confirmed、`UNIT9_STRENGTHENED_NATIVE_BOAT_ENTRY_2026-10-06.json` と `UNIT9_NATIVE_RETURN_ENDPOINT_2026-10-06.json`、対応する保存checker。次は既存の必須ACと残る留保を照合してUnit9終了評価の可否を判断する。同じ経路や既存componentの総再演は行わず、上側接触の通常到達・未解決診断・人工入力とROM切替の限界を維持。stable4f…不変、Unit10の正式配置/統合採用/BPSは別承認。

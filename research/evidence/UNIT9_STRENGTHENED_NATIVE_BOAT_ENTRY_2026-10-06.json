@@ -1,0 +1,1515 @@
+{
+  "schema": "rs1-strengthened-native-boat-entry-v1",
+  "status": "EXACT_SEPARATE_TEN_BYTE_PLAYER_FIXTURE_THREE_NATIVE_VICTORIES_TO_GENUINE_BOAT_NPC_CALL",
+  "ROM_sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+  "origin": {
+    "state_sha256": "3ce2a529f793ce649a6ae430bd1baa2db8fd388e33c5a0d014204851cc9ba99a",
+    "ram_sha256": "a67ddb334a6b24ff4e85b25e829be93f8450fa056c1343018d9a88b5aa0bbb07",
+    "integrated_evidence_sha256": "9aa872dcfe8578579dea199613a5f18a0cb8e0ef5e69a4564c83a68691d1d1f3",
+    "initial_setup": [
+      {
+        "address": "0000E",
+        "before": 83,
+        "after": 231
+      },
+      {
+        "address": "0000F",
+        "before": 0,
+        "after": 3
+      },
+      {
+        "address": "00010",
+        "before": 110,
+        "after": 231
+      },
+      {
+        "address": "00011",
+        "before": 0,
+        "after": 3
+      },
+      {
+        "address": "00016",
+        "before": 9,
+        "after": 99
+      },
+      {
+        "address": "00018",
+        "before": 6,
+        "after": 99
+      },
+      {
+        "address": "0001E",
+        "before": 9,
+        "after": 99
+      },
+      {
+        "address": "00020",
+        "before": 6,
+        "after": 99
+      },
+      {
+        "address": "00053",
+        "before": 255,
+        "after": 4
+      },
+      {
+        "address": "00054",
+        "before": 255,
+        "after": 15
+      }
+    ],
+    "later_setup_writes": 0,
+    "enemy_or_result_setup_writes": 0
+  },
+  "stages": [
+    {
+      "name": "01_weapon_menu",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "3ce2a529f793ce649a6ae430bd1baa2db8fd388e33c5a0d014204851cc9ba99a",
+        "ram": "a67ddb334a6b24ff4e85b25e829be93f8450fa056c1343018d9a88b5aa0bbb07",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "8a003542ba3278c04f441d55d87b4cebc1c57e7482a5e2b4b9fe3c864d7fb0c1",
+        "ram": "8719d02e409b7fab962d538b797b2540e93d10b38bfcfb7baaf7e0a01e28b3bd"
+      },
+      "image_sha256": "c2ce7a4fff41944d4c5672018ceba2a99de0e7e49278e6cd788f02e19a822d96",
+      "observer_sha256": "c53422572939975037b11e65487b1419bc765b4ffb7777c77b5099900c5925f9",
+      "job_sha256": "2785888e50379b556555d8ff545f74ecea3352d66e049c0e8d9f9be7ef28ea98",
+      "preflight_sha256": "d9004e3767cb7e72d34e515686ec6f00d9bc3c82ae7f4f44c9c0369c4c00ead8",
+      "runtime_sha256": "57a826c8b0785efd910bed2752db637a9205867f6e45386188aeeba924218599",
+      "result": {
+        "result": "STOP_GUARD",
+        "detail": "unknown pending before ordinary battle",
+        "frames": 3,
+        "setup_writes": 10,
+        "cursor_word": 67,
+        "hero_state_word": 2048,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 230,
+          "y": 32,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7950
+        },
+        "battle_entries": 0,
+        "weapon_id": 255,
+        "weapon_proficiency": 255
+      },
+      "limits": {
+        "frames": 500,
+        "runner_seconds": 90,
+        "process_seconds": 110
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "2\tup"
+      ],
+      "final": {
+        "hero": "22:2F",
+        "map": "80F4",
+        "raw11A0": "14",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 105,
+        "battle_count": 52,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E07",
+          "18F6": "10C1"
+        }
+      }
+    },
+    {
+      "name": "02_weapon_menu_continue",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "8a003542ba3278c04f441d55d87b4cebc1c57e7482a5e2b4b9fe3c864d7fb0c1",
+        "ram": "8719d02e409b7fab962d538b797b2540e93d10b38bfcfb7baaf7e0a01e28b3bd",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "e2faccbd6de2e4e82b7a8fc14ed16ac379509beb60525b0fe14dd24ab1953fbc",
+        "ram": "c9b3b19fc18b3708d066e2fcf5b9a05a742e96df5931accaec3c7b12a6fc626f"
+      },
+      "image_sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+      "observer_sha256": "700e37e6b6a5abdb0d8bdf3e967c02aaba717153b0e3a974531930b0c29ff86a",
+      "job_sha256": "c785fd558e7b443c2c43dd3c8d281d2f2ee7e9c5def6a182289e8d17a4b5f318",
+      "preflight_sha256": "6721dd01d82a1ce8a14e407ab214602076f1e5ed3e0b7ead8c7ddd5d4350339c",
+      "runtime_sha256": "cf67aa18e2086097a5c680269c774f27bf841c48fc72160980f20ddc62ad50a4",
+      "result": {
+        "result": "STOP_GUARD",
+        "detail": "unknown pending before ordinary battle",
+        "frames": 49,
+        "setup_writes": 0,
+        "cursor_word": 67,
+        "hero_state_word": 2048,
+        "restore_cpu": {
+          "k": 4,
+          "pc": 33246,
+          "a": 514,
+          "x": 8192,
+          "y": 5891,
+          "ps": 33,
+          "d": 5888,
+          "dbr": 4,
+          "sp": 7921
+        },
+        "battle_entries": 0,
+        "weapon_id": 255,
+        "weapon_proficiency": 255
+      },
+      "limits": {
+        "frames": 500,
+        "runner_seconds": 90,
+        "process_seconds": 110
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone"
+      ],
+      "final": {
+        "hero": "22:2F",
+        "map": "80F4",
+        "raw11A0": "14",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 105,
+        "battle_count": 53,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E07",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "03_weapon_menu_initialize",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "e2faccbd6de2e4e82b7a8fc14ed16ac379509beb60525b0fe14dd24ab1953fbc",
+        "ram": "c9b3b19fc18b3708d066e2fcf5b9a05a742e96df5931accaec3c7b12a6fc626f",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "62055c5b6f8a83a60f7e1bcc30fcfb4c6a09ca163fe009d5410af9b74665f14e",
+        "ram": "f8c05d01f1b0a7d5d2fcce5c9b201982b9c74577953319f2227db8a4241658f7"
+      },
+      "image_sha256": "fd93f1810dfee20af420fc75920e4b401647244a92abfc329630e83eaf6de1a1",
+      "observer_sha256": "dd5c193a73d3f30535d53450e41ba084912a0c11f6accb989822ce62c9626a6d",
+      "job_sha256": "8f06fd44a5a801025906c1674720240d21a285fb1a8627977873683b932eff67",
+      "preflight_sha256": "bfb81982f68665996a2f6f98499b6a71bdc5ac4d2aa367915390f22e80dd8b86",
+      "runtime_sha256": "7df893d83282a962d6dd6f5c9c4240e6a3ff51de7ea53f8ae9fa6323720d242d",
+      "result": {
+        "result": "STOP_WEAPON_MENU_REVIEW",
+        "detail": "Two native right pulses; capture actual weapon screen before any A confirmation",
+        "frames": 154,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 229,
+          "y": 7200,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7895
+        },
+        "battle_entries": 1,
+        "weapon_id": 4,
+        "weapon_proficiency": 15
+      },
+      "limits": {
+        "frames": 500,
+        "runner_seconds": 90,
+        "process_seconds": 110
+      },
+      "diagnostics": 2858,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "104\tright",
+        "106\tnone",
+        "134\tright",
+        "136\tnone"
+      ],
+      "final": {
+        "hero": "22:2F",
+        "map": "80F4",
+        "raw11A0": "14",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 105,
+        "battle_count": 53,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E07",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "04_native_attack",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "62055c5b6f8a83a60f7e1bcc30fcfb4c6a09ca163fe009d5410af9b74665f14e",
+        "ram": "f8c05d01f1b0a7d5d2fcce5c9b201982b9c74577953319f2227db8a4241658f7",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "33f1eab1b3cc66e34db2ae31bd5c4244b83b55ac2e058f56b121ec5753c90cf1",
+        "ram": "81b558be62307e4f03e003d739c422c605a05123111bd7eb04a8675c9fd3da84"
+      },
+      "image_sha256": "f295cfc662521a89ede328204c9199ebce0d0dc9a731a329d34c78bbe2f1c4e7",
+      "observer_sha256": "29e97d25368e5b2537283b61afd46eec553de5385ae9811e93b5902773be6a46",
+      "job_sha256": "62b6a53ec21bb9e13c5fe2481d44d74c87a53a1e6236739909ff9179279b47fe",
+      "preflight_sha256": "1c1edf17b2c1ef1dae8557bf3607099bb50a9b79b6f35e38e78304ba475c3859",
+      "runtime_sha256": "38ad2cdf82cbffb41a156fd1424092beba63da205f2de657285b31fc0ecb5af0",
+      "result": {
+        "result": "STOP_FRAME_CAP",
+        "detail": "Bounded native basic-attack segment reached fixed cap",
+        "frames": 1200,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 225,
+          "y": 7200,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7901
+        },
+        "battle_entries": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 1,
+        "cleanup_calls": 0,
+        "battle_result_word": 1,
+        "enemy0_hp": 0,
+        "hero_hp": 999,
+        "battle_count": 53,
+        "gold": 105,
+        "enemy0D_flag": 1,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 1200,
+        "runner_seconds": 120,
+        "process_seconds": 140
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "10\ta",
+        "12\tnone",
+        "32\ta",
+        "34\tnone"
+      ],
+      "final": {
+        "hero": "22:2F",
+        "map": "80F4",
+        "raw11A0": "14",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 105,
+        "battle_count": 53,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E07",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "05_reward_acknowledge",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "33f1eab1b3cc66e34db2ae31bd5c4244b83b55ac2e058f56b121ec5753c90cf1",
+        "ram": "81b558be62307e4f03e003d739c422c605a05123111bd7eb04a8675c9fd3da84",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "48bee09ae53c7fcb974e414fa8d9a254251e3206731af1464ee9a0f167652e96",
+        "ram": "22d1094fb4f0deeaf5d6ac8554d1ea6af54be98b2de60c9cb16dca51b30a95e6"
+      },
+      "image_sha256": "046f5dde0e706924d0824d989dc9be28c957b8e438658c5a0fbb4e2ba6c960b2",
+      "observer_sha256": "3c7888df0b4cfe6202b892df819c6f40433e55d35bce5c6ecc9f24c329fb541e",
+      "job_sha256": "c5be80ecd124f68d0b3c182991d3e1e2a79f97aa812d8e78e8c18542b7bcaa1c",
+      "preflight_sha256": "39b44ee5f39ea404fab61eea7b30b6d6c9fb4241af58d9b141d950de707ef08a",
+      "runtime_sha256": "0cd133bc6147f35218d2976ba8056a6bad852ee56d87aa80e672a1b07ca61d0c",
+      "result": {
+        "result": "PASS_NATIVE_VICTORY_REWARD_FIELD",
+        "detail": "Previously observed native basic victory; one result-text confirmation, original cleanup and first stable field plus2frames",
+        "frames": 89,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16400,
+          "x": 0,
+          "y": 47,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "battle_entries": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 0,
+        "cleanup_calls": 1,
+        "battle_result_word": 1,
+        "enemy0_hp": 0,
+        "hero_hp": 999,
+        "battle_count": 53,
+        "gold": 113,
+        "enemy0D_flag": 65,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 600,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "10\ta",
+        "11\tnone"
+      ],
+      "final": {
+        "hero": "22:2F",
+        "map": "80F4",
+        "raw11A0": "14",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 113,
+        "battle_count": 53,
+        "pending": {
+          "180A": "0000",
+          "18F0": "0E07",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "06_shore_four_steps",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "48bee09ae53c7fcb974e414fa8d9a254251e3206731af1464ee9a0f167652e96",
+        "ram": "22d1094fb4f0deeaf5d6ac8554d1ea6af54be98b2de60c9cb16dca51b30a95e6",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "7487d48cfb74ed44ac9546aef9acce61a38b846599fe2bfb3fb709111cc1723d",
+        "ram": "820d215911684cf3b3911940d0fe841134c1cc6ad62f65b5960c22b69a0aab25"
+      },
+      "image_sha256": "6ab91015002947eee9017ff2d99ade6cae2879a9f530a2f84dffcb5bbc3d19c3",
+      "observer_sha256": "80f3391e52efcead91c7476d63e6e38ff5417bc17a019b9c51f760b0a36ca8f5",
+      "job_sha256": "5c52986364bae570d4603cc8d2f1561e858458057143d381f6a5502d989d4f6a",
+      "preflight_sha256": "518b2bbddb2be2310ce196b7cf2908655dd36b14b016095a0796ecc43820bbb5",
+      "runtime_sha256": "4b23509771acf189cbc136ea58d1fde237e7f474ded741b339fd066e19fa8303",
+      "result": {
+        "result": "STOP_NATIVE_PENDING",
+        "detail": "Unexpected native pending event/contact; no further input",
+        "frames": 39,
+        "completed_waypoints": 2,
+        "position": 12321,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 224,
+          "y": 32,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7950
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 400,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t2F22",
+        "1\t2\tdown\t2F22",
+        "1\t3\tnone\t3022",
+        "2\t21\tleft\t3022",
+        "2\t22\tnone\t3021"
+      ],
+      "final": {
+        "hero": "21:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 113,
+        "battle_count": 53,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E0B",
+          "18F6": "1081"
+        }
+      }
+    },
+    {
+      "name": "07_blocking_enemy_battle",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "7487d48cfb74ed44ac9546aef9acce61a38b846599fe2bfb3fb709111cc1723d",
+        "ram": "820d215911684cf3b3911940d0fe841134c1cc6ad62f65b5960c22b69a0aab25",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "7d76a4b25d98da000f467cea0d7abab008a54dcd456714fc7fc22b834b062cef",
+        "ram": "08476291d310697709d5c075b0027b43313659c33f4e2e273d9a64b77e47427d"
+      },
+      "image_sha256": "879f43a1cca0bef94ed793f7deb20fc6a4dcca725caff5587612912e21983f2f",
+      "observer_sha256": "6109aac6bc9b34771450e08d047ca573d4e0dd55568f4a46ec8ad5a3c46f3f89",
+      "job_sha256": "8d713ff9651e81cac4c25702c9ee3855e5fb7576afe9c3683a13b3f072f1b1f9",
+      "preflight_sha256": "6a96295deaf143c1add0300f0e40eb12c1d5086ef6eafda63a91549ff811a140",
+      "runtime_sha256": "17ac429774bf0c5eee9012f168e3d00918fd8395236eabd871e0a6d518d7463b",
+      "result": {
+        "result": "STOP_GUARD",
+        "detail": "native basic IronSword screen after known right inputs",
+        "frames": 203,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 222,
+          "y": 7200,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7893
+        },
+        "battle_entries": 1,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 0,
+        "cleanup_calls": 0,
+        "battle_result_word": 256,
+        "enemy0_hp": 17,
+        "hero_hp": 999,
+        "battle_count": 54,
+        "gold": 113,
+        "enemy0D_flag": 65,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 1800,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "153\tright",
+        "155\tnone",
+        "183\tright",
+        "185\tnone"
+      ],
+      "final": {
+        "hero": "21:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 113,
+        "battle_count": 54,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E0B",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "08_blocking_basic_attack",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "7d76a4b25d98da000f467cea0d7abab008a54dcd456714fc7fc22b834b062cef",
+        "ram": "08476291d310697709d5c075b0027b43313659c33f4e2e273d9a64b77e47427d",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "a92303ac97bcbc5ab6667d19ddb4e01e04d01b6351cf9506fd70e7be03bd86dd",
+        "ram": "9a0329ab99e57728018f97c27578639fbbfb2fb39e26205b27f507f2067445d5"
+      },
+      "image_sha256": "e965fcbf8d4831862e4fdb4b03cd4df4ae1f82b134d8370c2b834a2281f88719",
+      "observer_sha256": "9a572af33eaf83aefddf41df96422f79f63eba3e05793d5e4e2212ff45d893b9",
+      "job_sha256": "6fb4b8f8b5ba6d4a84e0f2a2eda20d2077e14d1b195f6ba96be57662928f97c8",
+      "preflight_sha256": "e7c1c7a732c348dfe24898b45e0dec3fc3c5fd60284cc28a4f045cd21887af03",
+      "runtime_sha256": "982ebbc691c4e31491e55a0dea59188db853fb7114d881cf9077a928ce1f441c",
+      "result": {
+        "result": "STOP_NATIVE_VICTORY_RESULT_TEXT",
+        "detail": "Native victory established; capture actual result text before acknowledgement",
+        "frames": 563,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 33928,
+          "a": 1,
+          "x": 220,
+          "y": 7200,
+          "ps": 36,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7901
+        },
+        "battle_entries": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 1,
+        "cleanup_calls": 0,
+        "battle_result_word": 1,
+        "enemy0_hp": 0,
+        "hero_hp": 999,
+        "battle_count": 54,
+        "gold": 113,
+        "enemy0D_flag": 65,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 1200,
+        "runner_seconds": 120,
+        "process_seconds": 140
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "10\tright",
+        "12\tnone",
+        "48\ta",
+        "50\tnone",
+        "70\ta",
+        "72\tnone"
+      ],
+      "final": {
+        "hero": "21:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 113,
+        "battle_count": 54,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E0B",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "09_blocking_reward",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "a92303ac97bcbc5ab6667d19ddb4e01e04d01b6351cf9506fd70e7be03bd86dd",
+        "ram": "9a0329ab99e57728018f97c27578639fbbfb2fb39e26205b27f507f2067445d5",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "7ba96537d24ac8fb1f886887df366489811fbd8a65d46771e48009ca14f023e2",
+        "ram": "83cf930c4e75893a6b157c8fcb0056a6c4a4d59145ecbe637770b73b85cb0002"
+      },
+      "image_sha256": "f9646ec2e69c0e0855530e53df2a516b2f9d4d5a63a9a7ea9d953df71595f20e",
+      "observer_sha256": "eb0b74e5acadd108bf62c1bff27c336ea3f5ddd698e13987f572b6192fc2f6fd",
+      "job_sha256": "c46faa86be2f079015e55a749d1d40a95e89db3cb0ec35807d59ddcac345b39c",
+      "preflight_sha256": "38289f206f0de562135021af5ce1b19dec2fae2cf8302eb56995bc655613ec52",
+      "runtime_sha256": "94fb1a4a23d99d204d86d547b30f5ab69ab23a12bd3b83cb84b31ddf221b829b",
+      "result": {
+        "result": "PASS_NATIVE_VICTORY_REWARD_FIELD",
+        "detail": "Previously observed native basic victory; one result-text confirmation, original cleanup and first stable field plus2frames",
+        "frames": 89,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 45,
+          "ps": 35,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "battle_entries": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 0,
+        "cleanup_calls": 1,
+        "battle_result_word": 1,
+        "enemy0_hp": 0,
+        "hero_hp": 999,
+        "battle_count": 54,
+        "gold": 120,
+        "enemy0B_flag": 65,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 600,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "10\ta",
+        "11\tnone"
+      ],
+      "final": {
+        "hero": "21:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 120,
+        "battle_count": 54,
+        "pending": {
+          "180A": "0000",
+          "18F0": "0E0B",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "10_boat_approach_contact",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "7ba96537d24ac8fb1f886887df366489811fbd8a65d46771e48009ca14f023e2",
+        "ram": "83cf930c4e75893a6b157c8fcb0056a6c4a4d59145ecbe637770b73b85cb0002",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "16b105a142b30af045bce923fad453b7021fd605fe17b22d10284a1619ea55ac",
+        "ram": "8e3149505fbffb4e54625fd4609ff9fe7c4316d733401fb68e80f3ebd2c6f5e6"
+      },
+      "image_sha256": "9d37bae4a0a3672bab7947781a27fd0b62e223c4ac382d3a4cf22bcb18d91754",
+      "observer_sha256": "2c5f2847997b687fb77cb0cd465b686b7d311a9a9051b32749f562d686065824",
+      "job_sha256": "50025db15831203bed3da7f5fe66b7db7fde3495792049412cc8016b635e6c51",
+      "preflight_sha256": "bf84d66bc7e60396c0600a0ef08dbf85e3740ac322b5e70fc99bd1819930b7f4",
+      "runtime_sha256": "9d0faed5c108a4ab69d450d8a776747eed88f01a1c185920540804c6e709938b",
+      "result": {
+        "result": "STOP_LIVE_ACTOR_OCCUPANCY",
+        "detail": "Actor0A occupies next target301F; directional input withheld",
+        "frames": 21,
+        "completed_waypoints": 1,
+        "position": 12320,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 220,
+          "y": 32,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7954
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 500,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t3021",
+        "1\t2\tleft\t3021",
+        "1\t3\tnone\t3020"
+      ],
+      "final": {
+        "hero": "20:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 120,
+        "battle_count": 54,
+        "pending": {
+          "180A": "0000",
+          "18F0": "0E0B",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "11_last_blocking_enemy",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "16b105a142b30af045bce923fad453b7021fd605fe17b22d10284a1619ea55ac",
+        "ram": "8e3149505fbffb4e54625fd4609ff9fe7c4316d733401fb68e80f3ebd2c6f5e6",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "1295389fc8fd5bbfc6444f619513111fc56c443d679b10a82a516418a643a9d1",
+        "ram": "ae2950675206e00524912d27e6835791f560c04468c0e1959dac4fd37e189763"
+      },
+      "image_sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a",
+      "observer_sha256": "8d909ea35366af807f0009c9a14ea4c1e0682c8686fffcd55fee853d5a678f3c",
+      "job_sha256": "a84125750769e3e227aa2cf75c3611cfb3093a986dcc804a050eac5ce71ee74b",
+      "preflight_sha256": "fff663deee44a5ba55ce9bdade7ea29687762c655fc2ea257dfca9dd9e41f500",
+      "runtime_sha256": "c40edc526f715b808b194fb6efdb2468d211bc42d4f2842bce927016992c4698",
+      "result": {
+        "result": "STOP_GUARD",
+        "detail": "field reached before native victory cleanup",
+        "frames": 0,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 47,
+          "ps": 34,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "battle_entries": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 0,
+        "cleanup_calls": 0,
+        "battle_result_word": 1,
+        "enemy0_hp": 0,
+        "hero_hp": 999,
+        "battle_count": 54,
+        "gold": 120,
+        "enemy0D_flag": 65,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 1800,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput"
+      ],
+      "final": {
+        "hero": "20:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 120,
+        "battle_count": 54,
+        "pending": {
+          "180A": "0000",
+          "18F0": "0E0B",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "12_last_blocking_continue",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "1295389fc8fd5bbfc6444f619513111fc56c443d679b10a82a516418a643a9d1",
+        "ram": "ae2950675206e00524912d27e6835791f560c04468c0e1959dac4fd37e189763",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "0be064997887d3aa315413027b77c268b7145f712940de0e982fe883c9165ff9",
+        "ram": "afe3f5ed6d51ade54a379d4400399ebf092ea75f602707b2cdae647f11cdf9ad"
+      },
+      "image_sha256": "a77381f9e4fe664757b42a97d58b1884dd97f23d151f2a583a4d391e33c310af",
+      "observer_sha256": "2eaadff961ed5afeb8501be1a9fc132edbaab72f578e13b8dc678b25a46946eb",
+      "job_sha256": "1ee0206120ce551545b181dcf0cfce71f94ae1e1ef11296e15de36247e354487",
+      "preflight_sha256": "12115041b4f0491bcd1ed57b83fd78c66d616e663c46084dc5ee3102720d5e2b",
+      "runtime_sha256": "7ebf004048d591ba215395674eeadb1cc7e0982f226d480e44981f09b152051c",
+      "result": {
+        "result": "STOP_NATIVE_VICTORY_RESULT_TEXT",
+        "detail": "Native victory established; capture actual result text before acknowledgement",
+        "frames": 727,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 0,
+          "pc": 35131,
+          "a": 1,
+          "x": 217,
+          "y": 7200,
+          "ps": 32,
+          "d": 4608,
+          "dbr": 0,
+          "sp": 7905
+        },
+        "battle_entries": 1,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 1,
+        "cleanup_calls": 0,
+        "battle_result_word": 1,
+        "enemy0_hp": 0,
+        "hero_hp": 999,
+        "battle_count": 55,
+        "gold": 120,
+        "enemy0D_flag": 65,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 1800,
+        "runner_seconds": 180,
+        "process_seconds": 200
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "2\tleft",
+        "4\tnone",
+        "158\tright",
+        "160\tnone",
+        "179\tright",
+        "181\tnone",
+        "194\ta",
+        "196\tnone",
+        "216\ta",
+        "218\tnone"
+      ],
+      "final": {
+        "hero": "20:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 120,
+        "battle_count": 55,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0E0B",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "13_last_blocking_reward",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "0be064997887d3aa315413027b77c268b7145f712940de0e982fe883c9165ff9",
+        "ram": "afe3f5ed6d51ade54a379d4400399ebf092ea75f602707b2cdae647f11cdf9ad",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "c2a8c5e7e8e7e4affd726d3a80800868942ba2481d704d8057584cfc362facdf",
+        "ram": "fff95ac32877697176e7d26b0540b8de44357a24155b48eb9e80d18cc82327b6"
+      },
+      "image_sha256": "811ecc3859da725d9b8ecc2d05cb26150ddf0778abc65b41cd4cae463baa9e99",
+      "observer_sha256": "b47c97004ce850da2117ffdf849918f264698c1fb475d18c2f6195e03e9c0191",
+      "job_sha256": "ba8cbc2819169315fd16ca88da51b76e02d8715c2e3e16c431da797e78e9839a",
+      "preflight_sha256": "739fb84c5ea5e5c4fd9d9a7956e45a2fc0d174a8cd7843e5fe85c6a5869efe5d",
+      "runtime_sha256": "ecdf46c8184748fe3296760ab424c51d2900bd3f03df30c78ae21cc40694976f",
+      "result": {
+        "result": "PASS_NATIVE_VICTORY_REWARD_FIELD",
+        "detail": "Previously observed native basic victory; one result-text confirmation, original cleanup and first stable field plus2frames",
+        "frames": 89,
+        "setup_writes": 0,
+        "cursor_word": 65,
+        "hero_state_word": 0,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 32974,
+          "a": 16,
+          "x": 0,
+          "y": 41,
+          "ps": 35,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7967
+        },
+        "battle_entries": 0,
+        "weapon_id": 4,
+        "weapon_proficiency": 15,
+        "native_basic_attacks": 0,
+        "cleanup_calls": 1,
+        "battle_result_word": 1,
+        "enemy0_hp": 0,
+        "hero_hp": 999,
+        "battle_count": 55,
+        "gold": 135,
+        "enemy0A_flag": 65,
+        "bag_hex": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+      },
+      "limits": {
+        "frames": 600,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "frame\tinput",
+        "1\tnone",
+        "10\ta",
+        "11\tnone"
+      ],
+      "final": {
+        "hero": "20:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 135,
+        "battle_count": 55,
+        "pending": {
+          "180A": "0000",
+          "18F0": "0E0B",
+          "18F6": "0000"
+        }
+      }
+    },
+    {
+      "name": "14_boat_native_call",
+      "input_hashes": {
+        "rom": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+        "state": "c2a8c5e7e8e7e4affd726d3a80800868942ba2481d704d8057584cfc362facdf",
+        "ram": "fff95ac32877697176e7d26b0540b8de44357a24155b48eb9e80d18cc82327b6",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96"
+      },
+      "output_hashes": {
+        "state": "21ebc383e4165ff1c181335252b8cdddd7b2d4c29bf82f0b6ef66d801860e8ab",
+        "ram": "d675f09f41c906cff4004ec7510c0adda5973bc0dab92761686a98052e8dbb44"
+      },
+      "image_sha256": "ec505476ec755abea3140d093364f74e0ad7c03a7c62320adb6e7189729733a8",
+      "observer_sha256": "2c5f2847997b687fb77cb0cd465b686b7d311a9a9051b32749f562d686065824",
+      "job_sha256": "a9fafd702274c3ad010c9d2d8ef9bab9707a20e9bf27791aaeeb1099ca4ebd7f",
+      "preflight_sha256": "3ecc7668c1577bf07d7566d605b2e45237c58ccbf25cbb5e56dd738e608b14a6",
+      "runtime_sha256": "dbd51e5169075e1642d989e89389fc3cefe560ee0d4d58cbdbc61e6c8d9438d8",
+      "result": {
+        "result": "PASS_NATIVE_BOAT_NPC_CALL",
+        "detail": "Genuine native 01:C0D6/X0072, before prototype return lookup/body; no further input",
+        "frames": 58,
+        "completed_waypoints": 2,
+        "position": 12318,
+        "restore_cpu": {
+          "k": 1,
+          "pc": 49366,
+          "a": 3,
+          "x": 114,
+          "y": 0,
+          "ps": 32,
+          "d": 6144,
+          "dbr": 1,
+          "sp": 7956
+        },
+        "setup_writes": 0
+      },
+      "limits": {
+        "frames": 500,
+        "runner_seconds": 60,
+        "process_seconds": 80
+      },
+      "diagnostics": 0,
+      "inputs": [
+        "index\tframe\tinput\tposition",
+        "1\t1\tnone\t3020",
+        "1\t2\tleft\t3020",
+        "1\t3\tnone\t301F",
+        "2\t21\tleft\t301F",
+        "2\t22\tnone\t301E",
+        "3\t41\ta\t301E",
+        "3\t42\tnone\t301E"
+      ],
+      "final": {
+        "hero": "1E:30",
+        "map": "80F4",
+        "raw11A0": "34",
+        "B8B9": "20",
+        "bag_empty": true,
+        "boat_record": "E5061D30",
+        "boat_cache_word": "ED10",
+        "party_bytes": {
+          "0000E": 231,
+          "0000F": 3,
+          "00010": 231,
+          "00011": 3,
+          "00016": 99,
+          "00018": 99,
+          "0001E": 99,
+          "00020": 99,
+          "00053": 4,
+          "00054": 15
+        },
+        "gold": 135,
+        "battle_count": 55,
+        "pending": {
+          "180A": "0004",
+          "18F0": "0072",
+          "18F6": "0041"
+        }
+      }
+    }
+  ],
+  "boat_entry": {
+    "status": "GENUINE_NATIVE_BOAT_NPC_CALL_BEFORE_HELPER",
+    "files": {
+      "probe.sfc": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+      "final.mss": "21ebc383e4165ff1c181335252b8cdddd7b2d4c29bf82f0b6ef66d801860e8ab",
+      "final.ram": "d675f09f41c906cff4004ec7510c0adda5973bc0dab92761686a98052e8dbb44",
+      "final.png": "ec505476ec755abea3140d093364f74e0ad7c03a7c62320adb6e7189729733a8",
+      "npc_call_cpu.json": "b59d5167c2d49f8c2054a44ff5c0429a359e172c17dd2806666bff2b744dbbad"
+    },
+    "cpu": {
+      "k": 1,
+      "pc": 49366,
+      "a": 3,
+      "x": 114,
+      "y": 0,
+      "ps": 32,
+      "d": 6144,
+      "dbr": 1,
+      "sp": 7956
+    },
+    "hero": "301E",
+    "boat02": "301D",
+    "boat02_flags": "80",
+    "raw_map": "80F4",
+    "raw11A0": "34",
+    "B8B9": "20",
+    "BF": 0,
+    "selected15F9_15FA": "0a03",
+    "pending": {
+      "180A": "0004",
+      "18F0": "0072",
+      "18F6": "0041"
+    },
+    "scope": "0000",
+    "context": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "live_stack": "001801c8be0018014c8101",
+    "slot": "a2e11aa2e1000000",
+    "ordinary_actor_motion": [
+      {
+        "actor": "06",
+        "flags": "01",
+        "position": "3330",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "07",
+        "flags": "01",
+        "position": "332B",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "08",
+        "flags": "01",
+        "position": "2F22",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "09",
+        "flags": "01",
+        "position": "2F37",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "0A",
+        "flags": "41",
+        "position": "FFFF",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "0B",
+        "flags": "41",
+        "position": "FFFF",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "0C",
+        "flags": "01",
+        "position": "2E38",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "0D",
+        "flags": "41",
+        "position": "FFFF",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "0E",
+        "flags": "01",
+        "position": "2C38",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "0F",
+        "flags": "01",
+        "position": "2B38",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "10",
+        "flags": "01",
+        "position": "3937",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "11",
+        "flags": "01",
+        "position": "3333",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "12",
+        "flags": "01",
+        "position": "2838",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "13",
+        "flags": "01",
+        "position": "2A21",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "14",
+        "flags": "01",
+        "position": "3021",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "15",
+        "flags": "01",
+        "position": "273C",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "16",
+        "flags": "01",
+        "position": "2D38",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "17",
+        "flags": "01",
+        "position": "2E39",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "18",
+        "flags": "01",
+        "position": "3240",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "19",
+        "flags": "01",
+        "position": "363A",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "1A",
+        "flags": "01",
+        "position": "2F21",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "1B",
+        "flags": "01",
+        "position": "2E24",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      },
+      {
+        "actor": "1C",
+        "flags": "01",
+        "position": "2D22",
+        "mode1400": 0,
+        "remaining14BA": 0,
+        "remaining14F8": 0
+      }
+    ]
+  },
+  "caveats": [
+    "Separate explicitly strengthened fixture, not an unchanged continuation of the earlier non-strengthened chain or fully natural story. CurrentHP/maxHP999, base/current strength and dexterity99, weapon1 IronSword04/proficiency15 were initialized once in the field.",
+    "01 retained the ordinary player-contactC1 boundary;02 retained the normal pending-consumed battle initialization boundary;11 retained a zero-frame field-phase assertion stop. All continued from the actual saved stop, with no rewind or repeated setup.",
+    "07 retained a menu mismatch after two right inputs returned to the general menu. A was withheld.08 used one right after actual menu review;12 conditioned right on the actual current weapon/general window.",
+    "04 reached native victory but its1200frame cap stopped at the8gold result text.05 acknowledged that exact state once; it did not repeat the attack. Subsequent7gold/15gold result texts were captured and acknowledged in09/13.",
+    "03 has2858 unresolved uninitialized-read diagnostics. All other reported stages have0; this does not resolve03 or earlier integrated-chain diagnostics.",
+    "Actual blocking enemies0D/0B/0A were defeated by original basic action04 with original HP19/17/50. Natural rewards8+7+15 gold and enemy hiding were observed; enemy/result/progress/bag/boat values were not injected.",
+    "Final native0072 contact hasM=0 for all ordinary actor movement bytes. It does not establish a moving-actor guard failure at natural lookup, or a need for the candidate drain helper.",
+    "Helper/body execution, nine-item recovery, B8=3, original port return, Unit9-wide completion and Unit10 remain unproven by this evidence."
+  ]
+}

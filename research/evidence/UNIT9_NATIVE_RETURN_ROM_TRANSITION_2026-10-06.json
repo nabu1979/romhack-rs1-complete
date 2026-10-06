@@ -1,0 +1,96 @@
+{
+  "status": "LOCAL_ROM_REVERT_PREPARED_COMPATIBILITY_STATIC_CHECKED_NOT_RUN",
+  "source_ROM_sha256": "0f11ff9606b5c502491519055787cbcaf8fd606e84ba7b711d922780a10c5393",
+  "target_ROM_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+  "input_state_sha256": "21ebc383e4165ff1c181335252b8cdddd7b2d4c29bf82f0b6ef66d801860e8ab",
+  "input_ram_sha256": "d675f09f41c906cff4004ec7510c0adda5973bc0dab92761686a98052e8dbb44",
+  "input_cpu_sha256": "b59d5167c2d49f8c2054a44ff5c0429a359e172c17dd2806666bff2b744dbbad",
+  "restore_cpu": {
+    "k": 1,
+    "pc": 49366,
+    "a": 3,
+    "x": 114,
+    "y": 0,
+    "ps": 32,
+    "d": 6144,
+    "dbr": 1,
+    "sp": 7956
+  },
+  "allowed_diff_regions": [
+    {
+      "name": "checksum",
+      "file_start": "007FDC",
+      "file_end_exclusive": "007FE0",
+      "changed_bytes": 4,
+      "baseline_sha256": "7a6aba01d7ad8706a56c395e926858b7870d8a2ddf8fc15149fc642dbcbff596",
+      "unexecuted_candidate_sha256": "8527aaafe63221a79d0369d2c998ac5f906bcec9e6583092f30b3f48f9d0719b"
+    },
+    {
+      "name": "unused_drain_helper",
+      "file_start": "10DA96",
+      "file_end_exclusive": "10DBFB",
+      "changed_bytes": 351,
+      "baseline_sha256": "27ffa8729b570c7f875ccb86dc9e91a820ac7bb171787cd72d3f697cd5131d05",
+      "unexecuted_candidate_sha256": "91a6aa05859dcef0697ec4355c12bf417ee77636a728852bcb6d9e09e8df3e56"
+    },
+    {
+      "name": "unexecuted_return_entry",
+      "file_start": "10E473",
+      "file_end_exclusive": "10E506",
+      "changed_bytes": 139,
+      "baseline_sha256": "8aa45fae98d3eaa30b027a9d83748b05c44bdb3c1cac37e144042d1276440ae9",
+      "unexecuted_candidate_sha256": "5caf91634f948e5103d884798a4bea6882c24c3875f9cc2cb8357dd6be4d7c3b"
+    }
+  ],
+  "total_changed_ROM_bytes": 494,
+  "all_other_ROM_bytes_identical": true,
+  "active_code": [
+    {
+      "name": "native_bank01",
+      "file_start": "008000",
+      "file_end_exclusive": "010000",
+      "unchanged": true,
+      "sha256": "bda59e87e76f71e4aeda186fe763e63f56d9ad0bd88d3e48aef3a30b120d4f12"
+    },
+    {
+      "name": "native_event_dispatcher",
+      "file_start": "00180C",
+      "file_end_exclusive": "00182D",
+      "unchanged": true,
+      "sha256": "e6bbaac14b992321fd96328de23e99bb89fd4a372c8a8777fb6412a829957763"
+    },
+    {
+      "name": "active_slot_bank1A",
+      "file_start": "0D0000",
+      "file_end_exclusive": "0D8000",
+      "unchanged": true,
+      "sha256": "9ced081b47d3c74360bfcb97c2c7352e252dcbfae7e6675b931515d70f1d4f4c"
+    },
+    {
+      "name": "battle_vm_bank1D",
+      "file_start": "0E8000",
+      "file_end_exclusive": "0F0000",
+      "unchanged": true,
+      "sha256": "7a8c007c141ae962c4f8f2cbf5767ee46c834f8b7cd54e98f78350a20cff7686"
+    }
+  ],
+  "live_stack_hex": "001801c8be0018014c8101",
+  "live_native_return_targets": [
+    "01:BEC9",
+    "01:814D"
+  ],
+  "slot_hex": "a2e11aa2e1000000",
+  "slot_pointer": "1A:E1A2",
+  "scope_context_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "current_motion_M": 0,
+  "additional_RAM_setup_writes": 0,
+  "no_new_runtime": true,
+  "limits": [
+    "Explicit ROM change after the genuine NPC_CALL snapshot; do not claim entire end-to-end path used one ROM.",
+    "MSS was produced under0f11 and is reused only at native01:C0D6 before either changed return-entry span. Actual restoreCPU/fullWRAM must be rechecked at runtime.",
+    "Unexecuted15 drain preparation is preserved. No synthetic actor motion or flag injection.",
+    "Return body/recovery/port outcome remains unexecuted at this preparation boundary."
+  ],
+  "drain_helper_never_executed": true,
+  "private_original_receipt_sha256": "f5ee732bc250056b3c7276d211cf183ff67c49666cf98d74b3220d3b1c36b69c"
+}

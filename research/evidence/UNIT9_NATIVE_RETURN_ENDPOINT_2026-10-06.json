@@ -1,0 +1,291 @@
+{
+  "status": "GAMEPLAY_ENDPOINT_CONFIRMED_RUNTIME_DIAGNOSTICS_UNRESOLVED",
+  "checker_sha256": "52bae3e4cc999b54c5c390835238c974169dd471e4332e593a9293a404a7764d",
+  "target_ROM_sha256": "4a77a19e719bd5fa3ab4c687265d27aedf2e44033dd6e198f8027da1bcc512e0",
+  "whole_path_same_ROM": false,
+  "ROM_transition": {
+    "name": "rom-transition.json",
+    "sha256": "f5ee732bc250056b3c7276d211cf183ff67c49666cf98d74b3220d3b1c36b69c"
+  },
+  "helper_executed": false,
+  "helper_adopted": false,
+  "original_FAIL_results": [
+    "FAIL_EXACT_RETURN_NATIVE12_WAIT",
+    "FAIL_UNEXPECTED_NON_A_WAIT_EXIT",
+    "FAIL_NATIVE_RECONSTRUCTION_AUDIO"
+  ],
+  "elapsed": {
+    "prefix": 516,
+    "first_tail_stop": 11,
+    "second_tail_additional": 5,
+    "last_tail_additional": 405,
+    "tail_total": 421,
+    "total": 937,
+    "tail_cap": 768,
+    "total_cap": 1565
+  },
+  "confirmed": {
+    "nine_birds": 9,
+    "logical08": 9,
+    "selected86_requests": 9,
+    "SPC_acceptances": 9,
+    "grant_writes": 18,
+    "nine_item_quantities_each": 1,
+    "ordinary_A_pulses": 1,
+    "extra_A_pulses": 0,
+    "speaker_actor": 6,
+    "actor_updates": 13,
+    "outward_steps": 1,
+    "original0072_return": true,
+    "map": "0015",
+    "hero": "42:4E",
+    "B8B9": "30",
+    "scope": 0,
+    "context": 0,
+    "original_harbor_actor_count": 14,
+    "harbor_count_basis": "actual CF0D evaluation and BCDE check; preceding saved flags corroborate; final flags do not refilter",
+    "AD_before": 0,
+    "AD_final": 8,
+    "party_ten_bytes_preserved": true
+  },
+  "observer_corrections": [
+    {
+      "original": "CB1F required at DD14",
+      "actual": "CB1E is opcode12; CB1F is following opcode10; A3C6 fetch does not increment, A3D3 does"
+    },
+    {
+      "original": "DD14 nonzero treated as non-A",
+      "actual": "Saved A0180 and Z clear fall through DD16; original held-input A path, no added A"
+    },
+    {
+      "original": "1702/1706 fixed4F0F",
+      "actual": "Both actual input values6F0F preserved across every recorded segment and nine per-effect restore checks"
+    }
+  ],
+  "audio": {
+    "pair": "6F0F",
+    "cache": "6F0F",
+    "native_source": "04:81B8..81BE",
+    "native_bytes": "a6028e42218606",
+    "native_sha256": "8b9bbe960729d0e1296a9a3c51b8751a9019f0ed832c5cb0f5c4622917e3bdad",
+    "native_meaning": "LDX $02; STX $2142; STX $06 sends and caches incoming 16-bit parameters",
+    "bit_identical_audio_claimed": false
+  },
+  "runtime": {
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "diagnostic_counts": [
+      0,
+      0,
+      8075
+    ],
+    "diagnostics_resolved": false,
+    "clean_overall_runtime_claimed": false
+  },
+  "segments": [
+    {
+      "name": "14_boat_native_call",
+      "artifacts": {
+        "final.ram": {
+          "name": "final.ram",
+          "sha256": "d675f09f41c906cff4004ec7510c0adda5973bc0dab92761686a98052e8dbb44"
+        },
+        "final.mss": {
+          "name": "final.mss",
+          "sha256": "21ebc383e4165ff1c181335252b8cdddd7b2d4c29bf82f0b6ef66d801860e8ab"
+        },
+        "result.json": {
+          "name": "result.json",
+          "sha256": "7327c51a3ca9f6cf81e2fbfed882c2ac26204b1628d295385dbf4e9b9148cbbe"
+        }
+      }
+    },
+    {
+      "name": "no-helper-prepared",
+      "artifacts": {
+        "final.ram": {
+          "name": "final.ram",
+          "sha256": "40ad7ce52f43da767e1e22f2ddf71424a3ccb9786f43e46ee77409f7f749c4e1"
+        },
+        "final.mss": {
+          "name": "final.mss",
+          "sha256": "01492c46800b2544af2f6ca7050f024a733e6a995a9e55e21a77c1c8f7e0e64d"
+        },
+        "result.json": {
+          "name": "result.json",
+          "sha256": "6f256a433f1575874f36bb1638737e2135b8f63ab3ff6e049bf298b17b0057be"
+        }
+      }
+    },
+    {
+      "name": "native-wait-tail",
+      "artifacts": {
+        "final.ram": {
+          "name": "final.ram",
+          "sha256": "333d670ea2ab5c0d1cff39c5cd71d392e259f8c557e3693138ce00ce05b54427"
+        },
+        "final.mss": {
+          "name": "final.mss",
+          "sha256": "6c8e00da0a34003918b40574b2b7e5d1fb8e6dc81a6d86c30657512e9bd35b99"
+        },
+        "result.json": {
+          "name": "result.json",
+          "sha256": "fffb5005ba7dd32b3e075060022b6bc72609596328787680e3922b8ea551fa12"
+        }
+      }
+    },
+    {
+      "name": "held-A-tail",
+      "artifacts": {
+        "final.ram": {
+          "name": "final.ram",
+          "sha256": "81db07b5872c674e78789c2d2447d4cbbc9325346d9386cbc80abc154cd3e98b"
+        },
+        "final.mss": {
+          "name": "final.mss",
+          "sha256": "cd196cf770c7b7ba86680b2d38844280ef91377aa005c3802659afe0e8451b9a"
+        },
+        "result.json": {
+          "name": "result.json",
+          "sha256": "c38d5a6828edd7fcc12601f1fc1ffb6a216f3dfed8aa03776f24bd2bc95189a8"
+        }
+      }
+    }
+  ],
+  "prefix_receipt": {
+    "name": "prefix-result.json",
+    "sha256": "ae81fc4d70c807785f7ecccbc352b7671e44ae601dc8d8f6c2619e356e9fa109"
+  },
+  "images": {
+    "actor_ready.png": {
+      "name": "actor_ready.png",
+      "sha256": "3d1e4149966f4c9ed839c31f38f2da0d0d51857797c9c5704060148185b20dc3"
+    },
+    "later_dialogue.png": {
+      "name": "later_dialogue.png",
+      "sha256": "8408be8d901fedb6a6a036fc1b08ac75286bf9609f4d109a5b12b9c7ecf78794"
+    },
+    "final.png": {
+      "name": "final.png",
+      "sha256": "021efbddf6400892ba82d398df945b59270746eb3510adc08169cc43052e563c"
+    }
+  },
+  "limits": [
+    "Existing FAIL receipts remain unchanged. This read-only reconciliation confirms gameplay endpoint, not clean runtime.",
+    "8075 diagnostics in the final segment remain unresolved.",
+    "Same-state path was segmented at observer stops; prefix, grant, and A were not replayed.",
+    "One explicit compatible0f11-to4a77 switch preceded the return body; helper was never executed.",
+    "Boat association and ten player-strength bytes belong to the separately authorized test fixture; normal-stat full-story coverage is not claimed."
+  ],
+  "native_pending_order_correction": {
+    "source_spans": [
+      {
+        "name": "normal_field",
+        "cpu_start": "01:80CA",
+        "cpu_end_exclusive": "01:8101",
+        "file_start": "0080CA",
+        "file_end_exclusive": "008101",
+        "sha256": "9ac5c8d693bdc2b8218142d1f203ce0584c0329329f566c40ead94d73ef1f718"
+      },
+      {
+        "name": "pending4_loop",
+        "cpu_start": "01:8121",
+        "cpu_end_exclusive": "01:815D",
+        "file_start": "008121",
+        "file_end_exclusive": "00815D",
+        "sha256": "060987f0dbf6488389770648f6a1c05136d0cf61d4b46b48990f118be845d67e"
+      }
+    ],
+    "normal_field": "01:80CA..8100 calls D836, D2DC, C384; C384 invokes C38D for NPC command generation",
+    "pending4": "01:8121..815C runs D836/D2DC without C384/C38D, renders before testing/decrementing18F7",
+    "posted_countdown_hex": "10",
+    "normal_render_passes_before_dispatch": 17,
+    "countdown_reason": "16 decrements plus final zero-test iteration; each renders first",
+    "observed_shore": {
+      "name": "13_last_blocking_reward",
+      "ram_sha256": "fff95ac32877697176e7d26b0540b8de44357a24155b48eb9e80d18cc82327b6",
+      "max_four_byte_motion_sum": 14
+    },
+    "observed_native_contact": {
+      "name": "14_boat_native_call",
+      "ram_sha256": "d675f09f41c906cff4004ec7510c0adda5973bc0dab92761686a98052e8dbb44",
+      "max_four_byte_motion_sum": 0,
+      "all_actor06_1C_status1400_zero": true
+    },
+    "withdrawn_inference": "Shore movement M14 did not establish a moving-actor/self-loop failure at native contact. Actual native entry was quiet.",
+    "helper_adopted": false,
+    "helper_executed": false,
+    "limit": "No universal all-entry M0 guarantee. No artificial motion probe or helper runtime was performed."
+  },
+  "fixture_scope": {
+    "separate_test_fixture": true,
+    "preacceptance_boat_contract": {
+      "fields": [
+        "1015..1018",
+        "11B2..11B3"
+      ],
+      "declared_hex": "E5061D3010ED",
+      "changed_bytes": 2
+    },
+    "prebattle_player_strengthening": {
+      "changed_bytes": 10,
+      "current_max_HP": 999,
+      "base_current_STR": 99,
+      "base_current_DEX": 99,
+      "equipped_weapon_id": "04",
+      "weapon_proficiency": "0F"
+    },
+    "unchanged_by_fixture": [
+      "enemy HP",
+      "victory/progression flags",
+      "B8B9",
+      "stone bag"
+    ],
+    "limit": "This is a strengthened-player fixture with a declared boat association. It is not an unmodified normal-stat full-story run. Setup precedes the measured normal-action chain; no return-phase setup writes."
+  },
+  "public_package": {
+    "observer": "tools/unit9_native_return_endpoint/observe_tail.lua",
+    "observer_sha256": "21949c8f604b8a3b38593049b9a40dafb592c9dcdba9ad3347c3f3da8a9f7026",
+    "observer_exactly_matches_executed": true,
+    "preparer": "tools/unit9_native_return_endpoint/prepare_tail.py",
+    "preparer_sha256": "8569eb3aad0c50c5d00135b48436c274fa0dad041d1cd5bc7d2e293a14d19273",
+    "preparer_validation": "Python compile, Lua syntax, and equality of every observer-used config field with executed job except output path; no emulator launch",
+    "config_fields_compared": [
+      "G",
+      "L",
+      "capture_helper",
+      "destination_actor06",
+      "destination_records",
+      "frame_bytes",
+      "granted_inventory",
+      "preceding_tail_frames",
+      "reference_ram",
+      "restore_cpu",
+      "scratch",
+      "source_rom_sha256",
+      "state",
+      "state_sha256",
+      "target_rom_sha256",
+      "wait_ram_sha256",
+      "wait_state_sha256",
+      "west",
+      "west_hold",
+      "preceding_prefix_frames"
+    ],
+    "source_dependencies": {
+      "shared_capture": {
+        "repo_path": "tools/unit9_magic_four_directions/capture.lua",
+        "sha256": "450203b2f6f381f417c9e7b92271465a4b3d4a4cd65ff29055d582fa8c4a6aa7"
+      },
+      "return_speaker_metadata": {
+        "CLI": "--tail-build",
+        "sha256": "c863b3324dd24e06fc3a4613d2926e04ea9ccffc0a55ba16a7a4f72308c6143a"
+      }
+    },
+    "known_guard_retained": "Executed observer keeps its fixed4F0F failure; checker independently reconciles actual6F0F without modifying original FAIL receipt",
+    "runtime_started_by_packaging": false
+  }
+}
