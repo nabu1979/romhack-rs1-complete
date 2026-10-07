@@ -1,0 +1,2226 @@
+{
+  "status": "PASS_ORIGINAL_WSC_FACE_B_BODY",
+  "base_commit": "8e00b5afbf3e3948f5c4738fdb16db08a6799242",
+  "conversion": {
+    "source_face": [
+      35,
+      20,
+      47,
+      33
+    ],
+    "target_face": [
+      35,
+      24,
+      47,
+      37
+    ],
+    "source_edge_rows": [
+      19,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      33,
+      33
+    ],
+    "target_patch": [
+      35,
+      22,
+      47,
+      40
+    ],
+    "changed_pixels": 86,
+    "changed_bbox": [
+      35,
+      23,
+      47,
+      39
+    ],
+    "all_outside_patch_equal": true,
+    "face_original_exact": true,
+    "facefix_indices_sha256": "f010bb43d157ab1bd2ec3be02f74524bb86d5a6ae0997970863403a44cc1425c"
+  },
+  "build": {
+    "status": "PASS_ORIGINAL_FACE_ONLY_BUILD",
+    "baseline_sha256": "3e31f5e979e6630f45d581f888cfb4ea63a66f7c3ca64ffb42f4d943ca674e8b",
+    "rom_sha256": "6a8caedbcdf551e7cdb6c0e76574f32384b8f5f18517637ffc49d5e94267970c",
+    "initial_trial_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+    "changed_rom_bytes": 58,
+    "changed_indexed_pixels": 86,
+    "all_code_and_palette_unchanged": true,
+    "all_outside_face_patch_exact_b": true,
+    "initial_trial_face_12x13_exact": true,
+    "canvas": [
+      96,
+      144
+    ],
+    "image_bytes": 6912,
+    "source_face": [
+      35,
+      20,
+      47,
+      33
+    ],
+    "canvas_face": [
+      35,
+      37,
+      47,
+      50
+    ],
+    "canvas_patch": [
+      35,
+      35,
+      47,
+      53
+    ],
+    "whole_regression": false,
+    "independent_builds": 3,
+    "optimized_build_equal": true,
+    "protected_owner_count": 102,
+    "protected_owners": [
+      "native_load_hook",
+      "Magic event resolver hook",
+      "Magic jump dispatch hook",
+      "rom_size",
+      "counter_contact_hook",
+      "Magic boat hook",
+      "sheryl_conversation_hook",
+      "sheryl_actor_preservation_hook",
+      "spawn hook",
+      "native_cleanup_hook",
+      "bitmap builder entry",
+      "palette source hook",
+      "dimensions entry",
+      "Song30 stored native pointer",
+      "Song30 original sample IDs",
+      "post-allocation-join actor hook",
+      "Magic official standing descriptor",
+      "alternate_vm_hook",
+      "startup_vm_hook",
+      "scoped action VM entry",
+      "music_vm_hook",
+      "official stone E0 control bit",
+      "official stone E2 control bit",
+      "official stone E3 control bit",
+      "official stone E4 control bit",
+      "official stone E5 control bit",
+      "official stone E6 control bit",
+      "official stone E7 control bit",
+      "official stone E8 control bit",
+      "private_battle_bridge",
+      "native_startup",
+      "alternate_start_clear",
+      "load_invalidate",
+      "cleanup_invalidate",
+      "clear_battle",
+      "clear_active",
+      "replace test action with WSC selector",
+      "native action continuation",
+      "native action thunk with original VM bytes",
+      "WSC normal Sheraha selection; input SFC actor work RAM",
+      "private WSC R(n); only n=9 or255 used",
+      "private RNG seed",
+      "official WSC spell costs",
+      "scoped complete actor definition loader",
+      "scoped native spawn",
+      "21:A000 scoped dimensions",
+      "21:A100 scoped bitmap copy",
+      "21:A200 scoped palette source",
+      "sheryl_outer",
+      "sheryl_resolver",
+      "retain_sheryl_actor",
+      "load_scope_clear",
+      "choice_close",
+      "gate_and_storage",
+      "private_award",
+      "sheryl_classifier",
+      "counter_contact",
+      "Magic return nine_gateway",
+      "Magic return terrain_wrapper",
+      "Magic return terrain_thunk",
+      "Magic return return_audio",
+      "Magic return speaker_gateway",
+      "Magic four-contact proposal gate",
+      "Magic final private gateway",
+      "Magic guarded return resolver, early grant disabled",
+      "Magic native boat entry",
+      "Magic source dispatch and final cleanup",
+      "Magic return native_thunks",
+      "Magic return nine_scene",
+      "Magic return bird_11",
+      "Magic return bird_12",
+      "Magic return bird_13",
+      "Magic return bird_14",
+      "Magic return bird_15",
+      "Magic return speaker_controller",
+      "official Sheraha ROM definition",
+      "converted WSC Sheraha palette, unchanged colors",
+      "post_script",
+      "choice_script",
+      "revisit_script",
+      "Magic proposal dialogue",
+      "Magic final six-wake and departure script",
+      "Magic initial return sentinel",
+      "Magic full-bag silent return sentinel",
+      "Magic return nine_script",
+      "Magic return later_script",
+      "Magic return bird_7",
+      "Magic return bird_8",
+      "Magic return bird_9",
+      "Magic return bird_10",
+      "Song30 length and accepted sequence",
+      "Magic acceptance departure_controller",
+      "Magic acceptance wake_registration",
+      "Magic96 cue helper",
+      "Magic acceptance native_thunks",
+      "Magic acceptance wake_scene",
+      "Magic acceptance wake_templates",
+      "Magic acceptance departure_gateway",
+      "Magic acceptance departure_scene",
+      "Magic acceptance contact_table",
+      "Magic acceptance wake_bridge",
+      "pending_private_music"
+    ],
+    "allocation_bytes_unchanged": true
+  },
+  "source_emission": {
+    "status": "PASS_STATIC_NAMED_SOURCE_EMISSION",
+    "rom_constructed": false,
+    "runtime_executed": false,
+    "range_count": 74,
+    "allocated_bytes": 35288,
+    "expansion_allocated_bytes": 35226,
+    "original_declared_bytes": 62,
+    "source_emission_digest": "db8a9d40f42276810b1d8593a64564aa91a7135d45c2b1489fdb1e27d449edb7",
+    "independent_process_digests": [
+      "db8a9d40f42276810b1d8593a64564aa91a7135d45c2b1489fdb1e27d449edb7",
+      "db8a9d40f42276810b1d8593a64564aa91a7135d45c2b1489fdb1e27d449edb7"
+    ],
+    "negative_guards": [
+      "original_mutation",
+      "wsc_mutation",
+      "spc_mutation",
+      "overlap"
+    ],
+    "legacy_literal_operand_scan": [],
+    "legacy_scan_limit": "Literal common long addressing opcodes only; not complete reachability or indirect access proof"
+  },
+  "face_tests": {
+    "normal_pass": true,
+    "optimized_pass": true,
+    "test_methods": 6
+  },
+  "runtime_static": {
+    "status": "PASS_ORIGINAL_FACE_AND_B_BODY",
+    "rom_sha256": "6a8caedbcdf551e7cdb6c0e76574f32384b8f5f18517637ffc49d5e94267970c",
+    "b_rom_sha256": "3e31f5e979e6630f45d581f888cfb4ea63a66f7c3ca64ffb42f4d943ca674e8b",
+    "initial_unscaled_rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+    "image_offset": "0x111000",
+    "image_bytes": 6912,
+    "image_sha256": "3efee760de2751ea4f7b6d4f9a1928e59c6d7b8b2e0b72ace1bfb2171ebe71f1",
+    "canvas_size": [
+      96,
+      144
+    ],
+    "tile_count": 216,
+    "palette_offset": "0x112b00",
+    "palette_bytes": 32,
+    "palette_unchanged": true,
+    "all_code_and_other_rom_bytes_unchanged_except_checksum": true,
+    "changed_rom_byte_count": 58,
+    "changed_checksum_bytes": [
+      "0x7fdc",
+      "0x7fde"
+    ],
+    "changed_rom_bytes_outside_image_and_checksum": [],
+    "source": {
+      "initial_unscaled_rom_entire_source_indices_exact": true,
+      "original_source_size": [
+        87,
+        111
+      ],
+      "b_body_size": [
+        87,
+        130
+      ],
+      "face_source_rect_exclusive": [
+        35,
+        20,
+        47,
+        33
+      ],
+      "face_dest_body_rect_exclusive": [
+        35,
+        24,
+        47,
+        37
+      ],
+      "face_dest_canvas_rect_exclusive": [
+        35,
+        37,
+        47,
+        50
+      ],
+      "face_pixels_exact": 156,
+      "face_size": [
+        12,
+        13
+      ],
+      "face_scaling": "none; 1:1 source rows and columns",
+      "patch_body_rect_exclusive": [
+        35,
+        22,
+        47,
+        40
+      ],
+      "patch_canvas_rect_exclusive": [
+        35,
+        35,
+        47,
+        53
+      ],
+      "patch_source_rows": [
+        19,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        33,
+        33
+      ],
+      "patch_source_columns": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "changed_palette_indices": 86,
+      "changed_canvas_bbox_exclusive": [
+        35,
+        36,
+        47,
+        52
+      ],
+      "entire_canvas_matches_independent_construction": true,
+      "every_B_pixel_outside_patch_unchanged": true,
+      "new_colors": 0,
+      "redrawn_pixels": 0
+    }
+  },
+  "runtime": {
+    "status": "PASS_WSC_FACEFIX_COLD_AND_SAME_ROM_RESTORE",
+    "rom_sha256": "6a8caedbcdf551e7cdb6c0e76574f32384b8f5f18517637ffc49d5e94267970c",
+    "paired_state_sha256": "fe0bbf8bfe04cb1a9d9a8ca861e7651781b0d93f653f7df75f88470e43fedc6b",
+    "sram_sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+    "original_face_and_unchanged_B_body": {
+      "initial_unscaled_rom_entire_source_indices_exact": true,
+      "original_source_size": [
+        87,
+        111
+      ],
+      "b_body_size": [
+        87,
+        130
+      ],
+      "face_source_rect_exclusive": [
+        35,
+        20,
+        47,
+        33
+      ],
+      "face_dest_body_rect_exclusive": [
+        35,
+        24,
+        47,
+        37
+      ],
+      "face_dest_canvas_rect_exclusive": [
+        35,
+        37,
+        47,
+        50
+      ],
+      "face_pixels_exact": 156,
+      "face_size": [
+        12,
+        13
+      ],
+      "face_scaling": "none; 1:1 source rows and columns",
+      "patch_body_rect_exclusive": [
+        35,
+        22,
+        47,
+        40
+      ],
+      "patch_canvas_rect_exclusive": [
+        35,
+        35,
+        47,
+        53
+      ],
+      "patch_source_rows": [
+        19,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        33,
+        33
+      ],
+      "patch_source_columns": [
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "changed_palette_indices": 86,
+      "changed_canvas_bbox_exclusive": [
+        35,
+        36,
+        47,
+        52
+      ],
+      "entire_canvas_matches_independent_construction": true,
+      "every_B_pixel_outside_patch_unchanged": true,
+      "new_colors": 0,
+      "redrawn_pixels": 0
+    },
+    "image_offset": "0x111000",
+    "image_bytes": 6912,
+    "palette_offset": "0x112b00",
+    "palette_bytes": 32,
+    "pairing_checks": {
+      "same_rom_restore_all_wram_exact": true,
+      "persistent_save_region_0000_11FB_matches_v2": true,
+      "native_field_vm_1200_16FF_matches_v2": true,
+      "private_event_region_1FF00_1FF41_matches_v2": true,
+      "sram_at_restore_exact_v2": true,
+      "cold_and_restored_battle_screens_pixel_exact": true,
+      "before_conversation_pub_screen_matches_B_cold": true,
+      "before_conversation_pub_screen_matches_prior_cold": true,
+      "before_conversation_pub_screen_matches_original_wsc_cold": true
+    },
+    "runs": {
+      "cold": {
+        "diagnostics": 0,
+        "native_allocation_observation": {
+          "actor_buffer_start": "0xbc00",
+          "native_Y_endpoint_exclusive": "0xd700",
+          "observed_allocation_bytes": 6912,
+          "entry_and_return_match": true
+        },
+        "palette_opaque_live_cgram_exact": true,
+        "palette_complete_live_cgram_equals_baseline": true,
+        "transparent_palette_entry_note": "Native engine makes transparent index 0 black; all opaque entries 1 through 15 equal ROM, and all 16 live entries equal the prior baseline.",
+        "vram_row_byte_ranges_inclusive": [
+          [
+            "0x1000",
+            "0x117f"
+          ],
+          [
+            "0x1200",
+            "0x137f"
+          ],
+          [
+            "0x1400",
+            "0x157f"
+          ],
+          [
+            "0x1600",
+            "0x177f"
+          ],
+          [
+            "0x1800",
+            "0x197f"
+          ],
+          [
+            "0x1a00",
+            "0x1b7f"
+          ],
+          [
+            "0x1c00",
+            "0x1d7f"
+          ],
+          [
+            "0x1e00",
+            "0x1f7f"
+          ],
+          [
+            "0x2000",
+            "0x217f"
+          ],
+          [
+            "0x2200",
+            "0x237f"
+          ],
+          [
+            "0x2400",
+            "0x257f"
+          ],
+          [
+            "0x2600",
+            "0x277f"
+          ],
+          [
+            "0x2800",
+            "0x297f"
+          ],
+          [
+            "0x2a00",
+            "0x2b7f"
+          ],
+          [
+            "0x2c00",
+            "0x2d7f"
+          ],
+          [
+            "0x2e00",
+            "0x2f7f"
+          ],
+          [
+            "0x3000",
+            "0x317f"
+          ],
+          [
+            "0x3200",
+            "0x337f"
+          ]
+        ],
+        "last_sprite_vram_byte": "0x337f",
+        "next_bg_tilemap_byte": "0x4000",
+        "party_oam_rectangles": [
+          [
+            80,
+            184,
+            175,
+            192,
+            183
+          ],
+          [
+            81,
+            192,
+            175,
+            200,
+            183
+          ],
+          [
+            82,
+            184,
+            183,
+            192,
+            191
+          ],
+          [
+            83,
+            192,
+            183,
+            200,
+            191
+          ],
+          [
+            84,
+            184,
+            191,
+            192,
+            199
+          ],
+          [
+            85,
+            192,
+            191,
+            200,
+            199
+          ],
+          [
+            88,
+            184,
+            151,
+            192,
+            159
+          ],
+          [
+            89,
+            192,
+            151,
+            200,
+            159
+          ],
+          [
+            90,
+            184,
+            159,
+            192,
+            167
+          ],
+          [
+            91,
+            192,
+            159,
+            200,
+            167
+          ],
+          [
+            92,
+            184,
+            167,
+            192,
+            175
+          ],
+          [
+            93,
+            192,
+            167,
+            200,
+            175
+          ],
+          [
+            96,
+            184,
+            127,
+            192,
+            135
+          ],
+          [
+            97,
+            192,
+            127,
+            200,
+            135
+          ],
+          [
+            98,
+            184,
+            135,
+            192,
+            143
+          ],
+          [
+            99,
+            192,
+            135,
+            200,
+            143
+          ],
+          [
+            100,
+            184,
+            143,
+            192,
+            151
+          ],
+          [
+            101,
+            192,
+            143,
+            200,
+            151
+          ],
+          [
+            104,
+            152,
+            103,
+            160,
+            111
+          ],
+          [
+            105,
+            160,
+            103,
+            168,
+            111
+          ],
+          [
+            106,
+            152,
+            111,
+            160,
+            119
+          ],
+          [
+            107,
+            160,
+            111,
+            168,
+            119
+          ],
+          [
+            108,
+            152,
+            119,
+            160,
+            127
+          ],
+          [
+            109,
+            160,
+            119,
+            168,
+            127
+          ],
+          [
+            112,
+            152,
+            79,
+            160,
+            87
+          ],
+          [
+            113,
+            160,
+            79,
+            168,
+            87
+          ],
+          [
+            114,
+            152,
+            87,
+            160,
+            95
+          ],
+          [
+            115,
+            160,
+            87,
+            168,
+            95
+          ],
+          [
+            116,
+            152,
+            95,
+            160,
+            103
+          ],
+          [
+            117,
+            160,
+            95,
+            168,
+            103
+          ],
+          [
+            120,
+            152,
+            55,
+            160,
+            63
+          ],
+          [
+            121,
+            160,
+            55,
+            168,
+            63
+          ],
+          [
+            122,
+            152,
+            63,
+            160,
+            71
+          ],
+          [
+            123,
+            160,
+            63,
+            168,
+            71
+          ],
+          [
+            124,
+            152,
+            71,
+            160,
+            79
+          ],
+          [
+            125,
+            160,
+            71,
+            168,
+            79
+          ]
+        ],
+        "party_min_x": 152,
+        "boss_max_x_exclusive": 143,
+        "horizontal_gap_pixels": 9,
+        "no_ppu_obj_overflow": true,
+        "baseline_comparisons": {
+          "previous_B": {
+            "baseline_rom_sha256": "3e31f5e979e6630f45d581f888cfb4ea63a66f7c3ca64ffb42f4d943ca674e8b",
+            "unchanged_regions": {
+              "persistent_party": true,
+              "party_battle_records": true,
+              "battle_context": true,
+              "music": true
+            },
+            "sheraha_record_changed_offsets": [],
+            "party_ui_region": [
+              152,
+              0,
+              256,
+              224
+            ],
+            "party_ui_region_exact": true,
+            "baseline_visible_bounds": [
+              56,
+              52,
+              143,
+              182
+            ]
+          },
+          "previous_main": {
+            "baseline_rom_sha256": "13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772",
+            "unchanged_regions": {
+              "persistent_party": true,
+              "party_battle_records": true,
+              "battle_context": true,
+              "music": true
+            },
+            "sheraha_record_changed_offsets": [
+              "0x1706d",
+              "0x1706f"
+            ],
+            "party_ui_region": [
+              152,
+              0,
+              256,
+              224
+            ],
+            "party_ui_region_exact": true,
+            "baseline_visible_bounds": [
+              59,
+              53,
+              143,
+              174
+            ]
+          },
+          "original_wsc": {
+            "baseline_rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+            "unchanged_regions": {
+              "persistent_party": true,
+              "party_battle_records": true,
+              "battle_context": true,
+              "music": true
+            },
+            "sheraha_record_changed_offsets": [
+              "0x1706d",
+              "0x1706f"
+            ],
+            "party_ui_region": [
+              152,
+              0,
+              256,
+              224
+            ],
+            "party_ui_region_exact": true,
+            "baseline_visible_bounds": null
+          }
+        },
+        "pixel_match": {
+          "canvas_origin": [
+            56,
+            39
+          ],
+          "opaque_pixels_exactly_matched": 8588,
+          "total_opaque_source_pixels": 8588,
+          "visible_bounds_exclusive": [
+            56,
+            52,
+            143,
+            182
+          ],
+          "palette": "live CGRAM bytes128..159, RGB5 expanded by bit replication"
+        },
+        "screen_outside_86_corrected_pixels_exact_B": true,
+        "screen_corrected_pixels": 86
+      },
+      "same_rom_restore": {
+        "diagnostics": 0,
+        "native_allocation_observation": {
+          "actor_buffer_start": "0xbc00",
+          "native_Y_endpoint_exclusive": "0xd700",
+          "observed_allocation_bytes": 6912,
+          "entry_and_return_match": true
+        },
+        "palette_opaque_live_cgram_exact": true,
+        "palette_complete_live_cgram_equals_baseline": true,
+        "transparent_palette_entry_note": "Native engine makes transparent index 0 black; all opaque entries 1 through 15 equal ROM, and all 16 live entries equal the prior baseline.",
+        "vram_row_byte_ranges_inclusive": [
+          [
+            "0x1000",
+            "0x117f"
+          ],
+          [
+            "0x1200",
+            "0x137f"
+          ],
+          [
+            "0x1400",
+            "0x157f"
+          ],
+          [
+            "0x1600",
+            "0x177f"
+          ],
+          [
+            "0x1800",
+            "0x197f"
+          ],
+          [
+            "0x1a00",
+            "0x1b7f"
+          ],
+          [
+            "0x1c00",
+            "0x1d7f"
+          ],
+          [
+            "0x1e00",
+            "0x1f7f"
+          ],
+          [
+            "0x2000",
+            "0x217f"
+          ],
+          [
+            "0x2200",
+            "0x237f"
+          ],
+          [
+            "0x2400",
+            "0x257f"
+          ],
+          [
+            "0x2600",
+            "0x277f"
+          ],
+          [
+            "0x2800",
+            "0x297f"
+          ],
+          [
+            "0x2a00",
+            "0x2b7f"
+          ],
+          [
+            "0x2c00",
+            "0x2d7f"
+          ],
+          [
+            "0x2e00",
+            "0x2f7f"
+          ],
+          [
+            "0x3000",
+            "0x317f"
+          ],
+          [
+            "0x3200",
+            "0x337f"
+          ]
+        ],
+        "last_sprite_vram_byte": "0x337f",
+        "next_bg_tilemap_byte": "0x4000",
+        "party_oam_rectangles": [
+          [
+            80,
+            184,
+            175,
+            192,
+            183
+          ],
+          [
+            81,
+            192,
+            175,
+            200,
+            183
+          ],
+          [
+            82,
+            184,
+            183,
+            192,
+            191
+          ],
+          [
+            83,
+            192,
+            183,
+            200,
+            191
+          ],
+          [
+            84,
+            184,
+            191,
+            192,
+            199
+          ],
+          [
+            85,
+            192,
+            191,
+            200,
+            199
+          ],
+          [
+            88,
+            184,
+            151,
+            192,
+            159
+          ],
+          [
+            89,
+            192,
+            151,
+            200,
+            159
+          ],
+          [
+            90,
+            184,
+            159,
+            192,
+            167
+          ],
+          [
+            91,
+            192,
+            159,
+            200,
+            167
+          ],
+          [
+            92,
+            184,
+            167,
+            192,
+            175
+          ],
+          [
+            93,
+            192,
+            167,
+            200,
+            175
+          ],
+          [
+            96,
+            184,
+            127,
+            192,
+            135
+          ],
+          [
+            97,
+            192,
+            127,
+            200,
+            135
+          ],
+          [
+            98,
+            184,
+            135,
+            192,
+            143
+          ],
+          [
+            99,
+            192,
+            135,
+            200,
+            143
+          ],
+          [
+            100,
+            184,
+            143,
+            192,
+            151
+          ],
+          [
+            101,
+            192,
+            143,
+            200,
+            151
+          ],
+          [
+            104,
+            152,
+            103,
+            160,
+            111
+          ],
+          [
+            105,
+            160,
+            103,
+            168,
+            111
+          ],
+          [
+            106,
+            152,
+            111,
+            160,
+            119
+          ],
+          [
+            107,
+            160,
+            111,
+            168,
+            119
+          ],
+          [
+            108,
+            152,
+            119,
+            160,
+            127
+          ],
+          [
+            109,
+            160,
+            119,
+            168,
+            127
+          ],
+          [
+            112,
+            152,
+            79,
+            160,
+            87
+          ],
+          [
+            113,
+            160,
+            79,
+            168,
+            87
+          ],
+          [
+            114,
+            152,
+            87,
+            160,
+            95
+          ],
+          [
+            115,
+            160,
+            87,
+            168,
+            95
+          ],
+          [
+            116,
+            152,
+            95,
+            160,
+            103
+          ],
+          [
+            117,
+            160,
+            95,
+            168,
+            103
+          ],
+          [
+            120,
+            152,
+            55,
+            160,
+            63
+          ],
+          [
+            121,
+            160,
+            55,
+            168,
+            63
+          ],
+          [
+            122,
+            152,
+            63,
+            160,
+            71
+          ],
+          [
+            123,
+            160,
+            63,
+            168,
+            71
+          ],
+          [
+            124,
+            152,
+            71,
+            160,
+            79
+          ],
+          [
+            125,
+            160,
+            71,
+            168,
+            79
+          ]
+        ],
+        "party_min_x": 152,
+        "boss_max_x_exclusive": 143,
+        "horizontal_gap_pixels": 9,
+        "no_ppu_obj_overflow": true,
+        "baseline_comparisons": {
+          "previous_B": {
+            "baseline_rom_sha256": "3e31f5e979e6630f45d581f888cfb4ea63a66f7c3ca64ffb42f4d943ca674e8b",
+            "unchanged_regions": {
+              "persistent_party": true,
+              "party_battle_records": true,
+              "battle_context": true,
+              "music": true
+            },
+            "sheraha_record_changed_offsets": [],
+            "party_ui_region": [
+              152,
+              0,
+              256,
+              224
+            ],
+            "party_ui_region_exact": true,
+            "baseline_visible_bounds": [
+              56,
+              52,
+              143,
+              182
+            ]
+          },
+          "previous_main": {
+            "baseline_rom_sha256": "13d3e2f1d580733841381f5da7112f814d9e32a6d6d2762ed4e189b30ef1c772",
+            "unchanged_regions": {
+              "persistent_party": true,
+              "party_battle_records": true,
+              "battle_context": true,
+              "music": true
+            },
+            "sheraha_record_changed_offsets": [
+              "0x1706d",
+              "0x1706f"
+            ],
+            "party_ui_region": [
+              152,
+              0,
+              256,
+              224
+            ],
+            "party_ui_region_exact": true,
+            "baseline_visible_bounds": [
+              59,
+              53,
+              143,
+              174
+            ]
+          },
+          "original_wsc": {
+            "baseline_rom_sha256": "ed4365c6f7e3d84c9a665f74612dd16490a8f867137bb54e2a688d2cb7d9c65b",
+            "unchanged_regions": {
+              "persistent_party": true,
+              "party_battle_records": true,
+              "battle_context": true,
+              "music": true
+            },
+            "sheraha_record_changed_offsets": [
+              "0x1706d",
+              "0x1706f"
+            ],
+            "party_ui_region": [
+              152,
+              0,
+              256,
+              224
+            ],
+            "party_ui_region_exact": true,
+            "baseline_visible_bounds": null
+          }
+        },
+        "pixel_match": {
+          "canvas_origin": [
+            56,
+            39
+          ],
+          "opaque_pixels_exactly_matched": 8588,
+          "total_opaque_source_pixels": 8588,
+          "visible_bounds_exclusive": [
+            56,
+            52,
+            143,
+            182
+          ],
+          "palette": "live CGRAM bytes128..159, RGB5 expanded by bit replication"
+        },
+        "screen_outside_86_corrected_pixels_exact_B": true,
+        "screen_corrected_pixels": 86
+      }
+    },
+    "limits": [
+      "Initial battle and read-only sprite load verification; no full combat or victory regression.",
+      "Only a state newly saved under this exact ROM is certified as the paired state; old-ROM cross-ROM restores are not certified."
+    ]
+  },
+  "screen_face": {
+    "status": "PASS_FACE_ACTUAL_SCREENSHOT_EXACT_INITIAL_WSC",
+    "original_face_screen_rect_exclusive": [
+      91,
+      75,
+      103,
+      88
+    ],
+    "original_face_rgb_sha256": "cdee5b437dde61508fab4769f813a6ebc4ea654869a26b8a8750b5bd82b90be4",
+    "face_size_native_pixels": [
+      12,
+      13
+    ],
+    "face_pixels": 156,
+    "runs": {
+      "facefix_cold": {
+        "screen_rect_exclusive": [
+          91,
+          76,
+          103,
+          89
+        ],
+        "exact_original_face_rgb_pixels": 156,
+        "same_native_scale": true,
+        "rgb_sha256": "cdee5b437dde61508fab4769f813a6ebc4ea654869a26b8a8750b5bd82b90be4"
+      },
+      "facefix_same_rom_restore": {
+        "screen_rect_exclusive": [
+          91,
+          76,
+          103,
+          89
+        ],
+        "exact_original_face_rgb_pixels": 156,
+        "same_native_scale": true,
+        "rgb_sha256": "cdee5b437dde61508fab4769f813a6ebc4ea654869a26b8a8750b5bd82b90be4"
+      }
+    }
+  },
+  "artifact_manifest": {
+    "status": "PASS_EVIDENCE_INTEGRITY",
+    "prior_B_evidence_files_verified_unchanged": 262,
+    "prior_evidence_changes": [],
+    "harness": {
+      "run_sprite.py": {
+        "sha256": "b7a01955645b43df36cbb8d69716205101385db3c4934bd26a1b95aa5efab52b",
+        "equals_prior_B": true
+      },
+      "probe_base.lua": {
+        "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608",
+        "equals_prior_B": true
+      },
+      "sprite_observer.lua": {
+        "sha256": "43a9e50ee35312dacc4834e60a0f952659424cd0b17a9c6de3560b5846fb9f0c",
+        "equals_prior_B": true
+      },
+      "verify_sprite.py": {
+        "sha256": "874fa47b730f6ed175a1709cbaa3c77240df43d6ea5b5d85438db70bdfe3bca8",
+        "equals_prior_B": true
+      }
+    },
+    "files": {
+      "README.txt": {
+        "bytes": 6523,
+        "sha256": "629fbe4fcd7a3174b32cc6977806cbfac6df8172b62c6d241200424b41e86742"
+      },
+      "cold-launch.log": {
+        "bytes": 293,
+        "sha256": "80b4d62a2bf7ba7082eade9e0245379f695897bd683204a5758dae0c5d01c786"
+      },
+      "cold-validation.log": {
+        "bytes": 4576,
+        "sha256": "af3d935f0b2321139692aa1dd90b890d7e73c84c452a9e70728cf7c5fe832033"
+      },
+      "face-screen-verification.json": {
+        "bytes": 911,
+        "sha256": "50f9f8cb82e724192b0da4f8f291f0586262c3f82020cdbb30eab03e474f0e2a"
+      },
+      "face-screen-verification.log": {
+        "bytes": 911,
+        "sha256": "50f9f8cb82e724192b0da4f8f291f0586262c3f82020cdbb30eab03e474f0e2a"
+      },
+      "facefix_cold/BATTLE.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_cold/BATTLE.mss": {
+        "bytes": 126898,
+        "sha256": "d607a1555bb6c8af288d8dd5555512f46f2f72f6fef7c81e7d7a8dee682e0464"
+      },
+      "facefix_cold/BATTLE.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_cold/BATTLE.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "facefix_cold/BATTLE.ram": {
+        "bytes": 131072,
+        "sha256": "19d91849aeb1aaeef51d953ac304e0e907d5fa006f960ebb5641d72adcb526e3"
+      },
+      "facefix_cold/BATTLE.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/BATTLE.state.txt": {
+        "bytes": 19748,
+        "sha256": "f2abf5a889f2d3a79d57934c498336ce7ecca68066050f86f499fb5fcd805953"
+      },
+      "facefix_cold/BATTLE.vram": {
+        "bytes": 65536,
+        "sha256": "7eb5e31005362d663c5beaa67998dab34b1ab910dd1442de633fc13d6d9d4ed2"
+      },
+      "facefix_cold/CONVERSATION_RETURN.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_cold/CONVERSATION_RETURN.mss": {
+        "bytes": 134511,
+        "sha256": "45f6122998062d10cfbc0620e652273fdd53a079de77405acc36355ad7e7ce1c"
+      },
+      "facefix_cold/CONVERSATION_RETURN.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_cold/CONVERSATION_RETURN.png": {
+        "bytes": 4886,
+        "sha256": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1"
+      },
+      "facefix_cold/CONVERSATION_RETURN.ram": {
+        "bytes": 131072,
+        "sha256": "bcd4ba4ca9c4f1659d8e6bf940a3e76dd5c80baddd52e1a5dc70e7fec0ad46f0"
+      },
+      "facefix_cold/CONVERSATION_RETURN.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/CONVERSATION_RETURN.state.txt": {
+        "bytes": 19848,
+        "sha256": "f7900ef0b71cbc47c1abbb55b4c7b56acc64ce8a2d39cdc0e5e0c33590ec8116"
+      },
+      "facefix_cold/CONVERSATION_RETURN.vram": {
+        "bytes": 65536,
+        "sha256": "7eb5e31005362d663c5beaa67998dab34b1ab910dd1442de633fc13d6d9d4ed2"
+      },
+      "facefix_cold/PRIVATE_CALL.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_cold/PRIVATE_CALL.mss": {
+        "bytes": 134496,
+        "sha256": "65093e73539ba706129cbab546245be7ef271398fec8640652f44dcfc67745bf"
+      },
+      "facefix_cold/PRIVATE_CALL.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_cold/PRIVATE_CALL.png": {
+        "bytes": 4886,
+        "sha256": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1"
+      },
+      "facefix_cold/PRIVATE_CALL.ram": {
+        "bytes": 131072,
+        "sha256": "f0d5e06cca1f69de5d833bcdff2314e73fe04368d8925cda93d70096d7fc5a45"
+      },
+      "facefix_cold/PRIVATE_CALL.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/PRIVATE_CALL.state.txt": {
+        "bytes": 19843,
+        "sha256": "f65c9a1a71bc8f22628505f2925cbdaa08b14c38bb9be9689bda0f6bcd50b94e"
+      },
+      "facefix_cold/PRIVATE_CALL.vram": {
+        "bytes": 65536,
+        "sha256": "7eb5e31005362d663c5beaa67998dab34b1ab910dd1442de633fc13d6d9d4ed2"
+      },
+      "facefix_cold/after_bitmap_copy.cgram": {
+        "bytes": 512,
+        "sha256": "9bf15d39e384d5bff7b96a8bbf393518e1fedeabfe8b3639a7a5750cf7bb29f4"
+      },
+      "facefix_cold/after_bitmap_copy.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_cold/after_bitmap_copy.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/after_bitmap_copy.state.txt": {
+        "bytes": 19798,
+        "sha256": "d7e199b9d25c1b6c2fb0bf268eade5f57f3e5c7c6bce69ec45d8e5e48edd296a"
+      },
+      "facefix_cold/after_bitmap_copy.vram": {
+        "bytes": 65536,
+        "sha256": "cd9f4447f7b332aad4c6e31e7a02fdd67a2702a59a666d331fe0b11ac40bba98"
+      },
+      "facefix_cold/battle_4x3_896x672.png": {
+        "bytes": 36791,
+        "sha256": "f1d38e9646314008441e9f3e126d5e22b33aeb1ea4ede3ed967c0c9a6b484b20"
+      },
+      "facefix_cold/battle_native_256x224.png": {
+        "bytes": 17499,
+        "sha256": "bafb9c3d74595c414334799f3800a242c5d05a6fb48be01f56708e29a1cfc1fc"
+      },
+      "facefix_cold/before_conversation.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_cold/before_conversation.mss": {
+        "bytes": 135406,
+        "sha256": "fe0bbf8bfe04cb1a9d9a8ca861e7651781b0d93f653f7df75f88470e43fedc6b"
+      },
+      "facefix_cold/before_conversation.oam": {
+        "bytes": 544,
+        "sha256": "997cec047d55c4be811855ce391d06940a27a7d169a0c07e1837fe56246179dd"
+      },
+      "facefix_cold/before_conversation.png": {
+        "bytes": 6005,
+        "sha256": "a9a0314448fb361118de76445c731b996add7f0c5831645d5ee142a29276400e"
+      },
+      "facefix_cold/before_conversation.ram": {
+        "bytes": 131072,
+        "sha256": "414658c5f59c8e56c6df8d0452042e6b5e8493ad4987ae3062cd9e2f889f9f6e"
+      },
+      "facefix_cold/before_conversation.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/before_conversation.state.txt": {
+        "bytes": 19866,
+        "sha256": "f9478bb132fa849196580a376015cf60bbb1f0ce8351cf3f2f5640410979a5c3"
+      },
+      "facefix_cold/before_conversation.vram": {
+        "bytes": 65536,
+        "sha256": "c53102f734121a1085d3081aa9180618f109acffac85a1d5169a3abdc142e374"
+      },
+      "facefix_cold/capture_transform.json": {
+        "bytes": 252,
+        "sha256": "d51533d4272eab4448ce9f03ef0966201aa4de5505e0c70f241888b47bb65270"
+      },
+      "facefix_cold/choice.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_cold/choice.mss": {
+        "bytes": 134965,
+        "sha256": "3f517ccc97fe0365895291bc812112229b68a87fc0ca248147b4c28668ebdf8d"
+      },
+      "facefix_cold/choice.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_cold/choice.png": {
+        "bytes": 4920,
+        "sha256": "2fd07c28d9ce06d90793848fa685446f43c11f0fd21db1d4f9cac4881adb1bf9"
+      },
+      "facefix_cold/choice.ram": {
+        "bytes": 131072,
+        "sha256": "a96262bcd31542138d86c47c7b60533aaea6a181fa7ce6056baaf265ccc626fd"
+      },
+      "facefix_cold/choice.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/choice.state.txt": {
+        "bytes": 19872,
+        "sha256": "06c911bfc02fddb4f6b278d1798e163a17913049cd2f79bf728f3a04bf1742a6"
+      },
+      "facefix_cold/choice.vram": {
+        "bytes": 65536,
+        "sha256": "fb37e97fc815dd6651ca35dd5b4e00bd39b63b778b2f5ead51baabdb89460e39"
+      },
+      "facefix_cold/copied_image.bin": {
+        "bytes": 6912,
+        "sha256": "3efee760de2751ea4f7b6d4f9a1928e59c6d7b8b2e0b72ace1bfb2171ebe71f1"
+      },
+      "facefix_cold/final.cgram": {
+        "bytes": 512,
+        "sha256": "ca0185e172fee470aa4c03dd88ad00894257dabfe43d6b76ae8f674d029e11a0"
+      },
+      "facefix_cold/final.mss": {
+        "bytes": 130922,
+        "sha256": "2b9d36bbbc44c0bb0655e7df25eb6ad1b68f59e56e041b7917390c5cf901d42b"
+      },
+      "facefix_cold/final.oam": {
+        "bytes": 544,
+        "sha256": "456dd694ff26c90ab1a533c0fa0c07c04ce90f7b627708afe13ed46b93e41cc0"
+      },
+      "facefix_cold/final.png": {
+        "bytes": 11600,
+        "sha256": "1d0c25bd9a1d4ddf0dc8ad99210e62d83b938934770a5cdd32b40fac29e5d70b"
+      },
+      "facefix_cold/final.ram": {
+        "bytes": 131072,
+        "sha256": "a5521be1466c68d6aad20c816f18e261e8c78a03ed2106012447afe7a1aa4ae0"
+      },
+      "facefix_cold/final.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/final.state.txt": {
+        "bytes": 19778,
+        "sha256": "db04f9874f405606ac0d560e964d5e54fde0ebbfca50e656250a24f2a3367928"
+      },
+      "facefix_cold/final.vram": {
+        "bytes": 65536,
+        "sha256": "9b0098bf2fcf867a53a0e5fdf1a1cfa3b14214cc8256bb42fedaec65f2493e82"
+      },
+      "facefix_cold/first_reads.tsv": {
+        "bytes": 974,
+        "sha256": "38cd9e97c9cbed946013019dc2ee89ba7387af0c5850e74e62e7659490ed7afd"
+      },
+      "facefix_cold/home/Debugger/candidate.cdl": {
+        "bytes": 2097161,
+        "sha256": "44623c9900780472661b567e9dbcacf966dc28e6db49e4e9abd6abde8d3868ab"
+      },
+      "facefix_cold/home/RecentGames/candidate.rgd": {
+        "bytes": 139010,
+        "sha256": "a9c32a2270c87d6a52434f7b4d7e1e7b70532bbf8c7bb3d26ab56d769b7a5334"
+      },
+      "facefix_cold/home/Saves/candidate.srm": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/job.lua": {
+        "bytes": 357,
+        "sha256": "9c7a24a6411e65e74ab25be1da833062690873f40e65c366c4da9ff9e62c9326"
+      },
+      "facefix_cold/legacy.tsv": {
+        "bytes": 3604,
+        "sha256": "7756da0476a8b6a25831b9bffefbba984f7ca8f537afe7addd9f7538ec6f00fa"
+      },
+      "facefix_cold/lifetime.tsv": {
+        "bytes": 3308,
+        "sha256": "86823c913e0727912fdc9c6d6c54ff9989755a6093d294fb95b5bf4827ca5b66"
+      },
+      "facefix_cold/loaded_4.cgram": {
+        "bytes": 512,
+        "sha256": "ad25bb1280e072e8b1eb48576f805022ad37b20744ff5d41d32da1d3d35a23de"
+      },
+      "facefix_cold/loaded_4.mss": {
+        "bytes": 162116,
+        "sha256": "007567ab84d39ad6bb63f3483decc7c0bf8bcbe05477919fd2394c1a4b5588de"
+      },
+      "facefix_cold/loaded_4.oam": {
+        "bytes": 544,
+        "sha256": "438a62b074873d7396f639071037ba60f534eeb3b74196facb2a8d87c1291939"
+      },
+      "facefix_cold/loaded_4.png": {
+        "bytes": 3973,
+        "sha256": "77879e07264ce94e77a76cf43e3ea8a109581fd7f80e67ad1934f8f488957cca"
+      },
+      "facefix_cold/loaded_4.ram": {
+        "bytes": 131072,
+        "sha256": "b5f7bbc232102e5f6823bc7b9c85169b1120ef7a50c31f337ed9d5e38f1c4e0f"
+      },
+      "facefix_cold/loaded_4.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_cold/loaded_4.state.txt": {
+        "bytes": 19607,
+        "sha256": "9d03f74e33bf5942ce86e1f16f2378b92fa6f58f4f404e457825a767bdbd6cb0"
+      },
+      "facefix_cold/loaded_4.vram": {
+        "bytes": 65536,
+        "sha256": "4946ac6627d9e738f5f793a79476e9e4fbfa9980c3dcf53f1f5aac9ac6fc2487"
+      },
+      "facefix_cold/memory_types.txt": {
+        "bytes": 1555,
+        "sha256": "60df5b30c4426dad2728cf1df568d9737d7462a21ea3b8167fce9d747db95229"
+      },
+      "facefix_cold/observer.lua": {
+        "bytes": 14767,
+        "sha256": "dd26251bbf23faf3a946499bc4ef5303fdcb97cf1d117bd7a49eb2327707089b"
+      },
+      "facefix_cold/preflight.json": {
+        "bytes": 1889,
+        "sha256": "d4d74b6eaf9451f8f701b4f956fdb195847381dedf946b8ba4b77efab7252032"
+      },
+      "facefix_cold/result.json": {
+        "bytes": 214,
+        "sha256": "203992552aa510d38ff367b2fc9f18339c45d8e44e5a43abdc39f32bb5fac025"
+      },
+      "facefix_cold/runtime.json": {
+        "bytes": 7369,
+        "sha256": "4a7f3637be2a381419d0c2751322f73e64378e284685a905b6a1666b28abc5b7"
+      },
+      "facefix_cold/screen_sprite_match.json": {
+        "bytes": 268,
+        "sha256": "06f902dc1f05437483fda23f7a3f67cd1e39a81ab32d806d53a4b958d0784d00"
+      },
+      "facefix_cold/setup.tsv": {
+        "bytes": 436,
+        "sha256": "00d49a3350004670af0b28762886c5286db4c7e5b3203f232a4ec6b6f114ecc4"
+      },
+      "facefix_cold/sprite_counts.json": {
+        "bytes": 364,
+        "sha256": "a16402b77eef5b1d42c964327f6879bc7251c1aca8e5de0a66de673b0fd518ca"
+      },
+      "facefix_cold/sprite_trace.tsv": {
+        "bytes": 621,
+        "sha256": "b8d35e732c778c81f8648eb29deaefa8d8545641107e5b7cf4177882d6026ba1"
+      },
+      "facefix_cold/stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "facefix_cold/stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "facefix_cold/trace.tsv": {
+        "bytes": 6467,
+        "sha256": "7a84de29f00655b3f628f1e3ac20218680505bec7b0e3270d0f6bd8efbda96dd"
+      },
+      "facefix_cold/validation.json": {
+        "bytes": 4576,
+        "sha256": "af3d935f0b2321139692aa1dd90b890d7e73c84c452a9e70728cf7c5fe832033"
+      },
+      "facefix_same_rom_restore/BATTLE.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_same_rom_restore/BATTLE.mss": {
+        "bytes": 126898,
+        "sha256": "d607a1555bb6c8af288d8dd5555512f46f2f72f6fef7c81e7d7a8dee682e0464"
+      },
+      "facefix_same_rom_restore/BATTLE.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_same_rom_restore/BATTLE.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "facefix_same_rom_restore/BATTLE.ram": {
+        "bytes": 131072,
+        "sha256": "19d91849aeb1aaeef51d953ac304e0e907d5fa006f960ebb5641d72adcb526e3"
+      },
+      "facefix_same_rom_restore/BATTLE.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/BATTLE.state.txt": {
+        "bytes": 19748,
+        "sha256": "f2abf5a889f2d3a79d57934c498336ce7ecca68066050f86f499fb5fcd805953"
+      },
+      "facefix_same_rom_restore/BATTLE.vram": {
+        "bytes": 65536,
+        "sha256": "7eb5e31005362d663c5beaa67998dab34b1ab910dd1442de633fc13d6d9d4ed2"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.mss": {
+        "bytes": 134511,
+        "sha256": "45f6122998062d10cfbc0620e652273fdd53a079de77405acc36355ad7e7ce1c"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.png": {
+        "bytes": 4886,
+        "sha256": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.ram": {
+        "bytes": 131072,
+        "sha256": "bcd4ba4ca9c4f1659d8e6bf940a3e76dd5c80baddd52e1a5dc70e7fec0ad46f0"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.state.txt": {
+        "bytes": 19848,
+        "sha256": "f7900ef0b71cbc47c1abbb55b4c7b56acc64ce8a2d39cdc0e5e0c33590ec8116"
+      },
+      "facefix_same_rom_restore/CONVERSATION_RETURN.vram": {
+        "bytes": 65536,
+        "sha256": "7eb5e31005362d663c5beaa67998dab34b1ab910dd1442de633fc13d6d9d4ed2"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.mss": {
+        "bytes": 134496,
+        "sha256": "65093e73539ba706129cbab546245be7ef271398fec8640652f44dcfc67745bf"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.png": {
+        "bytes": 4886,
+        "sha256": "7dc629bfd43bcf190fab66e36b315b5e590c7ae71491b6254e60ab9b656d18a1"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.ram": {
+        "bytes": 131072,
+        "sha256": "f0d5e06cca1f69de5d833bcdff2314e73fe04368d8925cda93d70096d7fc5a45"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.state.txt": {
+        "bytes": 19843,
+        "sha256": "f65c9a1a71bc8f22628505f2925cbdaa08b14c38bb9be9689bda0f6bcd50b94e"
+      },
+      "facefix_same_rom_restore/PRIVATE_CALL.vram": {
+        "bytes": 65536,
+        "sha256": "7eb5e31005362d663c5beaa67998dab34b1ab910dd1442de633fc13d6d9d4ed2"
+      },
+      "facefix_same_rom_restore/after_bitmap_copy.cgram": {
+        "bytes": 512,
+        "sha256": "9bf15d39e384d5bff7b96a8bbf393518e1fedeabfe8b3639a7a5750cf7bb29f4"
+      },
+      "facefix_same_rom_restore/after_bitmap_copy.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_same_rom_restore/after_bitmap_copy.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/after_bitmap_copy.state.txt": {
+        "bytes": 19798,
+        "sha256": "d7e199b9d25c1b6c2fb0bf268eade5f57f3e5c7c6bce69ec45d8e5e48edd296a"
+      },
+      "facefix_same_rom_restore/after_bitmap_copy.vram": {
+        "bytes": 65536,
+        "sha256": "cd9f4447f7b332aad4c6e31e7a02fdd67a2702a59a666d331fe0b11ac40bba98"
+      },
+      "facefix_same_rom_restore/battle_4x3_896x672.png": {
+        "bytes": 36791,
+        "sha256": "f1d38e9646314008441e9f3e126d5e22b33aeb1ea4ede3ed967c0c9a6b484b20"
+      },
+      "facefix_same_rom_restore/battle_native_256x224.png": {
+        "bytes": 17499,
+        "sha256": "bafb9c3d74595c414334799f3800a242c5d05a6fb48be01f56708e29a1cfc1fc"
+      },
+      "facefix_same_rom_restore/capture_transform.json": {
+        "bytes": 252,
+        "sha256": "d51533d4272eab4448ce9f03ef0966201aa4de5505e0c70f241888b47bb65270"
+      },
+      "facefix_same_rom_restore/choice.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_same_rom_restore/choice.mss": {
+        "bytes": 134965,
+        "sha256": "3f517ccc97fe0365895291bc812112229b68a87fc0ca248147b4c28668ebdf8d"
+      },
+      "facefix_same_rom_restore/choice.oam": {
+        "bytes": 544,
+        "sha256": "09bad537441f3e599ace50381e225dd025520a98354c7d42a359b312e065d4b2"
+      },
+      "facefix_same_rom_restore/choice.png": {
+        "bytes": 4920,
+        "sha256": "2fd07c28d9ce06d90793848fa685446f43c11f0fd21db1d4f9cac4881adb1bf9"
+      },
+      "facefix_same_rom_restore/choice.ram": {
+        "bytes": 131072,
+        "sha256": "a96262bcd31542138d86c47c7b60533aaea6a181fa7ce6056baaf265ccc626fd"
+      },
+      "facefix_same_rom_restore/choice.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/choice.state.txt": {
+        "bytes": 19872,
+        "sha256": "06c911bfc02fddb4f6b278d1798e163a17913049cd2f79bf728f3a04bf1742a6"
+      },
+      "facefix_same_rom_restore/choice.vram": {
+        "bytes": 65536,
+        "sha256": "fb37e97fc815dd6651ca35dd5b4e00bd39b63b778b2f5ead51baabdb89460e39"
+      },
+      "facefix_same_rom_restore/continuation.cgram": {
+        "bytes": 512,
+        "sha256": "36c8262b1e9d99ff2d8438063871ab5c3785782424e1b43796f90a2b1c238e15"
+      },
+      "facefix_same_rom_restore/continuation.mss": {
+        "bytes": 130496,
+        "sha256": "7c0bba4ddbfe5e0c61588262ea4a1337df5621759537e7d58d1d68fb7ab51130"
+      },
+      "facefix_same_rom_restore/continuation.oam": {
+        "bytes": 544,
+        "sha256": "997cec047d55c4be811855ce391d06940a27a7d169a0c07e1837fe56246179dd"
+      },
+      "facefix_same_rom_restore/continuation.png": {
+        "bytes": 258,
+        "sha256": "8fad19783653a30098d56e1fc83c9a45cb89ed98b6c086f34d4187701a4f514a"
+      },
+      "facefix_same_rom_restore/continuation.ram": {
+        "bytes": 131072,
+        "sha256": "414658c5f59c8e56c6df8d0452042e6b5e8493ad4987ae3062cd9e2f889f9f6e"
+      },
+      "facefix_same_rom_restore/continuation.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/continuation.state.txt": {
+        "bytes": 19866,
+        "sha256": "f9478bb132fa849196580a376015cf60bbb1f0ce8351cf3f2f5640410979a5c3"
+      },
+      "facefix_same_rom_restore/continuation.vram": {
+        "bytes": 65536,
+        "sha256": "c53102f734121a1085d3081aa9180618f109acffac85a1d5169a3abdc142e374"
+      },
+      "facefix_same_rom_restore/copied_image.bin": {
+        "bytes": 6912,
+        "sha256": "3efee760de2751ea4f7b6d4f9a1928e59c6d7b8b2e0b72ace1bfb2171ebe71f1"
+      },
+      "facefix_same_rom_restore/final.cgram": {
+        "bytes": 512,
+        "sha256": "ca0185e172fee470aa4c03dd88ad00894257dabfe43d6b76ae8f674d029e11a0"
+      },
+      "facefix_same_rom_restore/final.mss": {
+        "bytes": 130922,
+        "sha256": "2b9d36bbbc44c0bb0655e7df25eb6ad1b68f59e56e041b7917390c5cf901d42b"
+      },
+      "facefix_same_rom_restore/final.oam": {
+        "bytes": 544,
+        "sha256": "456dd694ff26c90ab1a533c0fa0c07c04ce90f7b627708afe13ed46b93e41cc0"
+      },
+      "facefix_same_rom_restore/final.png": {
+        "bytes": 11600,
+        "sha256": "1d0c25bd9a1d4ddf0dc8ad99210e62d83b938934770a5cdd32b40fac29e5d70b"
+      },
+      "facefix_same_rom_restore/final.ram": {
+        "bytes": 131072,
+        "sha256": "a5521be1466c68d6aad20c816f18e261e8c78a03ed2106012447afe7a1aa4ae0"
+      },
+      "facefix_same_rom_restore/final.sram": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/final.state.txt": {
+        "bytes": 19778,
+        "sha256": "db04f9874f405606ac0d560e964d5e54fde0ebbfca50e656250a24f2a3367928"
+      },
+      "facefix_same_rom_restore/final.vram": {
+        "bytes": 65536,
+        "sha256": "9b0098bf2fcf867a53a0e5fdf1a1cfa3b14214cc8256bb42fedaec65f2493e82"
+      },
+      "facefix_same_rom_restore/first_reads.tsv": {
+        "bytes": 122,
+        "sha256": "16c6574bc1c5b267db020140d9055ea5cf485ffc8b7c53991ecb7718277a044f"
+      },
+      "facefix_same_rom_restore/home/Debugger/candidate.cdl": {
+        "bytes": 2097161,
+        "sha256": "de70d98b659203a3aeb56677f491807e7db143d6d293138a6def549a02ec6ddb"
+      },
+      "facefix_same_rom_restore/home/RecentGames/candidate.rgd": {
+        "bytes": 139010,
+        "sha256": "cc1d039c0b14958c704986f2f4b05691f7c57f0cc47bd1984b0fccd36a2ba767"
+      },
+      "facefix_same_rom_restore/home/Saves/candidate.srm": {
+        "bytes": 8192,
+        "sha256": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292"
+      },
+      "facefix_same_rom_restore/job.lua": {
+        "bytes": 479,
+        "sha256": "e8b0439b06f56ec85e3114aa24553172bfcd32712ef857cb94577ece7e1045c9"
+      },
+      "facefix_same_rom_restore/legacy.tsv": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "facefix_same_rom_restore/lifetime.tsv": {
+        "bytes": 965,
+        "sha256": "ad3c452cc79d066aa64189452205f5360080b135154eae2699fc3a03e27a4ad4"
+      },
+      "facefix_same_rom_restore/memory_types.txt": {
+        "bytes": 1555,
+        "sha256": "60df5b30c4426dad2728cf1df568d9737d7462a21ea3b8167fce9d747db95229"
+      },
+      "facefix_same_rom_restore/observer.lua": {
+        "bytes": 14767,
+        "sha256": "dd26251bbf23faf3a946499bc4ef5303fdcb97cf1d117bd7a49eb2327707089b"
+      },
+      "facefix_same_rom_restore/preflight.json": {
+        "bytes": 2276,
+        "sha256": "28dce3dc02fdaf14f558d4634fd6d9dde2bbc1e0dc925e584154441197cec426"
+      },
+      "facefix_same_rom_restore/result.json": {
+        "bytes": 194,
+        "sha256": "027c3425de68dfbcdf5a4b1b1734932697f4495cc1ad0cd52aa2668cb98fcef9"
+      },
+      "facefix_same_rom_restore/runtime.json": {
+        "bytes": 6599,
+        "sha256": "bc214a8e7c89c51b2d7f112f20c71ff514db852e98445797a1e5360e82932d08"
+      },
+      "facefix_same_rom_restore/screen_sprite_match.json": {
+        "bytes": 268,
+        "sha256": "06f902dc1f05437483fda23f7a3f67cd1e39a81ab32d806d53a4b958d0784d00"
+      },
+      "facefix_same_rom_restore/setup.tsv": {
+        "bytes": 220,
+        "sha256": "d41f37e2983a7c0efe29c89f42314ea249dd9a235e07aac83a0c2c217addcede"
+      },
+      "facefix_same_rom_restore/sprite_counts.json": {
+        "bytes": 364,
+        "sha256": "a16402b77eef5b1d42c964327f6879bc7251c1aca8e5de0a66de673b0fd518ca"
+      },
+      "facefix_same_rom_restore/sprite_trace.tsv": {
+        "bytes": 621,
+        "sha256": "a35f32ba0a255eeb0ae16240bdc712061113fc7bbad2b512be7bacb97139b254"
+      },
+      "facefix_same_rom_restore/stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "facefix_same_rom_restore/stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "facefix_same_rom_restore/trace.tsv": {
+        "bytes": 3414,
+        "sha256": "14ab7d39b4346740518b8fc76e86dc868693217686dbb8f1a497774bd3546c7e"
+      },
+      "facefix_same_rom_restore/validation.json": {
+        "bytes": 4671,
+        "sha256": "afc8ca142577083de14f6cbdf84cad2bea16730bfdab043753f61aa04b79ae75"
+      },
+      "paired-state-validation.json": {
+        "bytes": 18208,
+        "sha256": "7dbae22ada4a14c9fcb271a04cb13b85f0c9a1a91fdfcca8dde47ddf58943811"
+      },
+      "paired-state-validation.log": {
+        "bytes": 18208,
+        "sha256": "7dbae22ada4a14c9fcb271a04cb13b85f0c9a1a91fdfcca8dde47ddf58943811"
+      },
+      "prior-evidence-preflight.json": {
+        "bytes": 28527,
+        "sha256": "192b7009cd8fbdfe2d55b083b19737b57b0bd252be786bfe911dc328cf4c7816"
+      },
+      "probe_base.lua": {
+        "bytes": 10471,
+        "sha256": "00dae9630a7152f8cf7f1b142645212788f8a945813d4dff193a15d2712a9608"
+      },
+      "restore-launch.log": {
+        "bytes": 273,
+        "sha256": "2ce844dfafe496d5deaf26af9b72cbf7160f0b7c6a50f8c5ba10bab6cb19253f"
+      },
+      "restore-validation.log": {
+        "bytes": 4671,
+        "sha256": "afc8ca142577083de14f6cbdf84cad2bea16730bfdab043753f61aa04b79ae75"
+      },
+      "run_sprite.py": {
+        "bytes": 6289,
+        "sha256": "b7a01955645b43df36cbb8d69716205101385db3c4934bd26a1b95aa5efab52b"
+      },
+      "sprite_observer.lua": {
+        "bytes": 4274,
+        "sha256": "43a9e50ee35312dacc4834e60a0f952659424cd0b17a9c6de3560b5846fb9f0c"
+      },
+      "static-validation.json": {
+        "bytes": 2198,
+        "sha256": "24b01e50f77591ccf7f60079d23e68ff3a58e5104c04234409602dce5e1b7713"
+      },
+      "static-validation.log": {
+        "bytes": 2198,
+        "sha256": "24b01e50f77591ccf7f60079d23e68ff3a58e5104c04234409602dce5e1b7713"
+      },
+      "verify_face_screen.py": {
+        "bytes": 2073,
+        "sha256": "c868cbd21e05a4022bfa9f0461bce0c0abf885d92ae6d2dc664de7c46378f927"
+      },
+      "verify_sprite.py": {
+        "bytes": 7359,
+        "sha256": "874fa47b730f6ed175a1709cbaa3c77240df43d6ea5b5d85438db70bdfe3bca8"
+      },
+      "verify_static.py": {
+        "bytes": 4654,
+        "sha256": "d7bb6a25d169c1cc653927e60978c4ccab8447f671a06b96c17c2a214e247f1e"
+      },
+      "verify_suite.py": {
+        "bytes": 10413,
+        "sha256": "795f10302037fb461200d9341ff3f7d7f96bb56b44bfe9a670ba07858e24e3fc"
+      }
+    }
+  },
+  "opcode_checks": [
+    {
+      "status": "passed",
+      "test_methods": 12,
+      "failures": 0,
+      "errors": 0,
+      "opcode_cases": 138,
+      "case_families": {
+        "bridge": 26,
+        "music": 63,
+        "npc": 49
+      },
+      "music_accepted": 20,
+      "npc_native_replay": 45,
+      "source_files_unchanged": true,
+      "source_sha256": {
+        "unit10_sheryl_adapter.py": "55553779dbb9ce38f178a724b0307c8fae03f0f422d9ec2f95445a5cd4420350",
+        "unit10_sheryl_music.py": "88da99ad06bcee6b7e23acd659cf2488f112818da4f8da42c5378b971a25dbdc",
+        "unit9_sheraha_music_fixture.py": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b"
+      },
+      "test_source_sha256": "bbaec7274d2406bd8d8ca1fbb6d9d988e56a6b33105534f1ba9b733ca3f85694",
+      "boundary": "Native E=0 opcode semantics only. No ROM read, build, emulator, accepted bridge callee, live route, audible output, or release proof."
+    },
+    {
+      "status": "passed",
+      "test_methods": 12,
+      "failures": 0,
+      "errors": 0,
+      "opcode_cases": 138,
+      "case_families": {
+        "bridge": 26,
+        "music": 63,
+        "npc": 49
+      },
+      "music_accepted": 20,
+      "npc_native_replay": 45,
+      "source_files_unchanged": true,
+      "source_sha256": {
+        "unit10_sheryl_adapter.py": "55553779dbb9ce38f178a724b0307c8fae03f0f422d9ec2f95445a5cd4420350",
+        "unit10_sheryl_music.py": "88da99ad06bcee6b7e23acd659cf2488f112818da4f8da42c5378b971a25dbdc",
+        "unit9_sheraha_music_fixture.py": "82a9eab3a5c730c45ae0519caa833ef5eccf73beb34152a77a6a2426a5e9438b"
+      },
+      "test_source_sha256": "bbaec7274d2406bd8d8ca1fbb6d9d988e56a6b33105534f1ba9b733ca3f85694",
+      "boundary": "Native E=0 opcode semantics only. No ROM read, build, emulator, accepted bridge callee, live route, audible output, or release proof."
+    }
+  ],
+  "runs": [
+    {
+      "name": "facefix_cold",
+      "input_sha256": {
+        "rom": "6a8caedbcdf551e7cdb6c0e76574f32384b8f5f18517637ffc49d5e94267970c",
+        "sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "observer": "dd26251bbf23faf3a946499bc4ef5303fdcb97cf1d117bd7a49eb2327707089b",
+        "job": "9c7a24a6411e65e74ab25be1da833062690873f40e65c366c4da9ff9e62c9326"
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "result": {
+        "result": "OWNED_BATTLE_STARTED",
+        "frames": 1026,
+        "loads": 4,
+        "scope": "0000",
+        "B8B9": 13,
+        "counts": {
+          "BATTLE": 1,
+          "CONVERSATION_RETURN": 1,
+          "LOAD": 4,
+          "MUSIC": 3,
+          "NPC_CONTACT": 1,
+          "PRIVATE_CALL": 1,
+          "RESET": 1,
+          "SHERYL": 1,
+          "STARTUP": 1
+        }
+      }
+    },
+    {
+      "name": "facefix_same_rom_restore",
+      "input_sha256": {
+        "rom": "6a8caedbcdf551e7cdb6c0e76574f32384b8f5f18517637ffc49d5e94267970c",
+        "sram": "035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292",
+        "core": "177daa796b2f7a95c52e595f95ab664689f16e820151c4d512ddcaba307369b7",
+        "runner": "024045ac9bf057ef74e3f089f141a1742c73a471e04261ed2083dd1e207f0a96",
+        "observer": "dd26251bbf23faf3a946499bc4ef5303fdcb97cf1d117bd7a49eb2327707089b",
+        "job": "e8b0439b06f56ec85e3114aa24553172bfcd32712ef857cb94577ece7e1045c9",
+        "pre_conversation_state": "fe0bbf8bfe04cb1a9d9a8ca861e7651781b0d93f653f7df75f88470e43fedc6b"
+      },
+      "exit_code": 0,
+      "diagnostics": 0,
+      "result": {
+        "result": "OWNED_BATTLE_STARTED",
+        "frames": 378,
+        "loads": 0,
+        "scope": "0000",
+        "B8B9": 13,
+        "counts": {
+          "BATTLE": 1,
+          "CONVERSATION_RETURN": 1,
+          "MUSIC": 2,
+          "NPC_CONTACT": 1,
+          "PRIVATE_CALL": 1,
+          "SHERYL": 1,
+          "STARTUP": 1
+        }
+      }
+    }
+  ]
+}

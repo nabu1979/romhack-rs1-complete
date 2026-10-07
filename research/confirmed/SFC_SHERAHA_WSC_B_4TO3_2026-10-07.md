@@ -1,5 +1,7 @@
 # シェラハ B案：WSC全画素保持の4:3補正 — 2026-10-07 JST
 
+> 顔領域は後続の[初期WSC顔配列の復元](SFC_SHERAHA_ORIGINAL_FACE_2026-10-07.md)で更新済み。Bの胴体・縦補正・転送枠は現行にも保持する。本資料は顔修正前のB候補3e31f5e9…の検証記録。
+
 ## 今回の判断
 
 本人は生成画像版の顔・脚周辺の変化を退け、「4:3表示でWSC版と同じ見え方にしたい」と指示した。WSC原画をそのまま使うA/B比較の後、「縮めると欠損だからBを採用する。ロムに反映してくれるかな」とB案を採用した。
@@ -54,3 +56,4 @@ native bitmap入口/復帰でsource側allocator終端Y=D700、actorのbuffer=BC0
 追加の同ROM復元1走行でnative channel4開始を読取専用で観測した。18transfer×384byte＝6912byte、各12tile行を1回ずつ、WRAM `7F:BC00..D6FF` からVRAM `1000 + row×200h` へ転送した。最終byte337F。frame211..214でuploadが終わり、staging bufferの次用途への再利用はframe215からで、転送と競合しない。診断0、元のclean画面と全pixel一致。製品code・controller/gameplay条件の変更はない。
 
 [元画素・build・3走行・DMAの証拠](../evidence/SHERAHA_WSC_B_4TO3_2026-10-07.json)。[再現手順](../../tools/unit10_production/README.md)。
+

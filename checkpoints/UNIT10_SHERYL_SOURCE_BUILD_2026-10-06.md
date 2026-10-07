@@ -328,3 +328,23 @@ Bの新候補は2MiB、SHA256 `3e31f5e979e6630f45d581f888cfb4ea63a66f7c3ca64ffb4
 - [再生成と検査手順](../tools/unit10_production/README.md)
 
 Bの追加read-only DMA追試も診断0。native buffer BC00..D6FF（Y=D700の1B00byte）を18回×384byteでVRAM1000..337Fの行stride200hへ転送し、全216tilesと一致。frame211..214の転送後、staging再利用はframe215から。BG tilemap4000や味方OAMとの境界に食い込みはない。製品codeを変えず、同一ROMの同ROM復元を1走行追加した限定証拠。
+
+
+
+## 顔の12x13画素領域を初期WSC移植版へ復元（2026-10-07 JST）
+
+本人の追加指示「顔は最初に出してくれたWSCをそのまま移植したバージョンに戻してほしい」に従い、Bの胴体・縦補正を維持して顔の12×13領域を原寸に戻した。現行候補SHA256 `6a8caedbcdf551e7cdb6c0e76574f32384b8f5f18517637ffc49d5e94267970c`、2MiB。
+
+原画 `(35,20)-(47,33)` の156色番号をB領域 `(35,24)-(47,37)` へ1:1コピー。canvasでは `(35,37)-(47,50)`。接続窓はB座標 `(35,22)-(47,40)`、source rows `19,19,20..32,33,33,33`。原画の暗い髪と首のrowへ重複分を寄せ、顔内部の行を繰り返さない。実変更は86色番号で、窓外の全B画素は不変。初期trial ed4365c6…の実ROMをdecodeした12×13と全数一致する。頭/兜/髪全体を初期寸法に戻す意味ではない。
+
+B候補3e31f5e9…からのROM差分58byteは画像56byte＋checksum/complementの変化2byteだけ。実行code・palette・allocation/loader・event・stat/AI・曲30を含む他102owner blockは全byte一致。96×144/216tiles/6912bytes、37508bytes予約、palette112B00も不変。3独立buildが同一、6顔専用testと比較checkerは通常/-OでPASS、既存source emission/138opcodeも確認した。
+
+cold通常LOAD→シェリル会話→戦闘、および新FaceFix-ROMで作った会話前MSSの同ROM再読込→戦闘は診断0。全216tiles/8588不透明画素を実画面で確認し、Bとの画面差分は86画素だけ。その他全screen、party/UI・pub・保存内容・music・geometryは保持。顔矩形は画面 `(91,76)-(103,89)`、初期版の同じ領域より1px下だが原寸である。全体bboxはBと同じ `(56,52)-(143,182)`、味方との空き9px、clippingなし。
+
+paired MSS SHA256 `fe0bbf8bfe04cb1a9d9a8ca861e7651781b0d93f653f7df75f88470e43fedc6b`、通常SRAMはv2の `035ad6b5b61991499def8c7e66a3a60d4268cf20e631cc0bbaa44888b2db8292` を無変更で使用。全WRAM復元一致とSRAM不変を確認。FaceFix用MSSまたは通常SRAMを使い、旧ROM用MSSのcross-ROM互換を保証しない。
+
+試遊ZIP `RS1_Complete_Sheraha_WSC_B_FaceFix_2026-10-07.zip` はSHA256 `9ff1e564a516f2b827f932898579d72838e565b0e5e298668f4be6c40180e9a5`。旧成果を保持し、ROM/MSS/SRAM/runtimeのbinaryはrepoへ入れない。顔復元前Bの証拠も履歴として保存する。今回の限定確認は初期描画・state保持であり、全戦闘/勝利・報酬/Magic等の全回帰やUnit10正式採用ではない。
+
+- [顔領域復元の詳細](../research/confirmed/SFC_SHERAHA_ORIGINAL_FACE_2026-10-07.md)
+- [source・顔矩形・build・runtimeの証拠](../research/evidence/SHERAHA_ORIGINAL_FACE_2026-10-07.json)
+- [再生成手順](../tools/unit10_production/README.md)
