@@ -1,0 +1,35 @@
+# Private inputs and generated ROMs
+# Original game data, candidate ROMs, music binaries, saves and savestates
+# are supplied outside Git and must never be committed.
+*.sfc
+*.smc
+*.fig
+*.swc
+*.wsc
+*.ws
+*.spc
+*.srm
+*.sav
+*.save
+*.state
+*.mss
+*.mst
+/private/
+private/
+
+# Emulator/runtime artifacts
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+*.so
+*.dll
+*.dylib
+*.exe
+
+# Python and operating-system noise
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
