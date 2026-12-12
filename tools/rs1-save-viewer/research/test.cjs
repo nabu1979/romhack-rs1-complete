@@ -8,7 +8,7 @@ const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(!/data:image|base64|reloadBtn/.test(html));
-assert.equal((html.match(/type="file"/g) || []).length, 1);
+assert.equal((html.match(/type="file"/g) || []).length, 2);
 for (const match of html.matchAll(/(?:src="|url\("|image: ')(assets\/[^"')]+)/g)) {
   assert(fs.existsSync(path.join(root, match[1])), match[1]);
 }
@@ -50,7 +50,7 @@ assert.equal(elements.musicSelect.children.length, 43);
 assert.deepEqual(Array.from(elements.musicSelect.children, option => Number(option.value)), [33,24,31,20,7,16,23,1,11,9,14,2,29,3,25,28,12,17,6,15,19,26,5,27,22,21,18,4,8,0,35,30,41,37,42,32,39,38,13,100,10,34,40]);
 assert.equal(elements.musicSelect.value, '31');
 assert(elements.musicPrev && elements.musicPlay && elements.musicNext && elements.musicRandom && elements.musicRepeat);
-assert(elements.wsrPrev && elements.wsrPlay && elements.wsrNext && elements.wsrRandom && elements.wsrRepeat);
+assert(elements.wsrPrev && elements.wsrPlay && elements.wsrNext && elements.wsrRandom && elements.wsrRepeat && elements.wsrFileInput && elements.wsrFileName);
 assert(!elements.musicStop && !elements.musicRestart);
 assert(elements['spc-player-loop']);
 assert(!html.includes('class="loop-control"'));

@@ -6,10 +6,10 @@ Status: implementation branch `feature/wsr-player`.
 
 Play the original WonderSwan Sound Rip (WSR) directly in the browser. No WAV/MP3/OGG pre-conversion is used.
 
-Current source:
+Input:
 
-- file: `assets/audio/wsr/SWJ-SQRC07.wsr`
-- supplied single-track M3U mapping: `SWJ-SQRC07.wsr::WSR,$30,Battle with Sherah,...`
+- a user-selected local WSR file; the WSR itself is not stored in this repository
+- historical single-track M3U mapping identified selector `$30` as “Battle with Sherah”
 
 ## WSR selector model
 
@@ -58,7 +58,7 @@ index.html
               -> Web Audio API
 ```
 
-The WSR file itself is retained unchanged in the repository. On playback, a copy is made in browser memory and the WSR footer's initial song selector byte is set to the selected value. The original file is never rewritten.
+The selected WSR is read only in the browser. On playback, a copy is made in browser memory and the WSR footer's initial song selector byte is set to the selected value. The original file is never rewritten.
 
 The selector offset is footer start `fileSize - 0x20`, byte `+0x05`.
 
@@ -127,7 +127,6 @@ The CI uses a PCM-only test mode to separate core output verification from Chrom
 For local IIS testing the viewer includes `web.config`:
 
 - `.wasm` -> `application/wasm`
-- `.wsr` -> `application/octet-stream`
 
 ## Main integration
 

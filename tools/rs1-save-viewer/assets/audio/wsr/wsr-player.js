@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
-  const WSR_FILE = 'assets/audio/wsr/SWJ-SQRC07.wsr';
   const DEFAULT_TRACK = 0x30;
   const RUNTIME_URL = 'assets/audio/wsr/wsr-runtime.html';
   const WSR_TRACKS = [
@@ -55,7 +54,9 @@
   const nextButton = $('wsrNext');
   const randomButton = $('wsrRandom');
   const repeatButton = $('wsrRepeat');
-  if (!trackSelect || !prevButton || !playButton || !nextButton || !randomButton || !repeatButton) return;
+  const fileInput = $('wsrFileInput');
+  const fileName = $('wsrFileName');
+  if (!trackSelect || !prevButton || !playButton || !nextButton || !randomButton || !repeatButton || !fileInput || !fileName) return;
 
   let runtimeFrame = null;
   let runtimeReady = false;
@@ -103,6 +104,7 @@
   }
 
   function syncPlayButton() {
+    playButton.disabled = !(runtimeReady && wsrBuffer);
     const showPlay = !playing || paused || stopped;
     playButton.textContent = showPlay ? '▶' : 'Ⅱ';
     playButton.title = showPlay ? '再生' : '一時停止';
@@ -217,7 +219,6 @@
 
   function destroyRuntime() {
     runtimeReady = false;
-    playButton.disabled = true;
     clearEndTimer(false);
     loadedTrack = null;
     playing = false;
@@ -234,11 +235,28 @@
   }
 
   async function prepareWsr() {
-    if (wsrBuffer) return wsrBuffer;
-    const response = await fetch(WSR_FILE, { cache: 'force-cache' });
-    if (!response.ok) throw new Error('WSRファイルを読み込めません（HTTP ' + response.status + '）。');
-    wsrBuffer = await response.arrayBuffer();
+    if (!wsrBuffer) throw new Error('WSRファイルが選ばれていません。');
     return wsrBuffer;
+  }
+
+  async function loadWsrFile(file) {
+    const buffer = await file.arrayBuffer();
+    const footer = new Uint8Array(buffer.slice(Math.max(0, buffer.byteLength - 0x20)));
+    const signature = String.fromCharCode(...footer.slice(0, 4));
+    if (buffer.byteLength < 0x20 || signature !== 'WSRF') {
+      throw new Error('WSRファイルではありません。');
+    }
+    const api = runtime();
+    if (api) await api.stop();
+    clearEndTimer(false);
+    wsrBuffer = buffer;
+    loadedTrack = null;
+    playing = false;
+    paused = false;
+    stopped = true;
+    fileName.textContent = file.name;
+    prepareRuntime();
+    syncPlayButton();
   }
 
   async function waitForReady(timeoutMs = 15000) {
@@ -324,6 +342,20 @@
   nextButton.addEventListener('click', () => moveTrackSelection(1));
   randomButton.addEventListener('click', toggleShuffle);
   repeatButton.addEventListener('click', cycleRepeatMode);
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    try {
+      await loadWsrFile(file);
+    } catch (error) {
+      wsrBuffer = null;
+      fileName.textContent = 'WSRを選ぶ';
+      syncPlayButton();
+      message('WSR読込エラー: ' + (error && error.message ? error.message : error), true);
+    } finally {
+      fileInput.value = '';
+    }
+  });
 
   addEventListener('message', event => {
     if (!runtimeFrame || event.source !== runtimeFrame.contentWindow) return;
@@ -332,7 +364,7 @@
     const track = loadedTrack === null ? selectedTrack() : loadedTrack;
     if (data.type === 'ready') {
       runtimeReady = true;
-      playButton.disabled = false;
+      syncPlayButton();
       return;
     }
     if (data.type === 'started') {
@@ -370,8 +402,5 @@
   syncPlayButton();
   syncShuffleButton();
   syncRepeatButton();
-  if (location.protocol !== 'file:') {
-    prepareRuntime();
-    prepareWsr().catch(error => message('WSR読込エラー: ' + error.message, true));
-  }
+  if (location.protocol !== 'file:') prepareRuntime();
 })();
